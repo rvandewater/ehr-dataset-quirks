@@ -5,7 +5,7 @@ never the generated files. It refuses to write anything if the graph is inconsis
 missing node, a finding without evidence): run ``scripts/validate.py`` for the full list of problems.
 
 Generated (all under ``docs/``; the only hand-written files there are ``sources/method.md``,
-``graph/explorer.html`` and ``stylesheets/``):
+``graph/visual.md``, ``javascripts/`` and ``stylesheets/``):
 
 - pages: ``index.md``, ``datasets/``, ``findings/``, ``problems/``, ``evidence/``, ``tasks/``, ``capabilities/``,
   ``porting-checklist.md``, ``etls.md``, ``cite.md``, ``agents.md``, ``graph/index.md``, ``sources/*`` (except method)
@@ -1269,7 +1269,7 @@ class Site(Model):
                  f"`site_url` of `zensical.toml` (currently `{self.base}`); change it there and regenerate.\n")
         p.append("Exports: [`graph.json`](../api/graph.json) (nodes and edges), [`graph.jsonld`](../api/graph.jsonld) (JSON-LD), "
                  "[`graph.nt`](../api/graph.nt) (N-Triples), [`context.jsonld`](../api/context.jsonld). "
-                 "An [interactive explorer](explorer.html) shows the neighbours of any node; it runs in the browser from `graph.json`, "
+                 "The [graph view](visual.md) draws the graph interactively in the browser from `graph.json`, "
                  "without external resources.\n")
         p.append("## Node types\n")
         p.append("| Type | Count | RDF classes | IRI pattern | What it is |\n|---|---|---|---|---|")
@@ -1602,10 +1602,10 @@ class Site(Model):
                                 {"MEDS-DEV tasks": "tasks/index.md"}, {"Dataset × task matrix": "tasks/matrix.md"}, {"ETLs and releases": "etls.md"}]},
             {"Sources and method": [{"Method": "sources/method.md"}, {"Evidence": ["evidence/index.md"] + [{(self.ds_by_id[fl]["title"] if fl in self.ds_by_id else fl): f"evidence/{fl}.md"}
                                                                                      for fl in dict.fromkeys(self.evidence_file.values())]},
-                                    {"Coverage and gaps": "sources/coverage.md"}, {"Issue log": "sources/issue-log.md"}, {"Sources read": "sources/sources.md"},
-                                    {"Knowledge graph": "graph/index.md"}]},
+                                    {"Coverage and gaps": "sources/coverage.md"}, {"Issue log": "sources/issue-log.md"}, {"Sources read": "sources/sources.md"}]},
+            {"Knowledge graph": "graph/visual.md"},
             {"How to cite": "cite.md"},
-            {"For AI agents": "agents.md"},
+            {"For AI agents": ["agents.md", {"Graph model and exports": "graph/index.md"}]},
         ]
         # Zensical reads the navigation from zensical.toml; the block between the two markers is rewritten here.
         def toml(item, depth: int) -> str:

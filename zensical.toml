@@ -8,6 +8,7 @@ site_url = "https://rvandewater.github.io/ehr-dataset-quirks/"
 docs_dir = "docs"
 site_dir = "site"
 extra_css = ["stylesheets/extra.css"]
+extra_javascript = ["javascripts/kg.js"]
 # BEGIN GENERATED NAV (scripts/generate.py rewrites this block; do not edit)
 nav = [
   { "Home" = "index.md" },
@@ -189,10 +190,13 @@ nav = [
     { "Coverage and gaps" = "sources/coverage.md" },
     { "Issue log" = "sources/issue-log.md" },
     { "Sources read" = "sources/sources.md" },
-    { "Knowledge graph" = "graph/index.md" },
   ] },
+  { "Knowledge graph" = "graph/visual.md" },
   { "How to cite" = "cite.md" },
-  { "For AI agents" = "agents.md" },
+  { "For AI agents" = [
+    "agents.md",
+    { "Graph model and exports" = "graph/index.md" },
+  ] },
 ]
 # END GENERATED NAV
 

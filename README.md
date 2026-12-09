@@ -28,7 +28,7 @@ landing pages, papers, issues). No patient data was read to produce it, and none
 | `data/checklist.yaml`, `data/links.yaml`, `data/gaps.yaml`, `data/shared_citations.yaml` | Porting checklist, cross-dataset links, site-wide gaps, shared citations. |
 | `schema/` | JSON Schemas for findings, evidence, profiles, task support and tags. |
 | `scripts/` | `normalize.py`, `validate.py`, `generate.py`, `extract_meds_dev.py` (and `model.py`, `common.py`). |
-| `docs/` | The site sources. Everything is generated except `docs/sources/method.md`, `docs/graph/explorer.html` and `docs/stylesheets/`. |
+| `docs/` | The site sources. Everything is generated except `docs/sources/method.md`, `docs/graph/visual.md`, `docs/javascripts/` and `docs/stylesheets/`. |
 | `zensical.toml` | Site configuration. The `nav` block between the `GENERATED NAV` markers is generated. |
 | `AGENTS.md` | Schema, graph vocabulary, and how to add or verify a finding. |
 
