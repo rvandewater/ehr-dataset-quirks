@@ -38,7 +38,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`missing:death-followup`](../problems/missing/death-followup.md) (15):
+Other datasets with findings under [`missing:death-followup`](../problems/missing/death-followup.md) (20):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L008](MIMIC-IV-L008.md) Date of death comes from hospital records and the Massachusetts death registry, censored one year after the last discharge; [MIMIC-IV-L009](MIMIC-IV-L009.md) A missing date of death does not prove survival: linkage is probabilistic and limited to one state registry
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-L006](MIMIC-III-L006.md) Out-of-hospital deaths come from the Social Security death file: about 4 years of follow-up for CareVue patients, 90 days for MetaVision; [MIMIC-III-S006](MIMIC-III-S006.md) Most new-diagnosis and disease-progression tasks are unlisted: the subset has little follow-up and lost its returning patients
@@ -52,11 +52,16 @@ Other datasets with findings under [`missing:death-followup`](../problems/missin
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-L004](MC-MED-L004.md) Deaths are in-hospital only, derived from the discharge disposition; no death date, no registry link; [MC-MED-S003](MC-MED-S003.md) MC-MED was removed from long-horizon mortality tasks but is still listed for 7-day and 365-day death tasks
 - [CDSL](../datasets/CDSL.md): [CDSL-L001](CDSL-L001.md) Death is known only as discharge destination 'Death': in-hospital deaths, no follow-up after discharge; [CDSL-M001](CDSL-M001.md) One hospital stay per subject: no readmissions, no prior history, no outpatient data; [CDSL-S005](CDSL-S005.md) Fixed-horizon mortality (28/90/365 d) was removed for CDSL; shorter horizons were unlisted for size
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-L001](ALOTT-L001.md) No death information at all: no death date, no MEDS_DEATH, and no discharge destination that marks a death; [ALOTT-S003](ALOTT-S003.md) readmission/hospital_or_death/30d lists ALOTT although no death is recorded; [ALOTT-T010](ALOTT-T010.md) Records are short: the median span of a subject's events is 105 days
+- [PIC](../datasets/PICdb.md): [PICdb-L003](PICdb-L003.md) Deaths are recorded only in hospital: no out-of-hospital follow-up at all; [PICdb-S003](PICdb-S003.md) PICdb was unlisted from 8 tasks for small cohorts and from long-horizon mortality tasks for lack of follow-up
+- [Zigong](../datasets/Zigong.md): [Zigong-L006](Zigong-L006.md) Out-of-hospital deaths come from manual family follow-up at 1 to 2 years, recorded only if the family agreed; [Zigong-S004](Zigong-S004.md) Zigong is listed for readmission-or-death and post-discharge mortality although it has one admission per subject
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M006](EHRSHOT-M006.md) Deaths: 680 death rows, date-only; in-hospital death cannot be separated from death after discharge; [EHRSHOT-T007](EHRSHOT-T007.md) The end of a patient's record is the last event; there is no observation-period event in the MEDS release
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-T001](INSPECT-T001.md) Deaths are date-only: 67% of deaths within 32 days of discharge fall on the discharge date; [INSPECT-L004](INSPECT-L004.md) Censored cases are dropped by INSPECT and counted as negatives by MEDS-DEV
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-L002](Synthetic-SNUH-L002.md) Only 48 of 10,000 virtual patients have a death record
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-L003](K-MIMIC-L003.md) 26 admissions flagged as in-hospital deaths have no death time and look alive in MEDS; [K-MIMIC-L005](K-MIMIC-L005.md) Only in-hospital deaths are recorded; 82 of 88 death times fall after ICU discharge
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-T005](OMOP-T005.md) Observation periods are events in OMOP_MEDS and absent from meds_etl
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-M001](MEDS-DEV-M001.md) Record-end censoring is not modelled: a fixed-horizon window that runs past the end of the record gives a negative label; [MEDS-DEV-M004](MEDS-DEV-M004.md) Tasks that need follow-up the dataset lacks can still be listed: only zero-day death follow-up was audited; [MEDS-DEV-E006](MEDS-DEV-E006.md) The end of a subject's record is just its last event; MEDS has no end-of-observation marker; [MEDS-DEV-M002](MEDS-DEV-M002.md) Requiring a record after the target window removes censored negatives but also true positives and all deaths; and 1 more
 
-Other datasets with findings under [`missing:table`](../problems/missing/table.md) (8):
+Other datasets with findings under [`missing:table`](../problems/missing/table.md) (11):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-M010](MIMIC-IV-M010.md) Reported: most 2020-2022 ICU stays have no inputevents, ingredientevents or procedureevents rows
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-M002](MIMIC-III-M002.md) The ETL does not read notes, microbiology, charted dates, callout, caregivers or the CPT dictionary; [MIMIC-III-T009](MIMIC-III-T009.md) ED registration and exit times exist only as two columns of admissions; admission can precede ED exit
@@ -65,8 +70,11 @@ Other datasets with findings under [`missing:table`](../problems/missing/table.m
 - [NWICU](../datasets/NWICU.md): [NWICU-M002](NWICU-M002.md) Only 12 of MIMIC-IV's tables exist: no transfers, services, procedures_icd, DRG, microbiology, inputs or outputs; [NWICU-M003](NWICU-M003.md) No fluid input or output tables: urine output, infusion rates and fluid balance cannot be derived; [NWICU-C007](NWICU-C007.md) prescriptions.drug_type holds a therapeutic class and NDCs come in four dash-separated shapes with placeholder labelers; [NWICU-S008](NWICU-S008.md) ED predicates exist (ED_REGISTRATION, ED_OUT) but ED data are only two timestamps per admission
 - [MOVER](../datasets/MOVER.md): [MOVER-M009](MOVER-M009.md) Default build leaves out patient_history and patient_coding, so it has ICD-9 visit diagnoses only and no billing codes
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-M005](ALOTT-M005.md) Not extracted by the ETL: telemetry, social history, medication order date and comment columns
+- [PIC](../datasets/PICdb.md): [PICdb-M004](PICdb-M004.md) No clinical notes, report contents, waveforms, procedure codes, DRG or transfer history
+- [Zigong](../datasets/Zigong.md): [Zigong-M003](Zigong-M003.md) Seven tables only: no procedures, microbiology, waveforms or administration records
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-M001](Synthetic-SNUH-M001.md) No vital signs, notes, allergies, immunisations, imaging or pathology; several OMOP tables are empty; [Synthetic-SNUH-M004](Synthetic-SNUH-M004.md) No concept_relationship table: codes have descriptions but no parent codes
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-M004](OMOP-M004.md) Tables not converted: cost, location, fact_relationship, cohort tables; payer_plan_period, note_nlp and episode are opt-in
 
 ## Record
 
-Node `finding:MedAlign-T002` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/MedAlign-T002/`. Source of truth: `data/findings/MedAlign.yaml`. JSON: [`api/datasets/MedAlign.json`](../api/datasets/MedAlign.json).
+Node `finding:MedAlign-T002` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MedAlign-T002/`. Source of truth: `data/findings/MedAlign.yaml`. JSON: [`api/datasets/MedAlign.json`](../api/datasets/MedAlign.json).

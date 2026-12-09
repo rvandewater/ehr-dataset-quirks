@@ -41,7 +41,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 - Related: [eICU-T008](eICU-T008.md) ([eICU-CRD](../datasets/eICU.md)) Charted tables are stamped at entry time, not at the charted time (stricter than the MIMIC-IV MEDS ETL)
 
-Other datasets with findings under [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) (9):
+Other datasets with findings under [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) (11):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L014](MIMIC-IV-L014.md) Lab results are available at storetime, not charttime; the ETL splits each lab row into a collection and a result event; [MIMIC-IV-E006](MIMIC-IV-E006.md) A lab row with no storetime yields no result event; [MIMIC-IV-L015](MIMIC-IV-L015.md) ICU chart, output and eMAR events are timed at charttime although they were entered or validated later
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-L009](MIMIC-III-L009.md) Lab results are stamped at specimen collection; MIMIC-III has no result time, so labs appear hours before they were known; [MIMIC-III-M014](MIMIC-III-M014.md) Microbiology has collection time only, sometimes only a date, and no result time; it is absent from the MEDS build; [MIMIC-III-T005](MIMIC-III-T005.md) Charted values use hourly charttime blocks and are validated later (storetime); the ETL keeps only charttime
@@ -52,9 +52,11 @@ Other datasets with findings under [`time:charttime-vs-storetime`](../problems/t
 - [MOVER](../datasets/MOVER.md): [MOVER-T005](MOVER-T005.md) Labs are timed at specimen collection; MOVER has no result time, so results appear before they were known
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-T011](MC-MED-T011.md) Labs and radiology are timed at result time; order time is a separate ORDER event and there is no collection time
 - [CDSL](../datasets/CDSL.md): [CDSL-T004](CDSL-T004.md) Lab time is the time of the request, and a time of day exists only for emergency labs
+- [PIC](../datasets/PICdb.md): [PICdb-L008](PICdb-L008.md) Lab CHARTTIME is the specimen collection time; results came back 4 to 12 hours later; [PICdb-L009](PICdb-L009.md) EMR_SYMPTOMS are NLP extractions from notes including discharge summaries, timed at note recording time; [PICdb-T009](PICdb-T009.md) Prescriptions are order validity periods, and the CSV column names differ from the documentation; [PICdb-E003](PICdb-E003.md) OR_EXAM_REPORTS events fall back to the report time when the exam time is missing; and 1 more
+- [Zigong](../datasets/Zigong.md): [Zigong-T008](Zigong-T008.md) Drug events are order times, not administrations
 - *This dataset*: [eICU-L007](eICU-L007.md), [eICU-L008](eICU-L008.md), [eICU-L009](eICU-L009.md), [eICU-L014](eICU-L014.md), [eICU-T008](eICU-T008.md), [eICU-T011](eICU-T011.md), [eICU-Q001](eICU-Q001.md)
 
-Other datasets with findings under [`missing:informative`](../problems/missing/informative.md) (13):
+Other datasets with findings under [`missing:informative`](../problems/missing/informative.md) (16):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-M001](MIMIC-IV-M001.md) Bedside vital signs and other charted data exist only for ICU stays; ward patients have labs and medications but no vitals; [MIMIC-IV-M009](MIMIC-IV-M009.md) eMAR (medication administration) exists only after the system's roll-out; sources disagree on when that was; [MIMIC-IV-M010](MIMIC-IV-M010.md) Reported: most 2020-2022 ICU stays have no inputevents, ingredientevents or procedureevents rows; [MIMIC-IV-M011](MIMIC-IV-M011.md) ICU procedure documentation is optional, so absence of a procedure event is not evidence that it was not done; and 1 more
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-M001](MIMIC-III-M001.md) Only hospital admissions that include an ICU stay are in MIMIC-III; [MIMIC-III-S009](MIMIC-III-S009.md) Readmission tasks on this dataset count only ICU-containing returns before 2008 and treat everything else as negative
@@ -66,11 +68,14 @@ Other datasets with findings under [`missing:informative`](../problems/missing/i
 - [MOVER](../datasets/MOVER.md): [MOVER-S002](MOVER-S002.md) Multi-year new-diagnosis tasks are listed although labels only mean 'recorded at a later surgical stay'; [MOVER-M008](MOVER-M008.md) Absence of a complication record is not 'no complication': about 6% of stays have no record and count as negatives; [MOVER-S003](MOVER-S003.md) The complication label covers every surgery of the stay and is only observable at discharge
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-L005](MC-MED-L005.md) PMH and home-medication entries dated at or just after a visit appear mostly for patients who later returned; [MC-MED-M002](MC-MED-M002.md) Data end at ED departure: no inpatient labs, vitals, orders or diagnoses for admitted patients; [MC-MED-M008](MC-MED-M008.md) Payor class records only Medicare and Medicaid: about 60% of visits are PAYOR//UNK
 - [CDSL](../datasets/CDSL.md): [CDSL-M002](CDSL-M002.md) Vital-sign zeros mean 'not measured': most VITAL values are 0
+- [PIC](../datasets/PICdb.md): [PICdb-M001](PICdb-M001.md) Table coverage varies widely by admission: outputs 11.7%, symptoms 6.7%, inputs 41.1%, prescriptions 51.5%; [PICdb-L009](PICdb-L009.md) EMR_SYMPTOMS are NLP extractions from notes including discharge summaries, timed at note recording time
+- [Zigong](../datasets/Zigong.md): [Zigong-L008](Zigong-L008.md) Follow-up events after discharge reveal vital status; SF-36 answers exist only for contacted survivors
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-T007](EHRSHOT-T007.md) The end of a patient's record is the last event; there is no observation-period event in the MEDS release
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L004](INSPECT-L004.md) Censored cases are dropped by INSPECT and counted as negatives by MEDS-DEV
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C006](OMOP-C006.md) Concept 0 means both 'home' and 'unknown' for admitted-from and discharged-to
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-M001](MEDS-DEV-M001.md) Record-end censoring is not modelled: a fixed-horizon window that runs past the end of the record gives a negative label; [MEDS-DEV-E006](MEDS-DEV-E006.md) The end of a subject's record is just its last event; MEDS has no end-of-observation marker; [MEDS-DEV-L006](MEDS-DEV-L006.md) Deaths at or before the prediction time were a shortcut in new-diagnosis and progression tasks until the 2026-11 audit; [MEDS-DEV-M003](MEDS-DEV-M003.md) A death inside the target window counts as 'no outcome' for readmission, diagnosis and progression tasks; and 1 more
 - *This dataset*: [eICU-L013](eICU-L013.md), [eICU-M001](eICU-M001.md), [eICU-M004](eICU-M004.md), [eICU-M005](eICU-M005.md), [eICU-M016](eICU-M016.md), [eICU-M017](eICU-M017.md)
 
 ## Record
 
-Node `finding:eICU-T012` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/eICU-T012/`. Source of truth: `data/findings/eICU.yaml`. JSON: [`api/datasets/eICU.json`](../api/datasets/eICU.json).
+Node `finding:eICU-T012` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/eICU-T012/`. Source of truth: `data/findings/eICU.yaml`. JSON: [`api/datasets/eICU.json`](../api/datasets/eICU.json).

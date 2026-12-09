@@ -128,6 +128,26 @@ Limited by: [ALOTT-L003](../findings/ALOTT-L003.md) Admission and discharge code
 
 Evidence: [EV-1242](../evidence/ALOTT.md#EV-1242) ([physionet.org/content/alott/1.0.0](https://physionet.org/content/alott/1.0.0/)), [EV-1294](../evidence/ALOTT.md#EV-1294) ([rvandewater/ALOTT_MEDS@c040534: src/ALOTT_MEDS/event_configs.yaml#L72-L355](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/src/ALOTT_MEDS/event_configs.yaml#L72-L355))
 
+### PIC { #PICdb }
+
+<span class="sev sev-high">not possible</span>
+
+EDREGTIME/EDOUTTIME equal ADMITTIME/DISCHTIME in every row; no ED events are emitted.
+
+Limited by: [PICdb-T005](../findings/PICdb-T005.md) ED registration and departure times equal admission and discharge times in every row
+
+Evidence: [EV-1337](../evidence/PICdb.md#EV-1337) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L129-L131](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L129-L131))
+
+### Zigong { #Zigong }
+
+<span class="sev sev-high">not possible</span> · *inferred*
+
+No emergency-department table or times. Department names (e.g. an emergency department ward EICU) appear only in ADMISSION_DEPARTMENT// and TRANSFER_TO/FROM// codes.
+
+Limited by: [Zigong-M003](../findings/Zigong-M003.md) Seven tables only: no procedures, microbiology, waveforms or administration records
+
+Evidence: [EV-1381](../evidence/Zigong.md#EV-1381) ([physionet.org/content/icu-infection-zigong-fourth/1.1](https://physionet.org/content/icu-infection-zigong-fourth/1.1/)), [EV-1449](../evidence/Zigong.md#EV-1449) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Zigong/predicates.yaml#L26-L28](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L26-L28))
+
 ### EHRSHOT { #EHRSHOT }
 
 <span class="sev sev-medium">caveat</span> · pattern `Visit/ER | Visit/ERIP`
@@ -156,6 +176,26 @@ No MEDS-DEV predicates; not assessed on data.
 
 Evidence: [EV-0911](../evidence/MedAlign.md#EV-0911) ([github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf87...](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets))
 
+### Synthetic-SNUH { #Synthetic-SNUH }
+
+<span class="sev sev-medium">caveat</span> · pattern `Visit//ER//start | Visit//ER//end`
+
+Visit//ER//start (00:00) and Visit//ER//end (23:59:59), date resolution only; ED visits are separate from inpatient visits.
+
+Limited by: [Synthetic-SNUH-T001](../findings/Synthetic-SNUH-T001.md) The export has dates only: every *_datetime column is empty
+
+Evidence: [EV-1616](../evidence/Synthetic-SNUH.md#EV-1616) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L11-L14](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L11-L14))
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-medium">caveat</span> · pattern `ED_REGISTRATION | ED_OUT`
+
+ED_REGISTRATION and ED_OUT from the admission row; 28% of transfers are ED transfers starting at edregtime. Only ED stays that led to the admission.
+
+Limited by: [K-MIMIC-T001](../findings/K-MIMIC-T001.md) One hospital admission and one ICU stay per subject
+
+Evidence: [EV-1675](../evidence/K-MIMIC.md#EV-1675) ([rvandewater/K_MIMIC_MEDS@de3f383: src/K_MIMIC_MEDS/configs/event_configs.yaml#L84-L93](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L84-L93)), [EV-1676](../evidence/K-MIMIC.md#EV-1676) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L192-L194](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L192-L194))
+
 ### OMOP route (generic) { #OMOP }
 
 <span class="sev sev-medium">caveat</span> · pattern `Visit//ER//start`
@@ -168,7 +208,7 @@ Evidence: [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6
 
 ## No record
 
-Unknown for: [PIC](../datasets/PICdb.md), [Zigong](../datasets/Zigong.md), [Synthetic-SNUH](../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (0)
 

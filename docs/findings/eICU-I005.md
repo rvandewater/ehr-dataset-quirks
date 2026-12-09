@@ -37,7 +37,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 - Related: [eICU-L002](eICU-L002.md) ([eICU-CRD](../datasets/eICU.md)) One patient can be several MEDS subjects, and the random split puts them in different splits
 
-Other datasets with findings under [`missing:linkage`](../problems/missing/linkage.md) (13):
+Other datasets with findings under [`missing:linkage`](../problems/missing/linkage.md) (15):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L009](MIMIC-IV-L009.md) A missing date of death does not prove survival: linkage is probabilistic and limited to one state registry; [MIMIC-IV-M004](MIMIC-IV-M004.md) MIMIC-IV-ED is a separate project covering 2011-2019 only, and the released ETL does not map it; [MIMIC-IV-M012](MIMIC-IV-M012.md) Labs outside an admission have no hadm_id, and about 2% of in-stay labs lack it too
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-M008](MIMIC-III-M008.md) Lab tables include outpatient results without hadm_id; the CareVue subset truncates labs at the last CareVue discharge; [MIMIC-III-T008](MIMIC-III-T008.md) icustay_id is a generated identifier that merges ICU admissions less than 24 hours apart; [MIMIC-III-Q002](MIMIC-III-Q002.md) The CareVue subset still contains a few hadm_id whose subject was removed; [MIMIC-III-Q003](MIMIC-III-Q003.md) An ICU stay can appear in both input tables and a few stays are linked to two hospital admissions
@@ -49,12 +49,14 @@ Other datasets with findings under [`missing:linkage`](../problems/missing/linka
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-S005](MC-MED-S005.md) Readmission tasks on MC-MED see only re-admissions through the same ED's monitored beds; [MC-MED-M007](MC-MED-M007.md) Some patients' first visit in the release is not their visit number 1; the record starts mid-history
 - [CDSL](../datasets/CDSL.md): [CDSL-M001](CDSL-M001.md) One hospital stay per subject: no readmissions, no prior history, no outpatient data; [CDSL-I003](CDSL-I003.md) patient_id is a hospitalisation episode, not a person: the same person may appear as several subjects
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-T008](ALOTT-T008.md) subject_id is aMRN and hadm_id is aCSN; lab results carry the resulting encounter, orders the ordering one
+- [PIC](../datasets/PICdb.md): [PICdb-M001](PICdb-M001.md) Table coverage varies widely by admission: outputs 11.7%, symptoms 6.7%, inputs 41.1%, prescriptions 51.5%; [PICdb-S005](PICdb-S005.md) Readmission tasks list PICdb, but only 3.6% of patients have more than one admission and all admissions are ICU admissions
+- [Zigong](../datasets/Zigong.md): [Zigong-T002](Zigong-T002.md) One hospital admission per patient: subject and stay coincide, no readmissions or history; [Zigong-M002](Zigong-M002.md) About a quarter of nursing-chart rows belong to stays outside the cohort and have no chart time
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M005](EHRSHOT-M005.md) About half of the events have no visit_id, and visits overlap and nest
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L001](INSPECT-L001.md) The CT study time, the benchmark's prediction time, is not in the EHR; only a date-only billing code CPT4/71275 is; [INSPECT-L006](INSPECT-L006.md) Dates are shifted per patient (2100-2200 style); image, report and EHR are linked only through mapping files
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L002](OMOP-L002.md) The billing guard cannot move rows without a visit_occurrence_id
 - *This dataset*: [eICU-M021](eICU-M021.md), [eICU-T002](eICU-T002.md), [eICU-S005](eICU-S005.md)
 
-Other datasets with findings under [`leakage:split`](../problems/leakage/split.md) (11):
+Other datasets with findings under [`leakage:split`](../problems/leakage/split.md) (12):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L016](MIMIC-IV-L016.md) MIMIC-IV overlaps MIMIC-III for 2008-2012 and patient identifiers cannot be linked between them; [MIMIC-IV-I004](MIMIC-IV-I004.md) A held-out set of patients was removed in v2.1 and is kept internally as a test set; [MIMIC-IV-L017](MIMIC-IV-L017.md) The ETL splits by subject (80/10/10); a subject_id is a merged medical record number
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-L001](MIMIC-III-L001.md) Full MIMIC-III and MIMIC-IV contain the same 2008-2012 admissions under different IDs and date shifts, and cannot be linked; [MIMIC-III-L012](MIMIC-III-L012.md) Subject-level splits are safe inside one build, but subject_id values are not comparable across MIMIC-III and MIMIC-IV; [MIMIC-III-L013](MIMIC-III-L013.md) A user reports re-identifying MIMIC-III admissions inside MIMIC-IV from diagnoses and preserved clock times
@@ -67,8 +69,9 @@ Other datasets with findings under [`leakage:split`](../problems/leakage/split.m
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L007](INSPECT-L007.md) Official splits are per patient and exclude RSPECT/RadFusion overlap; INSPECT-OMOP uses random splits
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-L001](MedAlign-L001.md) MedAlign is a test-only benchmark: no training split, and the README says not to train or fine-tune on it; [MedAlign-L004](MedAlign-L004.md) Same STARR-OMOP source as EHRSHOT and INSPECT and as Stanford-pretrained models; overlap is undocumented
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L008](OMOP-L008.md) Random splits by default; no split in meds_etl output
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-L007](MEDS-DEV-L007.md) Splits are per subject, so they protect against leakage only when a subject is a person; [MEDS-DEV-E003](MEDS-DEV-E003.md) MEDS-Extract's default split is a random 80/10/10 draw of subject IDs with seed 1
 - *This dataset*: [eICU-L002](eICU-L002.md)
 
 ## Record
 
-Node `finding:eICU-I005` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/eICU-I005/`. Source of truth: `data/findings/eICU.yaml`. JSON: [`api/datasets/eICU.json`](../api/datasets/eICU.json).
+Node `finding:eICU-I005` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/eICU-I005/`. Source of truth: `data/findings/eICU.yaml`. JSON: [`api/datasets/eICU.json`](../api/datasets/eICU.json).

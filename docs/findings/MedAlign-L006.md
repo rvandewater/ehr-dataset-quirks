@@ -29,7 +29,7 @@ Notes are scrubbed and identifiers replaced by plausible surrogates (hiding in p
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) (9):
+Other datasets with findings under [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) (10):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L013](MIMIC-IV-L013.md) The ICD-9 to ICD-10 switch (October 2015) makes the code edition a proxy for calendar period
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-T003](MIMIC-III-T003.md) Patients older than 89 have their date of birth set 300 years before their first admission; [MIMIC-III-L013](MIMIC-III-L013.md) A user reports re-identifying MIMIC-III admissions inside MIMIC-IV from diagnoses and preserved clock times
@@ -38,11 +38,12 @@ Other datasets with findings under [`leakage:deid-artefact`](../problems/leakage
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-T002](INSPIRE-T002.md) The ETL anchors every patient's time zero at 2016-01-01, so all first admissions share one timestamp
 - [MOVER](../datasets/MOVER.md): [MOVER-T007](MOVER-T007.md) 3,839 line/drain removal times in 2057-2058 are a placeholder; the ETL nulls every time after the release date
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-T001](MC-MED-T001.md) All dates are shifted per patient into 2150-2350; only the quarter of the first visit is preserved; [MC-MED-T002](MC-MED-T002.md) Age is perturbed by -2..+2 years independently at every visit and clipped to 18-90; there is no birth date; [MC-MED-T007](MC-MED-T007.md) PMH entries without a date sit at the placeholder 2150-01-01 in ETL 0.3.0/0.4.0 (moved to first ED arrival on main)
+- [Zigong](../datasets/Zigong.md): [Zigong-T001](Zigong-T001.md) All times are hour offsets from hospital admission; the ETL puts every admission at 1970-01-01 00:00; [Zigong-T005](Zigong-T005.md) Ages above 89 are random numbers from 90 to 120; age is whole years and MEDS_BIRTH is a pseudo date
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-L002](EHRSHOT-L002.md) Every patient's dates are shifted by one random offset into 2100-2200; real calendar time is not recoverable; [EHRSHOT-I004](EHRSHOT-I004.md) Person IDs are the source database's IDs; the same patients may appear in INSPECT and MedAlign
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L006](INSPECT-L006.md) Dates are shifted per patient (2100-2200 style); image, report and EHR are linked only through mapping files
 - *This dataset*: [MedAlign-L004](MedAlign-L004.md), [MedAlign-L005](MedAlign-L005.md)
 
-Other datasets with findings under [`coding:free-text`](../problems/coding/free-text.md) (13):
+Other datasets with findings under [`coding:free-text`](../problems/coding/free-text.md) (15):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-C005](MIMIC-IV-C005.md) HCPCS events are keyed on the short description, which for CPT codes is only the section name; [MIMIC-IV-C006](MIMIC-IV-C006.md) Medication codes are free-text drug names plus NDC; eMAR codes include non-administration events such as 'Not Given'; [MIMIC-IV-C004](MIMIC-IV-C004.md) drg_type HCFA means MS-DRG; the yearly grouper version is not released and titles vary in spelling
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-C007](MIMIC-III-C007.md) The admitting diagnosis is uncontrolled free text; the ETL attaches it to the admission event; [MIMIC-III-M013](MIMIC-III-M013.md) Prescriptions are free-text drug names from order entry; the drug string is the MEDS code
@@ -55,9 +56,11 @@ Other datasets with findings under [`coding:free-text`](../problems/coding/free-
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-C006](MC-MED-C006.md) Chief complaints are free text (752 distinct values), up to 8 per visit, split into fixed slots by the ETL; [MC-MED-C007](MC-MED-C007.md) Radiology impressions and diagnosis names are stored as text_value; impressions were de-identified automatically
 - [CDSL](../datasets/CDSL.md): [CDSL-C004](CDSL-C004.md) Medications are ATC5 plus ATC7 codes with Spanish names; a course, not an administration; [CDSL-M004](CDSL-M004.md) No mean arterial pressure, respiratory rate, GCS, weight or height; SpO2 has an unextracted Spanish free-text observation; [CDSL-C005](CDSL-C005.md) Spanish text and Latin-1 files: three tables are not UTF-8
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-C004](ALOTT-C004.md) Medication codes are free-text drug names with the dose unit (and MAR action) in the code; [ALOTT-M004](ALOTT-M004.md) Result values are free text: numeric where it parses, with Epic's 9999999 sentinel for non-numeric results
+- [PIC](../datasets/PICdb.md): [PICdb-C003](PICdb-C003.md) Bilingual data: codes are built from English translations, Chinese originals kept as metadata
+- [Zigong](../datasets/Zigong.md): [Zigong-C002](Zigong-C002.md) Labs and drugs use local names; the same analyte appears under several panel categories; [Zigong-C003](Zigong-C003.md) Text content is partly translated, partly Chinese: nursing notes, GCS labels, tube statuses, SF-36 answers
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M002](EHRSHOT-M002.md) Free-text values are removed; only the 100 most frequent categorical strings are kept
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C007](OMOP-C007.md) Care site only as free text on the visit event
 
 ## Record
 
-Node `finding:MedAlign-L006` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/MedAlign-L006/`. Source of truth: `data/findings/MedAlign.yaml`. JSON: [`api/datasets/MedAlign.json`](../api/datasets/MedAlign.json).
+Node `finding:MedAlign-L006` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MedAlign-L006/`. Source of truth: `data/findings/MedAlign.yaml`. JSON: [`api/datasets/MedAlign.json`](../api/datasets/MedAlign.json).

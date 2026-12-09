@@ -1,7 +1,7 @@
 {
  "generated_from": "data/",
  "last_checked": "2026-12-09",
- "site": "https://example.org/ehr-dataset-quirks/",
+ "site": "https://rvandewater.github.io/ehr-dataset-quirks/",
  "datasets": [
   {
    "id": "MIMIC-IV",
@@ -17,7 +17,7 @@
    ],
    "n_findings": 72,
    "n_high": 8,
-   "iri": "https://example.org/ehr-dataset-quirks/datasets/MIMIC-IV/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/datasets/MIMIC-IV/",
    "page": "datasets/MIMIC-IV/",
    "json": "api/datasets/MIMIC-IV.json"
   },
@@ -35,7 +35,7 @@
    ],
    "n_findings": 71,
    "n_high": 13,
-   "iri": "https://example.org/ehr-dataset-quirks/datasets/MIMIC-III/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/datasets/MIMIC-III/",
    "page": "datasets/MIMIC-III/",
    "json": "api/datasets/MIMIC-III.json"
   },
@@ -53,7 +53,7 @@
    ],
    "n_findings": 83,
    "n_high": 18,
-   "iri": "https://example.org/ehr-dataset-quirks/datasets/eICU/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/datasets/eICU/",
    "page": "datasets/eICU/",
    "json": "api/datasets/eICU.json"
   },
@@ -71,7 +71,7 @@
    ],
    "n_findings": 75,
    "n_high": 16,
-   "iri": "https://example.org/ehr-dataset-quirks/datasets/AUMCdb/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/datasets/AUMCdb/",
    "page": "datasets/AUMCdb/",
    "json": "api/datasets/AUMCdb.json"
   },
@@ -89,7 +89,7 @@
    ],
    "n_findings": 69,
    "n_high": 9,
-   "iri": "https://example.org/ehr-dataset-quirks/datasets/HiRID/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/datasets/HiRID/",
    "page": "datasets/HiRID/",
    "json": "api/datasets/HiRID.json"
   },
@@ -107,7 +107,7 @@
    ],
    "n_findings": 67,
    "n_high": 8,
-   "iri": "https://example.org/ehr-dataset-quirks/datasets/SICdb/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/datasets/SICdb/",
    "page": "datasets/SICdb/",
    "json": "api/datasets/SICdb.json"
   },
@@ -125,7 +125,7 @@
    ],
    "n_findings": 52,
    "n_high": 11,
-   "iri": "https://example.org/ehr-dataset-quirks/datasets/NWICU/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/datasets/NWICU/",
    "page": "datasets/NWICU/",
    "json": "api/datasets/NWICU.json"
   },
@@ -143,7 +143,7 @@
    ],
    "n_findings": 48,
    "n_high": 12,
-   "iri": "https://example.org/ehr-dataset-quirks/datasets/INSPIRE/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/datasets/INSPIRE/",
    "page": "datasets/INSPIRE/",
    "json": "api/datasets/INSPIRE.json"
   },
@@ -161,7 +161,7 @@
    ],
    "n_findings": 52,
    "n_high": 7,
-   "iri": "https://example.org/ehr-dataset-quirks/datasets/MOVER/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/datasets/MOVER/",
    "page": "datasets/MOVER/",
    "json": "api/datasets/MOVER.json"
   },
@@ -179,7 +179,7 @@
    ],
    "n_findings": 50,
    "n_high": 8,
-   "iri": "https://example.org/ehr-dataset-quirks/datasets/MC-MED/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/datasets/MC-MED/",
    "page": "datasets/MC-MED/",
    "json": "api/datasets/MC-MED.json"
   },
@@ -197,7 +197,7 @@
    ],
    "n_findings": 43,
    "n_high": 12,
-   "iri": "https://example.org/ehr-dataset-quirks/datasets/CDSL/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/datasets/CDSL/",
    "page": "datasets/CDSL/",
    "json": "api/datasets/CDSL.json"
   },
@@ -215,7 +215,7 @@
    ],
    "n_findings": 37,
    "n_high": 9,
-   "iri": "https://example.org/ehr-dataset-quirks/datasets/ALOTT/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/datasets/ALOTT/",
    "page": "datasets/ALOTT/",
    "json": "api/datasets/ALOTT.json"
   },
@@ -231,9 +231,9 @@
    "meds_dev_entries": [
     "PICdb"
    ],
-   "n_findings": 0,
-   "n_high": 0,
-   "iri": "https://example.org/ehr-dataset-quirks/datasets/PICdb/",
+   "n_findings": 45,
+   "n_high": 9,
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/datasets/PICdb/",
    "page": "datasets/PICdb/",
    "json": "api/datasets/PICdb.json"
   },
@@ -249,9 +249,9 @@
    "meds_dev_entries": [
     "Zigong"
    ],
-   "n_findings": 0,
-   "n_high": 0,
-   "iri": "https://example.org/ehr-dataset-quirks/datasets/Zigong/",
+   "n_findings": 44,
+   "n_high": 13,
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/datasets/Zigong/",
    "page": "datasets/Zigong/",
    "json": "api/datasets/Zigong.json"
   },
@@ -270,7 +270,7 @@
    ],
    "n_findings": 44,
    "n_high": 8,
-   "iri": "https://example.org/ehr-dataset-quirks/datasets/EHRSHOT/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/datasets/EHRSHOT/",
    "page": "datasets/EHRSHOT/",
    "json": "api/datasets/EHRSHOT.json"
   },
@@ -289,7 +289,7 @@
    ],
    "n_findings": 28,
    "n_high": 7,
-   "iri": "https://example.org/ehr-dataset-quirks/datasets/INSPECT/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/datasets/INSPECT/",
    "page": "datasets/INSPECT/",
    "json": "api/datasets/INSPECT.json"
   },
@@ -299,13 +299,13 @@
    "name": "MedAlign (Stanford; OMOP-format EHRs of 275 patients)",
    "group": "longitudinal",
    "host": "Redivis (Stanford)",
-   "latest_version": "to-be-verified",
-   "etl_repo": "no dedicated ETL; OMOP route (meds_etl_omop / OMOP_MEDS) — MEDS route to be confirmed in research",
+   "latest_version": "v1.3",
+   "etl_repo": "no dedicated ETL; OMOP route (meds_etl_omop / OMOP_MEDS)",
    "etl_latest_release": null,
    "meds_dev_entries": [],
    "n_findings": 20,
    "n_high": 3,
-   "iri": "https://example.org/ehr-dataset-quirks/datasets/MedAlign/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/datasets/MedAlign/",
    "page": "datasets/MedAlign/",
    "json": "api/datasets/MedAlign.json"
   },
@@ -321,9 +321,9 @@
    "meds_dev_entries": [
     "Synthetic-SNUH"
    ],
-   "n_findings": 0,
-   "n_high": 0,
-   "iri": "https://example.org/ehr-dataset-quirks/datasets/Synthetic-SNUH/",
+   "n_findings": 23,
+   "n_high": 7,
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/datasets/Synthetic-SNUH/",
    "page": "datasets/Synthetic-SNUH/",
    "json": "api/datasets/Synthetic-SNUH.json"
   },
@@ -333,13 +333,13 @@
    "name": "Synthetic K-MIMIC (SYN-ICU)",
    "group": "synthetic",
    "host": "KHDP (Korean Health Data Platform)",
-   "latest_version": "to-be-verified",
+   "latest_version": "2.0.0",
    "etl_repo": "rvandewater/K_MIMIC_MEDS (no release yet); ji-ch01/K-MIMIC-MEDS (earlier ETL)",
    "etl_latest_release": null,
    "meds_dev_entries": [],
-   "n_findings": 0,
-   "n_high": 0,
-   "iri": "https://example.org/ehr-dataset-quirks/datasets/K-MIMIC/",
+   "n_findings": 25,
+   "n_high": 8,
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/datasets/K-MIMIC/",
    "page": "datasets/K-MIMIC/",
    "json": "api/datasets/K-MIMIC.json"
   },
@@ -355,7 +355,7 @@
    "meds_dev_entries": [],
    "n_findings": 36,
    "n_high": 8,
-   "iri": "https://example.org/ehr-dataset-quirks/datasets/OMOP/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/datasets/OMOP/",
    "page": "datasets/OMOP/",
    "json": "api/datasets/OMOP.json"
   },
@@ -369,9 +369,9 @@
    "etl_repo": "n/a",
    "etl_latest_release": null,
    "meds_dev_entries": [],
-   "n_findings": 0,
-   "n_high": 0,
-   "iri": "https://example.org/ehr-dataset-quirks/datasets/MEDS-DEV/",
+   "n_findings": 52,
+   "n_high": 17,
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/datasets/MEDS-DEV/",
    "page": "datasets/MEDS-DEV/",
    "json": "api/datasets/MEDS-DEV.json"
   }

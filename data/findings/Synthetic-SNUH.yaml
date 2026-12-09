@@ -1,0 +1,381 @@
+# Findings of one dataset. Schema: schema/finding.schema.json. Evidence records: data/evidence/. See AGENTS.md.
+dataset: Synthetic-SNUH
+findings:
+- id: Synthetic-SNUH-I001
+  title: >-
+    Synthetic-SNUH v4 (4.0.0, 2026-10-23) is an open synthetic OMOP CDM 5.4 / FHIR dataset on KHDP
+  statement: >-
+    The dataset is hosted on the Korean Health Data Platform (KHDP), version 4.0.0, published 2026-10-23, DOI 10.23421/2026.03183,
+    author Hyung-Chul Lee, data source SNUH. It holds 10,000 virtual patients modelled on Seoul National University
+    Hospital, 2021-2025, as OMOP CDM v5.4 tables (CSV and Parquet with the same rows) and HL7 FHIR R4 resources.
+    MEDS-DEV builds from the OMOP Parquet tables.
+  scope: dataset
+  dataset_version: 4.0.0
+  tags: ['identity:version-change']
+  severity: info
+  supported_by: [EV-1585, EV-1586]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: Synthetic-SNUH-I002
+  title: Open access under CC BY-NC 4.0; files must be downloaded by hand
+  statement: >-
+    Anyone can access the files under CC BY-NC 4.0 (non-commercial); OMOP vocabulary concepts keep their own licences.
+    There is no credentialing or DUA. The MEDS-DEV build does not download: the user fetches the Parquet zip from
+    KHDP and passes the directory (do_download=false).
+  scope: dataset
+  dataset_version: 4.0.0
+  tags: ['identity:access']
+  severity: low
+  supported_by: [EV-1585, EV-1586]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: Synthetic-SNUH-Q001
+  title: >-
+    Records are sampled from aggregate statistics and clinical rules, not derived from individual patients
+  statement: >-
+    Only anonymised aggregate statistics were extracted from the hospital OMOP CDM: patient counts per code, quantiles
+    and co-occurrence frequencies. Virtual records were then sampled outside the hospital from those statistics
+    and public clinical rules. No patient-level trajectory was modelled, so longitudinal structure, higher-order
+    dependencies between events and realistic timing are not guaranteed. The authors say to use the data to build
+    and test pipelines, 'not to estimate clinical effects or prevalence'.
+  scope: dataset
+  dataset_version: 4.0.0
+  tags: ['quality:synthetic-fidelity']
+  severity: high
+  affects_tasks: [abnormal_lab, new_diagnosis, length_of_stay/hospital]
+  mitigation: Treat results as pipeline tests; do not compare model performance with real datasets.
+  supported_by: [EV-1585]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: Synthetic-SNUH-Q002
+  title: Rare codes and rare patient profiles are removed by design
+  statement: >-
+    Every statistics cell under 10 patients was suppressed before generation, and a candidate record was discarded
+    if its patient or visit profile matched a real equivalence class of fewer than 10 patients or its attribution
+    probability was too high. Rare diagnoses, rare combinations and outliers are therefore absent: the concept table
+    has only 5,192 concepts, and MEDS-DEV found 46 tasks whose diagnosis matches no condition in the export.
+  scope: dataset
+  dataset_version: 4.0.0
+  tables: [concept, condition_occurrence]
+  tags: ['quality:synthetic-fidelity', 'missing:concept-absent']
+  severity: high
+  affects_tasks: [new_diagnosis, disease_progression]
+  supported_by: [EV-1585, EV-1587]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: Synthetic-SNUH-Q003
+  title: Drug route and dose were sampled independently for each drug
+  statement: >-
+    The usage notes state that drug route and dose were sampled independently for each drug, so dose, route and
+    clinical context are not jointly realistic. Dose-based features or dosing tasks are meaningless.
+  scope: dataset
+  dataset_version: 4.0.0
+  tables: [drug_exposure]
+  tags: ['quality:synthetic-fidelity']
+  severity: medium
+  supported_by: [EV-1585]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: Synthetic-SNUH-T001
+  title: 'The export has dates only: every *_datetime column is empty'
+  statement: >-
+    Every *_date column is filled and every *_datetime column is empty. OMOP_MEDS 0.7.0 therefore puts visit starts
+    at 00:00 of their date and every other event (measurements, conditions, drugs, procedures, visit ends, deaths)
+    at 23:59:59, the latest time it can have happened. There is no within-day order: all events of a day tie at
+    23:59:59, after the admission of that day.
+  scope: dataset
+  dataset_version: 4.0.0
+  etl_version: OMOP_MEDS v0.7.0 (docs read at commit 5115be6; pinned by MEDS-DEV ec07466)
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tags: ['time:date-only', 'time:placeholder-timestamps', 'time:ties-ordering']
+  severity: high
+  affects_tasks: [length_of_stay/hospital, abnormal_lab, mortality/in_hospital]
+  supported_by: [EV-1588, EV-1589]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: Synthetic-SNUH-T002
+  title: >-
+    Identical same-day events collapse: events of the same code and value on one date are kept once
+  statement: >-
+    With date-only times, two events with the same code and value on the same day become identical MEDS rows and
+    are de-duplicated. Repeated same-day measurements with equal values, or repeated drug records, are undercounted
+    relative to the OMOP tables.
+  scope: etl
+  dataset_version: 4.0.0
+  etl_version: OMOP_MEDS v0.7.0 (docs read at commit 5115be6; pinned by MEDS-DEV ec07466)
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tags: ['time:date-only', 'missing:etl-dropped']
+  severity: low
+  supported_by: [EV-1590, EV-1588]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: Synthetic-SNUH-L001
+  title: >-
+    Death and discharge share a timestamp, so in-hospital mortality labels depend on tie-breaking
+  statement: >-
+    Both deaths and visit ends have only a date and land at 23:59:59. MEDS-DEV found that 43 of the 48 deaths are
+    at a discharge's time, so whether a death counts as before or after discharge is arbitrary. For this reason
+    mortality/in_hospital/first_24h, first_48h and mortality/next_24h/first_24h are not listed although they have
+    enough labels.
+  scope: meds-dev
+  dataset_version: 4.0.0
+  etl_version: OMOP_MEDS v0.7.0 (docs read at commit 5115be6; pinned by MEDS-DEV ec07466)
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tables: [death, visit_occurrence]
+  tags: ['leakage:death-source', 'time:ties-ordering', 'meds-dev:task-support']
+  severity: high
+  affects_tasks: [mortality/in_hospital/first_24h, mortality/in_hospital/first_48h, mortality/next_24h/first_24h]
+  supported_by: [EV-1591, EV-1539]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: Synthetic-SNUH-L002
+  title: Only 48 of 10,000 virtual patients have a death record
+  statement: >-
+    The death table has 48 rows. Death is far too rare for mortality tasks (post-discharge 32-day mortality and
+    the CTPA mortality tasks fall below the cut-off), and nothing documents whether the synthetic generator prevents
+    events after death or how death relates to the observation period.
+  scope: dataset
+  dataset_version: 4.0.0
+  tables: [death]
+  tags: ['leakage:death-source', 'missing:death-followup', 'quality:synthetic-fidelity']
+  severity: medium
+  affects_tasks: [mortality/post_discharge/32d, mortality/in_hospital]
+  supported_by: [EV-1585, EV-1592]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: Synthetic-SNUH-T003
+  title: Nearly every inpatient lab falls on the admission day
+  statement: >-
+    MEDS-DEV observed that Synthetic-SNUH places nearly every inpatient lab on the admission day. Tasks that label
+    a lab after the first 24 hours of a stay (the first_24h and until_discharge_after_24h abnormal-lab families)
+    find almost no outcomes. Within-stay temporal structure is not realistic.
+  scope: dataset
+  dataset_version: 4.0.0
+  etl_version: OMOP_MEDS v0.7.0 (docs read at commit 5115be6; pinned by MEDS-DEV ec07466)
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tables: [measurement]
+  tags: ['quality:synthetic-fidelity', 'time:resolution']
+  severity: high
+  affects_tasks: [abnormal_lab]
+  supported_by: [EV-1593]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: Synthetic-SNUH-T004
+  title: Birth is built from year, month and day of birth at 00:00; all data lie in 2021-2025
+  statement: >-
+    MEDS_BIRTH comes from year_of_birth, month_of_birth and day_of_birth (00:00), since birth_datetime is empty.
+    The records cover 2021-2025 with one observation period per person (10,000 rows). Dates are synthetic, so there
+    is no date shift and no real calendar meaning.
+  scope: etl
+  dataset_version: 4.0.0
+  etl_version: OMOP_MEDS v0.7.0 (docs read at commit 5115be6; pinned by MEDS-DEV ec07466)
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tables: [person, observation_period]
+  tags: ['time:date-only']
+  severity: info
+  supported_by: [EV-1594, EV-1595, EV-1585]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: Synthetic-SNUH-M001
+  title: >-
+    No vital signs, notes, allergies, immunisations, imaging or pathology; several OMOP tables are empty
+  statement: >-
+    The usage notes list what is absent: clinical notes, vital signs, allergies, immunisations, imaging and pathology.
+    The tables care_site, device_exposure, location, note, provider and specimen have 0 rows. Blood pressure (MAP)
+    and SpO2 predicates cannot be defined.
+  scope: dataset
+  dataset_version: 4.0.0
+  tables: [note, care_site, device_exposure, specimen, provider, location]
+  tags: ['missing:modality', 'missing:table']
+  severity: high
+  affects_tasks: [abnormal_lab/vital/hypotension/first_24h]
+  supported_by: [EV-1585, EV-1596]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: Synthetic-SNUH-M002
+  title: No visit_detail rows and no care sites, so ICU stays cannot be identified
+  statement: >-
+    The export has no visit_detail table rows and care_site is empty. Visits are only typed as inpatient, emergency
+    or outpatient. MEDS-DEV leaves icu_admission and icu_discharge undefined, which rules out 26 ICU or blood-pressure
+    tasks.
+  scope: dataset
+  dataset_version: 4.0.0
+  tables: [visit_occurrence, care_site]
+  tags: ['missing:concept-absent', 'structure:stay-definition']
+  severity: high
+  affects_tasks: [mortality/in_icu, length_of_stay/icu, icu_transfer, readmission/icu]
+  supported_by: [EV-1597, EV-1585]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: Synthetic-SNUH-M003
+  title: Measurement units are not recorded
+  statement: >-
+    unit_concept_id is empty, so MEDS codes carry no unit. MEDS-DEV chose one serum/plasma/blood LOINC code per
+    analyte and checked that each code's median is consistent with the unit of the task threshold (e.g. creatinine
+    median 0.84, so mg/dL; hemoglobin 13.3, g/dL). Values are in conventional US-style units by inference only.
+  scope: dataset
+  dataset_version: 4.0.0
+  etl_version: OMOP_MEDS v0.7.0 (docs read at commit 5115be6; pinned by MEDS-DEV ec07466)
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tables: [measurement]
+  tags: ['missing:units']
+  severity: medium
+  affects_tasks: [abnormal_lab]
+  supported_by: [EV-1598, EV-1599]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: Synthetic-SNUH-M004
+  title: 'No concept_relationship table: codes have descriptions but no parent codes'
+  statement: >-
+    The export ships only the concepts it uses and no concept_relationship table. OMOP_MEDS warns and continues,
+    so metadata/codes.parquet describes each code but gives no 'Maps to' or hierarchy parents. Predicates cannot
+    rely on ancestor expansion and must list concept codes explicitly.
+  scope: dataset
+  dataset_version: 4.0.0
+  etl_version: OMOP_MEDS v0.7.0 (docs read at commit 5115be6; pinned by MEDS-DEV ec07466)
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tables: [concept, concept_relationship]
+  tags: ['missing:table', 'coding:standard-vocab']
+  severity: medium
+  supported_by: [EV-1600, EV-1601]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: Synthetic-SNUH-C001
+  title: Diagnoses are standard SNOMED concepts, each derived from exactly one KCD-7 source code
+  statement: >-
+    Conditions are coded as SNOMED standard concepts (MEDS code SNOMED//<code>//start). Source codes are KCD-7,
+    the Korean modification of ICD-10; the landing page says KCD was assigned through the public KCD7 mapping, and
+    MEDS-DEV found that every SNOMED concept in the export comes from exactly one KCD-7 code. MEDS-DEV diagnosis
+    predicates list the SNOMED concepts whose KCD-7 code matches the ICD-10-CM predicate of MIMIC-IV (or NWICU /
+    INSPECT-OMOP), which assumes KCD-7 and ICD-10-CM roots are equivalent.
+  scope: meds-dev
+  dataset_version: 4.0.0
+  etl_version: OMOP_MEDS v0.7.0 (docs read at commit 5115be6; pinned by MEDS-DEV ec07466)
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tables: [condition_occurrence]
+  tags: ['coding:icd-version-mix', 'coding:standard-vocab', 'meds-dev:predicates']
+  severity: medium
+  affects_tasks: [new_diagnosis]
+  supported_by: [EV-1585, EV-1602]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: Synthetic-SNUH-C002
+  title: >-
+    Codes are <vocabulary>//<concept code> with //start and //end suffixes; conditions have only //start
+  statement: >-
+    OMOP_MEDS writes the standard concept as <vocabulary>//<concept code>, e.g. LOINC//2160-0. Visits and drug exposures
+    get //start and //end (Visit//IP//start, Visit//IP//end, Visit//ER, Visit//OP), conditions only //start. Hospital
+    admission and discharge are Visit//IP//start and Visit//IP//end; emergency visits are separate visits, not part
+    of the inpatient stay.
+  scope: etl
+  dataset_version: 4.0.0
+  etl_version: OMOP_MEDS v0.7.0 (docs read at commit 5115be6; pinned by MEDS-DEV ec07466)
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tags: ['coding:value-conventions', 'structure:stay-definition']
+  severity: low
+  supported_by: [EV-1603, EV-1604]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: Synthetic-SNUH-E001
+  title: 'Date-only OMOP exports lost every event before OMOP_MEDS PR #43; MEDS-DEV requires 0.7.0'
+  statement: >-
+    Before PR #43 (merged 2026-11-24) OMOP_MEDS timed events only by *_datetime, so on this export every event was
+    dropped except births and static codes, including all 48 deaths. The fix places such events at the end of their
+    date and is contained in release v0.6.0 (the merge commit precedes that tag). Release 0.7.0 additionally moves
+    visit starts to 00:00. MEDS-DEV pins OMOP_MEDS==0.7.0, which is also the latest release; older OMOP_MEDS versions
+    give an almost empty or differently timed dataset.
+  scope: etl
+  dataset_version: 4.0.0
+  etl_version: OMOP_MEDS v0.7.0 (docs read at commit 5115be6; pinned by MEDS-DEV ec07466)
+  observed_in: [OMOP_MEDS@v0.7.0]
+  mitigated_by: [OMOP_MEDS@v0.6.0]
+  tags: ['etl:version-drift', 'etl:known-bug', 'time:date-only']
+  severity: medium
+  supported_by: [EV-1601, EV-1605, EV-1606, EV-1607, EV-1608]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: Synthetic-SNUH-S001
+  title: MEDS-DEV lists Synthetic-SNUH for 36 tasks out of 189 definable ones
+  statement: >-
+    Of 261 MEDS-DEV tasks, 189 are definable and 36 list the dataset: 12 next-result abnormal-lab tasks, 3 hospital
+    length-of-stay tasks and 21 new-diagnosis-after-discharge tasks. A task is listed when its ACES 0.8.2 extraction
+    has at least 10 positive and 10 negative samples and its label does not depend on ordering a death against a
+    same-day discharge. The README table gives samples and positives per listed task.
+  scope: meds-dev
+  dataset_version: 4.0.0
+  etl_version: OMOP_MEDS v0.7.0 (docs read at commit 5115be6; pinned by MEDS-DEV ec07466)
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tags: ['meds-dev:task-support']
+  severity: info
+  supported_by: [EV-1609, EV-0608, EV-1539]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: Synthetic-SNUH-S002
+  title: Many listed tasks have only 10 to 50 positive samples in total
+  statement: >-
+    Several listed tasks sit just above the cut-off: hypoglycemia severe has 10 positives of 12,807 samples, COPD
+    and cirrhosis new-diagnosis 10 each, hyponatremia severe 11. The cut-off here is on the whole extraction, not
+    per split as in the rule applied to other datasets (PR #419), so a held-out split may contain a handful of positives
+    and metrics are very noisy.
+  scope: meds-dev
+  dataset_version: 4.0.0
+  etl_version: OMOP_MEDS v0.7.0 (docs read at commit 5115be6; pinned by MEDS-DEV ec07466)
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tags: ['meds-dev:task-support']
+  severity: medium
+  affects_tasks: [abnormal_lab/blood_chemistry/hypoglycemia/next_result_severe, new_diagnosis/after_discharge_30d_blackout]
+  supported_by: [EV-1610, EV-1539]
+  verification: inferred
+  date_checked: '2026-12-09'
+- id: Synthetic-SNUH-S003
+  title: >-
+    150 definable tasks fall below the cut-off, including all readmission and disease-progression tasks
+  statement: >-
+    All 51 definable disease-progression tasks, 69 new-diagnosis tasks (including the FoMoH tasks, at most 5 positives),
+    the 9 readmission tasks and 13 abnormal-lab tasks have fewer than 10 positives. There are 2,211 inpatient stays
+    of 2,007 subjects (median length 4 days), so repeated admissions and long-term progression are rare in the synthetic
+    records.
+  scope: meds-dev
+  dataset_version: 4.0.0
+  etl_version: OMOP_MEDS v0.7.0 (docs read at commit 5115be6; pinned by MEDS-DEV ec07466)
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tags: ['meds-dev:task-support', 'quality:synthetic-fidelity']
+  severity: medium
+  affects_tasks: [readmission, disease_progression, new_diagnosis/after_discharge/fomoh]
+  supported_by: [EV-1611]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: Synthetic-SNUH-S004
+  title: >-
+    A stay ending on the admission day spans 00:00 to 23:59:59, and length of stay is counted in whole days
+  statement: >-
+    Because admissions are at 00:00 and discharges at 23:59:59 of their dates, a same-day stay (8.7% of inpatient
+    stays) lasts just under 24 hours and every length of stay is a whole number of days minus one second. Thresholds
+    such as 'shorter than 48 h after 24 h' therefore act on day counts, and prediction times of 'admission + 24
+    h' fall exactly at the start of the next day, after all events of the admission day.
+  scope: meds-dev
+  dataset_version: 4.0.0
+  etl_version: OMOP_MEDS v0.7.0 (docs read at commit 5115be6; pinned by MEDS-DEV ec07466)
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tags: ['time:date-only', 'time:resolution']
+  severity: medium
+  affects_tasks: [length_of_stay/hospital]
+  supported_by: [EV-1612, EV-1613]
+  verification: inferred
+  date_checked: '2026-12-09'
+- id: Synthetic-SNUH-S005
+  title: >-
+    The dataset is intended for software and agent testing; benchmark results on it carry no clinical meaning
+  statement: >-
+    The publisher states the data are intended for software and AI-agent development, not clinical inference, and
+    MEDS-DEV repeats this. It has no demo build in MEDS-DEV. Leaderboard numbers on Synthetic-SNUH show that a pipeline
+    runs on an OMOP/KCD-derived dataset; they should not be read as evidence of model quality.
+  scope: meds-dev
+  dataset_version: 4.0.0
+  etl_version: OMOP_MEDS v0.7.0 (docs read at commit 5115be6; pinned by MEDS-DEV ec07466)
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tags: ['quality:synthetic-fidelity', 'meds-dev:task-support']
+  severity: medium
+  supported_by: [EV-1585, EV-1586]
+  verification: verified
+  date_checked: '2026-12-09'

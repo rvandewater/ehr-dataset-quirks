@@ -1,0 +1,485 @@
+# Evidence records (sources that were opened). Schema: schema/evidence.schema.json. IDs are stable and global.
+dataset: Synthetic-SNUH
+evidence:
+- id: EV-1585
+  type: landing-page
+  url: https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0
+  title: >-
+    KHDP: Synthetic-SNUH v4: synthetic OMOP CDM and KR Core FHIR records for 10,000 virtual patients (version 4.0.0)
+  source: khdp.net
+  source_date: '2026-10-23'
+  accessed: '2026-12-09'
+  summary: >-
+    Published 2026.10.23; Version 4.0.0 2026.10.23; DOI https://doi.org/10.23421/2026.03183; Data Source SNUH; files
+    listed (CDM CSV, CDM Parquet, FHIR NDJSON, FHIR flat Parquet). 'Access Policy: Anyone can access the files,
+    as long as they conform to the terms of the specified license.' License CC-BY-NC-4.0; 'vocabulary concepts remain
+    subject to their own licences'. Methods: 'only anonymised aggregate statistics were extracted from the hospital
+    OMOP CDM (patient counts per code, quantiles and co-occurrence frequencies, every cell under 10 patients suppressed)
+    ... virtual records were sampled from those statistics and public clinical rules.' Usage Notes: 'not to estimate
+    clinical effects or prevalence'. 'every cell under 10 patients suppressed'; 'a candidate was discarded if its
+    patient or visit profile matched a real equivalence class of fewer than 10 patients or its correct attribution
+    probability exceeded the threshold'; concept: 5,192 rows. 'Drug route and dose were sampled independently for
+    each drug.' OMOP CDM tables (rows): death: 48; person: 10,000. modelled on SNUH, 2021-2025; observation_period:
+    10,000 rows. 'There are no clinical notes, vital signs, allergies, immunisations, imaging or pathology.' Row
+    counts: care_site 0, device_exposure 0, location 0, note 0, provider 0, specimen 0. care_site: 0; the table
+    list has no visit_detail. 'Diagnoses carry SNOMED CT and KCD codes; KCD was assigned through the public KCD7
+    mapping.' 'Intended for software and AI-agent development, not clinical inference.' procedure_occurrence: 73,044
+    rows. visit_occurrence 55,934 rows; observation_period 10,000; 2021-2025. OMOP table list. 'Patients are numbered
+    1-10,000'. modelled on SNUH, 2021-2025. observation_period: 10,000. No vital signs. No date shifting: the records
+    are synthetic and carry generated dates in 2021-2025. No real patients, hence no overlap with other datasets;
+    the release holds no real patient record.
+- id: EV-1586
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/dataset.yaml
+  title: MEDS-DEV datasets/Synthetic-SNUH/dataset.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    build_full: meds-extract-run spec=OMOP ... dataset_version=4.0.0 with omop_version=5.4. access_policy: public_unrestricted;
+    build command has do_download=false and input_dir="{raw_input_dir}". description: 'intended for building and
+    testing software and AI agents, not for clinical inference ... there is no demo build.'
+- id: EV-1587
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L94-L104
+  title: MEDS-DEV datasets/Synthetic-SNUH/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    '46 tasks need a diagnosis that no condition in the export matches' (list includes dementia, depression, schizophrenia,
+    end-stage renal disease).
+- id: EV-1588
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L127-L129
+  title: MEDS-DEV datasets/Synthetic-SNUH/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'No times. The export fills every *_date column and leaves every *_datetime column empty. Visits therefore start
+    at 00:00 of their date, and every other event, visit ends included, is at 23:59:59'. 'Events of the same code
+    and value on the same day are kept once.'
+- id: EV-1589
+  type: docs
+  url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md#L6-L24
+  title: OMOP_MEDS docs/reference/time-handling.md
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    Rules 3 and 4: unknown time becomes 23:59:59 of its date; visit, visit_detail and observation-period starts
+    become 00:00. Rules 3-6.
+- id: EV-1590
+  type: docs
+  url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md#L59-L63
+  title: OMOP_MEDS docs/reference/time-handling.md
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    Consequences: 'Events of the same code and value on the same date with unknown times become identical rows,
+    which MEDS keeps once.'
+- id: EV-1591
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L79-L81
+  title: MEDS-DEV datasets/Synthetic-SNUH/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'depend on whether a death comes before or after a discharge. Both have only a date, so both are at 23:59:59:
+    43 of the 48 deaths are at a discharge's time.' Deaths at discharge time. Reason the in-hospital mortality tasks
+    are not listed.
+- id: EV-1592
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L90
+  title: MEDS-DEV datasets/Synthetic-SNUH/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'mortality/post_discharge/32d and the 3 mortality tasks after a CTPA (31 CTPAs, no death after one)' have fewer
+    than 10 positives. post_discharge/32d below cut-off.
+- id: EV-1593
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L87-L89
+  title: MEDS-DEV datasets/Synthetic-SNUH/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'The 10 first_24h and until_discharge_after_24h tasks label a lab after the first 24 hours of a stay, and Synthetic-SNUH
+    places nearly every inpatient lab on the admission day.'
+- id: EV-1594
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L135
+  title: MEDS-DEV datasets/Synthetic-SNUH/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'Birth and death are MEDS_BIRTH (from year, month and day of birth) and MEDS_DEATH (48 subjects).' 48 subjects
+    with MEDS_DEATH. Birth from year, month and day of birth.
+- id: EV-1595
+  type: docs
+  url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md#L33-L36
+  title: OMOP_MEDS docs/reference/time-handling.md
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: 'MEDS_BIRTH unknown time: year-month-day of birth 00:00.'
+- id: EV-1596
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L24-L25
+  title: MEDS-DEV datasets/Synthetic-SNUH/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'Nor does it record vital signs, so map is undefined too.' Comment on undefined ICU predicates. map undefined.
+- id: EV-1597
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L96-L97
+  title: MEDS-DEV datasets/Synthetic-SNUH/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    '26 tasks need ICU stays or blood pressure. The export has no visit_detail rows and no care sites, so ICU stays
+    can't be identified'.
+- id: EV-1598
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L27-L32
+  title: MEDS-DEV datasets/Synthetic-SNUH/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'Units are not recorded (unit_concept_id is empty). Each code below is the serum, plasma or blood measurement
+    of its analyte, and its values match the task threshold's unit.'
+- id: EV-1599
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L110-L111
+  title: MEDS-DEV datasets/Synthetic-SNUH/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: '''Units are not recorded, but each code''s median matches the task threshold''s unit''.'
+- id: EV-1600
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L133-L134
+  title: MEDS-DEV datasets/Synthetic-SNUH/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'No vocabulary relationships. The export has no concept_relationship table, so metadata/codes.parquet describes
+    each code from its concept but gives it no parent codes.'
+- id: EV-1601
+  type: pr
+  url: https://github.com/rvandewater/OMOP_MEDS/pull/43
+  title: >-
+    OMOP_MEDS PR #43: Time events without a datetime at the end of their date; allow exports without concept_relationship
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-11-24'
+  accessed: '2026-12-09'
+  summary: >-
+    Missing concept_relationship: the ETL now warns and continues instead of raising FileNotFoundError. 'On a synthetic
+    OMOP 5.4 export of 10,000 subjects, that was 60,000 rows from 6 codes, with none of its 48 deaths.'
+- id: EV-1602
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L189-L197
+  title: MEDS-DEV datasets/Synthetic-SNUH/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: Diagnoses comment block explaining the SNOMED/KCD-7 construction. Diagnoses comment block.
+- id: EV-1603
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L130-L132
+  title: MEDS-DEV datasets/Synthetic-SNUH/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'Codes are <vocabulary>//<concept code> of the mapped (standard) concept ... with //start and //end for visits
+    (Visit//IP, Visit//ER, Visit//OP) and drug exposures, and //start for conditions.'
+- id: EV-1604
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L6-L14
+  title: MEDS-DEV datasets/Synthetic-SNUH/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    hospital_admission: Visit//IP//start; hospital_discharge: Visit//IP//end; ED_registration: Visit//ER//start.
+- id: EV-1605
+  type: pr
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/373
+  title: 'MEDS-DEV PR #373: Add the Synthetic-SNUH dataset and its predicates'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-11-13'
+  accessed: '2026-12-09'
+  summary: >-
+    requirements.txt OMOP_MEDS==0.7.0, 'which includes rvandewater/OMOP_MEDS#43. That PR is needed because the export
+    has dates but no times, and no concept_relationship table.'
+- id: EV-1606
+  type: docs
+  url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md#L26-L29
+  title: OMOP_MEDS docs/reference/time-handling.md
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: '''These rules are those of 0.7.0; see the 0.6.x rules''.'
+- id: EV-1607
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/requirements.txt
+  title: MEDS-DEV datasets/Synthetic-SNUH/requirements.txt
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: OMOP_MEDS==0.7.0
+- id: EV-1608
+  type: release-notes
+  url: https://github.com/rvandewater/OMOP_MEDS/releases
+  title: OMOP_MEDS releases (v0.7.0 published 2026-12-03)
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-03'
+  accessed: '2026-12-09'
+  summary: >-
+    v0.6.0 published 2026-11-25, v0.7.0 2026-12-03; GitHub compare shows the PR #43 merge commit b50e386 is an ancestor
+    of v0.6.0.
+- id: EV-1609
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L25-L75
+  title: MEDS-DEV datasets/Synthetic-SNUH/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'Synthetic-SNUH supports 36 tasks. Of the 261 MEDS-DEV tasks, 189 are definable on it.' Table of samples and
+    positives.
+- id: EV-1610
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L27-L75
+  title: MEDS-DEV datasets/Synthetic-SNUH/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    Task table: positives of 10 to 48 for many tasks; criterion stated on the extraction as a whole.
+- id: EV-1611
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L82-L109
+  title: MEDS-DEV datasets/Synthetic-SNUH/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    '150 tasks have fewer than 10 positive samples'; 'Hospital stays are the inpatient visits (Visit//IP): 2,211
+    stays of 2,007 subjects, with a median length of 4 days; 8.7% end on the admission day.' Stay counts; readmission
+    tasks below cut-off.
+- id: EV-1612
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L108-L129
+  title: MEDS-DEV datasets/Synthetic-SNUH/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: Visits start at 00:00, visit ends at 23:59:59; '8.7% end on the admission day'.
+- id: EV-1613
+  type: docs
+  url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md#L38-L39
+  title: OMOP_MEDS docs/reference/time-handling.md
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: 'Per-event table: visit start 00:00, visit end 23:59:59.'
+- id: EV-1614
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L6-L9
+  title: MEDS-DEV datasets/Synthetic-SNUH/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: 'hospital_admission: Visit//IP//start. hospital_discharge: Visit//IP//end.'
+- id: EV-1615
+  type: docs
+  url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md#L38
+  title: OMOP_MEDS docs/reference/time-handling.md
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-08'
+  summary: Visit start 00:00.
+- id: EV-1616
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L11-L14
+  title: MEDS-DEV datasets/Synthetic-SNUH/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: ED_registration and ED_discharge.
+- id: EV-1617
+  type: docs
+  url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md#L36
+  title: OMOP_MEDS docs/reference/time-handling.md
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-08'
+  summary: 'MEDS_DEATH unknown time: death_date 23:59:59.'
+- id: EV-1618
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L20-L22
+  title: MEDS-DEV datasets/Synthetic-SNUH/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: 'ct_pulmonary_angiography: SNOMED//16332841000119106. ct_pulmonary_angiography.'
+- id: EV-1619
+  type: docs
+  url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md#L19-L23
+  title: OMOP_MEDS docs/reference/time-handling.md
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-08'
+  summary: 'Condition start: date at 23:59:59; rule 6 billing_leak_guard.'
+- id: EV-1620
+  type: docs
+  url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md#L44
+  title: OMOP_MEDS docs/reference/time-handling.md
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-08'
+  summary: DISCHARGED_TO// timed as the visit end.
+- id: EV-1621
+  type: docs
+  url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md#L50-L51
+  title: OMOP_MEDS docs/reference/time-handling.md
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-08'
+  summary: Observation period end timing.
+- id: EV-1622
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L30-L37
+  title: MEDS-DEV datasets/Synthetic-SNUH/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: creatinine.
+- id: EV-1623
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L85-L107
+  title: MEDS-DEV datasets/Synthetic-SNUH/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: potassium and lab_hyperkalemia_*.
+- id: EV-1624
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L39-L46
+  title: MEDS-DEV datasets/Synthetic-SNUH/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: sodium.
+- id: EV-1625
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L85-L142
+  title: MEDS-DEV datasets/Synthetic-SNUH/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: glucose and lab_hypoglycemia_*.
+- id: EV-1626
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L58-L65
+  title: MEDS-DEV datasets/Synthetic-SNUH/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: hemoglobin.
+- id: EV-1627
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L76-L83
+  title: MEDS-DEV datasets/Synthetic-SNUH/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: platelets.
+- id: EV-1628
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L67-L74
+  title: MEDS-DEV datasets/Synthetic-SNUH/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: wbc.
+- id: EV-1629
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L48-L56
+  title: MEDS-DEV datasets/Synthetic-SNUH/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: bicarbonate.
+- id: EV-1630
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L25-L92
+  title: MEDS-DEV datasets/Synthetic-SNUH/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: Supported-task section and table.
+- id: EV-1631
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md
+  title: MEDS-DEV datasets/Synthetic-SNUH/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: null
+  accessed: '2026-12-08'
+  summary: No age capping is described; birth is given as synthetic year, month and day.

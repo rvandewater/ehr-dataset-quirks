@@ -638,9 +638,9 @@ Used by: supports [SICdb-E004](../findings/SICdb-E004.md) (ETL code names change
 
 *code* · Medical-Event-Data-Standard/MEDS-DEV, dated 2026-12-08 · accessed 2026-12-08 · <https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/icu_transfer/next_24h/first_24h.yaml#L11-L21>
 
-Comment format used for unlisting: 'Unlisted (fewer than 10 positives or negatives in a split, ACES 0.8.2): CDSL'. supported_datasets of icu_transfer/next_24h/first_24h still contains SICdb at ec07466.
+Comment format used for unlisting: 'Unlisted (fewer than 10 positives or negatives in a split, ACES 0.8.2): CDSL'. supported_datasets of icu_transfer/next_24h/first_24h still contains SICdb at ec07466. Example comment: '# Unlisted (fewer than 10 positives or negatives in a split, ACES 0.8.2): CDSL'.
 
-Used by: supports [SICdb-S004](../findings/SICdb-S004.md) (ICU-transfer tasks do not make sense on SICdb: dropped from in_hospital/first_24h, still listed for next_24h/first_24h); supports [SICdb-S003](../findings/SICdb-S003.md) (64 MEDS-DEV task files list SICdb, but the dataset README still names only the original eight)
+Used by: supports [SICdb-S004](../findings/SICdb-S004.md) (ICU-transfer tasks do not make sense on SICdb: dropped from in_hospital/first_24h, still listed for next_24h/first_24h); supports [SICdb-S003](../findings/SICdb-S003.md) (64 MEDS-DEV task files list SICdb, but the dataset README still names only the original eight); supports [MEDS-DEV-S001](../findings/MEDS-DEV-S001.md) (Listing rule: a dataset is unlisted from a task when any split has fewer than 10 positive or 10 negative labels)
 
 ### EV-0836 · MEDS-DEV SICdb predicates.yaml: diagnosis-group predicates { #EV-0836 }
 

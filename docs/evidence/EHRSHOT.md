@@ -142,9 +142,9 @@ Used by: supports [EHRSHOT-M001](../findings/EHRSHOT-M001.md) (No clinical text 
 
 *issue* · Medical-Event-Data-Standard/MEDS-DEV, dated 2026-11-28 · accessed 2026-12-09 · <https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/393>
 
-Why the CheXpert task cannot be an ACES task. Proposal. Why the INSPECT tasks are only approximate in ACES.
+Why the CheXpert task cannot be an ACES task. Proposal. Why the INSPECT tasks are only approximate in ACES. Open. 'The paper's censoring (unknown outcome when follow-up is shorter than the horizon) can't be expressed, because ACES window constraints only combine with AND'.
 
-Used by: supports [EHRSHOT-M001](../findings/EHRSHOT-M001.md) (No clinical text and no images; the 14 chest X-ray labels cannot be recomputed); supports [EHRSHOT-S005](../findings/EHRSHOT-S005.md) (The CheXpert task and the 'four categories' of the paper are not represented in MEDS-DEV); supports [INSPECT-L001](../findings/INSPECT-L001.md) (The CT study time, the benchmark's prediction time, is not in the EHR; only a date-only billing code CPT4/71275 is); supports [INSPECT-S002](../findings/INSPECT-S002.md) (INSPECT's own tasks are only approximated in MEDS-DEV; PE diagnosis has no task)
+Used by: supports [EHRSHOT-M001](../findings/EHRSHOT-M001.md) (No clinical text and no images; the 14 chest X-ray labels cannot be recomputed); supports [EHRSHOT-S005](../findings/EHRSHOT-S005.md) (The CheXpert task and the 'four categories' of the paper are not represented in MEDS-DEV); supports [INSPECT-L001](../findings/INSPECT-L001.md) (The CT study time, the benchmark's prediction time, is not in the EHR; only a date-only billing code CPT4/71275 is); supports [INSPECT-S002](../findings/INSPECT-S002.md) (INSPECT's own tasks are only approximated in MEDS-DEV; PE diagnosis has no task); supports [MEDS-DEV-S012](../findings/MEDS-DEV-S012.md) (Benchmark tasks with dataset-supplied labels or 'unknown' outcomes can only be approximated in ACES)
 
 ### EV-0857 · ehrshot-benchmark #26 (patients without labels) { #EV-0857 }
 

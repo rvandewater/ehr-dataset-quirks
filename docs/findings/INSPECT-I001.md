@@ -30,7 +30,7 @@ Images and impressions are on Stanford AIMI; the EHR is on Redivis (v1.0 2024-06
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`identity:access`](../problems/identity/access.md) (10):
+Other datasets with findings under [`identity:access`](../problems/identity/access.md) (15):
 
 - [HiRID](../datasets/HiRID.md): [HiRID-I003](HiRID-I003.md) Access needs PhysioNet credentialing, CITI training, a DUA and a per-project review by the contributors
 - [SICdb](../datasets/SICdb.md): [SICdb-I006](SICdb-I006.md) Access needs PhysioNet credentialing plus per-study approval by the SICdb contributors; two citations are requested
@@ -40,10 +40,15 @@ Other datasets with findings under [`identity:access`](../problems/identity/acce
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-I002](MC-MED-I002.md) Credentialed PhysioNet access with CITI training; no demo subset; also offered on Nightingale Open Science
 - [CDSL](../datasets/CDSL.md): [CDSL-I002](CDSL-I002.md) Contributor-review access: credentialing, CITI training, DUA and per-project approval by HM Hospitales
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-I002](ALOTT-I002.md) Restricted (not credentialed) PhysioNet access; no describing paper, no demo, and the promised data dictionary is not public
+- [PIC](../datasets/PICdb.md): [PICdb-I003](PICdb-I003.md) Credentialed PhysioNet access with CITI training; no demo subset
+- [Zigong](../datasets/Zigong.md): [Zigong-I003](Zigong-I003.md) Credentialed PhysioNet access; there is no open demo subset
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-I003](EHRSHOT-I003.md) Access needs a signed licence and CITI training; data may not be sent to non-HIPAA-compliant APIs
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-I002](MedAlign-I002.md) Access via Redivis with the MedAlign Data Set License 1.0 and CITI; no use with non-HIPAA-compliant APIs
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-I002](Synthetic-SNUH-I002.md) Open access under CC BY-NC 4.0; files must be downloaded by hand
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-I002](K-MIMIC-I002.md) The landing page says open CC BY 4.0 access; the ETL README and MEDS-DEV PR say approval is needed
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-S008](MEDS-DEV-S008.md) Demo-data testing covers 3 of 19 datasets and cannot validate rare tasks or thresholds
 
-Other datasets with findings under [`identity:version-change`](../problems/identity/version-change.md) (15):
+Other datasets with findings under [`identity:version-change`](../problems/identity/version-change.md) (20):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-I002](MIMIC-IV-I002.md) v3.0 (July 2024) added 2020-2022 stays and grew the cohort from 299,712 to 364,627 patients; [MIMIC-IV-I007](MIMIC-IV-I007.md) The open demo is 100 patients of v2.2; the pre-built MEDS demo on PhysioNet was made with ETL 0.0.6; [MIMIC-IV-I008](MIMIC-IV-I008.md) v3.0 shipped with unintentionally changed lab itemids; anything built on v3.0 has a different lab vocabulary; [MIMIC-IV-I003](MIMIC-IV-I003.md) The official documentation site still describes v2.2; its changelog stops there; and 4 more
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-I003](MIMIC-III-I003.md) v1.4 removed all observations more than one year from an admission, harmonized times to EST and added MetaVision text data; [MIMIC-III-I001](MIMIC-III-I001.md) MIMIC-III v1.4 (September 2016) is the final release; no newer version exists on PhysioNet; [MIMIC-III-I002](MIMIC-III-I002.md) The CareVue subset v1.4 (2022) is MIMIC-III restricted to CareVue ICU stays, minus every subject with a hospitalization in MIMIC-IV v2.0
@@ -57,11 +62,16 @@ Other datasets with findings under [`identity:version-change`](../problems/ident
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-I001](MC-MED-I001.md) Latest release is MC-MED 1.0.1 (PhysioNet, 2025-09-25); it re-generated some de-identified MRNs of 1.0.0
 - [CDSL](../datasets/CDSL.md): [CDSL-I001](CDSL-I001.md) One PhysioNet release (1.0.0, 2024-10-25); earlier 'Covid Data Save Lives' versions were distributed by HM Hospitales
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-I001](ALOTT-I001.md) ALOTT has a single release, 1.0.0 (PhysioNet, 2025-03-19)
+- [PIC](../datasets/PICdb.md): [PICdb-I001](PICdb-I001.md) Latest release is PIC v1.1.0 (2020-11-12); current tables sit under V1.1.0/, root-level files are superseded v1.0.0; [PICdb-I002](PICdb-I002.md) v1.1.0 added SURGERY_INFO, primary/other diagnosis categories and more intra-operative vital signs
+- [Zigong](../datasets/Zigong.md): [Zigong-I002](Zigong-I002.md) Version 1.1 differs from 1.0 by added body-temperature values in dtNursingChart; [Zigong-I001](Zigong-I001.md) The ETL converts the ICU infection database v1.1, not the Zigong heart-failure dataset
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-I001](EHRSHOT-I001.md) Three releases share a name but not their content: FEMR/CSV, MEDS, and full OMOP tables; [EHRSHOT-I002](EHRSHOT-I002.md) Seven Redivis versions (v1.0-v3.2) without public release notes; [EHRSHOT-C008](EHRSHOT-C008.md) Three lab codes used on the MEDS release are absent from the OMOP build; [EHRSHOT-Q002](EHRSHOT-Q002.md) Label counts differ between the paper, the website and the repository
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-I001](MedAlign-I001.md) Four Redivis versions (v1.0-v1.3) without public notes; the instruction file name still says v1_2; [MedAlign-Q001](MedAlign-Q001.md) Counts differ between paper and release: 276 vs 275 EHRs, 37,264 vs 46,252 notes, '3.6M events' vs about 0.5M rows
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-I001](Synthetic-SNUH-I001.md) Synthetic-SNUH v4 (4.0.0, 2026-10-23) is an open synthetic OMOP CDM 5.4 / FHIR dataset on KHDP
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-I001](K-MIMIC-I001.md) KHDP lists Synthetic K-MIMIC at version 2.0.0 (2025-11-25); the ETLs do not say which version they read; [K-MIMIC-I003](K-MIMIC-I003.md) The landing page describes 1,000 ICU stays and 9 tables; the ETLs read 15 workbooks with 1,328 subjects; [K-MIMIC-E003](K-MIMIC-E003.md) The two READMEs disagree on whether source identifiers are integers or UUID strings
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-I001](OMOP-I001.md) 'OMOP' is a schema, not a dataset: content, vocabularies and conventions are set by each source's ETL
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-I001](MEDS-DEV-I001.md) MEDS-DEV at commit ec07466: 252 task files, 19 dataset folders, ACES 0.8.2 and meds 0.4.1 pinned
 - *This dataset*: [INSPECT-Q001](INSPECT-Q001.md)
 
 ## Record
 
-Node `finding:INSPECT-I001` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/INSPECT-I001/`. Source of truth: `data/findings/INSPECT.yaml`. JSON: [`api/datasets/INSPECT.json`](../api/datasets/INSPECT.json).
+Node `finding:INSPECT-I001` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/INSPECT-I001/`. Source of truth: `data/findings/INSPECT.yaml`. JSON: [`api/datasets/INSPECT.json`](../api/datasets/INSPECT.json).

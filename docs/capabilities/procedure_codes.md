@@ -132,6 +132,26 @@ Limited by: [ALOTT-M006](../findings/ALOTT-M006.md) No coded procedures, DRG, no
 
 Evidence: [EV-1242](../evidence/ALOTT.md#EV-1242) ([physionet.org/content/alott/1.0.0](https://physionet.org/content/alott/1.0.0/)), [EV-1300](../evidence/ALOTT.md#EV-1300) ([rvandewater/ALOTT_MEDS@c040534: README.md#L355](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/README.md#L355))
 
+### PIC { #PICdb }
+
+<span class="sev sev-high">not possible</span> · *inferred*
+
+No coded procedures. Surgery and examination events use translated free-text names.
+
+Limited by: [PICdb-M004](../findings/PICdb-M004.md) No clinical notes, report contents, waveforms, procedure codes, DRG or transfer history; [PICdb-C003](../findings/PICdb-C003.md) Bilingual data: codes are built from English translations, Chinese originals kept as metadata
+
+Evidence: [EV-1376](../evidence/PICdb.md#EV-1376) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L420-L491](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L420-L491))
+
+### Zigong { #Zigong }
+
+<span class="sev sev-high">not possible</span> · *inferred*
+
+No procedure table. Nursing columns record lines and tubes (CVC, PICC, intubation depth, extubation) as charted values only.
+
+Limited by: [Zigong-M003](../findings/Zigong-M003.md) Seven tables only: no procedures, microbiology, waveforms or administration records
+
+Evidence: [EV-1389](../evidence/Zigong.md#EV-1389) ([rvandewater/Zigong_MEDS@a7608bc: README.md#L116-L126](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L116-L126))
+
 ### EHRSHOT { #EHRSHOT }
 
 <span class="sev sev-medium">caveat</span> · *inferred*
@@ -160,6 +180,26 @@ procedure_occurrence 40,731 rows.
 
 Evidence: [EV-0907](../evidence/MedAlign.md#EV-0907) ([redivis.com/datasets/48nr-frxd97exb](https://redivis.com/datasets/48nr-frxd97exb))
 
+### Synthetic-SNUH { #Synthetic-SNUH }
+
+<span class="sev sev-medium">caveat</span> · pattern `SNOMED//16332841000119106`
+
+SNOMED procedure concepts from procedure_occurrence at date resolution; only the CTPA predicate is defined.
+
+Limited by: [Synthetic-SNUH-T001](../findings/Synthetic-SNUH-T001.md) The export has dates only: every *_datetime column is empty
+
+Evidence: [EV-1618](../evidence/Synthetic-SNUH.md#EV-1618) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L20-L22](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L20-L22))
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-medium">caveat</span> · pattern `^PROCEDURE//ICD9CM//.*` · *inferred*
+
+PROCEDURE//&lt;icd_version>//&lt;code> at discharge; only dotted codes are true ICD-9-CM; trailing zeros may be lost.
+
+Limited by: [K-MIMIC-C003](../findings/K-MIMIC-C003.md) Every ICD procedure is labelled ICD9CM, but only the dotted codes are; Excel dropped leading zeros; [K-MIMIC-T004](../findings/K-MIMIC-T004.md) Diagnoses and ICD procedures are timed at hospital discharge (K_MIMIC_MEDS)
+
+Evidence: [EV-1665](../evidence/K-MIMIC.md#EV-1665) ([rvandewater/K_MIMIC_MEDS@de3f383: src/K_MIMIC_MEDS/configs/event_configs.yaml#L203-L227](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L203-L227))
+
 ### OMOP route (generic) { #OMOP }
 
 <span class="sev sev-ok">supported</span> · pattern `<vocab>//<code>`
@@ -170,7 +210,7 @@ Evidence: [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6
 
 ## No record
 
-Unknown for: [PIC](../datasets/PICdb.md), [Zigong](../datasets/Zigong.md), [Synthetic-SNUH](../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (0)
 

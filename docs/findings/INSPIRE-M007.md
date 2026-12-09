@@ -31,7 +31,7 @@ The medications table holds administered orders with ingredient name, ATC code, 
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`missing:concept-absent`](../problems/missing/concept-absent.md) (13):
+Other datasets with findings under [`missing:concept-absent`](../problems/missing/concept-absent.md) (17):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-M011](MIMIC-IV-M011.md) ICU procedure documentation is optional, so absence of a procedure event is not evidence that it was not done
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-M005](MIMIC-III-M005.md) CareVue inputs have a single charttime, asynchronous amounts and rates, and many rows with neither; [MIMIC-III-S002](MIMIC-III-S002.md) MAP is defined from four CareVue chart items mixing invasive and cuff pressures; there is no SpO2 predicate; [MIMIC-III-M012](MIMIC-III-M012.md) Transfers name a care unit only for ICUs; ward stays and discharges become TRANSFER_TO//...//UNK
@@ -44,11 +44,15 @@ Other datasets with findings under [`missing:concept-absent`](../problems/missin
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-M003](MC-MED-M003.md) No ICU stay: no ICU admission time, no ICU discharge, no ICU data; [MC-MED-M004](MC-MED-M004.md) No consciousness score (GCS/AVPU), no clinical notes except radiology impressions, no procedures or DRG; [MC-MED-E004](MC-MED-E004.md) Medication data: orders at order time and only the first administration time; home medications are intervals
 - [CDSL](../datasets/CDSL.md): [CDSL-M004](CDSL-M004.md) No mean arterial pressure, respiratory rate, GCS, weight or height; SpO2 has an unextracted Spanish free-text observation; [CDSL-M005](CDSL-M005.md) Mechanical ventilation is a yes/no flag for the stay: no start, stop or mode
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-L001](ALOTT-L001.md) No death information at all: no death date, no MEDS_DEATH, and no discharge destination that marks a death; [ALOTT-M002](ALOTT-M002.md) The EMR flowsheet has no blood pressure, heart rate or SpO2: only 13 numeric flowsheet items; [ALOTT-T002](ALOTT-T002.md) No age and no birth date anywhere: no MEDS_BIRTH, and age filters cannot be applied; [ALOTT-M006](ALOTT-M006.md) No coded procedures, DRG, notes or microbiology table; orders are the only procedure signal; and 1 more
+- [PIC](../datasets/PICdb.md): [PICdb-M003](PICdb-M003.md) No mean arterial pressure in ICU chart data; MAP exists only intra-operatively; [PICdb-T008](PICdb-T008.md) INPUTEVENTS holds one calculated fluid-intake total per morning, with no item identifier; [PICdb-T005](PICdb-T005.md) ED registration and departure times equal admission and discharge times in every row
+- [Zigong](../datasets/Zigong.md): [Zigong-M001](Zigong-M001.md) No usable mean arterial pressure, FiO2 or pressure-support values: the columns hold only unit strings; [Zigong-T003](Zigong-T003.md) No ICU admission time exists; only ICU discharge is recorded; [Zigong-T008](Zigong-T008.md) Drug events are order times, not administrations
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-C008](EHRSHOT-C008.md) Three lab codes used on the MEDS release are absent from the OMOP build
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-M002](INSPECT-M002.md) Pulmonary-hypertension labels: source codes were not released, so the public code reads labels from the cohort file
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-M002](Synthetic-SNUH-M002.md) No visit_detail rows and no care sites, so ICU stays cannot be identified; [Synthetic-SNUH-Q002](Synthetic-SNUH-Q002.md) Rare codes and rare patient profiles are removed by design
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-C001](K-MIMIC-C001.md) Diagnoses are KCD-8 with only 17 distinct codes; the rest are pooled as Others; [K-MIMIC-T003](K-MIMIC-T003.md) Birth is known by year only, and 79 subjects have no birth event; [K-MIMIC-M001](K-MIMIC-M001.md) Several columns are empty in the release: admission location, language, ethnicity, input rate
 - *This dataset*: [INSPIRE-M006](INSPIRE-M006.md), [INSPIRE-M008](INSPIRE-M008.md), [INSPIRE-M009](INSPIRE-M009.md)
 
-Other datasets with findings under [`missing:censored-values`](../problems/missing/censored-values.md) (11):
+Other datasets with findings under [`missing:censored-values`](../problems/missing/censored-values.md) (14):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-C008](MIMIC-IV-C008.md) omr holds only blood pressure, weight, height, BMI and eGFR, with unit-less variants and string values
 - [AmsterdamUMCdb](../datasets/AUMCdb.md): [AUMCdb-M010](AUMCdb-M010.md) The ETL drops numericitems.tag, so base excess loses its minus sign and censored lab values ('&lt;') become plain numbers; [AUMCdb-T003](AUMCdb-T003.md) Age is only a band (18-39, 40-49, ..., 80+); the ETL imputes MEDS_BIRTH from the band, giving 12 distinct birth instants; [AUMCdb-T004](AUMCdb-T004.md) Weight and height are bands with a source flag; the ETL writes them as categorical codes without a numeric value; [AUMCdb-C010](AUMCdb-C010.md) Vasopressor and other weight-based dose rates need the banded weight; doses are mostly not weight-based; and 2 more
@@ -57,12 +61,15 @@ Other datasets with findings under [`missing:censored-values`](../problems/missi
 - [NWICU](../datasets/NWICU.md): [NWICU-C008](NWICU-C008.md) Free-text lab values were filtered during de-identification
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-M005](MC-MED-M005.md) Lab results: numeric value parsed where possible, raw result kept as text; patient-specific free-text results were removed
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-M004](ALOTT-M004.md) Result values are free text: numeric where it parses, with Epic's 9999999 sentinel for non-numeric results
+- [PIC](../datasets/PICdb.md): [PICdb-C005](PICdb-C005.md) Susceptibility results put the S/I/R interpretation in the code and the comparator in a side column
+- [Zigong](../datasets/Zigong.md): [Zigong-M006](Zigong-M006.md) Lab placeholder values and non-numeric results: numeric_value is null, raw text kept
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M002](EHRSHOT-M002.md) Free-text values are removed; only the 100 most frequent categorical strings are kept
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-M004](INSPECT-M004.md) HIV results and provider names are redacted
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-M002](MedAlign-M002.md) Patients aged 90 or older are removed; HIV results and provider identifiers are redacted
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C004](OMOP-C004.md) Censored results are in value_operator, not in the number
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C006](MEDS-DEV-C006.md) Value thresholds compare the float32 numeric_value; rows without a numeric value can never be abnormal
 - *This dataset*: [INSPIRE-M004](INSPIRE-M004.md), [INSPIRE-T006](INSPIRE-T006.md), [INSPIRE-C002](INSPIRE-C002.md), [INSPIRE-Q005](INSPIRE-Q005.md), [INSPIRE-S004](INSPIRE-S004.md)
 
 ## Record
 
-Node `finding:INSPIRE-M007` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/INSPIRE-M007/`. Source of truth: `data/findings/INSPIRE.yaml`. JSON: [`api/datasets/INSPIRE.json`](../api/datasets/INSPIRE.json).
+Node `finding:INSPIRE-M007` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/INSPIRE-M007/`. Source of truth: `data/findings/INSPIRE.yaml`. JSON: [`api/datasets/INSPIRE.json`](../api/datasets/INSPIRE.json).

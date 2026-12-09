@@ -70,9 +70,31 @@ citations:
   text: >-
     INSPECT: A Multimodal Dataset for Pulmonary Embolism Diagnosis and Prognosis. Stanford AIMI, 2023. doi:10.71718/tme3-kj32
   source: https://api.datacite.org/dois/10.71718/tme3-kj32
-  bibtex: null
-- {key: inspect_ehr_redivis, role: dataset, required: false, text: 'Shah Lab. INSPECT EHR. Redivis, 2025. doi:10.57761/ak51-d519',
-  source: 'https://api.datacite.org/dois/10.57761/ak51-d519', bibtex: null}
+  bibtex: |
+    @misc{inspect_aimi,
+      doi = {10.71718/TME3-KJ32},
+      url = {https://aimi.stanford.edu/datasets/inspect-Multimodal-Dataset-for-Pulmonary-Embolism-Diagnosis-and-Prognosis},
+      author = {Huang, Shih-Cheng and Huo, Zepeng and Steinberg, Ethan and Chiang, Chia-Chun and Lungren, Matthew P and Langlotz, Curtis P and Yeung, Serena and Shah, Nigam H and Fries, Jason A},
+      keywords = {image and video processing, artificial intelligence, computer vision and pattern recognition, machine learning, stanford aimi, aimi dataset, open data},
+      title = {INSPECT: A Multimodal Dataset for Pulmonary Embolism Diagnosis and Prognosis},
+      publisher = {Center for Artificial Intelligence in Medicine and Imaging},
+      year = {2023}
+    }
+- key: inspect_ehr_redivis
+  role: dataset
+  required: false
+  text: Shah Lab. INSPECT EHR. Redivis, 2025. doi:10.57761/ak51-d519
+  source: https://api.datacite.org/dois/10.57761/ak51-d519
+  bibtex: |
+    @misc{inspect_ehr_redivis,
+      doi = {10.57761/AK51-D519},
+      url = {https://stanford.redivis.com/datasets/dzc6-9jyt6gapt?v=1.2},
+      author = {{Shah Lab}},
+      keywords = {healthcare, imaging, medical, large language models, ehr, multimodal, file},
+      title = {INSPECT EHR},
+      publisher = {Redivis},
+      year = {2025}
+    }
 issue_log:
 - date: '2025-02-04'
   repo: som-shahlab/INSPECT_public

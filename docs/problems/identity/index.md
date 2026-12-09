@@ -12,8 +12,8 @@ description: What changed between versions of the dataset.
 
 | Problem | What it is | Findings | Datasets affected | Not affected | Not assessed |
 |---|---|---|---|---|---|
-| [Access procedure and obstacles](access.md)<br>`identity:access` | How the dataset is obtained, and what stands in the way of obtaining or sharing it. | 12 | 11 | 0 | 10 |
-| [Changes between dataset versions](version-change.md)<br>`identity:version-change` | Notable changes between versions of the dataset. | 43 | 16 | 0 | 5 |
+| [Access procedure and obstacles](access.md)<br>`identity:access` | How the dataset is obtained, and what stands in the way of obtaining or sharing it. | 17 | 16 | 0 | 5 |
+| [Changes between dataset versions](version-change.md)<br>`identity:version-change` | Notable changes between versions of the dataset. | 52 | 21 | 0 | 0 |
 
 ## High-severity findings in this group (1)
 

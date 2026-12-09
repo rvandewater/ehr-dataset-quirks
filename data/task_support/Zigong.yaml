@@ -1,606 +1,303 @@
+# Task support: status of each capability an ACES task may need. Schema: schema/task_support.schema.json.
 dataset: Zigong
 etl_release: 0.7.0
 capabilities:
 - capability: hospital_admission
   status: supported-with-caveat
   code_pattern: HOSPITAL_ADMISSION
-  caveats: One per subject, always at 1970-01-01 00:00 (pseudotime anchor). Shares its timestamp with AGE_AT_ADMISSION,
+  caveats: >-
+    One per subject, always at 1970-01-01 00:00 (pseudotime anchor). Shares its timestamp with AGE_AT_ADMISSION,
     SEX//, ADMISSION_DEPARTMENT//, INFECTION_SITE// and any time-zero labs or nursing rows. Labs and nursing rows
     up to 24 h earlier precede it; from ETL 0.7.0 MEDS_BIRTH precedes it by decades. Same code in 0.5.0-0.7.0.
-  findings:
-  - Zigong-T001
-  - Zigong-T007
-  - Zigong-E001
+  findings: [Zigong-T001, Zigong-T007, Zigong-E001]
   verification: verified
-  evidence:
-  - url: https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L72-L80
-    type: code
-    title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-12-02'
-    note: 'hospital_admission block: code HOSPITAL_ADMISSION at 1970-01-01 @ 00:00.'
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L18-L21
-    type: code
-    title: MEDS-DEV datasets/Zigong/predicates.yaml
-    source_date: '2026-12-08'
-    note: 'hospital_admission: code HOSPITAL_ADMISSION.'
+  supported_by: [EV-1446, EV-1447]
 - capability: hospital_discharge
   status: supported-with-caveat
   code_pattern: HOSPITAL_DISCHARGE
-  caveats: HOSPITAL_DISCHARGE at anchor + DISCHARGE_DATE_TIME hours, one per subject. All diagnoses, DISCHARGE_DEPARTMENT//
+  caveats: >-
+    HOSPITAL_DISCHARGE at anchor + DISCHARGE_DATE_TIME hours, one per subject. All diagnoses, DISCHARGE_DEPARTMENT//
     and moved deaths (MEDS_DEATH) share this timestamp. Prescriptions can be timed after it. The code itself does
     not encode disposition.
-  findings:
-  - Zigong-L003
-  - Zigong-L005
-  - Zigong-L010
+  findings: [Zigong-L003, Zigong-L005, Zigong-L010]
   verification: verified
-  evidence:
-  - url: https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L140-L147
-    type: code
-    title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-12-02'
-    note: hospital_discharge block.
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L18-L21
-    type: code
-    title: MEDS-DEV datasets/Zigong/predicates.yaml
-    source_date: '2026-12-08'
-    note: 'hospital_discharge: code HOSPITAL_DISCHARGE.'
+  supported_by: [EV-1448, EV-1447]
 - capability: icu_admission
   status: supported-with-caveat
-  code_pattern: ^ADMISSION_DEPARTMENT//(EICU|Emergency department ward \(EICU\)|Intensive care unit \(ICU\)|Respiratory
-    intensive care unit RICU|SICU|Neurosurgery severe NICU|Department of Neurology critical NICU)$
-  caveats: No ICU admission event or time exists. MEDS-DEV uses the admission-department code of subjects admitted
-    straight into an ICU department, at hospital admission (about half the cohort); later ICU transfers are missed.
-    TRANSFER_TO//<dept> events exist but repeat within a stay (administrative rows) and need a curated ICU department
-    list.
-  findings:
-  - Zigong-T003
-  - Zigong-S003
-  - Zigong-L011
+  code_pattern: >-
+    ^ADMISSION_DEPARTMENT//(EICU|Emergency department ward \(EICU\)|Intensive care unit \(ICU\)|Respiratory intensive
+    care unit RICU|SICU|Neurosurgery severe NICU|Department of Neurology critical NICU)$
+  caveats: >-
+    No ICU admission event or time exists. MEDS-DEV uses the admission-department code of subjects admitted straight
+    into an ICU department, at hospital admission (about half the cohort); later ICU transfers are missed. TRANSFER_TO//<dept>
+    events exist but repeat within a stay (administrative rows) and need a curated ICU department list.
+  findings: [Zigong-T003, Zigong-S003, Zigong-L011]
   verification: verified
-  evidence:
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L23-L32
-    type: code
-    title: MEDS-DEV datasets/Zigong/predicates.yaml
-    source_date: '2026-12-08'
-    note: icu_admission regex and comment.
-  - url: https://github.com/rvandewater/Zigong_MEDS/issues/2
-    type: issue
-    title: 'Zigong_MEDS #2: Emit ICU admission events (derive ICU stays from dtTransfer)'
-    source_date: '2026-10-22'
-    note: No ICU admission event; derivation from dtTransfer proposed.
+  supported_by: [EV-1442, EV-1405]
 - capability: icu_discharge
   status: supported-with-caveat
   code_pattern: ICU_DISCHARGE
-  caveats: ICU_DISCHARGE at anchor + dtBaseline.ICU_discharge_time, one per subject; reported to equal the stop
-    time of the last ICU-department transfer row, so a stay with several ICU episodes has a single (last) ICU discharge.
+  caveats: >-
+    ICU_DISCHARGE at anchor + dtBaseline.ICU_discharge_time, one per subject; reported to equal the stop time of
+    the last ICU-department transfer row, so a stay with several ICU episodes has a single (last) ICU discharge.
     Day-precision deaths cluster around it.
-  findings:
-  - Zigong-T003
-  - Zigong-L005
+  findings: [Zigong-T003, Zigong-L005]
   verification: verified
-  evidence:
-  - url: https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L132-L139
-    type: code
-    title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-12-02'
-    note: icu_discharge block.
-  - url: https://github.com/rvandewater/Zigong_MEDS/issues/2
-    type: issue
-    title: 'Zigong_MEDS #2: Emit ICU admission events (derive ICU stays from dtTransfer)'
-    source_date: '2026-10-22'
-    note: ICU_discharge_time equals the stop time of the last ICU-department row in dtTransfer for all stays.
+  supported_by: [EV-1407, EV-1405]
 - capability: ed_visit
   status: not-possible
-  caveats: No emergency-department table or times. Department names (e.g. an emergency department ward EICU) appear
-    only in ADMISSION_DEPARTMENT// and TRANSFER_TO/FROM// codes.
-  findings:
-  - Zigong-M003
+  caveats: >-
+    No emergency-department table or times. Department names (e.g. an emergency department ward EICU) appear only
+    in ADMISSION_DEPARTMENT// and TRANSFER_TO/FROM// codes.
+  findings: [Zigong-M003]
   verification: inferred
-  evidence:
-  - url: https://physionet.org/content/icu-infection-zigong-fourth/1.1/
-    type: landing-page
-    title: 'PhysioNet: Critical care database comprising patients with infection at Zigong Fourth People''s Hospital
-      v1.1'
-    source_date: '2022-06-30'
-    note: Table list has no ED table.
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L26-L28
-    type: code
-    title: MEDS-DEV datasets/Zigong/predicates.yaml
-    source_date: '2026-12-08'
-    note: Department names visible in the icu_admission regex.
+  supported_by: [EV-1381, EV-1449]
 - capability: death
   status: supported-with-caveat
   code_pattern: MEDS_DEATH
-  caveats: MEDS_DEATH from dtOutCome.Death_Date (hours from admission, about day precision, manually entered at
-    follow-up). Deaths dated before hospital discharge are moved to the discharge timestamp with text_value MOVED_TO_HOSPITAL_DISCHARGE
+  caveats: >-
+    MEDS_DEATH from dtOutCome.Death_Date (hours from admission, about day precision, manually entered at follow-up).
+    Deaths dated before hospital discharge are moved to the discharge timestamp with text_value MOVED_TO_HOSPITAL_DISCHARGE
     (since 0.4.0). Includes post-discharge deaths reported by families. Prescriptions can follow it.
-  findings:
-  - Zigong-L005
-  - Zigong-L006
-  - Zigong-L007
-  - Zigong-L010
+  findings: [Zigong-L005, Zigong-L006, Zigong-L007, Zigong-L010]
   verification: verified
-  evidence:
-  - url: https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L794-L808
-    type: code
-    title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-12-02'
-    note: death block.
-  - url: https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L333-L342
-    type: docs
-    title: Zigong_MEDS README
-    source_date: '2026-12-02'
-    note: Data notes on moved deaths.
+  supported_by: [EV-1391, EV-1392]
 - capability: birth
   status: supported-with-caveat
   code_pattern: MEDS_BIRTH (0.7.0); AGE_AT_ADMISSION with value < 18 (MEDS-DEV predicate on 0.5.0)
-  caveats: 'ETL 0.7.0: MEDS_BIRTH at admission minus whole-year Age (pseudo date around 1900; random for ages above
-    89; absent for two subjects). ETL 0.5.0 (MEDS-DEV pin): no MEDS_BIRTH; MEDS-DEV redefines the birth predicate
-    as AGE_AT_ADMISSION < 18 at admission, which is only valid for the adult-exclusion window.'
-  findings:
-  - Zigong-T005
-  - Zigong-E001
-  - Zigong-S005
+  caveats: >-
+    ETL 0.7.0: MEDS_BIRTH at admission minus whole-year Age (pseudo date around 1900; random for ages above 89;
+    absent for two subjects). ETL 0.5.0 (MEDS-DEV pin): no MEDS_BIRTH; MEDS-DEV redefines the birth predicate as
+    AGE_AT_ADMISSION < 18 at admission, which is only valid for the adult-exclusion window.
+  findings: [Zigong-T005, Zigong-E001, Zigong-S005]
   verification: verified
-  evidence:
-  - url: https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L97-L107
-    type: code
-    title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-12-02'
-    note: birth block.
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L8-L16
-    type: code
-    title: MEDS-DEV datasets/Zigong/predicates.yaml
-    source_date: '2026-12-08'
-    note: birth predicate override.
+  supported_by: [EV-1410, EV-1411]
 - capability: surgery
   status: not-possible
   caveats: No procedure, surgery or anaesthesia table in the release.
-  findings:
-  - Zigong-M003
+  findings: [Zigong-M003]
   verification: inferred
-  evidence:
-  - url: https://physionet.org/content/icu-infection-zigong-fourth/1.1/
-    type: landing-page
-    title: 'PhysioNet: Critical care database comprising patients with infection at Zigong Fourth People''s Hospital
-      v1.1'
-    source_date: '2022-06-30'
-    note: Seven tables listed, none for procedures.
+  supported_by: [EV-1381]
 - capability: in_hospital_death
   status: supported-with-caveat
   code_pattern: MEDS_DEATH (text_value MOVED_TO_HOSPITAL_DISCHARGE when moved)
-  caveats: Identify as MEDS_DEATH at or before HOSPITAL_DISCHARGE (moved deaths tie with discharge). This counts
-    far more deaths than the published 5.8% hospital mortality because death dates have day precision. The source's
-    own in-hospital death flag is dtICD.Status_Discharge = dead, kept only as the extension column discharge_diagnosis_status
-    on diagnosis events.
-  findings:
-  - Zigong-L005
-  - Zigong-L007
-  - Zigong-L004
+  caveats: >-
+    Identify as MEDS_DEATH at or before HOSPITAL_DISCHARGE (moved deaths tie with discharge). This counts far more
+    deaths than the published 5.8% hospital mortality because death dates have day precision. The source's own in-hospital
+    death flag is dtICD.Status_Discharge = dead, kept only as the extension column discharge_diagnosis_status on
+    diagnosis events.
+  findings: [Zigong-L005, Zigong-L007, Zigong-L004]
   verification: verified
-  evidence:
-  - url: https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L338-L340
-    type: docs
-    title: Zigong_MEDS README
-    source_date: '2026-12-02'
-    note: '''A moved death has the same timestamp as HOSPITAL_DISCHARGE, so count a death at discharge as in-hospital.'''
-  - url: https://physionet.org/content/icu-infection-zigong-fourth/1.1/
-    type: landing-page
-    title: 'PhysioNet: Critical care database comprising patients with infection at Zigong Fourth People''s Hospital
-      v1.1'
-    source_date: '2022-06-30'
-    note: Hospital mortality 5.8% (161/2790); Status_Discharge coded dead.
+  supported_by: [EV-1450, EV-1381]
 - capability: post_discharge_death
   status: supported-with-caveat
   code_pattern: MEDS_DEATH; FOLLOW_UP_VITAL_STATUS//.*
-  caveats: Out-of-hospital deaths come from manual follow-up 1 to 2 years after discharge, only where families provided
+  caveats: >-
+    Out-of-hospital deaths come from manual follow-up 1 to 2 years after discharge, only where families provided
     information; no registry. Follow-up length per subject is unknown; FOLLOW_UP_VITAL_STATUS//<status> at Follow_Date
     marks contact. Absence of MEDS_DEATH is not confirmed survival.
-  findings:
-  - Zigong-L006
-  - Zigong-L008
-  - Zigong-L009
+  findings: [Zigong-L006, Zigong-L008, Zigong-L009]
   verification: verified
-  evidence:
-  - url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8968758/
-    type: paper
-    title: Xu et al. 2022, Critical Care Database Comprising Patients With Infection, Front Public Health 10:852410
-    source_date: '2022-03-17'
-    note: Long-term mortality followed at 1 to 2 years after discharge if families were willing.
-  - url: https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L787-L793
-    type: code
-    title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-12-02'
-    note: follow_up_vital_status block.
+  supported_by: [EV-1384, EV-1397]
 - capability: readmission_linkage
   status: not-possible
   caveats: Exactly one admission per patient in v1.1; no later admissions are recorded.
-  findings:
-  - Zigong-T002
-  - Zigong-S004
+  findings: [Zigong-T002, Zigong-S004]
   verification: verified
-  evidence:
-  - url: https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L102-L110
-    type: docs
-    title: Zigong_MEDS README
-    source_date: '2026-12-02'
-    note: One hospital admission each; hadm_id groups the same events as subject_id.
+  supported_by: [EV-1404]
 - capability: longitudinal_history
   status: not-possible
-  caveats: No data before the index admission apart from labs and nursing rows up to about 24 h before it; no outpatient
+  caveats: >-
+    No data before the index admission apart from labs and nursing rows up to about 24 h before it; no outpatient
     history. After discharge only follow-up status, SF-36 answers and deaths.
-  findings:
-  - Zigong-T002
-  - Zigong-T007
+  findings: [Zigong-T002, Zigong-T007]
   verification: verified
-  evidence:
-  - url: https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L204-L206
-    type: code
-    title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-12-02'
-    note: Pre-admission results down to about -24 h are kept.
+  supported_by: [EV-1451]
 - capability: diagnosis_codes
   status: supported-with-caveat
   code_pattern: ^DIAGNOSIS//ICD//.*
-  caveats: DIAGNOSIS//ICD//<code> in the Chinese clinical extension of ICD-10 (shapes J18.900, A41.900x001), with
-    ICD-O morphology codes and dagger/asterisk pairs mixed in; no edition token (open issue). Does not match ICD-10/ICD-10-CM
+  caveats: >-
+    DIAGNOSIS//ICD//<code> in the Chinese clinical extension of ICD-10 (shapes J18.900, A41.900x001), with ICD-O
+    morphology codes and dagger/asterisk pairs mixed in; no edition token (open issue). Does not match ICD-10/ICD-10-CM
     regexes of other datasets without prefix truncation. Free-text description in text_value.
-  findings:
-  - Zigong-C001
-  - Zigong-L003
+  findings: [Zigong-C001, Zigong-L003]
   verification: verified
-  evidence:
-  - url: https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L173-L188
-    type: code
-    title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-12-02'
-    note: diagnosis block.
-  - url: https://github.com/rvandewater/Zigong_MEDS/issues/23
-    type: issue
-    title: 'Zigong_MEDS #23: Which ICD edition token for diagnoses: DIAGNOSIS//ICD//10CN// or DIAGNOSIS//ICD//10//?'
-    source_date: '2026-11-20'
-    note: Edition token undecided.
+  supported_by: [EV-1424, EV-1423]
 - capability: diagnosis_codes_timestamped
   status: not-possible
   caveats: The source has no diagnosis time; all diagnoses are stamped at hospital discharge.
-  findings:
-  - Zigong-L003
+  findings: [Zigong-L003]
   verification: verified
-  evidence:
-  - url: https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L167-L175
-    type: code
-    title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-12-02'
-    note: diagnosis time = anchor + DISCHARGE_DATE_TIME.
+  supported_by: [EV-1452]
 - capability: procedure_codes
   status: not-possible
-  caveats: No procedure table. Nursing columns record lines and tubes (CVC, PICC, intubation depth, extubation)
-    as charted values only.
-  findings:
-  - Zigong-M003
+  caveats: >-
+    No procedure table. Nursing columns record lines and tubes (CVC, PICC, intubation depth, extubation) as charted
+    values only.
+  findings: [Zigong-M003]
   verification: inferred
-  evidence:
-  - url: https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L116-L126
-    type: docs
-    title: Zigong_MEDS README
-    source_date: '2026-12-02'
-    note: Events table and line/tube data note.
+  supported_by: [EV-1389]
 - capability: discharge_disposition
   status: supported-with-caveat
   code_pattern: ^DISCHARGE_DEPARTMENT//.*
-  caveats: No disposition code. DISCHARGE_DEPARTMENT//<dept> at discharge gives the last department. Death at discharge
+  caveats: >-
+    No disposition code. DISCHARGE_DEPARTMENT//<dept> at discharge gives the last department. Death at discharge
     is in the discharge_diagnosis_status column of diagnosis events ('dead'), not in any code.
-  findings:
-  - Zigong-L004
+  findings: [Zigong-L004]
   verification: verified
-  evidence:
-  - url: https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L1104-L1111
-    type: code
-    title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-12-02'
-    note: discharge_department block.
-  - url: https://physionet.org/content/icu-infection-zigong-fourth/1.1/
-    type: landing-page
-    title: 'PhysioNet: Critical care database comprising patients with infection at Zigong Fourth People''s Hospital
-      v1.1'
-    source_date: '2022-06-30'
-    note: Status_Discharge coded dead for all diagnoses of a patient who died.
+  supported_by: [EV-1453, EV-1381]
 - capability: drg
   status: not-possible
   caveats: No DRG or billing data in the release.
-  findings:
-  - Zigong-M003
+  findings: [Zigong-M003]
   verification: inferred
-  evidence:
-  - url: https://physionet.org/content/icu-infection-zigong-fourth/1.1/
-    type: landing-page
-    title: 'PhysioNet: Critical care database comprising patients with infection at Zigong Fourth People''s Hospital
-      v1.1'
-    source_date: '2022-06-30'
-    note: Seven tables listed, none for billing.
+  supported_by: [EV-1381]
 - capability: subject_is_person
   status: supported
-  caveats: subject_id is PATIENT_ID, a randomly assigned patient key; one admission per patient, so person and stay
-    coincide. Whether the same person could appear twice under two IDs is not documented.
-  findings:
-  - Zigong-T002
+  caveats: >-
+    subject_id is PATIENT_ID, a randomly assigned patient key; one admission per patient, so person and stay coincide.
+    Whether the same person could appear twice under two IDs is not documented.
+  findings: [Zigong-T002]
   verification: verified
-  evidence:
-  - url: https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L69-L70
-    type: code
-    title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-12-02'
-    note: '_defaults: subject_id: $PATIENT_ID.'
-  - url: https://physionet.org/content/icu-infection-zigong-fourth/1.1/
-    type: landing-page
-    title: 'PhysioNet: Critical care database comprising patients with infection at Zigong Fourth People''s Hospital
-      v1.1'
-    source_date: '2022-06-30'
-    note: PATIENT_ID and INP_NO randomly assigned.
+  supported_by: [EV-1454, EV-1381]
 - capability: absolute_time
   status: not-possible
-  caveats: 'Timestamps are constructed: 1970-01-01 00:00 plus hours since admission. No real or shifted calendar
-    time.'
-  findings:
-  - Zigong-T001
+  caveats: >-
+    Timestamps are constructed: 1970-01-01 00:00 plus hours since admission. No real or shifted calendar time.
+  findings: [Zigong-T001]
   verification: verified
-  evidence:
-  - url: https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L14-L18
-    type: code
-    title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-12-02'
-    note: Conventions comment on the pseudotime anchor.
+  supported_by: [EV-1402]
 - capability: time_of_day_resolution
   status: not-possible
-  caveats: Clock times are not real (admission is always 00:00). Offsets are fractional hours; nursing chart times
-    are coarse blocks, death dates have day precision, diagnoses sit at discharge.
-  findings:
-  - Zigong-T001
-  - Zigong-T004
-  - Zigong-L005
+  caveats: >-
+    Clock times are not real (admission is always 00:00). Offsets are fractional hours; nursing chart times are
+    coarse blocks, death dates have day precision, diagnoses sit at discharge.
+  findings: [Zigong-T001, Zigong-T004, Zigong-L005]
   verification: verified
-  evidence:
-  - url: https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L112-L114
-    type: docs
-    title: Zigong_MEDS README
-    source_date: '2026-12-02'
-    note: Times and coarse nursing timestamps.
-  - url: https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L318-L327
-    type: docs
-    title: Zigong_MEDS README
-    source_date: '2026-12-02'
-    note: Coarse nursing chart timestamps.
+  supported_by: [EV-1403, EV-1408]
 - capability: end_of_record
   status: supported-with-caveat
-  caveats: In-stay data end at HOSPITAL_DISCHARGE (labs and nursing rows after it are dropped; prescriptions are
-    not). Afterwards only FOLLOW_UP_VITAL_STATUS, SF36 and MEDS_DEATH events at follow-up; subjects without follow-up
+  caveats: >-
+    In-stay data end at HOSPITAL_DISCHARGE (labs and nursing rows after it are dropped; prescriptions are not).
+    Afterwards only FOLLOW_UP_VITAL_STATUS, SF36 and MEDS_DEATH events at follow-up; subjects without follow-up
     are censored at discharge without a marker.
-  findings:
-  - Zigong-L006
-  - Zigong-L008
-  - Zigong-L010
+  findings: [Zigong-L006, Zigong-L008, Zigong-L010]
   verification: verified
-  evidence:
-  - url: https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L779-L793
-    type: code
-    title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-12-02'
-    note: Follow-up events at Follow_Date; 247 rows without one.
+  supported_by: [EV-1396]
 - capability: creatinine
   status: supported-with-caveat
-  code_pattern: LAB//Renal function (hospitalized)//Creatinine (enzymatic method) (CRE)//umol/L | LAB//Biochemistry
-    2//Creatinine (enzymatic method) (CRE)//umol/L | LAB//Biochemical 1//Creatinine (enzymatic method) (CRE)//umol/L
-  caveats: Three panel-specific codes in umol/L; MEDS-DEV threshold 114.92 umol/L (1.3 mg/dL). Unit is in the code
-    string. Other panels or units for creatinine are not covered by the predicate.
-  findings:
-  - Zigong-C002
-  - Zigong-C004
-  - Zigong-S002
+  code_pattern: >-
+    LAB//Renal function (hospitalized)//Creatinine (enzymatic method) (CRE)//umol/L | LAB//Biochemistry 2//Creatinine
+    (enzymatic method) (CRE)//umol/L | LAB//Biochemical 1//Creatinine (enzymatic method) (CRE)//umol/L
+  caveats: >-
+    Three panel-specific codes in umol/L; MEDS-DEV threshold 114.92 umol/L (1.3 mg/dL). Unit is in the code string.
+    Other panels or units for creatinine are not covered by the predicate.
+  findings: [Zigong-C002, Zigong-C004, Zigong-S002]
   verification: verified
-  evidence:
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L34-L59
-    type: code
-    title: MEDS-DEV datasets/Zigong/predicates.yaml
-    source_date: '2026-12-08'
-    note: creatinine_1..3 and abnormally_high_creatinine_*.
+  supported_by: [EV-1455]
 - capability: potassium
   status: unknown
   code_pattern: LAB//<Category>//<Item>//<Unit> (item names not public)
-  caveats: No MEDS-DEV predicate. Lab codes follow LAB//<Category>//<Item>//<Unit>; the README gives LAB//Blood
-    gas//K//mEq/L as a format example, but the exact potassium item names and panels are not listed in public code.
-  findings:
-  - Zigong-C002
+  caveats: >-
+    No MEDS-DEV predicate. Lab codes follow LAB//<Category>//<Item>//<Unit>; the README gives LAB//Blood gas//K//mEq/L
+    as a format example, but the exact potassium item names and panels are not listed in public code.
+  findings: [Zigong-C002]
   verification: inferred
-  evidence:
-  - url: https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L173-L177
-    type: docs
-    title: Zigong_MEDS README
-    source_date: '2026-12-02'
-    note: Units section code example.
+  supported_by: [EV-1456]
 - capability: sodium
   status: supported-with-caveat
   code_pattern: LAB//Electrolyte 2//Sodium (NA)//mmol/L | LAB//Electrolyte 1//Sodium (NA)//mmol/L
-  caveats: Two serum electrolyte panel codes in mmol/L; blood-gas sodium is left out by MEDS-DEV. Threshold 135
-    mmol/L.
-  findings:
-  - Zigong-C002
-  - Zigong-S002
+  caveats: >-
+    Two serum electrolyte panel codes in mmol/L; blood-gas sodium is left out by MEDS-DEV. Threshold 135 mmol/L.
+  findings: [Zigong-C002, Zigong-S002]
   verification: verified
-  evidence:
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L61-L79
-    type: code
-    title: MEDS-DEV datasets/Zigong/predicates.yaml
-    source_date: '2026-12-08'
-    note: sodium_1, sodium_2.
+  supported_by: [EV-1457]
 - capability: glucose
   status: unknown
   code_pattern: NURSING//BLOOD_SUGAR
-  caveats: No MEDS-DEV predicate. Bedside glucose is NURSING//BLOOD_SUGAR with no recorded unit (the ETL authors'
-    plausibility bound is in mmol/L); laboratory glucose would be a LAB//<panel>//<item>//<unit> code whose name
-    is not listed in public code.
-  findings:
-  - Zigong-M004
-  - Zigong-T004
+  caveats: >-
+    No MEDS-DEV predicate. Bedside glucose is NURSING//BLOOD_SUGAR with no recorded unit (the ETL authors' plausibility
+    bound is in mmol/L); laboratory glucose would be a LAB//<panel>//<item>//<unit> code whose name is not listed
+    in public code.
+  findings: [Zigong-M004, Zigong-T004]
   verification: inferred
-  evidence:
-  - url: https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L354-L362
-    type: code
-    title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-12-02'
-    note: blood_sugar block.
-  - url: https://github.com/rvandewater/Zigong_MEDS/issues/7
-    type: issue
-    title: 'Zigong_MEDS #7: Physiologically implausible nursing vitals pass through unfiltered'
-    source_date: '2026-10-22'
-    note: NURSING//BLOOD_SUGAR bound quoted as > 60 mmol/L.
+  supported_by: [EV-1458, EV-1430]
 - capability: hemoglobin
   status: supported-with-caveat
-  code_pattern: LAB//Blood analysis (five categories)//Hemoglobin (Hgb)//g/L | LAB//Blood analysis + CRP//Hemoglobin
-    (Hgb)//g/L
-  caveats: Two CBC codes in g/L; threshold 130 g/L. Blood-gas hemoglobin is excluded because two codes are labelled
-    g/L but hold g/dL values.
-  findings:
-  - Zigong-M005
-  - Zigong-C004
-  - Zigong-S002
+  code_pattern: >-
+    LAB//Blood analysis (five categories)//Hemoglobin (Hgb)//g/L | LAB//Blood analysis + CRP//Hemoglobin (Hgb)//g/L
+  caveats: >-
+    Two CBC codes in g/L; threshold 130 g/L. Blood-gas hemoglobin is excluded because two codes are labelled g/L
+    but hold g/dL values.
+  findings: [Zigong-M005, Zigong-C004, Zigong-S002]
   verification: verified
-  evidence:
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L123-L142
-    type: code
-    title: MEDS-DEV datasets/Zigong/predicates.yaml
-    source_date: '2026-12-08'
-    note: hemoglobin_1, hemoglobin_2 and comment.
+  supported_by: [EV-1459]
 - capability: platelets
   status: supported
-  code_pattern: LAB//Blood analysis (five categories)//Platelet (PLT)//10^9/L | LAB//Blood analysis + CRP//Platelet
-    (PLT)//10^9/L
+  code_pattern: >-
+    LAB//Blood analysis (five categories)//Platelet (PLT)//10^9/L | LAB//Blood analysis + CRP//Platelet (PLT)//10^9/L
   caveats: Two CBC codes in 10^9/L (= K/uL); threshold 150.
-  findings:
-  - Zigong-C002
+  findings: [Zigong-C002]
   verification: verified
-  evidence:
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L164-L182
-    type: code
-    title: MEDS-DEV datasets/Zigong/predicates.yaml
-    source_date: '2026-12-08'
-    note: platelets_1, platelets_2.
+  supported_by: [EV-1460]
 - capability: wbc
   status: supported
-  code_pattern: LAB//Blood analysis (five categories)//White blood cell (WBC)//10^9/L | LAB//Blood analysis + CRP//White
-    blood cell (WBC)//10^9/L
+  code_pattern: >-
+    LAB//Blood analysis (five categories)//White blood cell (WBC)//10^9/L | LAB//Blood analysis + CRP//White blood
+    cell (WBC)//10^9/L
   caveats: Two CBC codes in 10^9/L (= K/uL); threshold 11.
-  findings:
-  - Zigong-C002
-  - Zigong-S002
+  findings: [Zigong-C002, Zigong-S002]
   verification: verified
-  evidence:
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L144-L162
-    type: code
-    title: MEDS-DEV datasets/Zigong/predicates.yaml
-    source_date: '2026-12-08'
-    note: wbc_1, wbc_2.
+  supported_by: [EV-1461]
 - capability: bicarbonate
   status: supported-with-caveat
-  code_pattern: LAB//Electrolyte 2//Carbon dioxide (CO2)//mmol/L | LAB//Electrolyte 1//Carbon dioxide (CO2)//mmol/L
-    | LAB//Blood gas analysis combination//Measured bicarbonate (hco3act)//mmol/L | LAB//EICU blood gas analysis//HCO3
-    - measured bicarbonate (HCO3 -)//mmol/L | LAB//Blood gas analysis in emergency department//HCO3 - measured bicarbonate
+  code_pattern: >-
+    LAB//Electrolyte 2//Carbon dioxide (CO2)//mmol/L | LAB//Electrolyte 1//Carbon dioxide (CO2)//mmol/L | LAB//Blood
+    gas analysis combination//Measured bicarbonate (hco3act)//mmol/L | LAB//EICU blood gas analysis//HCO3 - measured
+    bicarbonate (HCO3 -)//mmol/L | LAB//Blood gas analysis in emergency department//HCO3 - measured bicarbonate
     (HCO3 -)//mmol/L
-  caveats: Mix of serum total CO2 (two chemistry codes) and measured blood-gas bicarbonate (three codes), mmol/L;
-    standard bicarbonate and implausible TCO2(P) codes are excluded. Arterial and venous specimens are not distinguished.
-  findings:
-  - Zigong-M005
-  - Zigong-C002
+  caveats: >-
+    Mix of serum total CO2 (two chemistry codes) and measured blood-gas bicarbonate (three codes), mmol/L; standard
+    bicarbonate and implausible TCO2(P) codes are excluded. Arterial and venous specimens are not distinguished.
+  findings: [Zigong-M005, Zigong-C002]
   verification: verified
-  evidence:
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L81-L121
-    type: code
-    title: MEDS-DEV datasets/Zigong/predicates.yaml
-    source_date: '2026-12-08'
-    note: bicarbonate_1..5 and comment.
+  supported_by: [EV-1462]
 - capability: map
   status: not-possible
-  caveats: The raw MAP column holds only unit strings. Systolic/diastolic (NURSING//SYSTOLIC_BLOOD_PRESSURE, NURSING//DIASTOLIC_BLOOD_PRESSURE)
+  caveats: >-
+    The raw MAP column holds only unit strings. Systolic/diastolic (NURSING//SYSTOLIC_BLOOD_PRESSURE, NURSING//DIASTOLIC_BLOOD_PRESSURE)
     and invasive pressures exist but ACES cannot compute MAP from two events.
-  findings:
-  - Zigong-M001
+  findings: [Zigong-M001]
   verification: verified
-  evidence:
-  - url: https://github.com/rvandewater/Zigong_MEDS/issues/6
-    type: issue
-    title: 'Zigong_MEDS #6: Ventilator columns: F looks like set rate; PS/IPAP, FiO2 and MAP hold only units'
-    source_date: '2026-10-22'
-    note: 'MAP column: only mmHg in 4 rows.'
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/README.md
-    type: docs
-    title: MEDS-DEV datasets/Zigong/README.md
-    source_date: '2026-12-08'
-    note: Hypotension task not supported.
+  supported_by: [EV-1415, EV-1386]
 - capability: spo2
   status: supported-with-caveat
   code_pattern: NURSING//OXYGEN_SATURATION
-  caveats: NURSING//OXYGEN_SATURATION (%), no MEDS-DEV predicate. Values above 100 and below 30 pass through; many
-    readings share one coarse timestamp.
-  findings:
-  - Zigong-Q001
-  - Zigong-T004
+  caveats: >-
+    NURSING//OXYGEN_SATURATION (%), no MEDS-DEV predicate. Values above 100 and below 30 pass through; many readings
+    share one coarse timestamp.
+  findings: [Zigong-Q001, Zigong-T004]
   verification: inferred
-  evidence:
-  - url: https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L297-L306
-    type: code
-    title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-12-02'
-    note: oxygen_saturation block.
-  - url: https://github.com/rvandewater/Zigong_MEDS/issues/7
-    type: issue
-    title: 'Zigong_MEDS #7: Physiologically implausible nursing vitals pass through unfiltered'
-    source_date: '2026-10-22'
-    note: Out-of-range SpO2 counts.
+  supported_by: [EV-1463, EV-1430]
 - capability: label_leak_families
   status: supported-with-caveat
-  code_pattern: ^DIAGNOSIS//ICD//.* | ^FOLLOW_UP_VITAL_STATUS//.* | ^SF36//.* | ^DISCHARGE_DEPARTMENT//.* | ^INFECTION_SITE//.*
-  caveats: 'Exclude from inputs: the discharge_diagnosis_status extension column (death at discharge); FOLLOW_UP_VITAL_STATUS//*
+  code_pattern: >-
+    ^DIAGNOSIS//ICD//.* | ^FOLLOW_UP_VITAL_STATUS//.* | ^SF36//.* | ^DISCHARGE_DEPARTMENT//.* | ^INFECTION_SITE//.*
+  caveats: >-
+    Exclude from inputs: the discharge_diagnosis_status extension column (death at discharge); FOLLOW_UP_VITAL_STATUS//*
     and SF36//* (post-discharge status); DIAGNOSIS//ICD//* when predicting at or before discharge (they tie with
     HOSPITAL_DISCHARGE); transfer_reason (pre-discharge rows); INFECTION_SITE//* for early prediction; MEDICATION
     events after discharge. MEDS_DEATH can tie with HOSPITAL_DISCHARGE and ICU_DISCHARGE, so define windows inclusive
-    of the end event.'
-  findings:
-  - Zigong-L002
-  - Zigong-L003
-  - Zigong-L004
-  - Zigong-L008
-  - Zigong-L011
-  - Zigong-L010
+    of the end event.
+  findings: [Zigong-L002, Zigong-L003, Zigong-L004, Zigong-L008, Zigong-L011, Zigong-L010]
   verification: inferred
-  evidence:
-  - url: https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L167-L188
-    type: code
-    title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-12-02'
-    note: dtICD, dtOutCome and dtTransfer blocks.
-  - url: https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L333-L342
-    type: docs
-    title: Zigong_MEDS README
-    source_date: '2026-12-02'
-    note: Task-definition advice in Data notes.
+  supported_by: [EV-1388, EV-1392]
 - capability: cohort_size_caveats
   status: supported-with-caveat
-  caveats: 2,790 subjects, one stay each; ICU-anchored tasks use only about half (direct ICU admissions). Five task
-    pairs were unlisted for fewer than 10 positives or negatives in a split. In-ICU mortality prevalence was reported
+  caveats: >-
+    2,790 subjects, one stay each; ICU-anchored tasks use only about half (direct ICU admissions). Five task pairs
+    were unlisted for fewer than 10 positives or negatives in a split. In-ICU mortality prevalence was reported
     at about 40% in the registration PR, far above the published 5.8% hospital mortality.
-  findings:
-  - Zigong-S002
-  - Zigong-S003
-  - Zigong-L007
+  findings: [Zigong-S002, Zigong-S003, Zigong-L007]
   verification: verified
-  evidence:
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419
-    type: pr
-    title: 'MEDS-DEV PR #419: Unlist datasets from tasks with fewer than 10 positives or negatives in a split'
-    source_date: '2026-12-05'
-    note: 'Zigong: 5 tasks unlisted.'
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/338
-    type: pr
-    title: 'MEDS-DEV PR #338: Add the Zigong dataset'
-    source_date: '2026-10-26'
-    note: Cohort sizes and prevalence in the test plan.
+  supported_by: [EV-0387, EV-1395]

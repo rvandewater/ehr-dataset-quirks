@@ -26,9 +26,9 @@ release in schema and version.
 
 | Affected | Checked, not affected | Not assessed |
 |---|---|---|
-| [HiRID](#HiRID), [SICdb](#SICdb), [NWICU](#NWICU), [INSPIRE](#INSPIRE), [MOVER](#MOVER), [MC-MED](#MC-MED), [CDSL](#CDSL), [ALOTT](#ALOTT), [EHRSHOT](#EHRSHOT), [INSPECT](#INSPECT), [MedAlign](#MedAlign) | none | [MIMIC-IV](../../datasets/MIMIC-IV.md), [MIMIC-III](../../datasets/MIMIC-III.md), [eICU-CRD](../../datasets/eICU.md), [AmsterdamUMCdb](../../datasets/AUMCdb.md), [PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [OMOP route (generic)](../../datasets/OMOP.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md) |
+| [HiRID](#HiRID), [SICdb](#SICdb), [NWICU](#NWICU), [INSPIRE](#INSPIRE), [MOVER](#MOVER), [MC-MED](#MC-MED), [CDSL](#CDSL), [ALOTT](#ALOTT), [PIC](#PICdb), [Zigong](#Zigong), [EHRSHOT](#EHRSHOT), [INSPECT](#INSPECT), [MedAlign](#MedAlign), [Synthetic-SNUH](#Synthetic-SNUH), [Synthetic K-MIMIC](#K-MIMIC), [MEDS-DEV and ACES (general)](#MEDS-DEV) | none | [MIMIC-IV](../../datasets/MIMIC-IV.md), [MIMIC-III](../../datasets/MIMIC-III.md), [eICU-CRD](../../datasets/eICU.md), [AmsterdamUMCdb](../../datasets/AUMCdb.md), [OMOP route (generic)](../../datasets/OMOP.md) |
 
-## Datasets affected (11)
+## Datasets affected (16)
 
 ### HiRID { #HiRID }
 
@@ -82,6 +82,18 @@ Evidence: [EV-1157](../../evidence/CDSL.md#EV-1157) [PhysioNet: COVID Data for S
 
 Evidence: [EV-1242](../../evidence/ALOTT.md#EV-1242) [PhysioNet: ALarms, Outcomes Telemetry with Timing (ALOTT): a Bedside-EMR Database v1.0.0](https://physionet.org/content/alott/1.0.0/); [EV-1243](../../evidence/ALOTT.md#EV-1243) [johnclawrence/Carescape README (the dataset authors' code repository)](https://github.com/johnclawrence/Carescape/blob/e9440ea6d5e1b9890e179ce924a2eca46a0beb2e/README.md); [EV-1244](../../evidence/ALOTT.md#EV-1244) [MEDS-DEV datasets/ALOTT/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/ALOTT/README.md#L10-L45); [EV-1245](../../evidence/ALOTT.md#EV-1245) [ALOTT_MEDS 0.2.0 README](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/README.md#L54-L55)
 
+### PIC { #PICdb }
+
+**[PICdb-I003](../../findings/PICdb-I003.md)** <span class="sev sev-low">low</span> *dataset, verified* · **Credentialed PhysioNet access with CITI training; no demo subset.** Access needs a credentialed PhysioNet account, CITI 'Data or Specimens Only Research' training and the PhysioNet Credentialed Health Data Use Agreement 1.5.0. The landing-page text still describes an older application process through the PIC website. There is no open demo, so the ETL is tested on synthetic data and MEDS-DEV has no build_demo for PICdb.
+
+Evidence: [EV-1309](../../evidence/PICdb.md#EV-1309) [PhysioNet: Paediatric Intensive Care database v1.1.0](https://physionet.org/content/picdb/1.1.0/); [EV-1314](../../evidence/PICdb.md#EV-1314) [MEDS-DEV datasets/PICdb/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md)
+
+### Zigong { #Zigong }
+
+**[Zigong-I003](../../findings/Zigong-I003.md)** <span class="sev sev-low">low</span> *dataset, verified* · **Credentialed PhysioNet access; there is no open demo subset.** Files need a credentialed PhysioNet account, CITI 'Data or Specimens Only Research' training and the PhysioNet Credentialed Health Data Use Agreement 1.5.0. No demo release exists, so the ETL is tested only on synthetic rows and MEDS-DEV has no build_demo for it; MEDS-DEV integration tests do not exercise any Zigong task.
+
+Evidence: [EV-1381](../../evidence/Zigong.md#EV-1381) [PhysioNet: Critical care database comprising patients with infection at Zigong Fourth People's Hospital v1.1](https://physionet.org/content/icu-infection-zigong-fourth/1.1/); [EV-1385](../../evidence/Zigong.md#EV-1385) [Zigong_MEDS README](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L372-L381); [EV-1386](../../evidence/Zigong.md#EV-1386) [MEDS-DEV datasets/Zigong/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/README.md)
+
 ### EHRSHOT { #EHRSHOT }
 
 **[EHRSHOT-I003](../../findings/EHRSHOT-I003.md)** <span class="sev sev-info">info</span> *dataset, verified* · **Access needs a signed licence and CITI training; data may not be sent to non-HIPAA-compliant APIs.** Access requires a verified institutional email, the EHRSHOT data set licence, a research description and CITI training. The licence (modelled on PhysioNet 1.5.0) runs for 3 years, forbids sharing access, and asks that code for publications be shared. The Redivis usage text says that sending EHRSHOT data over a non-HIPAA-compliant API violates the agreement.
@@ -100,12 +112,30 @@ Evidence: [EV-0903](../../evidence/INSPECT.md#EV-0903) [Redivis API: INSPECT EHR
 
 Evidence: [EV-0906](../../evidence/MedAlign.md#EV-0906) [som-shahlab/medalign README.md](https://github.com/som-shahlab/medalign/blob/4a88e4744ea31b1fdea8b191fdc9e4dc05cf624e/README.md); [EV-0907](../../evidence/MedAlign.md#EV-0907) [MedAlign on Redivis (overview, usage, table list; read through the public Redivis API)](https://redivis.com/datasets/48nr-frxd97exb)
 
+### Synthetic-SNUH { #Synthetic-SNUH }
+
+**[Synthetic-SNUH-I002](../../findings/Synthetic-SNUH-I002.md)** <span class="sev sev-low">low</span> *dataset, verified* · **Open access under CC BY-NC 4.0; files must be downloaded by hand.** Anyone can access the files under CC BY-NC 4.0 (non-commercial); OMOP vocabulary concepts keep their own licences. There is no credentialing or DUA. The MEDS-DEV build does not download: the user fetches the Parquet zip from KHDP and passes the directory (do_download=false).
+
+Evidence: [EV-1585](../../evidence/Synthetic-SNUH.md#EV-1585) [KHDP: Synthetic-SNUH v4: synthetic OMOP CDM and KR Core FHIR records for 10,000 virtual patients (version 4.0.0)](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0); [EV-1586](../../evidence/Synthetic-SNUH.md#EV-1586) [MEDS-DEV datasets/Synthetic-SNUH/dataset.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/dataset.yaml)
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+**[K-MIMIC-I002](../../findings/K-MIMIC-I002.md)** <span class="sev sev-low">low</span> *dataset, verified* · **The landing page says open CC BY 4.0 access; the ETL README and MEDS-DEV PR say approval is needed.** The KHDP page labels the dataset 'Open / Freely available', licence CC-BY-4.0, and states that anyone can access the files under the licence. The K_MIMIC_MEDS README says the data are distributed 'after registration and approval', and the open MEDS-DEV PR sets access_policy to public_with_approval. The sources disagree; the landing page is the publisher's statement. There is no download API, so files are fetched by hand.
+
+Evidence: [EV-1632](../../evidence/K-MIMIC.md#EV-1632) [KHDP: Synthetic K-MIMIC (SYN-ICU), version 2.0.0](https://khdp.net/database/data-search-detail/SYN-ICU); [EV-1636](../../evidence/K-MIMIC.md#EV-1636) [rvandewater/K_MIMIC_MEDS README.md](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L44-L49); [EV-1637](../../evidence/K-MIMIC.md#EV-1637) [MEDS-DEV PR #372 branch: datasets/K-MIMIC/dataset.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/dataset.yaml)
+
+### MEDS-DEV and ACES (general) { #MEDS-DEV }
+
+**[MEDS-DEV-S008](../../findings/MEDS-DEV-S008.md)** <span class="sev sev-medium">medium</span> *meds-dev, verified* · **Demo-data testing covers 3 of 19 datasets and cannot validate rare tasks or thresholds.** Only MIMIC-IV, eICU and MIMIC-III-CareVue define a build_demo command; the other 16 dataset entries are never built in continuous integration, so their predicates are checked only by whoever has the data. The MIMIC-IV demo has 100 patients: 56 of the 165 tasks added for MIMIC-IV in November 2026 gave an empty or single-class cohort on it, and model tests are skipped or fail on them. The predicate-coverage test checks code matchers only (not value thresholds or other columns), warns for each unmatched matcher and fails only above 10%. To keep that test within its limit, MIMIC-IV diagnosis groups were written only if the demo contains one of their codes.
+
+Evidence: [EV-0471](../../evidence/AUMCdb.md#EV-0471) [MEDS-DEV #375: from Claude: Add 215 literature-cited tasks and diagnosis-group predicates; pin ACES 0.8.2](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/375); [EV-1528](../../evidence/MEDS-DEV.md#EV-1528) [MEDS-DEV PR #317: Validate dataset predicate code coverage against demo data](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/317); [EV-1554](../../evidence/MEDS-DEV.md#EV-1554) [MEDS-DEV datasets/*/dataset.yaml (build_demo present in MIMIC-IV, eICU, MIMIC-III-CareVue only)](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MIMIC-IV/dataset.yaml); [EV-1555](../../evidence/MEDS-DEV.md#EV-1555) [MEDS-DEV #400: meds_tab/lr: training fails on demo tasks with only one label class](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/400); [EV-1556](../../evidence/MEDS-DEV.md#EV-1556) [MEDS-DEV PR #312: Make build_demo optional, skip demo-less datasets in tests](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/312)
+
 ## Checked and found not affected (0)
 
 None recorded.
 
-## Not assessed (10)
+## Not assessed (5)
 
 No finding and no explicit all-clear is recorded for these datasets. This means unknown, not unaffected.
 
-[MIMIC-IV](../../datasets/MIMIC-IV.md), [MIMIC-III](../../datasets/MIMIC-III.md), [eICU-CRD](../../datasets/eICU.md), [AmsterdamUMCdb](../../datasets/AUMCdb.md), [PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [OMOP route (generic)](../../datasets/OMOP.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md)
+[MIMIC-IV](../../datasets/MIMIC-IV.md), [MIMIC-III](../../datasets/MIMIC-III.md), [eICU-CRD](../../datasets/eICU.md), [AmsterdamUMCdb](../../datasets/AUMCdb.md), [OMOP route (generic)](../../datasets/OMOP.md)

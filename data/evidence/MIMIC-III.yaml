@@ -1463,7 +1463,7 @@ evidence:
   summary: >-
     in_stay window requires no icu_admission in the first 24 h; label: icu_admission before discharge or death.
     Trigger hospital_admission; input is everything up to 24 h after it, which includes the HOSPITAL_ADMISSION code
-    itself; label is a later icu_admission in the stay.
+    itself; label is a later icu_admission in the stay. supported_datasets includes PICdb at ec07466.
 - id: EV-0746
   type: code
   url: >-

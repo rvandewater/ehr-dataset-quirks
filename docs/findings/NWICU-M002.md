@@ -41,7 +41,7 @@ Limits these capabilities for defining tasks on this dataset:
 - Related: [NWICU-M003](NWICU-M003.md) ([NWICU](../datasets/NWICU.md)) No fluid input or output tables: urine output, infusion rates and fluid balance cannot be derived
 - Related: [NWICU-M004](NWICU-M004.md) ([NWICU](../datasets/NWICU.md)) No microbiology, clinical notes, waveforms or imaging
 
-Other datasets with findings under [`missing:table`](../problems/missing/table.md) (8):
+Other datasets with findings under [`missing:table`](../problems/missing/table.md) (11):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-M010](MIMIC-IV-M010.md) Reported: most 2020-2022 ICU stays have no inputevents, ingredientevents or procedureevents rows
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-M002](MIMIC-III-M002.md) The ETL does not read notes, microbiology, charted dates, callout, caregivers or the CPT dictionary; [MIMIC-III-T009](MIMIC-III-T009.md) ED registration and exit times exist only as two columns of admissions; admission can precede ED exit
@@ -49,10 +49,13 @@ Other datasets with findings under [`missing:table`](../problems/missing/table.m
 - [SICdb](../datasets/SICdb.md): [SICdb-M002](SICdb-M002.md) Only one ICD-10 main diagnosis per case is released; secondary diagnoses are available on request only; [SICdb-M003](SICdb-M003.md) No procedure codes, DRG, billing or emergency-department data; surgery is described only by a few case fields
 - [MOVER](../datasets/MOVER.md): [MOVER-M009](MOVER-M009.md) Default build leaves out patient_history and patient_coding, so it has ICD-9 visit diagnoses only and no billing codes
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-M005](ALOTT-M005.md) Not extracted by the ETL: telemetry, social history, medication order date and comment columns
+- [PIC](../datasets/PICdb.md): [PICdb-M004](PICdb-M004.md) No clinical notes, report contents, waveforms, procedure codes, DRG or transfer history
+- [Zigong](../datasets/Zigong.md): [Zigong-M003](Zigong-M003.md) Seven tables only: no procedures, microbiology, waveforms or administration records
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-T002](MedAlign-T002.md) Only 37 observation_period rows and 4 death rows for 275 persons
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-M001](Synthetic-SNUH-M001.md) No vital signs, notes, allergies, immunisations, imaging or pathology; several OMOP tables are empty; [Synthetic-SNUH-M004](Synthetic-SNUH-M004.md) No concept_relationship table: codes have descriptions but no parent codes
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-M004](OMOP-M004.md) Tables not converted: cost, location, fact_relationship, cohort tables; payer_plan_period, note_nlp and episode are opt-in
 - *This dataset*: [NWICU-M003](NWICU-M003.md), [NWICU-C007](NWICU-C007.md), [NWICU-S008](NWICU-S008.md)
 
 ## Record
 
-Node `finding:NWICU-M002` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/NWICU-M002/`. Source of truth: `data/findings/NWICU.yaml`. JSON: [`api/datasets/NWICU.json`](../api/datasets/NWICU.json).
+Node `finding:NWICU-M002` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/NWICU-M002/`. Source of truth: `data/findings/NWICU.yaml`. JSON: [`api/datasets/NWICU.json`](../api/datasets/NWICU.json).

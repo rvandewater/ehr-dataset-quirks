@@ -1558,6 +1558,27 @@ Cite the dataset as its host asks, the ETL that produced your MEDS build, and ME
       doi = {10.13026/C2WM1R},
       url = {https://doi.org/10.13026/C2WM1R}
     }
+
+    @article{pollard_physionet_2026, title={PhysioNet as a global platform for biomedical research}, volume={1}, ISSN={3005-0693}, url={http://dx.doi.org/10.1038/s44360-026-00096-z}, DOI={10.1038/s44360-026-00096-z}, number={8}, journal={Nature Health}, publisher={Springer Science and Business Media LLC}, author={Pollard, Tom and Moody, Benjamin E. and Lehman, Li-wei H. and Gow, Brian J. and Fernandes, Chrystinne and Xie, Chen and Johnson, Alistair and Mark, Roger G. and Heldt, Thomas}, year={2026}, month=Mar, pages={792–795} }
+
+    @misc{PhysioNet-eicu-crd-demo-2.0.1,
+      doi = {10.13026/4MXK-NA84},
+      url = {https://physionet.org/content/eicu-crd-demo/2.0.1/},
+      author = {Johnson, Alistair and Pollard, Tom and Badawi, Omar and Raffa, Jesse},
+      title = {eICU Collaborative Research Database Demo},
+      publisher = {PhysioNet},
+      year = {2021}
+    }
+
+    @misc{eicu_meds_software,
+      doi = {10.5281/ZENODO.17535692},
+      url = {https://zenodo.org/doi/10.5281/zenodo.17535692},
+      author = {McDermott, Matthew and Zhu, Mingcheng and van de Water, Robin Philippus},
+      title = {eICU_MEDS: eICU MEDS Extraction ETL},
+      publisher = {Zenodo},
+      year = {2026},
+      copyright = {MIT License}
+    }
     ```
 
 ## Gaps

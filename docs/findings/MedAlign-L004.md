@@ -37,7 +37,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`leakage:split`](../problems/leakage/split.md) (11):
+Other datasets with findings under [`leakage:split`](../problems/leakage/split.md) (12):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L016](MIMIC-IV-L016.md) MIMIC-IV overlaps MIMIC-III for 2008-2012 and patient identifiers cannot be linked between them; [MIMIC-IV-I004](MIMIC-IV-I004.md) A held-out set of patients was removed in v2.1 and is kept internally as a test set; [MIMIC-IV-L017](MIMIC-IV-L017.md) The ETL splits by subject (80/10/10); a subject_id is a merged medical record number
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-L001](MIMIC-III-L001.md) Full MIMIC-III and MIMIC-IV contain the same 2008-2012 admissions under different IDs and date shifts, and cannot be linked; [MIMIC-III-L012](MIMIC-III-L012.md) Subject-level splits are safe inside one build, but subject_id values are not comparable across MIMIC-III and MIMIC-IV; [MIMIC-III-L013](MIMIC-III-L013.md) A user reports re-identifying MIMIC-III admissions inside MIMIC-IV from diagnoses and preserved clock times
@@ -50,9 +50,10 @@ Other datasets with findings under [`leakage:split`](../problems/leakage/split.m
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-L006](EHRSHOT-L006.md) The official splits come from a hash split of the whole Stanford database, shared with the released foundation models; [EHRSHOT-S003](EHRSHOT-S003.md) EHRShot-OMOP uses random 80/10/10 splits; the official benchmark is about one third each; [EHRSHOT-I004](EHRSHOT-I004.md) Person IDs are the source database's IDs; the same patients may appear in INSPECT and MedAlign
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L007](INSPECT-L007.md) Official splits are per patient and exclude RSPECT/RadFusion overlap; INSPECT-OMOP uses random splits
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L008](OMOP-L008.md) Random splits by default; no split in meds_etl output
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-L007](MEDS-DEV-L007.md) Splits are per subject, so they protect against leakage only when a subject is a person; [MEDS-DEV-E003](MEDS-DEV-E003.md) MEDS-Extract's default split is a random 80/10/10 draw of subject IDs with seed 1
 - *This dataset*: [MedAlign-L001](MedAlign-L001.md)
 
-Other datasets with findings under [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) (9):
+Other datasets with findings under [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) (10):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L013](MIMIC-IV-L013.md) The ICD-9 to ICD-10 switch (October 2015) makes the code edition a proxy for calendar period
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-T003](MIMIC-III-T003.md) Patients older than 89 have their date of birth set 300 years before their first admission; [MIMIC-III-L013](MIMIC-III-L013.md) A user reports re-identifying MIMIC-III admissions inside MIMIC-IV from diagnoses and preserved clock times
@@ -61,10 +62,11 @@ Other datasets with findings under [`leakage:deid-artefact`](../problems/leakage
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-T002](INSPIRE-T002.md) The ETL anchors every patient's time zero at 2016-01-01, so all first admissions share one timestamp
 - [MOVER](../datasets/MOVER.md): [MOVER-T007](MOVER-T007.md) 3,839 line/drain removal times in 2057-2058 are a placeholder; the ETL nulls every time after the release date
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-T001](MC-MED-T001.md) All dates are shifted per patient into 2150-2350; only the quarter of the first visit is preserved; [MC-MED-T002](MC-MED-T002.md) Age is perturbed by -2..+2 years independently at every visit and clipped to 18-90; there is no birth date; [MC-MED-T007](MC-MED-T007.md) PMH entries without a date sit at the placeholder 2150-01-01 in ETL 0.3.0/0.4.0 (moved to first ED arrival on main)
+- [Zigong](../datasets/Zigong.md): [Zigong-T001](Zigong-T001.md) All times are hour offsets from hospital admission; the ETL puts every admission at 1970-01-01 00:00; [Zigong-T005](Zigong-T005.md) Ages above 89 are random numbers from 90 to 120; age is whole years and MEDS_BIRTH is a pseudo date
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-L002](EHRSHOT-L002.md) Every patient's dates are shifted by one random offset into 2100-2200; real calendar time is not recoverable; [EHRSHOT-I004](EHRSHOT-I004.md) Person IDs are the source database's IDs; the same patients may appear in INSPECT and MedAlign
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L006](INSPECT-L006.md) Dates are shifted per patient (2100-2200 style); image, report and EHR are linked only through mapping files
 - *This dataset*: [MedAlign-L005](MedAlign-L005.md), [MedAlign-L006](MedAlign-L006.md)
 
 ## Record
 
-Node `finding:MedAlign-L004` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/MedAlign-L004/`. Source of truth: `data/findings/MedAlign.yaml`. JSON: [`api/datasets/MedAlign.json`](../api/datasets/MedAlign.json).
+Node `finding:MedAlign-L004` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MedAlign-L004/`. Source of truth: `data/findings/MedAlign.yaml`. JSON: [`api/datasets/MedAlign.json`](../api/datasets/MedAlign.json).

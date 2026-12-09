@@ -132,6 +132,26 @@ Limited by: [ALOTT-L002](../findings/ALOTT-L002.md) Primary and secondary diagno
 
 Evidence: [EV-1299](../evidence/ALOTT.md#EV-1299) ([rvandewater/ALOTT_MEDS@c040534: src/ALOTT_MEDS/event_configs.yaml#L93-L99](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/src/ALOTT_MEDS/event_configs.yaml#L93-L99)), [EV-0167](../evidence/MIMIC-IV.md#EV-0167) ([Medical-Event-Data-Standard/MEDS-DEV#477](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/477))
 
+### PIC { #PICdb }
+
+<span class="sev sev-high">not possible</span>
+
+Final diagnoses have no time and are stamped at hospital discharge; only the single admitting diagnosis is timed (at admission).
+
+Limited by: [PICdb-L001](../findings/PICdb-L001.md) Diagnosis codes are billing codes assigned at the end of the stay, with no timestamp; the ETL stamps them at discharge; [PICdb-L002](../findings/PICdb-L002.md) The admitting diagnosis is emitted as a coded event at admission time and MEDS-DEV diagnosis predicates match it
+
+Evidence: [EV-1375](../evidence/PICdb.md#EV-1375) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L220-L229](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L220-L229))
+
+### Zigong { #Zigong }
+
+<span class="sev sev-high">not possible</span>
+
+The source has no diagnosis time; all diagnoses are stamped at hospital discharge.
+
+Limited by: [Zigong-L003](../findings/Zigong-L003.md) Diagnoses have no time in the source; the ETL stamps all of them at hospital discharge
+
+Evidence: [EV-1452](../evidence/Zigong.md#EV-1452) ([rvandewater/Zigong_MEDS@a7608bc: src/Zigong_MEDS/event_configs.yaml#L167-L175](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L167-L175))
+
 ### EHRSHOT { #EHRSHOT }
 
 <span class="sev sev-medium">caveat</span>
@@ -162,6 +182,26 @@ Limited by: [MedAlign-T001](../findings/MedAlign-T001.md) STARR-OMOP conventions
 
 Evidence: [EV-0848](../evidence/EHRSHOT.md#EV-0848) ([rvandewater/OMOP_MEDS@5115be6: docs/convert/times.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/times.md))
 
+### Synthetic-SNUH { #Synthetic-SNUH }
+
+<span class="sev sev-medium">caveat</span> · *inferred*
+
+Conditions carry condition_start_date only and are placed at 23:59:59 of that date. Whether the synthetic date reflects diagnosis or billing time is not documented; OMOP_MEDS moves billing/discharge-type rows to the visit end by default.
+
+Limited by: [Synthetic-SNUH-T001](../findings/Synthetic-SNUH-T001.md) The export has dates only: every *_datetime column is empty
+
+Evidence: [EV-1619](../evidence/Synthetic-SNUH.md#EV-1619) ([rvandewater/OMOP_MEDS@5115be6: docs/reference/time-handling.md#L19-L23](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md#L19-L23))
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-high">not possible</span>
+
+No diagnosis time in the source; K_MIMIC_MEDS places codes at discharge, ji-ch01 at admission (leak).
+
+Limited by: [K-MIMIC-T004](../findings/K-MIMIC-T004.md) Diagnoses and ICD procedures are timed at hospital discharge (K_MIMIC_MEDS); [K-MIMIC-E001](../findings/K-MIMIC-E001.md) The ji-ch01 conversion stamps diagnoses at admission time, leaking discharge diagnoses
+
+Evidence: [EV-1682](../evidence/K-MIMIC.md#EV-1682) ([rvandewater/K_MIMIC_MEDS@de3f383: src/K_MIMIC_MEDS/configs/event_configs.yaml#L179-L192](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L179-L192)), [EV-1654](../evidence/K-MIMIC.md#EV-1654) ([ji-ch01/K-MIMIC-MEDS@61fb383: src/kmimic_meds/etl/meds_convert.py#L337-L369](https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/src/kmimic_meds/etl/meds_convert.py#L337-L369))
+
 ### OMOP route (generic) { #OMOP }
 
 <span class="sev sev-medium">caveat</span>
@@ -174,7 +214,7 @@ Evidence: [EV-0846](../evidence/EHRSHOT.md#EV-0846) ([rvandewater/OMOP_MEDS@5115
 
 ## No record
 
-Unknown for: [PIC](../datasets/PICdb.md), [Zigong](../datasets/Zigong.md), [Synthetic-SNUH](../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (215)
 

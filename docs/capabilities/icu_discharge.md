@@ -154,13 +154,25 @@ MEDS-DEV `ALOTT` predicate: `ICU_DISCHARGE`
 
 ### PIC { #PICdb }
 
-No task-support record; status unknown.
+<span class="sev sev-medium">caveat</span> · pattern `^ICU_DISCHARGE//.*`
+
+ICU_DISCHARGE//&lt;last care unit> at OUTTIME. 968 of 971 deaths coincide with the subject's last ICU discharge, so death ties with this event.
+
+Limited by: [PICdb-L004](../findings/PICdb-L004.md) MEDS_DEATH uses the earliest ADMISSIONS.DEATHTIME (fallback DOD) and almost always coincides with discharge; [PICdb-T004](../findings/PICdb-T004.md) An ICU stay groups ICU admissions within 24 hours of each other; ICUSTAY_ID is generated
+
+Evidence: [EV-1369](../evidence/PICdb.md#EV-1369) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L204-L218](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L204-L218)), [EV-1370](../evidence/PICdb.md#EV-1370) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/predicates.yaml#L15-L17](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/predicates.yaml#L15-L17))
 
 MEDS-DEV `PICdb` predicate: `regex ^ICU_DISCHARGE//.*`
 
 ### Zigong { #Zigong }
 
-No task-support record; status unknown.
+<span class="sev sev-medium">caveat</span> · pattern `ICU_DISCHARGE`
+
+ICU_DISCHARGE at anchor + dtBaseline.ICU_discharge_time, one per subject; reported to equal the stop time of the last ICU-department transfer row, so a stay with several ICU episodes has a single (last) ICU discharge. Day-precision deaths cluster around it.
+
+Limited by: [Zigong-T003](../findings/Zigong-T003.md) No ICU admission time exists; only ICU discharge is recorded; [Zigong-L005](../findings/Zigong-L005.md) Death_Date has about day precision; the ETL moves deaths dated before discharge to the discharge timestamp
+
+Evidence: [EV-1407](../evidence/Zigong.md#EV-1407) ([rvandewater/Zigong_MEDS@a7608bc: src/Zigong_MEDS/event_configs.yaml#L132-L139](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L132-L139)), [EV-1405](../evidence/Zigong.md#EV-1405) ([rvandewater/Zigong_MEDS#2](https://github.com/rvandewater/Zigong_MEDS/issues/2))
 
 MEDS-DEV `Zigong` predicate: `ICU_DISCHARGE`
 
@@ -196,6 +208,26 @@ No MEDS-DEV predicates; not assessed on data.
 
 Evidence: [EV-0911](../evidence/MedAlign.md#EV-0911) ([github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf87...](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets))
 
+### Synthetic-SNUH { #Synthetic-SNUH }
+
+<span class="sev sev-high">not possible</span>
+
+As icu_admission.
+
+Limited by: [Synthetic-SNUH-M002](../findings/Synthetic-SNUH-M002.md) No visit_detail rows and no care sites, so ICU stays cannot be identified
+
+Evidence: [EV-1596](../evidence/Synthetic-SNUH.md#EV-1596) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L24-L25](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L24-L25))
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-medium">caveat</span> · pattern `^ICU_DISCHARGE//.*`
+
+ICU_DISCHARGE//&lt;last_careunit>; 31% of ICU events fall after outtime.
+
+Limited by: [K-MIMIC-L001](../findings/K-MIMIC-L001.md) 11-19% of bedside and laboratory events are timestamped after hospital discharge
+
+Evidence: [EV-1673](../evidence/K-MIMIC.md#EV-1673) ([rvandewater/K_MIMIC_MEDS@de3f383: src/K_MIMIC_MEDS/configs/event_configs.yaml#L302-L304](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L302-L304)), [EV-1674](../evidence/K-MIMIC.md#EV-1674) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L135-L136](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L135-L136))
+
 ### OMOP route (generic) { #OMOP }
 
 <span class="sev sev-medium">caveat</span> · pattern `VISIT_DETAIL//<vocab>//<code>//end`
@@ -208,7 +240,7 @@ Evidence: [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6
 
 ## No record
 
-Unknown for: [Synthetic-SNUH](../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (10)
 

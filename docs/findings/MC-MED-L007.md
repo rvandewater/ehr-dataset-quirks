@@ -48,7 +48,7 @@ Limits these capabilities for defining tasks on this dataset:
 - Related: [MC-MED-T004](MC-MED-T004.md) ([MC-MED](../datasets/MC-MED.md)) No hospital discharge timestamp: only a whole-day Hosp_LOS; the ETL reconstructs discharge to about one day
 - Related: [MC-MED-L004](MC-MED-L004.md) ([MC-MED](../datasets/MC-MED.md)) Deaths are in-hospital only, derived from the discharge disposition; no death date, no registry link
 
-Other datasets with findings under [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) (9):
+Other datasets with findings under [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) (13):
 
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-L011](MIMIC-III-L011.md) Organ-donor accounts are extra admissions after death whose free-text diagnosis names them; [MIMIC-III-Q001](MIMIC-III-Q001.md) Admissions contain administrative time errors: discharge before admission and death before admission
 - [HiRID](../datasets/HiRID.md): [HiRID-T008](HiRID-T008.md) About 9,300 stays have observations before admissiontime; cumulative variables can start at noon
@@ -58,9 +58,13 @@ Other datasets with findings under [`quality:events-outside-stay`](../problems/q
 - [MOVER](../datasets/MOVER.md): [MOVER-M005](MOVER-M005.md) 3,419 surgeries of 1,972 cohort patients have labs, medications or events but no row in patient_information; [MOVER-Q006](MOVER-Q006.md) Events exist outside hospital stays: 1.9% of flowsheet events, outpatient labs and medications
 - [CDSL](../datasets/CDSL.md): [CDSL-L002](CDSL-L002.md) Death is stamped at 00:00 of the discharge date: before the ICU discharge and before the last day's events; [CDSL-T002](CDSL-T002.md) Hospital admission and discharge are dates only and sit at 00:00; ED, ICU, vital and imaging events have a time of day
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-T003](ALOTT-T003.md) Labs and orders carry only a date: the ETL places orders and results at 23:59:59 of that day; [ALOTT-T006](ALOTT-T006.md) ICU stays have only a start and an end time (no unit); some ICU stamps precede the hospital admission; [ALOTT-S004](ALOTT-S004.md) ICU-transfer and ICU tasks list ALOTT, but a third of the negatives have an ICU stamp just before admission
+- [PIC](../datasets/PICdb.md): [PICdb-L006](PICdb-L006.md) Most ICU admissions are stamped before their hospital admission, which breaks ICU-transfer task logic; [PICdb-T003](PICdb-T003.md) Some newborn admissions start up to a day before the recorded time of birth
+- [Zigong](../datasets/Zigong.md): [Zigong-L010](Zigong-L010.md) Prescriptions are not bounded by discharge: orders can follow HOSPITAL_DISCHARGE and MEDS_DEATH; [Zigong-T007](Zigong-T007.md) Events before admission are kept down to about 24 h; later-than-discharge labs and nursing rows are dropped
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-T006](EHRSHOT-T006.md) Events before birth are moved to after birth in the official release
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-L001](K-MIMIC-L001.md) 11-19% of bedside and laboratory events are timestamped after hospital discharge; [K-MIMIC-L002](K-MIMIC-L002.md) Every deceased subject has events after the death time
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T009](MEDS-DEV-T009.md) Repeated triggers (every/until) run to the end of the record when no 'until' event follows
 
-Other datasets with findings under [`time:resolution`](../problems/time/resolution.md) (11):
+Other datasets with findings under [`time:resolution`](../problems/time/resolution.md) (16):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-T004](MIMIC-IV-T004.md) Columns ending in 'date' have day resolution and charted times are often rounded to the hour; [MIMIC-IV-M016](MIMIC-IV-M016.md) Charted ICU values are nurse-validated entries, typically hourly, not the monitor's raw signal
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-T005](MIMIC-III-T005.md) Charted values use hourly charttime blocks and are validated later (storetime); the ETL keeps only charttime
@@ -72,9 +76,14 @@ Other datasets with findings under [`time:resolution`](../problems/time/resoluti
 - [MOVER](../datasets/MOVER.md): [MOVER-Q007](MOVER-Q007.md) Timestamps use two layouts, one with two-digit years
 - [CDSL](../datasets/CDSL.md): [CDSL-T004](CDSL-T004.md) Lab time is the time of the request, and a time of day exists only for emergency labs
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-T006](ALOTT-T006.md) ICU stays have only a start and an end time (no unit); some ICU stamps precede the hospital admission; [ALOTT-T005](ALOTT-T005.md) Identical same-day events are merged and same-day results cannot be ordered
+- [PIC](../datasets/PICdb.md): [PICdb-T006](PICdb-T006.md) ICU vital signs are intermittent nurse-charted values; frequent monitoring exists only during surgery; [PICdb-T008](PICdb-T008.md) INPUTEVENTS holds one calculated fluid-intake total per morning, with no item identifier
+- [Zigong](../datasets/Zigong.md): [Zigong-L005](Zigong-L005.md) Death_Date has about day precision; the ETL moves deaths dated before discharge to the discharge timestamp; [Zigong-T004](Zigong-T004.md) Nursing chart times are coarse: many readings of one vital share a timestamp
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-C001](MedAlign-C001.md) The paper's EHR format is one XML document per patient; the Redivis release is OMOP tables
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-T003](Synthetic-SNUH-T003.md) Nearly every inpatient lab falls on the admission day; [Synthetic-SNUH-S004](Synthetic-SNUH-S004.md) A stay ending on the admission day spans 00:00 to 23:59:59, and length of stay is counted in whole days
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-Q001](K-MIMIC-Q001.md) The data are GAN-generated (EHR-safe) from SNUH ICU records as 30 hourly frames per admission; [K-MIMIC-T003](K-MIMIC-T003.md) Birth is known by year only, and 79 subjects have no birth event
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T010](MEDS-DEV-T010.md) Window lengths are fixed durations: a year is 365 days and a month 30 days in MEDS-DEV tasks
 - *This dataset*: [MC-MED-L004](MC-MED-L004.md), [MC-MED-T004](MC-MED-T004.md)
 
 ## Record
 
-Node `finding:MC-MED-L007` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/MC-MED-L007/`. Source of truth: `data/findings/MC-MED.yaml`. JSON: [`api/datasets/MC-MED.json`](../api/datasets/MC-MED.json).
+Node `finding:MC-MED-L007` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MC-MED-L007/`. Source of truth: `data/findings/MC-MED.yaml`. JSON: [`api/datasets/MC-MED.json`](../api/datasets/MC-MED.json).

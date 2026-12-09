@@ -201,8 +201,8 @@ Repository: [rvandewater/PICdb_MEDS](https://github.com/rvandewater/PICdb_MEDS).
 
 | Release | Date | Observed in | Introduced | Fixed or mitigated |
 |---|---|---|---|---|
-| <a id="PICdb_MEDS-0.3.0"></a>[0.3.0](https://github.com/rvandewater/PICdb_MEDS/releases/tag/0.3.0) | 2026-11-27 |  |  |  |
-| <a id="PICdb_MEDS-0.2.0"></a>[0.2.0](https://github.com/rvandewater/PICdb_MEDS/releases/tag/0.2.0) | 2026-11-21 |  |  |  |
+| <a id="PICdb_MEDS-0.3.0"></a>[0.3.0](https://github.com/rvandewater/PICdb_MEDS/releases/tag/0.3.0) | 2026-11-27 | 20 findings |  |  |
+| <a id="PICdb_MEDS-0.2.0"></a>[0.2.0](https://github.com/rvandewater/PICdb_MEDS/releases/tag/0.2.0) | 2026-11-21 | [PICdb-M003](findings/PICdb-M003.md) [PICdb-T003](findings/PICdb-T003.md) [PICdb-C004](findings/PICdb-C004.md) [PICdb-S004](findings/PICdb-S004.md) [PICdb-S005](findings/PICdb-S005.md) [PICdb-S001](findings/PICdb-S001.md) [PICdb-S002](findings/PICdb-S002.md) [PICdb-S003](findings/PICdb-S003.md) [PICdb-S007](findings/PICdb-S007.md) [PICdb-S006](findings/PICdb-S006.md) | [PICdb-E001](findings/PICdb-E001.md) |  |
 | <a id="PICdb_MEDS-0.1.0"></a>[0.1.0](https://github.com/rvandewater/PICdb_MEDS/releases/tag/0.1.0) | 2026-11-12 |  |  |  |
 | <a id="PICdb_MEDS-0.0.5"></a>[0.0.5](https://github.com/rvandewater/PICdb_MEDS/releases/tag/0.0.5) | 2026-11-11 |  |  |  |
 | <a id="PICdb_MEDS-0.0.3"></a>[0.0.3](https://github.com/rvandewater/PICdb_MEDS/releases/tag/0.0.3) | 2026-11-04 |  |  |  |
@@ -215,10 +215,10 @@ Repository: [rvandewater/Zigong_MEDS](https://github.com/rvandewater/Zigong_MEDS
 
 | Release | Date | Observed in | Introduced | Fixed or mitigated |
 |---|---|---|---|---|
-| <a id="Zigong_MEDS-0.7.0"></a>[0.7.0](https://github.com/rvandewater/Zigong_MEDS/releases/tag/0.7.0) | 2026-12-02 |  |  |  |
+| <a id="Zigong_MEDS-0.7.0"></a>[0.7.0](https://github.com/rvandewater/Zigong_MEDS/releases/tag/0.7.0) | 2026-12-02 | 21 findings | [Zigong-E001](findings/Zigong-E001.md) |  |
 | <a id="Zigong_MEDS-0.6.0"></a>[0.6.0](https://github.com/rvandewater/Zigong_MEDS/releases/tag/0.6.0) | 2026-11-27 |  |  |  |
-| <a id="Zigong_MEDS-0.5.0"></a>[0.5.0](https://github.com/rvandewater/Zigong_MEDS/releases/tag/0.5.0) | 2026-11-21 |  |  |  |
-| <a id="Zigong_MEDS-0.4.0"></a>[0.4.0](https://github.com/rvandewater/Zigong_MEDS/releases/tag/0.4.0) | 2026-11-12 |  |  |  |
+| <a id="Zigong_MEDS-0.5.0"></a>[0.5.0](https://github.com/rvandewater/Zigong_MEDS/releases/tag/0.5.0) | 2026-11-21 | [Zigong-M005](findings/Zigong-M005.md) [Zigong-C004](findings/Zigong-C004.md) [Zigong-S003](findings/Zigong-S003.md) [Zigong-S004](findings/Zigong-S004.md) [Zigong-S001](findings/Zigong-S001.md) [Zigong-S002](findings/Zigong-S002.md) [Zigong-S005](findings/Zigong-S005.md) [Zigong-S006](findings/Zigong-S006.md) | [Zigong-E002](findings/Zigong-E002.md) |  |
+| <a id="Zigong_MEDS-0.4.0"></a>[0.4.0](https://github.com/rvandewater/Zigong_MEDS/releases/tag/0.4.0) | 2026-11-12 |  | [Zigong-L005](findings/Zigong-L005.md) |  |
 | <a id="Zigong_MEDS-0.3.1"></a>[0.3.1](https://github.com/rvandewater/Zigong_MEDS/releases/tag/0.3.1) | 2026-10-26 |  |  |  |
 | <a id="Zigong_MEDS-0.3.0"></a>[0.3.0](https://github.com/rvandewater/Zigong_MEDS/releases/tag/0.3.0) | 2026-10-26 |  |  |  |
 
@@ -228,6 +228,7 @@ Repository: [rvandewater/K_MIMIC_MEDS](https://github.com/rvandewater/K_MIMIC_ME
 
 | Release | Date | Observed in | Introduced | Fixed or mitigated |
 |---|---|---|---|---|
+| <a id="K_MIMIC_MEDS-HEAD"></a>[HEAD](https://github.com/rvandewater/K_MIMIC_MEDS) |  | 21 findings |  |  |
 
 ## K-MIMIC-MEDS { #K-MIMIC-MEDS }
 
@@ -242,8 +243,8 @@ Repository: [rvandewater/OMOP_MEDS](https://github.com/rvandewater/OMOP_MEDS). C
 
 | Release | Date | Observed in | Introduced | Fixed or mitigated |
 |---|---|---|---|---|
-| <a id="OMOP_MEDS-v0.7.0"></a>[v0.7.0](https://github.com/rvandewater/OMOP_MEDS/releases/tag/v0.7.0) | 2026-12-03 | 34 findings |  | [EHRSHOT-L005](findings/EHRSHOT-L005.md) [EHRSHOT-T005](findings/EHRSHOT-T005.md) [INSPECT-C003](findings/INSPECT-C003.md) [OMOP-L001](findings/OMOP-L001.md) [OMOP-L006](findings/OMOP-L006.md) [OMOP-M003](findings/OMOP-M003.md) [OMOP-C002](findings/OMOP-C002.md) [OMOP-C005](findings/OMOP-C005.md) |
-| <a id="OMOP_MEDS-v0.6.0"></a>[v0.6.0](https://github.com/rvandewater/OMOP_MEDS/releases/tag/v0.6.0) | 2026-11-25 | [INSPECT-C003](findings/INSPECT-C003.md) [OMOP-L006](findings/OMOP-L006.md) [OMOP-M003](findings/OMOP-M003.md) [OMOP-C002](findings/OMOP-C002.md) [OMOP-C005](findings/OMOP-C005.md) |  |  |
+| <a id="OMOP_MEDS-v0.7.0"></a>[v0.7.0](https://github.com/rvandewater/OMOP_MEDS/releases/tag/v0.7.0) | 2026-12-03 | 49 findings |  | [EHRSHOT-L005](findings/EHRSHOT-L005.md) [EHRSHOT-T005](findings/EHRSHOT-T005.md) [INSPECT-C003](findings/INSPECT-C003.md) [OMOP-L001](findings/OMOP-L001.md) [OMOP-L006](findings/OMOP-L006.md) [OMOP-M003](findings/OMOP-M003.md) [OMOP-C002](findings/OMOP-C002.md) [OMOP-C005](findings/OMOP-C005.md) |
+| <a id="OMOP_MEDS-v0.6.0"></a>[v0.6.0](https://github.com/rvandewater/OMOP_MEDS/releases/tag/v0.6.0) | 2026-11-25 | [INSPECT-C003](findings/INSPECT-C003.md) [OMOP-L006](findings/OMOP-L006.md) [OMOP-M003](findings/OMOP-M003.md) [OMOP-C002](findings/OMOP-C002.md) [OMOP-C005](findings/OMOP-C005.md) |  | [Synthetic-SNUH-E001](findings/Synthetic-SNUH-E001.md) |
 | <a id="OMOP_MEDS-v0.5.0"></a>[v0.5.0](https://github.com/rvandewater/OMOP_MEDS/releases/tag/v0.5.0) | 2026-11-12 |  |  |  |
 | <a id="OMOP_MEDS-v0.4.0"></a>[v0.4.0](https://github.com/rvandewater/OMOP_MEDS/releases/tag/v0.4.0) | 2026-11-03 |  |  |  |
 | <a id="OMOP_MEDS-v0.3.0"></a>[v0.3.0](https://github.com/rvandewater/OMOP_MEDS/releases/tag/v0.3.0) | 2026-07-13 |  |  |  |

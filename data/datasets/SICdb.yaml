@@ -175,7 +175,8 @@ citations:
     Pollard et al. (2026). PhysioNet platform paper. Nature Health, 1(8), 792-795. https://doi.org/10.1038/s44360-026-00096-z
     (author list and title as given on the PhysioNet landing page; not copied here in full)
   source: https://physionet.org/content/sicdb/1.0.8/
-  bibtex: null
+  bibtex: |
+    @article{pollardPhysioNet2026, title={PhysioNet as a global platform for biomedical research}, volume={1}, ISSN={3005-0693}, url={http://dx.doi.org/10.1038/s44360-026-00096-z}, DOI={10.1038/s44360-026-00096-z}, number={8}, journal={Nature Health}, publisher={Springer Science and Business Media LLC}, author={Pollard, Tom and Moody, Benjamin E. and Lehman, Li-wei H. and Gow, Brian J. and Fernandes, Chrystinne and Xie, Chen and Johnson, Alistair and Mark, Roger G. and Heldt, Thomas}, year={2026}, month=Mar, pages={792–795} }
 - key: rodemundSICdbICM2023
   role: related
   required: false
@@ -183,7 +184,8 @@ citations:
     Rodemund, N., et al. (2023). The Salzburg Intensive Care database (SICdb): an openly available critical care
     dataset. Intensive Care Medicine, 49(6), 700-702. https://doi.org/10.1007/s00134-023-07046-3
   source: https://doi.org/10.1007/s00134-023-07046-3
-  bibtex: null
+  bibtex: |
+    @article{rodemundSICdbICM2023, title={The Salzburg Intensive Care database (SICdb): an openly available critical care dataset}, volume={49}, ISSN={1432-1238}, url={http://dx.doi.org/10.1007/s00134-023-07046-3}, DOI={10.1007/s00134-023-07046-3}, number={6}, journal={Intensive Care Medicine}, publisher={Springer Science and Business Media LLC}, author={Rodemund, Niklas and Wernly, Bernhard and Jung, Christian and Cozowicz, Crispiana and Koköfer, Andreas}, year={2023}, month=Apr, pages={700–702} }
 - key: sadeghiSICdbMIMIC2024
   role: related
   required: false
@@ -191,7 +193,8 @@ citations:
     Sadeghi, S., Hempel, L., Rodemund, N., & Kirsten, T. (2024). Salzburg Intensive Care database (SICdb): a detailed
     exploration and comparative analysis with MIMIC-IV. Scientific Reports, 14, 11438. https://doi.org/10.1038/s41598-024-61380-0
   source: https://doi.org/10.1038/s41598-024-61380-0
-  bibtex: null
+  bibtex: |
+    @article{sadeghiSICdbMIMIC2024, title={Salzburg Intensive Care database (SICdb): a detailed exploration and comparative analysis with MIMIC-IV}, volume={14}, ISSN={2045-2322}, url={http://dx.doi.org/10.1038/s41598-024-61380-0}, DOI={10.1038/s41598-024-61380-0}, number={1}, journal={Scientific Reports}, publisher={Springer Science and Business Media LLC}, author={Sadeghi, Sina and Hempel, Lars and Rodemund, Niklas and Kirsten, Toralf}, year={2024}, month=May }
 - key: van_de_Water_SICdb_MEDS_ETL_2025
   role: etl
   required: false

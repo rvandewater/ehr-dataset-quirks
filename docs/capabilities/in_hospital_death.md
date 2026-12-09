@@ -132,6 +132,26 @@ Limited by: [ALOTT-L001](../findings/ALOTT-L001.md) No death information at all:
 
 Evidence: [EV-1296](../evidence/ALOTT.md#EV-1296) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/ALOTT/README.md#L40-L42](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/ALOTT/README.md#L40-L42))
 
+### PIC { #PICdb }
+
+<span class="sev sev-ok">supported</span> · pattern `MEDS_DEATH`
+
+MEDS_DEATH at or before HOSPITAL_DISCHARGE (usually the same timestamp, and the same as the last ICU_DISCHARGE). No discharge-disposition code; the source HOSPITAL_EXPIRE_FLAG is not emitted. Published hospital mortality 7.2% (971).
+
+Limited by: [PICdb-L004](../findings/PICdb-L004.md) MEDS_DEATH uses the earliest ADMISSIONS.DEATHTIME (fallback DOD) and almost always coincides with discharge; [PICdb-L005](../findings/PICdb-L005.md) Source rows carry HOSPITAL_EXPIRE_FLAG and EXPIRE_FLAG; the ETL does not emit them
+
+Evidence: [EV-1324](../evidence/PICdb.md#EV-1324) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/predicates.yaml#L17](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/predicates.yaml#L17)), [EV-1312](../evidence/PICdb.md#EV-1312) ([pmc.ncbi.nlm.nih.gov/articles/PMC6957490](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/))
+
+### Zigong { #Zigong }
+
+<span class="sev sev-medium">caveat</span> · pattern `MEDS_DEATH (text_value MOVED_TO_HOSPITAL_DISCHARGE when moved)`
+
+Identify as MEDS_DEATH at or before HOSPITAL_DISCHARGE (moved deaths tie with discharge). This counts far more deaths than the published 5.8% hospital mortality because death dates have day precision. The source's own in-hospital death flag is dtICD.Status_Discharge = dead, kept only as the extension column discharge_diagnosis_status on diagnosis events.
+
+Limited by: [Zigong-L005](../findings/Zigong-L005.md) Death_Date has about day precision; the ETL moves deaths dated before discharge to the discharge timestamp; [Zigong-L007](../findings/Zigong-L007.md) Published hospital mortality is 5.8% but far more deaths are dated at or before discharge; [Zigong-L004](../findings/Zigong-L004.md) dtICD.Status_Discharge is 'dead' on every diagnosis of a patient who died; the ETL keeps it as an event column
+
+Evidence: [EV-1450](../evidence/Zigong.md#EV-1450) ([rvandewater/Zigong_MEDS@a7608bc: README.md#L338-L340](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L338-L340)), [EV-1381](../evidence/Zigong.md#EV-1381) ([physionet.org/content/icu-infection-zigong-fourth/1.1](https://physionet.org/content/icu-infection-zigong-fourth/1.1/))
+
 ### EHRSHOT { #EHRSHOT }
 
 <span class="sev sev-high">not possible</span>
@@ -162,6 +182,26 @@ Limited by: [MedAlign-T002](../findings/MedAlign-T002.md) Only 37 observation_pe
 
 Evidence: [EV-0907](../evidence/MedAlign.md#EV-0907) ([redivis.com/datasets/48nr-frxd97exb](https://redivis.com/datasets/48nr-frxd97exb))
 
+### Synthetic-SNUH { #Synthetic-SNUH }
+
+<span class="sev sev-high">not possible</span>
+
+Death and discharge are both at 23:59:59 of their dates, so a same-day death cannot be ordered against the discharge; MEDS-DEV does not list in-hospital mortality tasks. Whether the export carries a discharge disposition is not documented.
+
+Limited by: [Synthetic-SNUH-L001](../findings/Synthetic-SNUH-L001.md) Death and discharge share a timestamp, so in-hospital mortality labels depend on tie-breaking; [Synthetic-SNUH-L002](../findings/Synthetic-SNUH-L002.md) Only 48 of 10,000 virtual patients have a death record
+
+Evidence: [EV-1591](../evidence/Synthetic-SNUH.md#EV-1591) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L79-L81](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L79-L81))
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-medium">caveat</span> · pattern `MEDS_DEATH | HOSPITAL_DISCHARGE//Died`
+
+Death times precede discharge for the 88 timed deaths; 26 flagged deaths need the Died discharge code (23 recovered). Post-death events must be truncated.
+
+Limited by: [K-MIMIC-L002](../findings/K-MIMIC-L002.md) Every deceased subject has events after the death time; [K-MIMIC-L003](../findings/K-MIMIC-L003.md) 26 admissions flagged as in-hospital deaths have no death time and look alive in MEDS; [K-MIMIC-L004](../findings/K-MIMIC-L004.md) The discharge location carries the outcome: HOSPITAL_DISCHARGE//Died
+
+Evidence: [EV-1679](../evidence/K-MIMIC.md#EV-1679) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L140-L152](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L140-L152)), [EV-1644](../evidence/K-MIMIC.md#EV-1644) ([Medical-Event-Data-Standard/MEDS-DEV#372](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/372))
+
 ### OMOP route (generic) { #OMOP }
 
 <span class="sev sev-medium">caveat</span>
@@ -174,7 +214,7 @@ Evidence: [EV-0877](../evidence/INSPECT.md#EV-0877) ([Medical-Event-Data-Standar
 
 ## No record
 
-Unknown for: [PIC](../datasets/PICdb.md), [Zigong](../datasets/Zigong.md), [Synthetic-SNUH](../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (48)
 

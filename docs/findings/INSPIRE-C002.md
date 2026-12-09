@@ -42,7 +42,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`missing:censored-values`](../problems/missing/censored-values.md) (11):
+Other datasets with findings under [`missing:censored-values`](../problems/missing/censored-values.md) (14):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-C008](MIMIC-IV-C008.md) omr holds only blood pressure, weight, height, BMI and eGFR, with unit-less variants and string values
 - [AmsterdamUMCdb](../datasets/AUMCdb.md): [AUMCdb-M010](AUMCdb-M010.md) The ETL drops numericitems.tag, so base excess loses its minus sign and censored lab values ('&lt;') become plain numbers; [AUMCdb-T003](AUMCdb-T003.md) Age is only a band (18-39, 40-49, ..., 80+); the ETL imputes MEDS_BIRTH from the band, giving 12 distinct birth instants; [AUMCdb-T004](AUMCdb-T004.md) Weight and height are bands with a source flag; the ETL writes them as categorical codes without a numeric value; [AUMCdb-C010](AUMCdb-C010.md) Vasopressor and other weight-based dose rates need the banded weight; doses are mostly not weight-based; and 2 more
@@ -51,13 +51,16 @@ Other datasets with findings under [`missing:censored-values`](../problems/missi
 - [NWICU](../datasets/NWICU.md): [NWICU-C008](NWICU-C008.md) Free-text lab values were filtered during de-identification
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-M005](MC-MED-M005.md) Lab results: numeric value parsed where possible, raw result kept as text; patient-specific free-text results were removed
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-M004](ALOTT-M004.md) Result values are free text: numeric where it parses, with Epic's 9999999 sentinel for non-numeric results
+- [PIC](../datasets/PICdb.md): [PICdb-C005](PICdb-C005.md) Susceptibility results put the S/I/R interpretation in the code and the comparator in a side column
+- [Zigong](../datasets/Zigong.md): [Zigong-M006](Zigong-M006.md) Lab placeholder values and non-numeric results: numeric_value is null, raw text kept
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M002](EHRSHOT-M002.md) Free-text values are removed; only the 100 most frequent categorical strings are kept
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-M004](INSPECT-M004.md) HIV results and provider names are redacted
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-M002](MedAlign-M002.md) Patients aged 90 or older are removed; HIV results and provider identifiers are redacted
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C004](OMOP-C004.md) Censored results are in value_operator, not in the number
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C006](MEDS-DEV-C006.md) Value thresholds compare the float32 numeric_value; rows without a numeric value can never be abnormal
 - *This dataset*: [INSPIRE-M004](INSPIRE-M004.md), [INSPIRE-M007](INSPIRE-M007.md), [INSPIRE-T006](INSPIRE-T006.md), [INSPIRE-Q005](INSPIRE-Q005.md), [INSPIRE-S004](INSPIRE-S004.md)
 
-Other datasets with findings under [`meds-dev:predicates`](../problems/meds-dev/predicates.md) (14):
+Other datasets with findings under [`meds-dev:predicates`](../problems/meds-dev/predicates.md) (18):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L007](MIMIC-IV-L007.md) MEDS_DEATH can fall after the HOSPITAL_DISCHARGE//DIED event, so in-hospital mortality tasks miss deaths; [MIMIC-IV-S003](MIMIC-IV-S003.md) The MEDS-DEV hemoglobin and WBC predicates use rarely used lab itemids instead of the main hematology items; [MIMIC-IV-S004](MIMIC-IV-S004.md) MEDS-DEV lab predicates match one exact item-and-unit code, and mean arterial pressure exists only in ICU charting
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-S007](MIMIC-III-S007.md) Task cohorts on MIMIC-III-CareVue include neonates, to whom the adult thresholds are applied; [MIMIC-III-S002](MIMIC-III-S002.md) MAP is defined from four CareVue chart items mixing invasive and cuff pressures; there is no SpO2 predicate; [MIMIC-III-S003](MIMIC-III-S003.md) Lab predicates name one itemid-and-unit code each, pool chemistry with blood-gas items, and ignore charted copies; [MIMIC-III-S005](MIMIC-III-S005.md) Diagnosis predicates are ICD-9-CM prefix regexes on discharge-stamped codes
@@ -70,11 +73,15 @@ Other datasets with findings under [`meds-dev:predicates`](../problems/meds-dev/
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-T009](MC-MED-T009.md) Hospital admission is the admission order time, and ICU admission is only an ED disposition decision; [MC-MED-L009](MC-MED-L009.md) Past-medical-history codes hold existing disease: MEDS-DEV adds them to the 'new diagnosis' exclusion; [MC-MED-S004](MC-MED-S004.md) MEDS-DEV predicates: icu_admission is ED_DISPOSITION//ICU, icu_discharge is undefined, no potassium/glucose/SpO2 predicates
 - [CDSL](../datasets/CDSL.md): [CDSL-E001](CDSL-E001.md) MEDS-DEV pins CDSL-MEDS 0.2.0; the latest release is 0.4.0 and the two differ in leak-relevant ways; [CDSL-C003](CDSL-C003.md) Lab codes are local item strings with the unit in the code; one analyte has several items; [CDSL-E003](CDSL-E003.md) MEDS-DEV defines 'birth' as AGE_AT_ADMISSION below 18 and 'death' as HOSPITAL_DISCHARGE//Death
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-C003](ALOTT-C003.md) One analyte is spread over many lab codes: panel id times two component spellings; [ALOTT-S005](ALOTT-S005.md) Abnormal-lab tasks on ALOTT work in calendar days; the anemia cohort is small and 64% positive
+- [PIC](../datasets/PICdb.md): [PICdb-S002](PICdb-S002.md) Adult abnormal-lab tasks do not apply to PICdb; paediatric lab codes are documented but no predicates exist; [PICdb-S007](PICdb-S007.md) Almost a quarter of ICU stays are neonatal; MEDS-DEV pools all five ICU types in one icu_admission predicate
+- [Zigong](../datasets/Zigong.md): [Zigong-S003](Zigong-S003.md) MEDS-DEV icu_admission is a proxy: admission-department code of patients admitted straight into an ICU; [Zigong-C004](Zigong-C004.md) Labs are in SI units, so MEDS-DEV thresholds are converted (creatinine umol/L, hemoglobin g/L); [Zigong-S005](Zigong-S005.md) MEDS-DEV excludes children by matching AGE_AT_ADMISSION below 18 as the birth predicate
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-T004](EHRSHOT-T004.md) Most Visit/IP rows are same-day encounters, not hospital stays; [EHRSHOT-C001](EHRSHOT-C001.md) LOINC 6690-2 (leukocytes) holds erythrocyte-scale values; MEDS-DEV uses LOINC 20584-9 for white cells; [EHRSHOT-C006](EHRSHOT-C006.md) Birth and death use pre-MEDS codes in the official release: SNOMED/3950001 and Condition Type/OMOP4822053; [EHRSHOT-C007](EHRSHOT-C007.md) ICU stays are identified by care-site codes in the MEDS release and by a visit_detail concept in the OMOP release
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-T003](INSPECT-T003.md) Hospital admissions need Stanford-local visit strings; Visit/IP alone is not a stay; [INSPECT-C001](INSPECT-C001.md) Lab predicates need INSPECT-specific exclusions (WBC 6690-2 partly per uL, haemoglobin and bicarbonate codes); [INSPECT-M002](INSPECT-M002.md) Pulmonary-hypertension labels: source codes were not released, so the public code reads labels from the cohort file
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-C001](Synthetic-SNUH-C001.md) Diagnoses are standard SNOMED concepts, each derived from exactly one KCD-7 source code
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-S001](OMOP-S001.md) MEDS-DEV has no generic OMOP dataset; predicates are per source
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C001](MEDS-DEV-C001.md) Derived predicates are evaluated per timestamp after aggregation: and() can join different rows; [MEDS-DEV-C002](MEDS-DEV-C002.md) Range-only predicates (code: null) do not work: the 2025 abnormal-lab tasks gave all-negative labels; [MEDS-DEV-C004](MEDS-DEV-C004.md) Lab thresholds live in each dataset's predicates, in that dataset's units; the task file's numbers are guidance only; [MEDS-DEV-C005](MEDS-DEV-C005.md) Lab predicates are exact code strings that embed item and unit, so an ETL rename silently empties them; and 9 more
 - *This dataset*: [INSPIRE-S005](INSPIRE-S005.md), [INSPIRE-S001](INSPIRE-S001.md), [INSPIRE-S004](INSPIRE-S004.md)
 
 ## Record
 
-Node `finding:INSPIRE-C002` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/INSPIRE-C002/`. Source of truth: `data/findings/INSPIRE.yaml`. JSON: [`api/datasets/INSPIRE.json`](../api/datasets/INSPIRE.json).
+Node `finding:INSPIRE-C002` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/INSPIRE-C002/`. Source of truth: `data/findings/INSPIRE.yaml`. JSON: [`api/datasets/INSPIRE.json`](../api/datasets/INSPIRE.json).

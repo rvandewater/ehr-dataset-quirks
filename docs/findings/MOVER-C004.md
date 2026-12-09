@@ -37,7 +37,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`coding:free-text`](../problems/coding/free-text.md) (13):
+Other datasets with findings under [`coding:free-text`](../problems/coding/free-text.md) (15):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-C005](MIMIC-IV-C005.md) HCPCS events are keyed on the short description, which for CPT codes is only the section name; [MIMIC-IV-C006](MIMIC-IV-C006.md) Medication codes are free-text drug names plus NDC; eMAR codes include non-administration events such as 'Not Given'; [MIMIC-IV-C004](MIMIC-IV-C004.md) drg_type HCFA means MS-DRG; the yearly grouper version is not released and titles vary in spelling
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-C007](MIMIC-III-C007.md) The admitting diagnosis is uncontrolled free text; the ETL attaches it to the admission event; [MIMIC-III-M013](MIMIC-III-M013.md) Prescriptions are free-text drug names from order entry; the drug string is the MEDS code
@@ -49,12 +49,14 @@ Other datasets with findings under [`coding:free-text`](../problems/coding/free-
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-C006](MC-MED-C006.md) Chief complaints are free text (752 distinct values), up to 8 per visit, split into fixed slots by the ETL; [MC-MED-C007](MC-MED-C007.md) Radiology impressions and diagnosis names are stored as text_value; impressions were de-identified automatically
 - [CDSL](../datasets/CDSL.md): [CDSL-C004](CDSL-C004.md) Medications are ATC5 plus ATC7 codes with Spanish names; a course, not an administration; [CDSL-M004](CDSL-M004.md) No mean arterial pressure, respiratory rate, GCS, weight or height; SpO2 has an unextracted Spanish free-text observation; [CDSL-C005](CDSL-C005.md) Spanish text and Latin-1 files: three tables are not UTF-8
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-C004](ALOTT-C004.md) Medication codes are free-text drug names with the dose unit (and MAR action) in the code; [ALOTT-M004](ALOTT-M004.md) Result values are free text: numeric where it parses, with Epic's 9999999 sentinel for non-numeric results
+- [PIC](../datasets/PICdb.md): [PICdb-C003](PICdb-C003.md) Bilingual data: codes are built from English translations, Chinese originals kept as metadata
+- [Zigong](../datasets/Zigong.md): [Zigong-C002](Zigong-C002.md) Labs and drugs use local names; the same analyte appears under several panel categories; [Zigong-C003](Zigong-C003.md) Text content is partly translated, partly Chinese: nursing notes, GCS labels, tube statuses, SF-36 answers
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M002](EHRSHOT-M002.md) Free-text values are removed; only the 100 most frequent categorical strings are kept
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-L006](MedAlign-L006.md) Note text is de-identified by hiding in plain sight: names and identifiers are replaced with realistic surrogates
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C007](OMOP-C007.md) Care site only as free text on the visit event
 - *This dataset*: [MOVER-C001](MOVER-C001.md), [MOVER-C007](MOVER-C007.md)
 
-Other datasets with findings under [`coding:local-ids`](../problems/coding/local-ids.md) (14):
+Other datasets with findings under [`coding:local-ids`](../problems/coding/local-ids.md) (17):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-S003](MIMIC-IV-S003.md) The MEDS-DEV hemoglobin and WBC predicates use rarely used lab itemids instead of the main hematology items; [MIMIC-IV-C001](MIMIC-IV-C001.md) Chart, lab and output items use local itemids; standard vocabularies come only from mimic-code maps with partial coverage; [MIMIC-IV-I008](MIMIC-IV-I008.md) v3.0 shipped with unintentionally changed lab itemids; anything built on v3.0 has a different lab vocabulary; [MIMIC-IV-Q003](MIMIC-IV-Q003.md) Lab values are copied into the ICU chart and heights are charted twice, so the same measurement appears under several codes
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-M004](MIMIC-III-M004.md) CareVue and MetaVision use disjoint item ids for the same concept, and CareVue has extra free-text duplicates; [MIMIC-III-M009](MIMIC-III-M009.md) Lab values are copied into chartevents; CareVue has charted glucose items that the lab predicates do not cover; [MIMIC-III-S002](MIMIC-III-S002.md) MAP is defined from four CareVue chart items mixing invasive and cuff pressures; there is no SpO2 predicate; [MIMIC-III-C004](MIMIC-III-C004.md) Lab item ids have LOINC for most but not all items; charted items have no standard vocabulary
@@ -67,11 +69,14 @@ Other datasets with findings under [`coding:local-ids`](../problems/coding/local
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-C004](MC-MED-C004.md) Labs, orders and medications use local names and identifiers; no LOINC, RxNorm or ATC in the MEDS build
 - [CDSL](../datasets/CDSL.md): [CDSL-C003](CDSL-C003.md) Lab codes are local item strings with the unit in the code; one analyte has several items
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-C002](ALOTT-C002.md) All non-diagnosis codes are local: Epic procedure ids, flowsheet ids and medication names; no LOINC, RxNorm or NDC; [ALOTT-C003](ALOTT-C003.md) One analyte is spread over many lab codes: panel id times two component spellings; [ALOTT-L004](ALOTT-L004.md) Emergency response team events, the dataset's intended outcome, are ordinary flowsheet rows without a dedicated code
+- [PIC](../datasets/PICdb.md): [PICdb-C002](PICdb-C002.md) Item identifiers are local character strings; LOINC exists for part of the lab dictionary only; [PICdb-M007](PICdb-M007.md) Microbiology rows often lack an antibiotic id; some specimen ids are composites missing from D_ITEMS
+- [Zigong](../datasets/Zigong.md): [Zigong-C002](Zigong-C002.md) Labs and drugs use local names; the same analyte appears under several panel categories
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-C005](EHRSHOT-C005.md) Codes are OMOP vocabulary codes plus Stanford-local vocabularies; codes.parquet has no descriptions; [EHRSHOT-C007](EHRSHOT-C007.md) ICU stays are identified by care-site codes in the MEDS release and by a visit_detail concept in the OMOP release
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-T003](INSPECT-T003.md) Hospital admissions need Stanford-local visit strings; Visit/IP alone is not a stay; [INSPECT-T004](INSPECT-T004.md) ICU stays come as several visit_detail segments; visit_detail source concepts are always 0
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-C001](K-MIMIC-C001.md) Diagnoses are KCD-8 with only 17 distinct codes; the rest are pooled as Others; [K-MIMIC-C002](K-MIMIC-C002.md) Item ids are opaque local codes; labs carry Korean EDI codes and almost nothing matches MIMIC-IV; [K-MIMIC-C003](K-MIMIC-C003.md) Every ICD procedure is labelled ICD9CM, but only the dotted codes are; Excel dropped leading zeros
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C002](OMOP-C002.md) Before 0.7.0 drug, era, device and specimen codes ended in a concept_id and could collide with real codes; [OMOP-M001](OMOP-M001.md) Rows with concept 0 and no source mapping are dropped by meds_etl; OMOP_MEDS emits OMOP_&lt;table>//UNK; [OMOP-C007](OMOP-C007.md) Care site only as free text on the visit event
 - *This dataset*: [MOVER-C003](MOVER-C003.md), [MOVER-C005](MOVER-C005.md)
 
 ## Record
 
-Node `finding:MOVER-C004` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/MOVER-C004/`. Source of truth: `data/findings/MOVER.yaml`. JSON: [`api/datasets/MOVER.json`](../api/datasets/MOVER.json).
+Node `finding:MOVER-C004` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MOVER-C004/`. Source of truth: `data/findings/MOVER.yaml`. JSON: [`api/datasets/MOVER.json`](../api/datasets/MOVER.json).

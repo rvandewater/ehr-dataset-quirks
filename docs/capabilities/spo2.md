@@ -134,6 +134,26 @@ Limited by: [ALOTT-M002](../findings/ALOTT-M002.md) The EMR flowsheet has no blo
 
 Evidence: [EV-1268](../evidence/ALOTT.md#EV-1268) ([rvandewater/ALOTT_MEDS#24](https://github.com/rvandewater/ALOTT_MEDS/issues/24)), [EV-1242](../evidence/ALOTT.md#EV-1242) ([physionet.org/content/alott/1.0.0](https://physionet.org/content/alott/1.0.0/))
 
+### PIC { #PICdb }
+
+<span class="sev sev-info">unknown</span> · *inferred*
+
+No predicate or item id in public code. v1.1.0 added SpO2 to SURGERY_VITAL_SIGNS (intra-operative); whether ICU chart data has an SpO2 item is not publicly documented.
+
+Limited by: [PICdb-T006](../findings/PICdb-T006.md) ICU vital signs are intermittent nurse-charted values; frequent monitoring exists only during surgery
+
+Evidence: [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/))
+
+### Zigong { #Zigong }
+
+<span class="sev sev-medium">caveat</span> · pattern `NURSING//OXYGEN_SATURATION` · *inferred*
+
+NURSING//OXYGEN_SATURATION (%), no MEDS-DEV predicate. Values above 100 and below 30 pass through; many readings share one coarse timestamp.
+
+Limited by: [Zigong-Q001](../findings/Zigong-Q001.md) Physiologically impossible nursing vitals pass through; only negative sentinels are removed; [Zigong-T004](../findings/Zigong-T004.md) Nursing chart times are coarse: many readings of one vital share a timestamp
+
+Evidence: [EV-1463](../evidence/Zigong.md#EV-1463) ([rvandewater/Zigong_MEDS@a7608bc: src/Zigong_MEDS/event_configs.yaml#L297-L306](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L297-L306)), [EV-1430](../evidence/Zigong.md#EV-1430) ([rvandewater/Zigong_MEDS#7](https://github.com/rvandewater/Zigong_MEDS/issues/7))
+
 ### EHRSHOT { #EHRSHOT }
 
 <span class="sev sev-info">unknown</span>
@@ -160,6 +180,24 @@ measurement has 248,889 rows; codes and units not assessed.
 
 Evidence: [EV-0911](../evidence/MedAlign.md#EV-0911) ([github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf87...](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets))
 
+### Synthetic-SNUH { #Synthetic-SNUH }
+
+<span class="sev sev-high">not possible</span>
+
+No vital signs in the export.
+
+Limited by: [Synthetic-SNUH-M001](../findings/Synthetic-SNUH-M001.md) No vital signs, notes, allergies, immunisations, imaging or pathology; several OMOP tables are empty
+
+Evidence: [EV-1585](../evidence/Synthetic-SNUH.md#EV-1585) ([khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0))
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-info">unknown</span> · *inferred*
+
+Chart events exist but no SpO2 item is identified in public sources.
+
+Evidence: [EV-1687](../evidence/K-MIMIC.md#EV-1687) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L78](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L78))
+
 ### OMOP route (generic) { #OMOP }
 
 <span class="sev sev-medium">caveat</span> · pattern `LOINC//<code>` · *inferred*
@@ -172,7 +210,7 @@ Evidence: [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6
 
 ## No record
 
-Unknown for: [PIC](../datasets/PICdb.md), [Zigong](../datasets/Zigong.md), [Synthetic-SNUH](../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (1)
 

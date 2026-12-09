@@ -8,7 +8,7 @@ description: 'The typed graph behind the site: node types, edge types, IRIs and 
 
 # Knowledge graph
 
-The site is a view of one typed graph with 3613 nodes and 17195 edges, built from the YAML files in `data/`. Every node has a page or an anchor on this site, and that URL is its IRI. The base URL is the `site_url` of `zensical.toml` (currently `https://example.org/ehr-dataset-quirks/`); change it there and regenerate.
+The site is a view of one typed graph with 4309 nodes and 19685 edges, built from the YAML files in `data/`. Every node has a page or an anchor on this site, and that URL is its IRI. The base URL is the `site_url` of `zensical.toml` (currently `https://rvandewater.github.io/ehr-dataset-quirks/`); change it there and regenerate.
 
 Exports: [`graph.json`](../api/graph.json) (nodes and edges), [`graph.jsonld`](../api/graph.jsonld) (JSON-LD), [`graph.nt`](../api/graph.nt) (N-Triples), [`context.jsonld`](../api/context.jsonld). An [interactive explorer](explorer.html) shows the neighbours of any node; it runs in the browser from `graph.json`, without external resources.
 
@@ -17,39 +17,39 @@ Exports: [`graph.json`](../api/graph.json) (nodes and edges), [`graph.jsonld`](.
 | Type | Count | RDF classes | IRI pattern | What it is |
 |---|---|---|---|---|
 | <a id="Dataset"></a>`Dataset` | 21 | `schema:Dataset` | `datasets/<id>/` | A source dataset (or a generic conversion route). |
-| <a id="DatasetVersion"></a>`DatasetVersion` | 81 | `schema:Dataset`, `q:DatasetVersion` | `datasets/<id>/#version-<v>` | A released version of a dataset. |
+| <a id="DatasetVersion"></a>`DatasetVersion` | 100 | `schema:Dataset`, `q:DatasetVersion` | `datasets/<id>/#version-<v>` | A released version of a dataset. |
 | <a id="ETL"></a>`ETL` | 19 | `schema:SoftwareSourceCode`, `q:ETL` | `etls/#<etl>` | A MEDS ETL repository. |
 | <a id="ETLRelease"></a>`ETLRelease` | 162 | `schema:SoftwareApplication`, `q:ETLRelease` | `etls/#<etl>-<version>` | A tagged release of an ETL (`HEAD` for unreleased code). |
-| <a id="Table"></a>`Table` | 198 | `q:Table` | `datasets/<id>/#table-<name>` | A source table or component named by a finding. |
-| <a id="Finding"></a>`Finding` | 847 | `schema:Claim`, `q:Finding` | `findings/<ID>/` | A sourced statement about a dataset, its ETL or its MEDS-DEV entry. |
-| <a id="Problem"></a>`Problem` | 56 | `skos:Concept`, `q:Problem` | `problems/<group>/<name>/` | A problem type; two levels (group, problem). |
-| <a id="Evidence"></a>`Evidence` | 1308 | `prov:Entity`, `q:Evidence` | `evidence/<dataset>/#EV-nnnn` | A source that was opened. |
+| <a id="Table"></a>`Table` | 290 | `q:Table` | `datasets/<id>/#table-<name>` | A source table or component named by a finding. |
+| <a id="Finding"></a>`Finding` | 1036 | `schema:Claim`, `q:Finding` | `findings/<ID>/` | A sourced statement about a dataset, its ETL or its MEDS-DEV entry. |
+| <a id="Problem"></a>`Problem` | 57 | `skos:Concept`, `q:Problem` | `problems/<group>/<name>/` | A problem type; two levels (group, problem). |
+| <a id="Evidence"></a>`Evidence` | 1690 | `prov:Entity`, `q:Evidence` | `evidence/<dataset>/#EV-nnnn` | A source that was opened. |
 | <a id="Task"></a>`Task` | 294 | `q:Task` | `tasks/<name>/` | A MEDS-DEV task, or a task group (folder). |
 | <a id="Capability"></a>`Capability` | 572 | `skos:Concept`, `q:Capability` | `capabilities/<id>/` | Something a task needs from a dataset; MEDS-DEV predicates are capabilities. |
-| <a id="Reference"></a>`Reference` | 55 | `schema:CreativeWork`, `q:Reference` | `cite/#<key>` | A citation. |
+| <a id="Reference"></a>`Reference` | 68 | `schema:CreativeWork`, `q:Reference` | `cite/#<key>` | A citation. |
 
 ## Edge types
 
 | Edge | Count | RDF property | Meaning |
 |---|---|---|---|
-| <a id="about"></a>`about` | 2646 | `schema:about` | Finding is about a Dataset, a DatasetVersion or a Table. |
-| <a id="instanceOf"></a>`instance_of` | 1779 | `dcterms:subject` | Finding is an instance of a Problem. |
-| <a id="supportedBy"></a>`supported_by` | 2615 | `prov:wasDerivedFrom` | Finding is supported by an Evidence record. |
-| <a id="contradictedBy"></a>`contradicted_by` | 23 | `q:contradictedBy` | An Evidence record disagrees with the Finding. |
-| <a id="affects"></a>`affects` | 855 | `q:affects` | Finding threatens the validity of a MEDS-DEV Task (or of every task in a task group). |
-| <a id="limits"></a>`limits` | 1274 | `q:limits` | Finding limits a Capability on its dataset. |
-| <a id="observedIn"></a>`observed_in` | 473 | `q:observedIn` | Finding was observed in an ETL release. |
-| <a id="introducedBy"></a>`introduced_by` | 32 | `q:introducedBy` | The behaviour was introduced by an ETL release. |
-| <a id="mitigatedBy"></a>`mitigated_by` | 23 | `q:mitigatedBy` | The problem was fixed or mitigated by an ETL release. |
-| <a id="relatedTo"></a>`related_to` | 847 | `schema:isRelatedTo` | Findings are closely related (symmetric). |
-| <a id="sameProblemAs"></a>`same_as` | 41 | `q:sameProblemAs` | The same problem in another dataset (symmetric). |
-| <a id="broader"></a>`broader` | 333 | `skos:broader` | Problem or task group one level up in the hierarchy. |
-| <a id="hasVersion"></a>`has_version` | 243 | `dcterms:hasVersion` | Dataset has a version; ETL has a release. |
-| <a id="hasTable"></a>`has_table` | 198 | `schema:hasPart` | Dataset has a source table or component. |
+| <a id="about"></a>`about` | 3232 | `schema:about` | Finding is about a Dataset, a DatasetVersion or a Table. |
+| <a id="instanceOf"></a>`instance_of` | 2162 | `dcterms:subject` | Finding is an instance of a Problem. |
+| <a id="supportedBy"></a>`supported_by` | 3127 | `prov:wasDerivedFrom` | Finding is supported by an Evidence record. |
+| <a id="contradictedBy"></a>`contradicted_by` | 27 | `q:contradictedBy` | An Evidence record disagrees with the Finding. |
+| <a id="affects"></a>`affects` | 1080 | `q:affects` | Finding threatens the validity of a MEDS-DEV Task (or of every task in a task group). |
+| <a id="limits"></a>`limits` | 1502 | `q:limits` | Finding limits a Capability on its dataset. |
+| <a id="observedIn"></a>`observed_in` | 568 | `q:observedIn` | Finding was observed in an ETL release. |
+| <a id="introducedBy"></a>`introduced_by` | 36 | `q:introducedBy` | The behaviour was introduced by an ETL release. |
+| <a id="mitigatedBy"></a>`mitigated_by` | 24 | `q:mitigatedBy` | The problem was fixed or mitigated by an ETL release. |
+| <a id="relatedTo"></a>`related_to` | 1046 | `schema:isRelatedTo` | Findings are closely related (symmetric). |
+| <a id="sameProblemAs"></a>`same_as` | 44 | `q:sameProblemAs` | The same problem in another dataset (symmetric). |
+| <a id="broader"></a>`broader` | 334 | `skos:broader` | Problem or task group one level up in the hierarchy. |
+| <a id="hasVersion"></a>`has_version` | 262 | `dcterms:hasVersion` | Dataset has a version; ETL has a release. |
+| <a id="hasTable"></a>`has_table` | 290 | `schema:hasPart` | Dataset has a source table or component. |
 | <a id="converts"></a>`converts` | 27 | `q:converts` | ETL converts a Dataset to MEDS. |
-| <a id="citedBy"></a>`cited_by` | 56 | `dcterms:isReferencedBy` | Dataset or ETL is to be cited by a Reference. |
-| <a id="provides"></a>`provides` | 2539 | `q:provides` | Dataset provides a Capability, with a status. |
-| <a id="notAffectedBy"></a>`not_affected_by` | 64 | `q:notAffectedBy` | Dataset was checked and found not affected by a Problem. |
+| <a id="citedBy"></a>`cited_by` | 73 | `dcterms:isReferencedBy` | Dataset or ETL is to be cited by a Reference. |
+| <a id="provides"></a>`provides` | 2646 | `q:provides` | Dataset provides a Capability, with a status. |
+| <a id="notAffectedBy"></a>`not_affected_by` | 78 | `q:notAffectedBy` | Dataset was checked and found not affected by a Problem. |
 | <a id="requires"></a>`requires` | 1934 | `q:requires` | Task requires a Capability. |
 | <a id="listedFor"></a>`listed_for` | 1193 | `q:listedFor` | MEDS-DEV lists the Task as supported for a Dataset entry. |
 
@@ -57,7 +57,7 @@ Edges with their own properties (`provides` with status and code pattern, `requi
 
 ## Own vocabulary
 
-Terms without a fitting standard term live in the namespace `q:` = `https://example.org/ehr-dataset-quirks/graph/#`. They resolve to this page.
+Terms without a fitting standard term live in the namespace `q:` = `https://rvandewater.github.io/ehr-dataset-quirks/graph/#`. They resolve to this page.
 
 | Term | Kind | Meaning |
 |---|---|---|

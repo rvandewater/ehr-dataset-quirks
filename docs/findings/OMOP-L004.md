@@ -47,7 +47,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`leakage:future-info-static`](../problems/leakage/future-info-static.md) (9):
+Other datasets with findings under [`leakage:future-info-static`](../problems/leakage/future-info-static.md) (11):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-T002](MIMIC-IV-T002.md) anchor_year_group is a 3-year window tied to the patient's first encounter, not to each stay
 - [eICU-CRD](../datasets/eICU.md): [eICU-L014](eICU-L014.md) Admission weight and height are stamped at unit admission although eICU has no entry time for them
@@ -56,11 +56,13 @@ Other datasets with findings under [`leakage:future-info-static`](../problems/le
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-L002](INSPIRE-L002.md) Each operation adds a static VITALDB_CASE_ID row, so static rows reveal how many operations a patient will have
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-L005](MC-MED-L005.md) PMH and home-medication entries dated at or just after a visit appear mostly for patients who later returned; [MC-MED-L006](MC-MED-L006.md) visits.csv has next-visit outcome and visit-count columns on each row; the ETL does not extract them
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-T009](ALOTT-T009.md) Demographics and allergies have no time and become static events, visible from the start of the record
+- [Zigong](../datasets/Zigong.md): [Zigong-L002](Zigong-L002.md) INFECTION_SITE is emitted at hospital admission although infection status comes from diagnosis descriptions
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L005](INSPECT-L005.md) Stanford's MEDS release keeps unknown times at midnight and does not move billing diagnoses
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-L003](MedAlign-L003.md) The 'time anchor' of each record is its most recent timestamp; questions are asked at the end of the record
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T005](MEDS-DEV-T005.md) Static (null-time) rows are dropped by ACES unless used as patient_demographics, but every model sample can read them
 - *This dataset*: [OMOP-L005](OMOP-L005.md), [OMOP-L006](OMOP-L006.md)
 
-Other datasets with findings under [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) (13):
+Other datasets with findings under [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) (17):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L002](MIMIC-IV-L002.md) The ETL stamps all billing codes (ICD diagnoses, ICD procedures, DRG, HCPCS) at the hospital discharge time; [MIMIC-IV-L004](MIMIC-IV-L004.md) DRG events carry APR-DRG severity and risk-of-mortality subclasses as extension columns; [MIMIC-IV-S006](MIMIC-IV-S006.md) MEDS-DEV removed its phenotyping tasks after MIMIC-IV scored AUROC 1.0: the stay's diagnoses sit at the discharge trigger; [MIMIC-IV-T005](MIMIC-IV-T005.md) Many events share the admission and discharge timestamps, so their order within the timestamp is arbitrary
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-L003](MIMIC-III-L003.md) ICD-9 diagnoses have no timestamp and are coded for billing after the stay; the ETL stamps them at hospital discharge; [MIMIC-III-L005](MIMIC-III-L005.md) The discharge event code contains the discharge location, including death (DEAD/EXPIRED); [MIMIC-III-L004](MIMIC-III-L004.md) ICD-9 procedures, DRG (with APR severity and mortality) and CPT codes are also stamped at discharge by the ETL; [MIMIC-III-T010](MIMIC-III-T010.md) Death, discharge and all billing codes of a fatal stay share (almost) one timestamp, with administrative inconsistencies
@@ -74,8 +76,12 @@ Other datasets with findings under [`leakage:end-of-stay-timestamp`](../problems
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-L001](MC-MED-L001.md) The primary ED diagnosis (ICD-9 and ICD-10) and its free-text name are stamped at ED departure; [MC-MED-L003](MC-MED-L003.md) HOSPITAL_DISCHARGE carries the discharge disposition in the code (including Expired) and the hospital LOS as value; [MC-MED-T006](MC-MED-T006.md) Past medical history and home medications are per-patient lists with dates only; the ETL stamps them at 00:00
 - [CDSL](../datasets/CDSL.md): [CDSL-L005](CDSL-L005.md) Coded diagnoses, procedures and neoplasms have no time; stamped at discharge since 0.2.0 (1970-01-01 before)
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-L002](ALOTT-L002.md) Primary and secondary diagnoses are stamped at the discharge time, tied with the discharge event
+- [PIC](../datasets/PICdb.md): [PICdb-L001](PICdb-L001.md) Diagnosis codes are billing codes assigned at the end of the stay, with no timestamp; the ETL stamps them at discharge; [PICdb-L009](PICdb-L009.md) EMR_SYMPTOMS are NLP extractions from notes including discharge summaries, timed at note recording time
+- [Zigong](../datasets/Zigong.md): [Zigong-L003](Zigong-L003.md) Diagnoses have no time in the source; the ETL stamps all of them at hospital discharge
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L002](INSPECT-L002.md) With the billing guard, the CTPA billing code moves to the visit end: 32% of triggers sit at hospital discharge
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-T004](K-MIMIC-T004.md) Diagnoses and ICD procedures are timed at hospital discharge (K_MIMIC_MEDS)
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T001](MEDS-DEV-T001.md) ACES merges all rows of a subject at one timestamp into a single event, so order within a timestamp does not exist; [MEDS-DEV-T003](MEDS-DEV-T003.md) prediction_time is inclusive: a prediction at a discharge timestamp may use everything stamped at that timestamp
 
 ## Record
 
-Node `finding:OMOP-L004` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/OMOP-L004/`. Source of truth: `data/findings/OMOP.yaml`. JSON: [`api/datasets/OMOP.json`](../api/datasets/OMOP.json).
+Node `finding:OMOP-L004` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/OMOP-L004/`. Source of truth: `data/findings/OMOP.yaml`. JSON: [`api/datasets/OMOP.json`](../api/datasets/OMOP.json).

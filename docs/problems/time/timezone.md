@@ -26,7 +26,7 @@ between events that should be simultaneous.
 
 | Affected | Checked, not affected | Not assessed |
 |---|---|---|
-| [MIMIC-III](#MIMIC-III), [eICU-CRD](#eICU), [OMOP route (generic)](#OMOP) | [MIMIC-IV](../../datasets/MIMIC-IV.md), [AmsterdamUMCdb](../../datasets/AUMCdb.md) | [HiRID](../../datasets/HiRID.md), [SICdb](../../datasets/SICdb.md), [NWICU](../../datasets/NWICU.md), [INSPIRE](../../datasets/INSPIRE.md), [MOVER](../../datasets/MOVER.md), [MC-MED](../../datasets/MC-MED.md), [CDSL](../../datasets/CDSL.md), [ALOTT](../../datasets/ALOTT.md), [PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [EHRSHOT](../../datasets/EHRSHOT.md), [INSPECT](../../datasets/INSPECT.md), [MedAlign](../../datasets/MedAlign.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md) |
+| [MIMIC-III](#MIMIC-III), [eICU-CRD](#eICU), [OMOP route (generic)](#OMOP) | [MIMIC-IV](../../datasets/MIMIC-IV.md), [AmsterdamUMCdb](../../datasets/AUMCdb.md), [Zigong](../../datasets/Zigong.md) | [HiRID](../../datasets/HiRID.md), [SICdb](../../datasets/SICdb.md), [NWICU](../../datasets/NWICU.md), [INSPIRE](../../datasets/INSPIRE.md), [MOVER](../../datasets/MOVER.md), [MC-MED](../../datasets/MC-MED.md), [CDSL](../../datasets/CDSL.md), [ALOTT](../../datasets/ALOTT.md), [PIC](../../datasets/PICdb.md), [EHRSHOT](../../datasets/EHRSHOT.md), [INSPECT](../../datasets/INSPECT.md), [MedAlign](../../datasets/MedAlign.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md) |
 
 ## Datasets affected (3)
 
@@ -48,18 +48,19 @@ Evidence: [EV-0256](../../evidence/eICU.md#EV-0256) [MIT-LCP/eicu-code issue #91
 
 Evidence: [EV-0923](../../evidence/OMOP.md#EV-0923) [meds_etl #61: null times with +00:00 format](https://github.com/Medical-Event-Data-Standard/meds_etl/issues/61); [EV-0924](../../evidence/OMOP.md#EV-0924) [meds_etl #58: supertype error on datetime columns (All of Us export)](https://github.com/Medical-Event-Data-Standard/meds_etl/issues/58); [EV-0848](../../evidence/EHRSHOT.md#EV-0848) [OMOP_MEDS docs: times (v0.7.0)](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/times.md)
 
-## Checked and found not affected (2)
+## Checked and found not affected (3)
 
 | Dataset | Why | Evidence |
 |---|---|---|
 | [MIMIC-IV](../../datasets/MIMIC-IV.md) | Single site with local times; no time-zone handling is documented or needed across sites. | [EV-0001](../../evidence/MIMIC-IV.md#EV-0001) ([physionet.org/content/mimiciv/3.1](https://physionet.org/content/mimiciv/3.1/)) |
 | [AmsterdamUMCdb](../../datasets/AUMCdb.md) | No timezone or daylight-saving handling applies, because no clock times are released; all times are offsets. | [EV-0433](../../evidence/AUMCdb.md#EV-0433) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/numericitems](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/numericitems)) |
+| [Zigong](../../datasets/Zigong.md) | No clock times exist (offsets only), so timezone and DST issues cannot arise. | [EV-1381](../../evidence/Zigong.md#EV-1381) ([physionet.org/content/icu-infection-zigong-fourth/1.1](https://physionet.org/content/icu-infection-zigong-fourth/1.1/)) |
 
-## Not assessed (16)
+## Not assessed (15)
 
 No finding and no explicit all-clear is recorded for these datasets. This means unknown, not unaffected.
 
-[HiRID](../../datasets/HiRID.md), [SICdb](../../datasets/SICdb.md), [NWICU](../../datasets/NWICU.md), [INSPIRE](../../datasets/INSPIRE.md), [MOVER](../../datasets/MOVER.md), [MC-MED](../../datasets/MC-MED.md), [CDSL](../../datasets/CDSL.md), [ALOTT](../../datasets/ALOTT.md), [PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [EHRSHOT](../../datasets/EHRSHOT.md), [INSPECT](../../datasets/INSPECT.md), [MedAlign](../../datasets/MedAlign.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md)
+[HiRID](../../datasets/HiRID.md), [SICdb](../../datasets/SICdb.md), [NWICU](../../datasets/NWICU.md), [INSPIRE](../../datasets/INSPIRE.md), [MOVER](../../datasets/MOVER.md), [MC-MED](../../datasets/MC-MED.md), [CDSL](../../datasets/CDSL.md), [ALOTT](../../datasets/ALOTT.md), [PIC](../../datasets/PICdb.md), [EHRSHOT](../../datasets/EHRSHOT.md), [INSPECT](../../datasets/INSPECT.md), [MedAlign](../../datasets/MedAlign.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md)
 
 ## Tasks and capabilities touched
 

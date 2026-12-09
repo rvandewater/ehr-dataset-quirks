@@ -39,7 +39,7 @@ Data reach the eICU warehouse only where an interface exists. The paper's comple
 - Related: [eICU-M017](eICU-M017.md) ([eICU-CRD](../datasets/eICU.md)) nurseAssessment and nurseCare cover about 6.5% of unit stays
 - Related: [eICU-L013](eICU-L013.md) ([eICU-CRD](../datasets/eICU.md)) Hospital characteristics and sparse nursing tables fingerprint the site
 
-Other datasets with findings under [`missing:informative`](../problems/missing/informative.md) (13):
+Other datasets with findings under [`missing:informative`](../problems/missing/informative.md) (16):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-M001](MIMIC-IV-M001.md) Bedside vital signs and other charted data exist only for ICU stays; ward patients have labs and medications but no vitals; [MIMIC-IV-M009](MIMIC-IV-M009.md) eMAR (medication administration) exists only after the system's roll-out; sources disagree on when that was; [MIMIC-IV-M010](MIMIC-IV-M010.md) Reported: most 2020-2022 ICU stays have no inputevents, ingredientevents or procedureevents rows; [MIMIC-IV-M011](MIMIC-IV-M011.md) ICU procedure documentation is optional, so absence of a procedure event is not evidence that it was not done; and 1 more
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-M001](MIMIC-III-M001.md) Only hospital admissions that include an ICU stay are in MIMIC-III; [MIMIC-III-S009](MIMIC-III-S009.md) Readmission tasks on this dataset count only ICU-containing returns before 2008 and treat everything else as negative
@@ -51,12 +51,15 @@ Other datasets with findings under [`missing:informative`](../problems/missing/i
 - [MOVER](../datasets/MOVER.md): [MOVER-S002](MOVER-S002.md) Multi-year new-diagnosis tasks are listed although labels only mean 'recorded at a later surgical stay'; [MOVER-M008](MOVER-M008.md) Absence of a complication record is not 'no complication': about 6% of stays have no record and count as negatives; [MOVER-S003](MOVER-S003.md) The complication label covers every surgery of the stay and is only observable at discharge
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-L005](MC-MED-L005.md) PMH and home-medication entries dated at or just after a visit appear mostly for patients who later returned; [MC-MED-M002](MC-MED-M002.md) Data end at ED departure: no inpatient labs, vitals, orders or diagnoses for admitted patients; [MC-MED-M008](MC-MED-M008.md) Payor class records only Medicare and Medicaid: about 60% of visits are PAYOR//UNK
 - [CDSL](../datasets/CDSL.md): [CDSL-M002](CDSL-M002.md) Vital-sign zeros mean 'not measured': most VITAL values are 0
+- [PIC](../datasets/PICdb.md): [PICdb-M001](PICdb-M001.md) Table coverage varies widely by admission: outputs 11.7%, symptoms 6.7%, inputs 41.1%, prescriptions 51.5%; [PICdb-L009](PICdb-L009.md) EMR_SYMPTOMS are NLP extractions from notes including discharge summaries, timed at note recording time
+- [Zigong](../datasets/Zigong.md): [Zigong-L008](Zigong-L008.md) Follow-up events after discharge reveal vital status; SF-36 answers exist only for contacted survivors
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-T007](EHRSHOT-T007.md) The end of a patient's record is the last event; there is no observation-period event in the MEDS release
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L004](INSPECT-L004.md) Censored cases are dropped by INSPECT and counted as negatives by MEDS-DEV
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C006](OMOP-C006.md) Concept 0 means both 'home' and 'unknown' for admitted-from and discharged-to
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-M001](MEDS-DEV-M001.md) Record-end censoring is not modelled: a fixed-horizon window that runs past the end of the record gives a negative label; [MEDS-DEV-E006](MEDS-DEV-E006.md) The end of a subject's record is just its last event; MEDS has no end-of-observation marker; [MEDS-DEV-L006](MEDS-DEV-L006.md) Deaths at or before the prediction time were a shortcut in new-diagnosis and progression tasks until the 2026-11 audit; [MEDS-DEV-M003](MEDS-DEV-M003.md) A death inside the target window counts as 'no outcome' for readmission, diagnosis and progression tasks; and 1 more
 - *This dataset*: [eICU-L013](eICU-L013.md), [eICU-M004](eICU-M004.md), [eICU-M005](eICU-M005.md), [eICU-M016](eICU-M016.md), [eICU-M017](eICU-M017.md), [eICU-T012](eICU-T012.md)
 
-Other datasets with findings under [`missing:table`](../problems/missing/table.md) (8):
+Other datasets with findings under [`missing:table`](../problems/missing/table.md) (11):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-M010](MIMIC-IV-M010.md) Reported: most 2020-2022 ICU stays have no inputevents, ingredientevents or procedureevents rows
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-M002](MIMIC-III-M002.md) The ETL does not read notes, microbiology, charted dates, callout, caregivers or the CPT dictionary; [MIMIC-III-T009](MIMIC-III-T009.md) ED registration and exit times exist only as two columns of admissions; admission can precede ED exit
@@ -64,18 +67,22 @@ Other datasets with findings under [`missing:table`](../problems/missing/table.m
 - [NWICU](../datasets/NWICU.md): [NWICU-M002](NWICU-M002.md) Only 12 of MIMIC-IV's tables exist: no transfers, services, procedures_icd, DRG, microbiology, inputs or outputs; [NWICU-M003](NWICU-M003.md) No fluid input or output tables: urine output, infusion rates and fluid balance cannot be derived; [NWICU-C007](NWICU-C007.md) prescriptions.drug_type holds a therapeutic class and NDCs come in four dash-separated shapes with placeholder labelers; [NWICU-S008](NWICU-S008.md) ED predicates exist (ED_REGISTRATION, ED_OUT) but ED data are only two timestamps per admission
 - [MOVER](../datasets/MOVER.md): [MOVER-M009](MOVER-M009.md) Default build leaves out patient_history and patient_coding, so it has ICD-9 visit diagnoses only and no billing codes
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-M005](ALOTT-M005.md) Not extracted by the ETL: telemetry, social history, medication order date and comment columns
+- [PIC](../datasets/PICdb.md): [PICdb-M004](PICdb-M004.md) No clinical notes, report contents, waveforms, procedure codes, DRG or transfer history
+- [Zigong](../datasets/Zigong.md): [Zigong-M003](Zigong-M003.md) Seven tables only: no procedures, microbiology, waveforms or administration records
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-T002](MedAlign-T002.md) Only 37 observation_period rows and 4 death rows for 275 persons
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-M001](Synthetic-SNUH-M001.md) No vital signs, notes, allergies, immunisations, imaging or pathology; several OMOP tables are empty; [Synthetic-SNUH-M004](Synthetic-SNUH-M004.md) No concept_relationship table: codes have descriptions but no parent codes
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-M004](OMOP-M004.md) Tables not converted: cost, location, fact_relationship, cohort tables; payer_plan_period, note_nlp and episode are opt-in
 - *This dataset*: [eICU-M006](eICU-M006.md), [eICU-M017](eICU-M017.md)
 
-Other datasets with findings under [`quality:source-system-change`](../problems/quality/source-system-change.md) (5):
+Other datasets with findings under [`quality:source-system-change`](../problems/quality/source-system-change.md) (6):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-I002](MIMIC-IV-I002.md) v3.0 (July 2024) added 2020-2022 stays and grew the cohort from 299,712 to 364,627 patients; [MIMIC-IV-M009](MIMIC-IV-M009.md) eMAR (medication administration) exists only after the system's roll-out; sources disagree on when that was; [MIMIC-IV-M010](MIMIC-IV-M010.md) Reported: most 2020-2022 ICU stays have no inputevents, ingredientevents or procedureevents rows
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-M004](MIMIC-III-M004.md) CareVue and MetaVision use disjoint item ids for the same concept, and CareVue has extra free-text duplicates; [MIMIC-III-E002](MIMIC-III-E002.md) The full-MIMIC-III and CareVue builds use identical event definitions; only the source bucket and dataset name differ; [MIMIC-III-M005](MIMIC-III-M005.md) CareVue inputs have a single charttime, asynchronous amounts and rates, and many rows with neither; [MIMIC-III-T002](MIMIC-III-T002.md) The admission year is not available; the charting system is the only public proxy for calendar period; and 3 more
 - [AmsterdamUMCdb](../datasets/AUMCdb.md): [AUMCdb-C003](AUMCdb-C003.md) One clinical concept is spread over several items: manual versus interfaced entry, lab versus blood-gas analyser, renamed items; [AUMCdb-T008](AUMCdb-T008.md) Device data are hourly, nurse-validated values for earlier patients and unvalidated 1-minute values for later ones; [AUMCdb-T009](AUMCdb-T009.md) Medium care data are incomplete for 2003-2009: the MCU initially did not use the ICU's electronic system; [AUMCdb-T010](AUMCdb-T010.md) The first and last years are partial: 713 admissions in 2003 and 339 in 2016, against 1,400 to 2,500 in other years
 - [HiRID](../datasets/HiRID.md): [HiRID-T002](HiRID-T002.md) Units were rewritten to the latest unit in use so that the admission period cannot be inferred
 - [MOVER](../datasets/MOVER.md): [MOVER-I003](MOVER-I003.md) MOVER is two unlinked datasets: EPIC (2017-2022) and SIS (2015-2017); the MEDS ETL and MEDS-DEV cover EPIC only
+- [PIC](../datasets/PICdb.md): [PICdb-M001](PICdb-M001.md) Table coverage varies widely by admission: outputs 11.7%, symptoms 6.7%, inputs 41.1%, prescriptions 51.5%; [PICdb-M002](PICdb-M002.md) Nursing and EMR system vendors changed during the collection period
 
 ## Record
 
-Node `finding:eICU-M001` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/eICU-M001/`. Source of truth: `data/findings/eICU.yaml`. JSON: [`api/datasets/eICU.json`](../api/datasets/eICU.json).
+Node `finding:eICU-M001` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/eICU-M001/`. Source of truth: `data/findings/eICU.yaml`. JSON: [`api/datasets/eICU.json`](../api/datasets/eICU.json).

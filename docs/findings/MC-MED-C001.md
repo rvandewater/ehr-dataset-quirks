@@ -42,7 +42,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`coding:icd-version-mix`](../problems/coding/icd-version-mix.md) (9):
+Other datasets with findings under [`coding:icd-version-mix`](../problems/coding/icd-version-mix.md) (13):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L013](MIMIC-IV-L013.md) The ICD-9 to ICD-10 switch (October 2015) makes the code edition a proxy for calendar period
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-S005](MIMIC-III-S005.md) Diagnosis predicates are ICD-9-CM prefix regexes on discharge-stamped codes; [MIMIC-III-C001](MIMIC-III-C001.md) All diagnoses and procedures are ICD-9-CM without decimal points; some billed codes are missing from the dictionaries
@@ -51,9 +51,13 @@ Other datasets with findings under [`coding:icd-version-mix`](../problems/coding
 - [NWICU](../datasets/NWICU.md): [NWICU-C005](NWICU-C005.md) Diagnoses mix ICD-9-CM and ICD-10-CM, stored without dots; MEDS-DEV predicates match ICD-10-CM only
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-C001](INSPIRE-C001.md) Diagnoses are Korean KCD codes cut to three characters, although documented and labelled as ICD-10-CM
 - [MOVER](../datasets/MOVER.md): [MOVER-C001](MOVER-C001.md) Visit diagnoses are ICD-9-CM although the data are from 2017-2022; ICD-10 exists only in the untimed billing table
+- [PIC](../datasets/PICdb.md): [PICdb-C001](PICdb-C001.md) Diagnoses use a 7-character Chinese extension of ICD-10 plus ICD-O-3 codes; standard ICD-10 only as parent
+- [Zigong](../datasets/Zigong.md): [Zigong-C001](Zigong-C001.md) Diagnoses use the Chinese clinical extension of ICD-10, but no edition is documented and none is in the code
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-C002](INSPECT-C002.md) Codes differ between the two MEDS builds: source codes (ICD) in Stanford's release, standard or source by option in OMOP_MEDS
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-C001](Synthetic-SNUH-C001.md) Diagnoses are standard SNOMED concepts, each derived from exactly one KCD-7 source code
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C001](OMOP-C001.md) Standard concepts by default in OMOP_MEDS, source concepts in meds_etl: the same data yields different codes
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C008](MEDS-DEV-C008.md) Diagnosis-group predicates are ICD-prefix regexes with a mechanical ICD-9 crosswalk, checked at 90% recall and 80% precision
 
 ## Record
 
-Node `finding:MC-MED-C001` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/MC-MED-C001/`. Source of truth: `data/findings/MC-MED.yaml`. JSON: [`api/datasets/MC-MED.json`](../api/datasets/MC-MED.json).
+Node `finding:MC-MED-C001` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MC-MED-C001/`. Source of truth: `data/findings/MC-MED.yaml`. JSON: [`api/datasets/MC-MED.json`](../api/datasets/MC-MED.json).

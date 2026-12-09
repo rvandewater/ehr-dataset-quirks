@@ -29,9 +29,9 @@ before comparing event rates.
 
 | Affected | Checked, not affected | Not assessed |
 |---|---|---|
-| [MIMIC-IV](#MIMIC-IV), [MIMIC-III](#MIMIC-III), [eICU-CRD](#eICU), [AmsterdamUMCdb](#AUMCdb), [HiRID](#HiRID), [SICdb](#SICdb), [INSPIRE](#INSPIRE), [MC-MED](#MC-MED), [CDSL](#CDSL), [EHRSHOT](#EHRSHOT), [MedAlign](#MedAlign), [OMOP route (generic)](#OMOP) | [MOVER](../../datasets/MOVER.md) | [NWICU](../../datasets/NWICU.md), [ALOTT](../../datasets/ALOTT.md), [PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [INSPECT](../../datasets/INSPECT.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md) |
+| [MIMIC-IV](#MIMIC-IV), [MIMIC-III](#MIMIC-III), [eICU-CRD](#eICU), [AmsterdamUMCdb](#AUMCdb), [HiRID](#HiRID), [SICdb](#SICdb), [INSPIRE](#INSPIRE), [MC-MED](#MC-MED), [CDSL](#CDSL), [PIC](#PICdb), [Zigong](#Zigong), [EHRSHOT](#EHRSHOT), [MedAlign](#MedAlign), [OMOP route (generic)](#OMOP) | [MOVER](../../datasets/MOVER.md) | [NWICU](../../datasets/NWICU.md), [ALOTT](../../datasets/ALOTT.md), [INSPECT](../../datasets/INSPECT.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md) |
 
-## Datasets affected (12)
+## Datasets affected (14)
 
 ### MIMIC-IV { #MIMIC-IV }
 
@@ -111,6 +111,22 @@ Evidence: [EV-1157](../../evidence/CDSL.md#EV-1157) [PhysioNet: COVID Data for S
 
 Evidence: [EV-1157](../../evidence/CDSL.md#EV-1157) [PhysioNet: COVID Data for Shared Learning (CDSL): A comprehensive, multimodal COVID-19 dataset from HM Hospitales v1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/); [EV-1203](../../evidence/CDSL.md#EV-1203) [CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L197-L308)
 
+### PIC { #PICdb }
+
+**[PICdb-T006](../../findings/PICdb-T006.md)** <span class="sev sev-high">high</span> *dataset, verified* · **ICU vital signs are intermittent nurse-charted values; frequent monitoring exists only during surgery.** CHARTEVENTS contains no bedside-monitor data: vital signs are those documented and validated by nurses (the paper describes them as daily nurse-recorded), while the anaesthesia system gives one value every 5 minutes only in the operating room (SURGERY_VITAL_SIGNS). Hourly decompensation or early-warning tasks have very sparse ICU inputs, and intra-operative values are a different regime from ICU values.
+
+Evidence: [EV-1338](../../evidence/PICdb.md#EV-1338) [PIC official documentation source (Healthink/PIC pic-doc): CHARTEVENTS page](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/chartevents.vue); [EV-1312](../../evidence/PICdb.md#EV-1312) [Zeng et al. 2020, PIC, a paediatric-specific intensive care database, Scientific Data 7:14](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/); [EV-1309](../../evidence/PICdb.md#EV-1309) [PhysioNet: Paediatric Intensive Care database v1.1.0](https://physionet.org/content/picdb/1.1.0/)
+
+**[PICdb-T008](../../findings/PICdb-T008.md)** <span class="sev sev-medium">medium</span> *dataset, verified* · **INPUTEVENTS holds one calculated fluid-intake total per morning, with no item identifier.** Unlike MIMIC, PIC's INPUTEVENTS has no ITEMID and no rates: it is the fluid input calculated every morning for each ICU patient. The ETL emits FLUID_INPUT//&lt;unit> with the amount at CHARTTIME. The value summarises the preceding period at a single timestamp, and there is no record of drug infusions or vasopressor rates.
+
+Evidence: [EV-1312](../../evidence/PICdb.md#EV-1312) [Zeng et al. 2020, PIC, a paediatric-specific intensive care database, Scientific Data 7:14](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/); [EV-1340](../../evidence/PICdb.md#EV-1340) [PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L291-L309)
+
+### Zigong { #Zigong }
+
+**[Zigong-T004](../../findings/Zigong-T004.md)** <span class="sev sev-high">high</span> *dataset, verified* · **Nursing chart times are coarse: many readings of one vital share a timestamp.** The ETL authors report about 1 million usable dtNursingChart rows but only about 23,000 distinct (patient, ChartTime) pairs; a typical timestamp covers 26 source rows. In MEDS one timestamp holds on average about 15 NURSING//HEART_RATE values. Order within a timestamp has no meaning, so 'last value before X', minute-level features and sequence order are unreliable.
+
+Evidence: [EV-1408](../../evidence/Zigong.md#EV-1408) [Zigong_MEDS README](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L318-L327)
+
 ### EHRSHOT { #EHRSHOT }
 
 **[EHRSHOT-M008](../../findings/EHRSHOT-M008.md)** <span class="sev sev-low">low</span> *dataset, verified* · **Consecutive duplicate codes on a day and valueless copies of valued codes are removed.** The release removes duplicate codes that occur sequentially on the same day, and codes without a value on the same day as an identical code with a value. Event counts per day therefore understate repeated orders or repeated documentation.
@@ -135,14 +151,14 @@ Evidence: [EV-0877](../../evidence/INSPECT.md#EV-0877) [MEDS-DEV datasets/INSPEC
 |---|---|---|
 | [MOVER](../../datasets/MOVER.md) | Flowsheet values are converted as recorded (anesthesia-machine data about once a minute) with no aggregation or value binning by the ETL. | [EV-1036](../../evidence/MOVER.md#EV-1036) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L481-L585](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L481-L585)) |
 
-## Not assessed (8)
+## Not assessed (6)
 
 No finding and no explicit all-clear is recorded for these datasets. This means unknown, not unaffected.
 
-[NWICU](../../datasets/NWICU.md), [ALOTT](../../datasets/ALOTT.md), [PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [INSPECT](../../datasets/INSPECT.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md)
+[NWICU](../../datasets/NWICU.md), [ALOTT](../../datasets/ALOTT.md), [INSPECT](../../datasets/INSPECT.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md)
 
 ## Tasks and capabilities touched
 
-MEDS-DEV tasks or task groups named by these findings: [mortality](../../tasks/index.md#mortality) (2), [length_of_stay](../../tasks/index.md#length_of_stay) (2), [abnormal_lab/vital/hypotension/first_24h](../../tasks/abnormal_lab/vital/hypotension/first_24h.md) (2), [abnormal_lab](../../tasks/index.md#abnormal_lab) (2), [abnormal_lab/vital](../../tasks/index.md#abnormal_lab-vital) (1).
+MEDS-DEV tasks or task groups named by these findings: [mortality](../../tasks/index.md#mortality) (2), [length_of_stay](../../tasks/index.md#length_of_stay) (2), [abnormal_lab/vital/hypotension/first_24h](../../tasks/abnormal_lab/vital/hypotension/first_24h.md) (2), [abnormal_lab](../../tasks/index.md#abnormal_lab) (2), [mortality/decompensation/icu_hourly_24h](../../tasks/mortality/decompensation/icu_hourly_24h.md) (2), [length_of_stay/icu/discharge_in_2h_to_24h_hourly](../../tasks/length_of_stay/icu/discharge_in_2h_to_24h_hourly.md) (2), [abnormal_lab/vital](../../tasks/index.md#abnormal_lab-vital) (1).
 
-Capabilities limited by these findings: [Mean arterial pressure](../../capabilities/map.md) (10), [Real time of day](../../capabilities/time_of_day_resolution.md) (5), [Oxygen saturation (SpO2)](../../capabilities/spo2.md) (5), [Code families that leak labels](../../capabilities/label_leak_families.md) (2), [Creatinine](../../capabilities/creatinine.md) (1), [Sodium](../../capabilities/sodium.md) (1), [Hemoglobin](../../capabilities/hemoglobin.md) (1), [Platelets](../../capabilities/platelets.md) (1), [White blood cell count](../../capabilities/wbc.md) (1), [Bicarbonate](../../capabilities/bicarbonate.md) (1), [Emergency department visit events](../../capabilities/ed_visit.md) (1), [History before the index stay](../../capabilities/longitudinal_history.md) (1).
+Capabilities limited by these findings: [Mean arterial pressure](../../capabilities/map.md) (10), [Real time of day](../../capabilities/time_of_day_resolution.md) (8), [Oxygen saturation (SpO2)](../../capabilities/spo2.md) (7), [Code families that leak labels](../../capabilities/label_leak_families.md) (2), [Creatinine](../../capabilities/creatinine.md) (1), [Sodium](../../capabilities/sodium.md) (1), [Hemoglobin](../../capabilities/hemoglobin.md) (1), [Platelets](../../capabilities/platelets.md) (1), [White blood cell count](../../capabilities/wbc.md) (1), [Bicarbonate](../../capabilities/bicarbonate.md) (1), [Emergency department visit events](../../capabilities/ed_visit.md) (1), [Glucose](../../capabilities/glucose.md) (1), [History before the index stay](../../capabilities/longitudinal_history.md) (1).

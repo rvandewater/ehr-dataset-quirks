@@ -43,15 +43,16 @@ Limits these capabilities for defining tasks on this dataset:
 - Related: [AUMCdb-T002](AUMCdb-T002.md) ([AmsterdamUMCdb](../datasets/AUMCdb.md)) The ETL invents timestamps: every patient's first admission is placed at 1 January 2003 or 2010, 00:00
 - Related: [AUMCdb-Q001](AUMCdb-Q001.md) ([AmsterdamUMCdb](../datasets/AUMCdb.md)) ricu (and cohorts built with it) computes times of second and later ICU stays relative to the first admission (open bug)
 
-Other datasets with findings under [`time:relative-time`](../problems/time/relative-time.md) (4):
+Other datasets with findings under [`time:relative-time`](../problems/time/relative-time.md) (5):
 
 - [eICU-CRD](../datasets/eICU.md): [eICU-L001](eICU-L001.md) ETL pseudo-dates put every hospital discharge on 31 December, so the calendar date reveals time to discharge; [eICU-T001](eICU-T001.md) All times are minute offsets from unit admission; the only calendar information is the hospital discharge year; [eICU-T009](eICU-T009.md) Negative offsets are pre-ICU data, and labs can even precede the hospital admission
 - [HiRID](../datasets/HiRID.md): [HiRID-T009](HiRID-T009.md) The merged and imputed stages are derived products with 18 meta-variables; the ETL does not read them
 - [SICdb](../datasets/SICdb.md): [SICdb-T001](SICdb-T001.md) SICdb has no dates: every time is an offset in seconds from the case's PDMS admission; only AdmissionYear is kept; [SICdb-T002](SICdb-T002.md) ETL timestamps are constructed: every subject's first admission is placed at 2017-07-02 00:00 and all else is offset from it; [SICdb-T004](SICdb-T004.md) A case starts at PDMS admission, which can be a preceding surgery; ICUOffset marks arrival on the ICU/IMC ward
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-T001](INSPIRE-T001.md) All times are minutes relative to each patient's first admission; there are no calendar dates at all; [INSPIRE-T002](INSPIRE-T002.md) The ETL anchors every patient's time zero at 2016-01-01, so all first admissions share one timestamp
+- [Zigong](../datasets/Zigong.md): [Zigong-T001](Zigong-T001.md) All times are hour offsets from hospital admission; the ETL puts every admission at 1970-01-01 00:00
 - *This dataset*: [AUMCdb-T002](AUMCdb-T002.md), [AUMCdb-T006](AUMCdb-T006.md), [AUMCdb-Q001](AUMCdb-Q001.md), [AUMCdb-E004](AUMCdb-E004.md)
 
-Other datasets with findings under [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) (9):
+Other datasets with findings under [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) (10):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L013](MIMIC-IV-L013.md) The ICD-9 to ICD-10 switch (October 2015) makes the code edition a proxy for calendar period
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-T003](MIMIC-III-T003.md) Patients older than 89 have their date of birth set 300 years before their first admission; [MIMIC-III-L013](MIMIC-III-L013.md) A user reports re-identifying MIMIC-III admissions inside MIMIC-IV from diagnoses and preserved clock times
@@ -59,6 +60,7 @@ Other datasets with findings under [`leakage:deid-artefact`](../problems/leakage
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-T002](INSPIRE-T002.md) The ETL anchors every patient's time zero at 2016-01-01, so all first admissions share one timestamp
 - [MOVER](../datasets/MOVER.md): [MOVER-T007](MOVER-T007.md) 3,839 line/drain removal times in 2057-2058 are a placeholder; the ETL nulls every time after the release date
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-T001](MC-MED-T001.md) All dates are shifted per patient into 2150-2350; only the quarter of the first visit is preserved; [MC-MED-T002](MC-MED-T002.md) Age is perturbed by -2..+2 years independently at every visit and clipped to 18-90; there is no birth date; [MC-MED-T007](MC-MED-T007.md) PMH entries without a date sit at the placeholder 2150-01-01 in ETL 0.3.0/0.4.0 (moved to first ED arrival on main)
+- [Zigong](../datasets/Zigong.md): [Zigong-T001](Zigong-T001.md) All times are hour offsets from hospital admission; the ETL puts every admission at 1970-01-01 00:00; [Zigong-T005](Zigong-T005.md) Ages above 89 are random numbers from 90 to 120; age is whole years and MEDS_BIRTH is a pseudo date
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-L002](EHRSHOT-L002.md) Every patient's dates are shifted by one random offset into 2100-2200; real calendar time is not recoverable; [EHRSHOT-I004](EHRSHOT-I004.md) Person IDs are the source database's IDs; the same patients may appear in INSPECT and MedAlign
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L006](INSPECT-L006.md) Dates are shifted per patient (2100-2200 style); image, report and EHR are linked only through mapping files
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-L004](MedAlign-L004.md) Same STARR-OMOP source as EHRSHOT and INSPECT and as Stanford-pretrained models; overlap is undocumented; [MedAlign-L005](MedAlign-L005.md) Dates are jittered per patient; intervals are preserved; [MedAlign-L006](MedAlign-L006.md) Note text is de-identified by hiding in plain sight: names and identifiers are replaced with realistic surrogates
@@ -66,4 +68,4 @@ Other datasets with findings under [`leakage:deid-artefact`](../problems/leakage
 
 ## Record
 
-Node `finding:AUMCdb-T001` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/AUMCdb-T001/`. Source of truth: `data/findings/AUMCdb.yaml`. JSON: [`api/datasets/AUMCdb.json`](../api/datasets/AUMCdb.json).
+Node `finding:AUMCdb-T001` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/AUMCdb-T001/`. Source of truth: `data/findings/AUMCdb.yaml`. JSON: [`api/datasets/AUMCdb.json`](../api/datasets/AUMCdb.json).

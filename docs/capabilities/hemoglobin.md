@@ -156,9 +156,25 @@ Evidence: [EV-1304](../evidence/ALOTT.md#EV-1304) ([Medical-Event-Data-Standard/
 
 MEDS-DEV `ALOTT` predicate: `LAB//RESULT//10281581//HEMOGLOBIN OR LAB//RESULT//10201249//HEMOGLOBIN OR LAB//RESULT//1696//HEMOGLOBIN (HGB) OR LAB//RESULT//10201247//HEMOGLOBIN OR LAB//RESULT//10201249//HEMOGLOBIN (HGB) OR LAB//RESULT//10201247//HEMOGLOBIN (HGB) OR LAB//RESULT//1692//HEMOGLOBIN OR LAB//RESULT//1692//HEMOGLOBIN (HGB)`
 
+### PIC { #PICdb }
+
+<span class="sev sev-medium">caveat</span> · pattern `LAB//5099//g/L | LAB//5257//g/L`
+
+LAB//5099//g/L (LOINC 718-7) and blood-gas LAB//5257//g/L; g/L, not g/dL. No MEDS-DEV predicate.
+
+Limited by: [PICdb-S002](../findings/PICdb-S002.md) Adult abnormal-lab tasks do not apply to PICdb; paediatric lab codes are documented but no predicates exist; [PICdb-C004](../findings/PICdb-C004.md) Laboratory values are in SI units
+
+Evidence: [EV-1314](../evidence/PICdb.md#EV-1314) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md))
+
 ### Zigong { #Zigong }
 
-No task-support record; status unknown.
+<span class="sev sev-medium">caveat</span> · pattern `LAB//Blood analysis (five categories)//Hemoglobin (Hgb)//g/L | LAB//Blood analysis + CRP//Hemoglobin (Hgb)//g/L`
+
+Two CBC codes in g/L; threshold 130 g/L. Blood-gas hemoglobin is excluded because two codes are labelled g/L but hold g/dL values.
+
+Limited by: [Zigong-M005](../findings/Zigong-M005.md) Two blood-gas hemoglobin codes are labelled g/L but hold g/dL values; some TCO2 codes are implausible; [Zigong-C004](../findings/Zigong-C004.md) Labs are in SI units, so MEDS-DEV thresholds are converted (creatinine umol/L, hemoglobin g/L); [Zigong-S002](../findings/Zigong-S002.md) Five Zigong task pairs were unlisted for having fewer than 10 positives or negatives in a split
+
+Evidence: [EV-1459](../evidence/Zigong.md#EV-1459) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Zigong/predicates.yaml#L123-L142](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L123-L142))
 
 MEDS-DEV `Zigong` predicate: `LAB//Blood analysis (five categories)//Hemoglobin (Hgb)//g/L OR LAB//Blood analysis + CRP//Hemoglobin (Hgb)//g/L`
 
@@ -200,9 +216,25 @@ Evidence: [EV-0911](../evidence/MedAlign.md#EV-0911) ([github.com/Medical-Event-
 
 ### Synthetic-SNUH { #Synthetic-SNUH }
 
-No task-support record; status unknown.
+<span class="sev sev-medium">caveat</span> · pattern `LOINC//718-7`
+
+LOINC//718-7 (median 13.3, g/dL by inference).
+
+Limited by: [Synthetic-SNUH-M003](../findings/Synthetic-SNUH-M003.md) Measurement units are not recorded
+
+Evidence: [EV-1626](../evidence/Synthetic-SNUH.md#EV-1626) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L58-L65](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L58-L65))
 
 MEDS-DEV `Synthetic-SNUH` predicate: `LOINC//718-7`
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-medium">caveat</span> · pattern `LAB//RESULT//001L2003//g/dL`
+
+LAB//RESULT//001L2003//g/dL; another g/dL CBC item is the MCHC.
+
+Limited by: [K-MIMIC-C002](../findings/K-MIMIC-C002.md) Item ids are opaque local codes; labs carry Korean EDI codes and almost nothing matches MIMIC-IV
+
+Evidence: [EV-1644](../evidence/K-MIMIC.md#EV-1644) ([Medical-Event-Data-Standard/MEDS-DEV#372](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/372))
 
 ### OMOP route (generic) { #OMOP }
 
@@ -216,7 +248,7 @@ Evidence: [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6
 
 ## No record
 
-Unknown for: [PIC](../datasets/PICdb.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (4)
 

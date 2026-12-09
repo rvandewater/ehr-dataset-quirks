@@ -37,7 +37,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`missing:table`](../problems/missing/table.md) (8):
+Other datasets with findings under [`missing:table`](../problems/missing/table.md) (11):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-M010](MIMIC-IV-M010.md) Reported: most 2020-2022 ICU stays have no inputevents, ingredientevents or procedureevents rows
 - [eICU-CRD](../datasets/eICU.md): [eICU-M001](eICU-M001.md) What is recorded depends on each hospital's interfaces: absence of data is not absence of care; [eICU-M006](eICU-M006.md) APACHE severity scores, predictions and their inputs are not in the MEDS output; [eICU-M017](eICU-M017.md) nurseAssessment and nurseCare cover about 6.5% of unit stays
@@ -45,11 +45,14 @@ Other datasets with findings under [`missing:table`](../problems/missing/table.m
 - [NWICU](../datasets/NWICU.md): [NWICU-M002](NWICU-M002.md) Only 12 of MIMIC-IV's tables exist: no transfers, services, procedures_icd, DRG, microbiology, inputs or outputs; [NWICU-M003](NWICU-M003.md) No fluid input or output tables: urine output, infusion rates and fluid balance cannot be derived; [NWICU-C007](NWICU-C007.md) prescriptions.drug_type holds a therapeutic class and NDCs come in four dash-separated shapes with placeholder labelers; [NWICU-S008](NWICU-S008.md) ED predicates exist (ED_REGISTRATION, ED_OUT) but ED data are only two timestamps per admission
 - [MOVER](../datasets/MOVER.md): [MOVER-M009](MOVER-M009.md) Default build leaves out patient_history and patient_coding, so it has ICD-9 visit diagnoses only and no billing codes
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-M005](ALOTT-M005.md) Not extracted by the ETL: telemetry, social history, medication order date and comment columns
+- [PIC](../datasets/PICdb.md): [PICdb-M004](PICdb-M004.md) No clinical notes, report contents, waveforms, procedure codes, DRG or transfer history
+- [Zigong](../datasets/Zigong.md): [Zigong-M003](Zigong-M003.md) Seven tables only: no procedures, microbiology, waveforms or administration records
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-T002](MedAlign-T002.md) Only 37 observation_period rows and 4 death rows for 275 persons
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-M001](Synthetic-SNUH-M001.md) No vital signs, notes, allergies, immunisations, imaging or pathology; several OMOP tables are empty; [Synthetic-SNUH-M004](Synthetic-SNUH-M004.md) No concept_relationship table: codes have descriptions but no parent codes
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-M004](OMOP-M004.md) Tables not converted: cost, location, fact_relationship, cohort tables; payer_plan_period, note_nlp and episode are opt-in
 - *This dataset*: [MIMIC-III-M002](MIMIC-III-M002.md)
 
-Other datasets with findings under [`time:ties-ordering`](../problems/time/ties-ordering.md) (13):
+Other datasets with findings under [`time:ties-ordering`](../problems/time/ties-ordering.md) (17):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-T005](MIMIC-IV-T005.md) Many events share the admission and discharge timestamps, so their order within the timestamp is arbitrary; [MIMIC-IV-L011](MIMIC-IV-L011.md) omr values and date-only pharmacy times are also placed at midnight, ahead of the day's real events
 - [eICU-CRD](../datasets/eICU.md): [eICU-T005](eICU-T005.md) Some unit admissions precede the hospital admission (hospitalAdmitOffset > 0 in 0.69% of unit stays); [eICU-T014](eICU-T014.md) Hospital and unit offsets are administratively documented and can be mutually inconsistent
@@ -62,10 +65,14 @@ Other datasets with findings under [`time:ties-ordering`](../problems/time/ties-
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-T012](MC-MED-T012.md) Many events share the arrival, departure and discharge timestamps, so same-time ordering is undefined; [MC-MED-T005](MC-MED-T005.md) Triage has no timestamp: triage vitals, acuity and chief complaints are stamped at ED arrival
 - [CDSL](../datasets/CDSL.md): [CDSL-L002](CDSL-L002.md) Death is stamped at 00:00 of the discharge date: before the ICU discharge and before the last day's events; [CDSL-L005](CDSL-L005.md) Coded diagnoses, procedures and neoplasms have no time; stamped at discharge since 0.2.0 (1970-01-01 before); [CDSL-T002](CDSL-T002.md) Hospital admission and discharge are dates only and sit at 00:00; ED, ICU, vital and imaging events have a time of day; [CDSL-C002](CDSL-C002.md) Diagnoses come in wide slot tables: ED (12 diagnoses, 5 procedures) and inpatient (19, 20, 6 neoplasms), with duplicates across both
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-L002](ALOTT-L002.md) Primary and secondary diagnoses are stamped at the discharge time, tied with the discharge event; [ALOTT-T004](ALOTT-T004.md) Medication order start and end are dates (always 00:00:00), placed at 23:59:59; only administrations have a time of day; [ALOTT-T005](ALOTT-T005.md) Identical same-day events are merged and same-day results cannot be ordered
+- [PIC](../datasets/PICdb.md): [PICdb-L001](PICdb-L001.md) Diagnosis codes are billing codes assigned at the end of the stay, with no timestamp; the ETL stamps them at discharge; [PICdb-L004](PICdb-L004.md) MEDS_DEATH uses the earliest ADMISSIONS.DEATHTIME (fallback DOD) and almost always coincides with discharge
+- [Zigong](../datasets/Zigong.md): [Zigong-L005](Zigong-L005.md) Death_Date has about day precision; the ETL moves deaths dated before discharge to the discharge timestamp; [Zigong-T004](Zigong-T004.md) Nursing chart times are coarse: many readings of one vital share a timestamp; [Zigong-L003](Zigong-L003.md) Diagnoses have no time in the source; the ETL stamps all of them at hospital discharge
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-L007](EHRSHOT-L007.md) Visit and lab codes on the day of a label: EHRSHOT's own labelers skip same-day readmissions and predict one minute before a result; [EHRSHOT-T001](EHRSHOT-T001.md) Events without a time of day are at 23:59:00 in the official MEDS release and at 23:59:59 in OMOP_MEDS builds
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-L001](Synthetic-SNUH-L001.md) Death and discharge share a timestamp, so in-hospital mortality labels depend on tie-breaking; [Synthetic-SNUH-T001](Synthetic-SNUH-T001.md) The export has dates only: every *_datetime column is empty
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L007](OMOP-L007.md) Deaths without a time are placed at 23:59:59, after any same-day discharge
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C001](MEDS-DEV-C001.md) Derived predicates are evaluated per timestamp after aggregation: and() can join different rows; [MEDS-DEV-L001](MEDS-DEV-L001.md) In-hospital mortality tasks miss deaths stamped after the discharge that ends the stay; [MEDS-DEV-T001](MEDS-DEV-T001.md) ACES merges all rows of a subject at one timestamp into a single event, so order within a timestamp does not exist; [MEDS-DEV-T003](MEDS-DEV-T003.md) prediction_time is inclusive: a prediction at a discharge timestamp may use everything stamped at that timestamp; and 5 more
 - *This dataset*: [MIMIC-III-L003](MIMIC-III-L003.md), [MIMIC-III-L007](MIMIC-III-L007.md), [MIMIC-III-T010](MIMIC-III-T010.md)
 
 ## Record
 
-Node `finding:MIMIC-III-T009` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/MIMIC-III-T009/`. Source of truth: `data/findings/MIMIC-III.yaml`. JSON: [`api/datasets/MIMIC-III.json`](../api/datasets/MIMIC-III.json).
+Node `finding:MIMIC-III-T009` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MIMIC-III-T009/`. Source of truth: `data/findings/MIMIC-III.yaml`. JSON: [`api/datasets/MIMIC-III.json`](../api/datasets/MIMIC-III.json).

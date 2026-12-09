@@ -134,6 +134,26 @@ Limited by: [ALOTT-M006](../findings/ALOTT-M006.md) No coded procedures, DRG, no
 
 Evidence: [EV-1242](../evidence/ALOTT.md#EV-1242) ([physionet.org/content/alott/1.0.0](https://physionet.org/content/alott/1.0.0/)), [EV-1274](../evidence/ALOTT.md#EV-1274) ([rvandewater/ALOTT_MEDS@c040534: src/ALOTT_MEDS/event_configs.yaml#L335-L355](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/src/ALOTT_MEDS/event_configs.yaml#L335-L355))
 
+### PIC { #PICdb }
+
+<span class="sev sev-medium">caveat</span> · pattern `^SURGERY//(START|END)//.* | ^ANESTHESIA//(START|END)//.*` · *inferred*
+
+SURGERY//START//&lt;name> and SURGERY//END//&lt;name>, ANESTHESIA//START//&lt;method> and ANESTHESIA//END//&lt;method> from SURGERY_INFO (new in v1.1.0); names are translated free text. SURGERY_VITAL//&lt;itemid> gives 5-minute intra-operative vitals for about half of admissions. No MEDS-DEV predicate.
+
+Limited by: [PICdb-C003](../findings/PICdb-C003.md) Bilingual data: codes are built from English translations, Chinese originals kept as metadata; [PICdb-I002](../findings/PICdb-I002.md) v1.1.0 added SURGERY_INFO, primary/other diagnosis categories and more intra-operative vital signs
+
+Evidence: [EV-1372](../evidence/PICdb.md#EV-1372) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L450-L508](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L450-L508)), [EV-1312](../evidence/PICdb.md#EV-1312) ([pmc.ncbi.nlm.nih.gov/articles/PMC6957490](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/))
+
+### Zigong { #Zigong }
+
+<span class="sev sev-high">not possible</span> · *inferred*
+
+No procedure, surgery or anaesthesia table in the release.
+
+Limited by: [Zigong-M003](../findings/Zigong-M003.md) Seven tables only: no procedures, microbiology, waveforms or administration records
+
+Evidence: [EV-1381](../evidence/Zigong.md#EV-1381) ([physionet.org/content/icu-infection-zigong-fourth/1.1](https://physionet.org/content/icu-infection-zigong-fourth/1.1/))
+
 ### EHRSHOT { #EHRSHOT }
 
 <span class="sev sev-info">unknown</span>
@@ -158,6 +178,24 @@ No MEDS-DEV predicates; not assessed on data.
 
 Evidence: [EV-0911](../evidence/MedAlign.md#EV-0911) ([github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf87...](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets))
 
+### Synthetic-SNUH { #Synthetic-SNUH }
+
+<span class="sev sev-info">unknown</span> · *inferred*
+
+procedure_occurrence has 73,044 rows coded as SNOMED procedures (e.g. CTPA SNOMED//16332841000119106), date resolution; no surgery or anaesthesia start/end and no surgery predicate is defined.
+
+Limited by: [Synthetic-SNUH-T001](../findings/Synthetic-SNUH-T001.md) The export has dates only: every *_datetime column is empty
+
+Evidence: [EV-1585](../evidence/Synthetic-SNUH.md#EV-1585) ([khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0)), [EV-1618](../evidence/Synthetic-SNUH.md#EV-1618) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L20-L22](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L20-L22))
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-info">unknown</span> · *inferred*
+
+PROCEDURE//START//&lt;itemid> and PROCEDURE//END//&lt;itemid> from procedureevents and ICD procedures at discharge; no operating-room table and no surgery predicate.
+
+Evidence: [EV-1678](../evidence/K-MIMIC.md#EV-1678) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L66-L82](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L66-L82))
+
 ### OMOP route (generic) { #OMOP }
 
 <span class="sev sev-info">unknown</span>
@@ -168,7 +206,7 @@ Evidence: [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6
 
 ## No record
 
-Unknown for: [PIC](../datasets/PICdb.md), [Zigong](../datasets/Zigong.md), [Synthetic-SNUH](../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (6)
 

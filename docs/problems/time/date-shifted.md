@@ -29,9 +29,9 @@ group), note that it is a static field derived from future information.
 
 | Affected | Checked, not affected | Not assessed |
 |---|---|---|
-| [MIMIC-IV](#MIMIC-IV), [MIMIC-III](#MIMIC-III), [AmsterdamUMCdb](#AUMCdb), [HiRID](#HiRID), [SICdb](#SICdb), [NWICU](#NWICU), [INSPIRE](#INSPIRE), [MOVER](#MOVER), [MC-MED](#MC-MED), [CDSL](#CDSL), [ALOTT](#ALOTT), [EHRSHOT](#EHRSHOT), [INSPECT](#INSPECT), [MedAlign](#MedAlign) | [eICU-CRD](../../datasets/eICU.md) | [PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [OMOP route (generic)](../../datasets/OMOP.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md) |
+| [MIMIC-IV](#MIMIC-IV), [MIMIC-III](#MIMIC-III), [AmsterdamUMCdb](#AUMCdb), [HiRID](#HiRID), [SICdb](#SICdb), [NWICU](#NWICU), [INSPIRE](#INSPIRE), [MOVER](#MOVER), [MC-MED](#MC-MED), [CDSL](#CDSL), [ALOTT](#ALOTT), [PIC](#PICdb), [EHRSHOT](#EHRSHOT), [INSPECT](#INSPECT), [MedAlign](#MedAlign), [Synthetic K-MIMIC](#K-MIMIC) | [eICU-CRD](../../datasets/eICU.md), [Zigong](../../datasets/Zigong.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md) | [OMOP route (generic)](../../datasets/OMOP.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md) |
 
-## Datasets affected (14)
+## Datasets affected (16)
 
 ### MIMIC-IV { #MIMIC-IV }
 
@@ -127,6 +127,12 @@ Evidence: [EV-1157](../../evidence/CDSL.md#EV-1157) [PhysioNet: COVID Data for S
 
 Evidence: [EV-1242](../../evidence/ALOTT.md#EV-1242) [PhysioNet: ALarms, Outcomes Telemetry with Timing (ALOTT): a Bedside-EMR Database v1.0.0](https://physionet.org/content/alott/1.0.0/); [EV-1247](../../evidence/ALOTT.md#EV-1247) [ALOTT_MEDS 0.2.0 README](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/README.md#L104-L116); [EV-1248](../../evidence/ALOTT.md#EV-1248) [johnclawrence/Carescape Processing Code/Step5-EMRMapping.ipynb (EMR de-identification and export code; code cells only)](https://github.com/johnclawrence/Carescape/blob/e9440ea6d5e1b9890e179ce924a2eca46a0beb2e/Processing%20Code/Step5-EMRMapping.ipynb)
 
+### PIC { #PICdb }
+
+**[PICdb-T001](../../findings/PICdb-T001.md)** <span class="sev sev-medium">medium</span> *dataset, verified* · **Dates are shifted 50 to 100 years into the future per patient; time of day, weekday and season are kept.** All dates of a patient were shifted by one random offset of 50-100 years, so stays fall roughly in 2060-2120 (the ETL expects years 2049-2119 including births). Intervals within a patient are exact; time of day, day of week and approximate season are preserved. Calendar year and the order of different patients are lost, so temporal train/test splits and period effects (the systems changed over 2010-2018) cannot be reconstructed.
+
+Evidence: [EV-1309](../../evidence/PICdb.md#EV-1309) [PhysioNet: Paediatric Intensive Care database v1.1.0](https://physionet.org/content/picdb/1.1.0/); [EV-1333](../../evidence/PICdb.md#EV-1333) [PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L19-L20); [EV-1334](../../evidence/PICdb.md#EV-1334) [PIC official documentation source (Healthink/PIC pic-doc): time columns and date shifting page](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/times.vue)
+
 ### EHRSHOT { #EHRSHOT }
 
 **[EHRSHOT-L002](../../findings/EHRSHOT-L002.md)** <span class="sev sev-medium">medium</span> *dataset, verified* · **Every patient's dates are shifted by one random offset into 2100-2200; real calendar time is not recoverable.** All dates within a patient's timeline are jittered by the same random amount, to a random year between 2100 and 2200 (paper, Appendix C.5). Intervals within a patient are kept; calendar year, season, weekday alignment across patients and secular trends are not available. Temporal (by-year) splits and comparisons across patients by date are not possible.
@@ -145,18 +151,26 @@ Evidence: [EV-0878](../../evidence/INSPECT.md#EV-0878) [Huang et al., INSPECT: A
 
 Evidence: [EV-0907](../../evidence/MedAlign.md#EV-0907) [MedAlign on Redivis (overview, usage, table list; read through the public Redivis API)](https://redivis.com/datasets/48nr-frxd97exb)
 
-## Checked and found not affected (1)
+### Synthetic K-MIMIC { #K-MIMIC }
+
+**[K-MIMIC-T002](../../findings/K-MIMIC-T002.md)** <span class="sev sev-medium">medium</span> *dataset, verified* · **Dates are shifted into the far future; pandas nanosecond timestamps overflow.** Timestamps are de-identified-style future dates. The ji-ch01 README reports years from 2795 and that 74% of events have a year above 2262, the limit of nanosecond datetimes, so microsecond precision is required. anchor_year equals the admission year in this release. Absolute dates, seasons and calendar years have no meaning.
+
+Evidence: [EV-1639](../../evidence/K-MIMIC.md#EV-1639) [ji-ch01/K-MIMIC-MEDS README.md](https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/README.md); [EV-1649](../../evidence/K-MIMIC.md#EV-1649) [rvandewater/K_MIMIC_MEDS README.md](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L196-L197)
+
+## Checked and found not affected (3)
 
 | Dataset | Why | Evidence |
 |---|---|---|
 | [eICU-CRD](../../datasets/eICU.md) | eICU does not shift dates: it has no dates at all, only minute offsets and the discharge year. The absolute timestamps in the MEDS output are constructed by the ETL. | [EV-0254](../../evidence/eICU.md#EV-0254) ([MIT-LCP/eicu-code@34cece8: website/content/about/eicu.md](https://github.com/MIT-LCP/eicu-code/blob/34cece8c70771a3fab48da84d4c47f0e133ca021/website/content/about/eicu.md)) |
+| [Zigong](../../datasets/Zigong.md) | No per-patient date shift: absolute dates were removed entirely and replaced by offsets from admission (see relative time instead). | [EV-1381](../../evidence/Zigong.md#EV-1381) ([physionet.org/content/icu-infection-zigong-fourth/1.1](https://physionet.org/content/icu-infection-zigong-fourth/1.1/)) |
+| [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md) | No date shifting: the records are synthetic and carry generated dates in 2021-2025. | [EV-1585](../../evidence/Synthetic-SNUH.md#EV-1585) ([khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0)) |
 
-## Not assessed (6)
+## Not assessed (2)
 
 No finding and no explicit all-clear is recorded for these datasets. This means unknown, not unaffected.
 
-[PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [OMOP route (generic)](../../datasets/OMOP.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md)
+[OMOP route (generic)](../../datasets/OMOP.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md)
 
 ## Tasks and capabilities touched
 
-Capabilities limited by these findings: [Absolute timestamps](../../capabilities/absolute_time.md) (18), [End of record and censoring](../../capabilities/end_of_record.md) (5), [Real time of day](../../capabilities/time_of_day_resolution.md) (4), [Birth event](../../capabilities/birth.md) (2), [Readmissions linkable with real intervals](../../capabilities/readmission_linkage.md) (1), [ICU admission event](../../capabilities/icu_admission.md) (1), [Hospital admission event](../../capabilities/hospital_admission.md) (1).
+Capabilities limited by these findings: [Absolute timestamps](../../capabilities/absolute_time.md) (20), [End of record and censoring](../../capabilities/end_of_record.md) (5), [Real time of day](../../capabilities/time_of_day_resolution.md) (4), [Birth event](../../capabilities/birth.md) (3), [Readmissions linkable with real intervals](../../capabilities/readmission_linkage.md) (1), [ICU admission event](../../capabilities/icu_admission.md) (1), [Hospital admission event](../../capabilities/hospital_admission.md) (1).

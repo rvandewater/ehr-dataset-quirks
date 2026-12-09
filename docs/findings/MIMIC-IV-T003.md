@@ -41,7 +41,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`time:age-capped`](../problems/time/age-capped.md) (13):
+Other datasets with findings under [`time:age-capped`](../problems/time/age-capped.md) (16):
 
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-S007](MIMIC-III-S007.md) Task cohorts on MIMIC-III-CareVue include neonates, to whom the adult thresholds are applied; [MIMIC-III-T007](MIMIC-III-T007.md) MIMIC-III contains 7,870 neonates (2001-2008); they make up about a third of the CareVue subset and are not excluded by MEDS-DEV; [MIMIC-III-T003](MIMIC-III-T003.md) Patients older than 89 have their date of birth set 300 years before their first admission
 - [eICU-CRD](../datasets/eICU.md): [eICU-T003](eICU-T003.md) Age is a string in whole years with '> 89' for the oldest; the ETL sets 90 and derives a pseudo birth date
@@ -53,10 +53,13 @@ Other datasets with findings under [`time:age-capped`](../problems/time/age-capp
 - [MOVER](../datasets/MOVER.md): [MOVER-T002](MOVER-T002.md) The BIRTH_DATE column holds an age in whole years capped at 90; birth is derived with half-year uncertainty
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-T002](MC-MED-T002.md) Age is perturbed by -2..+2 years independently at every visit and clipped to 18-90; there is no birth date; [MC-MED-T003](MC-MED-T003.md) ETL 0.3.0/0.4.0 emit a per-visit AGE event and no MEDS_BIRTH; unreleased main replaces AGE by one estimated MEDS_BIRTH
 - [CDSL](../datasets/CDSL.md): [CDSL-T005](CDSL-T005.md) Age is whole years at admission; MEDS_BIRTH (0.4.0) is a pseudo-date up to a year off, and age appears capped at 90
+- [PIC](../datasets/PICdb.md): [PICdb-T002](PICdb-T002.md) All patients are children (0 to 18 years, median under one year); ages are not capped
+- [Zigong](../datasets/Zigong.md): [Zigong-T005](Zigong-T005.md) Ages above 89 are random numbers from 90 to 120; age is whole years and MEDS_BIRTH is a pseudo date; [Zigong-T006](Zigong-T006.md) Inclusion says 'age > 18' but the release contains minors
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M003](EHRSHOT-M003.md) Adults aged 19-88 only; children and patients 89 or older are excluded
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-M003](INSPECT-M003.md) Adults only, age capped: under 18 and 90 or older removed
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-M002](MedAlign-M002.md) Patients aged 90 or older are removed; HIV results and provider identifiers are redacted
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T007](MEDS-DEV-T007.md) The child exclusion of the first-24h lab tasks is a 'no birth event in the last 6570 days' window and needs a birth event
 
 ## Record
 
-Node `finding:MIMIC-IV-T003` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/MIMIC-IV-T003/`. Source of truth: `data/findings/MIMIC-IV.yaml`. JSON: [`api/datasets/MIMIC-IV.json`](../api/datasets/MIMIC-IV.json).
+Node `finding:MIMIC-IV-T003` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MIMIC-IV-T003/`. Source of truth: `data/findings/MIMIC-IV.yaml`. JSON: [`api/datasets/MIMIC-IV.json`](../api/datasets/MIMIC-IV.json).

@@ -8,7 +8,7 @@ description: The sources behind the findings, as first-class records.
 
 # Evidence
 
-1308 evidence records: 511 code, 352 docs, 308 issue, 60 pr, 38 landing-page, 23 release-notes, 16 paper. Each record is one source that was opened: what it is, where it is, when it was written and accessed, and a paraphrase of what it says. Findings refer to records by ID; each record lists the findings it supports. All records: [`api/evidence.json`](../api/evidence.json).
+1690 evidence records: 679 code, 483 docs, 355 issue, 82 pr, 44 landing-page, 29 release-notes, 18 paper. Each record is one source that was opened: what it is, where it is, when it was written and accessed, and a paraphrase of what it says. Findings refer to records by ID; each record lists the findings it supports. All records: [`api/evidence.json`](../api/evidence.json).
 
 | Dataset | Records | By type |
 |---|---|---|
@@ -19,12 +19,17 @@ description: The sources behind the findings, as first-class records.
 | [HiRID](HiRID.md) | 85 | 30 code, 22 docs, 21 issue, 5 pr, 3 landing-page, 2 release-notes, 2 paper |
 | [INSPECT](INSPECT.md) | 31 | 12 issue, 7 code, 6 landing-page, 5 docs, 1 paper |
 | [INSPIRE](INSPIRE.md) | 34 | 14 code, 8 docs, 5 issue, 4 pr, 1 landing-page, 1 paper, 1 release-notes |
+| [Synthetic K-MIMIC](K-MIMIC.md) | 59 | 35 docs, 20 code, 2 landing-page, 2 pr |
 | [MC-MED](MC-MED.md) | 108 | 73 code, 15 docs, 7 pr, 6 issue, 3 landing-page, 3 release-notes, 1 paper |
+| [MEDS-DEV and ACES (general)](MEDS-DEV.md) | 121 | 40 code, 33 issue, 30 docs, 14 pr, 4 release-notes |
 | [MIMIC-III](MIMIC-III.md) | 145 | 52 code, 43 issue, 42 docs, 3 landing-page, 3 release-notes, 1 paper, 1 pr |
 | [MIMIC-IV](MIMIC-IV.md) | 201 | 83 code, 53 docs, 49 issue, 10 pr, 4 landing-page, 1 release-notes, 1 paper |
 | [MOVER](MOVER.md) | 35 | 12 docs, 11 code, 4 issue, 3 landing-page, 3 pr, 1 paper, 1 release-notes |
 | [MedAlign](MedAlign.md) | 7 | 3 docs, 2 landing-page, 1 paper, 1 code |
 | [NWICU](NWICU.md) | 38 | 16 code, 13 docs, 7 pr, 1 landing-page, 1 release-notes |
 | [OMOP route (generic)](OMOP.md) | 29 | 15 issue, 7 code, 6 docs, 1 pr |
+| [PIC](PICdb.md) | 71 | 43 code, 20 docs, 5 issue, 1 landing-page, 1 paper, 1 pr |
 | [SICdb](SICdb.md) | 83 | 40 code, 17 docs, 11 issue, 7 pr, 4 release-notes, 3 paper, 1 landing-page |
+| [Synthetic-SNUH](Synthetic-SNUH.md) | 47 | 26 docs, 17 code, 2 pr, 1 landing-page, 1 release-notes |
+| [Zigong](Zigong.md) | 84 | 48 code, 20 docs, 9 issue, 3 pr, 2 landing-page, 1 paper, 1 release-notes |
 | [eICU-CRD](eICU.md) | 214 | 79 docs, 72 issue, 51 code, 7 pr, 3 landing-page, 1 paper, 1 release-notes |

@@ -1,0 +1,220 @@
+# Dataset profile. Schema: schema/dataset.schema.json. See AGENTS.md.
+id: K-MIMIC
+name: Synthetic K-MIMIC (SYN-ICU)
+proposed_tags:
+- tag: quality:synthetic-fidelity
+  definition: >-
+    Limits of synthetic data: what the generator does not preserve (joint structure, timing, rare codes, prevalence)
+    and why results are not clinically meaningful.
+summary: >-
+  A GAN-generated (EHR-safe) synthetic ICU dataset in MIMIC-IV-like tables, derived from Seoul National University
+  Hospital records and published openly on KHDP. The release read by the ETLs has 1,328 subjects with one admission
+  and one ICU stay each. It has serious temporal inconsistencies: 11-19% of events follow hospital discharge, every
+  deceased subject has events after death, and 26 flagged deaths have no death time. Only 17 diagnosis codes survive,
+  item ids are local, and dates lie in the far future. Two MEDS conversions exist and differ in codes, timing and
+  identifiers; one stamps diagnoses at admission. Neither has a release, and MEDS-DEV support is an open pull request.
+identity:
+  host: KHDP (Korean Health Data Platform)
+  landing_page: https://khdp.net/database/data-search-detail/SYN-ICU
+  access: >-
+    Open per the landing page ('Freely available'); the ETL README and MEDS-DEV PR describe registration and approval
+  licence: CC-BY-4.0
+  latest_version: 2.0.0
+  latest_version_date: '2025-11-25'
+  version_verified_from: https://khdp.net/database/data-search-detail/SYN-ICU
+  doi: 10.23421/2025.0723
+  population: >-
+    Synthetic ICU stays; landing page says 1,000 ICU stay cases, ETLs report 1,328 subjects (one admission and one
+    ICU stay each).
+  sites: >-
+    Generated from Seoul National University Hospital ICU records (K-MIMIC format), Republic of Korea.
+  years: Not stated; dates shifted to future years
+  sizes: 1,328 subjects; 1,572,953 MEDS events and 288 codes with K_MIMIC_MEDS; 88 timed deaths.
+  sizes_source: https://github.com/rvandewater/K_MIMIC_MEDS/pull/1
+version_history:
+- {version: 2.0.0, date: '2025-11-25', changes: 'Latest version on KHDP; no change log shown, description text identical
+    to 1.0.0.', source: 'https://khdp.net/database/data-search-detail/SYN-ICU'}
+- {version: 1.0.0, date: '2025-09-03', changes: First version (DOI 10.23421/2025.0714)., source: 'https://khdp.net/database/data-search-detail/SYN-ICU?version=1.0.0'}
+- version: unspecified (SYN-ICU release as read by the ETLs)
+  date: null
+  changes: >-
+    Label used here for facts measured by the ETL authors on their download; neither ETL records the KHDP version.
+  source: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md
+structure_time: >-
+  MIMIC-IV-like layout: patients, admissions, transfers, icustays, diagnoses_icd, procedures_icd, labevents, emar
+  and emar_detail, chartevents, inputevents, outputevents, procedureevents and two dictionaries, shipped as one
+  Excel workbook per table with a syn_ prefix. One admission and one ICU stay per subject. **Dates are in the far
+  future (shifted-style); birth is known by year only.** Generated as 30 hourly frames per admission (5 pre-ICU,
+  20 ICU, 5 post-ICU). Events can fall after discharge and after death.
+coding_systems: >-
+  Diagnoses: KCD-8 (Korean ICD-10 derivative), undotted, 17 codes plus Others. ICD procedures: labelled ICD9CM,
+  only dotted codes are ICD-9-CM. Labs and chart items: local item ids; labs also carry Korean EDI codes. Units
+  include Korean and non-ASCII spellings. Medications: local medication ids in eMAR.
+etl:
+  repo: https://github.com/rvandewater/K_MIMIC_MEDS
+  version_read: HEAD (no release)
+  commit_read: de3f383b69c0570c63aaf433cf97d7d447581931
+  release_date: null
+  builds_on: MEDS-Extract 0.9 (MESSY config plus an xlsx-to-parquet pre-stage)
+  tables_mapped: [syn_patients, syn_admissions, syn_transfers, syn_icustays, syn_diagnoses_icd, syn_procedures_icd,
+    syn_labevents, syn_emar, syn_emar_detail, syn_chartevents, syn_procedureevents, syn_inputevents, syn_outputevents,
+    syn_d_items, syn_d_labitems]
+  tables_not_mapped:
+  - >-
+    columns only: hospital_expire_flag, icu_expire_flag, procedureevents.value, storetime of chart/input/output
+    events
+  notes: >-
+    Keeps the source as recorded and filters nothing. Diagnoses and ICD procedures at discharge; lab results at
+    storetime with a separate specimen event at charttime; death from deathtime, else dod. No tag, no PyPI package
+    as of 2026-12-09.
+  other_routes:
+  - repo: https://github.com/ji-ch01/K-MIMIC-MEDS
+    commit_read: 61fb3831dc5bd8e3aedb62a692c57a56b1c93833
+    notes: >-
+      First conversion (standalone pandas, MEDS 0.3.3, etl_version 0.2.0 in dataset.json, pyproject 0.1.0, no releases,
+      no issues or PRs). Diagnoses at admission time, labs at charttime, procedures_icd at 23:59:59 of chartdate,
+      normalised units, hashed ids, fixed-seed 80/10/10 split; ships validation scripts and a mortality benchmark.
+meds_dev:
+  entry: null
+  commit_read: ec074667122d11295a34cf8743fd713b45f00a81
+  etl_version_pinned: null
+  tasks_listed: []
+  tasks_notes: >-
+    No entry at ec07466. Open PR #372 (head 16184f8) proposes a K-MIMIC entry pinned to the unpublished K-MIMIC-MEDS==0.1.0
+    with 36 tasks.
+citations:
+- key: khdp_syn_icu
+  role: dataset
+  required: true
+  text: >-
+    Synthetic K-MIMIC (version 2.0.0). KHDP, 2025. https://doi.org/10.23421/2025.0723 (no author list is shown on
+    the page that was read).
+  source: https://khdp.net/database/data-search-detail/SYN-ICU
+  bibtex: |
+    @misc{khdp_syn_icu,
+      author = {{Korea Health Data Platform}},
+      title = {{Synthetic K-MIMIC (SYN-ICU)}},
+      howpublished = {KHDP},
+      year = {2025},
+      note = {Version 2.0.0},
+      doi = {10.23421/2025.0723},
+      url = {https://khdp.net/database/data-search-detail/SYN-ICU}
+    }
+- key: choi2026kmimicmeds
+  role: etl
+  required: false
+  text: >-
+    Choi, J., Lee, H., Lee, H.-C., Jung, J. K-MIMIC-MEDS. 2026. https://github.com/ji-ch01/K-MIMIC-MEDS (paper "Synthetic
+    K-MIMIC in MEDS: Validation and a Transportable Mortality Benchmark", submitted to SD4H @ ICML 2026; publication
+    not verified).
+  source: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/refs.bib
+  bibtex: |
+    @software{choi2026kmimicmeds,
+      author = {Choi, Jiwoo and Lee, Hyeonhoon and Lee, Hyung-Chul and Jung, Jaegyun},
+      title = {{K-MIMIC-MEDS}},
+      url = {https://github.com/ji-ch01/K-MIMIC-MEDS},
+      year = {2026}
+    }
+- key: van_de_Water_K_MIMIC_MEDS_ETL_2026
+  role: etl
+  required: false
+  text: van de Water, R. P. K_MIMIC_MEDS ETL. 2026. https://github.com/rvandewater/K_MIMIC_MEDS
+  source: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/refs.bib
+  bibtex: |
+    @software{van_de_Water_K_MIMIC_MEDS_ETL_2026,
+      author = {van de Water, Robin Philippus},
+      title = {{K\_MIMIC\_MEDS ETL}},
+      url = {https://github.com/rvandewater/K_MIMIC_MEDS},
+      year = {2026}
+    }
+issue_log:
+- date: '2026-12-04'
+  repo: rvandewater/K_MIMIC_MEDS
+  number: 1
+  kind: pr
+  state: merged
+  url: https://github.com/rvandewater/K_MIMIC_MEDS/pull/1
+  title: Move to MEDS-Extract 0.9 and document PyPI releases
+  takeaway: Same cohort digests under MEDS-Extract 0.9.2; 1,572,953 events, 288 codes; no release yet.
+  findings: [K-MIMIC-E004, K-MIMIC-E002]
+- date: '2026-11-13'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 372
+  kind: pr
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/372
+  title: Add the Synthetic K-MIMIC dataset and its predicates
+  takeaway: Predicates, 36 proposed tasks, data-quality artefacts, death predicate override.
+  findings: [K-MIMIC-S001, K-MIMIC-L003, K-MIMIC-C001, K-MIMIC-Q002]
+not_affected:
+- tag: time:date-only
+  statement: >-
+    Admission, discharge, ICU, chart and lab times have second resolution; only dod and procedure chartdate are
+    dates.
+  supported_by: [EV-1689]
+- tag: time:ties-ordering
+  statement: >-
+    Admissions, ICU stays, transfers, diagnoses and ICD procedures lie within the admission, and no event precedes
+    the admission (apart from ED transfers at edregtime).
+  supported_by: [EV-1690]
+gaps:
+- what: >-
+    Which KHDP version (1.0.0 or 2.0.0) each ETL was written against, and what changed between them.
+  tried: [KHDP pages for both versions, both ETL READMEs and configs]
+- what: >-
+    The K-MIMIC documentation site (sites.google.com/view/k-mimic/modules) and the EHR-safe method paper were not
+    read; the KHDP file list tab was not rendered by a plain fetch.
+  tried: [curl of the KHDP page]
+- what: >-
+    The SD4H @ ICML 2026 paper of the ji-ch01 conversion was not located; its acceptance is unverified.
+  tried: [ji-ch01 README]
+- what: Access procedure conflict (open vs approval) not resolved; no download was attempted.
+  tried: [KHDP page, ETL README, 'MEDS-DEV PR #372']
+- what: >-
+    All aggregate figures (shares after discharge, death counts, 17 diagnosis codes) are those reported by the ETL
+    and PR authors; raw data were not inspected (policy).
+  tried: [READMEs, PR bodies]
+- what: >-
+    SpO2 item id and a surgery definition are not publicly documented. The real (non-synthetic) K-MIMIC dataset
+    was not researched.
+  tried: ['PR #372 predicates table']
+sources_read:
+- {url: 'https://khdp.net/database/data-search-detail/SYN-ICU', type: landing-page, note: 'KHDP: Synthetic K-MIMIC
+    (SYN-ICU), version 2.0.0'}
+- {url: 'https://khdp.net/database/data-search-detail/SYN-ICU?version=1.0.0', type: landing-page, note: 'KHDP: Synthetic
+    K-MIMIC (SYN-ICU), version 1.0.0'}
+- url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml
+  type: code
+  note: rvandewater/K_MIMIC_MEDS event_configs.yaml (MESSY file)
+- url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md
+  type: docs
+  note: rvandewater/K_MIMIC_MEDS README.md
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/dataset.yaml
+  type: code
+  note: 'MEDS-DEV PR #372 branch: datasets/K-MIMIC/dataset.yaml'
+- url: >-
+    https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/README.md
+  type: docs
+  note: ji-ch01/K-MIMIC-MEDS README.md
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/372', type: pr, note: 'MEDS-DEV PR #372 (open):
+    Add the Synthetic K-MIMIC dataset and its predicates'}
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/README.md
+  type: docs
+  note: 'MEDS-DEV PR #372 branch: datasets/K-MIMIC/README.md'
+- url: >-
+    https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/src/kmimic_meds/etl/meds_convert.py
+  type: code
+  note: ji-ch01/K-MIMIC-MEDS src/kmimic_meds/etl/meds_convert.py
+- {url: 'https://github.com/rvandewater/K_MIMIC_MEDS/pull/1', type: pr, note: 'K_MIMIC_MEDS PR #1: Move to MEDS-Extract
+    0.9 and document PyPI releases'}
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets
+  type: code
+  note: MEDS-DEV datasets directory at ec07466 (no K-MIMIC entry)

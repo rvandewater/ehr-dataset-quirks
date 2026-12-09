@@ -25,9 +25,9 @@ Read the release notes between the version you use and the version the ETL was w
 
 | Affected | Checked, not affected | Not assessed |
 |---|---|---|
-| [MIMIC-IV](#MIMIC-IV), [MIMIC-III](#MIMIC-III), [eICU-CRD](#eICU), [AmsterdamUMCdb](#AUMCdb), [HiRID](#HiRID), [SICdb](#SICdb), [NWICU](#NWICU), [INSPIRE](#INSPIRE), [MOVER](#MOVER), [MC-MED](#MC-MED), [CDSL](#CDSL), [ALOTT](#ALOTT), [EHRSHOT](#EHRSHOT), [INSPECT](#INSPECT), [MedAlign](#MedAlign), [OMOP route (generic)](#OMOP) | none | [PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md) |
+| [MIMIC-IV](#MIMIC-IV), [MIMIC-III](#MIMIC-III), [eICU-CRD](#eICU), [AmsterdamUMCdb](#AUMCdb), [HiRID](#HiRID), [SICdb](#SICdb), [NWICU](#NWICU), [INSPIRE](#INSPIRE), [MOVER](#MOVER), [MC-MED](#MC-MED), [CDSL](#CDSL), [ALOTT](#ALOTT), [PIC](#PICdb), [Zigong](#Zigong), [EHRSHOT](#EHRSHOT), [INSPECT](#INSPECT), [MedAlign](#MedAlign), [Synthetic-SNUH](#Synthetic-SNUH), [Synthetic K-MIMIC](#K-MIMIC), [OMOP route (generic)](#OMOP), [MEDS-DEV and ACES (general)](#MEDS-DEV) | none | none |
 
-## Datasets affected (16)
+## Datasets affected (21)
 
 ### MIMIC-IV { #MIMIC-IV }
 
@@ -189,6 +189,26 @@ Evidence: [EV-1157](../../evidence/CDSL.md#EV-1157) [PhysioNet: COVID Data for S
 
 Evidence: [EV-1242](../../evidence/ALOTT.md#EV-1242) [PhysioNet: ALarms, Outcomes Telemetry with Timing (ALOTT): a Bedside-EMR Database v1.0.0](https://physionet.org/content/alott/1.0.0/)
 
+### PIC { #PICdb }
+
+**[PICdb-I001](../../findings/PICdb-I001.md)** <span class="sev sev-medium">medium</span> *dataset, verified* · **Latest release is PIC v1.1.0 (2020-11-12); current tables sit under V1.1.0/, root-level files are superseded v1.0.0.** The PhysioNet project 'Paediatric Intensive Care database' (slug picdb) is at version 1.1.0, published 2020-11-12, DOI 10.13026/32x9-wv38. The release keeps the complete current table set in a folder V1.1.0/ and a delta in update_to_v1.1.0/; the gzipped files at the release root are the old v1.0.0 tables. Loading the root files gives the outdated version. The ETL reads only V1.1.0/*.csv.
+
+Evidence: [EV-1309](../../evidence/PICdb.md#EV-1309) [PhysioNet: Paediatric Intensive Care database v1.1.0](https://physionet.org/content/picdb/1.1.0/); [EV-1310](../../evidence/PICdb.md#EV-1310) [PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L510-L523); [EV-1311](../../evidence/PICdb.md#EV-1311) [PICdb_MEDS README](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md#L284-L285)
+
+**[PICdb-I002](../../findings/PICdb-I002.md)** <span class="sev sev-low">low</span> *dataset, verified* · **v1.1.0 added SURGERY_INFO, primary/other diagnosis categories and more intra-operative vital signs.** Version 1.0.0 (2019) is what the descriptor paper describes (16 tables). Version 1.1.0 added the SURGERY_INFO table (surgery name, times, anaesthesia method), a diagnosis category (primary and other diagnoses) in DIAGNOSES_ICD, more SURGERY_VITAL_SIGNS items (SpO2, end-tidal CO2, ST change) and updated the D_ICD_DIAGNOSES and D_ITEMS dictionaries. Row counts and columns in the paper and in the old documentation pages no longer match v1.1.0.
+
+Evidence: [EV-1309](../../evidence/PICdb.md#EV-1309) [PhysioNet: Paediatric Intensive Care database v1.1.0](https://physionet.org/content/picdb/1.1.0/); [EV-1312](../../evidence/PICdb.md#EV-1312) [Zeng et al. 2020, PIC, a paediatric-specific intensive care database, Scientific Data 7:14](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/); [EV-1313](../../evidence/PICdb.md#EV-1313) [PICdb_MEDS #1: Map PIC's extended ICD-10 codes to standard ICD-10 when equivalent](https://github.com/rvandewater/PICdb_MEDS/issues/1)
+
+### Zigong { #Zigong }
+
+**[Zigong-I002](../../findings/Zigong-I002.md)** <span class="sev sev-low">low</span> *dataset, verified* · **Version 1.1 differs from 1.0 by added body-temperature values in dtNursingChart.** Two versions exist: 1.0 (2021-09-09, DOI 10.13026/gz5h-e561) and 1.1 (2022-06-30). The only release note says the temperature variable had many missing values in 1.0 and values are provided in 1.1 in dtNursingChart. The descriptor paper was written against 1.0, so temperature coverage described by early users of 1.0 does not apply to 1.1.
+
+Evidence: [EV-1381](../../evidence/Zigong.md#EV-1381) [PhysioNet: Critical care database comprising patients with infection at Zigong Fourth People's Hospital v1.1](https://physionet.org/content/icu-infection-zigong-fourth/1.1/); [EV-1383](../../evidence/Zigong.md#EV-1383) [PhysioNet: Zigong ICU infection database v1.0](https://physionet.org/content/icu-infection-zigong-fourth/1.0/); [EV-1384](../../evidence/Zigong.md#EV-1384) [Xu et al. 2022, Critical Care Database Comprising Patients With Infection, Front Public Health 10:852410](https://pmc.ncbi.nlm.nih.gov/articles/PMC8968758/)
+
+**[Zigong-I001](../../findings/Zigong-I001.md)** <span class="sev sev-info">info</span> *etl, verified* · **The ETL converts the ICU infection database v1.1, not the Zigong heart-failure dataset.** Zigong_MEDS converts exactly one PhysioNet project: 'Critical care database comprising patients with infection at Zigong Fourth People's Hospital' (slug icu-infection-zigong-fourth), version 1.1, published 2022-06-30, version DOI 10.13026/xpt9-z726. The spec pins sources.dataset_version "1.1" and downloads seven dt*.csv tables. Other datasets from the same hospital on PhysioNet are not covered.
+
+Evidence: [EV-1380](../../evidence/Zigong.md#EV-1380) [Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L1113-L1122); [EV-1381](../../evidence/Zigong.md#EV-1381) [PhysioNet: Critical care database comprising patients with infection at Zigong Fourth People's Hospital v1.1](https://physionet.org/content/icu-infection-zigong-fourth/1.1/); [EV-1382](../../evidence/Zigong.md#EV-1382) [Zigong_MEDS README](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L17-L23)
+
 ### EHRSHOT { #EHRSHOT }
 
 **[EHRSHOT-I001](../../findings/EHRSHOT-I001.md)** <span class="sev sev-high">high</span> *dataset, verified* · **Three releases share a name but not their content: FEMR/CSV, MEDS, and full OMOP tables.** Redivis ships the original FEMR release (EHRSHOT_ASSETS.zip), a MEDS conversion of it with 'the same exact data', and the full OMOP tables, which have the same patients but different data: untransformed, with more tables and 6,731 persons against 6,739 patients. Two further files are MEDS conversions of the OMOP tables by meds_etl 0.3.8. Results on one are not results on another.
@@ -227,24 +247,50 @@ Evidence: [EV-0910](../../evidence/MedAlign.md#EV-0910) [Redivis API: MedAlign v
 
 Evidence: [EV-0908](../../evidence/MedAlign.md#EV-0908) [Fleming et al., MedAlign: A Clinician-Generated Dataset for Instruction Following with Electronic Medical Records (arXiv 2308.14089v2)](https://arxiv.org/abs/2308.14089v2); [EV-0906](../../evidence/MedAlign.md#EV-0906) [som-shahlab/medalign README.md](https://github.com/som-shahlab/medalign/blob/4a88e4744ea31b1fdea8b191fdc9e4dc05cf624e/README.md); [EV-0907](../../evidence/MedAlign.md#EV-0907) [MedAlign on Redivis (overview, usage, table list; read through the public Redivis API)](https://redivis.com/datasets/48nr-frxd97exb)
 
+### Synthetic-SNUH { #Synthetic-SNUH }
+
+**[Synthetic-SNUH-I001](../../findings/Synthetic-SNUH-I001.md)** <span class="sev sev-info">info</span> *dataset, verified* · **Synthetic-SNUH v4 (4.0.0, 2026-10-23) is an open synthetic OMOP CDM 5.4 / FHIR dataset on KHDP.** The dataset is hosted on the Korean Health Data Platform (KHDP), version 4.0.0, published 2026-10-23, DOI 10.23421/2026.03183, author Hyung-Chul Lee, data source SNUH. It holds 10,000 virtual patients modelled on Seoul National University Hospital, 2021-2025, as OMOP CDM v5.4 tables (CSV and Parquet with the same rows) and HL7 FHIR R4 resources. MEDS-DEV builds from the OMOP Parquet tables.
+
+Evidence: [EV-1585](../../evidence/Synthetic-SNUH.md#EV-1585) [KHDP: Synthetic-SNUH v4: synthetic OMOP CDM and KR Core FHIR records for 10,000 virtual patients (version 4.0.0)](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0); [EV-1586](../../evidence/Synthetic-SNUH.md#EV-1586) [MEDS-DEV datasets/Synthetic-SNUH/dataset.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/dataset.yaml)
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+**[K-MIMIC-I001](../../findings/K-MIMIC-I001.md)** <span class="sev sev-medium">medium</span> *dataset, verified* · **KHDP lists Synthetic K-MIMIC at version 2.0.0 (2025-11-25); the ETLs do not say which version they read.** The KHDP page shows version 1.0.0 (2025-09-03, DOI 10.23421/2025.0714) and 2.0.0 (2025-11-25, DOI 10.23421/2025.0723). The description text is identical for both versions and no change log is shown. Neither ETL records the source version: K_MIMIC_MEDS stamps dataset_version as 'SYN-ICU:&lt;package version>'. Results cannot be tied to a release unless the user notes which files were downloaded.
+
+Evidence: [EV-1632](../../evidence/K-MIMIC.md#EV-1632) [KHDP: Synthetic K-MIMIC (SYN-ICU), version 2.0.0](https://khdp.net/database/data-search-detail/SYN-ICU); [EV-1633](../../evidence/K-MIMIC.md#EV-1633) [KHDP: Synthetic K-MIMIC (SYN-ICU), version 1.0.0](https://khdp.net/database/data-search-detail/SYN-ICU?version=1.0.0); [EV-1634](../../evidence/K-MIMIC.md#EV-1634) [rvandewater/K_MIMIC_MEDS event_configs.yaml (MESSY file)](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L400); [EV-1635](../../evidence/K-MIMIC.md#EV-1635) [rvandewater/K_MIMIC_MEDS README.md](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L38-L39)
+
+**[K-MIMIC-I003](../../findings/K-MIMIC-I003.md)** <span class="sev sev-medium">medium</span> *dataset, inferred* · **The landing page describes 1,000 ICU stays and 9 tables; the ETLs read 15 workbooks with 1,328 subjects.** The KHDP description says the dataset 'includes 1,000 synthetic ICU stay cases' and lists admissions, patients, d_labitems, diagnoses_icd, labevents, d_items, icustays, chartevents and outputevents. Both ETLs read 15 Excel workbooks, including transfers, emar, emar_detail, inputevents, procedureevents and procedures_icd, and report 1,328 subjects. The page text was not updated between versions, so it probably describes an earlier release; the documentation of the extra tables is not on the landing page.
+
+Evidence: [EV-1632](../../evidence/K-MIMIC.md#EV-1632) [KHDP: Synthetic K-MIMIC (SYN-ICU), version 2.0.0](https://khdp.net/database/data-search-detail/SYN-ICU); [EV-1638](../../evidence/K-MIMIC.md#EV-1638) [rvandewater/K_MIMIC_MEDS README.md](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L35-L36); [EV-1639](../../evidence/K-MIMIC.md#EV-1639) [ji-ch01/K-MIMIC-MEDS README.md](https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/README.md)
+
+**[K-MIMIC-E003](../../findings/K-MIMIC-E003.md)** <span class="sev sev-low">low</span> *dataset, inferred* · **The two READMEs disagree on whether source identifiers are integers or UUID strings.** ji-ch01 states 'K-MIMIC uses UUID strings for all identifiers' and hashes them. K_MIMIC_MEDS states subject_id and stay_id are integers in this release and hadm_id is a 30-character hex string. The ETLs may have been written against different releases (see I001); neither states the version.
+
+Evidence: [EV-1639](../../evidence/K-MIMIC.md#EV-1639) [ji-ch01/K-MIMIC-MEDS README.md](https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/README.md); [EV-1659](../../evidence/K-MIMIC.md#EV-1659) [rvandewater/K_MIMIC_MEDS event_configs.yaml (MESSY file)](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L26-L27); [EV-1660](../../evidence/K-MIMIC.md#EV-1660) [rvandewater/K_MIMIC_MEDS README.md](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L210-L211)
+
 ### OMOP route (generic) { #OMOP }
 
 **[OMOP-I001](../../findings/OMOP-I001.md)** <span class="sev sev-info">info</span> *dataset, verified* · **'OMOP' is a schema, not a dataset: content, vocabularies and conventions are set by each source's ETL.** Which type concepts, time conventions, source vocabularies and visit definitions occur is decided by the site's own ETL into OMOP. Findings here describe the conversion route; source-specific findings are under the datasets (EHRSHOT, INSPECT, MedAlign).
 
 Evidence: [EV-0912](../../evidence/MedAlign.md#EV-0912) [OMOP_MEDS docs: Redivis datasets (v0.7.0)](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/redivis.md); [EV-0848](../../evidence/EHRSHOT.md#EV-0848) [OMOP_MEDS docs: times (v0.7.0)](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/times.md)
 
+### MEDS-DEV and ACES (general) { #MEDS-DEV }
+
+**[MEDS-DEV-I001](../../findings/MEDS-DEV-I001.md)** <span class="sev sev-info">info</span> *meds-dev, verified* · **MEDS-DEV at commit ec07466: 252 task files, 19 dataset folders, ACES 0.8.2 and meds 0.4.1 pinned.** This entry describes MEDS-DEV at commit ec07466 (8 December 2026, after release 0.2.0 of 9 November 2026). The repository holds 252 ACES task files under src/MEDS_DEV/tasks and 19 dataset folders, each with a predicates.yaml and a requirements.txt that pins one ETL release. It pins meds==0.4.1, es-aces==0.8.2 and meds-eval==0.1.1, supports only binary classification, and reports AUROC as its primary metric. Task definitions, predicate files and listings changed almost daily in November and December 2026, so any statement about MEDS-DEV needs the commit it was read at.
+
+Evidence: [EV-1464](../../evidence/MEDS-DEV.md#EV-1464) [MEDS-DEV pyproject.toml, dependencies](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/pyproject.toml#L35); [EV-1465](../../evidence/MEDS-DEV.md#EV-1465) [MEDS-DEV README, Extracting a task](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/README.md#L146-L147); [EV-1466](../../evidence/MEDS-DEV.md#EV-1466) [MEDS-DEV README, Evaluating predictions](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/README.md#L309-L310); [EV-1467](../../evidence/MEDS-DEV.md#EV-1467) [MEDS-DEV releases](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/releases)
+
 ## Checked and found not affected (0)
 
 None recorded.
 
-## Not assessed (5)
+## Not assessed (0)
 
 No finding and no explicit all-clear is recorded for these datasets. This means unknown, not unaffected.
 
-[PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md)
+None.
 
 ## Tasks and capabilities touched
 
 MEDS-DEV tasks or task groups named by these findings: [readmission](../../tasks/index.md#readmission) (1), [mortality](../../tasks/index.md#mortality) (1).
 
-Capabilities limited by these findings: [Readmissions linkable with real intervals](../../capabilities/readmission_linkage.md) (1), [Subject is a person](../../capabilities/subject_is_person.md) (1), [Sodium](../../capabilities/sodium.md) (1), [Glucose](../../capabilities/glucose.md) (1), [Bicarbonate](../../capabilities/bicarbonate.md) (1), [Cohort size and prevalence caveats](../../capabilities/cohort_size_caveats.md) (1), [Absolute timestamps](../../capabilities/absolute_time.md) (1).
+Capabilities limited by these findings: [Readmissions linkable with real intervals](../../capabilities/readmission_linkage.md) (1), [Subject is a person](../../capabilities/subject_is_person.md) (1), [Surgery or anaesthesia events](../../capabilities/surgery.md) (1), [Sodium](../../capabilities/sodium.md) (1), [Glucose](../../capabilities/glucose.md) (1), [Bicarbonate](../../capabilities/bicarbonate.md) (1), [Cohort size and prevalence caveats](../../capabilities/cohort_size_caveats.md) (1), [Absolute timestamps](../../capabilities/absolute_time.md) (1).

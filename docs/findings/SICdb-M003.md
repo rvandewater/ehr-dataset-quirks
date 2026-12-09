@@ -42,7 +42,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`missing:table`](../problems/missing/table.md) (8):
+Other datasets with findings under [`missing:table`](../problems/missing/table.md) (11):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-M010](MIMIC-IV-M010.md) Reported: most 2020-2022 ICU stays have no inputevents, ingredientevents or procedureevents rows
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-M002](MIMIC-III-M002.md) The ETL does not read notes, microbiology, charted dates, callout, caregivers or the CPT dictionary; [MIMIC-III-T009](MIMIC-III-T009.md) ED registration and exit times exist only as two columns of admissions; admission can precede ED exit
@@ -50,11 +50,14 @@ Other datasets with findings under [`missing:table`](../problems/missing/table.m
 - [NWICU](../datasets/NWICU.md): [NWICU-M002](NWICU-M002.md) Only 12 of MIMIC-IV's tables exist: no transfers, services, procedures_icd, DRG, microbiology, inputs or outputs; [NWICU-M003](NWICU-M003.md) No fluid input or output tables: urine output, infusion rates and fluid balance cannot be derived; [NWICU-C007](NWICU-C007.md) prescriptions.drug_type holds a therapeutic class and NDCs come in four dash-separated shapes with placeholder labelers; [NWICU-S008](NWICU-S008.md) ED predicates exist (ED_REGISTRATION, ED_OUT) but ED data are only two timestamps per admission
 - [MOVER](../datasets/MOVER.md): [MOVER-M009](MOVER-M009.md) Default build leaves out patient_history and patient_coding, so it has ICD-9 visit diagnoses only and no billing codes
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-M005](ALOTT-M005.md) Not extracted by the ETL: telemetry, social history, medication order date and comment columns
+- [PIC](../datasets/PICdb.md): [PICdb-M004](PICdb-M004.md) No clinical notes, report contents, waveforms, procedure codes, DRG or transfer history
+- [Zigong](../datasets/Zigong.md): [Zigong-M003](Zigong-M003.md) Seven tables only: no procedures, microbiology, waveforms or administration records
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-T002](MedAlign-T002.md) Only 37 observation_period rows and 4 death rows for 275 persons
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-M001](Synthetic-SNUH-M001.md) No vital signs, notes, allergies, immunisations, imaging or pathology; several OMOP tables are empty; [Synthetic-SNUH-M004](Synthetic-SNUH-M004.md) No concept_relationship table: codes have descriptions but no parent codes
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-M004](OMOP-M004.md) Tables not converted: cost, location, fact_relationship, cohort tables; payer_plan_period, note_nlp and episode are opt-in
 - *This dataset*: [SICdb-M002](SICdb-M002.md)
 
-Other datasets with findings under [`missing:concept-absent`](../problems/missing/concept-absent.md) (13):
+Other datasets with findings under [`missing:concept-absent`](../problems/missing/concept-absent.md) (17):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-M011](MIMIC-IV-M011.md) ICU procedure documentation is optional, so absence of a procedure event is not evidence that it was not done
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-M005](MIMIC-III-M005.md) CareVue inputs have a single charttime, asynchronous amounts and rates, and many rows with neither; [MIMIC-III-S002](MIMIC-III-S002.md) MAP is defined from four CareVue chart items mixing invasive and cuff pressures; there is no SpO2 predicate; [MIMIC-III-M012](MIMIC-III-M012.md) Transfers name a care unit only for ICUs; ward stays and discharges become TRANSFER_TO//...//UNK
@@ -67,10 +70,14 @@ Other datasets with findings under [`missing:concept-absent`](../problems/missin
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-M003](MC-MED-M003.md) No ICU stay: no ICU admission time, no ICU discharge, no ICU data; [MC-MED-M004](MC-MED-M004.md) No consciousness score (GCS/AVPU), no clinical notes except radiology impressions, no procedures or DRG; [MC-MED-E004](MC-MED-E004.md) Medication data: orders at order time and only the first administration time; home medications are intervals
 - [CDSL](../datasets/CDSL.md): [CDSL-M004](CDSL-M004.md) No mean arterial pressure, respiratory rate, GCS, weight or height; SpO2 has an unextracted Spanish free-text observation; [CDSL-M005](CDSL-M005.md) Mechanical ventilation is a yes/no flag for the stay: no start, stop or mode
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-L001](ALOTT-L001.md) No death information at all: no death date, no MEDS_DEATH, and no discharge destination that marks a death; [ALOTT-M002](ALOTT-M002.md) The EMR flowsheet has no blood pressure, heart rate or SpO2: only 13 numeric flowsheet items; [ALOTT-T002](ALOTT-T002.md) No age and no birth date anywhere: no MEDS_BIRTH, and age filters cannot be applied; [ALOTT-M006](ALOTT-M006.md) No coded procedures, DRG, notes or microbiology table; orders are the only procedure signal; and 1 more
+- [PIC](../datasets/PICdb.md): [PICdb-M003](PICdb-M003.md) No mean arterial pressure in ICU chart data; MAP exists only intra-operatively; [PICdb-T008](PICdb-T008.md) INPUTEVENTS holds one calculated fluid-intake total per morning, with no item identifier; [PICdb-T005](PICdb-T005.md) ED registration and departure times equal admission and discharge times in every row
+- [Zigong](../datasets/Zigong.md): [Zigong-M001](Zigong-M001.md) No usable mean arterial pressure, FiO2 or pressure-support values: the columns hold only unit strings; [Zigong-T003](Zigong-T003.md) No ICU admission time exists; only ICU discharge is recorded; [Zigong-T008](Zigong-T008.md) Drug events are order times, not administrations
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-C008](EHRSHOT-C008.md) Three lab codes used on the MEDS release are absent from the OMOP build
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-M002](INSPECT-M002.md) Pulmonary-hypertension labels: source codes were not released, so the public code reads labels from the cohort file
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-M002](Synthetic-SNUH-M002.md) No visit_detail rows and no care sites, so ICU stays cannot be identified; [Synthetic-SNUH-Q002](Synthetic-SNUH-Q002.md) Rare codes and rare patient profiles are removed by design
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-C001](K-MIMIC-C001.md) Diagnoses are KCD-8 with only 17 distinct codes; the rest are pooled as Others; [K-MIMIC-T003](K-MIMIC-T003.md) Birth is known by year only, and 79 subjects have no birth event; [K-MIMIC-M001](K-MIMIC-M001.md) Several columns are empty in the release: admission location, language, ethnicity, input rate
 - *This dataset*: [SICdb-M002](SICdb-M002.md), [SICdb-M006](SICdb-M006.md), [SICdb-M008](SICdb-M008.md), [SICdb-T005](SICdb-T005.md), [SICdb-S006](SICdb-S006.md)
 
 ## Record
 
-Node `finding:SICdb-M003` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/SICdb-M003/`. Source of truth: `data/findings/SICdb.yaml`. JSON: [`api/datasets/SICdb.json`](../api/datasets/SICdb.json).
+Node `finding:SICdb-M003` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/SICdb-M003/`. Source of truth: `data/findings/SICdb.yaml`. JSON: [`api/datasets/SICdb.json`](../api/datasets/SICdb.json).

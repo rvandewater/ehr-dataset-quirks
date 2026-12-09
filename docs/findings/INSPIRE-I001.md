@@ -28,7 +28,7 @@ INSPIRE is hosted on PhysioNet. Version 1.4.2 was published 2026-06-09 (version 
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`identity:access`](../problems/identity/access.md) (10):
+Other datasets with findings under [`identity:access`](../problems/identity/access.md) (15):
 
 - [HiRID](../datasets/HiRID.md): [HiRID-I003](HiRID-I003.md) Access needs PhysioNet credentialing, CITI training, a DUA and a per-project review by the contributors
 - [SICdb](../datasets/SICdb.md): [SICdb-I006](SICdb-I006.md) Access needs PhysioNet credentialing plus per-study approval by the SICdb contributors; two citations are requested
@@ -37,10 +37,15 @@ Other datasets with findings under [`identity:access`](../problems/identity/acce
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-I002](MC-MED-I002.md) Credentialed PhysioNet access with CITI training; no demo subset; also offered on Nightingale Open Science
 - [CDSL](../datasets/CDSL.md): [CDSL-I002](CDSL-I002.md) Contributor-review access: credentialing, CITI training, DUA and per-project approval by HM Hospitales
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-I002](ALOTT-I002.md) Restricted (not credentialed) PhysioNet access; no describing paper, no demo, and the promised data dictionary is not public
+- [PIC](../datasets/PICdb.md): [PICdb-I003](PICdb-I003.md) Credentialed PhysioNet access with CITI training; no demo subset
+- [Zigong](../datasets/Zigong.md): [Zigong-I003](Zigong-I003.md) Credentialed PhysioNet access; there is no open demo subset
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-I003](EHRSHOT-I003.md) Access needs a signed licence and CITI training; data may not be sent to non-HIPAA-compliant APIs
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-I001](INSPECT-I001.md) EHR and images are hosted separately, with separate licences and versions
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-I002](MedAlign-I002.md) Access via Redivis with the MedAlign Data Set License 1.0 and CITI; no use with non-HIPAA-compliant APIs
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-I002](Synthetic-SNUH-I002.md) Open access under CC BY-NC 4.0; files must be downloaded by hand
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-I002](K-MIMIC-I002.md) The landing page says open CC BY 4.0 access; the ETL README and MEDS-DEV PR say approval is needed
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-S008](MEDS-DEV-S008.md) Demo-data testing covers 3 of 19 datasets and cannot validate rare tasks or thresholds
 
 ## Record
 
-Node `finding:INSPIRE-I001` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/INSPIRE-I001/`. Source of truth: `data/findings/INSPIRE.yaml`. JSON: [`api/datasets/INSPIRE.json`](../api/datasets/INSPIRE.json).
+Node `finding:INSPIRE-I001` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/INSPIRE-I001/`. Source of truth: `data/findings/INSPIRE.yaml`. JSON: [`api/datasets/INSPIRE.json`](../api/datasets/INSPIRE.json).

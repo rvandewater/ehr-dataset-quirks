@@ -39,15 +39,16 @@ Limits these capabilities for defining tasks on this dataset:
 
 - Related: [INSPIRE-T002](INSPIRE-T002.md) ([INSPIRE](../datasets/INSPIRE.md)) The ETL anchors every patient's time zero at 2016-01-01, so all first admissions share one timestamp
 
-Other datasets with findings under [`time:relative-time`](../problems/time/relative-time.md) (4):
+Other datasets with findings under [`time:relative-time`](../problems/time/relative-time.md) (5):
 
 - [eICU-CRD](../datasets/eICU.md): [eICU-L001](eICU-L001.md) ETL pseudo-dates put every hospital discharge on 31 December, so the calendar date reveals time to discharge; [eICU-T001](eICU-T001.md) All times are minute offsets from unit admission; the only calendar information is the hospital discharge year; [eICU-T009](eICU-T009.md) Negative offsets are pre-ICU data, and labs can even precede the hospital admission
 - [AmsterdamUMCdb](../datasets/AUMCdb.md): [AUMCdb-T001](AUMCdb-T001.md) All times are millisecond offsets from the patient's first ICU admission; there are no calendar dates or clock times; [AUMCdb-T002](AUMCdb-T002.md) The ETL invents timestamps: every patient's first admission is placed at 1 January 2003 or 2010, 00:00; [AUMCdb-Q001](AUMCdb-Q001.md) ricu (and cohorts built with it) computes times of second and later ICU stays relative to the first admission (open bug); [AUMCdb-T006](AUMCdb-T006.md) Laboratory results from before the first ICU admission are included with negative offsets, up to years earlier; and 1 more
 - [HiRID](../datasets/HiRID.md): [HiRID-T009](HiRID-T009.md) The merged and imputed stages are derived products with 18 meta-variables; the ETL does not read them
 - [SICdb](../datasets/SICdb.md): [SICdb-T001](SICdb-T001.md) SICdb has no dates: every time is an offset in seconds from the case's PDMS admission; only AdmissionYear is kept; [SICdb-T002](SICdb-T002.md) ETL timestamps are constructed: every subject's first admission is placed at 2017-07-02 00:00 and all else is offset from it; [SICdb-T004](SICdb-T004.md) A case starts at PDMS admission, which can be a preceding surgery; ICUOffset marks arrival on the ICU/IMC ward
+- [Zigong](../datasets/Zigong.md): [Zigong-T001](Zigong-T001.md) All times are hour offsets from hospital admission; the ETL puts every admission at 1970-01-01 00:00
 - *This dataset*: [INSPIRE-T002](INSPIRE-T002.md)
 
-Other datasets with findings under [`time:date-shifted`](../problems/time/date-shifted.md) (13):
+Other datasets with findings under [`time:date-shifted`](../problems/time/date-shifted.md) (15):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-M013](MIMIC-IV-M013.md) The ETL does not emit anchor_year_group, so the real time period cannot be recovered from the MEDS data; [MIMIC-IV-T001](MIMIC-IV-T001.md) Dates are shifted per patient into 2100-2200; intervals are kept, calendar time and cross-patient alignment are lost; [MIMIC-IV-T002](MIMIC-IV-T002.md) anchor_year_group is a 3-year window tied to the patient's first encounter, not to each stay
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-T001](MIMIC-III-T001.md) Dates are shifted per patient into 2100-2200; time of day, weekday and season are kept, the year and inter-patient order are lost; [MIMIC-III-T002](MIMIC-III-T002.md) The admission year is not available; the charting system is the only public proxy for calendar period
@@ -59,10 +60,12 @@ Other datasets with findings under [`time:date-shifted`](../problems/time/date-s
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-L008](MC-MED-L008.md) Chronological split provided by the authors drops 13,007 visits; the ETL ignores both provided splits; [MC-MED-T001](MC-MED-T001.md) All dates are shifted per patient into 2150-2350; only the quarter of the first visit is preserved
 - [CDSL](../datasets/CDSL.md): [CDSL-T001](CDSL-T001.md) Dates are shifted per patient_id into the far future; time of day and weekday are kept
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-T001](ALOTT-T001.md) Dates are shifted by a random -180..+180 days per patient; the time of day is kept
+- [PIC](../datasets/PICdb.md): [PICdb-T001](PICdb-T001.md) Dates are shifted 50 to 100 years into the future per patient; time of day, weekday and season are kept
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-L002](EHRSHOT-L002.md) Every patient's dates are shifted by one random offset into 2100-2200; real calendar time is not recoverable
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L006](INSPECT-L006.md) Dates are shifted per patient (2100-2200 style); image, report and EHR are linked only through mapping files
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-L005](MedAlign-L005.md) Dates are jittered per patient; intervals are preserved
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-T002](K-MIMIC-T002.md) Dates are shifted into the far future; pandas nanosecond timestamps overflow
 
 ## Record
 
-Node `finding:INSPIRE-T001` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/INSPIRE-T001/`. Source of truth: `data/findings/INSPIRE.yaml`. JSON: [`api/datasets/INSPIRE.json`](../api/datasets/INSPIRE.json).
+Node `finding:INSPIRE-T001` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/INSPIRE-T001/`. Source of truth: `data/findings/INSPIRE.yaml`. JSON: [`api/datasets/INSPIRE.json`](../api/datasets/INSPIRE.json).

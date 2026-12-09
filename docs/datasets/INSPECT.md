@@ -851,7 +851,25 @@ Cite the dataset as its host asks, the ETL that produced your MEDS build, and ME
 ??? quote "BibTeX"
 
     ```bibtex
+    @misc{inspect_aimi,
+      doi = {10.71718/TME3-KJ32},
+      url = {https://aimi.stanford.edu/datasets/inspect-Multimodal-Dataset-for-Pulmonary-Embolism-Diagnosis-and-Prognosis},
+      author = {Huang, Shih-Cheng and Huo, Zepeng and Steinberg, Ethan and Chiang, Chia-Chun and Lungren, Matthew P and Langlotz, Curtis P and Yeung, Serena and Shah, Nigam H and Fries, Jason A},
+      keywords = {image and video processing, artificial intelligence, computer vision and pattern recognition, machine learning, stanford aimi, aimi dataset, open data},
+      title = {INSPECT: A Multimodal Dataset for Pulmonary Embolism Diagnosis and Prognosis},
+      publisher = {Center for Artificial Intelligence in Medicine and Imaging},
+      year = {2023}
+    }
 
+    @misc{inspect_ehr_redivis,
+      doi = {10.57761/AK51-D519},
+      url = {https://stanford.redivis.com/datasets/dzc6-9jyt6gapt?v=1.2},
+      author = {{Shah Lab}},
+      keywords = {healthcare, imaging, medical, large language models, ehr, multimodal, file},
+      title = {INSPECT EHR},
+      publisher = {Redivis},
+      year = {2025}
+    }
     ```
 
 ## Gaps

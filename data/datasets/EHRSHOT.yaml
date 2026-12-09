@@ -90,8 +90,21 @@ citations:
       archivePrefix={arXiv},
       primaryClass={cs.LG}
     }
-- {key: ehrshot_redivis, role: dataset, required: false, text: 'Shah Lab. EHRSHOT. Redivis, 2025. doi:10.57761/0gv9-nd83',
-  source: 'https://api.datacite.org/dois/10.57761/0gv9-nd83', bibtex: null}
+- key: ehrshot_redivis
+  role: dataset
+  required: false
+  text: Shah Lab. EHRSHOT. Redivis, 2025. doi:10.57761/0gv9-nd83
+  source: https://api.datacite.org/dois/10.57761/0gv9-nd83
+  bibtex: |
+    @misc{ehrshot_redivis,
+      doi = {10.57761/0GV9-ND83},
+      url = {https://stanford.redivis.com/datasets/53gc-8rhx41kgt?v=3.2},
+      author = {{Shah Lab}},
+      keywords = {healthcare, medical, ehr, few-shot learning, file},
+      title = {EHRSHOT},
+      publisher = {Redivis},
+      year = {2025}
+    }
 issue_log:
 - date: '2023-07-18'
   repo: som-shahlab/ehrshot-benchmark

@@ -1,7 +1,7 @@
 {
  "generated_from": "data/",
  "last_checked": "2026-12-09",
- "site": "https://example.org/ehr-dataset-quirks/",
+ "site": "https://rvandewater.github.io/ehr-dataset-quirks/",
  "registry": {
   "id": "ALOTT",
   "title": "ALOTT",
@@ -547,7 +547,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "Information leakage",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-L001/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-L001/",
    "title": "No death information at all: no death date, no MEDS_DEATH, and no discharge destination that marks a death",
    "statement": "The EMR tables contain no death date or flag, and MEDS-DEV found that 'no discharge destination marks one'. A full build has 0 subjects with MEDS_DEATH. Mortality tasks cannot be defined (mortality/in_icu/first_24h extracts 15,135 samples with 0.0% positives), and every task that uses a death predicate for labels, exclusions or censoring (readmission-or-death, 'already dead' exclusions, death-censored windows) silently treats all patients as alive. In-hospital deaths are presumably present as ordinary discharges.",
    "scope": "dataset",
@@ -654,7 +654,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "Information leakage",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-L002/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-L002/",
    "title": "Primary and secondary diagnoses are stamped at the discharge time, tied with the discharge event",
    "statement": "The admission table gives a primary and a secondary ICD-10 code list with free-text names per visit, without times. The ETL emits DIAGNOSIS//ICD//10CM//<code> at the discharge time 'as in MIMIC-IV MEDS', with the diagnosis text in text_value and diagnosis_rank PRIMARY/SECONDARY. They share the HOSPITAL_DISCHARGE timestamp, so a prediction 'at discharge' with an inclusive input window sees the stay's diagnoses, and a label such as 'diagnosis within N days of admission' is only observable at discharge. On the removed phenotyping tasks ALOTT scored AUROC 0.9979 (septicemia), with DIAGNOSIS//ICD//10CM codes as top features.",
    "scope": "etl",
@@ -716,7 +716,7 @@
      "source": "Medical-Event-Data-Standard/MEDS-DEV",
      "source_date": "2026-12-07",
      "accessed": "2026-12-08",
-     "summary": "Table of results with MIMIC-IV AUROC 1.0000 on phenotyping/hospital_stay/heart_failure, .../septicemia and phenotyping/icu_stay/acute_kidney_failure; explanation that the label lies before the prediction time. Phenotyping at discharge scored AUROC 1.0 on MIMIC-IV because the label code is at the prediction time. Audit of leaking tasks, including MIMIC-IV rows. MIMIC-IV AUROC 1.0 rows. Label-leakage report listing icu_transfer/in_hospital/first_24h on eICU at AUROC 0.9963. Near-perfect AUROC results, including the eICU ICU-transfer task. icu_transfer/in_hospital/first_24h results with AUROC above 0.99 on PICdb and eICU flagged as suspected leakage. Label-leakage audit of MEDS-DEV results. NWICU scored AUROC 0.999-1.000 on the three phenotyping tasks; a SHAP probe on NWICU phenotyping/icu_stay/acute_kidney_failure ranked the ICD-10 N17.9 code about 13x ahead of the next feature. INSPIRE phenotyping results at AUROC 0.9998-0.9999. Table rows: phenotyping/hospital_stay/heart_failure MC-MED 0.9985; phenotyping/hospital_stay/septicemia MC-MED 0.9998; 'the label lies before the prediction time'. Row 'mortality/decompensation/icu_hourly_24h | CDSL | 0.9942 | 0.9968 | 437/11'; 'Flagged by AUROC alone and not probed.' Row: 'phenotyping/hospital_stay/septicemia | ALOTT | 0.9979 | 0.9992'. Row 'phenotyping/hospital_stay/septicemia | ALOTT | 0.9979 | 0.9992'."
+     "summary": "Table of results with MIMIC-IV AUROC 1.0000 on phenotyping/hospital_stay/heart_failure, .../septicemia and phenotyping/icu_stay/acute_kidney_failure; explanation that the label lies before the prediction time. Phenotyping at discharge scored AUROC 1.0 on MIMIC-IV because the label code is at the prediction time. Audit of leaking tasks, including MIMIC-IV rows. MIMIC-IV AUROC 1.0 rows. Label-leakage report listing icu_transfer/in_hospital/first_24h on eICU at AUROC 0.9963. Near-perfect AUROC results, including the eICU ICU-transfer task. icu_transfer/in_hospital/first_24h results with AUROC above 0.99 on PICdb and eICU flagged as suspected leakage. Label-leakage audit of MEDS-DEV results. NWICU scored AUROC 0.999-1.000 on the three phenotyping tasks; a SHAP probe on NWICU phenotyping/icu_stay/acute_kidney_failure ranked the ICD-10 N17.9 code about 13x ahead of the next feature. INSPIRE phenotyping results at AUROC 0.9998-0.9999. Table rows: phenotyping/hospital_stay/heart_failure MC-MED 0.9985; phenotyping/hospital_stay/septicemia MC-MED 0.9998; 'the label lies before the prediction time'. Row 'mortality/decompensation/icu_hourly_24h | CDSL | 0.9942 | 0.9968 | 437/11'; 'Flagged by AUROC alone and not probed.' Row: 'phenotyping/hospital_stay/septicemia | ALOTT | 0.9979 | 0.9992'. Row 'phenotyping/hospital_stay/septicemia | ALOTT | 0.9979 | 0.9992'. icu_transfer/in_hospital/first_24h on PICdb: AUROC 0.9988; top features are ICU admission events. Result listed as suspected leakage. Open. Seventeen accepted results with AUROC >= 0.99 traced to task definitions, not model skill."
     },
     {
      "id": "EV-0167",
@@ -726,7 +726,7 @@
      "source": "Medical-Event-Data-Standard/MEDS-DEV",
      "source_date": "2026-12-08",
      "accessed": "2026-12-08",
-     "summary": "Merged PR removing the tasks. Merged: 'Remove the phenotyping tasks: their inputs contain the label'. MEDS-DEV removed its phenotyping tasks because stay diagnoses stamped at discharge are inside the inputs of a discharge-time prediction (shown on other datasets). Removes phenotyping/hospital_stay/heart_failure, phenotyping/hospital_stay/septicemia and phenotyping/icu_stay/acute_kidney_failure. MEDS-DEV removed phenotyping tasks because discharge-stamped diagnoses were in the inputs. With the stay's diagnosis codes removed NWICU heart_failure AUROC is 0.916, with them kept 0.999 (top feature DIAGNOSIS//ICD//10CM//I509); septicemia 0.929 vs 1.000. INSPIRE heart_failure phenotyping AUROC 0.975 with the stay's diagnoses removed and 1.000 with them (top feature DIAGNOSIS//ICD//10CM//I50). Leak table: on MC-MED the top feature for the septicemia phenotyping task was ED_DIAGNOSIS//ICD//10CM//A41.9. Rows 'heart_failure | MC-MED | 0.992 | 0.999 | LAB//BNP, NT-PRO' and 'septicemia | MC-MED | 0.979 | 1.000 | ED_DIAGNOSIS//ICD//10CM//A41.9'; 'Past-history codes: on MC-MED, PMH//ICD sepsis and heart-failure codes.' Top leaking features on MC-MED. Rows 'heart_failure | ALOTT | 0.943 | 0.986 | DIAGNOSIS//ICD//10CM//I50.23', 'septicemia | ALOTT | 0.912 | 0.997 | DIAGNOSIS//ICD//10CM//A41.9', 'acute_kidney_failure | ALOTT | 0.926 | 0.982 | DIAGNOSIS//ICD//10CM//N17.9'. Leak table rows for ALOTT with the top diagnosis-code features. ALOTT leak features were DIAGNOSIS//ICD//10CM codes. ALOTT leak features."
+     "summary": "Merged PR removing the tasks. Merged: 'Remove the phenotyping tasks: their inputs contain the label'. MEDS-DEV removed its phenotyping tasks because stay diagnoses stamped at discharge are inside the inputs of a discharge-time prediction (shown on other datasets). Removes phenotyping/hospital_stay/heart_failure, phenotyping/hospital_stay/septicemia and phenotyping/icu_stay/acute_kidney_failure. MEDS-DEV removed phenotyping tasks because discharge-stamped diagnoses were in the inputs. With the stay's diagnosis codes removed NWICU heart_failure AUROC is 0.916, with them kept 0.999 (top feature DIAGNOSIS//ICD//10CM//I509); septicemia 0.929 vs 1.000. INSPIRE heart_failure phenotyping AUROC 0.975 with the stay's diagnoses removed and 1.000 with them (top feature DIAGNOSIS//ICD//10CM//I50). Leak table: on MC-MED the top feature for the septicemia phenotyping task was ED_DIAGNOSIS//ICD//10CM//A41.9. Rows 'heart_failure | MC-MED | 0.992 | 0.999 | LAB//BNP, NT-PRO' and 'septicemia | MC-MED | 0.979 | 1.000 | ED_DIAGNOSIS//ICD//10CM//A41.9'; 'Past-history codes: on MC-MED, PMH//ICD sepsis and heart-failure codes.' Top leaking features on MC-MED. Rows 'heart_failure | ALOTT | 0.943 | 0.986 | DIAGNOSIS//ICD//10CM//I50.23', 'septicemia | ALOTT | 0.912 | 0.997 | DIAGNOSIS//ICD//10CM//A41.9', 'acute_kidney_failure | ALOTT | 0.926 | 0.982 | DIAGNOSIS//ICD//10CM//N17.9'. Leak table rows for ALOTT with the top diagnosis-code features. ALOTT leak features were DIAGNOSIS//ICD//10CM codes. ALOTT leak features. Merged 2026-12-08. The label lies before the prediction time; 'A task definition can't exclude codes from a model's inputs, so every model sees the label.' Removing diagnosis codes was not enough: past-history codes and discharge dispositions still carried the label."
     }
    ],
    "limits_capabilities": [
@@ -740,7 +740,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "Information leakage",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-L003/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-L003/",
    "title": "Admission and discharge codes embed admission type, source and discharge destination; reason for visit is in text_value",
    "statement": "HOSPITAL_ADMISSION//<admission type>//<admit source> is emitted at the admission time with REASON_VISIT_NAME as text_value, and HOSPITAL_DISCHARGE//<discharge destination> at the discharge time. The destination in the discharge code (for example hospice or another facility) is outcome information for length-of-stay or disposition tasks if the discharge event falls inside an input window. The source admission table also holds the admission's length of stay on the same row; the ETL does not extract it.",
    "scope": "etl",
@@ -817,7 +817,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "Information leakage",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-L004/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-L004/",
    "title": "Emergency response team events, the dataset's intended outcome, are ordinary flowsheet rows without a dedicated code",
    "statement": "ALOTT 'was constructed to facilitate the creation of algorithms to predict ERT events', which are recorded in the nursing flowsheet together with vitals, risk scores (sepsis risk, MEWS, Braden, RASS, GCS) and ventilator use. In MEDS all of these are FLOWSHEET//<FLO_MEAS_ID> with a flow_type column; no predicate identifies ERT events, and the risk scores are themselves clinician- or EHR-computed predictions of deterioration that sit in the inputs of any decompensation task.",
    "scope": "dataset",
@@ -878,7 +878,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "Missing data",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-M001/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-M001/",
    "title": "Telemetry (alarms, 2-second measurements, waveforms) is the bulk of ALOTT and is not in the MEDS build",
    "statement": "Per admission the release has on average 28,193 telemetry alarms, about 1.0 million 2-second measurements and 524,744 waveform segments, stored as per-admission files whose patient and encounter ids are in the file name. The ETL extracts only the ten EMR CSVs (emr-datasets/*). Monitor-derived heart rate, SpO2, blood pressure and alarms are therefore absent from MEDS, although the telemetry measurement files do carry a unit column (muom).",
    "scope": "etl",
@@ -952,7 +952,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "Missing data",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-M002/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-M002/",
    "title": "The EMR flowsheet has no blood pressure, heart rate or SpO2: only 13 numeric flowsheet items",
    "statement": "Only 'selected' nursing flowsheets were released. In a full build the flowsheet contributes 13 numeric codes: respiratory rate, temperature, weight, height, risk and acuity scores (sepsis risk, RASS, RASS-to-GCS, Braden, MEWS, GCS) and two ventilator on/off rows. MEDS-DEV states that 'the EMR flowsheet has no blood pressure' (only orders to measure it), so hypotension and MAP-based tasks extract nothing, and there is no charted heart rate or SpO2. Haemodynamic vitals exist only in the unextracted telemetry.",
    "scope": "dataset",
@@ -1034,7 +1034,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "Missing data",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-M003/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-M003/",
    "title": "No units for flowsheet, lab or order values; values indicate weight in ounces, height in inches, temperature in Fahrenheit",
    "statement": "The release records no unit column for flowsheets, labs or orders and its documentation states none, so 96% of the numeric events have a null unit in codes.parquet (only medication doses have units). From aggregate value distributions the ETL maintainer infers: flowsheet weight is in ounces (median about 2,917, i.e. 83 kg), height in inches, temperature in degrees F, and lab medians match US conventional units (mg/dL, mmol/L, g/dL, K/uL). These are inferences, not documented facts; nothing in the data distinguishes a unit change.",
    "scope": "dataset",
@@ -1112,7 +1112,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "Missing data",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-M004/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-M004/",
    "title": "Result values are free text: numeric where it parses, with Epic's 9999999 sentinel for non-numeric results",
    "statement": "Flowsheet (MEAS_VALUE), lab and order results (ORD_VALUE, ORD_NUM_VALUE) are free text. The ETL keeps a numeric_value where the text parses, takes the leading score of scale items charted as '<score>--><label>', keeps the raw string in text_value, and never turns Epic's non-numeric sentinel 9999999 into a number. Comparator results ('<0.5') therefore have a null numeric_value, and the ordered medication dose can be a range ('1-2') kept as text.",
    "scope": "etl",
@@ -1181,7 +1181,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "Missing data",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-M006/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-M006/",
    "title": "No coded procedures, DRG, notes or microbiology table; orders are the only procedure signal",
    "statement": "The ten EMR tables are allergy, demographics, social_hx, admission, location, icu, orders, labs, medications and flowsheet. There are no procedure codes (CPT/ICD-10-PCS), DRG, clinical notes or separate microbiology table. The orders table 'holds every order type except labs; roughly half carry a single result', coded by Epic PROC_ID under ORDER//ORDERED//<order type>//<PROC_ID> and ORDER//RESULT//<order type>//<PROC_ID> at day resolution.",
    "scope": "dataset",
@@ -1244,7 +1244,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "Missing data",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-M005/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-M005/",
    "title": "Not extracted by the ETL: telemetry, social history, medication order date and comment columns",
    "statement": "Besides the telemetry, the ETL skips the social_hx table ('no event time other than quit dates, and its *_C columns are Epic category codes whose labels are not in the release'), the medication order date, and comment columns. The admission's length of stay is not emitted (it follows from admission and discharge times).",
    "scope": "etl",
@@ -1296,7 +1296,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "Time and structure",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-T002/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-T002/",
    "title": "No age and no birth date anywhere: no MEDS_BIRTH, and age filters cannot be applied",
    "statement": "The landing page states 'The honest broker did not provide ages, and it is not a populated variable in this dataset' (the authors' export code still lists an Age column in the demographics output). The ETL therefore emits no MEDS_BIRTH and no age event (n_subjects_with_birth = 0). MEDS-DEV notes that 'the tasks' adult filter excludes no one': any task that restricts or stratifies by age silently runs on the whole cohort, and age, a strong predictor in every comparison dataset, is unavailable as a feature.",
    "scope": "dataset",
@@ -1392,7 +1392,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "Time and structure",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-T003/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-T003/",
    "title": "Labs and orders carry only a date: the ETL places orders and results at 23:59:59 of that day",
    "statement": "In the published files, labs and orders have a shifted order date and result date without a time of day (the authors' export code computed separate time columns, but the release keeps only the date). The ETL stamps LAB//ORDERED, LAB//RESULT, ORDER//ORDERED and ORDER//RESULT events at the end of the day (23:59:59), reasoning that midnight 'would make a result visible before it existed'. Consequences: a result is visible up to a day late; a same-day order and its result share one timestamp; results of the discharge day fall after the HOSPITAL_DISCHARGE event; and windows such as 'first 24 h after admission' act as calendar days (input = labs of the admission day, target = labs of the next day).",
    "scope": "etl",
@@ -1507,7 +1507,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "Time and structure",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-T006/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-T006/",
    "title": "ICU stays have only a start and an end time (no unit); some ICU stamps precede the hospital admission",
    "statement": "The icu table of the release 'keeps only the ICU stay's times, not which unit it was' (the authors' export code had department and event-type columns that are not in the published file). The ETL emits bare ICU_ADMISSION and ICU_DISCHARGE events with hadm_id. A MEDS-DEV audit reports that ALOTT's 'ICU times look date-only': at least 35.0% of the negatives of icu_transfer/in_hospital/first_24h have their only ICU stamp in the 24 h before the hospital admission, so the task's windows miss an ICU stay that had effectively already begun. The landing page reports a median ICU length of stay of 128 h.",
    "scope": "dataset",
@@ -1560,7 +1560,7 @@
      "source": "Medical-Event-Data-Standard/MEDS-DEV",
      "source_date": "2026-12-08",
      "accessed": "2026-12-08",
-     "summary": "'PICdb, SICdb and eICU are ICU databases: their patients are ICU patients'; task prevalence 0.964 on eICU for icu_transfer/in_hospital/first_24h. Open: 'Remove ICU-only databases (PICdb, SICdb, eICU) from the ICU-transfer tasks'. Open PR removing eICU from both ICU-transfer tasks; AUROC 0.992 without ICU markers. Prevalence 0.964; removal of eICU from ICU-transfer tasks proposed. Open PR: removes PICdb, SICdb and eICU from icu_transfer/next_24h/first_24h: 'SICdb was already removed from in_hospital/first_24h in an earlier audit, because its cohort was all positive.' Open proposal to remove SICdb from icu_transfer/next_24h/first_24h. ICU-only databases are removed from icu_transfer tasks; on the remaining datasets 8.0% to 47.5% of hospital stays have an ICU admission. NWICU stays listed. '8.0% (CDSL)' of hospital stays have an ICU admission. 8.0% of CDSL stays have an ICU admission. 'Deaths before an ICU admission count as negatives: 10.1% of CDSL negatives and 2.3% of NWICU negatives. These are documented as a caveat in the audit for now.' '8.0% (CDSL) to 47.5% (ALOTT)' of hospital stays have an ICU admission. 'ALOTT isn't ICU-only: 47.5% of its stays have an ICU admission. Its ICU times look date-only, though: at least 35.0% of its negatives have their only ICU stamp in the 24 h before admission.' 'Not in this PR: ALOTT isn't ICU-only ... at least 35.0% of its negatives have their only ICU stamp in the 24 h before admission. The proposed fix is a window excluding stays with an ICU admission in the 24 h before admission, on every dataset. That fix is still to be measured.' 47.5% of stays have an ICU admission; at least 35.0% of negatives have their only ICU stamp in the 24 h before admission. 'Its ICU times look date-only'."
+     "summary": "'PICdb, SICdb and eICU are ICU databases: their patients are ICU patients'; task prevalence 0.964 on eICU for icu_transfer/in_hospital/first_24h. Open: 'Remove ICU-only databases (PICdb, SICdb, eICU) from the ICU-transfer tasks'. Open PR removing eICU from both ICU-transfer tasks; AUROC 0.992 without ICU markers. Prevalence 0.964; removal of eICU from ICU-transfer tasks proposed. Open PR: removes PICdb, SICdb and eICU from icu_transfer/next_24h/first_24h: 'SICdb was already removed from in_hospital/first_24h in an earlier audit, because its cohort was all positive.' Open proposal to remove SICdb from icu_transfer/next_24h/first_24h. ICU-only databases are removed from icu_transfer tasks; on the remaining datasets 8.0% to 47.5% of hospital stays have an ICU admission. NWICU stays listed. '8.0% (CDSL)' of hospital stays have an ICU admission. 8.0% of CDSL stays have an ICU admission. 'Deaths before an ICU admission count as negatives: 10.1% of CDSL negatives and 2.3% of NWICU negatives. These are documented as a caveat in the audit for now.' '8.0% (CDSL) to 47.5% (ALOTT)' of hospital stays have an ICU admission. 'ALOTT isn't ICU-only: 47.5% of its stays have an ICU admission. Its ICU times look date-only, though: at least 35.0% of its negatives have their only ICU stamp in the 24 h before admission.' 'Not in this PR: ALOTT isn't ICU-only ... at least 35.0% of its negatives have their only ICU stamp in the 24 h before admission. The proposed fix is a window excluding stays with an ICU admission in the 24 h before admission, on every dataset. That fix is still to be measured.' 47.5% of stays have an ICU admission; at least 35.0% of negatives have their only ICU stamp in the 24 h before admission. 'Its ICU times look date-only'. Open PR removing PICdb from both icu_transfer tasks. PICdb: 99.4% of hospital stays have an ICU admission (77 stays without); task prevalence 0.748. Evidence table and removal; PICdb_MEDS#24 raised for the timestamps. ICU-transfer prevalence and negatives. Open. On ICU-only databases nearly every hospital stay has an ICU admission; the few negatives are mostly ICU stays stamped just before the hospital admission; retraining without ICU markers still gave AUROC 0.995 and 0.992."
     },
     {
      "id": "EV-1248",
@@ -1594,7 +1594,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "Time and structure",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-T004/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-T004/",
    "title": "Medication order start and end are dates (always 00:00:00), placed at 23:59:59; only administrations have a time of day",
    "statement": "In the medications table every row is one administration that repeats its order's start and end; those two are 'datetimes in form but always 00:00:00 in the release'. The ETL emits MEDICATION//START//<drug>//<dose unit> and MEDICATION//END//<drug> at 23:59:59 of their dates and MEDICATION//MAR//<drug>//<action>//<dose unit> at the recorded administration time. A drug's first administration therefore usually precedes its own START event, and the medication order date is not extracted.",
    "scope": "etl",
@@ -1656,7 +1656,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "Time and structure",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-T005/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-T005/",
    "title": "Identical same-day events are merged and same-day results cannot be ordered",
    "statement": "Because labs, orders and medication start/end have day resolution, several rows collapse onto one timestamp. The ETL notes that 'fewer lab, order and medication start/stop events come out than raw rows because identical events are merged': two results of the same component with the same value on one day become one event, and results with different values on one day keep no order. Tasks that use the 'first' or 'last' value of a day, or count measurements, are affected.",
    "scope": "etl",
@@ -1708,7 +1708,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "Time and structure",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-T010/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-T010/",
    "title": "Records are short: the median span of a subject's events is 105 days",
    "statement": "Summary statistics of a full 0.2.0 build give a per-subject span (first to last event) of median 105 days (p25 39, p75 246, p95 491 days). EMR data were requested 'at the hospital admission level' for admissions in the telemetry cohort only, so there is no outpatient history and long look-back or long-horizon tasks (multi-year new-diagnosis or disease-progression windows) have little data; most were unlisted for ALOTT.",
    "scope": "dataset",
@@ -1768,7 +1768,7 @@
      "source": "Medical-Event-Data-Standard/MEDS-DEV",
      "source_date": "2026-12-05",
      "accessed": "2026-12-08",
-     "summary": "Unlisting rule: fewer than 10 positives or negatives in a split; 'All checked pairs on HIRID and eICU pass.' Unlisting rule; all checked eICU pairs pass. 'Datasets covered: ALOTT, CDSL, HIRID, INSPIRE, MC-MED, MIMIC-IV, NWICU, PICdb, Zigong, eICU.' Datasets covered by the unlisting rule do not include AUMCdb. 'All checked pairs on HIRID and eICU pass' (rule: at least 10 positive and 10 negative labels in every split, ACES 0.8.2). 'All checked pairs on HIRID and eICU pass'; no label counts are given for privacy. 'Datasets added to main after these counts (MIMIC-III-CareVue, MOVER) were not counted and stay listed.' 'For privacy, this PR gives no label counts.' MIMIC-III-CareVue was not counted in the audit. Rule: a (task, dataset) pair is unlisted when any split has fewer than 10 positive or fewer than 10 negative labels (ACES 0.8.2, full datasets). NWICU: 106 tasks unlisted, all disease_progression / new_diagnosis; no counts published. INSPIRE: 49 tasks unlisted, including mortality/next_24h/first_24h, fixed-horizon 1d/2d/3d ICU mortality, four disease-specific readmission tasks and FoMoH tasks. Rule for listing a dataset on a task. 'Rule: a pair is unlisted when any split ... has fewer than 10 positive or fewer than 10 negative labels'; details section 'MC-MED (144 tasks)'. Rule and 'MC-MED (144 tasks)'. Details 'CDSL (15 tasks)'. CDSL (15 tasks). ALOTT unlisted from 97 tasks, mostly multi-year new_diagnosis and disease_progression tasks. Details section 'ALOTT (97 tasks)'. ALOTT (97 tasks)."
+     "summary": "Unlisting rule: fewer than 10 positives or negatives in a split; 'All checked pairs on HIRID and eICU pass.' Unlisting rule; all checked eICU pairs pass. 'Datasets covered: ALOTT, CDSL, HIRID, INSPIRE, MC-MED, MIMIC-IV, NWICU, PICdb, Zigong, eICU.' Datasets covered by the unlisting rule do not include AUMCdb. 'All checked pairs on HIRID and eICU pass' (rule: at least 10 positive and 10 negative labels in every split, ACES 0.8.2). 'All checked pairs on HIRID and eICU pass'; no label counts are given for privacy. 'Datasets added to main after these counts (MIMIC-III-CareVue, MOVER) were not counted and stay listed.' 'For privacy, this PR gives no label counts.' MIMIC-III-CareVue was not counted in the audit. Rule: a (task, dataset) pair is unlisted when any split has fewer than 10 positive or fewer than 10 negative labels (ACES 0.8.2, full datasets). NWICU: 106 tasks unlisted, all disease_progression / new_diagnosis; no counts published. INSPIRE: 49 tasks unlisted, including mortality/next_24h/first_24h, fixed-horizon 1d/2d/3d ICU mortality, four disease-specific readmission tasks and FoMoH tasks. Rule for listing a dataset on a task. 'Rule: a pair is unlisted when any split ... has fewer than 10 positive or fewer than 10 negative labels'; details section 'MC-MED (144 tasks)'. Rule and 'MC-MED (144 tasks)'. Details 'CDSL (15 tasks)'. CDSL (15 tasks). ALOTT unlisted from 97 tasks, mostly multi-year new_diagnosis and disease_progression tasks. Details section 'ALOTT (97 tasks)'. ALOTT (97 tasks). Unlisted pairs, PICdb (8 tasks). PICdb: 8 tasks unlisted. States that the CDSL and Zigong dataset READMEs no longer list their unlisted tasks. Unlisted pairs, Zigong (5 tasks): the four first_24h abnormal-lab tasks and all_cause_mortality_365d. Zigong: 5 tasks unlisted. Merged 2026-12-07. 'a pair is unlisted when any split (train, tuning, held_out) of its cohort has fewer than 10 positive or fewer than 10 negative labels. A missing split counts as empty.' Cohorts extracted with ACES 0.8.2 on the full datasets; no label counts are published."
     }
    ],
    "limits_capabilities": [
@@ -1782,7 +1782,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "Time and structure",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-T001/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-T001/",
    "title": "Dates are shifted by a random -180..+180 days per patient; the time of day is kept",
    "statement": "Each patient (aMRN) was assigned 'a random offset between -180 and 180 days' and all dates were shifted by it; 'the time of day was not shifted'. Intervals within a patient are preserved, and shifted dates stay within half a year of the truth (a full build spans roughly the real collection years), so year and season are blurred rather than removed and day of week is lost. Because shifts differ per patient, calendar-based splits and cross-patient ordering are unreliable.",
    "scope": "dataset",
@@ -1840,7 +1840,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "Time and structure",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-T007/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-T007/",
    "title": "Bed moves are bare TRANSFER events: no department, room or bed",
    "statement": "The location table of the release carries only each bed stay's start and end. The ETL emits a literal TRANSFER code at the start time, so ward type (step-down, ICU, floor) cannot be derived from transfers, and care-level features available in other datasets are missing.",
    "scope": "dataset",
@@ -1875,7 +1875,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "Time and structure",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-T008/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-T008/",
    "title": "subject_id is aMRN and hadm_id is aCSN; lab results carry the resulting encounter, orders the ordering one",
    "statement": "aMRN (masked patient id) is the MEDS subject_id and aCSN (masked encounter id) is carried as hadm_id. Lab and order results use the resulting encounter (resulting_aCSN, which holds the string 'nan' for unresulted rows and becomes null), while LAB//ORDERED and ORDER//ORDERED use the ordering encounter, so an order and its result can sit under different hadm_id values or have none. Demographics are keyed per encounter in the source but emitted as static subject-level events.",
    "scope": "etl",
@@ -1931,7 +1931,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "Time and structure",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-T009/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-T009/",
    "title": "Demographics and allergies have no time and become static events, visible from the start of the record",
    "statement": "The release gives no timestamp for allergies or demographics, so the ETL emits GENDER, MARITAL_STATUS, RACE, ETHNICITY, LANGUAGE, BLOOD_TYPE and ALLERGY//<allergen> (reaction in text_value) as static (null-time) events. An allergy or blood type documented during a later admission is thus an input for predictions at an earlier admission; marital status or language that changed between visits yields several static values. Missing demographics produce no event rather than an UNK category.",
    "scope": "etl",
@@ -1987,7 +1987,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "Coding systems, units and values",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-C002/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-C002/",
    "title": "All non-diagnosis codes are local: Epic procedure ids, flowsheet ids and medication names; no LOINC, RxNorm or NDC",
    "statement": "Labs and orders are keyed by Epic PROC_ID, flowsheets by Epic FLO_MEAS_ID and medications by their name string; 'the release has no LOINC, RxNorm or NDC column'. ICD-10-CM is the only standard vocabulary, and only diagnosis codes get vocabulary parents (via suMEDS). A full 0.2.0 build has 78,163 rows in codes.parquet (25,606 of them unit-free stem rows without events) and 52,557 codes with events. Cross-dataset mapping needs manual curation.",
    "scope": "dataset",
@@ -2062,7 +2062,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "Coding systems, units and values",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-C003/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-C003/",
    "title": "One analyte is spread over many lab codes: panel id times two component spellings",
    "statement": "Lab result codes are LAB//RESULT//<PROC_ID>//<COMPONENT_NAME>: the Epic panel/procedure id and the component name, with no unit. The same analyte appears under each panel that contains it and under two component spellings ('BKR <ANALYTE>' or the plain name; total CO2 as 'CARBON DIOXIDE' or 'CARBON DIOXIDE (CO2)'). MEDS-DEV's predicates therefore enumerate 15 creatinine codes (8 panels), 14 sodium, 17 bicarbonate, 8 haemoglobin, 4 WBC and 8 platelet codes, listing only codes seen in at least 20 subjects. An early version missed most chemistry CO2 results because the larger panels use the other spelling. The last code segment is a component name, not a unit.",
    "scope": "meds-dev",
@@ -2154,7 +2154,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "Coding systems, units and values",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-C004/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-C004/",
    "title": "Medication codes are free-text drug names with the dose unit (and MAR action) in the code",
    "statement": "Medications are identified by the MEDICATION name string. Since 0.2.0 every start and administration code ends in its dose unit as recorded: MEDICATION//START//<drug>//<dose unit> and MEDICATION//MAR//<drug>//<action>//<dose unit> (UNK when missing), where the action distinguishes given, held or refused doses. MEDICATION//END//<drug> has no unit (it was MEDICATION//STOP//<drug> before 0.2.0). A given dose must be selected by action; counting all MAR events counts held and refused doses too. Each source row is one administration repeating its order's start and end.",
    "scope": "etl",
@@ -2209,7 +2209,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "Coding systems, units and values",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-C001/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-C001/",
    "title": "Diagnoses are ICD-10-CM only, as primary and secondary lists; about 4% of cells hold several codes",
    "statement": "Each visit has a Primary_ICD10 and a Secondary_ICD10 cell with free-text names; about 4% of cells list up to four comma-separated codes, and 1,536 codes occur both as primary and as secondary. The ETL emits one DIAGNOSIS//ICD//10CM//<dotted code> event per code through fixed slots, with diagnosis_rank and the cell's full text in text_value. There is no ICD-9 (data from 2018-2020). Two values (26 events) are IMO#### EHR placeholders rather than ICD codes. Before 0.2.0 the layout was DIAGNOSIS//ICD//10//<code>.",
    "scope": "etl",
@@ -2282,7 +2282,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "ETL particulars",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-E001/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-E001/",
    "title": "ETL 0.2.0 renamed diagnosis and medication codes relative to 0.0.x/0.1.0",
    "statement": "Release 0.2.0 (2026-11-20/21) changed DIAGNOSIS//ICD//10//<code> to DIAGNOSIS//ICD//10CM//<code>, MEDICATION//STOP//<drug> to MEDICATION//END//<drug>, appended the dose unit to every MEDICATION//START and MEDICATION//MAR code (24,340 of 25,606 such codes gained one), wrote codes.parquet units in UCUM with unit_source_value, added unit-free stem rows, and stopped keeping intermediate stage outputs. Events, values and times are unchanged. MEDS-DEV's lab and stay predicates use none of the renamed codes, but its diagnosis-group predicates use the new ICD layout.",
    "scope": "etl",
@@ -2334,7 +2334,7 @@
      "source": "Medical-Event-Data-Standard/MEDS-DEV",
      "source_date": "2026-11-21",
      "accessed": "2026-12-08",
-     "summary": "Verification: every eICU predicate code has events in a full 0.4.0 build (22 / 0). AUMCdb: 'creatinine fixed: the 4 codes spelled ...\\ufffdmol/l (no events) -> MEASURE//Kreatinine (bloed)//µmol/l'. Pin moved from 0.0.3 to 0.3.0; 'full 0.3.0: 30 / 0' predicate codes verified to have events. Verification table: HIRID pin 0.1.0 -> 0.3.0, 'full 0.3.0: 22 / 0' (OK / MISSING). 'SICdb | 41 | DIAGNOSIS//ICD10GM// -> DIAGNOSIS//ICD//10GM//' (41 diagnosis-group predicates). NWICU pin 1.0.0 -> 1.2.0, predicates unchanged, 48 of 48 predicate codes have events in a full 1.2.0 build; 141 NWICU diagnosis regexes needed the ICD//10 -> ICD//10CM rename. INSPIRE pin 1.0.0 -> 1.2.0; 22 of 22 predicate codes have events; 70 diagnosis regexes renamed to ICD//10CM. Predicate rename table: 'MC-MED | 134 | ED_DIAGNOSIS//ICD10CM// -> ED_DIAGNOSIS//ICD//10CM// (and ICD9CM)'. 'CDSL | 133 | DIAGNOSIS_ICD10// -> DIAGNOSIS//ICD//10CM//'. 'CDSL | CDSL-MEDS 0.0.1 -> 0.2.0 | ... none (labs and stays unchanged; ICD, medication and UNK renames are not used)'. Row: 'ALOTT | ALOTT-MEDS 0.0.1 -> 0.2.0 | ... none (no predicate uses the renamed medication, order-end or ICD codes) | full 0.2.0: 136 / 0'; rename table 'ALOTT | 127 | DIAGNOSIS//ICD//10// -> DIAGNOSIS//ICD//10CM//'."
+     "summary": "Verification: every eICU predicate code has events in a full 0.4.0 build (22 / 0). AUMCdb: 'creatinine fixed: the 4 codes spelled ...\\ufffdmol/l (no events) -> MEASURE//Kreatinine (bloed)//µmol/l'. Pin moved from 0.0.3 to 0.3.0; 'full 0.3.0: 30 / 0' predicate codes verified to have events. Verification table: HIRID pin 0.1.0 -> 0.3.0, 'full 0.3.0: 22 / 0' (OK / MISSING). 'SICdb | 41 | DIAGNOSIS//ICD10GM// -> DIAGNOSIS//ICD//10GM//' (41 diagnosis-group predicates). NWICU pin 1.0.0 -> 1.2.0, predicates unchanged, 48 of 48 predicate codes have events in a full 1.2.0 build; 141 NWICU diagnosis regexes needed the ICD//10 -> ICD//10CM rename. INSPIRE pin 1.0.0 -> 1.2.0; 22 of 22 predicate codes have events; 70 diagnosis regexes renamed to ICD//10CM. Predicate rename table: 'MC-MED | 134 | ED_DIAGNOSIS//ICD10CM// -> ED_DIAGNOSIS//ICD//10CM// (and ICD9CM)'. 'CDSL | 133 | DIAGNOSIS_ICD10// -> DIAGNOSIS//ICD//10CM//'. 'CDSL | CDSL-MEDS 0.0.1 -> 0.2.0 | ... none (labs and stays unchanged; ICD, medication and UNK renames are not used)'. Row: 'ALOTT | ALOTT-MEDS 0.0.1 -> 0.2.0 | ... none (no predicate uses the renamed medication, order-end or ICD codes) | full 0.2.0: 136 / 0'; rename table 'ALOTT | 127 | DIAGNOSIS//ICD//10// -> DIAGNOSIS//ICD//10CM//'. PICdb: PICdb-MEDS 0.0.3 -> 0.2.0; '(ADMISSION_)DIAGNOSIS//ICD10_CN// -> ...DIAGNOSIS//ICD//10CN//'. Zigong: Zigong-MEDS 0.3.0 -> 0.5.0, predicates unchanged. Merged 2026-11-23. Pins moved for 12 datasets; the ETL renames broke 100 to 141 diagnosis-group regexes per dataset in a parallel PR until the prefixes were rewritten."
     },
     {
      "id": "EV-1284",
@@ -2353,7 +2353,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "ETL particulars",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-E003/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-E003/",
    "title": "The ETL spec was first written from the authors' release code, which does not match the published files",
    "statement": "The published CSVs differ from the Carescape export code: tables are lowercase, keys are aMRN/aCSN rather than csID/CS_PAT_ENC_CSN_ID, each timestamp is one already-shifted column, labs and orders keep only the date, and icu/location lack department, event-type, room and bed columns. The ETL was corrected by profiling value shapes of the 1.0.0 files. Its README still carries a note that the folder name 'emr-datasets/' 'has not been checked against a download'. The release code is thus not a reliable schema reference.",
    "scope": "etl",
@@ -2421,7 +2421,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "ETL particulars",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-E002/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-E002/",
    "title": "MEDS-DEV pins the latest ETL release (0.2.0); the default branch has the same event configuration",
    "statement": "MEDS-DEV's requirements.txt pins ALOTT-MEDS==0.2.0, which is also the latest release on GitHub and PyPI. The default branch (52bab1c, 2026-12-04) differs from the 0.2.0 tag only in a regenerated summary-statistics baseline; event_configs.yaml and the README are identical. PR #484 lists ALOTT among the datasets whose audit build matches the pin.",
    "scope": "meds-dev",
@@ -2470,7 +2470,7 @@
      "source": "Medical-Event-Data-Standard/MEDS-DEV",
      "source_date": "2026-12-08",
      "accessed": "2026-12-08",
-     "summary": "Lists MIMIC-IV pin 0.4.0 against build 0.5.0 used by an audit; proposes a version check. Table: MIMIC-IV pin 0.4.0, build used by the audit 0.5.0. Open. Open PR titled 'Fail when a dataset was built by another ETL version than the pinned one'. Table: AUMCdb pin 0.3.0, build used by the audit 0.4.0. Open PR; table of pins versus builds used. 'ALOTT, HiRID and NWICU match' (pin equals the build used by the audit). Proposed check reads the ETL version from dataset_version in metadata/dataset.json and compares it with the pin. Table 'Pin / Build used by the audit': SICdb 0.3.0 / 0.4.0; 'Nothing checks that the dataset a task is extracted from, or a model is run on, was built by that version'. INSPIRE is pinned at 1.2.0 while the audit for #449 ran on a 1.3.0 build; nothing currently checks the build version. Table 'Dataset | Pin | Build used by the audit': 'MC-MED | 0.3.0 | 0.5.0'. 'CDSL-MEDS 0.3.0 moved INPATIENT_DIAGNOSIS and MECHANICAL_VENTILATION from the admission to the discharge, because at admission they leaked the stay into every prediction. MEDS-DEV still pins 0.2.0.' Table row 'CDSL | 0.2.0 | 0.4.0' (pinned vs audited build). 'ALOTT, HiRID and NWICU match.'"
+     "summary": "Lists MIMIC-IV pin 0.4.0 against build 0.5.0 used by an audit; proposes a version check. Table: MIMIC-IV pin 0.4.0, build used by the audit 0.5.0. Open. Open PR titled 'Fail when a dataset was built by another ETL version than the pinned one'. Table: AUMCdb pin 0.3.0, build used by the audit 0.4.0. Open PR; table of pins versus builds used. 'ALOTT, HiRID and NWICU match' (pin equals the build used by the audit). Proposed check reads the ETL version from dataset_version in metadata/dataset.json and compares it with the pin. Table 'Pin / Build used by the audit': SICdb 0.3.0 / 0.4.0; 'Nothing checks that the dataset a task is extracted from, or a model is run on, was built by that version'. INSPIRE is pinned at 1.2.0 while the audit for #449 ran on a 1.3.0 build; nothing currently checks the build version. Table 'Dataset | Pin | Build used by the audit': 'MC-MED | 0.3.0 | 0.5.0'. 'CDSL-MEDS 0.3.0 moved INPATIENT_DIAGNOSIS and MECHANICAL_VENTILATION from the admission to the discharge, because at admission they leaked the stay into every prediction. MEDS-DEV still pins 0.2.0.' Table row 'CDSL | 0.2.0 | 0.4.0' (pinned vs audited build). 'ALOTT, HiRID and NWICU match.' Open PR: fail when a dataset was built by another ETL version than the pinned one. Open. 'Nothing checks that the dataset a task is extracted from, or a model is run on, was built by that version'; table of nine datasets whose audit build was newer than the pin; result.json does not record the ETL version."
     }
    ]
   },
@@ -2479,7 +2479,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "ETL particulars",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-E004/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-E004/",
    "title": "The ETL draws a random subject-level split; no split is provided by the dataset",
    "statement": "ALOTT ships no train/test split. MEDS-Extract assigns subjects at random: 14,778 train, 1,847 tuning and 1,847 held-out subjects in the committed build statistics. Splitting is by aMRN, so a patient's admissions stay together.",
    "scope": "etl",
@@ -2529,7 +2529,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "MEDS-DEV status",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-S003/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-S003/",
    "title": "readmission/hospital_or_death/30d lists ALOTT although no death is recorded",
    "statement": "ALOTT is in supported_datasets of readmission/hospital_or_death/30d, whose label is death or readmission within 30 days and which excludes discharges 'at which the patient is already dead'. With zero MEDS_DEATH events the task degenerates to readmission only, in-hospital deaths are treated as live discharges with a negative or readmission label, and results are not comparable with datasets that record deaths. The same holds for the death-based exclusions and negatives of the listed new_diagnosis tasks ('a record that ends before the target window is over is labelled negative').",
    "scope": "meds-dev",
@@ -2602,7 +2602,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "MEDS-DEV status",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-S002/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-S002/",
    "title": "ALOTT was unlisted from 97 tasks for too few positives or negatives in a split",
    "statement": "PR #419 unlisted ALOTT from 97 tasks (fewer than 10 positive or 10 negative labels in a split, ACES 0.8.2), mostly multi-year new_diagnosis/after_discharge_30d_blackout and disease_progression tasks; 95 task files at ec07466 carry the 'Unlisted' comment naming ALOTT. With about two years of data, a median record span of 105 days and no deaths, long-horizon outcomes are rarely observed.",
    "scope": "meds-dev",
@@ -2645,7 +2645,7 @@
      "source": "Medical-Event-Data-Standard/MEDS-DEV",
      "source_date": "2026-12-05",
      "accessed": "2026-12-08",
-     "summary": "Unlisting rule: fewer than 10 positives or negatives in a split; 'All checked pairs on HIRID and eICU pass.' Unlisting rule; all checked eICU pairs pass. 'Datasets covered: ALOTT, CDSL, HIRID, INSPIRE, MC-MED, MIMIC-IV, NWICU, PICdb, Zigong, eICU.' Datasets covered by the unlisting rule do not include AUMCdb. 'All checked pairs on HIRID and eICU pass' (rule: at least 10 positive and 10 negative labels in every split, ACES 0.8.2). 'All checked pairs on HIRID and eICU pass'; no label counts are given for privacy. 'Datasets added to main after these counts (MIMIC-III-CareVue, MOVER) were not counted and stay listed.' 'For privacy, this PR gives no label counts.' MIMIC-III-CareVue was not counted in the audit. Rule: a (task, dataset) pair is unlisted when any split has fewer than 10 positive or fewer than 10 negative labels (ACES 0.8.2, full datasets). NWICU: 106 tasks unlisted, all disease_progression / new_diagnosis; no counts published. INSPIRE: 49 tasks unlisted, including mortality/next_24h/first_24h, fixed-horizon 1d/2d/3d ICU mortality, four disease-specific readmission tasks and FoMoH tasks. Rule for listing a dataset on a task. 'Rule: a pair is unlisted when any split ... has fewer than 10 positive or fewer than 10 negative labels'; details section 'MC-MED (144 tasks)'. Rule and 'MC-MED (144 tasks)'. Details 'CDSL (15 tasks)'. CDSL (15 tasks). ALOTT unlisted from 97 tasks, mostly multi-year new_diagnosis and disease_progression tasks. Details section 'ALOTT (97 tasks)'. ALOTT (97 tasks)."
+     "summary": "Unlisting rule: fewer than 10 positives or negatives in a split; 'All checked pairs on HIRID and eICU pass.' Unlisting rule; all checked eICU pairs pass. 'Datasets covered: ALOTT, CDSL, HIRID, INSPIRE, MC-MED, MIMIC-IV, NWICU, PICdb, Zigong, eICU.' Datasets covered by the unlisting rule do not include AUMCdb. 'All checked pairs on HIRID and eICU pass' (rule: at least 10 positive and 10 negative labels in every split, ACES 0.8.2). 'All checked pairs on HIRID and eICU pass'; no label counts are given for privacy. 'Datasets added to main after these counts (MIMIC-III-CareVue, MOVER) were not counted and stay listed.' 'For privacy, this PR gives no label counts.' MIMIC-III-CareVue was not counted in the audit. Rule: a (task, dataset) pair is unlisted when any split has fewer than 10 positive or fewer than 10 negative labels (ACES 0.8.2, full datasets). NWICU: 106 tasks unlisted, all disease_progression / new_diagnosis; no counts published. INSPIRE: 49 tasks unlisted, including mortality/next_24h/first_24h, fixed-horizon 1d/2d/3d ICU mortality, four disease-specific readmission tasks and FoMoH tasks. Rule for listing a dataset on a task. 'Rule: a pair is unlisted when any split ... has fewer than 10 positive or fewer than 10 negative labels'; details section 'MC-MED (144 tasks)'. Rule and 'MC-MED (144 tasks)'. Details 'CDSL (15 tasks)'. CDSL (15 tasks). ALOTT unlisted from 97 tasks, mostly multi-year new_diagnosis and disease_progression tasks. Details section 'ALOTT (97 tasks)'. ALOTT (97 tasks). Unlisted pairs, PICdb (8 tasks). PICdb: 8 tasks unlisted. States that the CDSL and Zigong dataset READMEs no longer list their unlisted tasks. Unlisted pairs, Zigong (5 tasks): the four first_24h abnormal-lab tasks and all_cause_mortality_365d. Zigong: 5 tasks unlisted. Merged 2026-12-07. 'a pair is unlisted when any split (train, tuning, held_out) of its cohort has fewer than 10 positive or fewer than 10 negative labels. A missing split counts as empty.' Cohorts extracted with ACES 0.8.2 on the full datasets; no label counts are published."
     },
     {
      "id": "EV-0608",
@@ -2655,7 +2655,7 @@
      "source": "Medical-Event-Data-Standard/MEDS-DEV",
      "source_date": "2026-12-08",
      "accessed": "2026-12-08",
-     "summary": "HIRID is listed in mortality/fixed_horizon/{1d,2d,3d,7d}_after_first_24h_of_icu and absent from the 28d, 90d and 365d files. Counted from the task YAML files: 34 files contain HIRID under metadata.supported_datasets. Counted by parsing metadata.supported_datasets of every task YAML: 64 of 252 files contain SICdb. 87 task files list NWICU under supported_datasets; the lists and 'Unlisted (...)' comments were read from the task YAMLs. 83 task files list INSPIRE; no postoperative_complication, after_first_surgery, abnormal_lab/vital or first_24h lab task does. 84 task files list MOVER. Parsing every task YAML at ec07466: 23 list MC-MED under metadata.supported_datasets (list in the task_support file). 139 task YAMLs contain a comment '# Unlisted (fewer than 10 positives or negatives in a split, ACES 0.8.2): ...' that names MC-MED. No readmission, new_diagnosis or disease_progression task lists CDSL at ec07466. Parsing every task YAML at ec07466: 23 list CDSL. 14 task YAMLs carry an 'Unlisted' comment naming CDSL. Listed: length_of_stay/icu/discharge_in_2h_to_24h_hourly, mortality/in_icu/first_24h_gap_2h..8h. 'Unlisted' comments in mortality/fixed_horizon/1d, 2d, 3d and 7d task files name CDSL. Parsing every task YAML at ec07466: 28 list ALOTT (list in the task_support / datasets file). 95 task YAMLs contain an 'Unlisted (fewer than 10 positives or negatives in a split, ACES 0.8.2)' comment naming ALOTT."
+     "summary": "HIRID is listed in mortality/fixed_horizon/{1d,2d,3d,7d}_after_first_24h_of_icu and absent from the 28d, 90d and 365d files. Counted from the task YAML files: 34 files contain HIRID under metadata.supported_datasets. Counted by parsing metadata.supported_datasets of every task YAML: 64 of 252 files contain SICdb. 87 task files list NWICU under supported_datasets; the lists and 'Unlisted (...)' comments were read from the task YAMLs. 83 task files list INSPIRE; no postoperative_complication, after_first_surgery, abnormal_lab/vital or first_24h lab task does. 84 task files list MOVER. Parsing every task YAML at ec07466: 23 list MC-MED under metadata.supported_datasets (list in the task_support file). 139 task YAMLs contain a comment '# Unlisted (fewer than 10 positives or negatives in a split, ACES 0.8.2): ...' that names MC-MED. No readmission, new_diagnosis or disease_progression task lists CDSL at ec07466. Parsing every task YAML at ec07466: 23 list CDSL. 14 task YAMLs carry an 'Unlisted' comment naming CDSL. Listed: length_of_stay/icu/discharge_in_2h_to_24h_hourly, mortality/in_icu/first_24h_gap_2h..8h. 'Unlisted' comments in mortality/fixed_horizon/1d, 2d, 3d and 7d task files name CDSL. Parsing every task YAML at ec07466: 28 list ALOTT (list in the task_support / datasets file). 95 task YAMLs contain an 'Unlisted (fewer than 10 positives or negatives in a split, ACES 0.8.2)' comment naming ALOTT. Counting task YAMLs whose metadata.supported_datasets contains PICdb gives 28 files. Counting task YAMLs whose metadata.supported_datasets contains Zigong gives 34 files. Counting task YAMLs whose supported_datasets contains Synthetic-SNUH gives 36 files."
     }
    ],
    "limits_capabilities": [
@@ -2668,7 +2668,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "MEDS-DEV status",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-S004/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-S004/",
    "title": "ICU-transfer and ICU tasks list ALOTT, but a third of the negatives have an ICU stamp just before admission",
    "statement": "icu_transfer/in_hospital/first_24h, icu_transfer/next_24h/first_24h, both length_of_stay/icu tasks and both readmission/icu tasks list ALOTT. The MEDS-DEV audit found that at least 35.0% of ALOTT's negatives in icu_transfer/in_hospital/first_24h have their only ICU stamp in the 24 h before the hospital admission: these patients were effectively already in the ICU, which the task's windows miss. The proposed fix (a window excluding stays with an ICU admission in the 24 h before admission) was 'still to be measured' on 2026-12-08.",
    "scope": "meds-dev",
@@ -2709,7 +2709,7 @@
      "source": "Medical-Event-Data-Standard/MEDS-DEV",
      "source_date": "2026-12-08",
      "accessed": "2026-12-08",
-     "summary": "'PICdb, SICdb and eICU are ICU databases: their patients are ICU patients'; task prevalence 0.964 on eICU for icu_transfer/in_hospital/first_24h. Open: 'Remove ICU-only databases (PICdb, SICdb, eICU) from the ICU-transfer tasks'. Open PR removing eICU from both ICU-transfer tasks; AUROC 0.992 without ICU markers. Prevalence 0.964; removal of eICU from ICU-transfer tasks proposed. Open PR: removes PICdb, SICdb and eICU from icu_transfer/next_24h/first_24h: 'SICdb was already removed from in_hospital/first_24h in an earlier audit, because its cohort was all positive.' Open proposal to remove SICdb from icu_transfer/next_24h/first_24h. ICU-only databases are removed from icu_transfer tasks; on the remaining datasets 8.0% to 47.5% of hospital stays have an ICU admission. NWICU stays listed. '8.0% (CDSL)' of hospital stays have an ICU admission. 8.0% of CDSL stays have an ICU admission. 'Deaths before an ICU admission count as negatives: 10.1% of CDSL negatives and 2.3% of NWICU negatives. These are documented as a caveat in the audit for now.' '8.0% (CDSL) to 47.5% (ALOTT)' of hospital stays have an ICU admission. 'ALOTT isn't ICU-only: 47.5% of its stays have an ICU admission. Its ICU times look date-only, though: at least 35.0% of its negatives have their only ICU stamp in the 24 h before admission.' 'Not in this PR: ALOTT isn't ICU-only ... at least 35.0% of its negatives have their only ICU stamp in the 24 h before admission. The proposed fix is a window excluding stays with an ICU admission in the 24 h before admission, on every dataset. That fix is still to be measured.' 47.5% of stays have an ICU admission; at least 35.0% of negatives have their only ICU stamp in the 24 h before admission. 'Its ICU times look date-only'."
+     "summary": "'PICdb, SICdb and eICU are ICU databases: their patients are ICU patients'; task prevalence 0.964 on eICU for icu_transfer/in_hospital/first_24h. Open: 'Remove ICU-only databases (PICdb, SICdb, eICU) from the ICU-transfer tasks'. Open PR removing eICU from both ICU-transfer tasks; AUROC 0.992 without ICU markers. Prevalence 0.964; removal of eICU from ICU-transfer tasks proposed. Open PR: removes PICdb, SICdb and eICU from icu_transfer/next_24h/first_24h: 'SICdb was already removed from in_hospital/first_24h in an earlier audit, because its cohort was all positive.' Open proposal to remove SICdb from icu_transfer/next_24h/first_24h. ICU-only databases are removed from icu_transfer tasks; on the remaining datasets 8.0% to 47.5% of hospital stays have an ICU admission. NWICU stays listed. '8.0% (CDSL)' of hospital stays have an ICU admission. 8.0% of CDSL stays have an ICU admission. 'Deaths before an ICU admission count as negatives: 10.1% of CDSL negatives and 2.3% of NWICU negatives. These are documented as a caveat in the audit for now.' '8.0% (CDSL) to 47.5% (ALOTT)' of hospital stays have an ICU admission. 'ALOTT isn't ICU-only: 47.5% of its stays have an ICU admission. Its ICU times look date-only, though: at least 35.0% of its negatives have their only ICU stamp in the 24 h before admission.' 'Not in this PR: ALOTT isn't ICU-only ... at least 35.0% of its negatives have their only ICU stamp in the 24 h before admission. The proposed fix is a window excluding stays with an ICU admission in the 24 h before admission, on every dataset. That fix is still to be measured.' 47.5% of stays have an ICU admission; at least 35.0% of negatives have their only ICU stamp in the 24 h before admission. 'Its ICU times look date-only'. Open PR removing PICdb from both icu_transfer tasks. PICdb: 99.4% of hospital stays have an ICU admission (77 stays without); task prevalence 0.748. Evidence table and removal; PICdb_MEDS#24 raised for the timestamps. ICU-transfer prevalence and negatives. Open. On ICU-only databases nearly every hospital stay has an ICU admission; the few negatives are mostly ICU stays stamped just before the hospital admission; retraining without ICU markers still gave AUROC 0.995 and 0.992."
     },
     {
      "id": "EV-1291",
@@ -2731,7 +2731,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "MEDS-DEV status",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-S005/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-S005/",
    "title": "Abnormal-lab tasks on ALOTT work in calendar days; the anemia cohort is small and 64% positive",
    "statement": "With labs at 23:59:59 of their result date, the first_24h abnormal-lab tasks use the admission day's labs as input and the next day's as target. Counts from the original extraction (ACES 0.7.3, ETL 0.0.1): elevated creatinine 18,208 samples (5.5% positive), hyponatremia 14,976 (10.9%), metabolic acidosis 14,702 (12.9%), leukocytosis 13,825 (18.4%), thrombocytopenia 16,493 (11.5%), and anemia only 7,457 samples with 63.9% positive, because haemoglobin in this oncology/cardiology population is low (median about 9 g/dL) so most stays are excluded as already abnormal. Prevalences are not comparable with datasets that have timed labs.",
    "scope": "meds-dev",
@@ -2808,7 +2808,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "MEDS-DEV status",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-S001/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-S001/",
    "title": "MEDS-DEV README lists six supported tasks, but 28 task files list ALOTT at commit ec07466",
    "statement": "The ALOTT README in MEDS-DEV names only the six first_24h blood abnormal_lab tasks. At ec07466, 28 task YAMLs list ALOTT in supported_datasets: 11 abnormal_lab (first_24h and until_discharge_after_24h), 2 icu_transfer, 3 length_of_stay/hospital, 2 length_of_stay/icu, 1 new_diagnosis/after_admission, 4 new_diagnosis/after_discharge_30d_blackout, 3 readmission/hospital, 1 readmission/hospital_or_death and 2 readmission/icu. No mortality task lists it.",
    "scope": "meds-dev",
@@ -2853,7 +2853,7 @@
      "source": "Medical-Event-Data-Standard/MEDS-DEV",
      "source_date": "2026-12-08",
      "accessed": "2026-12-08",
-     "summary": "HIRID is listed in mortality/fixed_horizon/{1d,2d,3d,7d}_after_first_24h_of_icu and absent from the 28d, 90d and 365d files. Counted from the task YAML files: 34 files contain HIRID under metadata.supported_datasets. Counted by parsing metadata.supported_datasets of every task YAML: 64 of 252 files contain SICdb. 87 task files list NWICU under supported_datasets; the lists and 'Unlisted (...)' comments were read from the task YAMLs. 83 task files list INSPIRE; no postoperative_complication, after_first_surgery, abnormal_lab/vital or first_24h lab task does. 84 task files list MOVER. Parsing every task YAML at ec07466: 23 list MC-MED under metadata.supported_datasets (list in the task_support file). 139 task YAMLs contain a comment '# Unlisted (fewer than 10 positives or negatives in a split, ACES 0.8.2): ...' that names MC-MED. No readmission, new_diagnosis or disease_progression task lists CDSL at ec07466. Parsing every task YAML at ec07466: 23 list CDSL. 14 task YAMLs carry an 'Unlisted' comment naming CDSL. Listed: length_of_stay/icu/discharge_in_2h_to_24h_hourly, mortality/in_icu/first_24h_gap_2h..8h. 'Unlisted' comments in mortality/fixed_horizon/1d, 2d, 3d and 7d task files name CDSL. Parsing every task YAML at ec07466: 28 list ALOTT (list in the task_support / datasets file). 95 task YAMLs contain an 'Unlisted (fewer than 10 positives or negatives in a split, ACES 0.8.2)' comment naming ALOTT."
+     "summary": "HIRID is listed in mortality/fixed_horizon/{1d,2d,3d,7d}_after_first_24h_of_icu and absent from the 28d, 90d and 365d files. Counted from the task YAML files: 34 files contain HIRID under metadata.supported_datasets. Counted by parsing metadata.supported_datasets of every task YAML: 64 of 252 files contain SICdb. 87 task files list NWICU under supported_datasets; the lists and 'Unlisted (...)' comments were read from the task YAMLs. 83 task files list INSPIRE; no postoperative_complication, after_first_surgery, abnormal_lab/vital or first_24h lab task does. 84 task files list MOVER. Parsing every task YAML at ec07466: 23 list MC-MED under metadata.supported_datasets (list in the task_support file). 139 task YAMLs contain a comment '# Unlisted (fewer than 10 positives or negatives in a split, ACES 0.8.2): ...' that names MC-MED. No readmission, new_diagnosis or disease_progression task lists CDSL at ec07466. Parsing every task YAML at ec07466: 23 list CDSL. 14 task YAMLs carry an 'Unlisted' comment naming CDSL. Listed: length_of_stay/icu/discharge_in_2h_to_24h_hourly, mortality/in_icu/first_24h_gap_2h..8h. 'Unlisted' comments in mortality/fixed_horizon/1d, 2d, 3d and 7d task files name CDSL. Parsing every task YAML at ec07466: 28 list ALOTT (list in the task_support / datasets file). 95 task YAMLs contain an 'Unlisted (fewer than 10 positives or negatives in a split, ACES 0.8.2)' comment naming ALOTT. Counting task YAMLs whose metadata.supported_datasets contains PICdb gives 28 files. Counting task YAMLs whose metadata.supported_datasets contains Zigong gives 34 files. Counting task YAMLs whose supported_datasets contains Synthetic-SNUH gives 36 files."
     }
    ]
   },
@@ -2862,7 +2862,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "MEDS-DEV status",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-S006/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-S006/",
    "title": "Phenotyping tasks scored up to AUROC 0.998 on ALOTT from discharge-stamped diagnosis codes (tasks removed)",
    "statement": "An accepted result for phenotyping/hospital_stay/septicemia on ALOTT had AUROC 0.9979. The audit behind the removal of the phenotyping tasks listed, for ALOTT, the top features DIAGNOSIS//ICD//10CM//I50.23 (heart failure), A41.9 (septicemia) and N17.9 (acute kidney failure): the stay's own diagnosis codes, stamped at the discharge timestamp that was also the prediction time. The tasks were removed on 2026-12-08.",
    "scope": "meds-dev",
@@ -2897,7 +2897,7 @@
      "source": "Medical-Event-Data-Standard/MEDS-DEV",
      "source_date": "2026-12-07",
      "accessed": "2026-12-08",
-     "summary": "Table of results with MIMIC-IV AUROC 1.0000 on phenotyping/hospital_stay/heart_failure, .../septicemia and phenotyping/icu_stay/acute_kidney_failure; explanation that the label lies before the prediction time. Phenotyping at discharge scored AUROC 1.0 on MIMIC-IV because the label code is at the prediction time. Audit of leaking tasks, including MIMIC-IV rows. MIMIC-IV AUROC 1.0 rows. Label-leakage report listing icu_transfer/in_hospital/first_24h on eICU at AUROC 0.9963. Near-perfect AUROC results, including the eICU ICU-transfer task. icu_transfer/in_hospital/first_24h results with AUROC above 0.99 on PICdb and eICU flagged as suspected leakage. Label-leakage audit of MEDS-DEV results. NWICU scored AUROC 0.999-1.000 on the three phenotyping tasks; a SHAP probe on NWICU phenotyping/icu_stay/acute_kidney_failure ranked the ICD-10 N17.9 code about 13x ahead of the next feature. INSPIRE phenotyping results at AUROC 0.9998-0.9999. Table rows: phenotyping/hospital_stay/heart_failure MC-MED 0.9985; phenotyping/hospital_stay/septicemia MC-MED 0.9998; 'the label lies before the prediction time'. Row 'mortality/decompensation/icu_hourly_24h | CDSL | 0.9942 | 0.9968 | 437/11'; 'Flagged by AUROC alone and not probed.' Row: 'phenotyping/hospital_stay/septicemia | ALOTT | 0.9979 | 0.9992'. Row 'phenotyping/hospital_stay/septicemia | ALOTT | 0.9979 | 0.9992'."
+     "summary": "Table of results with MIMIC-IV AUROC 1.0000 on phenotyping/hospital_stay/heart_failure, .../septicemia and phenotyping/icu_stay/acute_kidney_failure; explanation that the label lies before the prediction time. Phenotyping at discharge scored AUROC 1.0 on MIMIC-IV because the label code is at the prediction time. Audit of leaking tasks, including MIMIC-IV rows. MIMIC-IV AUROC 1.0 rows. Label-leakage report listing icu_transfer/in_hospital/first_24h on eICU at AUROC 0.9963. Near-perfect AUROC results, including the eICU ICU-transfer task. icu_transfer/in_hospital/first_24h results with AUROC above 0.99 on PICdb and eICU flagged as suspected leakage. Label-leakage audit of MEDS-DEV results. NWICU scored AUROC 0.999-1.000 on the three phenotyping tasks; a SHAP probe on NWICU phenotyping/icu_stay/acute_kidney_failure ranked the ICD-10 N17.9 code about 13x ahead of the next feature. INSPIRE phenotyping results at AUROC 0.9998-0.9999. Table rows: phenotyping/hospital_stay/heart_failure MC-MED 0.9985; phenotyping/hospital_stay/septicemia MC-MED 0.9998; 'the label lies before the prediction time'. Row 'mortality/decompensation/icu_hourly_24h | CDSL | 0.9942 | 0.9968 | 437/11'; 'Flagged by AUROC alone and not probed.' Row: 'phenotyping/hospital_stay/septicemia | ALOTT | 0.9979 | 0.9992'. Row 'phenotyping/hospital_stay/septicemia | ALOTT | 0.9979 | 0.9992'. icu_transfer/in_hospital/first_24h on PICdb: AUROC 0.9988; top features are ICU admission events. Result listed as suspected leakage. Open. Seventeen accepted results with AUROC >= 0.99 traced to task definitions, not model skill."
     },
     {
      "id": "EV-0167",
@@ -2907,7 +2907,7 @@
      "source": "Medical-Event-Data-Standard/MEDS-DEV",
      "source_date": "2026-12-08",
      "accessed": "2026-12-08",
-     "summary": "Merged PR removing the tasks. Merged: 'Remove the phenotyping tasks: their inputs contain the label'. MEDS-DEV removed its phenotyping tasks because stay diagnoses stamped at discharge are inside the inputs of a discharge-time prediction (shown on other datasets). Removes phenotyping/hospital_stay/heart_failure, phenotyping/hospital_stay/septicemia and phenotyping/icu_stay/acute_kidney_failure. MEDS-DEV removed phenotyping tasks because discharge-stamped diagnoses were in the inputs. With the stay's diagnosis codes removed NWICU heart_failure AUROC is 0.916, with them kept 0.999 (top feature DIAGNOSIS//ICD//10CM//I509); septicemia 0.929 vs 1.000. INSPIRE heart_failure phenotyping AUROC 0.975 with the stay's diagnoses removed and 1.000 with them (top feature DIAGNOSIS//ICD//10CM//I50). Leak table: on MC-MED the top feature for the septicemia phenotyping task was ED_DIAGNOSIS//ICD//10CM//A41.9. Rows 'heart_failure | MC-MED | 0.992 | 0.999 | LAB//BNP, NT-PRO' and 'septicemia | MC-MED | 0.979 | 1.000 | ED_DIAGNOSIS//ICD//10CM//A41.9'; 'Past-history codes: on MC-MED, PMH//ICD sepsis and heart-failure codes.' Top leaking features on MC-MED. Rows 'heart_failure | ALOTT | 0.943 | 0.986 | DIAGNOSIS//ICD//10CM//I50.23', 'septicemia | ALOTT | 0.912 | 0.997 | DIAGNOSIS//ICD//10CM//A41.9', 'acute_kidney_failure | ALOTT | 0.926 | 0.982 | DIAGNOSIS//ICD//10CM//N17.9'. Leak table rows for ALOTT with the top diagnosis-code features. ALOTT leak features were DIAGNOSIS//ICD//10CM codes. ALOTT leak features."
+     "summary": "Merged PR removing the tasks. Merged: 'Remove the phenotyping tasks: their inputs contain the label'. MEDS-DEV removed its phenotyping tasks because stay diagnoses stamped at discharge are inside the inputs of a discharge-time prediction (shown on other datasets). Removes phenotyping/hospital_stay/heart_failure, phenotyping/hospital_stay/septicemia and phenotyping/icu_stay/acute_kidney_failure. MEDS-DEV removed phenotyping tasks because discharge-stamped diagnoses were in the inputs. With the stay's diagnosis codes removed NWICU heart_failure AUROC is 0.916, with them kept 0.999 (top feature DIAGNOSIS//ICD//10CM//I509); septicemia 0.929 vs 1.000. INSPIRE heart_failure phenotyping AUROC 0.975 with the stay's diagnoses removed and 1.000 with them (top feature DIAGNOSIS//ICD//10CM//I50). Leak table: on MC-MED the top feature for the septicemia phenotyping task was ED_DIAGNOSIS//ICD//10CM//A41.9. Rows 'heart_failure | MC-MED | 0.992 | 0.999 | LAB//BNP, NT-PRO' and 'septicemia | MC-MED | 0.979 | 1.000 | ED_DIAGNOSIS//ICD//10CM//A41.9'; 'Past-history codes: on MC-MED, PMH//ICD sepsis and heart-failure codes.' Top leaking features on MC-MED. Rows 'heart_failure | ALOTT | 0.943 | 0.986 | DIAGNOSIS//ICD//10CM//I50.23', 'septicemia | ALOTT | 0.912 | 0.997 | DIAGNOSIS//ICD//10CM//A41.9', 'acute_kidney_failure | ALOTT | 0.926 | 0.982 | DIAGNOSIS//ICD//10CM//N17.9'. Leak table rows for ALOTT with the top diagnosis-code features. ALOTT leak features were DIAGNOSIS//ICD//10CM codes. ALOTT leak features. Merged 2026-12-08. The label lies before the prediction time; 'A task definition can't exclude codes from a model's inputs, so every model sees the label.' Removing diagnosis codes was not enough: past-history codes and discharge dispositions still carried the label."
     }
    ],
    "limits_capabilities": [
@@ -2919,7 +2919,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "Identity and versions",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-I002/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-I002/",
    "title": "Restricted (not credentialed) PhysioNet access; no describing paper, no demo, and the promised data dictionary is not public",
    "statement": "Access needs a PhysioNet account and the PhysioNet Restricted Health Data Use Agreement 1.5.0 (licence: PhysioNet Restricted Health Data License 1.5.0); no training is required, although the ETL README calls it 'a credentialed release'. The landing page is the only description: it documents the ten EMR tables at table level, names no EMR columns and says 'a full data dictionary can be found in the repository', but the authors' repository (Carescape, last commit 2023-05-10) holds only processing notebooks and a README that still says 'future open access publication here'. No peer-reviewed data descriptor was found. There is no demo subset.",
    "scope": "dataset",
@@ -2985,7 +2985,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "Identity and versions",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-I003/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-I003/",
    "title": "Cohort: admissions to telemetry-monitored beds of a cancer hospital and a heart hospital, Sept 2018 to Nov 2020",
    "statement": "ALOTT is 'a pilot project that gathered telemetry data from 270 beds and over 15,000 hospital admissions from September 2018 through November 2020 at The James Cancer Hospital and Ross Heart Hospital' (Ohio State University). EMR data were provided only 'for patients that were included in the bedside monitor dataset', at the hospital-admission level. The population is therefore oncology and cardiology inpatients on monitored beds, 57.8% male, with a median hospital stay of 69 h and a median ICU stay of 128 h. A full MEDS build has 18,472 subjects; 47.5% of hospital stays have an ICU admission. It is not a general hospital population.",
    "scope": "dataset",
@@ -3043,7 +3043,7 @@
      "source": "Medical-Event-Data-Standard/MEDS-DEV",
      "source_date": "2026-12-08",
      "accessed": "2026-12-08",
-     "summary": "'PICdb, SICdb and eICU are ICU databases: their patients are ICU patients'; task prevalence 0.964 on eICU for icu_transfer/in_hospital/first_24h. Open: 'Remove ICU-only databases (PICdb, SICdb, eICU) from the ICU-transfer tasks'. Open PR removing eICU from both ICU-transfer tasks; AUROC 0.992 without ICU markers. Prevalence 0.964; removal of eICU from ICU-transfer tasks proposed. Open PR: removes PICdb, SICdb and eICU from icu_transfer/next_24h/first_24h: 'SICdb was already removed from in_hospital/first_24h in an earlier audit, because its cohort was all positive.' Open proposal to remove SICdb from icu_transfer/next_24h/first_24h. ICU-only databases are removed from icu_transfer tasks; on the remaining datasets 8.0% to 47.5% of hospital stays have an ICU admission. NWICU stays listed. '8.0% (CDSL)' of hospital stays have an ICU admission. 8.0% of CDSL stays have an ICU admission. 'Deaths before an ICU admission count as negatives: 10.1% of CDSL negatives and 2.3% of NWICU negatives. These are documented as a caveat in the audit for now.' '8.0% (CDSL) to 47.5% (ALOTT)' of hospital stays have an ICU admission. 'ALOTT isn't ICU-only: 47.5% of its stays have an ICU admission. Its ICU times look date-only, though: at least 35.0% of its negatives have their only ICU stamp in the 24 h before admission.' 'Not in this PR: ALOTT isn't ICU-only ... at least 35.0% of its negatives have their only ICU stamp in the 24 h before admission. The proposed fix is a window excluding stays with an ICU admission in the 24 h before admission, on every dataset. That fix is still to be measured.' 47.5% of stays have an ICU admission; at least 35.0% of negatives have their only ICU stamp in the 24 h before admission. 'Its ICU times look date-only'."
+     "summary": "'PICdb, SICdb and eICU are ICU databases: their patients are ICU patients'; task prevalence 0.964 on eICU for icu_transfer/in_hospital/first_24h. Open: 'Remove ICU-only databases (PICdb, SICdb, eICU) from the ICU-transfer tasks'. Open PR removing eICU from both ICU-transfer tasks; AUROC 0.992 without ICU markers. Prevalence 0.964; removal of eICU from ICU-transfer tasks proposed. Open PR: removes PICdb, SICdb and eICU from icu_transfer/next_24h/first_24h: 'SICdb was already removed from in_hospital/first_24h in an earlier audit, because its cohort was all positive.' Open proposal to remove SICdb from icu_transfer/next_24h/first_24h. ICU-only databases are removed from icu_transfer tasks; on the remaining datasets 8.0% to 47.5% of hospital stays have an ICU admission. NWICU stays listed. '8.0% (CDSL)' of hospital stays have an ICU admission. 8.0% of CDSL stays have an ICU admission. 'Deaths before an ICU admission count as negatives: 10.1% of CDSL negatives and 2.3% of NWICU negatives. These are documented as a caveat in the audit for now.' '8.0% (CDSL) to 47.5% (ALOTT)' of hospital stays have an ICU admission. 'ALOTT isn't ICU-only: 47.5% of its stays have an ICU admission. Its ICU times look date-only, though: at least 35.0% of its negatives have their only ICU stamp in the 24 h before admission.' 'Not in this PR: ALOTT isn't ICU-only ... at least 35.0% of its negatives have their only ICU stamp in the 24 h before admission. The proposed fix is a window excluding stays with an ICU admission in the 24 h before admission, on every dataset. That fix is still to be measured.' 47.5% of stays have an ICU admission; at least 35.0% of negatives have their only ICU stamp in the 24 h before admission. 'Its ICU times look date-only'. Open PR removing PICdb from both icu_transfer tasks. PICdb: 99.4% of hospital stays have an ICU admission (77 stays without); task prevalence 0.748. Evidence table and removal; PICdb_MEDS#24 raised for the timestamps. ICU-transfer prevalence and negatives. Open. On ICU-only databases nearly every hospital stay has an ICU admission; the few negatives are mostly ICU stays stamped just before the hospital admission; retraining without ICU markers still gave AUROC 0.995 and 0.992."
     }
    ],
    "limits_capabilities": [
@@ -3057,7 +3057,7 @@
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
    "category": "Identity and versions",
-   "iri": "https://example.org/ehr-dataset-quirks/findings/ALOTT-I001/",
+   "iri": "https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-I001/",
    "title": "ALOTT has a single release, 1.0.0 (PhysioNet, 2025-03-19)",
    "statement": "The PhysioNet page lists only version 1.0.0, published March 19, 2025 (version DOI 10.13026/sbq5-dy17, latest-version DOI 10.13026/46e5-hh23); its release notes say 'Version 1.0.0 is the first public release of the ALOTT Database'. The references mention a 'Pre Publication Release (Version v0.0.1)' of the authors' software on Zenodo, which is code, not data.",
    "scope": "dataset",

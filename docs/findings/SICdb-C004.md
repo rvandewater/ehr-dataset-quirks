@@ -48,7 +48,7 @@ Limits these capabilities for defining tasks on this dataset:
 - Related: [SICdb-M002](SICdb-M002.md) ([SICdb](../datasets/SICdb.md)) Only one ICD-10 main diagnosis per case is released; secondary diagnoses are available on request only
 - Related: [SICdb-L008](SICdb-L008.md) ([SICdb](../datasets/SICdb.md)) ICD10Main has no timestamp; the ETL stamps it at case close, while the paper says codes were assigned within two days
 
-Other datasets with findings under [`coding:icd-version-mix`](../problems/coding/icd-version-mix.md) (9):
+Other datasets with findings under [`coding:icd-version-mix`](../problems/coding/icd-version-mix.md) (13):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L013](MIMIC-IV-L013.md) The ICD-9 to ICD-10 switch (October 2015) makes the code edition a proxy for calendar period
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-S005](MIMIC-III-S005.md) Diagnosis predicates are ICD-9-CM prefix regexes on discharge-stamped codes; [MIMIC-III-C001](MIMIC-III-C001.md) All diagnoses and procedures are ICD-9-CM without decimal points; some billed codes are missing from the dictionaries
@@ -57,10 +57,14 @@ Other datasets with findings under [`coding:icd-version-mix`](../problems/coding
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-C001](INSPIRE-C001.md) Diagnoses are Korean KCD codes cut to three characters, although documented and labelled as ICD-10-CM
 - [MOVER](../datasets/MOVER.md): [MOVER-C001](MOVER-C001.md) Visit diagnoses are ICD-9-CM although the data are from 2017-2022; ICD-10 exists only in the untimed billing table
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-C001](MC-MED-C001.md) The visit diagnosis is given in both ICD-9-CM and ICD-10-CM; the ETL emits both, so each diagnosis appears twice
+- [PIC](../datasets/PICdb.md): [PICdb-C001](PICdb-C001.md) Diagnoses use a 7-character Chinese extension of ICD-10 plus ICD-O-3 codes; standard ICD-10 only as parent
+- [Zigong](../datasets/Zigong.md): [Zigong-C001](Zigong-C001.md) Diagnoses use the Chinese clinical extension of ICD-10, but no edition is documented and none is in the code
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-C002](INSPECT-C002.md) Codes differ between the two MEDS builds: source codes (ICD) in Stanford's release, standard or source by option in OMOP_MEDS
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-C001](Synthetic-SNUH-C001.md) Diagnoses are standard SNOMED concepts, each derived from exactly one KCD-7 source code
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C001](OMOP-C001.md) Standard concepts by default in OMOP_MEDS, source concepts in meds_etl: the same data yields different codes
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C008](MEDS-DEV-C008.md) Diagnosis-group predicates are ICD-prefix regexes with a mechanical ICD-9 crosswalk, checked at 90% recall and 80% precision
 
-Other datasets with findings under [`coding:free-text`](../problems/coding/free-text.md) (13):
+Other datasets with findings under [`coding:free-text`](../problems/coding/free-text.md) (15):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-C005](MIMIC-IV-C005.md) HCPCS events are keyed on the short description, which for CPT codes is only the section name; [MIMIC-IV-C006](MIMIC-IV-C006.md) Medication codes are free-text drug names plus NDC; eMAR codes include non-administration events such as 'Not Given'; [MIMIC-IV-C004](MIMIC-IV-C004.md) drg_type HCFA means MS-DRG; the yearly grouper version is not released and titles vary in spelling
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-C007](MIMIC-III-C007.md) The admitting diagnosis is uncontrolled free text; the ETL attaches it to the admission event; [MIMIC-III-M013](MIMIC-III-M013.md) Prescriptions are free-text drug names from order entry; the drug string is the MEDS code
@@ -72,6 +76,8 @@ Other datasets with findings under [`coding:free-text`](../problems/coding/free-
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-C006](MC-MED-C006.md) Chief complaints are free text (752 distinct values), up to 8 per visit, split into fixed slots by the ETL; [MC-MED-C007](MC-MED-C007.md) Radiology impressions and diagnosis names are stored as text_value; impressions were de-identified automatically
 - [CDSL](../datasets/CDSL.md): [CDSL-C004](CDSL-C004.md) Medications are ATC5 plus ATC7 codes with Spanish names; a course, not an administration; [CDSL-M004](CDSL-M004.md) No mean arterial pressure, respiratory rate, GCS, weight or height; SpO2 has an unextracted Spanish free-text observation; [CDSL-C005](CDSL-C005.md) Spanish text and Latin-1 files: three tables are not UTF-8
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-C004](ALOTT-C004.md) Medication codes are free-text drug names with the dose unit (and MAR action) in the code; [ALOTT-M004](ALOTT-M004.md) Result values are free text: numeric where it parses, with Epic's 9999999 sentinel for non-numeric results
+- [PIC](../datasets/PICdb.md): [PICdb-C003](PICdb-C003.md) Bilingual data: codes are built from English translations, Chinese originals kept as metadata
+- [Zigong](../datasets/Zigong.md): [Zigong-C002](Zigong-C002.md) Labs and drugs use local names; the same analyte appears under several panel categories; [Zigong-C003](Zigong-C003.md) Text content is partly translated, partly Chinese: nursing notes, GCS labels, tube statuses, SF-36 answers
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M002](EHRSHOT-M002.md) Free-text values are removed; only the 100 most frequent categorical strings are kept
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-L006](MedAlign-L006.md) Note text is de-identified by hiding in plain sight: names and identifiers are replaced with realistic surrogates
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C007](OMOP-C007.md) Care site only as free text on the visit event
@@ -79,4 +85,4 @@ Other datasets with findings under [`coding:free-text`](../problems/coding/free-
 
 ## Record
 
-Node `finding:SICdb-C004` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/SICdb-C004/`. Source of truth: `data/findings/SICdb.yaml`. JSON: [`api/datasets/SICdb.json`](../api/datasets/SICdb.json).
+Node `finding:SICdb-C004` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/SICdb-C004/`. Source of truth: `data/findings/SICdb.yaml`. JSON: [`api/datasets/SICdb.json`](../api/datasets/SICdb.json).

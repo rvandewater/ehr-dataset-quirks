@@ -1055,7 +1055,9 @@ evidence:
     naming CDSL. Listed: length_of_stay/icu/discharge_in_2h_to_24h_hourly, mortality/in_icu/first_24h_gap_2h..8h.
     'Unlisted' comments in mortality/fixed_horizon/1d, 2d, 3d and 7d task files name CDSL. Parsing every task YAML
     at ec07466: 28 list ALOTT (list in the task_support / datasets file). 95 task YAMLs contain an 'Unlisted (fewer
-    than 10 positives or negatives in a split, ACES 0.8.2)' comment naming ALOTT.
+    than 10 positives or negatives in a split, ACES 0.8.2)' comment naming ALOTT. Counting task YAMLs whose metadata.supported_datasets
+    contains PICdb gives 28 files. Counting task YAMLs whose metadata.supported_datasets contains Zigong gives 34
+    files. Counting task YAMLs whose supported_datasets contains Synthetic-SNUH gives 36 files.
 - {id: EV-0609, type: issue, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/439', title: '[Result
     Submission] meds_tab/large on HIRID', source: Medical-Event-Data-Standard/MEDS-DEV, source_date: '2026-12-07',
   accessed: '2026-12-08', summary: A result submission of 2026-12-07 covers '34 tasks (batch)' on HIRID.}

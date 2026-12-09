@@ -51,7 +51,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 - Related: [INSPIRE-S004](INSPIRE-S004.md) ([INSPIRE](../datasets/INSPIRE.md)) Lab thresholds are applied to percentile-quantised values with units assumed equivalent to MIMIC-IV's
 
-Other datasets with findings under [`missing:censored-values`](../problems/missing/censored-values.md) (11):
+Other datasets with findings under [`missing:censored-values`](../problems/missing/censored-values.md) (14):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-C008](MIMIC-IV-C008.md) omr holds only blood pressure, weight, height, BMI and eGFR, with unit-less variants and string values
 - [AmsterdamUMCdb](../datasets/AUMCdb.md): [AUMCdb-M010](AUMCdb-M010.md) The ETL drops numericitems.tag, so base excess loses its minus sign and censored lab values ('&lt;') become plain numbers; [AUMCdb-T003](AUMCdb-T003.md) Age is only a band (18-39, 40-49, ..., 80+); the ETL imputes MEDS_BIRTH from the band, giving 12 distinct birth instants; [AUMCdb-T004](AUMCdb-T004.md) Weight and height are bands with a source flag; the ETL writes them as categorical codes without a numeric value; [AUMCdb-C010](AUMCdb-C010.md) Vasopressor and other weight-based dose rates need the banded weight; doses are mostly not weight-based; and 2 more
@@ -60,13 +60,16 @@ Other datasets with findings under [`missing:censored-values`](../problems/missi
 - [NWICU](../datasets/NWICU.md): [NWICU-C008](NWICU-C008.md) Free-text lab values were filtered during de-identification
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-M005](MC-MED-M005.md) Lab results: numeric value parsed where possible, raw result kept as text; patient-specific free-text results were removed
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-M004](ALOTT-M004.md) Result values are free text: numeric where it parses, with Epic's 9999999 sentinel for non-numeric results
+- [PIC](../datasets/PICdb.md): [PICdb-C005](PICdb-C005.md) Susceptibility results put the S/I/R interpretation in the code and the comparator in a side column
+- [Zigong](../datasets/Zigong.md): [Zigong-M006](Zigong-M006.md) Lab placeholder values and non-numeric results: numeric_value is null, raw text kept
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M002](EHRSHOT-M002.md) Free-text values are removed; only the 100 most frequent categorical strings are kept
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-M004](INSPECT-M004.md) HIV results and provider names are redacted
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-M002](MedAlign-M002.md) Patients aged 90 or older are removed; HIV results and provider identifiers are redacted
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C004](OMOP-C004.md) Censored results are in value_operator, not in the number
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C006](MEDS-DEV-C006.md) Value thresholds compare the float32 numeric_value; rows without a numeric value can never be abnormal
 - *This dataset*: [INSPIRE-M007](INSPIRE-M007.md), [INSPIRE-T006](INSPIRE-T006.md), [INSPIRE-C002](INSPIRE-C002.md), [INSPIRE-Q005](INSPIRE-Q005.md), [INSPIRE-S004](INSPIRE-S004.md)
 
-Other datasets with findings under [`missing:sampling-aggregation`](../problems/missing/sampling-aggregation.md) (11):
+Other datasets with findings under [`missing:sampling-aggregation`](../problems/missing/sampling-aggregation.md) (13):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-M016](MIMIC-IV-M016.md) Charted ICU values are nurse-validated entries, typically hourly, not the monitor's raw signal
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-T005](MIMIC-III-T005.md) Charted values use hourly charttime blocks and are validated later (storetime); the ETL keeps only charttime
@@ -76,6 +79,8 @@ Other datasets with findings under [`missing:sampling-aggregation`](../problems/
 - [SICdb](../datasets/SICdb.md): [SICdb-C009](SICdb-C009.md) data_float_h.Val is a mean for most signals but a sum for quantitative ones, with no per-item flag; [SICdb-L009](SICdb-L009.md) Hourly VITAL values are stamped at the start of the hour they summarise in ETL &lt;= 0.4.0 (up to 59 minutes of future); [SICdb-M004](SICdb-M004.md) The MEDS build contains hourly aggregates only; the once-per-minute signal stays packed in data_float_h.rawdata
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-T010](MC-MED-T010.md) Monitor vital signs are one-minute means; charted and monitor values of the same measure are separate codes
 - [CDSL](../datasets/CDSL.md): [CDSL-C004](CDSL-C004.md) Medications are ATC5 plus ATC7 codes with Spanish names; a course, not an administration; [CDSL-M008](CDSL-M008.md) ED data are summarised: first and last ED vitals only, and only for the ED visit that led to admission
+- [PIC](../datasets/PICdb.md): [PICdb-T006](PICdb-T006.md) ICU vital signs are intermittent nurse-charted values; frequent monitoring exists only during surgery; [PICdb-T008](PICdb-T008.md) INPUTEVENTS holds one calculated fluid-intake total per morning, with no item identifier
+- [Zigong](../datasets/Zigong.md): [Zigong-T004](Zigong-T004.md) Nursing chart times are coarse: many readings of one vital share a timestamp
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M008](EHRSHOT-M008.md) Consecutive duplicate codes on a day and valueless copies of valued codes are removed
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-M005](MedAlign-M005.md) Long records: the median EHR is about 78,000 tokens and over 80% exceed 32k tokens
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-M006](OMOP-M006.md) Duplicate rows are merged
@@ -83,4 +88,4 @@ Other datasets with findings under [`missing:sampling-aggregation`](../problems/
 
 ## Record
 
-Node `finding:INSPIRE-M004` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/INSPIRE-M004/`. Source of truth: `data/findings/INSPIRE.yaml`. JSON: [`api/datasets/INSPIRE.json`](../api/datasets/INSPIRE.json).
+Node `finding:INSPIRE-M004` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/INSPIRE-M004/`. Source of truth: `data/findings/INSPIRE.yaml`. JSON: [`api/datasets/INSPIRE.json`](../api/datasets/INSPIRE.json).

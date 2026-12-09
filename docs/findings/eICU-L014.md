@@ -32,7 +32,7 @@ ICU_ADMISSION_WEIGHT and ICU_ADMISSION_HEIGHT are placed at the unit admission t
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`leakage:future-info-static`](../problems/leakage/future-info-static.md) (9):
+Other datasets with findings under [`leakage:future-info-static`](../problems/leakage/future-info-static.md) (11):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-T002](MIMIC-IV-T002.md) anchor_year_group is a 3-year window tied to the patient's first encounter, not to each stay
 - [AmsterdamUMCdb](../datasets/AUMCdb.md): [AUMCdb-L006](AUMCdb-L006.md) The admission code contains 'location' (IC, MC, IC&MC, MC&IC), which describes the whole stay including a later transfer
@@ -40,11 +40,13 @@ Other datasets with findings under [`leakage:future-info-static`](../problems/le
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-L002](INSPIRE-L002.md) Each operation adds a static VITALDB_CASE_ID row, so static rows reveal how many operations a patient will have
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-L005](MC-MED-L005.md) PMH and home-medication entries dated at or just after a visit appear mostly for patients who later returned; [MC-MED-L006](MC-MED-L006.md) visits.csv has next-visit outcome and visit-count columns on each row; the ETL does not extract them
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-T009](ALOTT-T009.md) Demographics and allergies have no time and become static events, visible from the start of the record
+- [Zigong](../datasets/Zigong.md): [Zigong-L002](Zigong-L002.md) INFECTION_SITE is emitted at hospital admission although infection status comes from diagnosis descriptions
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L005](INSPECT-L005.md) Stanford's MEDS release keeps unknown times at midnight and does not move billing diagnoses
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-L003](MedAlign-L003.md) The 'time anchor' of each record is its most recent timestamp; questions are asked at the end of the record
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L004](OMOP-L004.md) meds_etl stores the visit end as an 'end' column on the admission row; [OMOP-L005](OMOP-L005.md) DISCHARGED_TO and visit-level attributes: placed at visit end by OMOP_MEDS, and visit joins can carry future information; [OMOP-L006](OMOP-L006.md) Era tables are derived over whole eras; start events carried end-of-era counts before 0.7.0
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T005](MEDS-DEV-T005.md) Static (null-time) rows are dropped by ACES unless used as patient_demographics, but every model sample can read them
 
-Other datasets with findings under [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) (9):
+Other datasets with findings under [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) (11):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L014](MIMIC-IV-L014.md) Lab results are available at storetime, not charttime; the ETL splits each lab row into a collection and a result event; [MIMIC-IV-E006](MIMIC-IV-E006.md) A lab row with no storetime yields no result event; [MIMIC-IV-L015](MIMIC-IV-L015.md) ICU chart, output and eMAR events are timed at charttime although they were entered or validated later
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-L009](MIMIC-III-L009.md) Lab results are stamped at specimen collection; MIMIC-III has no result time, so labs appear hours before they were known; [MIMIC-III-M014](MIMIC-III-M014.md) Microbiology has collection time only, sometimes only a date, and no result time; it is absent from the MEDS build; [MIMIC-III-T005](MIMIC-III-T005.md) Charted values use hourly charttime blocks and are validated later (storetime); the ETL keeps only charttime
@@ -55,8 +57,10 @@ Other datasets with findings under [`time:charttime-vs-storetime`](../problems/t
 - [MOVER](../datasets/MOVER.md): [MOVER-T005](MOVER-T005.md) Labs are timed at specimen collection; MOVER has no result time, so results appear before they were known
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-T011](MC-MED-T011.md) Labs and radiology are timed at result time; order time is a separate ORDER event and there is no collection time
 - [CDSL](../datasets/CDSL.md): [CDSL-T004](CDSL-T004.md) Lab time is the time of the request, and a time of day exists only for emergency labs
+- [PIC](../datasets/PICdb.md): [PICdb-L008](PICdb-L008.md) Lab CHARTTIME is the specimen collection time; results came back 4 to 12 hours later; [PICdb-L009](PICdb-L009.md) EMR_SYMPTOMS are NLP extractions from notes including discharge summaries, timed at note recording time; [PICdb-T009](PICdb-T009.md) Prescriptions are order validity periods, and the CSV column names differ from the documentation; [PICdb-E003](PICdb-E003.md) OR_EXAM_REPORTS events fall back to the report time when the exam time is missing; and 1 more
+- [Zigong](../datasets/Zigong.md): [Zigong-T008](Zigong-T008.md) Drug events are order times, not administrations
 - *This dataset*: [eICU-L007](eICU-L007.md), [eICU-L008](eICU-L008.md), [eICU-L009](eICU-L009.md), [eICU-T008](eICU-T008.md), [eICU-T012](eICU-T012.md), [eICU-T011](eICU-T011.md), [eICU-Q001](eICU-Q001.md)
 
 ## Record
 
-Node `finding:eICU-L014` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/eICU-L014/`. Source of truth: `data/findings/eICU.yaml`. JSON: [`api/datasets/eICU.json`](../api/datasets/eICU.json).
+Node `finding:eICU-L014` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/eICU-L014/`. Source of truth: `data/findings/eICU.yaml`. JSON: [`api/datasets/eICU.json`](../api/datasets/eICU.json).

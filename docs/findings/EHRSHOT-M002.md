@@ -30,7 +30,7 @@ During de-identification all free text is removed and categorical values are kep
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`missing:censored-values`](../problems/missing/censored-values.md) (11):
+Other datasets with findings under [`missing:censored-values`](../problems/missing/censored-values.md) (14):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-C008](MIMIC-IV-C008.md) omr holds only blood pressure, weight, height, BMI and eGFR, with unit-less variants and string values
 - [AmsterdamUMCdb](../datasets/AUMCdb.md): [AUMCdb-M010](AUMCdb-M010.md) The ETL drops numericitems.tag, so base excess loses its minus sign and censored lab values ('&lt;') become plain numbers; [AUMCdb-T003](AUMCdb-T003.md) Age is only a band (18-39, 40-49, ..., 80+); the ETL imputes MEDS_BIRTH from the band, giving 12 distinct birth instants; [AUMCdb-T004](AUMCdb-T004.md) Weight and height are bands with a source flag; the ETL writes them as categorical codes without a numeric value; [AUMCdb-C010](AUMCdb-C010.md) Vasopressor and other weight-based dose rates need the banded weight; doses are mostly not weight-based; and 2 more
@@ -40,11 +40,14 @@ Other datasets with findings under [`missing:censored-values`](../problems/missi
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-M004](INSPIRE-M004.md) All measured values are replaced by 5%-interval percentile values and clipped at the 2.5th and 97.5th percentiles; [INSPIRE-C002](INSPIRE-C002.md) Three-character diagnosis codes cannot express sub-category phenotypes used by cross-dataset tasks; [INSPIRE-M007](INSPIRE-M007.md) Medications have no dose, rate or amount; ward fluids, chemotherapy and rarely used drugs are excluded; [INSPIRE-S004](INSPIRE-S004.md) Lab thresholds are applied to percentile-quantised values with units assumed equivalent to MIMIC-IV's; and 2 more
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-M005](MC-MED-M005.md) Lab results: numeric value parsed where possible, raw result kept as text; patient-specific free-text results were removed
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-M004](ALOTT-M004.md) Result values are free text: numeric where it parses, with Epic's 9999999 sentinel for non-numeric results
+- [PIC](../datasets/PICdb.md): [PICdb-C005](PICdb-C005.md) Susceptibility results put the S/I/R interpretation in the code and the comparator in a side column
+- [Zigong](../datasets/Zigong.md): [Zigong-M006](Zigong-M006.md) Lab placeholder values and non-numeric results: numeric_value is null, raw text kept
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-M004](INSPECT-M004.md) HIV results and provider names are redacted
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-M002](MedAlign-M002.md) Patients aged 90 or older are removed; HIV results and provider identifiers are redacted
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C004](OMOP-C004.md) Censored results are in value_operator, not in the number
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C006](MEDS-DEV-C006.md) Value thresholds compare the float32 numeric_value; rows without a numeric value can never be abnormal
 
-Other datasets with findings under [`coding:free-text`](../problems/coding/free-text.md) (13):
+Other datasets with findings under [`coding:free-text`](../problems/coding/free-text.md) (15):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-C005](MIMIC-IV-C005.md) HCPCS events are keyed on the short description, which for CPT codes is only the section name; [MIMIC-IV-C006](MIMIC-IV-C006.md) Medication codes are free-text drug names plus NDC; eMAR codes include non-administration events such as 'Not Given'; [MIMIC-IV-C004](MIMIC-IV-C004.md) drg_type HCFA means MS-DRG; the yearly grouper version is not released and titles vary in spelling
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-C007](MIMIC-III-C007.md) The admitting diagnosis is uncontrolled free text; the ETL attaches it to the admission event; [MIMIC-III-M013](MIMIC-III-M013.md) Prescriptions are free-text drug names from order entry; the drug string is the MEDS code
@@ -57,9 +60,11 @@ Other datasets with findings under [`coding:free-text`](../problems/coding/free-
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-C006](MC-MED-C006.md) Chief complaints are free text (752 distinct values), up to 8 per visit, split into fixed slots by the ETL; [MC-MED-C007](MC-MED-C007.md) Radiology impressions and diagnosis names are stored as text_value; impressions were de-identified automatically
 - [CDSL](../datasets/CDSL.md): [CDSL-C004](CDSL-C004.md) Medications are ATC5 plus ATC7 codes with Spanish names; a course, not an administration; [CDSL-M004](CDSL-M004.md) No mean arterial pressure, respiratory rate, GCS, weight or height; SpO2 has an unextracted Spanish free-text observation; [CDSL-C005](CDSL-C005.md) Spanish text and Latin-1 files: three tables are not UTF-8
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-C004](ALOTT-C004.md) Medication codes are free-text drug names with the dose unit (and MAR action) in the code; [ALOTT-M004](ALOTT-M004.md) Result values are free text: numeric where it parses, with Epic's 9999999 sentinel for non-numeric results
+- [PIC](../datasets/PICdb.md): [PICdb-C003](PICdb-C003.md) Bilingual data: codes are built from English translations, Chinese originals kept as metadata
+- [Zigong](../datasets/Zigong.md): [Zigong-C002](Zigong-C002.md) Labs and drugs use local names; the same analyte appears under several panel categories; [Zigong-C003](Zigong-C003.md) Text content is partly translated, partly Chinese: nursing notes, GCS labels, tube statuses, SF-36 answers
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-L006](MedAlign-L006.md) Note text is de-identified by hiding in plain sight: names and identifiers are replaced with realistic surrogates
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C007](OMOP-C007.md) Care site only as free text on the visit event
 
 ## Record
 
-Node `finding:EHRSHOT-M002` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/EHRSHOT-M002/`. Source of truth: `data/findings/EHRSHOT.yaml`. JSON: [`api/datasets/EHRSHOT.json`](../api/datasets/EHRSHOT.json).
+Node `finding:EHRSHOT-M002` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/EHRSHOT-M002/`. Source of truth: `data/findings/EHRSHOT.yaml`. JSON: [`api/datasets/EHRSHOT.json`](../api/datasets/EHRSHOT.json).

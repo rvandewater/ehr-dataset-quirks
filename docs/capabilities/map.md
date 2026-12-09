@@ -150,6 +150,26 @@ Limited by: [ALOTT-M002](../findings/ALOTT-M002.md) The EMR flowsheet has no blo
 
 Evidence: [EV-1308](../evidence/ALOTT.md#EV-1308) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/ALOTT/README.md#L43](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/ALOTT/README.md#L43)), [EV-1264](../evidence/ALOTT.md#EV-1264) ([Medical-Event-Data-Standard/MEDS-DEV#340](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/340))
 
+### PIC { #PICdb }
+
+<span class="sev sev-high">not possible</span> · pattern `SURGERY_VITAL//SV5 | SURGERY_VITAL//SV12 (intra-operative only)`
+
+ICU chart data has only systolic and diastolic pressure. MAP exists only during surgery as SURGERY_VITAL//SV5 and SURGERY_VITAL//SV12.
+
+Limited by: [PICdb-M003](../findings/PICdb-M003.md) No mean arterial pressure in ICU chart data; MAP exists only intra-operatively
+
+Evidence: [EV-1314](../evidence/PICdb.md#EV-1314) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md))
+
+### Zigong { #Zigong }
+
+<span class="sev sev-high">not possible</span>
+
+The raw MAP column holds only unit strings. Systolic/diastolic (NURSING//SYSTOLIC_BLOOD_PRESSURE, NURSING//DIASTOLIC_BLOOD_PRESSURE) and invasive pressures exist but ACES cannot compute MAP from two events.
+
+Limited by: [Zigong-M001](../findings/Zigong-M001.md) No usable mean arterial pressure, FiO2 or pressure-support values: the columns hold only unit strings
+
+Evidence: [EV-1415](../evidence/Zigong.md#EV-1415) ([rvandewater/Zigong_MEDS#6](https://github.com/rvandewater/Zigong_MEDS/issues/6)), [EV-1386](../evidence/Zigong.md#EV-1386) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Zigong/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/README.md))
+
 ### EHRSHOT { #EHRSHOT }
 
 <span class="sev sev-info">unknown</span>
@@ -180,6 +200,26 @@ measurement has 248,889 rows; codes and units not assessed.
 
 Evidence: [EV-0911](../evidence/MedAlign.md#EV-0911) ([github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf87...](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets))
 
+### Synthetic-SNUH { #Synthetic-SNUH }
+
+<span class="sev sev-high">not possible</span>
+
+No vital signs in the export.
+
+Limited by: [Synthetic-SNUH-M001](../findings/Synthetic-SNUH-M001.md) No vital signs, notes, allergies, immunisations, imaging or pathology; several OMOP tables are empty
+
+Evidence: [EV-1596](../evidence/Synthetic-SNUH.md#EV-1596) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L24-L25](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L24-L25))
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-medium">caveat</span> · pattern `ICU_CHART//001C_1014_27095//mmHg | ICU_CHART//001C_1017_27095//mmHg`
+
+Two monitor channels in mmHg (ICU_CHART//001C_1014_27095//mmHg, ICU_CHART//001C_1017_27095//mmHg); hourly-aggregated synthetic values.
+
+Limited by: [K-MIMIC-Q001](../findings/K-MIMIC-Q001.md) The data are GAN-generated (EHR-safe) from SNUH ICU records as 30 hourly frames per admission; [K-MIMIC-C002](../findings/K-MIMIC-C002.md) Item ids are opaque local codes; labs carry Korean EDI codes and almost nothing matches MIMIC-IV
+
+Evidence: [EV-1644](../evidence/K-MIMIC.md#EV-1644) ([Medical-Event-Data-Standard/MEDS-DEV#372](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/372))
+
 ### OMOP route (generic) { #OMOP }
 
 <span class="sev sev-medium">caveat</span> · pattern `LOINC//<code>` · *inferred*
@@ -192,7 +232,7 @@ Evidence: [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6
 
 ## No record
 
-Unknown for: [PIC](../datasets/PICdb.md), [Zigong](../datasets/Zigong.md), [Synthetic-SNUH](../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (3)
 

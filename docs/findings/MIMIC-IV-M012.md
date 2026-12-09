@@ -44,7 +44,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 - Related: [MIMIC-IV-M001](MIMIC-IV-M001.md) ([MIMIC-IV](../datasets/MIMIC-IV.md)) Bedside vital signs and other charted data exist only for ICU stays; ward patients have labs and medications but no vitals
 
-Other datasets with findings under [`missing:linkage`](../problems/missing/linkage.md) (13):
+Other datasets with findings under [`missing:linkage`](../problems/missing/linkage.md) (15):
 
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-M008](MIMIC-III-M008.md) Lab tables include outpatient results without hadm_id; the CareVue subset truncates labs at the last CareVue discharge; [MIMIC-III-T008](MIMIC-III-T008.md) icustay_id is a generated identifier that merges ICU admissions less than 24 hours apart; [MIMIC-III-Q002](MIMIC-III-Q002.md) The CareVue subset still contains a few hadm_id whose subject was removed; [MIMIC-III-Q003](MIMIC-III-Q003.md) An ICU stay can appear in both input tables and a few stays are linked to two hospital admissions
 - [eICU-CRD](../datasets/eICU.md): [eICU-S005](eICU-S005.md) ICU readmission within 30 days can only see readmissions inside the same hospital stay; [eICU-T002](eICU-T002.md) Hospital stays of the same patient cannot be ordered within a year, so there is no longitudinal history; [eICU-M021](eICU-M021.md) Most events carry no icustay_id, so labs, vitals and medications cannot be tied to a unit stay; [eICU-I005](eICU-I005.md) uniquePid is produced by a record-linkage algorithm across hospitals, not by a source identifier
@@ -56,6 +56,8 @@ Other datasets with findings under [`missing:linkage`](../problems/missing/linka
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-S005](MC-MED-S005.md) Readmission tasks on MC-MED see only re-admissions through the same ED's monitored beds; [MC-MED-M007](MC-MED-M007.md) Some patients' first visit in the release is not their visit number 1; the record starts mid-history
 - [CDSL](../datasets/CDSL.md): [CDSL-M001](CDSL-M001.md) One hospital stay per subject: no readmissions, no prior history, no outpatient data; [CDSL-I003](CDSL-I003.md) patient_id is a hospitalisation episode, not a person: the same person may appear as several subjects
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-T008](ALOTT-T008.md) subject_id is aMRN and hadm_id is aCSN; lab results carry the resulting encounter, orders the ordering one
+- [PIC](../datasets/PICdb.md): [PICdb-M001](PICdb-M001.md) Table coverage varies widely by admission: outputs 11.7%, symptoms 6.7%, inputs 41.1%, prescriptions 51.5%; [PICdb-S005](PICdb-S005.md) Readmission tasks list PICdb, but only 3.6% of patients have more than one admission and all admissions are ICU admissions
+- [Zigong](../datasets/Zigong.md): [Zigong-T002](Zigong-T002.md) One hospital admission per patient: subject and stay coincide, no readmissions or history; [Zigong-M002](Zigong-M002.md) About a quarter of nursing-chart rows belong to stays outside the cohort and have no chart time
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M005](EHRSHOT-M005.md) About half of the events have no visit_id, and visits overlap and nest
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L001](INSPECT-L001.md) The CT study time, the benchmark's prediction time, is not in the EHR; only a date-only billing code CPT4/71275 is; [INSPECT-L006](INSPECT-L006.md) Dates are shifted per patient (2100-2200 style); image, report and EHR are linked only through mapping files
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L002](OMOP-L002.md) The billing guard cannot move rows without a visit_occurrence_id
@@ -63,4 +65,4 @@ Other datasets with findings under [`missing:linkage`](../problems/missing/linka
 
 ## Record
 
-Node `finding:MIMIC-IV-M012` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/MIMIC-IV-M012/`. Source of truth: `data/findings/MIMIC-IV.yaml`. JSON: [`api/datasets/MIMIC-IV.json`](../api/datasets/MIMIC-IV.json).
+Node `finding:MIMIC-IV-M012` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MIMIC-IV-M012/`. Source of truth: `data/findings/MIMIC-IV.yaml`. JSON: [`api/datasets/MIMIC-IV.json`](../api/datasets/MIMIC-IV.json).

@@ -30,9 +30,9 @@ depend on between-stay intervals unless the source provides them.
 
 | Affected | Checked, not affected | Not assessed |
 |---|---|---|
-| [eICU-CRD](#eICU), [AmsterdamUMCdb](#AUMCdb), [HiRID](#HiRID), [SICdb](#SICdb), [INSPIRE](#INSPIRE) | [MIMIC-IV](../../datasets/MIMIC-IV.md), [MIMIC-III](../../datasets/MIMIC-III.md), [NWICU](../../datasets/NWICU.md), [MOVER](../../datasets/MOVER.md), [MC-MED](../../datasets/MC-MED.md), [CDSL](../../datasets/CDSL.md), [ALOTT](../../datasets/ALOTT.md), [EHRSHOT](../../datasets/EHRSHOT.md), [INSPECT](../../datasets/INSPECT.md), [MedAlign](../../datasets/MedAlign.md) | [PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [OMOP route (generic)](../../datasets/OMOP.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md) |
+| [eICU-CRD](#eICU), [AmsterdamUMCdb](#AUMCdb), [HiRID](#HiRID), [SICdb](#SICdb), [INSPIRE](#INSPIRE), [Zigong](#Zigong) | [MIMIC-IV](../../datasets/MIMIC-IV.md), [MIMIC-III](../../datasets/MIMIC-III.md), [NWICU](../../datasets/NWICU.md), [MOVER](../../datasets/MOVER.md), [MC-MED](../../datasets/MC-MED.md), [CDSL](../../datasets/CDSL.md), [ALOTT](../../datasets/ALOTT.md), [PIC](../../datasets/PICdb.md), [EHRSHOT](../../datasets/EHRSHOT.md), [INSPECT](../../datasets/INSPECT.md), [MedAlign](../../datasets/MedAlign.md) | [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [OMOP route (generic)](../../datasets/OMOP.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md) |
 
-## Datasets affected (5)
+## Datasets affected (6)
 
 ### eICU-CRD { #eICU }
 
@@ -100,7 +100,13 @@ Evidence: [EV-0980](../../evidence/INSPIRE.md#EV-0980) [INSPIRE, a publicly avai
 
 Evidence: [EV-0997](../../evidence/INSPIRE.md#EV-0997) [src/INSPIRE_MEDS/messy.yaml, operations table columns (pseudo-time construction)](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L73-L100); [EV-0984](../../evidence/INSPIRE.md#EV-0984) [INSPIRE_MEDS README, section Pseudo-timestamps](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L68-L76)
 
-## Checked and found not affected (10)
+### Zigong { #Zigong }
+
+**[Zigong-T001](../../findings/Zigong-T001.md)** <span class="sev sev-high">high</span> *etl, verified* · **All times are hour offsets from hospital admission; the ETL puts every admission at 1970-01-01 00:00.** De-identification replaced every time point with an offset in hours from hospital admission and removed the originals. The ETL adds the offsets to a shared pseudotime anchor, so every subject is admitted at 1970-01-01 00:00. There is no calendar date, year, season, weekday or clock time; time-of-day features computed from timestamps are meaningless and all subjects overlap in time.
+
+Evidence: [EV-1381](../../evidence/Zigong.md#EV-1381) [PhysioNet: Critical care database comprising patients with infection at Zigong Fourth People's Hospital v1.1](https://physionet.org/content/icu-infection-zigong-fourth/1.1/); [EV-1402](../../evidence/Zigong.md#EV-1402) [Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L14-L18); [EV-1403](../../evidence/Zigong.md#EV-1403) [Zigong_MEDS README](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L112-L114)
+
+## Checked and found not affected (11)
 
 | Dataset | Why | Evidence |
 |---|---|---|
@@ -111,18 +117,19 @@ Evidence: [EV-0997](../../evidence/INSPIRE.md#EV-0997) [src/INSPIRE_MEDS/messy.y
 | [MC-MED](../../datasets/MC-MED.md) | Times are absolute (shifted) ISO-8601 datetimes, not offsets from admission. | [EV-1049](../../evidence/MC-MED.md#EV-1049) ([physionet.org/content/mc-med/1.0.1](https://physionet.org/content/mc-med/1.0.1/)) |
 | [CDSL](../../datasets/CDSL.md) | Timestamps are shifted calendar datetimes, not offsets from admission. | [EV-1157](../../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)) |
 | [ALOTT](../../datasets/ALOTT.md) | Timestamps in the published files are shifted calendar datetimes, not offsets from admission. | [EV-1247](../../evidence/ALOTT.md#EV-1247) ([rvandewater/ALOTT_MEDS@c040534: README.md#L104-L116](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/README.md#L104-L116)) |
+| [PIC](../../datasets/PICdb.md) | Timestamps are absolute (shifted) datetimes, not offsets. | [EV-1309](../../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/)) |
 | [EHRSHOT](../../datasets/EHRSHOT.md) | Timestamps are absolute (shifted) datetimes, not offsets from admission. | [EV-0840](../../evidence/EHRSHOT.md#EV-0840) ([arxiv.org/html/2307.02028v3](https://arxiv.org/html/2307.02028v3)) |
 | [INSPECT](../../datasets/INSPECT.md) | Timestamps are absolute (shifted) datetimes. | [EV-0878](../../evidence/INSPECT.md#EV-0878) ([arxiv.org/abs/2311.10798v1](https://arxiv.org/abs/2311.10798v1)) |
 | [MedAlign](../../datasets/MedAlign.md) | Timestamps are absolute (jittered) datetimes. | [EV-0907](../../evidence/MedAlign.md#EV-0907) ([redivis.com/datasets/48nr-frxd97exb](https://redivis.com/datasets/48nr-frxd97exb)) |
 
-## Not assessed (6)
+## Not assessed (4)
 
 No finding and no explicit all-clear is recorded for these datasets. This means unknown, not unaffected.
 
-[PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [OMOP route (generic)](../../datasets/OMOP.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md)
+[Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [OMOP route (generic)](../../datasets/OMOP.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md)
 
 ## Tasks and capabilities touched
 
 MEDS-DEV tasks or task groups named by these findings: [length_of_stay/icu](../../tasks/index.md#length_of_stay-icu) (2), [mortality/in_hospital](../../tasks/index.md#mortality-in_hospital) (2), [mortality/in_icu](../../tasks/index.md#mortality-in_icu) (2), [length_of_stay/hospital](../../tasks/index.md#length_of_stay-hospital) (1), [abnormal_lab](../../tasks/index.md#abnormal_lab) (1).
 
-Capabilities limited by these findings: [Absolute timestamps](../../capabilities/absolute_time.md) (9), [Real time of day](../../capabilities/time_of_day_resolution.md) (5), [Hospital admission event](../../capabilities/hospital_admission.md) (4), [Code families that leak labels](../../capabilities/label_leak_families.md) (2), [ICU admission event](../../capabilities/icu_admission.md) (2), [Hospital discharge event](../../capabilities/hospital_discharge.md) (1), [History before the index stay](../../capabilities/longitudinal_history.md) (1), [Birth event](../../capabilities/birth.md) (1), [End of record and censoring](../../capabilities/end_of_record.md) (1).
+Capabilities limited by these findings: [Absolute timestamps](../../capabilities/absolute_time.md) (10), [Real time of day](../../capabilities/time_of_day_resolution.md) (6), [Hospital admission event](../../capabilities/hospital_admission.md) (5), [Code families that leak labels](../../capabilities/label_leak_families.md) (2), [ICU admission event](../../capabilities/icu_admission.md) (2), [Hospital discharge event](../../capabilities/hospital_discharge.md) (1), [History before the index stay](../../capabilities/longitudinal_history.md) (1), [Birth event](../../capabilities/birth.md) (1), [End of record and censoring](../../capabilities/end_of_record.md) (1).

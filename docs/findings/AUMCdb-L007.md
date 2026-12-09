@@ -39,7 +39,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 - Related: [AUMCdb-L002](AUMCdb-L002.md) ([AmsterdamUMCdb](../datasets/AUMCdb.md)) The ICU discharge code spells out death (ICU_DISCHARGE//Overleden), so discharge-time tasks can read the outcome from the input
 
-Other datasets with findings under [`missing:censored-values`](../problems/missing/censored-values.md) (11):
+Other datasets with findings under [`missing:censored-values`](../problems/missing/censored-values.md) (14):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-C008](MIMIC-IV-C008.md) omr holds only blood pressure, weight, height, BMI and eGFR, with unit-less variants and string values
 - [HiRID](../datasets/HiRID.md): [HiRID-M010](HiRID-M010.md) Observation status flags (invalidated, not measured, above or below a limit) are dropped by the ETL; [HiRID-M004](HiRID-M004.md) Weight and height are observation variables, binned to 5 and sometimes interchanged; [HiRID-T004](HiRID-T004.md) Age is given in 5-year bins with everyone above 89 set to 90
@@ -48,13 +48,16 @@ Other datasets with findings under [`missing:censored-values`](../problems/missi
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-M004](INSPIRE-M004.md) All measured values are replaced by 5%-interval percentile values and clipped at the 2.5th and 97.5th percentiles; [INSPIRE-C002](INSPIRE-C002.md) Three-character diagnosis codes cannot express sub-category phenotypes used by cross-dataset tasks; [INSPIRE-M007](INSPIRE-M007.md) Medications have no dose, rate or amount; ward fluids, chemotherapy and rarely used drugs are excluded; [INSPIRE-S004](INSPIRE-S004.md) Lab thresholds are applied to percentile-quantised values with units assumed equivalent to MIMIC-IV's; and 2 more
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-M005](MC-MED-M005.md) Lab results: numeric value parsed where possible, raw result kept as text; patient-specific free-text results were removed
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-M004](ALOTT-M004.md) Result values are free text: numeric where it parses, with Epic's 9999999 sentinel for non-numeric results
+- [PIC](../datasets/PICdb.md): [PICdb-C005](PICdb-C005.md) Susceptibility results put the S/I/R interpretation in the code and the comparator in a side column
+- [Zigong](../datasets/Zigong.md): [Zigong-M006](Zigong-M006.md) Lab placeholder values and non-numeric results: numeric_value is null, raw text kept
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M002](EHRSHOT-M002.md) Free-text values are removed; only the 100 most frequent categorical strings are kept
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-M004](INSPECT-M004.md) HIV results and provider names are redacted
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-M002](MedAlign-M002.md) Patients aged 90 or older are removed; HIV results and provider identifiers are redacted
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C004](OMOP-C004.md) Censored results are in value_operator, not in the number
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C006](MEDS-DEV-C006.md) Value thresholds compare the float32 numeric_value; rows without a numeric value can never be abnormal
 - *This dataset*: [AUMCdb-L012](AUMCdb-L012.md), [AUMCdb-M010](AUMCdb-M010.md), [AUMCdb-T003](AUMCdb-T003.md), [AUMCdb-T004](AUMCdb-T004.md), [AUMCdb-C010](AUMCdb-C010.md)
 
-Other datasets with findings under [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) (9):
+Other datasets with findings under [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) (10):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L013](MIMIC-IV-L013.md) The ICD-9 to ICD-10 switch (October 2015) makes the code edition a proxy for calendar period
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-T003](MIMIC-III-T003.md) Patients older than 89 have their date of birth set 300 years before their first admission; [MIMIC-III-L013](MIMIC-III-L013.md) A user reports re-identifying MIMIC-III admissions inside MIMIC-IV from diagnoses and preserved clock times
@@ -62,12 +65,13 @@ Other datasets with findings under [`leakage:deid-artefact`](../problems/leakage
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-T002](INSPIRE-T002.md) The ETL anchors every patient's time zero at 2016-01-01, so all first admissions share one timestamp
 - [MOVER](../datasets/MOVER.md): [MOVER-T007](MOVER-T007.md) 3,839 line/drain removal times in 2057-2058 are a placeholder; the ETL nulls every time after the release date
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-T001](MC-MED-T001.md) All dates are shifted per patient into 2150-2350; only the quarter of the first visit is preserved; [MC-MED-T002](MC-MED-T002.md) Age is perturbed by -2..+2 years independently at every visit and clipped to 18-90; there is no birth date; [MC-MED-T007](MC-MED-T007.md) PMH entries without a date sit at the placeholder 2150-01-01 in ETL 0.3.0/0.4.0 (moved to first ED arrival on main)
+- [Zigong](../datasets/Zigong.md): [Zigong-T001](Zigong-T001.md) All times are hour offsets from hospital admission; the ETL puts every admission at 1970-01-01 00:00; [Zigong-T005](Zigong-T005.md) Ages above 89 are random numbers from 90 to 120; age is whole years and MEDS_BIRTH is a pseudo date
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-L002](EHRSHOT-L002.md) Every patient's dates are shifted by one random offset into 2100-2200; real calendar time is not recoverable; [EHRSHOT-I004](EHRSHOT-I004.md) Person IDs are the source database's IDs; the same patients may appear in INSPECT and MedAlign
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L006](INSPECT-L006.md) Dates are shifted per patient (2100-2200 style); image, report and EHR are linked only through mapping files
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-L004](MedAlign-L004.md) Same STARR-OMOP source as EHRSHOT and INSPECT and as Stanford-pretrained models; overlap is undocumented; [MedAlign-L005](MedAlign-L005.md) Dates are jittered per patient; intervals are preserved; [MedAlign-L006](MedAlign-L006.md) Note text is de-identified by hiding in plain sight: names and identifiers are replaced with realistic surrogates
 - *This dataset*: [AUMCdb-L012](AUMCdb-L012.md), [AUMCdb-T001](AUMCdb-T001.md)
 
-Other datasets with findings under [`coding:local-ids`](../problems/coding/local-ids.md) (14):
+Other datasets with findings under [`coding:local-ids`](../problems/coding/local-ids.md) (17):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-S003](MIMIC-IV-S003.md) The MEDS-DEV hemoglobin and WBC predicates use rarely used lab itemids instead of the main hematology items; [MIMIC-IV-C001](MIMIC-IV-C001.md) Chart, lab and output items use local itemids; standard vocabularies come only from mimic-code maps with partial coverage; [MIMIC-IV-I008](MIMIC-IV-I008.md) v3.0 shipped with unintentionally changed lab itemids; anything built on v3.0 has a different lab vocabulary; [MIMIC-IV-Q003](MIMIC-IV-Q003.md) Lab values are copied into the ICU chart and heights are charted twice, so the same measurement appears under several codes
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-M004](MIMIC-III-M004.md) CareVue and MetaVision use disjoint item ids for the same concept, and CareVue has extra free-text duplicates; [MIMIC-III-M009](MIMIC-III-M009.md) Lab values are copied into chartevents; CareVue has charted glucose items that the lab predicates do not cover; [MIMIC-III-S002](MIMIC-III-S002.md) MAP is defined from four CareVue chart items mixing invasive and cuff pressures; there is no SpO2 predicate; [MIMIC-III-C004](MIMIC-III-C004.md) Lab item ids have LOINC for most but not all items; charted items have no standard vocabulary
@@ -80,11 +84,14 @@ Other datasets with findings under [`coding:local-ids`](../problems/coding/local
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-C004](MC-MED-C004.md) Labs, orders and medications use local names and identifiers; no LOINC, RxNorm or ATC in the MEDS build
 - [CDSL](../datasets/CDSL.md): [CDSL-C003](CDSL-C003.md) Lab codes are local item strings with the unit in the code; one analyte has several items
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-C002](ALOTT-C002.md) All non-diagnosis codes are local: Epic procedure ids, flowsheet ids and medication names; no LOINC, RxNorm or NDC; [ALOTT-C003](ALOTT-C003.md) One analyte is spread over many lab codes: panel id times two component spellings; [ALOTT-L004](ALOTT-L004.md) Emergency response team events, the dataset's intended outcome, are ordinary flowsheet rows without a dedicated code
+- [PIC](../datasets/PICdb.md): [PICdb-C002](PICdb-C002.md) Item identifiers are local character strings; LOINC exists for part of the lab dictionary only; [PICdb-M007](PICdb-M007.md) Microbiology rows often lack an antibiotic id; some specimen ids are composites missing from D_ITEMS
+- [Zigong](../datasets/Zigong.md): [Zigong-C002](Zigong-C002.md) Labs and drugs use local names; the same analyte appears under several panel categories
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-C005](EHRSHOT-C005.md) Codes are OMOP vocabulary codes plus Stanford-local vocabularies; codes.parquet has no descriptions; [EHRSHOT-C007](EHRSHOT-C007.md) ICU stays are identified by care-site codes in the MEDS release and by a visit_detail concept in the OMOP release
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-T003](INSPECT-T003.md) Hospital admissions need Stanford-local visit strings; Visit/IP alone is not a stay; [INSPECT-T004](INSPECT-T004.md) ICU stays come as several visit_detail segments; visit_detail source concepts are always 0
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-C001](K-MIMIC-C001.md) Diagnoses are KCD-8 with only 17 distinct codes; the rest are pooled as Others; [K-MIMIC-C002](K-MIMIC-C002.md) Item ids are opaque local codes; labs carry Korean EDI codes and almost nothing matches MIMIC-IV; [K-MIMIC-C003](K-MIMIC-C003.md) Every ICD procedure is labelled ICD9CM, but only the dotted codes are; Excel dropped leading zeros
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C002](OMOP-C002.md) Before 0.7.0 drug, era, device and specimen codes ended in a concept_id and could collide with real codes; [OMOP-M001](OMOP-M001.md) Rows with concept 0 and no source mapping are dropped by meds_etl; OMOP_MEDS emits OMOP_&lt;table>//UNK; [OMOP-C007](OMOP-C007.md) Care site only as free text on the visit event
 - *This dataset*: [AUMCdb-C001](AUMCdb-C001.md), [AUMCdb-C003](AUMCdb-C003.md), [AUMCdb-S004](AUMCdb-S004.md)
 
 ## Record
 
-Node `finding:AUMCdb-L007` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/AUMCdb-L007/`. Source of truth: `data/findings/AUMCdb.yaml`. JSON: [`api/datasets/AUMCdb.json`](../api/datasets/AUMCdb.json).
+Node `finding:AUMCdb-L007` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/AUMCdb-L007/`. Source of truth: `data/findings/AUMCdb.yaml`. JSON: [`api/datasets/AUMCdb.json`](../api/datasets/AUMCdb.json).

@@ -44,7 +44,7 @@ Limits these capabilities for defining tasks on this dataset:
 - Related: [eICU-T011](eICU-T011.md) ([eICU-CRD](../datasets/eICU.md)) Diagnoses are a clinician-entered problem list stamped at entry time, not billing codes at discharge
 - Related: [eICU-S007](eICU-S007.md) ([eICU-CRD](../datasets/eICU.md)) MEDS-DEV predicates for eICU are exact code strings: one unit per lab, two names for bicarbonate, enumerated diagnosis paths
 
-Other datasets with findings under [`coding:icd-version-mix`](../problems/coding/icd-version-mix.md) (9):
+Other datasets with findings under [`coding:icd-version-mix`](../problems/coding/icd-version-mix.md) (13):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L013](MIMIC-IV-L013.md) The ICD-9 to ICD-10 switch (October 2015) makes the code edition a proxy for calendar period
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-S005](MIMIC-III-S005.md) Diagnosis predicates are ICD-9-CM prefix regexes on discharge-stamped codes; [MIMIC-III-C001](MIMIC-III-C001.md) All diagnoses and procedures are ICD-9-CM without decimal points; some billed codes are missing from the dictionaries
@@ -53,10 +53,14 @@ Other datasets with findings under [`coding:icd-version-mix`](../problems/coding
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-C001](INSPIRE-C001.md) Diagnoses are Korean KCD codes cut to three characters, although documented and labelled as ICD-10-CM
 - [MOVER](../datasets/MOVER.md): [MOVER-C001](MOVER-C001.md) Visit diagnoses are ICD-9-CM although the data are from 2017-2022; ICD-10 exists only in the untimed billing table
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-C001](MC-MED-C001.md) The visit diagnosis is given in both ICD-9-CM and ICD-10-CM; the ETL emits both, so each diagnosis appears twice
+- [PIC](../datasets/PICdb.md): [PICdb-C001](PICdb-C001.md) Diagnoses use a 7-character Chinese extension of ICD-10 plus ICD-O-3 codes; standard ICD-10 only as parent
+- [Zigong](../datasets/Zigong.md): [Zigong-C001](Zigong-C001.md) Diagnoses use the Chinese clinical extension of ICD-10, but no edition is documented and none is in the code
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-C002](INSPECT-C002.md) Codes differ between the two MEDS builds: source codes (ICD) in Stanford's release, standard or source by option in OMOP_MEDS
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-C001](Synthetic-SNUH-C001.md) Diagnoses are standard SNOMED concepts, each derived from exactly one KCD-7 source code
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C001](OMOP-C001.md) Standard concepts by default in OMOP_MEDS, source concepts in meds_etl: the same data yields different codes
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C008](MEDS-DEV-C008.md) Diagnosis-group predicates are ICD-prefix regexes with a mechanical ICD-9 crosswalk, checked at 90% recall and 80% precision
 
-Other datasets with findings under [`coding:local-ids`](../problems/coding/local-ids.md) (14):
+Other datasets with findings under [`coding:local-ids`](../problems/coding/local-ids.md) (17):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-S003](MIMIC-IV-S003.md) The MEDS-DEV hemoglobin and WBC predicates use rarely used lab itemids instead of the main hematology items; [MIMIC-IV-C001](MIMIC-IV-C001.md) Chart, lab and output items use local itemids; standard vocabularies come only from mimic-code maps with partial coverage; [MIMIC-IV-I008](MIMIC-IV-I008.md) v3.0 shipped with unintentionally changed lab itemids; anything built on v3.0 has a different lab vocabulary; [MIMIC-IV-Q003](MIMIC-IV-Q003.md) Lab values are copied into the ICU chart and heights are charted twice, so the same measurement appears under several codes
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-M004](MIMIC-III-M004.md) CareVue and MetaVision use disjoint item ids for the same concept, and CareVue has extra free-text duplicates; [MIMIC-III-M009](MIMIC-III-M009.md) Lab values are copied into chartevents; CareVue has charted glucose items that the lab predicates do not cover; [MIMIC-III-S002](MIMIC-III-S002.md) MAP is defined from four CareVue chart items mixing invasive and cuff pressures; there is no SpO2 predicate; [MIMIC-III-C004](MIMIC-III-C004.md) Lab item ids have LOINC for most but not all items; charted items have no standard vocabulary
@@ -69,11 +73,14 @@ Other datasets with findings under [`coding:local-ids`](../problems/coding/local
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-C004](MC-MED-C004.md) Labs, orders and medications use local names and identifiers; no LOINC, RxNorm or ATC in the MEDS build
 - [CDSL](../datasets/CDSL.md): [CDSL-C003](CDSL-C003.md) Lab codes are local item strings with the unit in the code; one analyte has several items
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-C002](ALOTT-C002.md) All non-diagnosis codes are local: Epic procedure ids, flowsheet ids and medication names; no LOINC, RxNorm or NDC; [ALOTT-C003](ALOTT-C003.md) One analyte is spread over many lab codes: panel id times two component spellings; [ALOTT-L004](ALOTT-L004.md) Emergency response team events, the dataset's intended outcome, are ordinary flowsheet rows without a dedicated code
+- [PIC](../datasets/PICdb.md): [PICdb-C002](PICdb-C002.md) Item identifiers are local character strings; LOINC exists for part of the lab dictionary only; [PICdb-M007](PICdb-M007.md) Microbiology rows often lack an antibiotic id; some specimen ids are composites missing from D_ITEMS
+- [Zigong](../datasets/Zigong.md): [Zigong-C002](Zigong-C002.md) Labs and drugs use local names; the same analyte appears under several panel categories
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-C005](EHRSHOT-C005.md) Codes are OMOP vocabulary codes plus Stanford-local vocabularies; codes.parquet has no descriptions; [EHRSHOT-C007](EHRSHOT-C007.md) ICU stays are identified by care-site codes in the MEDS release and by a visit_detail concept in the OMOP release
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-T003](INSPECT-T003.md) Hospital admissions need Stanford-local visit strings; Visit/IP alone is not a stay; [INSPECT-T004](INSPECT-T004.md) ICU stays come as several visit_detail segments; visit_detail source concepts are always 0
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-C001](K-MIMIC-C001.md) Diagnoses are KCD-8 with only 17 distinct codes; the rest are pooled as Others; [K-MIMIC-C002](K-MIMIC-C002.md) Item ids are opaque local codes; labs carry Korean EDI codes and almost nothing matches MIMIC-IV; [K-MIMIC-C003](K-MIMIC-C003.md) Every ICD procedure is labelled ICD9CM, but only the dotted codes are; Excel dropped leading zeros
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C002](OMOP-C002.md) Before 0.7.0 drug, era, device and specimen codes ended in a concept_id and could collide with real codes; [OMOP-M001](OMOP-M001.md) Rows with concept 0 and no source mapping are dropped by meds_etl; OMOP_MEDS emits OMOP_&lt;table>//UNK; [OMOP-C007](OMOP-C007.md) Care site only as free text on the visit event
 - *This dataset*: [eICU-M022](eICU-M022.md), [eICU-T011](eICU-T011.md), [eICU-C001](eICU-C001.md), [eICU-C007](eICU-C007.md), [eICU-C008](eICU-C008.md), [eICU-C010](eICU-C010.md), [eICU-S007](eICU-S007.md)
 
 ## Record
 
-Node `finding:eICU-C002` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/eICU-C002/`. Source of truth: `data/findings/eICU.yaml`. JSON: [`api/datasets/eICU.json`](../api/datasets/eICU.json).
+Node `finding:eICU-C002` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/eICU-C002/`. Source of truth: `data/findings/eICU.yaml`. JSON: [`api/datasets/eICU.json`](../api/datasets/eICU.json).

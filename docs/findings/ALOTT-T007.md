@@ -28,7 +28,7 @@ The location table of the release carries only each bed stay's start and end. Th
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`missing:concept-absent`](../problems/missing/concept-absent.md) (13):
+Other datasets with findings under [`missing:concept-absent`](../problems/missing/concept-absent.md) (17):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-M011](MIMIC-IV-M011.md) ICU procedure documentation is optional, so absence of a procedure event is not evidence that it was not done
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-M005](MIMIC-III-M005.md) CareVue inputs have a single charttime, asynchronous amounts and rates, and many rows with neither; [MIMIC-III-S002](MIMIC-III-S002.md) MAP is defined from four CareVue chart items mixing invasive and cuff pressures; there is no SpO2 predicate; [MIMIC-III-M012](MIMIC-III-M012.md) Transfers name a care unit only for ICUs; ward stays and discharges become TRANSFER_TO//...//UNK
@@ -41,10 +41,14 @@ Other datasets with findings under [`missing:concept-absent`](../problems/missin
 - [MOVER](../datasets/MOVER.md): [MOVER-M003](MOVER-M003.md) ICU care is recorded only as a yes/no flag per surgery, with no ICU times or ICU-stay identifier; [MOVER-M006](MOVER-M006.md) About a tenth of surgeries have no operating-room entry time, so they have no OR_IN / OR_OUT events; [MOVER-M008](MOVER-M008.md) Absence of a complication record is not 'no complication': about 6% of stays have no record and count as negatives; [MOVER-I004](MOVER-I004.md) In SIS an id is a surgery, not a patient; SIS has no outcomes and a ventilator table cut at the spreadsheet row limit
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-M003](MC-MED-M003.md) No ICU stay: no ICU admission time, no ICU discharge, no ICU data; [MC-MED-M004](MC-MED-M004.md) No consciousness score (GCS/AVPU), no clinical notes except radiology impressions, no procedures or DRG; [MC-MED-E004](MC-MED-E004.md) Medication data: orders at order time and only the first administration time; home medications are intervals
 - [CDSL](../datasets/CDSL.md): [CDSL-M004](CDSL-M004.md) No mean arterial pressure, respiratory rate, GCS, weight or height; SpO2 has an unextracted Spanish free-text observation; [CDSL-M005](CDSL-M005.md) Mechanical ventilation is a yes/no flag for the stay: no start, stop or mode
+- [PIC](../datasets/PICdb.md): [PICdb-M003](PICdb-M003.md) No mean arterial pressure in ICU chart data; MAP exists only intra-operatively; [PICdb-T008](PICdb-T008.md) INPUTEVENTS holds one calculated fluid-intake total per morning, with no item identifier; [PICdb-T005](PICdb-T005.md) ED registration and departure times equal admission and discharge times in every row
+- [Zigong](../datasets/Zigong.md): [Zigong-M001](Zigong-M001.md) No usable mean arterial pressure, FiO2 or pressure-support values: the columns hold only unit strings; [Zigong-T003](Zigong-T003.md) No ICU admission time exists; only ICU discharge is recorded; [Zigong-T008](Zigong-T008.md) Drug events are order times, not administrations
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-C008](EHRSHOT-C008.md) Three lab codes used on the MEDS release are absent from the OMOP build
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-M002](INSPECT-M002.md) Pulmonary-hypertension labels: source codes were not released, so the public code reads labels from the cohort file
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-M002](Synthetic-SNUH-M002.md) No visit_detail rows and no care sites, so ICU stays cannot be identified; [Synthetic-SNUH-Q002](Synthetic-SNUH-Q002.md) Rare codes and rare patient profiles are removed by design
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-C001](K-MIMIC-C001.md) Diagnoses are KCD-8 with only 17 distinct codes; the rest are pooled as Others; [K-MIMIC-T003](K-MIMIC-T003.md) Birth is known by year only, and 79 subjects have no birth event; [K-MIMIC-M001](K-MIMIC-M001.md) Several columns are empty in the release: admission location, language, ethnicity, input rate
 - *This dataset*: [ALOTT-L001](ALOTT-L001.md), [ALOTT-M002](ALOTT-M002.md), [ALOTT-M006](ALOTT-M006.md), [ALOTT-T002](ALOTT-T002.md)
 
 ## Record
 
-Node `finding:ALOTT-T007` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/ALOTT-T007/`. Source of truth: `data/findings/ALOTT.yaml`. JSON: [`api/datasets/ALOTT.json`](../api/datasets/ALOTT.json).
+Node `finding:ALOTT-T007` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-T007/`. Source of truth: `data/findings/ALOTT.yaml`. JSON: [`api/datasets/ALOTT.json`](../api/datasets/ALOTT.json).

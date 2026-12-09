@@ -150,9 +150,9 @@ Used by: supports [CDSL-T005](../findings/CDSL-T005.md) (Age is whole years at a
 
 *code* · Medical-Event-Data-Standard/MEDS-DEV, dated 2026-12-08 · accessed 2026-12-09 · <https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L22-L29>
 
-birth: AGE_AT_ADMISSION with value_max 18 (exclusive). birth: AGE_AT_ADMISSION value_max 18.
+birth: AGE_AT_ADMISSION with value_max 18 (exclusive). birth: AGE_AT_ADMISSION value_max 18. Comment: 'No MEDS_BIRTH: CDSL records the age in whole years at admission ... so birth matches an age below 18 at that admission'.
 
-Used by: supports [CDSL-T005](../findings/CDSL-T005.md) (Age is whole years at admission; MEDS_BIRTH (0.4.0) is a pseudo-date up to a year off, and age appears capped at 90); [CDSL](../datasets/CDSL.md) provides [Birth event](../capabilities/birth.md)
+Used by: supports [CDSL-T005](../findings/CDSL-T005.md) (Age is whole years at admission; MEDS_BIRTH (0.4.0) is a pseudo-date up to a year off, and age appears capped at 90); supports [MEDS-DEV-T007](../findings/MEDS-DEV-T007.md) (The child exclusion of the first-24h lab tasks is a 'no birth event in the last 6570 days' window and needs a birth event); [CDSL](../datasets/CDSL.md) provides [Birth event](../capabilities/birth.md)
 
 ### EV-1175 · CDSL_MEDS 0.4.0 README { #EV-1175 }
 
@@ -286,9 +286,9 @@ Used by: supports [CDSL-L006](../findings/CDSL-L006.md) (HOSPITAL_DISCHARGE code
 
 *code* · Medical-Event-Data-Standard/MEDS-DEV, dated 2026-12-08 · accessed 2026-12-09 · <https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L18-L21>
 
-death: code HOSPITAL_DISCHARGE//Death.
+death: code HOSPITAL_DISCHARGE//Death. 'No MEDS_DEATH: death is only a discharge destination, so it is timed at the (midnight) hospital discharge.' death: code: HOSPITAL_DISCHARGE//Death.
 
-Used by: supports [CDSL-L006](../findings/CDSL-L006.md) (HOSPITAL_DISCHARGE code carries the destination (including Death); with 0.3.0+ a death is two events); [CDSL](../datasets/CDSL.md) provides [Death event](../capabilities/death.md)
+Used by: supports [CDSL-L006](../findings/CDSL-L006.md) (HOSPITAL_DISCHARGE code carries the destination (including Death); with 0.3.0+ a death is two events); supports [MEDS-DEV-L002](../findings/MEDS-DEV-L002.md) ('death' defaults to MEDS_DEATH, but datasets may override it and its meaning differs by dataset); [CDSL](../datasets/CDSL.md) provides [Death event](../capabilities/death.md)
 
 ### EV-1192 · CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml { #EV-1192 }
 

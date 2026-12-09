@@ -41,7 +41,7 @@ Limits these capabilities for defining tasks on this dataset:
 - Related: [MIMIC-III-T002](MIMIC-III-T002.md) ([MIMIC-III](../datasets/MIMIC-III.md)) The admission year is not available; the charting system is the only public proxy for calendar period
 - Related: [MIMIC-III-L013](MIMIC-III-L013.md) ([MIMIC-III](../datasets/MIMIC-III.md)) A user reports re-identifying MIMIC-III admissions inside MIMIC-IV from diagnoses and preserved clock times
 
-Other datasets with findings under [`time:date-shifted`](../problems/time/date-shifted.md) (13):
+Other datasets with findings under [`time:date-shifted`](../problems/time/date-shifted.md) (15):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-M013](MIMIC-IV-M013.md) The ETL does not emit anchor_year_group, so the real time period cannot be recovered from the MEDS data; [MIMIC-IV-T001](MIMIC-IV-T001.md) Dates are shifted per patient into 2100-2200; intervals are kept, calendar time and cross-patient alignment are lost; [MIMIC-IV-T002](MIMIC-IV-T002.md) anchor_year_group is a 3-year window tied to the patient's first encounter, not to each stay
 - [AmsterdamUMCdb](../datasets/AUMCdb.md): [AUMCdb-T002](AUMCdb-T002.md) The ETL invents timestamps: every patient's first admission is placed at 1 January 2003 or 2010, 00:00; [AUMCdb-T010](AUMCdb-T010.md) The first and last years are partial: 713 admissions in 2003 and 339 in 2016, against 1,400 to 2,500 in other years
@@ -53,11 +53,13 @@ Other datasets with findings under [`time:date-shifted`](../problems/time/date-s
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-L008](MC-MED-L008.md) Chronological split provided by the authors drops 13,007 visits; the ETL ignores both provided splits; [MC-MED-T001](MC-MED-T001.md) All dates are shifted per patient into 2150-2350; only the quarter of the first visit is preserved
 - [CDSL](../datasets/CDSL.md): [CDSL-T001](CDSL-T001.md) Dates are shifted per patient_id into the far future; time of day and weekday are kept
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-T001](ALOTT-T001.md) Dates are shifted by a random -180..+180 days per patient; the time of day is kept
+- [PIC](../datasets/PICdb.md): [PICdb-T001](PICdb-T001.md) Dates are shifted 50 to 100 years into the future per patient; time of day, weekday and season are kept
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-L002](EHRSHOT-L002.md) Every patient's dates are shifted by one random offset into 2100-2200; real calendar time is not recoverable
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L006](INSPECT-L006.md) Dates are shifted per patient (2100-2200 style); image, report and EHR are linked only through mapping files
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-L005](MedAlign-L005.md) Dates are jittered per patient; intervals are preserved
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-T002](K-MIMIC-T002.md) Dates are shifted into the far future; pandas nanosecond timestamps overflow
 - *This dataset*: [MIMIC-III-T002](MIMIC-III-T002.md)
 
 ## Record
 
-Node `finding:MIMIC-III-T001` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/MIMIC-III-T001/`. Source of truth: `data/findings/MIMIC-III.yaml`. JSON: [`api/datasets/MIMIC-III.json`](../api/datasets/MIMIC-III.json).
+Node `finding:MIMIC-III-T001` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MIMIC-III-T001/`. Source of truth: `data/findings/MIMIC-III.yaml`. JSON: [`api/datasets/MIMIC-III.json`](../api/datasets/MIMIC-III.json).

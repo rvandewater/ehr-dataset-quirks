@@ -63,9 +63,23 @@ citations:
     Records. AAAI 2024. doi:10.1609/AAAI.V38I20.30205
   source: >-
     https://github.com/som-shahlab/medalign/blob/4a88e4744ea31b1fdea8b191fdc9e4dc05cf624e/README.md
-  bibtex: null
-- {key: medalign_redivis, role: dataset, required: false, text: 'Shah Lab. MedAlign. Redivis, 2025. doi:10.57761/5b7c-pm72',
-  source: 'https://api.datacite.org/dois/10.57761/5b7c-pm72', bibtex: null}
+  bibtex: |
+    @article{fleming2024medalign, title={MedAlign: A Clinician-Generated Dataset for Instruction Following with Electronic Medical Records}, volume={38}, ISSN={2159-5399}, url={http://dx.doi.org/10.1609/AAAI.V38I20.30205}, DOI={10.1609/aaai.v38i20.30205}, number={20}, journal={Proceedings of the AAAI Conference on Artificial Intelligence}, publisher={Association for the Advancement of Artificial Intelligence (AAAI)}, author={Fleming, Scott L. and Lozano, Alejandro and Haberkorn, William J. and Jindal, Jenelle A. and Reis, Eduardo and Thapa, Rahul and Blankemeier, Louis and Genkins, Julian Z. and Steinberg, Ethan and Nayak, Ashwin and Patel, Birju and Chiang, Chia-Chun and Callahan, Alison and Huo, Zepeng and Gatidis, Sergios and Adams, Scott and Fayanju, Oluseyi and Shah, Shreya J. and Savage, Thomas and Goh, Ethan and Chaudhari, Akshay S. and Aghaeepour, Nima and Sharp, Christopher and Pfeffer, Michael A. and Liang, Percy and Chen, Jonathan H. and Morse, Keith E. and Brunskill, Emma P. and Fries, Jason A. and Shah, Nigam H.}, year={2024}, month=Mar, pages={22021–22030} }
+- key: medalign_redivis
+  role: dataset
+  required: false
+  text: Shah Lab. MedAlign. Redivis, 2025. doi:10.57761/5b7c-pm72
+  source: https://api.datacite.org/dois/10.57761/5b7c-pm72
+  bibtex: |
+    @misc{medalign_redivis,
+      doi = {10.57761/5B7C-PM72},
+      url = {https://stanford.redivis.com/datasets/48nr-frxd97exb?v=1.3},
+      author = {{Shah Lab}},
+      keywords = {healthcare, medical, large language models, ehr, instruction following, file},
+      title = {MedAlign},
+      publisher = {Redivis},
+      year = {2025}
+    }
 issue_log:
 - date: '2023-10-23'
   repo: som-shahlab/medalign

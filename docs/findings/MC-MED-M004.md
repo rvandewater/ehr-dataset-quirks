@@ -38,7 +38,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`missing:concept-absent`](../problems/missing/concept-absent.md) (13):
+Other datasets with findings under [`missing:concept-absent`](../problems/missing/concept-absent.md) (17):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-M011](MIMIC-IV-M011.md) ICU procedure documentation is optional, so absence of a procedure event is not evidence that it was not done
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-M005](MIMIC-III-M005.md) CareVue inputs have a single charttime, asynchronous amounts and rates, and many rows with neither; [MIMIC-III-S002](MIMIC-III-S002.md) MAP is defined from four CareVue chart items mixing invasive and cuff pressures; there is no SpO2 predicate; [MIMIC-III-M012](MIMIC-III-M012.md) Transfers name a care unit only for ICUs; ward stays and discharges become TRANSFER_TO//...//UNK
@@ -51,11 +51,15 @@ Other datasets with findings under [`missing:concept-absent`](../problems/missin
 - [MOVER](../datasets/MOVER.md): [MOVER-M003](MOVER-M003.md) ICU care is recorded only as a yes/no flag per surgery, with no ICU times or ICU-stay identifier; [MOVER-M006](MOVER-M006.md) About a tenth of surgeries have no operating-room entry time, so they have no OR_IN / OR_OUT events; [MOVER-M008](MOVER-M008.md) Absence of a complication record is not 'no complication': about 6% of stays have no record and count as negatives; [MOVER-I004](MOVER-I004.md) In SIS an id is a surgery, not a patient; SIS has no outcomes and a ventilator table cut at the spreadsheet row limit
 - [CDSL](../datasets/CDSL.md): [CDSL-M004](CDSL-M004.md) No mean arterial pressure, respiratory rate, GCS, weight or height; SpO2 has an unextracted Spanish free-text observation; [CDSL-M005](CDSL-M005.md) Mechanical ventilation is a yes/no flag for the stay: no start, stop or mode
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-L001](ALOTT-L001.md) No death information at all: no death date, no MEDS_DEATH, and no discharge destination that marks a death; [ALOTT-M002](ALOTT-M002.md) The EMR flowsheet has no blood pressure, heart rate or SpO2: only 13 numeric flowsheet items; [ALOTT-T002](ALOTT-T002.md) No age and no birth date anywhere: no MEDS_BIRTH, and age filters cannot be applied; [ALOTT-M006](ALOTT-M006.md) No coded procedures, DRG, notes or microbiology table; orders are the only procedure signal; and 1 more
+- [PIC](../datasets/PICdb.md): [PICdb-M003](PICdb-M003.md) No mean arterial pressure in ICU chart data; MAP exists only intra-operatively; [PICdb-T008](PICdb-T008.md) INPUTEVENTS holds one calculated fluid-intake total per morning, with no item identifier; [PICdb-T005](PICdb-T005.md) ED registration and departure times equal admission and discharge times in every row
+- [Zigong](../datasets/Zigong.md): [Zigong-M001](Zigong-M001.md) No usable mean arterial pressure, FiO2 or pressure-support values: the columns hold only unit strings; [Zigong-T003](Zigong-T003.md) No ICU admission time exists; only ICU discharge is recorded; [Zigong-T008](Zigong-T008.md) Drug events are order times, not administrations
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-C008](EHRSHOT-C008.md) Three lab codes used on the MEDS release are absent from the OMOP build
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-M002](INSPECT-M002.md) Pulmonary-hypertension labels: source codes were not released, so the public code reads labels from the cohort file
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-M002](Synthetic-SNUH-M002.md) No visit_detail rows and no care sites, so ICU stays cannot be identified; [Synthetic-SNUH-Q002](Synthetic-SNUH-Q002.md) Rare codes and rare patient profiles are removed by design
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-C001](K-MIMIC-C001.md) Diagnoses are KCD-8 with only 17 distinct codes; the rest are pooled as Others; [K-MIMIC-T003](K-MIMIC-T003.md) Birth is known by year only, and 79 subjects have no birth event; [K-MIMIC-M001](K-MIMIC-M001.md) Several columns are empty in the release: admission location, language, ethnicity, input rate
 - *This dataset*: [MC-MED-M003](MC-MED-M003.md), [MC-MED-E004](MC-MED-E004.md)
 
-Other datasets with findings under [`missing:modality`](../problems/missing/modality.md) (15):
+Other datasets with findings under [`missing:modality`](../problems/missing/modality.md) (18):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-M001](MIMIC-IV-M001.md) Bedside vital signs and other charted data exist only for ICU stays; ward patients have labs and medications but no vitals; [MIMIC-IV-M004](MIMIC-IV-M004.md) MIMIC-IV-ED is a separate project covering 2011-2019 only, and the released ETL does not map it; [MIMIC-IV-M005](MIMIC-IV-M005.md) Clinical notes are a separate project (MIMIC-IV-Note 2.2) and are not in the MEDS output; [MIMIC-IV-M006](MIMIC-IV-M006.md) Microbiology is in the source but the ETL does not extract it
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-I004](MIMIC-III-I004.md) The open demo is 100 patients who all eventually die, without notes; it is unsuitable for estimating outcome rates; [MIMIC-III-M002](MIMIC-III-M002.md) The ETL does not read notes, microbiology, charted dates, callout, caregivers or the CPT dictionary; [MIMIC-III-M015](MIMIC-III-M015.md) Clinical notes exist in MIMIC-III but not in the demo or the MEDS build; note times are often date-only
@@ -68,12 +72,15 @@ Other datasets with findings under [`missing:modality`](../problems/missing/moda
 - [MOVER](../datasets/MOVER.md): [MOVER-M004](MOVER-M004.md) Waveforms are not converted and are undocumented; the host warns of wrong gains in some of them
 - [CDSL](../datasets/CDSL.md): [CDSL-C006](CDSL-C006.md) Imaging metadata: one IMAGING event per image file, so a CT study yields hundreds of identical events
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-M001](ALOTT-M001.md) Telemetry (alarms, 2-second measurements, waveforms) is the bulk of ALOTT and is not in the MEDS build; [ALOTT-M006](ALOTT-M006.md) No coded procedures, DRG, notes or microbiology table; orders are the only procedure signal
+- [PIC](../datasets/PICdb.md): [PICdb-T006](PICdb-T006.md) ICU vital signs are intermittent nurse-charted values; frequent monitoring exists only during surgery; [PICdb-M004](PICdb-M004.md) No clinical notes, report contents, waveforms, procedure codes, DRG or transfer history
+- [Zigong](../datasets/Zigong.md): [Zigong-M003](Zigong-M003.md) Seven tables only: no procedures, microbiology, waveforms or administration records
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M001](EHRSHOT-M001.md) No clinical text and no images; the 14 chest X-ray labels cannot be recomputed
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L003](INSPECT-L003.md) PE labels come from an NLP model on report impressions; the paper shifts PE prediction 24 h before the CT to avoid feature leakage; [INSPECT-M001](INSPECT-M001.md) The note table has 9.7 million rows and no text; only report impressions are released, with the images
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-M004](MedAlign-M004.md) Unlike EHRSHOT and INSPECT, MedAlign includes note text
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-M001](Synthetic-SNUH-M001.md) No vital signs, notes, allergies, immunisations, imaging or pathology; several OMOP tables are empty
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-M002](OMOP-M002.md) Note text is not emitted by OMOP_MEDS; meds_etl writes it as text_value
 - *This dataset*: [MC-MED-M001](MC-MED-M001.md)
 
 ## Record
 
-Node `finding:MC-MED-M004` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/MC-MED-M004/`. Source of truth: `data/findings/MC-MED.yaml`. JSON: [`api/datasets/MC-MED.json`](../api/datasets/MC-MED.json).
+Node `finding:MC-MED-M004` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MC-MED-M004/`. Source of truth: `data/findings/MC-MED.yaml`. JSON: [`api/datasets/MC-MED.json`](../api/datasets/MC-MED.json).

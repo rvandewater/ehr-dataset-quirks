@@ -1,0 +1,223 @@
+# Dataset profile. Schema: schema/dataset.schema.json. See AGENTS.md.
+id: Synthetic-SNUH
+name: >-
+  Synthetic-SNUH v4 (synthetic OMOP CDM 5.4 and KR Core FHIR records, Seoul National University Hospital)
+proposed_tags:
+- tag: quality:synthetic-fidelity
+  definition: >-
+    Limits of synthetic data: what the generator does not preserve (joint structure, timing, rare codes, prevalence)
+    and why results are not clinically meaningful.
+summary: >-
+  An open synthetic dataset of 10,000 virtual patients modelled on Seoul National University Hospital (2021-2025),
+  published on KHDP as OMOP CDM 5.4 and FHIR. Records were sampled from suppressed aggregate statistics and clinical
+  rules, so rare codes are absent and prevalence, dosing and temporal structure cannot be trusted. Every event has
+  a date but no time: in MEDS, visits start at 00:00 and everything else sits at 23:59:59, so deaths tie with discharges.
+  There are no vitals, notes, ICU stays, units or vocabulary relationships, and only 48 deaths. MEDS-DEV lists it
+  for 36 tasks, many with 10-50 positives.
+identity:
+  host: KHDP (Korean Health Data Platform)
+  landing_page: https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0
+  access: 'Open: anyone can access the files under the licence terms (no credentialing)'
+  licence: CC-BY-NC-4.0 (vocabulary concepts subject to their own licences)
+  latest_version: 4.0.0
+  latest_version_date: '2026-10-23'
+  version_verified_from: https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0
+  doi: 10.23421/2026.03183
+  population: 10,000 virtual (synthetic) patients; no real patient record.
+  sites: Modelled on Seoul National University Hospital, Republic of Korea.
+  years: 2021-2025 (synthetic)
+  sizes: >-
+    person 10,000; visit_occurrence 55,934; condition_occurrence 81,253; drug_exposure 428,321; measurement 1,170,252;
+    procedure_occurrence 73,044; observation 4,216; death 48; concept 5,192.
+  sizes_source: https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0
+version_history:
+- version: 4.0.0
+  date: '2026-10-23'
+  changes: >-
+    Version shown on the KHDP page (titled v4). Earlier versions and their changes are not listed on the page that
+    was read.
+  source: https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0
+structure_time: >-
+  Fully synthetic OMOP CDM 5.4: no de-identification or date shifting is involved, dates are generated within 2021-2025.
+  **All *_datetime columns are empty; only dates exist.** One observation period per person. Visits are inpatient,
+  emergency or outpatient; there are no visit_detail rows or care sites. Birth is given as year, month and day.
+coding_systems: >-
+  Standard OMOP concepts: conditions and procedures in SNOMED CT (conditions derived one-to-one from KCD-7 source
+  codes via the public KCD7 mapping), measurements in LOINC, visits in the OMOP Visit vocabulary. No units (unit_concept_id
+  empty). The concept table holds only the 5,192 concepts used and there is no concept_relationship table. FHIR
+  resources declare KR Core 1.0.2 profiles.
+etl:
+  repo: https://github.com/rvandewater/OMOP_MEDS
+  version_read: v0.7.0
+  commit_read: 5115be6cbe7d6af61c122529679ba5a5bc7f6522
+  release_date: '2026-12-03'
+  builds_on: MEDS-Extract (spec=OMOP)
+  tables_mapped: [person, death, visit_occurrence, condition_occurrence, drug_exposure, measurement, procedure_occurrence,
+    observation, observation_period]
+  tables_not_mapped: ['care_site, device_exposure, location, note, provider, specimen (0 rows in the export)', FHIR
+      files (not used)]
+  notes: >-
+    Generic OMOP route (see the OMOP entry for the ETL itself); only the time-handling documentation and PR #43
+    were read for this dataset. Built with omop_version=5.4 from the Parquet tables. Date-only rows: visit starts
+    00:00, all other events 23:59:59; identical same-day rows kept once; no parent codes. Commit 5115be6 (main)
+    is two commits ahead of tag v0.7.0 (900b708). The tables_mapped list is inferred from the non-empty OMOP tables
+    and the code families MEDS-DEV describes.
+  other_routes: []
+meds_dev:
+  entry: Synthetic-SNUH
+  commit_read: ec074667122d11295a34cf8743fd713b45f00a81
+  etl_version_pinned: OMOP_MEDS==0.7.0 (requirements.txt)
+  tasks_listed: [abnormal_lab/blood_chemistry/hyperkalemia/next_result_mild_or_worse, abnormal_lab/blood_chemistry/hypoglycemia/next_result_mild_or_worse,
+    abnormal_lab/blood_chemistry/hypoglycemia/next_result_moderate_or_worse, abnormal_lab/blood_chemistry/hypoglycemia/next_result_severe,
+    abnormal_lab/blood_chemistry/hyponatremia/next_result_mild_or_worse, abnormal_lab/blood_chemistry/hyponatremia/next_result_moderate_or_worse,
+    abnormal_lab/blood_chemistry/hyponatremia/next_result_severe, abnormal_lab/cbc/anemia/next_result_mild_or_worse,
+    abnormal_lab/cbc/anemia/next_result_moderate_or_worse, abnormal_lab/cbc/thrombocytopenia/next_result_mild_or_worse,
+    abnormal_lab/cbc/thrombocytopenia/next_result_moderate_or_worse, abnormal_lab/cbc/thrombocytopenia/next_result_severe,
+    length_of_stay/hospital/discharge_within_7d_after_48h, length_of_stay/hospital/shorter_than_48h_after_24h, length_of_stay/hospital/shorter_than_7d_after_24h,
+    new_diagnosis/after_discharge/hyperlipidemia_1y, new_diagnosis/after_discharge_30d_blackout/asthma_1095d, new_diagnosis/after_discharge_30d_blackout/benign_prostatic_hyperplasia_1095d,
+    new_diagnosis/after_discharge_30d_blackout/breast_cancer_1825d, new_diagnosis/after_discharge_30d_blackout/chronic_ischemic_heart_disease_1825d,
+    new_diagnosis/after_discharge_30d_blackout/chronic_kidney_disease_1095d, new_diagnosis/after_discharge_30d_blackout/chronic_obstructive_pulmonary_disease_1825d,
+    new_diagnosis/after_discharge_30d_blackout/cirrhosis_1825d, new_diagnosis/after_discharge_30d_blackout/colorectal_cancer_1825d,
+    new_diagnosis/after_discharge_30d_blackout/dyslipidemia_1095d, new_diagnosis/after_discharge_30d_blackout/epilepsy_365d,
+    new_diagnosis/after_discharge_30d_blackout/glaucoma_1825d, new_diagnosis/after_discharge_30d_blackout/hypertension_1095d,
+    new_diagnosis/after_discharge_30d_blackout/hypothyroidism_1095d, new_diagnosis/after_discharge_30d_blackout/liver_cancer_1825d,
+    new_diagnosis/after_discharge_30d_blackout/lung_cancer_2190d, new_diagnosis/after_discharge_30d_blackout/macular_degeneration_1825d,
+    new_diagnosis/after_discharge_30d_blackout/non_alcoholic_fatty_liver_disease_1095d, new_diagnosis/after_discharge_30d_blackout/osteoarthritis_1825d,
+    new_diagnosis/after_discharge_30d_blackout/osteoporosis_1825d, new_diagnosis/after_discharge_30d_blackout/type_2_diabetes_1095d]
+  tasks_notes: >-
+    Listed when definable, at least 10 positive and 10 negative samples in the ACES 0.8.2 extraction, and the label
+    does not depend on ordering a death against a same-day discharge. predicates.yaml defines visit, ED, CTPA, lab
+    (one LOINC code per analyte, units inferred from medians) and about 108 SNOMED diagnosis predicates built from
+    KCD-7; ICU and MAP are deliberately undefined.
+citations:
+- key: lee2026syntheticsnuh
+  role: dataset
+  required: true
+  text: >-
+    Lee, Hyung-Chul. Synthetic-SNUH v4: synthetic OMOP CDM and KR Core FHIR records for 10,000 virtual patients
+    (version 4.0.0). KHDP, 2026. https://doi.org/10.23421/2026.03183
+  source: https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0
+  bibtex: |
+    @misc{lee2026syntheticsnuh,
+      author = {Lee, Hyung-Chul},
+      title = {{Synthetic-SNUH v4: synthetic OMOP CDM and KR Core FHIR records for 10,000 virtual patients}},
+      howpublished = {KHDP},
+      year = {2026},
+      note = {Version 4.0.0},
+      doi = {10.23421/2026.03183},
+      url = {https://doi.org/10.23421/2026.03183}
+    }
+- key: omop_meds_etl
+  role: etl
+  required: false
+  text: >-
+    van de Water, R. P. and McDermott, M. OMOP_MEDS ETL. https://github.com/rvandewater/OMOP_MEDS (doi:10.5281/zenodo.19398854,
+    as given in MEDS-DEV refs.bib).
+  source: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/refs.bib
+  bibtex: |
+    @software{omop_meds_etl,
+      author = {van de Water, Robin Philippus and McDermott, Matthew},
+      title = {{OMOP\_MEDS ETL}},
+      url = {https://github.com/rvandewater/OMOP_MEDS},
+      doi = {10.5281/zenodo.19398854}
+    }
+issue_log:
+- date: '2026-12-04'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 415
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/415
+  title: 'Synthetic-SNUH: list tasks at a cut-off of 10 positives and negatives'
+  takeaway: 36 tasks listed; FoMoH tasks have at most 5 positives; death/discharge ordering rule kept.
+  findings: [Synthetic-SNUH-S001, Synthetic-SNUH-S002, Synthetic-SNUH-L001]
+- date: '2026-11-24'
+  repo: rvandewater/OMOP_MEDS
+  number: 43
+  kind: pr
+  state: merged
+  url: https://github.com/rvandewater/OMOP_MEDS/pull/43
+  title: >-
+    Time events without a datetime at the end of their date; allow exports without concept_relationship
+  takeaway: Date-only exports previously lost every event; now timed at 23:59:59.
+  findings: [Synthetic-SNUH-E001, Synthetic-SNUH-T001, Synthetic-SNUH-M004]
+- date: '2026-11-13'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 373
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/373
+  title: Add the Synthetic-SNUH dataset and its predicates
+  takeaway: Predicate construction (LOINC, SNOMED from KCD-7), undefined ICU/MAP, task counts.
+  findings: [Synthetic-SNUH-C001, Synthetic-SNUH-M002]
+not_affected:
+- tag: time:date-shifted
+  statement: 'No date shifting: the records are synthetic and carry generated dates in 2021-2025.'
+  supported_by: [EV-1585]
+- tag: leakage:split
+  statement: >-
+    No real patients, hence no overlap with other datasets; the release holds no real patient record.
+  supported_by: [EV-1585]
+- tag: time:age-capped
+  statement: No age capping is described; birth is given as synthetic year, month and day.
+  supported_by: [EV-1631]
+gaps:
+- what: >-
+    Version history before 4.0.0 (v1-v3) and their release notes are not shown on the fetched KHDP page; the DOI
+    resolver page rendered only site chrome.
+  tried: [curl of the KHDP version page, curl of the DOI URL]
+- what: >-
+    No descriptor paper for Synthetic-SNUH was found on the landing page; the generation method is known only from
+    the page text.
+  tried: [KHDP landing page]
+- what: >-
+    The raw OMOP tables were not inspected (policy), so whether discharged_to, type concepts, drug doses or condition
+    dates behave as described is taken from MEDS-DEV documentation only; tables_mapped is inferred.
+  tried: [MEDS-DEV README/predicates, OMOP_MEDS docs]
+- what: >-
+    Whether the generator prevents events after death, or keeps events inside the observation period, is not documented.
+  tried: [KHDP landing page, MEDS-DEV README]
+- what: >-
+    OMOP_MEDS repo issues/PRs were searched for this dataset by keyword only (search returned nothing); the full
+    issue list is covered by the OMOP entry.
+  tried: [gh search issues]
+sources_read:
+- url: https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0
+  type: landing-page
+  note: >-
+    KHDP: Synthetic-SNUH v4: synthetic OMOP CDM and KR Core FHIR records for 10,000 virtual patients (version 4.0.0)
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/dataset.yaml
+  type: code
+  note: MEDS-DEV datasets/Synthetic-SNUH/dataset.yaml
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md
+  type: docs
+  note: MEDS-DEV datasets/Synthetic-SNUH/README.md
+- url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md
+  type: docs
+  note: OMOP_MEDS docs/reference/time-handling.md
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/415', type: pr, note: 'MEDS-DEV PR #415: Synthetic-SNUH:
+    list tasks at a cut-off of 10 positives and negatives'}
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml
+  type: code
+  note: MEDS-DEV datasets/Synthetic-SNUH/predicates.yaml
+- url: https://github.com/rvandewater/OMOP_MEDS/pull/43
+  type: pr
+  note: >-
+    OMOP_MEDS PR #43: Time events without a datetime at the end of their date; allow exports without concept_relationship
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/373', type: pr, note: 'MEDS-DEV PR #373: Add
+    the Synthetic-SNUH dataset and its predicates'}
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/requirements.txt
+  type: code
+  note: MEDS-DEV datasets/Synthetic-SNUH/requirements.txt
+- {url: 'https://github.com/rvandewater/OMOP_MEDS/releases', type: release-notes, note: OMOP_MEDS releases (v0.7.0
+    published 2026-12-03)}
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks
+  type: code
+  note: MEDS-DEV src/MEDS_DEV/tasks (supported_datasets lists of all task files)

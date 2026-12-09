@@ -27,7 +27,7 @@ Redivis lists redaction of HIV results and of provider names. Absence of an HIV 
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`missing:censored-values`](../problems/missing/censored-values.md) (11):
+Other datasets with findings under [`missing:censored-values`](../problems/missing/censored-values.md) (14):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-C008](MIMIC-IV-C008.md) omr holds only blood pressure, weight, height, BMI and eGFR, with unit-less variants and string values
 - [AmsterdamUMCdb](../datasets/AUMCdb.md): [AUMCdb-M010](AUMCdb-M010.md) The ETL drops numericitems.tag, so base excess loses its minus sign and censored lab values ('&lt;') become plain numbers; [AUMCdb-T003](AUMCdb-T003.md) Age is only a band (18-39, 40-49, ..., 80+); the ETL imputes MEDS_BIRTH from the band, giving 12 distinct birth instants; [AUMCdb-T004](AUMCdb-T004.md) Weight and height are bands with a source flag; the ETL writes them as categorical codes without a numeric value; [AUMCdb-C010](AUMCdb-C010.md) Vasopressor and other weight-based dose rates need the banded weight; doses are mostly not weight-based; and 2 more
@@ -37,10 +37,13 @@ Other datasets with findings under [`missing:censored-values`](../problems/missi
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-M004](INSPIRE-M004.md) All measured values are replaced by 5%-interval percentile values and clipped at the 2.5th and 97.5th percentiles; [INSPIRE-C002](INSPIRE-C002.md) Three-character diagnosis codes cannot express sub-category phenotypes used by cross-dataset tasks; [INSPIRE-M007](INSPIRE-M007.md) Medications have no dose, rate or amount; ward fluids, chemotherapy and rarely used drugs are excluded; [INSPIRE-S004](INSPIRE-S004.md) Lab thresholds are applied to percentile-quantised values with units assumed equivalent to MIMIC-IV's; and 2 more
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-M005](MC-MED-M005.md) Lab results: numeric value parsed where possible, raw result kept as text; patient-specific free-text results were removed
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-M004](ALOTT-M004.md) Result values are free text: numeric where it parses, with Epic's 9999999 sentinel for non-numeric results
+- [PIC](../datasets/PICdb.md): [PICdb-C005](PICdb-C005.md) Susceptibility results put the S/I/R interpretation in the code and the comparator in a side column
+- [Zigong](../datasets/Zigong.md): [Zigong-M006](Zigong-M006.md) Lab placeholder values and non-numeric results: numeric_value is null, raw text kept
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M002](EHRSHOT-M002.md) Free-text values are removed; only the 100 most frequent categorical strings are kept
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-M002](MedAlign-M002.md) Patients aged 90 or older are removed; HIV results and provider identifiers are redacted
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C004](OMOP-C004.md) Censored results are in value_operator, not in the number
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C006](MEDS-DEV-C006.md) Value thresholds compare the float32 numeric_value; rows without a numeric value can never be abnormal
 
 ## Record
 
-Node `finding:INSPECT-M004` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/INSPECT-M004/`. Source of truth: `data/findings/INSPECT.yaml`. JSON: [`api/datasets/INSPECT.json`](../api/datasets/INSPECT.json).
+Node `finding:INSPECT-M004` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/INSPECT-M004/`. Source of truth: `data/findings/INSPECT.yaml`. JSON: [`api/datasets/INSPECT.json`](../api/datasets/INSPECT.json).

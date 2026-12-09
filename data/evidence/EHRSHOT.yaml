@@ -208,6 +208,8 @@ evidence:
   accessed: '2026-12-09'
   summary: >-
     Why the CheXpert task cannot be an ACES task. Proposal. Why the INSPECT tasks are only approximate in ACES.
+    Open. 'The paper's censoring (unknown outcome when follow-up is shorter than the horizon) can't be expressed,
+    because ACES window constraints only combine with AND'.
 - {id: EV-0857, type: issue, url: 'https://github.com/som-shahlab/ehrshot-benchmark/issues/26', title: 'ehrshot-benchmark
     #26 (patients without labels)', source: som-shahlab/ehrshot-benchmark, source_date: '2025-05-01', accessed: '2026-12-09',
   summary: Maintainer reply on the 437 unlabelled patients.}

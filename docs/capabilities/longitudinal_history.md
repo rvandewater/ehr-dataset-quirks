@@ -132,6 +132,26 @@ Limited by: [ALOTT-T010](../findings/ALOTT-T010.md) Records are short: the media
 
 Evidence: [EV-1246](../evidence/ALOTT.md#EV-1246) ([rvandewater/ALOTT_MEDS@52bab1c: tests/regression/full_summary_stats.json](https://github.com/rvandewater/ALOTT_MEDS/blob/52bab1c9bdf137d9a478bd0dca07cc9cc4046ed2/tests/regression/full_summary_stats.json)), [EV-0387](../evidence/eICU.md#EV-0387) ([Medical-Event-Data-Standard/MEDS-DEV#419](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419))
 
+### PIC { #PICdb }
+
+<span class="sev sev-high">not possible</span> · *inferred*
+
+Data cover the entire hospital stay of ICU-containing admissions (not only the ICU period) but no outpatient or non-ICU admissions; history before the index stay exists only for the few patients with earlier ICU admissions.
+
+Limited by: [PICdb-L007](../findings/PICdb-L007.md) PIC contains only hospital admissions with an ICU stay, and the admitting department is often the ICU itself
+
+Evidence: [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/))
+
+### Zigong { #Zigong }
+
+<span class="sev sev-high">not possible</span>
+
+No data before the index admission apart from labs and nursing rows up to about 24 h before it; no outpatient history. After discharge only follow-up status, SF-36 answers and deaths.
+
+Limited by: [Zigong-T002](../findings/Zigong-T002.md) One hospital admission per patient: subject and stay coincide, no readmissions or history; [Zigong-T007](../findings/Zigong-T007.md) Events before admission are kept down to about 24 h; later-than-discharge labs and nursing rows are dropped
+
+Evidence: [EV-1451](../evidence/Zigong.md#EV-1451) ([rvandewater/Zigong_MEDS@a7608bc: src/Zigong_MEDS/event_configs.yaml#L204-L206](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L204-L206))
+
 ### EHRSHOT { #EHRSHOT }
 
 <span class="sev sev-ok">supported</span>
@@ -158,6 +178,26 @@ Limited by: [MedAlign-M005](../findings/MedAlign-M005.md) Long records: the medi
 
 Evidence: [EV-0908](../evidence/MedAlign.md#EV-0908) ([arxiv.org/abs/2308.14089v2](https://arxiv.org/abs/2308.14089v2))
 
+### Synthetic-SNUH { #Synthetic-SNUH }
+
+<span class="sev sev-medium">caveat</span> · pattern `Visit//OP//start` · *inferred*
+
+Outpatient, emergency and inpatient visits over 2021-2025 with one observation period per person; the history is sampled from aggregate statistics, so long-range dependencies are not trustworthy.
+
+Limited by: [Synthetic-SNUH-Q001](../findings/Synthetic-SNUH-Q001.md) Records are sampled from aggregate statistics and clinical rules, not derived from individual patients
+
+Evidence: [EV-1585](../evidence/Synthetic-SNUH.md#EV-1585) ([khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0))
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-high">not possible</span>
+
+A single stay sampled as 30 hourly frames; no prior history.
+
+Limited by: [K-MIMIC-T001](../findings/K-MIMIC-T001.md) One hospital admission and one ICU stay per subject; [K-MIMIC-Q001](../findings/K-MIMIC-Q001.md) The data are GAN-generated (EHR-safe) from SNUH ICU records as 30 hourly frames per admission
+
+Evidence: [EV-1632](../evidence/K-MIMIC.md#EV-1632) ([khdp.net/database/data-search-detail/SYN-ICU](https://khdp.net/database/data-search-detail/SYN-ICU)), [EV-1681](../evidence/K-MIMIC.md#EV-1681) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L195](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L195))
+
 ### OMOP route (generic) { #OMOP }
 
 <span class="sev sev-ok">supported</span>
@@ -168,7 +208,7 @@ Evidence: [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6
 
 ## No record
 
-Unknown for: [PIC](../datasets/PICdb.md), [Zigong](../datasets/Zigong.md), [Synthetic-SNUH](../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (202)
 

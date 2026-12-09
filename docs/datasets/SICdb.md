@@ -1242,6 +1242,12 @@ Cite the dataset as its host asks, the ETL that produced your MEDS build, and ME
       doi = {10.1038/s41597-024-03164-9},
     }
 
+    @article{pollardPhysioNet2026, title={PhysioNet as a global platform for biomedical research}, volume={1}, ISSN={3005-0693}, url={http://dx.doi.org/10.1038/s44360-026-00096-z}, DOI={10.1038/s44360-026-00096-z}, number={8}, journal={Nature Health}, publisher={Springer Science and Business Media LLC}, author={Pollard, Tom and Moody, Benjamin E. and Lehman, Li-wei H. and Gow, Brian J. and Fernandes, Chrystinne and Xie, Chen and Johnson, Alistair and Mark, Roger G. and Heldt, Thomas}, year={2026}, month=Mar, pages={792–795} }
+
+    @article{rodemundSICdbICM2023, title={The Salzburg Intensive Care database (SICdb): an openly available critical care dataset}, volume={49}, ISSN={1432-1238}, url={http://dx.doi.org/10.1007/s00134-023-07046-3}, DOI={10.1007/s00134-023-07046-3}, number={6}, journal={Intensive Care Medicine}, publisher={Springer Science and Business Media LLC}, author={Rodemund, Niklas and Wernly, Bernhard and Jung, Christian and Cozowicz, Crispiana and Koköfer, Andreas}, year={2023}, month=Apr, pages={700–702} }
+
+    @article{sadeghiSICdbMIMIC2024, title={Salzburg Intensive Care database (SICdb): a detailed exploration and comparative analysis with MIMIC-IV}, volume={14}, ISSN={2045-2322}, url={http://dx.doi.org/10.1038/s41598-024-61380-0}, DOI={10.1038/s41598-024-61380-0}, number={1}, journal={Scientific Reports}, publisher={Springer Science and Business Media LLC}, author={Sadeghi, Sina and Hempel, Lars and Rodemund, Niklas and Kirsten, Toralf}, year={2024}, month=May }
+
     @software{van_de_Water_SICdb_MEDS_ETL_2025,
       author = {van de Water, Robin Philippus},
       doi = {10.5281/zenodo.14893939},

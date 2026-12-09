@@ -33,7 +33,7 @@ To reach the k-anonymity and l-diversity targets, 265 admissions (1.13%) of 60 p
 
 - Related: [AUMCdb-L006](AUMCdb-L006.md) ([AmsterdamUMCdb](../datasets/AUMCdb.md)) The admission code contains 'location' (IC, MC, IC&MC, MC&IC), which describes the whole stay including a later transfer
 
-Other datasets with findings under [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) (9):
+Other datasets with findings under [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) (10):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L013](MIMIC-IV-L013.md) The ICD-9 to ICD-10 switch (October 2015) makes the code edition a proxy for calendar period
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-T003](MIMIC-III-T003.md) Patients older than 89 have their date of birth set 300 years before their first admission; [MIMIC-III-L013](MIMIC-III-L013.md) A user reports re-identifying MIMIC-III admissions inside MIMIC-IV from diagnoses and preserved clock times
@@ -41,12 +41,13 @@ Other datasets with findings under [`leakage:deid-artefact`](../problems/leakage
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-T002](INSPIRE-T002.md) The ETL anchors every patient's time zero at 2016-01-01, so all first admissions share one timestamp
 - [MOVER](../datasets/MOVER.md): [MOVER-T007](MOVER-T007.md) 3,839 line/drain removal times in 2057-2058 are a placeholder; the ETL nulls every time after the release date
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-T001](MC-MED-T001.md) All dates are shifted per patient into 2150-2350; only the quarter of the first visit is preserved; [MC-MED-T002](MC-MED-T002.md) Age is perturbed by -2..+2 years independently at every visit and clipped to 18-90; there is no birth date; [MC-MED-T007](MC-MED-T007.md) PMH entries without a date sit at the placeholder 2150-01-01 in ETL 0.3.0/0.4.0 (moved to first ED arrival on main)
+- [Zigong](../datasets/Zigong.md): [Zigong-T001](Zigong-T001.md) All times are hour offsets from hospital admission; the ETL puts every admission at 1970-01-01 00:00; [Zigong-T005](Zigong-T005.md) Ages above 89 are random numbers from 90 to 120; age is whole years and MEDS_BIRTH is a pseudo date
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-L002](EHRSHOT-L002.md) Every patient's dates are shifted by one random offset into 2100-2200; real calendar time is not recoverable; [EHRSHOT-I004](EHRSHOT-I004.md) Person IDs are the source database's IDs; the same patients may appear in INSPECT and MedAlign
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L006](INSPECT-L006.md) Dates are shifted per patient (2100-2200 style); image, report and EHR are linked only through mapping files
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-L004](MedAlign-L004.md) Same STARR-OMOP source as EHRSHOT and INSPECT and as Stanford-pretrained models; overlap is undocumented; [MedAlign-L005](MedAlign-L005.md) Dates are jittered per patient; intervals are preserved; [MedAlign-L006](MedAlign-L006.md) Note text is de-identified by hiding in plain sight: names and identifiers are replaced with realistic surrogates
 - *This dataset*: [AUMCdb-L007](AUMCdb-L007.md), [AUMCdb-T001](AUMCdb-T001.md)
 
-Other datasets with findings under [`missing:informative`](../problems/missing/informative.md) (13):
+Other datasets with findings under [`missing:informative`](../problems/missing/informative.md) (16):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-M001](MIMIC-IV-M001.md) Bedside vital signs and other charted data exist only for ICU stays; ward patients have labs and medications but no vitals; [MIMIC-IV-M009](MIMIC-IV-M009.md) eMAR (medication administration) exists only after the system's roll-out; sources disagree on when that was; [MIMIC-IV-M010](MIMIC-IV-M010.md) Reported: most 2020-2022 ICU stays have no inputevents, ingredientevents or procedureevents rows; [MIMIC-IV-M011](MIMIC-IV-M011.md) ICU procedure documentation is optional, so absence of a procedure event is not evidence that it was not done; and 1 more
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-M001](MIMIC-III-M001.md) Only hospital admissions that include an ICU stay are in MIMIC-III; [MIMIC-III-S009](MIMIC-III-S009.md) Readmission tasks on this dataset count only ICU-containing returns before 2008 and treat everything else as negative
@@ -58,12 +59,15 @@ Other datasets with findings under [`missing:informative`](../problems/missing/i
 - [MOVER](../datasets/MOVER.md): [MOVER-S002](MOVER-S002.md) Multi-year new-diagnosis tasks are listed although labels only mean 'recorded at a later surgical stay'; [MOVER-M008](MOVER-M008.md) Absence of a complication record is not 'no complication': about 6% of stays have no record and count as negatives; [MOVER-S003](MOVER-S003.md) The complication label covers every surgery of the stay and is only observable at discharge
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-L005](MC-MED-L005.md) PMH and home-medication entries dated at or just after a visit appear mostly for patients who later returned; [MC-MED-M002](MC-MED-M002.md) Data end at ED departure: no inpatient labs, vitals, orders or diagnoses for admitted patients; [MC-MED-M008](MC-MED-M008.md) Payor class records only Medicare and Medicaid: about 60% of visits are PAYOR//UNK
 - [CDSL](../datasets/CDSL.md): [CDSL-M002](CDSL-M002.md) Vital-sign zeros mean 'not measured': most VITAL values are 0
+- [PIC](../datasets/PICdb.md): [PICdb-M001](PICdb-M001.md) Table coverage varies widely by admission: outputs 11.7%, symptoms 6.7%, inputs 41.1%, prescriptions 51.5%; [PICdb-L009](PICdb-L009.md) EMR_SYMPTOMS are NLP extractions from notes including discharge summaries, timed at note recording time
+- [Zigong](../datasets/Zigong.md): [Zigong-L008](Zigong-L008.md) Follow-up events after discharge reveal vital status; SF-36 answers exist only for contacted survivors
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-T007](EHRSHOT-T007.md) The end of a patient's record is the last event; there is no observation-period event in the MEDS release
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L004](INSPECT-L004.md) Censored cases are dropped by INSPECT and counted as negatives by MEDS-DEV
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C006](OMOP-C006.md) Concept 0 means both 'home' and 'unknown' for admitted-from and discharged-to
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-M001](MEDS-DEV-M001.md) Record-end censoring is not modelled: a fixed-horizon window that runs past the end of the record gives a negative label; [MEDS-DEV-E006](MEDS-DEV-E006.md) The end of a subject's record is just its last event; MEDS has no end-of-observation marker; [MEDS-DEV-L006](MEDS-DEV-L006.md) Deaths at or before the prediction time were a shortcut in new-diagnosis and progression tasks until the 2026-11 audit; [MEDS-DEV-M003](MEDS-DEV-M003.md) A death inside the target window counts as 'no outcome' for readmission, diagnosis and progression tasks; and 1 more
 - *This dataset*: [AUMCdb-L010](AUMCdb-L010.md), [AUMCdb-T006](AUMCdb-T006.md)
 
-Other datasets with findings under [`missing:censored-values`](../problems/missing/censored-values.md) (11):
+Other datasets with findings under [`missing:censored-values`](../problems/missing/censored-values.md) (14):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-C008](MIMIC-IV-C008.md) omr holds only blood pressure, weight, height, BMI and eGFR, with unit-less variants and string values
 - [HiRID](../datasets/HiRID.md): [HiRID-M010](HiRID-M010.md) Observation status flags (invalidated, not measured, above or below a limit) are dropped by the ETL; [HiRID-M004](HiRID-M004.md) Weight and height are observation variables, binned to 5 and sometimes interchanged; [HiRID-T004](HiRID-T004.md) Age is given in 5-year bins with everyone above 89 set to 90
@@ -72,12 +76,15 @@ Other datasets with findings under [`missing:censored-values`](../problems/missi
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-M004](INSPIRE-M004.md) All measured values are replaced by 5%-interval percentile values and clipped at the 2.5th and 97.5th percentiles; [INSPIRE-C002](INSPIRE-C002.md) Three-character diagnosis codes cannot express sub-category phenotypes used by cross-dataset tasks; [INSPIRE-M007](INSPIRE-M007.md) Medications have no dose, rate or amount; ward fluids, chemotherapy and rarely used drugs are excluded; [INSPIRE-S004](INSPIRE-S004.md) Lab thresholds are applied to percentile-quantised values with units assumed equivalent to MIMIC-IV's; and 2 more
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-M005](MC-MED-M005.md) Lab results: numeric value parsed where possible, raw result kept as text; patient-specific free-text results were removed
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-M004](ALOTT-M004.md) Result values are free text: numeric where it parses, with Epic's 9999999 sentinel for non-numeric results
+- [PIC](../datasets/PICdb.md): [PICdb-C005](PICdb-C005.md) Susceptibility results put the S/I/R interpretation in the code and the comparator in a side column
+- [Zigong](../datasets/Zigong.md): [Zigong-M006](Zigong-M006.md) Lab placeholder values and non-numeric results: numeric_value is null, raw text kept
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M002](EHRSHOT-M002.md) Free-text values are removed; only the 100 most frequent categorical strings are kept
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-M004](INSPECT-M004.md) HIV results and provider names are redacted
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-M002](MedAlign-M002.md) Patients aged 90 or older are removed; HIV results and provider identifiers are redacted
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C004](OMOP-C004.md) Censored results are in value_operator, not in the number
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C006](MEDS-DEV-C006.md) Value thresholds compare the float32 numeric_value; rows without a numeric value can never be abnormal
 - *This dataset*: [AUMCdb-L007](AUMCdb-L007.md), [AUMCdb-M010](AUMCdb-M010.md), [AUMCdb-T003](AUMCdb-T003.md), [AUMCdb-T004](AUMCdb-T004.md), [AUMCdb-C010](AUMCdb-C010.md)
 
 ## Record
 
-Node `finding:AUMCdb-L012` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/AUMCdb-L012/`. Source of truth: `data/findings/AUMCdb.yaml`. JSON: [`api/datasets/AUMCdb.json`](../api/datasets/AUMCdb.json).
+Node `finding:AUMCdb-L012` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/AUMCdb-L012/`. Source of truth: `data/findings/AUMCdb.yaml`. JSON: [`api/datasets/AUMCdb.json`](../api/datasets/AUMCdb.json).

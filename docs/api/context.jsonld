@@ -5,7 +5,7 @@
   "prov": "http://www.w3.org/ns/prov#",
   "dcterms": "http://purl.org/dc/terms/",
   "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
-  "q": "https://example.org/ehr-dataset-quirks/graph/#",
+  "q": "https://rvandewater.github.io/ehr-dataset-quirks/graph/#",
   "name": "schema:name",
   "description": "schema:description",
   "notation": "skos:notation",

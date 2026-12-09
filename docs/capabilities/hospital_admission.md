@@ -158,13 +158,25 @@ MEDS-DEV `ALOTT` predicate: `regex ^HOSPITAL_ADMISSION//.*`
 
 ### PIC { #PICdb }
 
-No task-support record; status unknown.
+<span class="sev sev-medium">caveat</span> · pattern `^HOSPITAL_ADMISSION//.*`
+
+HOSPITAL_ADMISSION//&lt;admitting department> at ADMITTIME (shifted datetime). The department suffix can be an ICU (e.g. PICU, NICU, General ICU). INSURANCE//, ETHNICITY// and ADMISSION_DIAGNOSIS//ICD//10CN// share the timestamp. Most ICU_ADMISSION events are stamped shortly before it (open issue), and some newborns are admitted before MEDS_BIRTH. Same code in 0.2.0 and 0.3.0.
+
+Limited by: [PICdb-L006](../findings/PICdb-L006.md) Most ICU admissions are stamped before their hospital admission, which breaks ICU-transfer task logic; [PICdb-L002](../findings/PICdb-L002.md) The admitting diagnosis is emitted as a coded event at admission time and MEDS-DEV diagnosis predicates match it; [PICdb-T003](../findings/PICdb-T003.md) Some newborn admissions start up to a day before the recorded time of birth
+
+Evidence: [EV-1364](../evidence/PICdb.md#EV-1364) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L132-L141](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L132-L141)), [EV-1365](../evidence/PICdb.md#EV-1365) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/predicates.yaml#L8-L11](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/predicates.yaml#L8-L11))
 
 MEDS-DEV `PICdb` predicate: `regex ^HOSPITAL_ADMISSION//.*`
 
 ### Zigong { #Zigong }
 
-No task-support record; status unknown.
+<span class="sev sev-medium">caveat</span> · pattern `HOSPITAL_ADMISSION`
+
+One per subject, always at 1970-01-01 00:00 (pseudotime anchor). Shares its timestamp with AGE_AT_ADMISSION, SEX//, ADMISSION_DEPARTMENT//, INFECTION_SITE// and any time-zero labs or nursing rows. Labs and nursing rows up to 24 h earlier precede it; from ETL 0.7.0 MEDS_BIRTH precedes it by decades. Same code in 0.5.0-0.7.0.
+
+Limited by: [Zigong-T001](../findings/Zigong-T001.md) All times are hour offsets from hospital admission; the ETL puts every admission at 1970-01-01 00:00; [Zigong-T007](../findings/Zigong-T007.md) Events before admission are kept down to about 24 h; later-than-discharge labs and nursing rows are dropped; [Zigong-E001](../findings/Zigong-E001.md) ETL 0.7.0 adds a MEDS_BIRTH event decades before admission; MEDS-DEV pins 0.5.0, which has none
+
+Evidence: [EV-1446](../evidence/Zigong.md#EV-1446) ([rvandewater/Zigong_MEDS@a7608bc: src/Zigong_MEDS/event_configs.yaml#L72-L80](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L72-L80)), [EV-1447](../evidence/Zigong.md#EV-1447) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Zigong/predicates.yaml#L18-L21](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L18-L21))
 
 MEDS-DEV `Zigong` predicate: `HOSPITAL_ADMISSION`
 
@@ -208,9 +220,25 @@ Evidence: [EV-0907](../evidence/MedAlign.md#EV-0907) ([redivis.com/datasets/48nr
 
 ### Synthetic-SNUH { #Synthetic-SNUH }
 
-No task-support record; status unknown.
+<span class="sev sev-medium">caveat</span> · pattern `Visit//IP//start`
+
+Visit//IP//start at 00:00 of visit_start_date (no clock time). Emergency (Visit//ER) and outpatient (Visit//OP) visits are separate.
+
+Limited by: [Synthetic-SNUH-T001](../findings/Synthetic-SNUH-T001.md) The export has dates only: every *_datetime column is empty; [Synthetic-SNUH-C002](../findings/Synthetic-SNUH-C002.md) Codes are &lt;vocabulary>//&lt;concept code> with //start and //end suffixes; conditions have only //start
+
+Evidence: [EV-1614](../evidence/Synthetic-SNUH.md#EV-1614) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L6-L9](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L6-L9)), [EV-1615](../evidence/Synthetic-SNUH.md#EV-1615) ([rvandewater/OMOP_MEDS@5115be6: docs/reference/time-handling.md#L38](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md#L38))
 
 MEDS-DEV `Synthetic-SNUH` predicate: `Visit//IP//start`
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-ok">supported</span> · pattern `^HOSPITAL_ADMISSION//.*`
+
+HOSPITAL_ADMISSION//&lt;type>//&lt;location>; location is always UNK. One admission per subject.
+
+Limited by: [K-MIMIC-T001](../findings/K-MIMIC-T001.md) One hospital admission and one ICU stay per subject; [K-MIMIC-M001](../findings/K-MIMIC-M001.md) Several columns are empty in the release: admission location, language, ethnicity, input rate
+
+Evidence: [EV-1671](../evidence/K-MIMIC.md#EV-1671) ([rvandewater/K_MIMIC_MEDS@de3f383: src/K_MIMIC_MEDS/configs/event_configs.yaml#L98-L102](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L98-L102)), [EV-1644](../evidence/K-MIMIC.md#EV-1644) ([Medical-Event-Data-Standard/MEDS-DEV#372](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/372))
 
 ### OMOP route (generic) { #OMOP }
 
@@ -224,7 +252,7 @@ Evidence: [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6
 
 ## No record
 
-Unknown for: [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (32)
 

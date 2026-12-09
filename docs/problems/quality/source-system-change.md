@@ -26,9 +26,9 @@ field that separates the periods.
 
 | Affected | Checked, not affected | Not assessed |
 |---|---|---|
-| [MIMIC-IV](#MIMIC-IV), [MIMIC-III](#MIMIC-III), [eICU-CRD](#eICU), [AmsterdamUMCdb](#AUMCdb), [HiRID](#HiRID), [MOVER](#MOVER) | [MC-MED](../../datasets/MC-MED.md) | [SICdb](../../datasets/SICdb.md), [NWICU](../../datasets/NWICU.md), [INSPIRE](../../datasets/INSPIRE.md), [CDSL](../../datasets/CDSL.md), [ALOTT](../../datasets/ALOTT.md), [PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [EHRSHOT](../../datasets/EHRSHOT.md), [INSPECT](../../datasets/INSPECT.md), [MedAlign](../../datasets/MedAlign.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [OMOP route (generic)](../../datasets/OMOP.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md) |
+| [MIMIC-IV](#MIMIC-IV), [MIMIC-III](#MIMIC-III), [eICU-CRD](#eICU), [AmsterdamUMCdb](#AUMCdb), [HiRID](#HiRID), [MOVER](#MOVER), [PIC](#PICdb) | [MC-MED](../../datasets/MC-MED.md) | [SICdb](../../datasets/SICdb.md), [NWICU](../../datasets/NWICU.md), [INSPIRE](../../datasets/INSPIRE.md), [CDSL](../../datasets/CDSL.md), [ALOTT](../../datasets/ALOTT.md), [Zigong](../../datasets/Zigong.md), [EHRSHOT](../../datasets/EHRSHOT.md), [INSPECT](../../datasets/INSPECT.md), [MedAlign](../../datasets/MedAlign.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [OMOP route (generic)](../../datasets/OMOP.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md) |
 
-## Datasets affected (6)
+## Datasets affected (7)
 
 ### MIMIC-IV { #MIMIC-IV }
 
@@ -110,17 +110,27 @@ Evidence: [EV-0527](../../evidence/HiRID.md#EV-0527) [HiRID, a high time-resolut
 
 Evidence: [EV-1020](../../evidence/MOVER.md#EV-1020) [Samad et al. MOVER: a public-access operating room database. JAMIA Open 2023;6(4):ooad084 (PMC full text)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10582520/); [EV-1021](../../evidence/MOVER.md#EV-1021) [MOVER documentation page (Internet Archive capture of 2024-07-23)](https://web.archive.org/web/20240723214138/https://mover.ics.uci.edu/documentation.html); [EV-1022](../../evidence/MOVER.md#EV-1022) [MOVER_MEDS README, section What is not included](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L587-L597); [EV-1023](../../evidence/MOVER.md#EV-1023) [MOVER_MEDS PR #6 (open, on hold): Add MOVER_SIS: a separate MEDS dataset for MOVER's SIS EMR (2015-2017)](https://github.com/HowieRosier/MOVER_MEDS/pull/6); [EV-1015](../../evidence/MOVER.md#EV-1015) [MOVER home page, mover.ics.uci.edu (Internet Archive capture of 2026-12-02)](https://web.archive.org/web/20261202111341/https://mover.ics.uci.edu/index.html)
 
+### PIC { #PICdb }
+
+**[PICdb-M001](../../findings/PICdb-M001.md)** <span class="sev sev-high">high</span> *dataset, verified* · **Table coverage varies widely by admission: outputs 11.7%, symptoms 6.7%, inputs 41.1%, prescriptions 51.5%.** The paper reports the share of admissions with any data per table: CHARTEVENTS 79.7%, DIAGNOSES_ICD 99.4%, EMR_SYMPTOMS 6.7%, INPUTEVENTS 41.1%, LABEVENTS 93.9%, MICROBIOLOGYEVENTS 89.7%, OR_EXAM_REPORTS 91.9%, OUTPUTEVENTS 11.7%, PRESCRIPTIONS 51.5%, SURGERY_VITAL_SIGNS 47.7%. The gaps arise because information systems were introduced at different times, so absence of medication, output or chart data usually means 'system not yet live', not 'nothing given'. With shifted dates the period cannot be identified.
+
+Evidence: [EV-1312](../../evidence/PICdb.md#EV-1312) [Zeng et al. 2020, PIC, a paediatric-specific intensive care database, Scientific Data 7:14](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)
+
+**[PICdb-M002](../../findings/PICdb-M002.md)** <span class="sev sev-medium">medium</span> *dataset, verified* · **Nursing and EMR system vendors changed during the collection period.** The paper states that the vendors of the nursing systems and EMR systems changed during data collection, which complicated integration. Item usage and charting practice may therefore differ between early and late admissions, and the per-patient date shift hides which regime an admission belongs to.
+
+Evidence: [EV-1312](../../evidence/PICdb.md#EV-1312) [Zeng et al. 2020, PIC, a paediatric-specific intensive care database, Scientific Data 7:14](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)
+
 ## Checked and found not affected (1)
 
 | Dataset | Why | Evidence |
 |---|---|---|
 | [MC-MED](../../datasets/MC-MED.md) | Two years from one Epic installation; no source-system change is documented. | [EV-1053](../../evidence/MC-MED.md#EV-1053) ([nature.com/articles/s41597-025-05419-5](https://www.nature.com/articles/s41597-025-05419-5)) |
 
-## Not assessed (14)
+## Not assessed (13)
 
 No finding and no explicit all-clear is recorded for these datasets. This means unknown, not unaffected.
 
-[SICdb](../../datasets/SICdb.md), [NWICU](../../datasets/NWICU.md), [INSPIRE](../../datasets/INSPIRE.md), [CDSL](../../datasets/CDSL.md), [ALOTT](../../datasets/ALOTT.md), [PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [EHRSHOT](../../datasets/EHRSHOT.md), [INSPECT](../../datasets/INSPECT.md), [MedAlign](../../datasets/MedAlign.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [OMOP route (generic)](../../datasets/OMOP.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md)
+[SICdb](../../datasets/SICdb.md), [NWICU](../../datasets/NWICU.md), [INSPIRE](../../datasets/INSPIRE.md), [CDSL](../../datasets/CDSL.md), [ALOTT](../../datasets/ALOTT.md), [Zigong](../../datasets/Zigong.md), [EHRSHOT](../../datasets/EHRSHOT.md), [INSPECT](../../datasets/INSPECT.md), [MedAlign](../../datasets/MedAlign.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [OMOP route (generic)](../../datasets/OMOP.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md)
 
 ## Tasks and capabilities touched
 

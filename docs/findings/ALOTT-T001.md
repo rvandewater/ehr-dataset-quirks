@@ -36,7 +36,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`time:date-shifted`](../problems/time/date-shifted.md) (13):
+Other datasets with findings under [`time:date-shifted`](../problems/time/date-shifted.md) (15):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-M013](MIMIC-IV-M013.md) The ETL does not emit anchor_year_group, so the real time period cannot be recovered from the MEDS data; [MIMIC-IV-T001](MIMIC-IV-T001.md) Dates are shifted per patient into 2100-2200; intervals are kept, calendar time and cross-patient alignment are lost; [MIMIC-IV-T002](MIMIC-IV-T002.md) anchor_year_group is a 3-year window tied to the patient's first encounter, not to each stay
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-T001](MIMIC-III-T001.md) Dates are shifted per patient into 2100-2200; time of day, weekday and season are kept, the year and inter-patient order are lost; [MIMIC-III-T002](MIMIC-III-T002.md) The admission year is not available; the charting system is the only public proxy for calendar period
@@ -48,10 +48,12 @@ Other datasets with findings under [`time:date-shifted`](../problems/time/date-s
 - [MOVER](../datasets/MOVER.md): [MOVER-T001](MOVER-T001.md) All dates are shifted by a random number of days per patient; the size of the shift is not published
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-L008](MC-MED-L008.md) Chronological split provided by the authors drops 13,007 visits; the ETL ignores both provided splits; [MC-MED-T001](MC-MED-T001.md) All dates are shifted per patient into 2150-2350; only the quarter of the first visit is preserved
 - [CDSL](../datasets/CDSL.md): [CDSL-T001](CDSL-T001.md) Dates are shifted per patient_id into the far future; time of day and weekday are kept
+- [PIC](../datasets/PICdb.md): [PICdb-T001](PICdb-T001.md) Dates are shifted 50 to 100 years into the future per patient; time of day, weekday and season are kept
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-L002](EHRSHOT-L002.md) Every patient's dates are shifted by one random offset into 2100-2200; real calendar time is not recoverable
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L006](INSPECT-L006.md) Dates are shifted per patient (2100-2200 style); image, report and EHR are linked only through mapping files
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-L005](MedAlign-L005.md) Dates are jittered per patient; intervals are preserved
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-T002](K-MIMIC-T002.md) Dates are shifted into the far future; pandas nanosecond timestamps overflow
 
 ## Record
 
-Node `finding:ALOTT-T001` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/ALOTT-T001/`. Source of truth: `data/findings/ALOTT.yaml`. JSON: [`api/datasets/ALOTT.json`](../api/datasets/ALOTT.json).
+Node `finding:ALOTT-T001` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-T001/`. Source of truth: `data/findings/ALOTT.yaml`. JSON: [`api/datasets/ALOTT.json`](../api/datasets/ALOTT.json).

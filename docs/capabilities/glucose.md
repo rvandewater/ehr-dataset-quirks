@@ -138,6 +138,26 @@ Limited by: [ALOTT-C003](../findings/ALOTT-C003.md) One analyte is spread over m
 
 Evidence: [EV-1302](../evidence/ALOTT.md#EV-1302) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/ALOTT/predicates.yaml#L9-L520](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/ALOTT/predicates.yaml#L9-L520))
 
+### PIC { #PICdb }
+
+<span class="sev sev-info">unknown</span> · pattern `LAB//<ITEMID>//<unit>` · *inferred*
+
+No predicate and no item id in public code; codes follow LAB//&lt;ITEMID>//&lt;unit>.
+
+Limited by: [PICdb-C002](../findings/PICdb-C002.md) Item identifiers are local character strings; LOINC exists for part of the lab dictionary only
+
+Evidence: [EV-1314](../evidence/PICdb.md#EV-1314) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md))
+
+### Zigong { #Zigong }
+
+<span class="sev sev-info">unknown</span> · pattern `NURSING//BLOOD_SUGAR` · *inferred*
+
+No MEDS-DEV predicate. Bedside glucose is NURSING//BLOOD_SUGAR with no recorded unit (the ETL authors' plausibility bound is in mmol/L); laboratory glucose would be a LAB//&lt;panel>//&lt;item>//&lt;unit> code whose name is not listed in public code.
+
+Limited by: [Zigong-M004](../findings/Zigong-M004.md) Lab unit is part of the code; a missing unit becomes UNK and events carry no unit column; [Zigong-T004](../findings/Zigong-T004.md) Nursing chart times are coarse: many readings of one vital share a timestamp
+
+Evidence: [EV-1458](../evidence/Zigong.md#EV-1458) ([rvandewater/Zigong_MEDS@a7608bc: src/Zigong_MEDS/event_configs.yaml#L354-L362](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L354-L362)), [EV-1430](../evidence/Zigong.md#EV-1430) ([rvandewater/Zigong_MEDS#7](https://github.com/rvandewater/Zigong_MEDS/issues/7))
+
 ### EHRSHOT { #EHRSHOT }
 
 <span class="sev sev-medium">caveat</span> · pattern `LOINC/2345-7, LOINC/2339-0, ... (long list)`
@@ -170,9 +190,25 @@ Evidence: [EV-0911](../evidence/MedAlign.md#EV-0911) ([github.com/Medical-Event-
 
 ### Synthetic-SNUH { #Synthetic-SNUH }
 
-No task-support record; status unknown.
+<span class="sev sev-medium">caveat</span> · pattern `LOINC//2345-7 | LOINC//20436-2 | LOINC//20439-6`
+
+LOINC//2345-7 plus two post-dose glucose codes (20436-2, 20439-6); mg/dL by inference (median 101).
+
+Limited by: [Synthetic-SNUH-M003](../findings/Synthetic-SNUH-M003.md) Measurement units are not recorded
+
+Evidence: [EV-1625](../evidence/Synthetic-SNUH.md#EV-1625) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L85-L142](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L85-L142))
 
 MEDS-DEV `Synthetic-SNUH` predicate: `any of ['LOINC//2345-7', 'LOINC//20436-2', 'LOINC//20439-6'] [value >= 0]`
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-medium">caveat</span> · pattern `LAB//RESULT//001L3005//mg/dL`
+
+LAB//RESULT//001L3005//mg/dL; very low values look like mmol/L entries.
+
+Limited by: [K-MIMIC-Q002](../findings/K-MIMIC-Q002.md) Some glucose results look like mmol/L values recorded under mg/dL; [K-MIMIC-C002](../findings/K-MIMIC-C002.md) Item ids are opaque local codes; labs carry Korean EDI codes and almost nothing matches MIMIC-IV
+
+Evidence: [EV-1644](../evidence/K-MIMIC.md#EV-1644) ([Medical-Event-Data-Standard/MEDS-DEV#372](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/372)), [EV-1685](../evidence/K-MIMIC.md#EV-1685) ([Medical-Event-Data-Standard/MEDS-DEV@16184f8: src/MEDS_DEV/datasets/K-MIMIC/README.md#L78-L80](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/README.md#L78-L80))
 
 ### OMOP route (generic) { #OMOP }
 
@@ -186,7 +222,7 @@ Evidence: [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6
 
 ## No record
 
-Unknown for: [PIC](../datasets/PICdb.md), [Zigong](../datasets/Zigong.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (3)
 

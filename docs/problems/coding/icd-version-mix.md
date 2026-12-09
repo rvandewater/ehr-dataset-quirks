@@ -28,9 +28,9 @@ version present.
 
 | Affected | Checked, not affected | Not assessed |
 |---|---|---|
-| [MIMIC-IV](#MIMIC-IV), [MIMIC-III](#MIMIC-III), [eICU-CRD](#eICU), [SICdb](#SICdb), [NWICU](#NWICU), [INSPIRE](#INSPIRE), [MOVER](#MOVER), [MC-MED](#MC-MED), [INSPECT](#INSPECT), [OMOP route (generic)](#OMOP) | [AmsterdamUMCdb](../../datasets/AUMCdb.md), [HiRID](../../datasets/HiRID.md), [CDSL](../../datasets/CDSL.md), [ALOTT](../../datasets/ALOTT.md), [EHRSHOT](../../datasets/EHRSHOT.md) | [PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [MedAlign](../../datasets/MedAlign.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md) |
+| [MIMIC-IV](#MIMIC-IV), [MIMIC-III](#MIMIC-III), [eICU-CRD](#eICU), [SICdb](#SICdb), [NWICU](#NWICU), [INSPIRE](#INSPIRE), [MOVER](#MOVER), [MC-MED](#MC-MED), [PIC](#PICdb), [Zigong](#Zigong), [INSPECT](#INSPECT), [Synthetic-SNUH](#Synthetic-SNUH), [OMOP route (generic)](#OMOP), [MEDS-DEV and ACES (general)](#MEDS-DEV) | [AmsterdamUMCdb](../../datasets/AUMCdb.md), [HiRID](../../datasets/HiRID.md), [CDSL](../../datasets/CDSL.md), [ALOTT](../../datasets/ALOTT.md), [EHRSHOT](../../datasets/EHRSHOT.md) | [MedAlign](../../datasets/MedAlign.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md) |
 
-## Datasets affected (10)
+## Datasets affected (14)
 
 ### MIMIC-IV { #MIMIC-IV }
 
@@ -84,17 +84,41 @@ Evidence: [EV-1038](../../evidence/MOVER.md#EV-1038) [MOVER_MEDS README, section
 
 Evidence: [EV-1049](../../evidence/MC-MED.md#EV-1049) [PhysioNet: Multimodal Clinical Monitoring in the Emergency Department (MC-MED) v1.0.1](https://physionet.org/content/mc-med/1.0.1/); [EV-1083](../../evidence/MC-MED.md#EV-1083) [MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)](https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L334-L373); [EV-1106](../../evidence/MC-MED.md#EV-1106) [MC_MED_MEDS #23: 761 codes without a description: slot-coded chief complaints, and IMO placeholder / invalid ICD values](https://github.com/rvandewater/MC_MED_MEDS/issues/23); [EV-1107](../../evidence/MC-MED.md#EV-1107) [MEDS-DEV datasets/MC-MED/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MC-MED/predicates.yaml#L142-L146)
 
+### PIC { #PICdb }
+
+**[PICdb-C001](../../findings/PICdb-C001.md)** <span class="sev sev-high">high</span> *dataset, verified* · **Diagnoses use a 7-character Chinese extension of ICD-10 plus ICD-O-3 codes; standard ICD-10 only as parent.** ICD10_CODE_CN is the local extended ICD-10 (more specific than the standard code), and DIAGNOSES_ICD also holds ICD-O-3 Chinese codes. D_ICD_DIAGNOSES maps each local code to a standard ICD10_CODE and an English title that is identical for all local codes under one standard code. The ETL emits DIAGNOSIS//ICD//10CN//&lt;dotted local code> and attaches ICD10//&lt;code> as parent only when the mapped code is a valid 3- or 4-character WHO code. Regexes written for ICD-10-CM (no dot, US extensions) do not match; MEDS-DEV predicates use dotted roots such as C91[.]0.
+
+Evidence: [EV-1309](../../evidence/PICdb.md#EV-1309) [PhysioNet: Paediatric Intensive Care database v1.1.0](https://physionet.org/content/picdb/1.1.0/); [EV-1312](../../evidence/PICdb.md#EV-1312) [Zeng et al. 2020, PIC, a paediatric-specific intensive care database, Scientific Data 7:14](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/); [EV-1313](../../evidence/PICdb.md#EV-1313) [PICdb_MEDS #1: Map PIC's extended ICD-10 codes to standard ICD-10 when equivalent](https://github.com/rvandewater/PICdb_MEDS/issues/1); [EV-1352](../../evidence/PICdb.md#EV-1352) [PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L227-L239)
+
+### Zigong { #Zigong }
+
+**[Zigong-C001](../../findings/Zigong-C001.md)** <span class="sev sev-high">high</span> *dataset, verified* · **Diagnoses use the Chinese clinical extension of ICD-10, but no edition is documented and none is in the code.** The landing page says only 'ICD code', the paper 'ICD-10'. The ETL authors found no bare WHO ICD-10 codes among 3,301 distinct values: almost all carry the Chinese national extension (shapes like J18.900, A41.900x001, I10.x01), plus ICD-O morphology codes and dagger/asterisk pairs. Codes are emitted as DIAGNOSIS//ICD//&lt;code> without an edition token (PICdb uses ICD//10CN), so they match neither ICD-10 nor ICD-10-CM predicates used elsewhere; the optional suMEDS enrichment only adds ICD10CN parent tags inferred from the code shape.
+
+Evidence: [EV-1422](../../evidence/Zigong.md#EV-1422) [Zigong_MEDS #1: Map local Chinese-extension ICD-10 diagnosis codes to standard ICD-10](https://github.com/rvandewater/Zigong_MEDS/issues/1); [EV-1423](../../evidence/Zigong.md#EV-1423) [Zigong_MEDS #23: Which ICD edition token for diagnoses: DIAGNOSIS//ICD//10CN// or DIAGNOSIS//ICD//10//?](https://github.com/rvandewater/Zigong_MEDS/issues/23); [EV-1424](../../evidence/Zigong.md#EV-1424) [Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L173-L188)
+
 ### INSPECT { #INSPECT }
 
 **[INSPECT-C002](../../findings/INSPECT-C002.md)** <span class="sev sev-medium">medium</span> *etl, verified* · **Codes differ between the two MEDS builds: source codes (ICD) in Stanford's release, standard or source by option in OMOP_MEDS.** meds_etl prefers source concepts, so Stanford's release has ICD10CM/ICD9CM and STANFORD_* codes as '&lt;vocab>/&lt;code>'. INSPECT-OMOP is built with prefer_source=true and codes '&lt;vocab>//&lt;code>' with //start and //end suffixes. Predicates are not interchangeable.
 
 Evidence: [EV-0880](../../evidence/INSPECT.md#EV-0880) [meds_etl src/meds_etl/omop.py](https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py); [EV-0877](../../evidence/INSPECT.md#EV-0877) [MEDS-DEV datasets/INSPECT-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md); [EV-0890](../../evidence/INSPECT.md#EV-0890) [MEDS-DEV datasets/INSPECT-OMOP/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/predicates.yaml)
 
+### Synthetic-SNUH { #Synthetic-SNUH }
+
+**[Synthetic-SNUH-C001](../../findings/Synthetic-SNUH-C001.md)** <span class="sev sev-medium">medium</span> *meds-dev, verified* · **Diagnoses are standard SNOMED concepts, each derived from exactly one KCD-7 source code.** Conditions are coded as SNOMED standard concepts (MEDS code SNOMED//&lt;code>//start). Source codes are KCD-7, the Korean modification of ICD-10; the landing page says KCD was assigned through the public KCD7 mapping, and MEDS-DEV found that every SNOMED concept in the export comes from exactly one KCD-7 code. MEDS-DEV diagnosis predicates list the SNOMED concepts whose KCD-7 code matches the ICD-10-CM predicate of MIMIC-IV (or NWICU / INSPECT-OMOP), which assumes KCD-7 and ICD-10-CM roots are equivalent.
+
+Evidence: [EV-1585](../../evidence/Synthetic-SNUH.md#EV-1585) [KHDP: Synthetic-SNUH v4: synthetic OMOP CDM and KR Core FHIR records for 10,000 virtual patients (version 4.0.0)](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0); [EV-1602](../../evidence/Synthetic-SNUH.md#EV-1602) [MEDS-DEV datasets/Synthetic-SNUH/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L189-L197)
+
 ### OMOP route (generic) { #OMOP }
 
 **[OMOP-C001](../../findings/OMOP-C001.md)** <span class="sev sev-high">high</span> *etl, verified* · **Standard concepts by default in OMOP_MEDS, source concepts in meds_etl: the same data yields different codes.** meds_etl prefers the source concept (e.g. ICD10CM) when non-zero; OMOP_MEDS uses standard concepts (e.g. SNOMED) unless prefer_source=true. Code formats also differ: '&lt;vocab>/&lt;code>' against '&lt;vocab>//&lt;code>' with //start and //end suffixes. Predicates and pretrained vocabularies do not transfer between the two.
 
 Evidence: [EV-0929](../../evidence/OMOP.md#EV-0929) [meds_etl omop.py: code selection (source concept preferred)](https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py#L206-L233); [EV-0930](../../evidence/OMOP.md#EV-0930) [meds_etl #32: source/non-standard codes are intentional](https://github.com/Medical-Event-Data-Standard/meds_etl/issues/32); [EV-0926](../../evidence/OMOP.md#EV-0926) [OMOP_MEDS docs: concepts (v0.7.0)](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/concepts.md); [EV-0925](../../evidence/OMOP.md#EV-0925) [OMOP_MEDS docs: comparison with meds_etl_omop (v0.7.0)](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/meds-etl-omop.md)
+
+### MEDS-DEV and ACES (general) { #MEDS-DEV }
+
+**[MEDS-DEV-C008](../../findings/MEDS-DEV-C008.md)** <span class="sev sev-medium">medium</span> *meds-dev, verified* · **Diagnosis-group predicates are ICD-prefix regexes with a mechanical ICD-9 crosswalk, checked at 90% recall and 80% precision.** The 137 diagnosis groups added in November 2026 are regexes of the dataset's diagnosis prefix followed by ICD roots. A regex was kept if it found at least 90% of the codes that the dataset's code metadata links to those roots, with at least 80% precision. ICD-9 roots come from a crosswalk (an ICD-9 code joins a group if at least half of its targets lie under the group's ICD-10 roots), which the authors call 'a mechanical crosswalk, not a clinical review'. For MIMIC-IV a group was written only if the open demo contains one of its codes, so 41 groups that exist in the full data are missing. eICU has nine groups as explicit lists of text paths; AUMCdb, HIRID and Zigong have none.
+
+Evidence: [EV-0471](../../evidence/AUMCdb.md#EV-0471) [MEDS-DEV #375: from Claude: Add 215 literature-cited tasks and diagnosis-group predicates; pin ACES 0.8.2](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/375)
 
 ## Checked and found not affected (5)
 
@@ -106,14 +130,14 @@ Evidence: [EV-0929](../../evidence/OMOP.md#EV-0929) [meds_etl omop.py: code sele
 | [ALOTT](../../datasets/ALOTT.md) | Diagnoses are ICD-10-CM only (data from 2018-2020); there is no ICD-9. | [EV-1265](../../evidence/ALOTT.md#EV-1265) ([rvandewater/ALOTT_MEDS@c040534: src/ALOTT_MEDS/event_configs.yaml#L93-L135](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/src/ALOTT_MEDS/event_configs.yaml#L93-L135)) |
 | [EHRSHOT](../../datasets/EHRSHOT.md) | Diagnosis predicates use standard SNOMED concepts with descendants, so ICD-9/ICD-10 mixing does not affect them. | [EV-0860](../../evidence/EHRSHOT.md#EV-0860) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot/predicates.yaml)) |
 
-## Not assessed (6)
+## Not assessed (2)
 
 No finding and no explicit all-clear is recorded for these datasets. This means unknown, not unaffected.
 
-[PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [MedAlign](../../datasets/MedAlign.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md)
+[MedAlign](../../datasets/MedAlign.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md)
 
 ## Tasks and capabilities touched
 
-MEDS-DEV tasks or task groups named by these findings: [disease_progression](../../tasks/index.md#disease_progression) (7), [new_diagnosis](../../tasks/index.md#new_diagnosis) (6), [readmission/hospital](../../tasks/index.md#readmission-hospital) (2), [new_diagnosis/after_discharge_30d_blackout](../../tasks/index.md#new_diagnosis-after_discharge_30d_blackout) (1).
+MEDS-DEV tasks or task groups named by these findings: [new_diagnosis](../../tasks/index.md#new_diagnosis) (10), [disease_progression](../../tasks/index.md#disease_progression) (10), [readmission/hospital](../../tasks/index.md#readmission-hospital) (3), [new_diagnosis/after_discharge_30d_blackout](../../tasks/index.md#new_diagnosis-after_discharge_30d_blackout) (1).
 
-Capabilities limited by these findings: [Diagnosis codes present](../../capabilities/diagnosis_codes.md) (11), [Code families that leak labels](../../capabilities/label_leak_families.md) (1).
+Capabilities limited by these findings: [Diagnosis codes present](../../capabilities/diagnosis_codes.md) (14), [Code families that leak labels](../../capabilities/label_leak_families.md) (1).

@@ -132,6 +132,26 @@ Limited by: [ALOTT-T003](../findings/ALOTT-T003.md) Labs and orders carry only a
 
 Evidence: [EV-1247](../evidence/ALOTT.md#EV-1247) ([rvandewater/ALOTT_MEDS@c040534: README.md#L104-L116](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/README.md#L104-L116)), [EV-0307](../evidence/eICU.md#EV-0307) ([Medical-Event-Data-Standard/MEDS-DEV#481](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481))
 
+### PIC { #PICdb }
+
+<span class="sev sev-medium">caveat</span>
+
+Clock times are real (preserved by the shift). Exceptions: diagnoses at discharge time; lab times are specimen collection times (results 4-12 h later); fluid input is one calculated value per morning; exam and report times are documented as dates; ICU vitals are sparse nurse charting.
+
+Limited by: [PICdb-L008](../findings/PICdb-L008.md) Lab CHARTTIME is the specimen collection time; results came back 4 to 12 hours later; [PICdb-T008](../findings/PICdb-T008.md) INPUTEVENTS holds one calculated fluid-intake total per morning, with no item identifier; [PICdb-E003](../findings/PICdb-E003.md) OR_EXAM_REPORTS events fall back to the report time when the exam time is missing; [PICdb-T006](../findings/PICdb-T006.md) ICU vital signs are intermittent nurse-charted values; frequent monitoring exists only during surgery; [PICdb-L001](../findings/PICdb-L001.md) Diagnosis codes are billing codes assigned at the end of the stay, with no timestamp; the ETL stamps them at discharge
+
+Evidence: [EV-1329](../evidence/PICdb.md#EV-1329) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/labevents.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/labevents.vue)), [EV-1345](../evidence/PICdb.md#EV-1345) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/or_exam_report.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/or_exam_report.vue))
+
+### Zigong { #Zigong }
+
+<span class="sev sev-high">not possible</span>
+
+Clock times are not real (admission is always 00:00). Offsets are fractional hours; nursing chart times are coarse blocks, death dates have day precision, diagnoses sit at discharge.
+
+Limited by: [Zigong-T001](../findings/Zigong-T001.md) All times are hour offsets from hospital admission; the ETL puts every admission at 1970-01-01 00:00; [Zigong-T004](../findings/Zigong-T004.md) Nursing chart times are coarse: many readings of one vital share a timestamp; [Zigong-L005](../findings/Zigong-L005.md) Death_Date has about day precision; the ETL moves deaths dated before discharge to the discharge timestamp
+
+Evidence: [EV-1403](../evidence/Zigong.md#EV-1403) ([rvandewater/Zigong_MEDS@a7608bc: README.md#L112-L114](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L112-L114)), [EV-1408](../evidence/Zigong.md#EV-1408) ([rvandewater/Zigong_MEDS@a7608bc: README.md#L318-L327](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L318-L327))
+
 ### EHRSHOT { #EHRSHOT }
 
 <span class="sev sev-medium">caveat</span>
@@ -162,6 +182,26 @@ Limited by: [MedAlign-T001](../findings/MedAlign-T001.md) STARR-OMOP conventions
 
 Evidence: [EV-0848](../evidence/EHRSHOT.md#EV-0848) ([rvandewater/OMOP_MEDS@5115be6: docs/convert/times.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/times.md))
 
+### Synthetic-SNUH { #Synthetic-SNUH }
+
+<span class="sev sev-high">not possible</span>
+
+No clock times at all: visit starts at 00:00, everything else at 23:59:59.
+
+Limited by: [Synthetic-SNUH-T001](../findings/Synthetic-SNUH-T001.md) The export has dates only: every *_datetime column is empty
+
+Evidence: [EV-1588](../evidence/Synthetic-SNUH.md#EV-1588) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L127-L129](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L127-L129))
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-medium">caveat</span>
+
+Second-resolution ISO timestamps, but generated on hourly frames by a GAN; dod and chartdate are dates only.
+
+Limited by: [K-MIMIC-Q001](../findings/K-MIMIC-Q001.md) The data are GAN-generated (EHR-safe) from SNUH ICU records as 30 hourly frames per admission
+
+Evidence: [EV-1683](../evidence/K-MIMIC.md#EV-1683) ([rvandewater/K_MIMIC_MEDS@de3f383: src/K_MIMIC_MEDS/configs/event_configs.yaml#L12-L14](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L12-L14)), [EV-1632](../evidence/K-MIMIC.md#EV-1632) ([khdp.net/database/data-search-detail/SYN-ICU](https://khdp.net/database/data-search-detail/SYN-ICU))
+
 ### OMOP route (generic) { #OMOP }
 
 <span class="sev sev-medium">caveat</span>
@@ -174,7 +214,7 @@ Evidence: [EV-0914](../evidence/OMOP.md#EV-0914) ([rvandewater/OMOP_MEDS@5115be6
 
 ## No record
 
-Unknown for: [PIC](../datasets/PICdb.md), [Zigong](../datasets/Zigong.md), [Synthetic-SNUH](../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (57)
 

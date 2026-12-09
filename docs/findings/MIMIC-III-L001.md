@@ -56,7 +56,7 @@ Limits these capabilities for defining tasks on this dataset:
 - Related: [MIMIC-III-L012](MIMIC-III-L012.md) ([MIMIC-III](../datasets/MIMIC-III.md)) Subject-level splits are safe inside one build, but subject_id values are not comparable across MIMIC-III and MIMIC-IV
 - Related: [MIMIC-III-E002](MIMIC-III-E002.md) ([MIMIC-III](../datasets/MIMIC-III.md)) The full-MIMIC-III and CareVue builds use identical event definitions; only the source bucket and dataset name differ
 
-Other datasets with findings under [`leakage:split`](../problems/leakage/split.md) (11):
+Other datasets with findings under [`leakage:split`](../problems/leakage/split.md) (12):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L016](MIMIC-IV-L016.md) MIMIC-IV overlaps MIMIC-III for 2008-2012 and patient identifiers cannot be linked between them; [MIMIC-IV-I004](MIMIC-IV-I004.md) A held-out set of patients was removed in v2.1 and is kept internally as a test set; [MIMIC-IV-L017](MIMIC-IV-L017.md) The ETL splits by subject (80/10/10); a subject_id is a merged medical record number
 - [eICU-CRD](../datasets/eICU.md): [eICU-L002](eICU-L002.md) One patient can be several MEDS subjects, and the random split puts them in different splits; [eICU-I005](eICU-I005.md) uniquePid is produced by a record-linkage algorithm across hospitals, not by a source identifier
@@ -69,8 +69,9 @@ Other datasets with findings under [`leakage:split`](../problems/leakage/split.m
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L007](INSPECT-L007.md) Official splits are per patient and exclude RSPECT/RadFusion overlap; INSPECT-OMOP uses random splits
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-L001](MedAlign-L001.md) MedAlign is a test-only benchmark: no training split, and the README says not to train or fine-tune on it; [MedAlign-L004](MedAlign-L004.md) Same STARR-OMOP source as EHRSHOT and INSPECT and as Stanford-pretrained models; overlap is undocumented
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L008](OMOP-L008.md) Random splits by default; no split in meds_etl output
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-L007](MEDS-DEV-L007.md) Splits are per subject, so they protect against leakage only when a subject is a person; [MEDS-DEV-E003](MEDS-DEV-E003.md) MEDS-Extract's default split is a random 80/10/10 draw of subject IDs with seed 1
 - *This dataset*: [MIMIC-III-L012](MIMIC-III-L012.md), [MIMIC-III-L013](MIMIC-III-L013.md)
 
 ## Record
 
-Node `finding:MIMIC-III-L001` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/MIMIC-III-L001/`. Source of truth: `data/findings/MIMIC-III.yaml`. JSON: [`api/datasets/MIMIC-III.json`](../api/datasets/MIMIC-III.json).
+Node `finding:MIMIC-III-L001` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MIMIC-III-L001/`. Source of truth: `data/findings/MIMIC-III.yaml`. JSON: [`api/datasets/MIMIC-III.json`](../api/datasets/MIMIC-III.json).

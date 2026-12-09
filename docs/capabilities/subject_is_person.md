@@ -128,6 +128,24 @@ Limited by: [ALOTT-T008](../findings/ALOTT-T008.md) subject_id is aMRN and hadm_
 
 Evidence: [EV-1242](../evidence/ALOTT.md#EV-1242) ([physionet.org/content/alott/1.0.0](https://physionet.org/content/alott/1.0.0/)), [EV-1259](../evidence/ALOTT.md#EV-1259) ([rvandewater/ALOTT_MEDS@c040534: README.md#L118-L123](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/README.md#L118-L123))
 
+### PIC { #PICdb }
+
+<span class="sev sev-ok">supported</span>
+
+subject_id is SUBJECT_ID, a random per-patient identifier; hadm_id and icustay_id are kept as columns.
+
+Evidence: [EV-1377](../evidence/PICdb.md#EV-1377) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L66-L94](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L66-L94))
+
+### Zigong { #Zigong }
+
+<span class="sev sev-ok">supported</span>
+
+subject_id is PATIENT_ID, a randomly assigned patient key; one admission per patient, so person and stay coincide. Whether the same person could appear twice under two IDs is not documented.
+
+Limited by: [Zigong-T002](../findings/Zigong-T002.md) One hospital admission per patient: subject and stay coincide, no readmissions or history
+
+Evidence: [EV-1454](../evidence/Zigong.md#EV-1454) ([rvandewater/Zigong_MEDS@a7608bc: src/Zigong_MEDS/event_configs.yaml#L69-L70](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L69-L70)), [EV-1381](../evidence/Zigong.md#EV-1381) ([physionet.org/content/icu-infection-zigong-fourth/1.1](https://physionet.org/content/icu-infection-zigong-fourth/1.1/))
+
 ### EHRSHOT { #EHRSHOT }
 
 <span class="sev sev-ok">supported</span>
@@ -154,6 +172,24 @@ Evidence: [EV-0878](../evidence/INSPECT.md#EV-0878) ([arxiv.org/abs/2311.10798v1
 
 Evidence: [EV-0907](../evidence/MedAlign.md#EV-0907) ([redivis.com/datasets/48nr-frxd97exb](https://redivis.com/datasets/48nr-frxd97exb))
 
+### Synthetic-SNUH { #Synthetic-SNUH }
+
+<span class="sev sev-ok">supported</span>
+
+One subject per virtual person (person 10,000 rows; patients numbered 1-10,000).
+
+Evidence: [EV-1585](../evidence/Synthetic-SNUH.md#EV-1585) ([khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0))
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-ok">supported</span>
+
+One subject per synthetic patient, with one admission each.
+
+Limited by: [K-MIMIC-T001](../findings/K-MIMIC-T001.md) One hospital admission and one ICU stay per subject
+
+Evidence: [EV-1681](../evidence/K-MIMIC.md#EV-1681) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L195](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L195))
+
 ### OMOP route (generic) { #OMOP }
 
 <span class="sev sev-ok">supported</span>
@@ -166,7 +202,7 @@ Evidence: [EV-0921](../evidence/OMOP.md#EV-0921) ([rvandewater/OMOP_MEDS@5115be6
 
 ## No record
 
-Unknown for: [PIC](../datasets/PICdb.md), [Zigong](../datasets/Zigong.md), [Synthetic-SNUH](../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (198)
 

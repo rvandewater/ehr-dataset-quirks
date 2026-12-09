@@ -132,6 +132,26 @@ Limited by: [ALOTT-L002](../findings/ALOTT-L002.md) Primary and secondary diagno
 
 Evidence: [EV-1299](../evidence/ALOTT.md#EV-1299) ([rvandewater/ALOTT_MEDS@c040534: src/ALOTT_MEDS/event_configs.yaml#L93-L99](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/src/ALOTT_MEDS/event_configs.yaml#L93-L99)), [EV-0167](../evidence/MIMIC-IV.md#EV-0167) ([Medical-Event-Data-Standard/MEDS-DEV#477](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/477)), [EV-1247](../evidence/ALOTT.md#EV-1247) ([rvandewater/ALOTT_MEDS@c040534: README.md#L104-L116](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/README.md#L104-L116))
 
+### PIC { #PICdb }
+
+<span class="sev sev-medium">caveat</span> · pattern `^DIAGNOSIS//ICD//10CN//.* | ^ADMISSION_DIAGNOSIS//ICD//10CN//.* | ^HOSPITAL_ADMISSION//.* | ^SYMPTOM//.*` · *inferred*
+
+Exclude or handle: DIAGNOSIS//ICD//10CN//* (billing codes at discharge, tie with discharge and death); ADMISSION_DIAGNOSIS//ICD//10CN//* for diagnosis-onset tasks; HOSPITAL_ADMISSION//&lt;ICU unit> and pre-admission ICU_ADMISSION events for ICU-transfer tasks; SYMPTOM//* from discharge summaries; LAB results before their 4-12 h turnaround for short-horizon tasks. MEDS_DEATH ties with ICU_DISCHARGE and HOSPITAL_DISCHARGE.
+
+Limited by: [PICdb-L001](../findings/PICdb-L001.md) Diagnosis codes are billing codes assigned at the end of the stay, with no timestamp; the ETL stamps them at discharge; [PICdb-L002](../findings/PICdb-L002.md) The admitting diagnosis is emitted as a coded event at admission time and MEDS-DEV diagnosis predicates match it; [PICdb-L006](../findings/PICdb-L006.md) Most ICU admissions are stamped before their hospital admission, which breaks ICU-transfer task logic; [PICdb-L009](../findings/PICdb-L009.md) EMR_SYMPTOMS are NLP extractions from notes including discharge summaries, timed at note recording time; [PICdb-L008](../findings/PICdb-L008.md) Lab CHARTTIME is the specimen collection time; results came back 4 to 12 hours later; [PICdb-L004](../findings/PICdb-L004.md) MEDS_DEATH uses the earliest ADMISSIONS.DEATHTIME (fallback DOD) and almost always coincides with discharge
+
+Evidence: [EV-1328](../evidence/PICdb.md#EV-1328) ([rvandewater/PICdb_MEDS#24](https://github.com/rvandewater/PICdb_MEDS/issues/24)), [EV-1316](../evidence/PICdb.md#EV-1316) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L220-L239](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L220-L239))
+
+### Zigong { #Zigong }
+
+<span class="sev sev-medium">caveat</span> · pattern `^DIAGNOSIS//ICD//.* | ^FOLLOW_UP_VITAL_STATUS//.* | ^SF36//.* | ^DISCHARGE_DEPARTMENT//.* | ^INFECTION_SITE//.*` · *inferred*
+
+Exclude from inputs: the discharge_diagnosis_status extension column (death at discharge); FOLLOW_UP_VITAL_STATUS//* and SF36//* (post-discharge status); DIAGNOSIS//ICD//* when predicting at or before discharge (they tie with HOSPITAL_DISCHARGE); transfer_reason (pre-discharge rows); INFECTION_SITE//* for early prediction; MEDICATION events after discharge. MEDS_DEATH can tie with HOSPITAL_DISCHARGE and ICU_DISCHARGE, so define windows inclusive of the end event.
+
+Limited by: [Zigong-L002](../findings/Zigong-L002.md) INFECTION_SITE is emitted at hospital admission although infection status comes from diagnosis descriptions; [Zigong-L003](../findings/Zigong-L003.md) Diagnoses have no time in the source; the ETL stamps all of them at hospital discharge; [Zigong-L004](../findings/Zigong-L004.md) dtICD.Status_Discharge is 'dead' on every diagnosis of a patient who died; the ETL keeps it as an event column; [Zigong-L008](../findings/Zigong-L008.md) Follow-up events after discharge reveal vital status; SF-36 answers exist only for contacted survivors; [Zigong-L011](../findings/Zigong-L011.md) Transfer rows record administrative events such as 'Patient pre discharge' in the reason column; [Zigong-L010](../findings/Zigong-L010.md) Prescriptions are not bounded by discharge: orders can follow HOSPITAL_DISCHARGE and MEDS_DEATH
+
+Evidence: [EV-1388](../evidence/Zigong.md#EV-1388) ([rvandewater/Zigong_MEDS@a7608bc: src/Zigong_MEDS/event_configs.yaml#L167-L188](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L167-L188)), [EV-1392](../evidence/Zigong.md#EV-1392) ([rvandewater/Zigong_MEDS@a7608bc: README.md#L333-L342](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L333-L342))
+
 ### EHRSHOT { #EHRSHOT }
 
 <span class="sev sev-medium">caveat</span>
@@ -162,6 +182,26 @@ Limited by: [MedAlign-L002](../findings/MedAlign-L002.md) Records were chosen by
 
 Evidence: [EV-0908](../evidence/MedAlign.md#EV-0908) ([arxiv.org/abs/2308.14089v2](https://arxiv.org/abs/2308.14089v2))
 
+### Synthetic-SNUH { #Synthetic-SNUH }
+
+<span class="sev sev-medium">caveat</span> · pattern `MEDS_DEATH | Visit//IP//end | ^SNOMED//.*//start$` · *inferred*
+
+All events of a day tie at 23:59:59, so any same-day outcome (death, discharge, diagnosis, lab) can sit in the input window of a prediction made at that timestamp; place prediction times at day boundaries and use strict ordering. Conditions at the visit-end day tie with Visit//IP//end.
+
+Limited by: [Synthetic-SNUH-T001](../findings/Synthetic-SNUH-T001.md) The export has dates only: every *_datetime column is empty; [Synthetic-SNUH-L001](../findings/Synthetic-SNUH-L001.md) Death and discharge share a timestamp, so in-hospital mortality labels depend on tie-breaking
+
+Evidence: [EV-1589](../evidence/Synthetic-SNUH.md#EV-1589) ([rvandewater/OMOP_MEDS@5115be6: docs/reference/time-handling.md#L6-L24](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md#L6-L24))
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-medium">caveat</span> · pattern `^HOSPITAL_DISCHARGE//.* | ^DIAGNOSIS//.*`
+
+Exclude HOSPITAL_DISCHARGE//Died, all events after discharge or death, and (ji-ch01 output) DIAGNOSIS// codes at admission.
+
+Limited by: [K-MIMIC-L001](../findings/K-MIMIC-L001.md) 11-19% of bedside and laboratory events are timestamped after hospital discharge; [K-MIMIC-L002](../findings/K-MIMIC-L002.md) Every deceased subject has events after the death time; [K-MIMIC-L004](../findings/K-MIMIC-L004.md) The discharge location carries the outcome: HOSPITAL_DISCHARGE//Died; [K-MIMIC-E001](../findings/K-MIMIC-E001.md) The ji-ch01 conversion stamps diagnoses at admission time, leaking discharge diagnoses
+
+Evidence: [EV-1688](../evidence/K-MIMIC.md#EV-1688) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L154-L160](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L154-L160)), [EV-1654](../evidence/K-MIMIC.md#EV-1654) ([ji-ch01/K-MIMIC-MEDS@61fb383: src/kmimic_meds/etl/meds_convert.py#L337-L369](https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/src/kmimic_meds/etl/meds_convert.py#L337-L369))
+
 ### OMOP route (generic) { #OMOP }
 
 <span class="sev sev-medium">caveat</span>
@@ -174,7 +214,7 @@ Evidence: [EV-0846](../evidence/EHRSHOT.md#EV-0846) ([rvandewater/OMOP_MEDS@5115
 
 ## No record
 
-Unknown for: [PIC](../datasets/PICdb.md), [Zigong](../datasets/Zigong.md), [Synthetic-SNUH](../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (0)
 

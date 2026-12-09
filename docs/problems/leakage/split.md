@@ -29,9 +29,9 @@ For external validation, check site and period overlap between the two datasets.
 
 | Affected | Checked, not affected | Not assessed |
 |---|---|---|
-| [MIMIC-IV](#MIMIC-IV), [MIMIC-III](#MIMIC-III), [eICU-CRD](#eICU), [HiRID](#HiRID), [SICdb](#SICdb), [MC-MED](#MC-MED), [CDSL](#CDSL), [ALOTT](#ALOTT), [EHRSHOT](#EHRSHOT), [INSPECT](#INSPECT), [MedAlign](#MedAlign), [OMOP route (generic)](#OMOP) | [AmsterdamUMCdb](../../datasets/AUMCdb.md), [NWICU](../../datasets/NWICU.md), [INSPIRE](../../datasets/INSPIRE.md), [MOVER](../../datasets/MOVER.md) | [PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md) |
+| [MIMIC-IV](#MIMIC-IV), [MIMIC-III](#MIMIC-III), [eICU-CRD](#eICU), [HiRID](#HiRID), [SICdb](#SICdb), [MC-MED](#MC-MED), [CDSL](#CDSL), [ALOTT](#ALOTT), [EHRSHOT](#EHRSHOT), [INSPECT](#INSPECT), [MedAlign](#MedAlign), [OMOP route (generic)](#OMOP), [MEDS-DEV and ACES (general)](#MEDS-DEV) | [AmsterdamUMCdb](../../datasets/AUMCdb.md), [NWICU](../../datasets/NWICU.md), [INSPIRE](../../datasets/INSPIRE.md), [MOVER](../../datasets/MOVER.md), [PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md) | [Synthetic K-MIMIC](../../datasets/K-MIMIC.md) |
 
-## Datasets affected (12)
+## Datasets affected (13)
 
 ### MIMIC-IV { #MIMIC-IV }
 
@@ -141,7 +141,17 @@ Evidence: [EV-0907](../../evidence/MedAlign.md#EV-0907) [MedAlign on Redivis (ov
 
 Evidence: [EV-0922](../../evidence/OMOP.md#EV-0922) [OMOP_MEDS docs: splits (v0.7.0)](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/splits.md); [EV-0880](../../evidence/INSPECT.md#EV-0880) [meds_etl src/meds_etl/omop.py](https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py)
 
-## Checked and found not affected (4)
+### MEDS-DEV and ACES (general) { #MEDS-DEV }
+
+**[MEDS-DEV-L007](../../findings/MEDS-DEV-L007.md)** <span class="sev sev-high">high</span> *meds-dev, inferred* · **Splits are per subject, so they protect against leakage only when a subject is a person.** MEDS supports only per-subject splits, and MEDS-DEV applies the listing rule and evaluation per split. The standard calls subject_id the ID of the subject, 'typically the patient'. Where a source has no patient identifier across stays, the ETL's subject is a stay or a hospital encounter (a MEDS-DEV maintainer notes that eICU 'is at the hospital-stay level, not patient level'), and one person can be in train and held_out. Readmission and long-horizon tasks also lose their meaning on such subjects, because a later stay belongs to another subject_id.
+
+Evidence: [EV-1479](../../evidence/MEDS-DEV.md#EV-1479) [MEDS README, The DataSchema schema](https://github.com/Medical-Event-Data-Standard/meds/blob/9300f35f0ee06cb60edd67d2c21f9e2dfa46d90b/README.md#L96-L102); [EV-1504](../../evidence/MEDS-DEV.md#EV-1504) [MEDS README, The SubjectSplitSchema schema](https://github.com/Medical-Event-Data-Standard/meds/blob/9300f35f0ee06cb60edd67d2c21f9e2dfa46d90b/README.md#L355-L362); [EV-1505](../../evidence/MEDS-DEV.md#EV-1505) [meds #74: [Proposal] Additional split types](https://github.com/Medical-Event-Data-Standard/meds/issues/74); [EV-1506](../../evidence/MEDS-DEV.md#EV-1506) [MEDS-DEV #60: We need a codified way to indicate what datasets are suitable for what tasks](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/60)
+
+**[MEDS-DEV-E003](../../findings/MEDS-DEV-E003.md)** <span class="sev sev-medium">medium</span> *etl, inferred* · **MEDS-Extract's default split is a random 80/10/10 draw of subject IDs with seed 1.** Unless an ETL passes external splits, MEDS-Extract shuffles the subject IDs with seed 1 and assigns 80% to train, 10% to tuning and 10% to held_out. The split ignores time, site and any official split of the source benchmark, and it is a function of the whole subject list, so adding or removing subjects in a new source or ETL version reassigns everyone. Held-out sets from two builds are not the same patients. Overlapping external splits are accepted without error and duplicate a subject's events across shards (open bug).
+
+Evidence: [EV-1575](../../evidence/MEDS-DEV.md#EV-1575) [MEDS_extract split_and_shard_subjects.py, shard_subjects signature](https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/src/MEDS_extract/split_and_shard_subjects/split_and_shard_subjects.py#L19-L24); [EV-1576](../../evidence/MEDS-DEV.md#EV-1576) [MEDS_extract split_and_shard_subjects.py, default split fractions](https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/src/MEDS_extract/split_and_shard_subjects/split_and_shard_subjects.py#L121-L122); [EV-1577](../../evidence/MEDS-DEV.md#EV-1577) [MEDS_extract #223: Overlapping external splits violate MEDS's one-shard-per-subject invariant and write duplicate rows to subject_splits.parquet](https://github.com/mmcdermott/MEDS_extract/issues/223); [EV-1578](../../evidence/MEDS-DEV.md#EV-1578) [MEDS_transforms #404: Make reshard_to_split's shard assignment a pure function of the subject](https://github.com/mmcdermott/MEDS_transforms/issues/404)
+
+## Checked and found not affected (7)
 
 | Dataset | Why | Evidence |
 |---|---|---|
@@ -149,15 +159,18 @@ Evidence: [EV-0922](../../evidence/OMOP.md#EV-0922) [OMOP_MEDS docs: splits (v0.
 | [NWICU](../../datasets/NWICU.md) | subject_id identifies a patient consistently across tables and admissions, so subject-level splits keep a person's stays together; the page states identifiers do not overlap across institutions. (Overlap of persons with other datasets is not expected: single health system in Chicago.) | [EV-0942](../../evidence/NWICU.md#EV-0942) ([physionet.org/content/nwicu-northwestern-icu/0.1.0](https://physionet.org/content/nwicu-northwestern-icu/0.1.0/)) |
 | [INSPIRE](../../datasets/INSPIRE.md) | subject_id is a person (replaced medical record number) across admissions and operations, so subject-level splits do not separate one person's stays. | [EV-0980](../../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)) |
 | [MOVER](../../datasets/MOVER.md) | subject_id is a patient across stays and surgeries in the EPIC dataset (after id repair in 0.1.0), so subject-level splits keep a person's stays together. | [EV-1028](../../evidence/MOVER.md#EV-1028) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L278-L301](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L278-L301)) |
+| [PIC](../../datasets/PICdb.md) | Patients have one SUBJECT_ID across admissions (random identifiers assigned per patient), so subject-level splits keep a patient together; no overlap with other datasets is documented. | [EV-1309](../../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/)) |
+| [Zigong](../../datasets/Zigong.md) | One admission per patient and one row per patient in dtBaseline, so subject-level and stay-level splits coincide; no cross-stay leakage within the dataset. | [EV-1404](../../evidence/Zigong.md#EV-1404) ([rvandewater/Zigong_MEDS@a7608bc: README.md#L102-L110](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L102-L110)) |
+| [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md) | No real patients, hence no overlap with other datasets; the release holds no real patient record. | [EV-1585](../../evidence/Synthetic-SNUH.md#EV-1585) ([khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0)) |
 
-## Not assessed (5)
+## Not assessed (1)
 
 No finding and no explicit all-clear is recorded for these datasets. This means unknown, not unaffected.
 
-[PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md)
+[Synthetic K-MIMIC](../../datasets/K-MIMIC.md)
 
 ## Tasks and capabilities touched
 
-MEDS-DEV tasks or task groups named by these findings: [mortality](../../tasks/index.md#mortality) (1), [readmission](../../tasks/index.md#readmission) (1), [length_of_stay](../../tasks/index.md#length_of_stay) (1), [abnormal_lab](../../tasks/index.md#abnormal_lab) (1), [icu_transfer](../../tasks/index.md#icu_transfer) (1), [new_diagnosis](../../tasks/index.md#new_diagnosis) (1), [disease_progression](../../tasks/index.md#disease_progression) (1).
+MEDS-DEV tasks or task groups named by these findings: [readmission](../../tasks/index.md#readmission) (2), [mortality](../../tasks/index.md#mortality) (1), [length_of_stay](../../tasks/index.md#length_of_stay) (1), [abnormal_lab](../../tasks/index.md#abnormal_lab) (1), [icu_transfer](../../tasks/index.md#icu_transfer) (1), [new_diagnosis](../../tasks/index.md#new_diagnosis) (1), [disease_progression](../../tasks/index.md#disease_progression) (1).
 
 Capabilities limited by these findings: [Subject is a person](../../capabilities/subject_is_person.md) (10), [Readmissions linkable with real intervals](../../capabilities/readmission_linkage.md) (4), [Cohort size and prevalence caveats](../../capabilities/cohort_size_caveats.md) (3), [Code families that leak labels](../../capabilities/label_leak_families.md) (1).

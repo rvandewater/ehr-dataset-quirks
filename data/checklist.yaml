@@ -25,6 +25,7 @@ steps:
       - Is the unit the one the task assumes (one event per hospital stay, per ICU stay, per bed movement)?
     capabilities: [hospital_admission, hospital_discharge, icu_admission, icu_discharge, ed_visit, surgery, birth, death]
     problems: ["structure:stay-definition", "time:relative-time", "time:date-only", "meds-dev:predicates"]
+    findings: [MEDS-DEV-S005, MEDS-DEV-M005, MEDS-DEV-S004]
   - id: prediction-time
     title: Prediction time
     text: |
@@ -35,6 +36,7 @@ steps:
       - If the prediction time is an offset after admission (24 h), is the admission time real, and are measurements stamped at measurement time or at entry time?
     capabilities: [time_of_day_resolution, absolute_time, hospital_discharge, label_leak_families]
     problems: ["time:ties-ordering", "leakage:end-of-stay-timestamp", "time:charttime-vs-storetime", "time:placeholder-timestamps"]
+    findings: [MEDS-DEV-T001, MEDS-DEV-T003, MEDS-DEV-T004, MEDS-DEV-T002]
   - id: input-window
     title: Input window
     questions:
@@ -44,6 +46,7 @@ steps:
       - Do date-only events sit at the start of their day, ahead of events that preceded them?
     capabilities: [label_leak_families, diagnosis_codes_timestamped, drg, discharge_disposition, longitudinal_history, subject_is_person]
     problems: ["leakage:late-timestamped-codes", "leakage:outcome-in-static", "leakage:future-info-static", "leakage:deid-artefact", "time:date-only"]
+    findings: [MEDS-DEV-T005, MEDS-DEV-L006]
   - id: gap
     title: Gap window
     text: |
@@ -53,6 +56,7 @@ steps:
       - Does the gap exclude subjects who die or are discharged inside it, and are those events timed well enough for the exclusion to work?
     capabilities: [time_of_day_resolution, death, hospital_discharge, icu_discharge]
     problems: ["time:charttime-vs-storetime", "time:date-only", "time:resolution"]
+    findings: [MEDS-DEV-T011, MEDS-DEV-T010]
   - id: label-window
     title: Label window
     questions:
@@ -62,6 +66,7 @@ steps:
       - For laboratory and vital-sign labels, do the predicates select every item of the concept, in the unit of the threshold?
     capabilities: [death, in_hospital_death, post_discharge_death, readmission_linkage, diagnosis_codes_timestamped, hospital_discharge]
     problems: ["leakage:death-source", "missing:death-followup", "leakage:label-in-codes", "quality:events-outside-stay", "time:relative-time"]
+    findings: [MEDS-DEV-L001, MEDS-DEV-L003, MEDS-DEV-M003, MEDS-DEV-S009, MEDS-DEV-L002]
   - id: censoring
     title: Censoring and end of record
     questions:
@@ -71,6 +76,7 @@ steps:
       - Are there events after the recorded death or after discharge that a "no events after" criterion would trip on?
     capabilities: [end_of_record, post_discharge_death, readmission_linkage, absolute_time]
     problems: ["missing:death-followup", "time:relative-time", "time:date-shifted", "quality:events-outside-stay", "missing:partial-cohort"]
+    findings: [MEDS-DEV-M001, MEDS-DEV-M002, MEDS-DEV-M004, MEDS-DEV-E006, MEDS-DEV-T009]
   - id: predicates
     title: Predicates
     text: |
@@ -84,6 +90,7 @@ steps:
       - Is the concept absent (no recorded mean arterial pressure, no coded diagnoses), so that the predicate is a proxy?
     capabilities: [creatinine, potassium, sodium, glucose, hemoglobin, platelets, wbc, bicarbonate, map, spo2, diagnosis_codes, procedure_codes]
     problems: ["coding:local-ids", "missing:units", "missing:mixed-units", "missing:concept-absent", "coding:icd-version-mix", "meds-dev:predicates", "etl:version-drift", "missing:censored-values"]
+    findings: [MEDS-DEV-C003, MEDS-DEV-C004, MEDS-DEV-C005, MEDS-DEV-C001, MEDS-DEV-C006, MEDS-DEV-S006, MEDS-DEV-C008]
   - id: leakage-check
     title: Leakage check
     text: |
@@ -95,6 +102,7 @@ steps:
       - For external validation, do the two datasets overlap in site and period?
     capabilities: [label_leak_families, discharge_disposition, subject_is_person]
     problems: ["leakage:label-in-codes", "leakage:outcome-in-static", "leakage:split", "leakage:late-timestamped-codes", "missing:informative"]
+    findings: [MEDS-DEV-L007, MEDS-DEV-L005, MEDS-DEV-L004]
   - id: prevalence
     title: Prevalence and cohort size
     questions:
@@ -104,6 +112,7 @@ steps:
       - Did the cohort or prevalence change between ETL versions?
     capabilities: [cohort_size_caveats]
     problems: ["meds-dev:task-support", "missing:partial-cohort", "etl:version-drift", "quality:known-errors"]
+    findings: [MEDS-DEV-S001, MEDS-DEV-S002, MEDS-DEV-S011, MEDS-DEV-S013]
 agent: |
   Given an ACES task configuration and a target dataset, look up, in this order:
 

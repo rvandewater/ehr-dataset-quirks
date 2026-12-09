@@ -35,6 +35,8 @@ emergency department arrival, surgery, death, birth.
 
 **Problems to rule out:** [Definition of patients, admissions and stays](problems/structure/stay-definition.md), [Relative time only](problems/time/relative-time.md), [Date-only events](problems/time/date-only.md), [MEDS-DEV predicates](problems/meds-dev/predicates.md)
 
+**General findings:** [MEDS-DEV-S005](findings/MEDS-DEV-S005.md) Hospital predicates are aliased to ICU events in ICU-only datasets, so 'hospital' tasks become ICU tasks; [MEDS-DEV-M005](findings/MEDS-DEV-M005.md) Stays with no closing event are dropped from event-bound tasks, and before ACES 0.8.1 they produced null rows; [MEDS-DEV-S004](findings/MEDS-DEV-S004.md) Predicates are ??? placeholders filled per dataset; aliases and one-member or() are rejected by ACES
+
 ## 2. Prediction time { #prediction-time }
 
 The prediction time is the `index_timestamp` of the task. Everything at or before it may be used as input.
@@ -49,6 +51,8 @@ The prediction time is the `index_timestamp` of the task. Everything at or befor
 
 **Problems to rule out:** [Simultaneous events and ordering](problems/time/ties-ordering.md), [Events stamped at the end of the stay](problems/leakage/end-of-stay-timestamp.md), [Measurement time versus recording time](problems/time/charttime-vs-storetime.md), [Placeholder times (midnight, offset zero)](problems/time/placeholder-timestamps.md)
 
+**General findings:** [MEDS-DEV-T001](findings/MEDS-DEV-T001.md) ACES merges all rows of a subject at one timestamp into a single event, so order within a timestamp does not exist; [MEDS-DEV-T003](findings/MEDS-DEV-T003.md) prediction_time is inclusive: a prediction at a discharge timestamp may use everything stamped at that timestamp; [MEDS-DEV-T004](findings/MEDS-DEV-T004.md) Events at exactly the prediction timestamp count as input, never as outcome, in the standard window pattern; [MEDS-DEV-T002](findings/MEDS-DEV-T002.md) MEDS only requires sorting by time; the order of rows with equal timestamps depends on the ETL tool
+
 ## 3. Input window { #input-window }
 
 **Ask:**
@@ -61,6 +65,8 @@ The prediction time is the `index_timestamp` of the task. Everything at or befor
 **Look up per dataset:** [Code families that leak labels](capabilities/label_leak_families.md), [Diagnosis codes carry a meaningful time](capabilities/diagnosis_codes_timestamped.md), [DRG or billing summary codes](capabilities/drg.md), [Discharge disposition](capabilities/discharge_disposition.md), [History before the index stay](capabilities/longitudinal_history.md), [Subject is a person](capabilities/subject_is_person.md)
 
 **Problems to rule out:** [Codes recorded after the fact](problems/leakage/late-timestamped-codes.md), [Outcome information in admission-time or static rows](problems/leakage/outcome-in-static.md), [Static fields computed with future information](problems/leakage/future-info-static.md), [De-identification artefacts](problems/leakage/deid-artefact.md), [Date-only events](problems/time/date-only.md)
+
+**General findings:** [MEDS-DEV-T005](findings/MEDS-DEV-T005.md) Static (null-time) rows are dropped by ACES unless used as patient_demographics, but every model sample can read them; [MEDS-DEV-L006](findings/MEDS-DEV-L006.md) Deaths at or before the prediction time were a shortcut in new-diagnosis and progression tasks until the 2026-11 audit
 
 ## 4. Gap window { #gap }
 
@@ -75,6 +81,8 @@ A gap between input and label removes events that are recorded late or that anti
 
 **Problems to rule out:** [Measurement time versus recording time](problems/time/charttime-vs-storetime.md), [Date-only events](problems/time/date-only.md), [Coarse or irregular time resolution](problems/time/resolution.md)
 
+**General findings:** [MEDS-DEV-T011](findings/MEDS-DEV-T011.md) Zero-length windows are silently ignored or crash in ACES (open bug); [MEDS-DEV-T010](findings/MEDS-DEV-T010.md) Window lengths are fixed durations: a year is 365 days and a month 30 days in MEDS-DEV tasks
+
 ## 5. Label window { #label-window }
 
 **Ask:**
@@ -88,6 +96,8 @@ A gap between input and label removes events that are recorded late or that anti
 
 **Problems to rule out:** [Source and completeness of death information](problems/leakage/death-source.md), [No or limited follow-up after discharge](problems/missing/death-followup.md), [Label derivable from a code](problems/leakage/label-in-codes.md), [Events outside the stay or after death](problems/quality/events-outside-stay.md), [Relative time only](problems/time/relative-time.md)
 
+**General findings:** [MEDS-DEV-L001](findings/MEDS-DEV-L001.md) In-hospital mortality tasks miss deaths stamped after the discharge that ends the stay; [MEDS-DEV-L003](findings/MEDS-DEV-L003.md) With date-only deaths, post-discharge mortality counts in-hospital deaths and the dead stay in discharge cohorts; [MEDS-DEV-M003](findings/MEDS-DEV-M003.md) A death inside the target window counts as 'no outcome' for readmission, diagnosis and progression tasks; [MEDS-DEV-S009](findings/MEDS-DEV-S009.md) Labels are 'at least one matching event in the window': one abnormal reading is a positive, and LOS tasks are inverted; [MEDS-DEV-L002](findings/MEDS-DEV-L002.md) 'death' defaults to MEDS_DEATH, but datasets may override it and its meaning differs by dataset
+
 ## 6. Censoring and end of record { #censoring }
 
 **Ask:**
@@ -100,6 +110,8 @@ A gap between input and label removes events that are recorded late or that anti
 **Look up per dataset:** [End of record and censoring](capabilities/end_of_record.md), [Death after discharge recorded](capabilities/post_discharge_death.md), [Readmissions linkable with real intervals](capabilities/readmission_linkage.md), [Absolute timestamps](capabilities/absolute_time.md)
 
 **Problems to rule out:** [No or limited follow-up after discharge](problems/missing/death-followup.md), [Relative time only](problems/time/relative-time.md), [Date shifting](problems/time/date-shifted.md), [Events outside the stay or after death](problems/quality/events-outside-stay.md), [Partial cohort](problems/missing/partial-cohort.md)
+
+**General findings:** [MEDS-DEV-M001](findings/MEDS-DEV-M001.md) Record-end censoring is not modelled: a fixed-horizon window that runs past the end of the record gives a negative label; [MEDS-DEV-M002](findings/MEDS-DEV-M002.md) Requiring a record after the target window removes censored negatives but also true positives and all deaths; [MEDS-DEV-M004](findings/MEDS-DEV-M004.md) Tasks that need follow-up the dataset lacks can still be listed: only zero-day death follow-up was audited; [MEDS-DEV-E006](findings/MEDS-DEV-E006.md) The end of a subject's record is just its last event; MEDS has no end-of-observation marker; [MEDS-DEV-T009](findings/MEDS-DEV-T009.md) Repeated triggers (every/until) run to the end of the record when no 'until' event follows
 
 ## 7. Predicates { #predicates }
 
@@ -118,6 +130,8 @@ dataset is a worked example; it is tied to the ETL version the entry pins.
 
 **Problems to rule out:** [Local item identifiers](problems/coding/local-ids.md), [Units missing](problems/missing/units.md), [Mixed units for one item](problems/missing/mixed-units.md), [Clinical concept absent or not identifiable](problems/missing/concept-absent.md), [ICD versions and national variants](problems/coding/icd-version-mix.md), [MEDS-DEV predicates](problems/meds-dev/predicates.md), [Differences between ETL versions](problems/etl/version-drift.md), [Censored, binned or clipped values](problems/missing/censored-values.md)
 
+**General findings:** [MEDS-DEV-C003](findings/MEDS-DEV-C003.md) Regex predicates are unanchored searches; plain strings must match the whole code; [MEDS-DEV-C004](findings/MEDS-DEV-C004.md) Lab thresholds live in each dataset's predicates, in that dataset's units; the task file's numbers are guidance only; [MEDS-DEV-C005](findings/MEDS-DEV-C005.md) Lab predicates are exact code strings that embed item and unit, so an ETL rename silently empties them; [MEDS-DEV-C001](findings/MEDS-DEV-C001.md) Derived predicates are evaluated per timestamp after aggregation: and() can join different rows; [MEDS-DEV-C006](findings/MEDS-DEV-C006.md) Value thresholds compare the float32 numeric_value; rows without a numeric value can never be abnormal; [MEDS-DEV-S006](findings/MEDS-DEV-S006.md) Predicate files are written for one pinned ETL release, but nothing checks which release built the data; [MEDS-DEV-C008](findings/MEDS-DEV-C008.md) Diagnosis-group predicates are ICD-prefix regexes with a mechanical ICD-9 crosswalk, checked at 90% recall and 80% precision
+
 ## 8. Leakage check { #leakage-check }
 
 After extraction, look for the label in the input.
@@ -133,6 +147,8 @@ After extraction, look for the label in the input.
 
 **Problems to rule out:** [Label derivable from a code](problems/leakage/label-in-codes.md), [Outcome information in admission-time or static rows](problems/leakage/outcome-in-static.md), [Split leakage and patient overlap](problems/leakage/split.md), [Codes recorded after the fact](problems/leakage/late-timestamped-codes.md), [Informative missingness](problems/missing/informative.md)
 
+**General findings:** [MEDS-DEV-L007](findings/MEDS-DEV-L007.md) Splits are per subject, so they protect against leakage only when a subject is a person; [MEDS-DEV-L005](findings/MEDS-DEV-L005.md) ICU-transfer tasks on ICU-only databases measure a timestamp artefact (AUROC up to 0.999); [MEDS-DEV-L004](findings/MEDS-DEV-L004.md) The phenotyping tasks were removed on 8 December 2026 because their label lay before the prediction time
+
 ## 9. Prevalence and cohort size { #prevalence }
 
 **Ask:**
@@ -145,6 +161,8 @@ After extraction, look for the label in the input.
 **Look up per dataset:** [Cohort size and prevalence caveats](capabilities/cohort_size_caveats.md)
 
 **Problems to rule out:** [MEDS-DEV task support](problems/meds-dev/task-support.md), [Partial cohort](problems/missing/partial-cohort.md), [Differences between ETL versions](problems/etl/version-drift.md), [Known data errors](problems/quality/known-errors.md)
+
+**General findings:** [MEDS-DEV-S001](findings/MEDS-DEV-S001.md) Listing rule: a dataset is unlisted from a task when any split has fewer than 10 positive or 10 negative labels; [MEDS-DEV-S002](findings/MEDS-DEV-S002.md) The listing rule was not applied uniformly: cut-offs of 10 or 11, per split or overall, and some datasets never counted; [MEDS-DEV-S011](findings/MEDS-DEV-S011.md) Every valid trigger is a sample: subjects contribute unequal numbers of rows and ACES cannot pick one per subject; [MEDS-DEV-S013](findings/MEDS-DEV-S013.md) The same task file can give different cohorts under different ACES versions, and a file cannot state its version
 
 ## For agents
 

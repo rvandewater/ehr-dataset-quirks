@@ -413,7 +413,10 @@ evidence:
     nothing currently checks the build version. Table 'Dataset | Pin | Build used by the audit': 'MC-MED | 0.3.0
     | 0.5.0'. 'CDSL-MEDS 0.3.0 moved INPATIENT_DIAGNOSIS and MECHANICAL_VENTILATION from the admission to the discharge,
     because at admission they leaked the stay into every prediction. MEDS-DEV still pins 0.2.0.' Table row 'CDSL
-    | 0.2.0 | 0.4.0' (pinned vs audited build). 'ALOTT, HiRID and NWICU match.'
+    | 0.2.0 | 0.4.0' (pinned vs audited build). 'ALOTT, HiRID and NWICU match.' Open PR: fail when a dataset was
+    built by another ETL version than the pinned one. Open. 'Nothing checks that the dataset a task is extracted
+    from, or a model is run on, was built by that version'; table of nine datasets whose audit build was newer than
+    the pin; result.json does not record the ETL version.
 - id: EV-0032
   type: code
   url: >-
@@ -502,7 +505,7 @@ evidence:
     death: (None, 0); label: hospital_admission. readmission/hospital/30d labels any later HOSPITAL_ADMISSION and
     counts censored records as negative. readmission/hospital/30d: trigger hospital_discharge, label a later hospital_admission;
     SICdb in supported_datasets. Label: a hospital_admission within 30 days after a hospital_discharge. readmission/hospital/30d
-    lists ALOTT.
+    lists ALOTT. supported_datasets includes PICdb.
 - id: EV-0039
   type: issue
   url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/issues/23
@@ -527,7 +530,10 @@ evidence:
     on the demo (ETL 0.5.0): every one of 15 DIED discharges has a MEDS_DEATH; for 4, MEDS_DEATH falls after the
     discharge by up to about 23 h; on the full data labelling on DIED adds roughly 3-4% positives (aggregate counts).
     Open, no maintainer reply. MEDS_DEATH after the DIED discharge in 4 of 15 demo cases; open. Open report with
-    demo and aggregate full-data counts. Aggregate effect on positives. Same mechanism reported for MIMIC-IV.
+    demo and aggregate full-data counts. Aggregate effect on positives. Same mechanism reported for MIMIC-IV. Open.
+    MEDS_DEATH can be stamped after the HOSPITAL_DISCHARGE//DIED event; the target window closes at the discharge
+    and the death falls outside. On the public demo 4 of 15 deaths; on the full data about 3-4% more positives when
+    labelling on the DIED discharge (aggregate counts).
 - id: EV-0041
   type: code
   url: >-
@@ -1845,7 +1851,9 @@ evidence:
     Table rows: phenotyping/hospital_stay/heart_failure MC-MED 0.9985; phenotyping/hospital_stay/septicemia MC-MED
     0.9998; 'the label lies before the prediction time'. Row 'mortality/decompensation/icu_hourly_24h | CDSL | 0.9942
     | 0.9968 | 437/11'; 'Flagged by AUROC alone and not probed.' Row: 'phenotyping/hospital_stay/septicemia | ALOTT
-    | 0.9979 | 0.9992'. Row 'phenotyping/hospital_stay/septicemia | ALOTT | 0.9979 | 0.9992'.
+    | 0.9979 | 0.9992'. Row 'phenotyping/hospital_stay/septicemia | ALOTT | 0.9979 | 0.9992'. icu_transfer/in_hospital/first_24h
+    on PICdb: AUROC 0.9988; top features are ICU admission events. Result listed as suspected leakage. Open. Seventeen
+    accepted results with AUROC >= 0.99 traced to task definitions, not model skill.
 - id: EV-0167
   type: pr
   url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/477
@@ -1867,7 +1875,9 @@ evidence:
     'heart_failure | ALOTT | 0.943 | 0.986 | DIAGNOSIS//ICD//10CM//I50.23', 'septicemia | ALOTT | 0.912 | 0.997
     | DIAGNOSIS//ICD//10CM//A41.9', 'acute_kidney_failure | ALOTT | 0.926 | 0.982 | DIAGNOSIS//ICD//10CM//N17.9'.
     Leak table rows for ALOTT with the top diagnosis-code features. ALOTT leak features were DIAGNOSIS//ICD//10CM
-    codes. ALOTT leak features.
+    codes. ALOTT leak features. Merged 2026-12-08. The label lies before the prediction time; 'A task definition
+    can't exclude codes from a model's inputs, so every model sees the label.' Removing diagnosis codes was not
+    enough: past-history codes and discharge dispositions still carried the label.
 - id: EV-0168
   type: code
   url: >-

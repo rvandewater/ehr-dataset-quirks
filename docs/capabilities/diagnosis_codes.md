@@ -132,6 +132,26 @@ Limited by: [ALOTT-C001](../findings/ALOTT-C001.md) Diagnoses are ICD-10-CM only
 
 Evidence: [EV-1265](../evidence/ALOTT.md#EV-1265) ([rvandewater/ALOTT_MEDS@c040534: src/ALOTT_MEDS/event_configs.yaml#L93-L135](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/src/ALOTT_MEDS/event_configs.yaml#L93-L135)), [EV-1298](../evidence/ALOTT.md#EV-1298) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/ALOTT/predicates.yaml#L522-L526](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/ALOTT/predicates.yaml#L522-L526)), [EV-1276](../evidence/ALOTT.md#EV-1276) ([rvandewater/ALOTT_MEDS#23](https://github.com/rvandewater/ALOTT_MEDS/issues/23))
 
+### PIC { #PICdb }
+
+<span class="sev sev-medium">caveat</span> · pattern `^DIAGNOSIS//ICD//10CN//.* | ^ADMISSION_DIAGNOSIS//ICD//10CN//.*`
+
+DIAGNOSIS//ICD//10CN//&lt;dotted Chinese extended ICD-10 or ICD-O-3 code> (final, at discharge) and ADMISSION_DIAGNOSIS//ICD//10CN//&lt;code> (admitting, at admission). Match by dotted ICD-10 root (e.g. I10, C91[.]0); ICD-10-CM regexes do not apply. ICD10//&lt;code> parents only for valid WHO codes. In 0.0.x/0.1.0 the prefix was ICD10_CN.
+
+Limited by: [PICdb-C001](../findings/PICdb-C001.md) Diagnoses use a 7-character Chinese extension of ICD-10 plus ICD-O-3 codes; standard ICD-10 only as parent; [PICdb-L002](../findings/PICdb-L002.md) The admitting diagnosis is emitted as a coded event at admission time and MEDS-DEV diagnosis predicates match it; [PICdb-E001](../findings/PICdb-E001.md) ETL 0.2.0 renamed diagnosis codes to ICD//10CN and normalised units in codes; 0.3.0 only adds two descriptions
+
+Evidence: [EV-1373](../evidence/PICdb.md#EV-1373) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L160-L239](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L160-L239)), [EV-1374](../evidence/PICdb.md#EV-1374) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/predicates.yaml#L19-L30](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/predicates.yaml#L19-L30))
+
+### Zigong { #Zigong }
+
+<span class="sev sev-medium">caveat</span> · pattern `^DIAGNOSIS//ICD//.*`
+
+DIAGNOSIS//ICD//&lt;code> in the Chinese clinical extension of ICD-10 (shapes J18.900, A41.900x001), with ICD-O morphology codes and dagger/asterisk pairs mixed in; no edition token (open issue). Does not match ICD-10/ICD-10-CM regexes of other datasets without prefix truncation. Free-text description in text_value.
+
+Limited by: [Zigong-C001](../findings/Zigong-C001.md) Diagnoses use the Chinese clinical extension of ICD-10, but no edition is documented and none is in the code; [Zigong-L003](../findings/Zigong-L003.md) Diagnoses have no time in the source; the ETL stamps all of them at hospital discharge
+
+Evidence: [EV-1424](../evidence/Zigong.md#EV-1424) ([rvandewater/Zigong_MEDS@a7608bc: src/Zigong_MEDS/event_configs.yaml#L173-L188](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L173-L188)), [EV-1423](../evidence/Zigong.md#EV-1423) ([rvandewater/Zigong_MEDS#23](https://github.com/rvandewater/Zigong_MEDS/issues/23))
+
 ### EHRSHOT { #EHRSHOT }
 
 <span class="sev sev-ok">supported</span> · pattern `SNOMED/<code> | SNOMED//<code>//start`
@@ -160,6 +180,26 @@ condition_occurrence 60,427 rows; vocabulary not verified.
 
 Evidence: [EV-0907](../evidence/MedAlign.md#EV-0907) ([redivis.com/datasets/48nr-frxd97exb](https://redivis.com/datasets/48nr-frxd97exb))
 
+### Synthetic-SNUH { #Synthetic-SNUH }
+
+<span class="sev sev-medium">caveat</span> · pattern `^SNOMED//.*//start$`
+
+SNOMED//&lt;concept code>//start (standard concept; source KCD-7). No parent codes, so list concepts explicitly; rare diagnoses are absent (46 tasks undefinable).
+
+Limited by: [Synthetic-SNUH-C001](../findings/Synthetic-SNUH-C001.md) Diagnoses are standard SNOMED concepts, each derived from exactly one KCD-7 source code; [Synthetic-SNUH-M004](../findings/Synthetic-SNUH-M004.md) No concept_relationship table: codes have descriptions but no parent codes; [Synthetic-SNUH-Q002](../findings/Synthetic-SNUH-Q002.md) Rare codes and rare patient profiles are removed by design
+
+Evidence: [EV-1602](../evidence/Synthetic-SNUH.md#EV-1602) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L189-L197](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L189-L197))
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-medium">caveat</span> · pattern `^DIAGNOSIS//KCD8//.*`
+
+DIAGNOSIS//KCD8//&lt;undotted code>; only 17 distinct codes plus Others.
+
+Limited by: [K-MIMIC-C001](../findings/K-MIMIC-C001.md) Diagnoses are KCD-8 with only 17 distinct codes; the rest are pooled as Others
+
+Evidence: [EV-1644](../evidence/K-MIMIC.md#EV-1644) ([Medical-Event-Data-Standard/MEDS-DEV#372](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/372)), [EV-1662](../evidence/K-MIMIC.md#EV-1662) ([rvandewater/K_MIMIC_MEDS@de3f383: src/K_MIMIC_MEDS/configs/event_configs.yaml#L188-L200](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L188-L200))
+
 ### OMOP route (generic) { #OMOP }
 
 <span class="sev sev-ok">supported</span> · pattern `SNOMED//<code>//start`
@@ -172,7 +212,7 @@ Evidence: [EV-0926](../evidence/OMOP.md#EV-0926) ([rvandewater/OMOP_MEDS@5115be6
 
 ## No record
 
-Unknown for: [PIC](../datasets/PICdb.md), [Zigong](../datasets/Zigong.md), [Synthetic-SNUH](../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (215)
 

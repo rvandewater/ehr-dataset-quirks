@@ -45,7 +45,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`coding:icd-version-mix`](../problems/coding/icd-version-mix.md) (9):
+Other datasets with findings under [`coding:icd-version-mix`](../problems/coding/icd-version-mix.md) (13):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L013](MIMIC-IV-L013.md) The ICD-9 to ICD-10 switch (October 2015) makes the code edition a proxy for calendar period
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-S005](MIMIC-III-S005.md) Diagnosis predicates are ICD-9-CM prefix regexes on discharge-stamped codes; [MIMIC-III-C001](MIMIC-III-C001.md) All diagnoses and procedures are ICD-9-CM without decimal points; some billed codes are missing from the dictionaries
@@ -54,10 +54,14 @@ Other datasets with findings under [`coding:icd-version-mix`](../problems/coding
 - [NWICU](../datasets/NWICU.md): [NWICU-C005](NWICU-C005.md) Diagnoses mix ICD-9-CM and ICD-10-CM, stored without dots; MEDS-DEV predicates match ICD-10-CM only
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-C001](INSPIRE-C001.md) Diagnoses are Korean KCD codes cut to three characters, although documented and labelled as ICD-10-CM
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-C001](MC-MED-C001.md) The visit diagnosis is given in both ICD-9-CM and ICD-10-CM; the ETL emits both, so each diagnosis appears twice
+- [PIC](../datasets/PICdb.md): [PICdb-C001](PICdb-C001.md) Diagnoses use a 7-character Chinese extension of ICD-10 plus ICD-O-3 codes; standard ICD-10 only as parent
+- [Zigong](../datasets/Zigong.md): [Zigong-C001](Zigong-C001.md) Diagnoses use the Chinese clinical extension of ICD-10, but no edition is documented and none is in the code
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-C002](INSPECT-C002.md) Codes differ between the two MEDS builds: source codes (ICD) in Stanford's release, standard or source by option in OMOP_MEDS
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-C001](Synthetic-SNUH-C001.md) Diagnoses are standard SNOMED concepts, each derived from exactly one KCD-7 source code
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C001](OMOP-C001.md) Standard concepts by default in OMOP_MEDS, source concepts in meds_etl: the same data yields different codes
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C008](MEDS-DEV-C008.md) Diagnosis-group predicates are ICD-prefix regexes with a mechanical ICD-9 crosswalk, checked at 90% recall and 80% precision
 
-Other datasets with findings under [`coding:standard-vocab`](../problems/coding/standard-vocab.md) (14):
+Other datasets with findings under [`coding:standard-vocab`](../problems/coding/standard-vocab.md) (19):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-C001](MIMIC-IV-C001.md) Chart, lab and output items use local itemids; standard vocabularies come only from mimic-code maps with partial coverage; [MIMIC-IV-C006](MIMIC-IV-C006.md) Medication codes are free-text drug names plus NDC; eMAR codes include non-administration events such as 'Not Given'; [MIMIC-IV-C004](MIMIC-IV-C004.md) drg_type HCFA means MS-DRG; the yearly grouper version is not released and titles vary in spelling; [MIMIC-IV-E005](MIMIC-IV-E005.md) 173 lab codes have no description because 56 lab itemids are missing from the mimic-code LOINC map
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-M004](MIMIC-III-M004.md) CareVue and MetaVision use disjoint item ids for the same concept, and CareVue has extra free-text duplicates; [MIMIC-III-C001](MIMIC-III-C001.md) All diagnoses and procedures are ICD-9-CM without decimal points; some billed codes are missing from the dictionaries; [MIMIC-III-C003](MIMIC-III-C003.md) DRG codes come from three groupers with overlapping numbers and changing meanings; [MIMIC-III-C004](MIMIC-III-C004.md) Lab item ids have LOINC for most but not all items; charted items have no standard vocabulary; and 2 more
@@ -70,12 +74,17 @@ Other datasets with findings under [`coding:standard-vocab`](../problems/coding/
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-C004](MC-MED-C004.md) Labs, orders and medications use local names and identifiers; no LOINC, RxNorm or ATC in the MEDS build; [MC-MED-C002](MC-MED-C002.md) A few diagnosis values are not ICD codes: IMO placeholders and invalid ICD-9 values
 - [CDSL](../datasets/CDSL.md): [CDSL-C001](CDSL-C001.md) 'ICD-10' diagnoses are treated as ICD-10-CM / CIE-10-ES; no COVID-19 code; ICD-O morphology codes appear in diagnosis slots; [CDSL-C004](CDSL-C004.md) Medications are ATC5 plus ATC7 codes with Spanish names; a course, not an administration
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-C002](ALOTT-C002.md) All non-diagnosis codes are local: Epic procedure ids, flowsheet ids and medication names; no LOINC, RxNorm or NDC; [ALOTT-C001](ALOTT-C001.md) Diagnoses are ICD-10-CM only, as primary and secondary lists; about 4% of cells hold several codes
+- [PIC](../datasets/PICdb.md): [PICdb-C001](PICdb-C001.md) Diagnoses use a 7-character Chinese extension of ICD-10 plus ICD-O-3 codes; standard ICD-10 only as parent; [PICdb-C002](PICdb-C002.md) Item identifiers are local character strings; LOINC exists for part of the lab dictionary only; [PICdb-C003](PICdb-C003.md) Bilingual data: codes are built from English translations, Chinese originals kept as metadata
+- [Zigong](../datasets/Zigong.md): [Zigong-C001](Zigong-C001.md) Diagnoses use the Chinese clinical extension of ICD-10, but no edition is documented and none is in the code; [Zigong-C002](Zigong-C002.md) Labs and drugs use local names; the same analyte appears under several panel categories; [Zigong-E003](Zigong-E003.md) The ETL is a single config with no pre-MEDS step; vocabulary parents come only from optional suMEDS enrichment
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-C005](EHRSHOT-C005.md) Codes are OMOP vocabulary codes plus Stanford-local vocabularies; codes.parquet has no descriptions
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-C002](INSPECT-C002.md) Codes differ between the two MEDS builds: source codes (ICD) in Stanford's release, standard or source by option in OMOP_MEDS
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-C001](Synthetic-SNUH-C001.md) Diagnoses are standard SNOMED concepts, each derived from exactly one KCD-7 source code; [Synthetic-SNUH-M004](Synthetic-SNUH-M004.md) No concept_relationship table: codes have descriptions but no parent codes
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-C002](K-MIMIC-C002.md) Item ids are opaque local codes; labs carry Korean EDI codes and almost nothing matches MIMIC-IV
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C001](OMOP-C001.md) Standard concepts by default in OMOP_MEDS, source concepts in meds_etl: the same data yields different codes; [OMOP-C008](OMOP-C008.md) codes.parquet: custom-concept mappings only in meds_etl; full concept metadata in OMOP_MEDS 0.7.0; [OMOP-I001](OMOP-I001.md) 'OMOP' is a schema, not a dataset: content, vocabularies and conventions are set by each source's ETL
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C008](MEDS-DEV-C008.md) Diagnosis-group predicates are ICD-prefix regexes with a mechanical ICD-9 crosswalk, checked at 90% recall and 80% precision
 - *This dataset*: [MOVER-C002](MOVER-C002.md), [MOVER-S006](MOVER-S006.md)
 
-Other datasets with findings under [`coding:free-text`](../problems/coding/free-text.md) (13):
+Other datasets with findings under [`coding:free-text`](../problems/coding/free-text.md) (15):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-C005](MIMIC-IV-C005.md) HCPCS events are keyed on the short description, which for CPT codes is only the section name; [MIMIC-IV-C006](MIMIC-IV-C006.md) Medication codes are free-text drug names plus NDC; eMAR codes include non-administration events such as 'Not Given'; [MIMIC-IV-C004](MIMIC-IV-C004.md) drg_type HCFA means MS-DRG; the yearly grouper version is not released and titles vary in spelling
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-C007](MIMIC-III-C007.md) The admitting diagnosis is uncontrolled free text; the ETL attaches it to the admission event; [MIMIC-III-M013](MIMIC-III-M013.md) Prescriptions are free-text drug names from order entry; the drug string is the MEDS code
@@ -87,6 +96,8 @@ Other datasets with findings under [`coding:free-text`](../problems/coding/free-
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-C006](MC-MED-C006.md) Chief complaints are free text (752 distinct values), up to 8 per visit, split into fixed slots by the ETL; [MC-MED-C007](MC-MED-C007.md) Radiology impressions and diagnosis names are stored as text_value; impressions were de-identified automatically
 - [CDSL](../datasets/CDSL.md): [CDSL-C004](CDSL-C004.md) Medications are ATC5 plus ATC7 codes with Spanish names; a course, not an administration; [CDSL-M004](CDSL-M004.md) No mean arterial pressure, respiratory rate, GCS, weight or height; SpO2 has an unextracted Spanish free-text observation; [CDSL-C005](CDSL-C005.md) Spanish text and Latin-1 files: three tables are not UTF-8
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-C004](ALOTT-C004.md) Medication codes are free-text drug names with the dose unit (and MAR action) in the code; [ALOTT-M004](ALOTT-M004.md) Result values are free text: numeric where it parses, with Epic's 9999999 sentinel for non-numeric results
+- [PIC](../datasets/PICdb.md): [PICdb-C003](PICdb-C003.md) Bilingual data: codes are built from English translations, Chinese originals kept as metadata
+- [Zigong](../datasets/Zigong.md): [Zigong-C002](Zigong-C002.md) Labs and drugs use local names; the same analyte appears under several panel categories; [Zigong-C003](Zigong-C003.md) Text content is partly translated, partly Chinese: nursing notes, GCS labels, tube statuses, SF-36 answers
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M002](EHRSHOT-M002.md) Free-text values are removed; only the 100 most frequent categorical strings are kept
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-L006](MedAlign-L006.md) Note text is de-identified by hiding in plain sight: names and identifiers are replaced with realistic surrogates
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C007](OMOP-C007.md) Care site only as free text on the visit event
@@ -94,4 +105,4 @@ Other datasets with findings under [`coding:free-text`](../problems/coding/free-
 
 ## Record
 
-Node `finding:MOVER-C001` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/MOVER-C001/`. Source of truth: `data/findings/MOVER.yaml`. JSON: [`api/datasets/MOVER.json`](../api/datasets/MOVER.json).
+Node `finding:MOVER-C001` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MOVER-C001/`. Source of truth: `data/findings/MOVER.yaml`. JSON: [`api/datasets/MOVER.json`](../api/datasets/MOVER.json).

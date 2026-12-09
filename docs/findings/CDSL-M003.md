@@ -37,7 +37,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 - Related: [CDSL-M002](CDSL-M002.md) ([CDSL](../datasets/CDSL.md)) Vital-sign zeros mean 'not measured': most VITAL values are 0
 
-Other datasets with findings under [`missing:units`](../problems/missing/units.md) (13):
+Other datasets with findings under [`missing:units`](../problems/missing/units.md) (17):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-C002](MIMIC-IV-C002.md) Units are part of the code; rows without a unit get //UNK and one item can be split across several unit codes; [MIMIC-IV-S004](MIMIC-IV-S004.md) MEDS-DEV lab predicates match one exact item-and-unit code, and mean arterial pressure exists only in ICU charting; [MIMIC-IV-C008](MIMIC-IV-C008.md) omr holds only blood pressure, weight, height, BMI and eGFR, with unit-less variants and string values
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-M010](MIMIC-III-M010.md) Units sit in the code string; a row with a missing or different unit becomes a different code
@@ -50,10 +50,14 @@ Other datasets with findings under [`missing:units`](../problems/missing/units.m
 - [MOVER](../datasets/MOVER.md): [MOVER-C005](MOVER-C005.md) A flowsheet measurement is coded by template, display name and unit; the same vital sign has many codes; [MOVER-C006](MOVER-C006.md) Height is text in feet and inches and weight is in ounces; MOVER's documentation gives other units
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-C005](MC-MED-C005.md) Temperature is in Celsius at triage but Fahrenheit in the vitals table; lab units are part of the code
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-M003](ALOTT-M003.md) No units for flowsheet, lab or order values; values indicate weight in ounces, height in inches, temperature in Fahrenheit
+- [PIC](../datasets/PICdb.md): [PICdb-M005](PICdb-M005.md) Units are part of the code; missing units become UNK and intra-operative vitals take units from the dictionary
+- [Zigong](../datasets/Zigong.md): [Zigong-M004](Zigong-M004.md) Lab unit is part of the code; a missing unit becomes UNK and events carry no unit column
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-C003](EHRSHOT-C003.md) Lab results without a unit: EHRSHOT's labelers skip them, ACES cannot filter on units
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-M003](Synthetic-SNUH-M003.md) Measurement units are not recorded
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C003](OMOP-C003.md) Units: a code modifier from unit concept or source value; before 0.7.0 the unit was a concept_id
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C004](MEDS-DEV-C004.md) Lab thresholds live in each dataset's predicates, in that dataset's units; the task file's numbers are guidance only; [MEDS-DEV-C005](MEDS-DEV-C005.md) Lab predicates are exact code strings that embed item and unit, so an ETL rename silently empties them; [MEDS-DEV-E002](MEDS-DEV-E002.md) MEDS-Extract drops rows whose code has a null component or whose time cannot be parsed leniently; [MEDS-DEV-E005](MEDS-DEV-E005.md) MEDS has no field for units: they sit in the code string, a row column or code metadata, depending on the ETL
 - *This dataset*: [CDSL-L007](CDSL-L007.md)
 
 ## Record
 
-Node `finding:CDSL-M003` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/CDSL-M003/`. Source of truth: `data/findings/CDSL.yaml`. JSON: [`api/datasets/CDSL.json`](../api/datasets/CDSL.json).
+Node `finding:CDSL-M003` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/CDSL-M003/`. Source of truth: `data/findings/CDSL.yaml`. JSON: [`api/datasets/CDSL.json`](../api/datasets/CDSL.json).

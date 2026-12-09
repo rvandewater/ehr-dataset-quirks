@@ -26,9 +26,9 @@ Compare the summary statistics of two ETL versions before treating their outputs
 
 | Affected | Checked, not affected | Not assessed |
 |---|---|---|
-| [MIMIC-IV](#MIMIC-IV), [MIMIC-III](#MIMIC-III), [eICU-CRD](#eICU), [AmsterdamUMCdb](#AUMCdb), [HiRID](#HiRID), [SICdb](#SICdb), [NWICU](#NWICU), [MOVER](#MOVER), [MC-MED](#MC-MED), [CDSL](#CDSL), [ALOTT](#ALOTT), [EHRSHOT](#EHRSHOT), [INSPECT](#INSPECT), [OMOP route (generic)](#OMOP) | none | [INSPIRE](../../datasets/INSPIRE.md), [PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [MedAlign](../../datasets/MedAlign.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md) |
+| [MIMIC-IV](#MIMIC-IV), [MIMIC-III](#MIMIC-III), [eICU-CRD](#eICU), [AmsterdamUMCdb](#AUMCdb), [HiRID](#HiRID), [SICdb](#SICdb), [NWICU](#NWICU), [MOVER](#MOVER), [MC-MED](#MC-MED), [CDSL](#CDSL), [ALOTT](#ALOTT), [PIC](#PICdb), [Zigong](#Zigong), [EHRSHOT](#EHRSHOT), [INSPECT](#INSPECT), [Synthetic-SNUH](#Synthetic-SNUH), [Synthetic K-MIMIC](#K-MIMIC), [OMOP route (generic)](#OMOP), [MEDS-DEV and ACES (general)](#MEDS-DEV) | none | [INSPIRE](../../datasets/INSPIRE.md), [MedAlign](../../datasets/MedAlign.md) |
 
-## Datasets affected (14)
+## Datasets affected (19)
 
 ### MIMIC-IV { #MIMIC-IV }
 
@@ -276,6 +276,26 @@ Evidence: [EV-1242](../../evidence/ALOTT.md#EV-1242) [PhysioNet: ALarms, Outcome
 
 Evidence: [EV-1273](../../evidence/ALOTT.md#EV-1273) [ALOTT_MEDS 0.2.0 src/ALOTT_MEDS/event_configs.yaml (MESSY event configuration)](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/src/ALOTT_MEDS/event_configs.yaml#L357-L359); [EV-1249](../../evidence/ALOTT.md#EV-1249) [ALOTT_MEDS 0.2.0 README](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/README.md#L343-L361)
 
+### PIC { #PICdb }
+
+**[PICdb-M006](../../findings/PICdb-M006.md)** <span class="sev sev-low">low</span> *etl, inferred* · **ETL leaves out outcome flags, free-text diagnosis, ward ids, STORETIME and single-valued demographics.** Not mapped from the source: PATIENTS.EXPIRE_FLAG, ADMISSIONS.HOSPITAL_EXPIRE_FLAG, the free-text Chinese ADMISSIONS.DIAGNOSIS, HAS_CHARTEVENTS_DATA, EDREGTIME/EDOUTTIME, ICUSTAYS ward ids and LOS, STORETIME, chart VALUE text, and LANGUAGE, RELIGION and MARITAL_STATUS (a single value across the release). Dictionary tables are used only for code metadata. GENDER is a static event with null time.
+
+Evidence: [EV-1337](../../evidence/PICdb.md#EV-1337) [PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L129-L131); [EV-1348](../../evidence/PICdb.md#EV-1348) [PICdb_MEDS README](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md#L104-L126)
+
+**[PICdb-T007](../../findings/PICdb-T007.md)** <span class="sev sev-low">low</span> *etl, verified* · **CHARTEVENTS and OUTPUTEVENTS have a STORETIME; the ETL uses CHARTTIME only.** CHARTTIME is the time an observation was made and STORETIME the time it was entered or validated by staff, 'often by hours' later. The ETL stamps chart and output events at CHARTTIME and does not keep STORETIME, so data appear available at measurement time rather than at entry time.
+
+Evidence: [EV-1334](../../evidence/PICdb.md#EV-1334) [PIC official documentation source (Healthink/PIC pic-doc): time columns and date shifting page](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/times.vue); [EV-1339](../../evidence/PICdb.md#EV-1339) [PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L269-L329)
+
+### Zigong { #Zigong }
+
+**[Zigong-M002](../../findings/Zigong-M002.md)** <span class="sev sev-low">low</span> *dataset, verified* · **About a quarter of nursing-chart rows belong to stays outside the cohort and have no chart time.** The ETL README reports that 313,974 dtNursingChart rows (23%) belong to 723 stays that are not in dtBaseline and all have ChartTime = NA. They cannot be linked to a subject or timed, and the inner join drops them.
+
+Evidence: [EV-1417](../../evidence/Zigong.md#EV-1417) [Zigong_MEDS README](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L328-L330)
+
+**[Zigong-T007](../../findings/Zigong-T007.md)** <span class="sev sev-low">low</span> *etl, verified* · **Events before admission are kept down to about 24 h; later-than-discharge labs and nursing rows are dropped.** Lab results timed before admission (down to about -24 h) are kept, and nursing rows are kept from -24 h. They appear before the HOSPITAL_ADMISSION event at 1970-01-01 00:00 (i.e. on 1969-12-31). Lab rows after hospital discharge (reported 4,415 rows, 0.3%) and nursing rows after discharge (141) or more than 24 h before admission (9,011, including corrupt offsets of millions of hours) are dropped.
+
+Evidence: [EV-1412](../../evidence/Zigong.md#EV-1412) [Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L204-L211); [EV-1413](../../evidence/Zigong.md#EV-1413) [Zigong_MEDS README](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L328-L332)
+
 ### EHRSHOT { #EHRSHOT }
 
 **[EHRSHOT-T003](../../findings/EHRSHOT-T003.md)** <span class="sev sev-high">high</span> *etl, verified* · **The official MEDS release has no visit end and no discharge events.** convert_to_meds.py writes only subject_id, time (the event start), code, numeric_value, text_value, unit and omop_table; the FEMR event's end and visit_id are dropped. Visits are a single event at their start, so hospital and ICU discharge cannot be located. MEDS-DEV leaves hospital_discharge and icu_discharge undefined for EHRShot and marks all discharge-based tasks as not definable there.
@@ -304,6 +324,18 @@ Evidence: [EV-0891](../../evidence/INSPECT.md#EV-0891) [OMOP_MEDS #50: Categoric
 
 Evidence: [EV-0878](../../evidence/INSPECT.md#EV-0878) [Huang et al., INSPECT: A Multimodal Dataset for Pulmonary Embolism Diagnosis and Prognosis (arXiv 2311.10798v1)](https://arxiv.org/abs/2311.10798v1); [EV-0875](../../evidence/INSPECT.md#EV-0875) [MEDS-DEV datasets/INSPECT/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT/README.md); [EV-0877](../../evidence/INSPECT.md#EV-0877) [MEDS-DEV datasets/INSPECT-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md); [EV-0884](../../evidence/INSPECT.md#EV-0884) [INSPECT_public #7: Request for training, validation and test split](https://github.com/som-shahlab/INSPECT_public/issues/7)
 
+### Synthetic-SNUH { #Synthetic-SNUH }
+
+**[Synthetic-SNUH-T002](../../findings/Synthetic-SNUH-T002.md)** <span class="sev sev-low">low</span> *etl, verified* · **Identical same-day events collapse: events of the same code and value on one date are kept once.** With date-only times, two events with the same code and value on the same day become identical MEDS rows and are de-duplicated. Repeated same-day measurements with equal values, or repeated drug records, are undercounted relative to the OMOP tables.
+
+Evidence: [EV-1590](../../evidence/Synthetic-SNUH.md#EV-1590) [OMOP_MEDS docs/reference/time-handling.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md#L59-L63); [EV-1588](../../evidence/Synthetic-SNUH.md#EV-1588) [MEDS-DEV datasets/Synthetic-SNUH/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L127-L129)
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+**[K-MIMIC-M002](../../findings/K-MIMIC-M002.md)** <span class="sev sev-low">low</span> *etl, verified* · **Mortality flags, procedure values and store times of ICU tables are not extracted by K_MIMIC_MEDS.** Not extracted: hospital_expire_flag and icu_expire_flag, procedureevents.value, storetime of chart, input and output events, and the itemid columns of the two ICD tables. Because the flags are dropped, the 26 flagged deaths without a time are invisible unless the discharge location is used (L003). Chart events are timed at charttime, not at the time they were stored.
+
+Evidence: [EV-1669](../../evidence/K-MIMIC.md#EV-1669) [rvandewater/K_MIMIC_MEDS README.md](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L109-L111)
+
 ### OMOP route (generic) { #OMOP }
 
 **[OMOP-M001](../../findings/OMOP-M001.md)** <span class="sev sev-medium">medium</span> *etl, verified* · **Rows with concept 0 and no source mapping are dropped by meds_etl; OMOP_MEDS emits OMOP_&lt;table>//UNK.** meds_etl drops rows whose code is null (concept 0 without fallback). OMOP_MEDS keeps them under an UNK code, uses 'OMOP_&lt;table>//&lt;col>:&lt;id>' when a concept is missing from the concept table, and offers an opt-in source_value_fallback with a minimum count of 11.
@@ -326,18 +358,24 @@ Evidence: [EV-0919](../../evidence/OMOP.md#EV-0919) [OMOP_MEDS event_configs.yam
 
 Evidence: [EV-0873](../../evidence/EHRSHOT.md#EV-0873) [OMOP_MEDS #94: Tracking: extract more from OMOP tables (survey results)](https://github.com/rvandewater/OMOP_MEDS/issues/94); [EV-0919](../../evidence/OMOP.md#EV-0919) [OMOP_MEDS event_configs.yaml (v0.7.0)](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/src/OMOP_MEDS/configs/event_configs.yaml)
 
+### MEDS-DEV and ACES (general) { #MEDS-DEV }
+
+**[MEDS-DEV-E002](../../findings/MEDS-DEV-E002.md)** <span class="sev sev-medium">medium</span> *etl, verified* · **MEDS-Extract drops rows whose code has a null component or whose time cannot be parsed leniently.** In MEDS-Extract 0.7 and later a code built from several columns is null when any component is null, and the row is dropped unless the configuration coalesces the component (for example a missing unit to 'UNK'). Timestamp formats are strict by default (extraction aborts on a mismatch); with the lenient form an unparsable time becomes null and the row is dropped, since a non-static event may not have a null time. Both drops are logged as warnings, not written to the data. Whether lab results without a unit exist in a MEDS build is therefore a per-ETL configuration choice.
+
+Evidence: [EV-1572](../../evidence/MEDS-DEV.md#EV-1572) [MEDS_extract README, Null components in composite codes](https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/README.md#L802-L809); [EV-1573](../../evidence/MEDS-DEV.md#EV-1573) [MEDS_extract README, Strict vs. lenient timestamp parsing](https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/README.md#L889-L895); [EV-1574](../../evidence/MEDS-DEV.md#EV-1574) [MEDS_extract README, migration warning](https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/README.md#L30-L38)
+
 ## Checked and found not affected (0)
 
 None recorded.
 
-## Not assessed (7)
+## Not assessed (2)
 
 No finding and no explicit all-clear is recorded for these datasets. This means unknown, not unaffected.
 
-[INSPIRE](../../datasets/INSPIRE.md), [PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [MedAlign](../../datasets/MedAlign.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md)
+[INSPIRE](../../datasets/INSPIRE.md), [MedAlign](../../datasets/MedAlign.md)
 
 ## Tasks and capabilities touched
 
 MEDS-DEV tasks or task groups named by these findings: [abnormal_lab](../../tasks/index.md#abnormal_lab) (6), [mortality](../../tasks/index.md#mortality) (3), [length_of_stay](../../tasks/index.md#length_of_stay) (3), [icu_transfer](../../tasks/index.md#icu_transfer) (2), [new_diagnosis](../../tasks/index.md#new_diagnosis) (2), [readmission/hospital/30d](../../tasks/readmission/hospital/30d.md) (2), [length_of_stay/hospital/shorter_than_7d_after_24h](../../tasks/length_of_stay/hospital/shorter_than_7d_after_24h.md) (2), [abnormal_lab/blood_chemistry/metabolic_acidosis](../../tasks/index.md#abnormal_lab-blood_chemistry-metabolic_acidosis) (1), [abnormal_lab/vital](../../tasks/index.md#abnormal_lab-vital) (1), [abnormal_lab/vital/hypotension/first_24h](../../tasks/abnormal_lab/vital/hypotension/first_24h.md) (1), [readmission/icu/same_hospital_stay](../../tasks/readmission/icu/same_hospital_stay.md) (1), [postoperative_complication](../../tasks/index.md#postoperative_complication) (1), [disease_progression](../../tasks/index.md#disease_progression) (1), [length_of_stay/icu](../../tasks/index.md#length_of_stay-icu) (1), [mortality/in_icu](../../tasks/index.md#mortality-in_icu) (1), [icu_transfer/in_hospital/first_24h](../../tasks/icu_transfer/in_hospital/first_24h.md) (1).
 
-Capabilities limited by these findings: [Diagnosis codes present](../../capabilities/diagnosis_codes.md) (6), [Mean arterial pressure](../../capabilities/map.md) (5), [Oxygen saturation (SpO2)](../../capabilities/spo2.md) (5), [Emergency department visit events](../../capabilities/ed_visit.md) (3), [Code families that leak labels](../../capabilities/label_leak_families.md) (3), [ICU discharge event](../../capabilities/icu_discharge.md) (3), [History before the index stay](../../capabilities/longitudinal_history.md) (2), [Surgery or anaesthesia events](../../capabilities/surgery.md) (2), [End of record and censoring](../../capabilities/end_of_record.md) (2), [Procedure codes present](../../capabilities/procedure_codes.md) (2), [Creatinine](../../capabilities/creatinine.md) (2), [Hospital discharge event](../../capabilities/hospital_discharge.md) (2), [Cohort size and prevalence caveats](../../capabilities/cohort_size_caveats.md) (1), [Absolute timestamps](../../capabilities/absolute_time.md) (1), [Diagnosis codes carry a meaningful time](../../capabilities/diagnosis_codes_timestamped.md) (1), [Real time of day](../../capabilities/time_of_day_resolution.md) (1), [Potassium](../../capabilities/potassium.md) (1), [Sodium](../../capabilities/sodium.md) (1), [Glucose](../../capabilities/glucose.md) (1), [ICU admission event](../../capabilities/icu_admission.md) (1).
+Capabilities limited by these findings: [Diagnosis codes present](../../capabilities/diagnosis_codes.md) (6), [Mean arterial pressure](../../capabilities/map.md) (5), [Oxygen saturation (SpO2)](../../capabilities/spo2.md) (5), [Emergency department visit events](../../capabilities/ed_visit.md) (3), [History before the index stay](../../capabilities/longitudinal_history.md) (3), [Code families that leak labels](../../capabilities/label_leak_families.md) (3), [ICU discharge event](../../capabilities/icu_discharge.md) (3), [Surgery or anaesthesia events](../../capabilities/surgery.md) (2), [End of record and censoring](../../capabilities/end_of_record.md) (2), [Procedure codes present](../../capabilities/procedure_codes.md) (2), [Creatinine](../../capabilities/creatinine.md) (2), [Hospital discharge event](../../capabilities/hospital_discharge.md) (2), [Cohort size and prevalence caveats](../../capabilities/cohort_size_caveats.md) (1), [Absolute timestamps](../../capabilities/absolute_time.md) (1), [Diagnosis codes carry a meaningful time](../../capabilities/diagnosis_codes_timestamped.md) (1), [Real time of day](../../capabilities/time_of_day_resolution.md) (1), [Potassium](../../capabilities/potassium.md) (1), [Sodium](../../capabilities/sodium.md) (1), [Glucose](../../capabilities/glucose.md) (1), [ICU admission event](../../capabilities/icu_admission.md) (1).

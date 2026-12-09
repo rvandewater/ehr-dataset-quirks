@@ -70,9 +70,9 @@ The built site is static: any web server or static host can serve the `site/` di
 builds the site and deploys it. To use it: push the repository to GitHub, then in *Settings > Pages* set
 *Source* to *GitHub Actions*. The site appears at `https://<user>.github.io/<repository>/`.
 
-**Set the site URL first.** `site_url` in `zensical.toml` is a placeholder (`https://example.org/ehr-dataset-quirks/`).
-It is the base of every IRI in the knowledge-graph exports and of the links in `llms.txt`. Set it to the real
-address and run `uv run scripts/generate.py` again before publishing.
+**Site URL.** `site_url` in `zensical.toml` is `https://rvandewater.github.io/ehr-dataset-quirks/`.
+It is the base of every IRI in the knowledge-graph exports and of the links in `llms.txt`. If you host the site
+elsewhere, change it and run `uv run scripts/generate.py` again before publishing.
 
 **Elsewhere.** Run `uv run zensical build --clean` and copy `site/` to the host (GitLab Pages, Netlify, an
 institutional server). See <https://zensical.org/docs/publish-your-site/>.

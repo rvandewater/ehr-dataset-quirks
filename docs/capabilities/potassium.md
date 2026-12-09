@@ -138,6 +138,26 @@ Limited by: [ALOTT-C003](../findings/ALOTT-C003.md) One analyte is spread over m
 
 Evidence: [EV-1302](../evidence/ALOTT.md#EV-1302) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/ALOTT/predicates.yaml#L9-L520](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/ALOTT/predicates.yaml#L9-L520))
 
+### PIC { #PICdb }
+
+<span class="sev sev-info">unknown</span> · pattern `LAB//<ITEMID>//<unit>` · *inferred*
+
+No predicate and no item id in public code; codes follow LAB//&lt;ITEMID>//&lt;unit> with names in codes.parquet (D_LABITEMS).
+
+Limited by: [PICdb-C002](../findings/PICdb-C002.md) Item identifiers are local character strings; LOINC exists for part of the lab dictionary only
+
+Evidence: [EV-1314](../evidence/PICdb.md#EV-1314) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md)), [EV-1378](../evidence/PICdb.md#EV-1378) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L246-L247](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L246-L247))
+
+### Zigong { #Zigong }
+
+<span class="sev sev-info">unknown</span> · pattern `LAB//<Category>//<Item>//<Unit> (item names not public)` · *inferred*
+
+No MEDS-DEV predicate. Lab codes follow LAB//&lt;Category>//&lt;Item>//&lt;Unit>; the README gives LAB//Blood gas//K//mEq/L as a format example, but the exact potassium item names and panels are not listed in public code.
+
+Limited by: [Zigong-C002](../findings/Zigong-C002.md) Labs and drugs use local names; the same analyte appears under several panel categories
+
+Evidence: [EV-1456](../evidence/Zigong.md#EV-1456) ([rvandewater/Zigong_MEDS@a7608bc: README.md#L173-L177](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L173-L177))
+
 ### EHRSHOT { #EHRSHOT }
 
 <span class="sev sev-ok">supported</span> · pattern `LOINC/2823-3, LOINC/6298-4, LOINC/39789-3`
@@ -170,9 +190,25 @@ Evidence: [EV-0911](../evidence/MedAlign.md#EV-0911) ([github.com/Medical-Event-
 
 ### Synthetic-SNUH { #Synthetic-SNUH }
 
-No task-support record; status unknown.
+<span class="sev sev-medium">caveat</span> · pattern `LOINC//2823-3`
+
+LOINC//2823-3 (serum/plasma, median 4.2, mmol/L by inference); used by the next-result hyperkalemia tasks.
+
+Limited by: [Synthetic-SNUH-M003](../findings/Synthetic-SNUH-M003.md) Measurement units are not recorded
+
+Evidence: [EV-1623](../evidence/Synthetic-SNUH.md#EV-1623) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L85-L107](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L85-L107))
 
 MEDS-DEV `Synthetic-SNUH` predicate: `LOINC//2823-3 [value >= 0]`
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-medium">caveat</span> · pattern `LAB//RESULT//001L3044//mmol/L`
+
+LAB//RESULT//001L3044//mmol/L; hyperkalaemia tasks have fewer than 10 positives.
+
+Limited by: [K-MIMIC-C002](../findings/K-MIMIC-C002.md) Item ids are opaque local codes; labs carry Korean EDI codes and almost nothing matches MIMIC-IV
+
+Evidence: [EV-1644](../evidence/K-MIMIC.md#EV-1644) ([Medical-Event-Data-Standard/MEDS-DEV#372](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/372))
 
 ### OMOP route (generic) { #OMOP }
 
@@ -186,7 +222,7 @@ Evidence: [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6
 
 ## No record
 
-Unknown for: [PIC](../datasets/PICdb.md), [Zigong](../datasets/Zigong.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (3)
 

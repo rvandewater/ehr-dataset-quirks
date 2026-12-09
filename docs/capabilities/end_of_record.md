@@ -132,6 +132,26 @@ Limited by: [ALOTT-T010](../findings/ALOTT-T010.md) Records are short: the media
 
 Evidence: [EV-1242](../evidence/ALOTT.md#EV-1242) ([physionet.org/content/alott/1.0.0](https://physionet.org/content/alott/1.0.0/)), [EV-1246](../evidence/ALOTT.md#EV-1246) ([rvandewater/ALOTT_MEDS@52bab1c: tests/regression/full_summary_stats.json](https://github.com/rvandewater/ALOTT_MEDS/blob/52bab1c9bdf137d9a478bd0dca07cc9cc4046ed2/tests/regression/full_summary_stats.json))
 
+### PIC { #PICdb }
+
+<span class="sev sev-medium">caveat</span> · *inferred*
+
+A subject's record ends at the last HOSPITAL_DISCHARGE (or MEDS_DEATH). Nothing is known afterwards: no out-of-hospital deaths and no non-ICU encounters, so absence of later events is not evidence of survival or of no readmission.
+
+Limited by: [PICdb-L003](../findings/PICdb-L003.md) Deaths are recorded only in hospital: no out-of-hospital follow-up at all; [PICdb-L007](../findings/PICdb-L007.md) PIC contains only hospital admissions with an ICU stay, and the admitting department is often the ICU itself
+
+Evidence: [EV-1320](../evidence/PICdb.md#EV-1320) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/patients.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/patients.vue))
+
+### Zigong { #Zigong }
+
+<span class="sev sev-medium">caveat</span>
+
+In-stay data end at HOSPITAL_DISCHARGE (labs and nursing rows after it are dropped; prescriptions are not). Afterwards only FOLLOW_UP_VITAL_STATUS, SF36 and MEDS_DEATH events at follow-up; subjects without follow-up are censored at discharge without a marker.
+
+Limited by: [Zigong-L006](../findings/Zigong-L006.md) Out-of-hospital deaths come from manual family follow-up at 1 to 2 years, recorded only if the family agreed; [Zigong-L008](../findings/Zigong-L008.md) Follow-up events after discharge reveal vital status; SF-36 answers exist only for contacted survivors; [Zigong-L010](../findings/Zigong-L010.md) Prescriptions are not bounded by discharge: orders can follow HOSPITAL_DISCHARGE and MEDS_DEATH
+
+Evidence: [EV-1396](../evidence/Zigong.md#EV-1396) ([rvandewater/Zigong_MEDS@a7608bc: src/Zigong_MEDS/event_configs.yaml#L779-L793](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L779-L793))
+
 ### EHRSHOT { #EHRSHOT }
 
 <span class="sev sev-medium">caveat</span>
@@ -162,6 +182,24 @@ Limited by: [MedAlign-L003](../findings/MedAlign-L003.md) The 'time anchor' of e
 
 Evidence: [EV-0908](../evidence/MedAlign.md#EV-0908) ([arxiv.org/abs/2308.14089v2](https://arxiv.org/abs/2308.14089v2)), [EV-0907](../evidence/MedAlign.md#EV-0907) ([redivis.com/datasets/48nr-frxd97exb](https://redivis.com/datasets/48nr-frxd97exb))
 
+### Synthetic-SNUH { #Synthetic-SNUH }
+
+<span class="sev sev-medium">caveat</span> · *inferred*
+
+observation_period has one row per person; OMOP_MEDS can time its end at 23:59:59 of the end date. The period is synthetic.
+
+Evidence: [EV-1621](../evidence/Synthetic-SNUH.md#EV-1621) ([rvandewater/OMOP_MEDS@5115be6: docs/reference/time-handling.md#L50-L51](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md#L50-L51)), [EV-1585](../evidence/Synthetic-SNUH.md#EV-1585) ([khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0))
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-medium">caveat</span> · pattern `^HOSPITAL_DISCHARGE//.*`
+
+The hospital discharge is the nominal end, but events continue up to about 26 h after it.
+
+Limited by: [K-MIMIC-L001](../findings/K-MIMIC-L001.md) 11-19% of bedside and laboratory events are timestamped after hospital discharge
+
+Evidence: [EV-1684](../evidence/K-MIMIC.md#EV-1684) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L122-L124](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L122-L124))
+
 ### OMOP route (generic) { #OMOP }
 
 <span class="sev sev-ok">supported</span>
@@ -174,7 +212,7 @@ Evidence: [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6
 
 ## No record
 
-Unknown for: [PIC](../datasets/PICdb.md), [Zigong](../datasets/Zigong.md), [Synthetic-SNUH](../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (194)
 

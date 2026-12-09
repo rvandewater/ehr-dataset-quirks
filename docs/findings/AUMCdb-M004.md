@@ -32,7 +32,7 @@ All free-text fields and imaging were removed for anonymisation. freetextitems c
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`missing:modality`](../problems/missing/modality.md) (15):
+Other datasets with findings under [`missing:modality`](../problems/missing/modality.md) (18):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-M001](MIMIC-IV-M001.md) Bedside vital signs and other charted data exist only for ICU stays; ward patients have labs and medications but no vitals; [MIMIC-IV-M004](MIMIC-IV-M004.md) MIMIC-IV-ED is a separate project covering 2011-2019 only, and the released ETL does not map it; [MIMIC-IV-M005](MIMIC-IV-M005.md) Clinical notes are a separate project (MIMIC-IV-Note 2.2) and are not in the MEDS output; [MIMIC-IV-M006](MIMIC-IV-M006.md) Microbiology is in the source but the ETL does not extract it
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-I004](MIMIC-III-I004.md) The open demo is 100 patients who all eventually die, without notes; it is unsuitable for estimating outcome rates; [MIMIC-III-M002](MIMIC-III-M002.md) The ETL does not read notes, microbiology, charted dates, callout, caregivers or the CPT dictionary; [MIMIC-III-M015](MIMIC-III-M015.md) Clinical notes exist in MIMIC-III but not in the demo or the MEDS build; note times are often date-only
@@ -45,13 +45,16 @@ Other datasets with findings under [`missing:modality`](../problems/missing/moda
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-M004](MC-MED-M004.md) No consciousness score (GCS/AVPU), no clinical notes except radiology impressions, no procedures or DRG; [MC-MED-M001](MC-MED-M001.md) Waveforms (lead II ECG, PPG, respiration) are in the release but not in the MEDS build
 - [CDSL](../datasets/CDSL.md): [CDSL-C006](CDSL-C006.md) Imaging metadata: one IMAGING event per image file, so a CT study yields hundreds of identical events
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-M001](ALOTT-M001.md) Telemetry (alarms, 2-second measurements, waveforms) is the bulk of ALOTT and is not in the MEDS build; [ALOTT-M006](ALOTT-M006.md) No coded procedures, DRG, notes or microbiology table; orders are the only procedure signal
+- [PIC](../datasets/PICdb.md): [PICdb-T006](PICdb-T006.md) ICU vital signs are intermittent nurse-charted values; frequent monitoring exists only during surgery; [PICdb-M004](PICdb-M004.md) No clinical notes, report contents, waveforms, procedure codes, DRG or transfer history
+- [Zigong](../datasets/Zigong.md): [Zigong-M003](Zigong-M003.md) Seven tables only: no procedures, microbiology, waveforms or administration records
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M001](EHRSHOT-M001.md) No clinical text and no images; the 14 chest X-ray labels cannot be recomputed
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L003](INSPECT-L003.md) PE labels come from an NLP model on report impressions; the paper shifts PE prediction 24 h before the CT to avoid feature leakage; [INSPECT-M001](INSPECT-M001.md) The note table has 9.7 million rows and no text; only report impressions are released, with the images
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-M004](MedAlign-M004.md) Unlike EHRSHOT and INSPECT, MedAlign includes note text
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-M001](Synthetic-SNUH-M001.md) No vital signs, notes, allergies, immunisations, imaging or pathology; several OMOP tables are empty
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-M002](OMOP-M002.md) Note text is not emitted by OMOP_MEDS; meds_etl writes it as text_value
 - *This dataset*: [AUMCdb-M003](AUMCdb-M003.md), [AUMCdb-M005](AUMCdb-M005.md)
 
-Other datasets with findings under [`coding:free-text`](../problems/coding/free-text.md) (13):
+Other datasets with findings under [`coding:free-text`](../problems/coding/free-text.md) (15):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-C005](MIMIC-IV-C005.md) HCPCS events are keyed on the short description, which for CPT codes is only the section name; [MIMIC-IV-C006](MIMIC-IV-C006.md) Medication codes are free-text drug names plus NDC; eMAR codes include non-administration events such as 'Not Given'; [MIMIC-IV-C004](MIMIC-IV-C004.md) drg_type HCFA means MS-DRG; the yearly grouper version is not released and titles vary in spelling
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-C007](MIMIC-III-C007.md) The admitting diagnosis is uncontrolled free text; the ETL attaches it to the admission event; [MIMIC-III-M013](MIMIC-III-M013.md) Prescriptions are free-text drug names from order entry; the drug string is the MEDS code
@@ -63,6 +66,8 @@ Other datasets with findings under [`coding:free-text`](../problems/coding/free-
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-C006](MC-MED-C006.md) Chief complaints are free text (752 distinct values), up to 8 per visit, split into fixed slots by the ETL; [MC-MED-C007](MC-MED-C007.md) Radiology impressions and diagnosis names are stored as text_value; impressions were de-identified automatically
 - [CDSL](../datasets/CDSL.md): [CDSL-C004](CDSL-C004.md) Medications are ATC5 plus ATC7 codes with Spanish names; a course, not an administration; [CDSL-M004](CDSL-M004.md) No mean arterial pressure, respiratory rate, GCS, weight or height; SpO2 has an unextracted Spanish free-text observation; [CDSL-C005](CDSL-C005.md) Spanish text and Latin-1 files: three tables are not UTF-8
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-C004](ALOTT-C004.md) Medication codes are free-text drug names with the dose unit (and MAR action) in the code; [ALOTT-M004](ALOTT-M004.md) Result values are free text: numeric where it parses, with Epic's 9999999 sentinel for non-numeric results
+- [PIC](../datasets/PICdb.md): [PICdb-C003](PICdb-C003.md) Bilingual data: codes are built from English translations, Chinese originals kept as metadata
+- [Zigong](../datasets/Zigong.md): [Zigong-C002](Zigong-C002.md) Labs and drugs use local names; the same analyte appears under several panel categories; [Zigong-C003](Zigong-C003.md) Text content is partly translated, partly Chinese: nursing notes, GCS labels, tube statuses, SF-36 answers
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M002](EHRSHOT-M002.md) Free-text values are removed; only the 100 most frequent categorical strings are kept
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-L006](MedAlign-L006.md) Note text is de-identified by hiding in plain sight: names and identifiers are replaced with realistic surrogates
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C007](OMOP-C007.md) Care site only as free text on the visit event
@@ -70,4 +75,4 @@ Other datasets with findings under [`coding:free-text`](../problems/coding/free-
 
 ## Record
 
-Node `finding:AUMCdb-M004` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/AUMCdb-M004/`. Source of truth: `data/findings/AUMCdb.yaml`. JSON: [`api/datasets/AUMCdb.json`](../api/datasets/AUMCdb.json).
+Node `finding:AUMCdb-M004` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/AUMCdb-M004/`. Source of truth: `data/findings/AUMCdb.yaml`. JSON: [`api/datasets/AUMCdb.json`](../api/datasets/AUMCdb.json).

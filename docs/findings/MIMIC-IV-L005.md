@@ -41,7 +41,7 @@ Limits these capabilities for defining tasks on this dataset:
 - Related: [MIMIC-IV-L006](MIMIC-IV-L006.md) ([MIMIC-IV](../datasets/MIMIC-IV.md)) The discharge code contains the disposition (HOSPITAL_DISCHARGE//DIED, //HOSPICE), visible to tasks that predict at discharge
 - Related: [MIMIC-IV-L007](MIMIC-IV-L007.md) ([MIMIC-IV](../datasets/MIMIC-IV.md)) MEDS_DEATH can fall after the HOSPITAL_DISCHARGE//DIED event, so in-hospital mortality tasks miss deaths
 
-Other datasets with findings under [`leakage:outcome-in-static`](../problems/leakage/outcome-in-static.md) (9):
+Other datasets with findings under [`leakage:outcome-in-static`](../problems/leakage/outcome-in-static.md) (12):
 
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-E006](MIMIC-III-E006.md) No outcome flags are emitted as static or admission-time events; only GENDER is static
 - [eICU-CRD](../datasets/eICU.md): [eICU-L011](eICU-L011.md) APACHE tables hold actual outcomes next to predictions and carry no timestamp; the ETL leaves them out; [eICU-L012](eICU-L012.md) Patient-table outcome fields sit on the admission row; the ETL emits them only at discharge time
@@ -51,9 +51,12 @@ Other datasets with findings under [`leakage:outcome-in-static`](../problems/lea
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-L003](MC-MED-L003.md) HOSPITAL_DISCHARGE carries the discharge disposition in the code (including Expired) and the hospital LOS as value; [MC-MED-L006](MC-MED-L006.md) visits.csv has next-visit outcome and visit-count columns on each row; the ETL does not extract them
 - [CDSL](../datasets/CDSL.md): [CDSL-L004](CDSL-L004.md) In the pinned ETL 0.2.0, MECHANICAL_VENTILATION and INPATIENT_DIAGNOSIS sit at hospital admission and reveal the stay's course
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-L003](ALOTT-L003.md) Admission and discharge codes embed admission type, source and discharge destination; reason for visit is in text_value
+- [PIC](../datasets/PICdb.md): [PICdb-L005](PICdb-L005.md) Source rows carry HOSPITAL_EXPIRE_FLAG and EXPIRE_FLAG; the ETL does not emit them
+- [Zigong](../datasets/Zigong.md): [Zigong-L004](Zigong-L004.md) dtICD.Status_Discharge is 'dead' on every diagnosis of a patient who died; the ETL keeps it as an event column
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L005](OMOP-L005.md) DISCHARGED_TO and visit-level attributes: placed at visit end by OMOP_MEDS, and visit joins can carry future information
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T005](MEDS-DEV-T005.md) Static (null-time) rows are dropped by ACES unless used as patient_demographics, but every model sample can read them
 - *This dataset*: [MIMIC-IV-L004](MIMIC-IV-L004.md)
 
 ## Record
 
-Node `finding:MIMIC-IV-L005` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/MIMIC-IV-L005/`. Source of truth: `data/findings/MIMIC-IV.yaml`. JSON: [`api/datasets/MIMIC-IV.json`](../api/datasets/MIMIC-IV.json).
+Node `finding:MIMIC-IV-L005` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MIMIC-IV-L005/`. Source of truth: `data/findings/MIMIC-IV.yaml`. JSON: [`api/datasets/MIMIC-IV.json`](../api/datasets/MIMIC-IV.json).

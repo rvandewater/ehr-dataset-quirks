@@ -56,7 +56,7 @@ Limits these capabilities for defining tasks on this dataset:
 - Related: [SICdb-M004](SICdb-M004.md) ([SICdb](../datasets/SICdb.md)) The MEDS build contains hourly aggregates only; the once-per-minute signal stays packed in data_float_h.rawdata
 - Related: [SICdb-E002](SICdb-E002.md) ([SICdb](../datasets/SICdb.md)) The default branch has three unreleased output changes while still reporting version 0.4.0
 
-Other datasets with findings under [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) (13):
+Other datasets with findings under [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) (17):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L002](MIMIC-IV-L002.md) The ETL stamps all billing codes (ICD diagnoses, ICD procedures, DRG, HCPCS) at the hospital discharge time; [MIMIC-IV-L004](MIMIC-IV-L004.md) DRG events carry APR-DRG severity and risk-of-mortality subclasses as extension columns; [MIMIC-IV-S006](MIMIC-IV-S006.md) MEDS-DEV removed its phenotyping tasks after MIMIC-IV scored AUROC 1.0: the stay's diagnoses sit at the discharge trigger; [MIMIC-IV-T005](MIMIC-IV-T005.md) Many events share the admission and discharge timestamps, so their order within the timestamp is arbitrary
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-L003](MIMIC-III-L003.md) ICD-9 diagnoses have no timestamp and are coded for billing after the stay; the ETL stamps them at hospital discharge; [MIMIC-III-L005](MIMIC-III-L005.md) The discharge event code contains the discharge location, including death (DEAD/EXPIRED); [MIMIC-III-L004](MIMIC-III-L004.md) ICD-9 procedures, DRG (with APR severity and mortality) and CPT codes are also stamped at discharge by the ETL; [MIMIC-III-T010](MIMIC-III-T010.md) Death, discharge and all billing codes of a fatal stay share (almost) one timestamp, with administrative inconsistencies
@@ -69,11 +69,15 @@ Other datasets with findings under [`leakage:end-of-stay-timestamp`](../problems
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-L001](MC-MED-L001.md) The primary ED diagnosis (ICD-9 and ICD-10) and its free-text name are stamped at ED departure; [MC-MED-L003](MC-MED-L003.md) HOSPITAL_DISCHARGE carries the discharge disposition in the code (including Expired) and the hospital LOS as value; [MC-MED-T006](MC-MED-T006.md) Past medical history and home medications are per-patient lists with dates only; the ETL stamps them at 00:00
 - [CDSL](../datasets/CDSL.md): [CDSL-L005](CDSL-L005.md) Coded diagnoses, procedures and neoplasms have no time; stamped at discharge since 0.2.0 (1970-01-01 before)
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-L002](ALOTT-L002.md) Primary and secondary diagnoses are stamped at the discharge time, tied with the discharge event
+- [PIC](../datasets/PICdb.md): [PICdb-L001](PICdb-L001.md) Diagnosis codes are billing codes assigned at the end of the stay, with no timestamp; the ETL stamps them at discharge; [PICdb-L009](PICdb-L009.md) EMR_SYMPTOMS are NLP extractions from notes including discharge summaries, timed at note recording time
+- [Zigong](../datasets/Zigong.md): [Zigong-L003](Zigong-L003.md) Diagnoses have no time in the source; the ETL stamps all of them at hospital discharge
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L002](INSPECT-L002.md) With the billing guard, the CTPA billing code moves to the visit end: 32% of triggers sit at hospital discharge
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-T004](K-MIMIC-T004.md) Diagnoses and ICD procedures are timed at hospital discharge (K_MIMIC_MEDS)
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L004](OMOP-L004.md) meds_etl stores the visit end as an 'end' column on the admission row
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T001](MEDS-DEV-T001.md) ACES merges all rows of a subject at one timestamp into a single event, so order within a timestamp does not exist; [MEDS-DEV-T003](MEDS-DEV-T003.md) prediction_time is inclusive: a prediction at a discharge timestamp may use everything stamped at that timestamp
 - *This dataset*: [SICdb-L006](SICdb-L006.md), [SICdb-L008](SICdb-L008.md), [SICdb-L007](SICdb-L007.md), [SICdb-L010](SICdb-L010.md)
 
-Other datasets with findings under [`etl:known-bug`](../problems/etl/known-bug.md) (10):
+Other datasets with findings under [`etl:known-bug`](../problems/etl/known-bug.md) (14):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L010](MIMIC-IV-L010.md) Out-of-hospital deaths have a date only; the ETL places them at midnight, before any other event of that day; [MIMIC-IV-E003](MIMIC-IV-E003.md) Seven early ETL releases install a broken pipeline unless their replacement release is used; [MIMIC-IV-E004](MIMIC-IV-E004.md) Demo builds are labelled with dataset_name MIMIC-IV; only dataset_version tells demo from full data; [MIMIC-IV-E005](MIMIC-IV-E005.md) 173 lab codes have no description because 56 lab itemids are missing from the mimic-code LOINC map
 - [eICU-CRD](../datasets/eICU.md): [eICU-E004](eICU-E004.md) ETL releases before 0.1.0 produced empty vital events, multiple births and wrong birth dates; [eICU-L007](eICU-L007.md) CAREPLAN_EOL is stamped at the end-of-life discussion time, usually long before it was saved; [eICU-M021](eICU-M021.md) Most events carry no icustay_id, so labs, vitals and medications cannot be tied to a unit stay
@@ -82,12 +86,16 @@ Other datasets with findings under [`etl:known-bug`](../problems/etl/known-bug.m
 - [NWICU](../datasets/NWICU.md): [NWICU-E003](NWICU-E003.md) A subject could receive two MEDS_DEATH events in a configuration the ETL cannot guard (none in release 0.1.0)
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-T004](INSPIRE-T004.md) Operation attributes sit at 00:00 of the operation day, a median of 11.4 hours before the patient enters the OR; [INSPIRE-C005](INSPIRE-C005.md) Seven ward-vital codes carry a value-scale string as their unit (0/1, 1/2/3/4, ...); [INSPIRE-E002](INSPIRE-E002.md) In ETL releases up to 1.2.0, a death registered on the day it happened is stamped at 00:00, before the actual death
 - [CDSL](../datasets/CDSL.md): [CDSL-L004](CDSL-L004.md) In the pinned ETL 0.2.0, MECHANICAL_VENTILATION and INPATIENT_DIAGNOSIS sit at hospital admission and reveal the stay's course
+- [PIC](../datasets/PICdb.md): [PICdb-L006](PICdb-L006.md) Most ICU admissions are stamped before their hospital admission, which breaks ICU-transfer task logic; [PICdb-M007](PICdb-M007.md) Microbiology rows often lack an antibiotic id; some specimen ids are composites missing from D_ITEMS
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-L004](EHRSHOT-L004.md) Billing rows without a visit that copy a visit-linked billing row keep their original date under OMOP_MEDS 0.7.0
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-C003](INSPECT-C003.md) OMOP_MEDS before 0.7.0 dropped categorical results and built some codes from concept IDs on INSPECT; [INSPECT-E001](INSPECT-E001.md) Visit-less billing copies stay on their date under OMOP_MEDS 0.7.0: 190,929 rows in INSPECT v1.2
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-E001](Synthetic-SNUH-E001.md) Date-only OMOP exports lost every event before OMOP_MEDS PR #43; MEDS-DEV requires 0.7.0
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E001](K-MIMIC-E001.md) The ji-ch01 conversion stamps diagnoses at admission time, leaking discharge diagnoses
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C002](OMOP-C002.md) Before 0.7.0 drug, era, device and specimen codes ended in a concept_id and could collide with real codes; [OMOP-L002](OMOP-L002.md) The billing guard cannot move rows without a visit_occurrence_id; [OMOP-L006](OMOP-L006.md) Era tables are derived over whole eras; start events carried end-of-era counts before 0.7.0; [OMOP-M002](OMOP-M002.md) Note text is not emitted by OMOP_MEDS; meds_etl writes it as text_value; and 5 more
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C002](MEDS-DEV-C002.md) Range-only predicates (code: null) do not work: the 2025 abnormal-lab tasks gave all-negative labels; [MEDS-DEV-M005](MEDS-DEV-M005.md) Stays with no closing event are dropped from event-bound tasks, and before ACES 0.8.1 they produced null rows; [MEDS-DEV-S013](MEDS-DEV-S013.md) The same task file can give different cohorts under different ACES versions, and a file cannot state its version; [MEDS-DEV-T006](MEDS-DEV-T006.md) ACES 0.8.0 and 0.8.1 dropped MEDS_BIRTH rows, so age filters kept children; fixed in 0.8.2; and 3 more
 - *This dataset*: [SICdb-L001](SICdb-L001.md), [SICdb-L010](SICdb-L010.md), [SICdb-C008](SICdb-C008.md), [SICdb-E003](SICdb-E003.md)
 
-Other datasets with findings under [`missing:sampling-aggregation`](../problems/missing/sampling-aggregation.md) (11):
+Other datasets with findings under [`missing:sampling-aggregation`](../problems/missing/sampling-aggregation.md) (13):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-M016](MIMIC-IV-M016.md) Charted ICU values are nurse-validated entries, typically hourly, not the monitor's raw signal
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-T005](MIMIC-III-T005.md) Charted values use hourly charttime blocks and are validated later (storetime); the ETL keeps only charttime
@@ -97,6 +105,8 @@ Other datasets with findings under [`missing:sampling-aggregation`](../problems/
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-M004](INSPIRE-M004.md) All measured values are replaced by 5%-interval percentile values and clipped at the 2.5th and 97.5th percentiles; [INSPIRE-M005](INSPIRE-M005.md) Vitals and labs are 5-minute medians; ICU device use is a derived binary with inferred end times
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-T010](MC-MED-T010.md) Monitor vital signs are one-minute means; charted and monitor values of the same measure are separate codes
 - [CDSL](../datasets/CDSL.md): [CDSL-C004](CDSL-C004.md) Medications are ATC5 plus ATC7 codes with Spanish names; a course, not an administration; [CDSL-M008](CDSL-M008.md) ED data are summarised: first and last ED vitals only, and only for the ED visit that led to admission
+- [PIC](../datasets/PICdb.md): [PICdb-T006](PICdb-T006.md) ICU vital signs are intermittent nurse-charted values; frequent monitoring exists only during surgery; [PICdb-T008](PICdb-T008.md) INPUTEVENTS holds one calculated fluid-intake total per morning, with no item identifier
+- [Zigong](../datasets/Zigong.md): [Zigong-T004](Zigong-T004.md) Nursing chart times are coarse: many readings of one vital share a timestamp
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M008](EHRSHOT-M008.md) Consecutive duplicate codes on a day and valueless copies of valued codes are removed
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-M005](MedAlign-M005.md) Long records: the median EHR is about 78,000 tokens and over 80% exceed 32k tokens
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-M006](OMOP-M006.md) Duplicate rows are merged
@@ -104,4 +114,4 @@ Other datasets with findings under [`missing:sampling-aggregation`](../problems/
 
 ## Record
 
-Node `finding:SICdb-L009` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/SICdb-L009/`. Source of truth: `data/findings/SICdb.yaml`. JSON: [`api/datasets/SICdb.json`](../api/datasets/SICdb.json).
+Node `finding:SICdb-L009` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/SICdb-L009/`. Source of truth: `data/findings/SICdb.yaml`. JSON: [`api/datasets/SICdb.json`](../api/datasets/SICdb.json).

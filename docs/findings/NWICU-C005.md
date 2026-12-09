@@ -44,7 +44,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`coding:icd-version-mix`](../problems/coding/icd-version-mix.md) (9):
+Other datasets with findings under [`coding:icd-version-mix`](../problems/coding/icd-version-mix.md) (13):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L013](MIMIC-IV-L013.md) The ICD-9 to ICD-10 switch (October 2015) makes the code edition a proxy for calendar period
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-S005](MIMIC-III-S005.md) Diagnosis predicates are ICD-9-CM prefix regexes on discharge-stamped codes; [MIMIC-III-C001](MIMIC-III-C001.md) All diagnoses and procedures are ICD-9-CM without decimal points; some billed codes are missing from the dictionaries
@@ -53,10 +53,14 @@ Other datasets with findings under [`coding:icd-version-mix`](../problems/coding
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-C001](INSPIRE-C001.md) Diagnoses are Korean KCD codes cut to three characters, although documented and labelled as ICD-10-CM
 - [MOVER](../datasets/MOVER.md): [MOVER-C001](MOVER-C001.md) Visit diagnoses are ICD-9-CM although the data are from 2017-2022; ICD-10 exists only in the untimed billing table
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-C001](MC-MED-C001.md) The visit diagnosis is given in both ICD-9-CM and ICD-10-CM; the ETL emits both, so each diagnosis appears twice
+- [PIC](../datasets/PICdb.md): [PICdb-C001](PICdb-C001.md) Diagnoses use a 7-character Chinese extension of ICD-10 plus ICD-O-3 codes; standard ICD-10 only as parent
+- [Zigong](../datasets/Zigong.md): [Zigong-C001](Zigong-C001.md) Diagnoses use the Chinese clinical extension of ICD-10, but no edition is documented and none is in the code
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-C002](INSPECT-C002.md) Codes differ between the two MEDS builds: source codes (ICD) in Stanford's release, standard or source by option in OMOP_MEDS
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-C001](Synthetic-SNUH-C001.md) Diagnoses are standard SNOMED concepts, each derived from exactly one KCD-7 source code
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C001](OMOP-C001.md) Standard concepts by default in OMOP_MEDS, source concepts in meds_etl: the same data yields different codes
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C008](MEDS-DEV-C008.md) Diagnosis-group predicates are ICD-prefix regexes with a mechanical ICD-9 crosswalk, checked at 90% recall and 80% precision
 
-Other datasets with findings under [`meds-dev:predicates`](../problems/meds-dev/predicates.md) (14):
+Other datasets with findings under [`meds-dev:predicates`](../problems/meds-dev/predicates.md) (18):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L007](MIMIC-IV-L007.md) MEDS_DEATH can fall after the HOSPITAL_DISCHARGE//DIED event, so in-hospital mortality tasks miss deaths; [MIMIC-IV-S003](MIMIC-IV-S003.md) The MEDS-DEV hemoglobin and WBC predicates use rarely used lab itemids instead of the main hematology items; [MIMIC-IV-S004](MIMIC-IV-S004.md) MEDS-DEV lab predicates match one exact item-and-unit code, and mean arterial pressure exists only in ICU charting
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-S007](MIMIC-III-S007.md) Task cohorts on MIMIC-III-CareVue include neonates, to whom the adult thresholds are applied; [MIMIC-III-S002](MIMIC-III-S002.md) MAP is defined from four CareVue chart items mixing invasive and cuff pressures; there is no SpO2 predicate; [MIMIC-III-S003](MIMIC-III-S003.md) Lab predicates name one itemid-and-unit code each, pool chemistry with blood-gas items, and ignore charted copies; [MIMIC-III-S005](MIMIC-III-S005.md) Diagnosis predicates are ICD-9-CM prefix regexes on discharge-stamped codes
@@ -69,11 +73,15 @@ Other datasets with findings under [`meds-dev:predicates`](../problems/meds-dev/
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-T009](MC-MED-T009.md) Hospital admission is the admission order time, and ICU admission is only an ED disposition decision; [MC-MED-L009](MC-MED-L009.md) Past-medical-history codes hold existing disease: MEDS-DEV adds them to the 'new diagnosis' exclusion; [MC-MED-S004](MC-MED-S004.md) MEDS-DEV predicates: icu_admission is ED_DISPOSITION//ICU, icu_discharge is undefined, no potassium/glucose/SpO2 predicates
 - [CDSL](../datasets/CDSL.md): [CDSL-E001](CDSL-E001.md) MEDS-DEV pins CDSL-MEDS 0.2.0; the latest release is 0.4.0 and the two differ in leak-relevant ways; [CDSL-C003](CDSL-C003.md) Lab codes are local item strings with the unit in the code; one analyte has several items; [CDSL-E003](CDSL-E003.md) MEDS-DEV defines 'birth' as AGE_AT_ADMISSION below 18 and 'death' as HOSPITAL_DISCHARGE//Death
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-C003](ALOTT-C003.md) One analyte is spread over many lab codes: panel id times two component spellings; [ALOTT-S005](ALOTT-S005.md) Abnormal-lab tasks on ALOTT work in calendar days; the anemia cohort is small and 64% positive
+- [PIC](../datasets/PICdb.md): [PICdb-S002](PICdb-S002.md) Adult abnormal-lab tasks do not apply to PICdb; paediatric lab codes are documented but no predicates exist; [PICdb-S007](PICdb-S007.md) Almost a quarter of ICU stays are neonatal; MEDS-DEV pools all five ICU types in one icu_admission predicate
+- [Zigong](../datasets/Zigong.md): [Zigong-S003](Zigong-S003.md) MEDS-DEV icu_admission is a proxy: admission-department code of patients admitted straight into an ICU; [Zigong-C004](Zigong-C004.md) Labs are in SI units, so MEDS-DEV thresholds are converted (creatinine umol/L, hemoglobin g/L); [Zigong-S005](Zigong-S005.md) MEDS-DEV excludes children by matching AGE_AT_ADMISSION below 18 as the birth predicate
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-T004](EHRSHOT-T004.md) Most Visit/IP rows are same-day encounters, not hospital stays; [EHRSHOT-C001](EHRSHOT-C001.md) LOINC 6690-2 (leukocytes) holds erythrocyte-scale values; MEDS-DEV uses LOINC 20584-9 for white cells; [EHRSHOT-C006](EHRSHOT-C006.md) Birth and death use pre-MEDS codes in the official release: SNOMED/3950001 and Condition Type/OMOP4822053; [EHRSHOT-C007](EHRSHOT-C007.md) ICU stays are identified by care-site codes in the MEDS release and by a visit_detail concept in the OMOP release
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-T003](INSPECT-T003.md) Hospital admissions need Stanford-local visit strings; Visit/IP alone is not a stay; [INSPECT-C001](INSPECT-C001.md) Lab predicates need INSPECT-specific exclusions (WBC 6690-2 partly per uL, haemoglobin and bicarbonate codes); [INSPECT-M002](INSPECT-M002.md) Pulmonary-hypertension labels: source codes were not released, so the public code reads labels from the cohort file
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-C001](Synthetic-SNUH-C001.md) Diagnoses are standard SNOMED concepts, each derived from exactly one KCD-7 source code
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-S001](OMOP-S001.md) MEDS-DEV has no generic OMOP dataset; predicates are per source
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C001](MEDS-DEV-C001.md) Derived predicates are evaluated per timestamp after aggregation: and() can join different rows; [MEDS-DEV-C002](MEDS-DEV-C002.md) Range-only predicates (code: null) do not work: the 2025 abnormal-lab tasks gave all-negative labels; [MEDS-DEV-C004](MEDS-DEV-C004.md) Lab thresholds live in each dataset's predicates, in that dataset's units; the task file's numbers are guidance only; [MEDS-DEV-C005](MEDS-DEV-C005.md) Lab predicates are exact code strings that embed item and unit, so an ETL rename silently empties them; and 9 more
 - *This dataset*: [NWICU-M005](NWICU-M005.md), [NWICU-E004](NWICU-E004.md), [NWICU-S006](NWICU-S006.md), [NWICU-S007](NWICU-S007.md), [NWICU-S008](NWICU-S008.md)
 
 ## Record
 
-Node `finding:NWICU-C005` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/NWICU-C005/`. Source of truth: `data/findings/NWICU.yaml`. JSON: [`api/datasets/NWICU.json`](../api/datasets/NWICU.json).
+Node `finding:NWICU-C005` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/NWICU-C005/`. Source of truth: `data/findings/NWICU.yaml`. JSON: [`api/datasets/NWICU.json`](../api/datasets/NWICU.json).

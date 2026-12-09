@@ -1,573 +1,281 @@
+# Task support: status of each capability an ACES task may need. Schema: schema/task_support.schema.json.
 dataset: PICdb
 etl_release: 0.3.0
 capabilities:
 - capability: hospital_admission
   status: supported-with-caveat
   code_pattern: ^HOSPITAL_ADMISSION//.*
-  caveats: HOSPITAL_ADMISSION//<admitting department> at ADMITTIME (shifted datetime). The department suffix can
-    be an ICU (e.g. PICU, NICU, General ICU). INSURANCE//, ETHNICITY// and ADMISSION_DIAGNOSIS//ICD//10CN// share
-    the timestamp. Most ICU_ADMISSION events are stamped shortly before it (open issue), and some newborns are admitted
+  caveats: >-
+    HOSPITAL_ADMISSION//<admitting department> at ADMITTIME (shifted datetime). The department suffix can be an
+    ICU (e.g. PICU, NICU, General ICU). INSURANCE//, ETHNICITY// and ADMISSION_DIAGNOSIS//ICD//10CN// share the
+    timestamp. Most ICU_ADMISSION events are stamped shortly before it (open issue), and some newborns are admitted
     before MEDS_BIRTH. Same code in 0.2.0 and 0.3.0.
-  findings:
-  - PICdb-L006
-  - PICdb-L002
-  - PICdb-T003
+  findings: [PICdb-L006, PICdb-L002, PICdb-T003]
   verification: verified
-  evidence:
-  - url: https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L132-L141
-    type: code
-    title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-11-27'
-    note: admission block.
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/predicates.yaml#L8-L11
-    type: code
-    title: MEDS-DEV datasets/PICdb/predicates.yaml
-    source_date: '2026-12-08'
-    note: hospital_admission regex.
+  supported_by: [EV-1364, EV-1365]
 - capability: hospital_discharge
   status: supported-with-caveat
   code_pattern: ^HOSPITAL_DISCHARGE//.*
-  caveats: HOSPITAL_DISCHARGE//<discharging department> at DISCHTIME. All DIAGNOSIS//ICD//10CN// codes share the
-    timestamp, and for deaths MEDS_DEATH almost always does too. The suffix is a department, not a disposition.
-  findings:
-  - PICdb-L001
-  - PICdb-L004
+  caveats: >-
+    HOSPITAL_DISCHARGE//<discharging department> at DISCHTIME. All DIAGNOSIS//ICD//10CN// codes share the timestamp,
+    and for deaths MEDS_DEATH almost always does too. The suffix is a department, not a disposition.
+  findings: [PICdb-L001, PICdb-L004]
   verification: verified
-  evidence:
-  - url: https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L176-L184
-    type: code
-    title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-11-27'
-    note: discharge block.
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/predicates.yaml#L8-L11
-    type: code
-    title: MEDS-DEV datasets/PICdb/predicates.yaml
-    source_date: '2026-12-08'
-    note: hospital_discharge regex.
+  supported_by: [EV-1366, EV-1365]
 - capability: icu_admission
   status: supported-with-caveat
   code_pattern: ^ICU_ADMISSION//.*
-  caveats: ICU_ADMISSION//<first care unit> at ICUSTAYS.INTIME; five units incl. NICU. An ICU stay groups ICU admissions
+  caveats: >-
+    ICU_ADMISSION//<first care unit> at ICUSTAYS.INTIME; five units incl. NICU. An ICU stay groups ICU admissions
     within 24 h. Most ICU admissions are stamped before the hospital admission they belong to (PICdb_MEDS#24), so
     windows anchored on hospital admission miss them.
-  findings:
-  - PICdb-L006
-  - PICdb-T004
-  - PICdb-S007
+  findings: [PICdb-L006, PICdb-T004, PICdb-S007]
   verification: verified
-  evidence:
-  - url: https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L186-L203
-    type: code
-    title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-11-27'
-    note: icu_admission block.
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/predicates.yaml#L12-L14
-    type: code
-    title: MEDS-DEV datasets/PICdb/predicates.yaml
-    source_date: '2026-12-08'
-    note: icu_admission regex.
-  - url: https://github.com/rvandewater/PICdb_MEDS/issues/24
-    type: issue
-    title: 'PICdb_MEDS #24: ICU admissions stamped before the hospital admission (found in a MEDS-DEV audit)'
-    source_date: '2026-12-08'
-    note: ICU admissions stamped before hospital admission.
+  supported_by: [EV-1367, EV-1368, EV-1328]
 - capability: icu_discharge
   status: supported-with-caveat
   code_pattern: ^ICU_DISCHARGE//.*
-  caveats: ICU_DISCHARGE//<last care unit> at OUTTIME. 968 of 971 deaths coincide with the subject's last ICU discharge,
+  caveats: >-
+    ICU_DISCHARGE//<last care unit> at OUTTIME. 968 of 971 deaths coincide with the subject's last ICU discharge,
     so death ties with this event.
-  findings:
-  - PICdb-L004
-  - PICdb-T004
+  findings: [PICdb-L004, PICdb-T004]
   verification: verified
-  evidence:
-  - url: https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L204-L218
-    type: code
-    title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-11-27'
-    note: icu_discharge block.
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/predicates.yaml#L15-L17
-    type: code
-    title: MEDS-DEV datasets/PICdb/predicates.yaml
-    source_date: '2026-12-08'
-    note: icu_discharge regex and death comment.
+  supported_by: [EV-1369, EV-1370]
 - capability: ed_visit
   status: not-possible
   caveats: EDREGTIME/EDOUTTIME equal ADMITTIME/DISCHTIME in every row; no ED events are emitted.
-  findings:
-  - PICdb-T005
+  findings: [PICdb-T005]
   verification: verified
-  evidence:
-  - url: https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L129-L131
-    type: code
-    title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-11-27'
-    note: Comment above ADMISSIONS.
+  supported_by: [EV-1337]
 - capability: death
   status: supported-with-caveat
   code_pattern: MEDS_DEATH
-  caveats: MEDS_DEATH at the earliest ADMISSIONS.DEATHTIME, else PATIENTS.DOD. In-hospital deaths only; almost always
-    equal to DISCHTIME (typographical discrepancies possible).
-  findings:
-  - PICdb-L003
-  - PICdb-L004
+  caveats: >-
+    MEDS_DEATH at the earliest ADMISSIONS.DEATHTIME, else PATIENTS.DOD. In-hospital deaths only; almost always equal
+    to DISCHTIME (typographical discrepancies possible).
+  findings: [PICdb-L003, PICdb-L004]
   verification: verified
-  evidence:
-  - url: https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L118-L127
-    type: code
-    title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-11-27'
-    note: death block.
-  - url: https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/admissions.vue
-    type: docs
-    title: 'PIC official documentation source (Healthink/PIC pic-doc): ADMISSIONS page'
-    source_date: '2020-05-21'
-    note: DEATHTIME only for in-hospital deaths.
+  supported_by: [EV-1371, EV-1317]
 - capability: birth
   status: supported-with-caveat
   code_pattern: MEDS_BIRTH
-  caveats: MEDS_BIRTH at PATIENTS.DOB, a shifted datetime (not a true date). Not age-capped. 68 newborn admissions
-    start up to a day before it.
-  findings:
-  - PICdb-T002
-  - PICdb-T003
-  - PICdb-T001
+  caveats: >-
+    MEDS_BIRTH at PATIENTS.DOB, a shifted datetime (not a true date). Not age-capped. 68 newborn admissions start
+    up to a day before it.
+  findings: [PICdb-T002, PICdb-T003, PICdb-T001]
   verification: verified
-  evidence:
-  - url: https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L112-L117
-    type: code
-    title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-11-27'
-    note: dob block.
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md
-    type: docs
-    title: MEDS-DEV datasets/PICdb/README.md
-    source_date: '2026-12-08'
-    note: Newborn admissions before recorded birth.
+  supported_by: [EV-1335, EV-1314]
 - capability: surgery
   status: supported-with-caveat
   code_pattern: ^SURGERY//(START|END)//.* | ^ANESTHESIA//(START|END)//.*
-  caveats: SURGERY//START//<name> and SURGERY//END//<name>, ANESTHESIA//START//<method> and ANESTHESIA//END//<method>
-    from SURGERY_INFO (new in v1.1.0); names are translated free text. SURGERY_VITAL//<itemid> gives 5-minute intra-operative
+  caveats: >-
+    SURGERY//START//<name> and SURGERY//END//<name>, ANESTHESIA//START//<method> and ANESTHESIA//END//<method> from
+    SURGERY_INFO (new in v1.1.0); names are translated free text. SURGERY_VITAL//<itemid> gives 5-minute intra-operative
     vitals for about half of admissions. No MEDS-DEV predicate.
-  findings:
-  - PICdb-C003
-  - PICdb-I002
+  findings: [PICdb-C003, PICdb-I002]
   verification: inferred
-  evidence:
-  - url: https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L450-L508
-    type: code
-    title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-11-27'
-    note: SURGERY_INFO and SURGERY_VITAL_SIGNS blocks.
-  - url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/
-    type: paper
-    title: Zeng et al. 2020, PIC, a paediatric-specific intensive care database, Scientific Data 7:14
-    source_date: '2020-01-13'
-    note: 'Table 4: SURGERY_VITAL_SIGNS coverage 47.7%.'
+  supported_by: [EV-1372, EV-1312]
 - capability: in_hospital_death
   status: supported
   code_pattern: MEDS_DEATH
-  caveats: MEDS_DEATH at or before HOSPITAL_DISCHARGE (usually the same timestamp, and the same as the last ICU_DISCHARGE).
+  caveats: >-
+    MEDS_DEATH at or before HOSPITAL_DISCHARGE (usually the same timestamp, and the same as the last ICU_DISCHARGE).
     No discharge-disposition code; the source HOSPITAL_EXPIRE_FLAG is not emitted. Published hospital mortality
     7.2% (971).
-  findings:
-  - PICdb-L004
-  - PICdb-L005
+  findings: [PICdb-L004, PICdb-L005]
   verification: verified
-  evidence:
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/predicates.yaml#L17
-    type: code
-    title: MEDS-DEV datasets/PICdb/predicates.yaml
-    source_date: '2026-12-08'
-    note: Death coincides with the last ICU discharge for 968 of 971 deaths.
-  - url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/
-    type: paper
-    title: Zeng et al. 2020, PIC, a paediatric-specific intensive care database, Scientific Data 7:14
-    source_date: '2020-01-13'
-    note: 'Table 2: hospital mortality 971 (7.2%).'
+  supported_by: [EV-1324, EV-1312]
 - capability: post_discharge_death
   status: not-possible
-  caveats: Deaths are recorded in the hospital only; MEDS-DEV measured 0 days of post-discharge death follow-up.
-  findings:
-  - PICdb-L003
-  - PICdb-S003
+  caveats: >-
+    Deaths are recorded in the hospital only; MEDS-DEV measured 0 days of post-discharge death follow-up.
+  findings: [PICdb-L003, PICdb-S003]
   verification: verified
-  evidence:
-  - url: https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/patients.vue
-    type: docs
-    title: 'PIC official documentation source (Healthink/PIC pic-doc): PATIENTS page'
-    source_date: '2020-05-21'
-    note: DOD as recorded in the hospital database.
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/post_discharge/32d.yaml#L13-L14
-    type: code
-    title: MEDS-DEV tasks/mortality/post_discharge/32d.yaml
-    source_date: '2026-12-08'
-    note: Audit comment.
+  supported_by: [EV-1320, EV-1321]
 - capability: readmission_linkage
   status: supported-with-caveat
   code_pattern: ^HOSPITAL_ADMISSION//.*
-  caveats: SUBJECT_ID links admissions and the per-patient date shift preserves intervals, but only admissions with
-    an ICU stay are in the database and only 3.6% of patients have more than one. Readmissions to general wards
-    are invisible.
-  findings:
-  - PICdb-S005
-  - PICdb-L007
+  caveats: >-
+    SUBJECT_ID links admissions and the per-patient date shift preserves intervals, but only admissions with an
+    ICU stay are in the database and only 3.6% of patients have more than one. Readmissions to general wards are
+    invisible.
+  findings: [PICdb-S005, PICdb-L007]
   verification: inferred
-  evidence:
-  - url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/
-    type: paper
-    title: Zeng et al. 2020, PIC, a paediatric-specific intensive care database, Scientific Data 7:14
-    source_date: '2020-01-13'
-    note: 468 patients (3.6%) had multiple hospital admissions.
-  - url: https://physionet.org/content/picdb/1.1.0/
-    type: landing-page
-    title: 'PhysioNet: Paediatric Intensive Care database v1.1.0'
-    source_date: '2020-11-12'
-    note: All dates for a single patient were shifted by the same constant.
+  supported_by: [EV-1312, EV-1309]
 - capability: longitudinal_history
   status: not-possible
-  caveats: Data cover the entire hospital stay of ICU-containing admissions (not only the ICU period) but no outpatient
+  caveats: >-
+    Data cover the entire hospital stay of ICU-containing admissions (not only the ICU period) but no outpatient
     or non-ICU admissions; history before the index stay exists only for the few patients with earlier ICU admissions.
-  findings:
-  - PICdb-L007
+  findings: [PICdb-L007]
   verification: inferred
-  evidence:
-  - url: https://physionet.org/content/picdb/1.1.0/
-    type: landing-page
-    title: 'PhysioNet: Paediatric Intensive Care database v1.1.0'
-    source_date: '2020-11-12'
-    note: Data 'from the patients' entire hospital stay, not only periods in the ICU'; cohort is patients admitted
-      to any ICU.
+  supported_by: [EV-1309]
 - capability: diagnosis_codes
   status: supported-with-caveat
   code_pattern: ^DIAGNOSIS//ICD//10CN//.* | ^ADMISSION_DIAGNOSIS//ICD//10CN//.*
-  caveats: DIAGNOSIS//ICD//10CN//<dotted Chinese extended ICD-10 or ICD-O-3 code> (final, at discharge) and ADMISSION_DIAGNOSIS//ICD//10CN//<code>
+  caveats: >-
+    DIAGNOSIS//ICD//10CN//<dotted Chinese extended ICD-10 or ICD-O-3 code> (final, at discharge) and ADMISSION_DIAGNOSIS//ICD//10CN//<code>
     (admitting, at admission). Match by dotted ICD-10 root (e.g. I10, C91[.]0); ICD-10-CM regexes do not apply.
     ICD10//<code> parents only for valid WHO codes. In 0.0.x/0.1.0 the prefix was ICD10_CN.
-  findings:
-  - PICdb-C001
-  - PICdb-L002
-  - PICdb-E001
+  findings: [PICdb-C001, PICdb-L002, PICdb-E001]
   verification: verified
-  evidence:
-  - url: https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L160-L239
-    type: code
-    title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-11-27'
-    note: diagnosis and admission_diagnosis blocks.
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/predicates.yaml#L19-L30
-    type: code
-    title: MEDS-DEV datasets/PICdb/predicates.yaml
-    source_date: '2026-12-08'
-    note: Diagnosis-group regexes.
+  supported_by: [EV-1373, EV-1374]
 - capability: diagnosis_codes_timestamped
   status: not-possible
-  caveats: Final diagnoses have no time and are stamped at hospital discharge; only the single admitting diagnosis
-    is timed (at admission).
-  findings:
-  - PICdb-L001
-  - PICdb-L002
+  caveats: >-
+    Final diagnoses have no time and are stamped at hospital discharge; only the single admitting diagnosis is timed
+    (at admission).
+  findings: [PICdb-L001, PICdb-L002]
   verification: verified
-  evidence:
-  - url: https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L220-L229
-    type: code
-    title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-11-27'
-    note: DIAGNOSES_ICD placed at DISCHTIME.
+  supported_by: [EV-1375]
 - capability: procedure_codes
   status: not-possible
   caveats: No coded procedures. Surgery and examination events use translated free-text names.
-  findings:
-  - PICdb-M004
-  - PICdb-C003
+  findings: [PICdb-M004, PICdb-C003]
   verification: inferred
-  evidence:
-  - url: https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L420-L491
-    type: code
-    title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-11-27'
-    note: SURGERY_INFO and OR_EXAM_REPORTS blocks.
+  supported_by: [EV-1376]
 - capability: discharge_disposition
   status: not-possible
-  caveats: No disposition field. HOSPITAL_DISCHARGE carries the discharging department only; death is a separate
-    MEDS_DEATH event at (almost always) the same time.
-  findings:
-  - PICdb-L004
-  - PICdb-L005
+  caveats: >-
+    No disposition field. HOSPITAL_DISCHARGE carries the discharging department only; death is a separate MEDS_DEATH
+    event at (almost always) the same time.
+  findings: [PICdb-L004, PICdb-L005]
   verification: inferred
-  evidence:
-  - url: https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L176-L184
-    type: code
-    title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-11-27'
-    note: discharge block.
+  supported_by: [EV-1366]
 - capability: drg
   status: not-possible
   caveats: No DRG or billing table.
-  findings:
-  - PICdb-M004
+  findings: [PICdb-M004]
   verification: inferred
-  evidence:
-  - url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/
-    type: paper
-    title: Zeng et al. 2020, PIC, a paediatric-specific intensive care database, Scientific Data 7:14
-    source_date: '2020-01-13'
-    note: Table 1 lists all tables; none for DRG.
+  supported_by: [EV-1312]
 - capability: subject_is_person
   status: supported
-  caveats: subject_id is SUBJECT_ID, a random per-patient identifier; hadm_id and icustay_id are kept as columns.
+  caveats: >-
+    subject_id is SUBJECT_ID, a random per-patient identifier; hadm_id and icustay_id are kept as columns.
   findings: []
   verification: verified
-  evidence:
-  - url: https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L66-L94
-    type: code
-    title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-11-27'
-    note: '_defaults subject_id: $SUBJECT_ID; raw_source_id_columns.'
+  supported_by: [EV-1377]
 - capability: absolute_time
   status: supported-with-caveat
-  caveats: Absolute timestamps shifted 50-100 years into the future per patient (years about 2049-2119). Intervals
-    within a patient, time of day, weekday and season are preserved; calendar year and cross-patient order are not.
-  findings:
-  - PICdb-T001
+  caveats: >-
+    Absolute timestamps shifted 50-100 years into the future per patient (years about 2049-2119). Intervals within
+    a patient, time of day, weekday and season are preserved; calendar year and cross-patient order are not.
+  findings: [PICdb-T001]
   verification: verified
-  evidence:
-  - url: https://physionet.org/content/picdb/1.1.0/
-    type: landing-page
-    title: 'PhysioNet: Paediatric Intensive Care database v1.1.0'
-    source_date: '2020-11-12'
-    note: De-identification paragraph.
+  supported_by: [EV-1309]
 - capability: time_of_day_resolution
   status: supported-with-caveat
-  caveats: 'Clock times are real (preserved by the shift). Exceptions: diagnoses at discharge time; lab times are
-    specimen collection times (results 4-12 h later); fluid input is one calculated value per morning; exam and
-    report times are documented as dates; ICU vitals are sparse nurse charting.'
-  findings:
-  - PICdb-L008
-  - PICdb-T008
-  - PICdb-E003
-  - PICdb-T006
-  - PICdb-L001
+  caveats: >-
+    Clock times are real (preserved by the shift). Exceptions: diagnoses at discharge time; lab times are specimen
+    collection times (results 4-12 h later); fluid input is one calculated value per morning; exam and report times
+    are documented as dates; ICU vitals are sparse nurse charting.
+  findings: [PICdb-L008, PICdb-T008, PICdb-E003, PICdb-T006, PICdb-L001]
   verification: verified
-  evidence:
-  - url: https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/labevents.vue
-    type: docs
-    title: 'PIC official documentation source (Healthink/PIC pic-doc): LABEVENTS page'
-    source_date: '2020-05-21'
-    note: Lab time is fluid acquisition time.
-  - url: https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/or_exam_report.vue
-    type: docs
-    title: 'PIC official documentation source (Healthink/PIC pic-doc): OR_EXAM_REPORTS page'
-    source_date: '2020-05-21'
-    note: EXAMTIME and REPORTTIME documented as dates.
+  supported_by: [EV-1329, EV-1345]
 - capability: end_of_record
   status: supported-with-caveat
-  caveats: 'A subject''s record ends at the last HOSPITAL_DISCHARGE (or MEDS_DEATH). Nothing is known afterwards:
-    no out-of-hospital deaths and no non-ICU encounters, so absence of later events is not evidence of survival
-    or of no readmission.'
-  findings:
-  - PICdb-L003
-  - PICdb-L007
+  caveats: >-
+    A subject's record ends at the last HOSPITAL_DISCHARGE (or MEDS_DEATH). Nothing is known afterwards: no out-of-hospital
+    deaths and no non-ICU encounters, so absence of later events is not evidence of survival or of no readmission.
+  findings: [PICdb-L003, PICdb-L007]
   verification: inferred
-  evidence:
-  - url: https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/patients.vue
-    type: docs
-    title: 'PIC official documentation source (Healthink/PIC pic-doc): PATIENTS page'
-    source_date: '2020-05-21'
-    note: Deaths only from the hospital database.
+  supported_by: [EV-1320]
 - capability: creatinine
   status: supported-with-caveat
   code_pattern: LAB//5041//μmol/L | LAB//5032//μmol/L
-  caveats: 'Two item ids in μmol/L (LOINC 2160-0). No MEDS-DEV predicate: adult threshold tasks are not applied
-    to this paediatric dataset. Other units of the same item would be separate codes.'
-  findings:
-  - PICdb-S002
-  - PICdb-C004
-  - PICdb-L008
+  caveats: >-
+    Two item ids in μmol/L (LOINC 2160-0). No MEDS-DEV predicate: adult threshold tasks are not applied to this
+    paediatric dataset. Other units of the same item would be separate codes.
+  findings: [PICdb-S002, PICdb-C004, PICdb-L008]
   verification: verified
-  evidence:
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md
-    type: docs
-    title: MEDS-DEV datasets/PICdb/README.md
-    source_date: '2026-12-08'
-    note: Paediatric lab code list.
+  supported_by: [EV-1314]
 - capability: potassium
   status: unknown
   code_pattern: LAB//<ITEMID>//<unit>
-  caveats: No predicate and no item id in public code; codes follow LAB//<ITEMID>//<unit> with names in codes.parquet
-    (D_LABITEMS).
-  findings:
-  - PICdb-C002
+  caveats: >-
+    No predicate and no item id in public code; codes follow LAB//<ITEMID>//<unit> with names in codes.parquet (D_LABITEMS).
+  findings: [PICdb-C002]
   verification: inferred
-  evidence:
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md
-    type: docs
-    title: MEDS-DEV datasets/PICdb/README.md
-    source_date: '2026-12-08'
-    note: Lab code list does not include potassium.
-  - url: https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L246-L247
-    type: code
-    title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-11-27'
-    note: LAB code template.
+  supported_by: [EV-1314, EV-1378]
 - capability: sodium
   status: supported-with-caveat
   code_pattern: LAB//5230//mmol/L
   caveats: One whole-blood item in mmol/L (LOINC 2947-0); no MEDS-DEV predicate.
-  findings:
-  - PICdb-S002
+  findings: [PICdb-S002]
   verification: verified
-  evidence:
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md
-    type: docs
-    title: MEDS-DEV datasets/PICdb/README.md
-    source_date: '2026-12-08'
-    note: Paediatric lab code list.
+  supported_by: [EV-1314]
 - capability: glucose
   status: unknown
   code_pattern: LAB//<ITEMID>//<unit>
   caveats: No predicate and no item id in public code; codes follow LAB//<ITEMID>//<unit>.
-  findings:
-  - PICdb-C002
+  findings: [PICdb-C002]
   verification: inferred
-  evidence:
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md
-    type: docs
-    title: MEDS-DEV datasets/PICdb/README.md
-    source_date: '2026-12-08'
-    note: Lab code list does not include glucose.
+  supported_by: [EV-1314]
 - capability: hemoglobin
   status: supported-with-caveat
   code_pattern: LAB//5099//g/L | LAB//5257//g/L
-  caveats: LAB//5099//g/L (LOINC 718-7) and blood-gas LAB//5257//g/L; g/L, not g/dL. No MEDS-DEV predicate.
-  findings:
-  - PICdb-S002
-  - PICdb-C004
+  caveats: >-
+    LAB//5099//g/L (LOINC 718-7) and blood-gas LAB//5257//g/L; g/L, not g/dL. No MEDS-DEV predicate.
+  findings: [PICdb-S002, PICdb-C004]
   verification: verified
-  evidence:
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md
-    type: docs
-    title: MEDS-DEV datasets/PICdb/README.md
-    source_date: '2026-12-08'
-    note: Paediatric lab code list.
+  supported_by: [EV-1314]
 - capability: platelets
   status: supported-with-caveat
   code_pattern: LAB//5129//×10^9/L
-  caveats: LAB//5129//×10^9/L (LOINC 777-3); non-ASCII multiplication sign in the code. No MEDS-DEV predicate.
-  findings:
-  - PICdb-S002
-  - PICdb-C004
+  caveats: >-
+    LAB//5129//×10^9/L (LOINC 777-3); non-ASCII multiplication sign in the code. No MEDS-DEV predicate.
+  findings: [PICdb-S002, PICdb-C004]
   verification: verified
-  evidence:
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md
-    type: docs
-    title: MEDS-DEV datasets/PICdb/README.md
-    source_date: '2026-12-08'
-    note: Paediatric lab code list.
+  supported_by: [EV-1314]
 - capability: wbc
   status: supported-with-caveat
   code_pattern: LAB//5141//×10^9/L
   caveats: LAB//5141//×10^9/L (LOINC 26464-8). No MEDS-DEV predicate.
-  findings:
-  - PICdb-S002
-  - PICdb-C004
+  findings: [PICdb-S002, PICdb-C004]
   verification: verified
-  evidence:
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md
-    type: docs
-    title: MEDS-DEV datasets/PICdb/README.md
-    source_date: '2026-12-08'
-    note: Paediatric lab code list.
+  supported_by: [EV-1314]
 - capability: bicarbonate
   status: supported-with-caveat
   code_pattern: LAB//5248//mmol/L | LAB//5224//mmol/L
   caveats: Two blood-gas items in mmol/L; no MEDS-DEV predicate.
-  findings:
-  - PICdb-S002
+  findings: [PICdb-S002]
   verification: verified
-  evidence:
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md
-    type: docs
-    title: MEDS-DEV datasets/PICdb/README.md
-    source_date: '2026-12-08'
-    note: Paediatric lab code list.
+  supported_by: [EV-1314]
 - capability: map
   status: not-possible
   code_pattern: SURGERY_VITAL//SV5 | SURGERY_VITAL//SV12 (intra-operative only)
-  caveats: ICU chart data has only systolic and diastolic pressure. MAP exists only during surgery as SURGERY_VITAL//SV5
+  caveats: >-
+    ICU chart data has only systolic and diastolic pressure. MAP exists only during surgery as SURGERY_VITAL//SV5
     and SURGERY_VITAL//SV12.
-  findings:
-  - PICdb-M003
+  findings: [PICdb-M003]
   verification: verified
-  evidence:
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md
-    type: docs
-    title: MEDS-DEV datasets/PICdb/README.md
-    source_date: '2026-12-08'
-    note: No ICU MAP.
+  supported_by: [EV-1314]
 - capability: spo2
   status: unknown
-  caveats: No predicate or item id in public code. v1.1.0 added SpO2 to SURGERY_VITAL_SIGNS (intra-operative); whether
+  caveats: >-
+    No predicate or item id in public code. v1.1.0 added SpO2 to SURGERY_VITAL_SIGNS (intra-operative); whether
     ICU chart data has an SpO2 item is not publicly documented.
-  findings:
-  - PICdb-T006
+  findings: [PICdb-T006]
   verification: inferred
-  evidence:
-  - url: https://physionet.org/content/picdb/1.1.0/
-    type: landing-page
-    title: 'PhysioNet: Paediatric Intensive Care database v1.1.0'
-    source_date: '2020-11-12'
-    note: 'Release notes: SURGERY_VITAL_SIGNS gained SPO2.'
+  supported_by: [EV-1309]
 - capability: label_leak_families
   status: supported-with-caveat
-  code_pattern: ^DIAGNOSIS//ICD//10CN//.* | ^ADMISSION_DIAGNOSIS//ICD//10CN//.* | ^HOSPITAL_ADMISSION//.* | ^SYMPTOM//.*
-  caveats: 'Exclude or handle: DIAGNOSIS//ICD//10CN//* (billing codes at discharge, tie with discharge and death);
-    ADMISSION_DIAGNOSIS//ICD//10CN//* for diagnosis-onset tasks; HOSPITAL_ADMISSION//<ICU unit> and pre-admission
-    ICU_ADMISSION events for ICU-transfer tasks; SYMPTOM//* from discharge summaries; LAB results before their 4-12
-    h turnaround for short-horizon tasks. MEDS_DEATH ties with ICU_DISCHARGE and HOSPITAL_DISCHARGE.'
-  findings:
-  - PICdb-L001
-  - PICdb-L002
-  - PICdb-L006
-  - PICdb-L009
-  - PICdb-L008
-  - PICdb-L004
+  code_pattern: >-
+    ^DIAGNOSIS//ICD//10CN//.* | ^ADMISSION_DIAGNOSIS//ICD//10CN//.* | ^HOSPITAL_ADMISSION//.* | ^SYMPTOM//.*
+  caveats: >-
+    Exclude or handle: DIAGNOSIS//ICD//10CN//* (billing codes at discharge, tie with discharge and death); ADMISSION_DIAGNOSIS//ICD//10CN//*
+    for diagnosis-onset tasks; HOSPITAL_ADMISSION//<ICU unit> and pre-admission ICU_ADMISSION events for ICU-transfer
+    tasks; SYMPTOM//* from discharge summaries; LAB results before their 4-12 h turnaround for short-horizon tasks.
+    MEDS_DEATH ties with ICU_DISCHARGE and HOSPITAL_DISCHARGE.
+  findings: [PICdb-L001, PICdb-L002, PICdb-L006, PICdb-L009, PICdb-L008, PICdb-L004]
   verification: inferred
-  evidence:
-  - url: https://github.com/rvandewater/PICdb_MEDS/issues/24
-    type: issue
-    title: 'PICdb_MEDS #24: ICU admissions stamped before the hospital admission (found in a MEDS-DEV audit)'
-    source_date: '2026-12-08'
-    note: Admitting-department codes and pre-admission ICU stamps leak ICU status.
-  - url: https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L220-L239
-    type: code
-    title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
-    source_date: '2026-11-27'
-    note: Diagnosis and symptom blocks.
+  supported_by: [EV-1328, EV-1316]
 - capability: cohort_size_caveats
   status: supported-with-caveat
-  caveats: 12,881 patients, 13,449 admissions, 13,941 ICU stays, hospital mortality 7.2%. Eight task pairs unlisted
-    for fewer than 10 positives or negatives in a split; long-horizon mortality removed for lack of follow-up; ICU-transfer
+  caveats: >-
+    12,881 patients, 13,449 admissions, 13,941 ICU stays, hospital mortality 7.2%. Eight task pairs unlisted for
+    fewer than 10 positives or negatives in a split; long-horizon mortality removed for lack of follow-up; ICU-transfer
     prevalence 0.748 with artefactual negatives; registration reported 7,569 samples and 8.3% positives for mortality/in_icu/first_24h.
-  findings:
-  - PICdb-S003
-  - PICdb-S004
-  - PICdb-S005
+  findings: [PICdb-S003, PICdb-S004, PICdb-S005]
   verification: verified
-  evidence:
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419
-    type: pr
-    title: 'MEDS-DEV PR #419: Unlist datasets from tasks with fewer than 10 positives or negatives in a split'
-    source_date: '2026-12-05'
-    note: 'PICdb: 8 tasks unlisted.'
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481
-    type: pr
-    title: 'MEDS-DEV PR #481: Remove ICU-only databases (PICdb, SICdb, eICU) from the ICU-transfer tasks (#449)'
-    source_date: '2026-12-08'
-    note: ICU-transfer prevalence and negatives.
-  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/339
-    type: pr
-    title: 'MEDS-DEV PR #339: Add the PICdb dataset'
-    source_date: '2026-10-26'
-    note: In-ICU mortality cohort size and prevalence.
+  supported_by: [EV-0387, EV-0307, EV-1325]

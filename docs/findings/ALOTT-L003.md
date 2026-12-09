@@ -48,7 +48,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 - Related: [ALOTT-L002](ALOTT-L002.md) ([ALOTT](../datasets/ALOTT.md)) Primary and secondary diagnoses are stamped at the discharge time, tied with the discharge event
 
-Other datasets with findings under [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) (13):
+Other datasets with findings under [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) (17):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L006](MIMIC-IV-L006.md) The discharge code contains the disposition (HOSPITAL_DISCHARGE//DIED, //HOSPICE), visible to tasks that predict at discharge; [MIMIC-IV-S006](MIMIC-IV-S006.md) MEDS-DEV removed its phenotyping tasks after MIMIC-IV scored AUROC 1.0: the stay's diagnoses sit at the discharge trigger
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-L005](MIMIC-III-L005.md) The discharge event code contains the discharge location, including death (DEAD/EXPIRED); [MIMIC-III-L011](MIMIC-III-L011.md) Organ-donor accounts are extra admissions after death whose free-text diagnosis names them; [MIMIC-III-M009](MIMIC-III-M009.md) Lab values are copied into chartevents; CareVue has charted glucose items that the lab predicates do not cover
@@ -60,12 +60,16 @@ Other datasets with findings under [`leakage:label-in-codes`](../problems/leakag
 - [MOVER](../datasets/MOVER.md): [MOVER-L002](MOVER-L002.md) Raw flowsheets contain outcome items ('OR COMPLICATIONS', 'Disposition'); the ETL removes them; [MOVER-T004](MOVER-T004.md) Death, the Expired discharge code, complication 'Death', the ICU flag and diagnoses share one timestamp; [MOVER-L003](MOVER-L003.md) ASA class 6 (brain-dead organ donor) is an input at surgery start and implies in-hospital death
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-L001](MC-MED-L001.md) The primary ED diagnosis (ICD-9 and ICD-10) and its free-text name are stamped at ED departure; [MC-MED-L005](MC-MED-L005.md) PMH and home-medication entries dated at or just after a visit appear mostly for patients who later returned; [MC-MED-L002](MC-MED-L002.md) ED disposition, admission and departure events encode the visit outcome (admit, ICU, discharge; ED length of stay); [MC-MED-L003](MC-MED-L003.md) HOSPITAL_DISCHARGE carries the discharge disposition in the code (including Expired) and the hospital LOS as value; and 3 more
 - [CDSL](../datasets/CDSL.md): [CDSL-L003](CDSL-L003.md) Hourly ICU decompensation on CDSL reaches AUROC 0.994 through day-stamped medication ends and the midnight death; [CDSL-L006](CDSL-L006.md) HOSPITAL_DISCHARGE code carries the destination (including Death); with 0.3.0+ a death is two events
+- [PIC](../datasets/PICdb.md): [PICdb-L006](PICdb-L006.md) Most ICU admissions are stamped before their hospital admission, which breaks ICU-transfer task logic; [PICdb-L002](PICdb-L002.md) The admitting diagnosis is emitted as a coded event at admission time and MEDS-DEV diagnosis predicates match it
+- [Zigong](../datasets/Zigong.md): [Zigong-L004](Zigong-L004.md) dtICD.Status_Discharge is 'dead' on every diagnosis of a patient who died; the ETL keeps it as an event column; [Zigong-L008](Zigong-L008.md) Follow-up events after discharge reveal vital status; SF-36 answers exist only for contacted survivors; [Zigong-L011](Zigong-L011.md) Transfer rows record administrative events such as 'Patient pre discharge' in the reason column
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-L003](EHRSHOT-L003.md) Billing diagnoses sit at visit start in STARR-OMOP; the official releases move them to visit end, a plain OMOP conversion does not; [EHRSHOT-L007](EHRSHOT-L007.md) Visit and lab codes on the day of a label: EHRSHOT's own labelers skip same-day readmissions and predict one minute before a result
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L003](INSPECT-L003.md) PE labels come from an NLP model on report impressions; the paper shifts PE prediction 24 h before the CT to avoid feature leakage; [INSPECT-M002](INSPECT-M002.md) Pulmonary-hypertension labels: source codes were not released, so the public code reads labels from the cohort file
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-L004](K-MIMIC-L004.md) The discharge location carries the outcome: HOSPITAL_DISCHARGE//Died
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L001](OMOP-L001.md) OMOP sources place billing and discharge diagnoses at visit start; OMOP_MEDS moves them to visit end since 0.7.0
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-L004](MEDS-DEV-L004.md) The phenotyping tasks were removed on 8 December 2026 because their label lay before the prediction time; [MEDS-DEV-L006](MEDS-DEV-L006.md) Deaths at or before the prediction time were a shortcut in new-diagnosis and progression tasks until the 2026-11 audit
 - *This dataset*: [ALOTT-L002](ALOTT-L002.md), [ALOTT-L004](ALOTT-L004.md), [ALOTT-S006](ALOTT-S006.md)
 
-Other datasets with findings under [`leakage:outcome-in-static`](../problems/leakage/outcome-in-static.md) (9):
+Other datasets with findings under [`leakage:outcome-in-static`](../problems/leakage/outcome-in-static.md) (12):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L004](MIMIC-IV-L004.md) DRG events carry APR-DRG severity and risk-of-mortality subclasses as extension columns; [MIMIC-IV-L005](MIMIC-IV-L005.md) The admissions row holds the stay's outcome (deathtime, discharge_location, hospital_expire_flag) next to admission data
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-E006](MIMIC-III-E006.md) No outcome flags are emitted as static or admission-time events; only GENDER is static
@@ -75,8 +79,11 @@ Other datasets with findings under [`leakage:outcome-in-static`](../problems/lea
 - [SICdb](../datasets/SICdb.md): [SICdb-L001](SICdb-L001.md) SURVIVAL_OBSERVATION_WINDOW at admission reveals death within a year in ETL &lt;= 0.3.0, the version MEDS-DEV pins; [SICdb-L007](SICdb-L007.md) Whole-stay summaries (CRRT hours, KDIGO AKI stage, interventions, hospital stay length) sit on the case row; [SICdb-L011](SICdb-L011.md) SAPS3 has no timestamp; the ETL stamps it at ICU admission although the score uses the first hour of ICU data
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-L003](MC-MED-L003.md) HOSPITAL_DISCHARGE carries the discharge disposition in the code (including Expired) and the hospital LOS as value; [MC-MED-L006](MC-MED-L006.md) visits.csv has next-visit outcome and visit-count columns on each row; the ETL does not extract them
 - [CDSL](../datasets/CDSL.md): [CDSL-L004](CDSL-L004.md) In the pinned ETL 0.2.0, MECHANICAL_VENTILATION and INPATIENT_DIAGNOSIS sit at hospital admission and reveal the stay's course
+- [PIC](../datasets/PICdb.md): [PICdb-L005](PICdb-L005.md) Source rows carry HOSPITAL_EXPIRE_FLAG and EXPIRE_FLAG; the ETL does not emit them
+- [Zigong](../datasets/Zigong.md): [Zigong-L004](Zigong-L004.md) dtICD.Status_Discharge is 'dead' on every diagnosis of a patient who died; the ETL keeps it as an event column
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L005](OMOP-L005.md) DISCHARGED_TO and visit-level attributes: placed at visit end by OMOP_MEDS, and visit joins can carry future information
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T005](MEDS-DEV-T005.md) Static (null-time) rows are dropped by ACES unless used as patient_demographics, but every model sample can read them
 
 ## Record
 
-Node `finding:ALOTT-L003` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/ALOTT-L003/`. Source of truth: `data/findings/ALOTT.yaml`. JSON: [`api/datasets/ALOTT.json`](../api/datasets/ALOTT.json).
+Node `finding:ALOTT-L003` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-L003/`. Source of truth: `data/findings/ALOTT.yaml`. JSON: [`api/datasets/ALOTT.json`](../api/datasets/ALOTT.json).

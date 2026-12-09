@@ -1,0 +1,1131 @@
+# Evidence records (sources that were opened). Schema: schema/evidence.schema.json. IDs are stable and global.
+dataset: MEDS-DEV
+evidence:
+- id: EV-1464
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/pyproject.toml#L35
+  title: MEDS-DEV pyproject.toml, dependencies
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: dependencies = ["meds==0.4.1", "es-aces==0.8.2", "hydra-core", "meds-eval==0.1.1", ...]
+- id: EV-1465
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/README.md#L146-L147
+  title: MEDS-DEV README, Extracting a task
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: '''MEDS-DEV currently only supports binary classification tasks.'''
+- id: EV-1466
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/README.md#L309-L310
+  title: MEDS-DEV README, Evaluating predictions
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: '''the AUROC, which is the primary metric for MEDS-DEV at this time.'''
+- {id: EV-1467, type: release-notes, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/releases', title: MEDS-DEV
+    releases, source: Medical-Event-Data-Standard/MEDS-DEV, source_date: '2026-11-09', accessed: '2026-12-09', summary: Latest
+    release 0.2.0 (2026-11-09); 0.1.0 on 2026-11-02; 0.0.14 on 2025-03-13.}
+- id: EV-1468
+  type: code
+  url: >-
+    https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/predicates.py#L453-L459
+  title: ACES src/aces/predicates.py, generate_plain_predicates_from_meds (aggregation step)
+  source: justin13601/ACES
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    After the plain predicates are evaluated row by row, rows are grouped by (subject_id, timestamp) and each predicate
+    column is summed: one row per subject and timestamp. ACES output does not depend on the order of rows within
+    a timestamp: it aggregates rows per (subject, timestamp) before any window is evaluated. Tie order matters only
+    for models that read rows in file order.
+- id: EV-1469
+  type: docs
+  url: >-
+    https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/docs/source/algorithm.md#L128
+  title: ACES documentation, Algorithm Design
+  source: justin13601/ACES
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: '''An "event" in our dataset is a unique timestamp that occurs for a given subject.'''
+- id: EV-1470
+  type: code
+  url: >-
+    https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/query.py#L232-L237
+  title: ACES src/aces/query.py, query()
+  source: justin13601/ACES
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: query() raises 'The (subject_id, timestamp) columns must be unique.' if they are not.
+- id: EV-1471
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/meds/blob/9300f35f0ee06cb60edd67d2c21f9e2dfa46d90b/README.md#L506-L510
+  title: MEDS README, Organization on Disk
+  source: Medical-Event-Data-Standard/meds
+  source_date: '2026-11-13'
+  accessed: '2026-12-09'
+  summary: >-
+    'Subject Contiguity: Data for a single subject must not be split across multiple parquet files. Sorted Order:
+    Data for a single subject must be contiguous within its file and sorted by time.' Nothing is said about rows
+    with equal times.
+- {id: EV-1472, type: issue, url: 'https://github.com/Medical-Event-Data-Standard/meds/issues/94', title: 'meds
+    #94: [Proposal] Should we indicate sorting restrictions in the DataSchema class?', source: Medical-Event-Data-Standard/meds,
+  source_date: '2025-05-06', accessed: '2026-12-09', summary: Open proposal; the sorting rule is not part of the
+    schema object.}
+- id: EV-1473
+  type: issue
+  url: https://github.com/mmcdermott/MEDS_extract/issues/105
+  title: 'MEDS_extract #105: Same-time events are ordered by columns rather than rows'
+  source: mmcdermott/MEDS_extract
+  source_date: '2026-06-11'
+  accessed: '2026-12-09'
+  summary: >-
+    Open. Two source rows at one timestamp come out as foo1, foo2, bar1, bar2 (grouped by event block of the config),
+    not row by row.
+- id: EV-1474
+  type: code
+  url: >-
+    https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/src/MEDS_extract/merge_to_MEDS_cohort/merge_to_MEDS_cohort.py#L330-L354
+  title: MEDS_extract merge_to_MEDS_cohort.py, merge_subdirs_and_sort
+  source: mmcdermott/MEDS_extract
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    Per-table event files are concatenated in config order, de-duplicated with unique(maintain_order=True) and sorted
+    by ['subject_id', 'time'] only (stable sort).
+- id: EV-1475
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/unsorted.py#L237
+  title: meds_etl src/meds_etl/unsorted.py, sort_polars
+  source: Medical-Event-Data-Standard/meds_etl
+  source_date: '2026-11-28'
+  accessed: '2026-12-09'
+  summary: Events are sorted by (subject_id, time, code), so rows at one timestamp are in code order.
+- id: EV-1476
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/meds/blob/9300f35f0ee06cb60edd67d2c21f9e2dfa46d90b/README.md#L413-L424
+  title: MEDS README, The LabelSchema schema
+  source: Medical-Event-Data-Standard/meds
+  source_date: '2026-11-13'
+  accessed: '2026-12-09'
+  summary: >-
+    'prediction_time: Data up to and including this time can be used to predict the given label' and it 'signifies
+    the inclusive endpoint of the data that can be used'; it may not match an observed event time, so as-of joins
+    are needed.
+- id: EV-1477
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/readmission/hospital/30d.yaml#L36-L51
+  title: MEDS-DEV task readmission/hospital/30d.yaml, trigger and windows
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    trigger: hospital_discharge; input ends at the trigger with end_inclusive: true and index_timestamp: end, has
+    death: (None, 0); target starts at input.end with start_inclusive: false and runs 30d, label hospital_admission.
+- id: EV-1478
+  type: docs
+  url: >-
+    https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/docs/source/configuration.md#L208-L220
+  title: >-
+    ACES documentation, Configuration Language Specification, start_inclusive and end_inclusive
+  source: justin13601/ACES
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    The two flags decide whether events at the window's start and end are counted, and which events can serve as
+    the next or previous predicate event of an event-bound window.
+- id: EV-1479
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/meds/blob/9300f35f0ee06cb60edd67d2c21f9e2dfa46d90b/README.md#L96-L102
+  title: MEDS README, The DataSchema schema
+  source: Medical-Event-Data-Standard/meds
+  source_date: '2026-11-13'
+  accessed: '2026-12-09'
+  summary: >-
+    time is pa.timestamp('us'), nullable 'for static measurements'; subject_id is 'The ID of the subject (typically
+    the patient)'; numeric_value is pa.float32().
+- id: EV-1480
+  type: code
+  url: >-
+    https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/query.py#L243-L249
+  title: ACES src/aces/query.py, query()
+  source: justin13601/ACES
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    With patient_demographics the subjects are filtered by their null-timestamp rows; otherwise 'No static variable
+    criteria specified, removing all rows with null timestamps'.
+- id: EV-1481
+  type: docs
+  url: >-
+    https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/README.md#L318-L320
+  title: 'ACES README, FAQ: Static Data'
+  source: justin13601/ACES
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    'In MEDS, static variables are simply stored in rows with null timestamps' and are used through the patient_demographics
+    heading.
+- {id: EV-1482, type: issue, url: 'https://github.com/justin13601/ACES/issues/168', title: 'ACES #168: _ANY_EVENT
+    should not include DOB events', source: justin13601/ACES, source_date: '2025-02-23', accessed: '2026-12-09',
+  summary: '''Static observations are already not included.'''}
+- id: EV-1483
+  type: release-notes
+  url: https://github.com/justin13601/ACES/releases/tag/0.8.0
+  title: ACES release 0.8.0
+  source: justin13601/ACES
+  source_date: '2026-11-18'
+  accessed: '2026-12-09'
+  summary: >-
+    Behaviour changes: chronological temporal window bounds (#209), MEDS_BIRTH rows dropped before predicates are
+    evaluated (#207), _RECORD_START moved to the first event other than MEDS_BIRTH; new descendants_of codes, trigger
+    every/until, regex/any in other_cols, pruning of unmatched events.
+- id: EV-1484
+  type: release-notes
+  url: https://github.com/justin13601/ACES/releases/tag/0.8.2
+  title: ACES release 0.8.2
+  source: justin13601/ACES
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    'In 0.8.0 and 0.8.1, MEDS_BIRTH rows were dropped completely ... That silently broke the usual ways to exclude
+    children.' Restored in 0.8.2; _ANY_EVENT still does not count birth rows. 'If you ran age-filtered MEDS tasks
+    with 0.8.0 or 0.8.1, re-extract them with 0.8.2.'
+- id: EV-1485
+  type: docs
+  url: >-
+    https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/README.md#L264-L274
+  title: ACES README, Special Predicates
+  source: justin13601/ACES
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    _ANY_EVENT, _RECORD_START and _RECORD_END; for MEDS data MEDS_BIRTH rows do not count toward _ANY_EVENT, _RECORD_START
+    is the birth timestamp, and code: MEDS_BIRTH matches them.
+- id: EV-1486
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/abnormal_lab/blood_chemistry/elevated_creatinine/first_24h.yaml#L26-L70
+  title: MEDS-DEV task abnormal_lab/blood_chemistry/elevated_creatinine/first_24h.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    birth: {regex: 'MEDS_BIRTH.*'}; window no_children: start 'end - 6570d', end trigger, has birth: (None, 0).
+- id: EV-1487
+  type: issue
+  url: https://github.com/justin13601/ACES/issues/196
+  title: 'ACES #196: Index timestamp being set as start of window when defined as end in config'
+  source: justin13601/ACES
+  source_date: '2026-02-13'
+  accessed: '2026-12-09'
+  summary: >-
+    Closed 2026-11-18. Config with 'start: end - 24h, end: trigger, index_timestamp: end' yielded prediction times
+    at the start of the input window.
+- id: EV-1488
+  type: docs
+  url: >-
+    https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/docs/source/configuration.md#L135-L151
+  title: ACES documentation, Configuration Language Specification, Events (repeated triggers)
+  source: justin13601/ACES
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    'running up to (but excluding) the next until or predicate event, whichever comes first, or up to (and including)
+    the end of the subject's record if neither follows. An until event at the same time as the predicate event does
+    not end its series'.
+- id: EV-1489
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/decompensation/icu_hourly_24h.yaml#L28-L50
+  title: MEDS-DEV task mortality/decompensation/icu_hourly_24h.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    trigger {predicate: icu_admission, every: 1h, until: icu_discharge}; input window has no 'has' constraints;
+    target is the next 24h with label death.
+- id: EV-1490
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/new_diagnosis/sliding_monthly/end_stage_renal_disease.yaml#L31-L45
+  title: MEDS-DEV task new_diagnosis/sliding_monthly/end_stage_renal_disease.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    trigger {predicate: _RECORD_START, every: 30d}; input requires _ANY_EVENT: (1, None) and death: (None, 0).
+- id: EV-1491
+  type: code
+  url: >-
+    https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/utils.py#L14-L46
+  title: ACES src/aces/utils.py, parse_timedelta
+  source: justin13601/ACES
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: return timedelta(seconds=parse(time_str)) using the pytimeparse parser.
+- {id: EV-1492, type: pr, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/19', title: 'MEDS-DEV
+    PR #19: Fix criteria offsets', source: Medical-Event-Data-Standard/MEDS-DEV, source_date: '2024-10-01', accessed: '2026-12-09',
+  summary: '''Year must be expressed in terms of days, so 1Y = 365D''.'}
+- id: EV-1493
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/abnormal_lab/blood_chemistry/elevated_creatinine/first_24h.yaml#L64-L65
+  title: MEDS-DEV task elevated_creatinine/first_24h.yaml, no_children window
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: '''start: end - 6570d # 18 years = 365 * 18 days''.'
+- id: EV-1494
+  type: issue
+  url: https://github.com/justin13601/ACES/issues/212
+  title: >-
+    ACES #212: Zero-length temporal windows: criteria are ignored, and a zero-length label window crashes
+  source: justin13601/ACES
+  source_date: '2026-09-16'
+  accessed: '2026-12-09'
+  summary: Open; reproduced with es-aces 0.7.3.
+- {id: EV-1495, type: pr, url: 'https://github.com/justin13601/ACES/pull/242', title: 'ACES PR #242: Keep zero-length
+    temporal windows as their own tree node', source: justin13601/ACES, source_date: '2026-11-26', accessed: '2026-12-09',
+  summary: Open at the time of reading (listed as open in the pull request list).}
+- id: EV-1496
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/in_hospital/first_24h.yaml#L27-L56
+  title: MEDS-DEV task mortality/in_hospital/first_24h.yaml, predicates and windows
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    death is regex 'MEDS_DEATH.*'; discharge_or_death = or(hospital_discharge, death); the target window is 'start
+    -> discharge_or_death', end_inclusive: true, label: death.
+- id: EV-1497
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/meds/blob/9300f35f0ee06cb60edd67d2c21f9e2dfa46d90b/README.md#L221-L224
+  title: MEDS README, Canonical Codes
+  source: Medical-Event-Data-Standard/meds
+  source_date: '2026-11-13'
+  accessed: '2026-12-09'
+  summary: MEDS_BIRTH and MEDS_DEATH 'May be used either alone or as a prefix (e.g., MEDS_DEATH//*)'.
+- id: EV-1498
+  type: code
+  url: >-
+    https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/config.py#L1385-L1387
+  title: ACES src/aces/config.py, TaskExtractorConfig.load
+  source: justin13601/ACES
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    final_predicates = {**predicates, **overriding_predicates}: entries of the separate predicates file replace
+    same-named entries of the task file.
+- {id: EV-1499, type: pr, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/164', title: 'MEDS-DEV
+    PR #164: Standardize birth and death predicates to MEDS defaults', source: Medical-Event-Data-Standard/MEDS-DEV,
+  source_date: '2025-03-05', accessed: '2026-12-09', summary: 'Merged 2025-03-05; closes #74 (birth predicates should
+    default to MEDS_BIRTH).'}
+- id: EV-1500
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md#L93-L96
+  title: MEDS-DEV datasets/INSPECT-OMOP/README.md, Supported Tasks
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    A task is listed when 'its label doesn't depend on ordering a date-only death against a hospital or ICU stay
+    boundary on the same day'. 'its ACES 0.8.2 extraction has at least 11 positive and 11 negative samples'.
+- id: EV-1501
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L26-L29
+  title: MEDS-DEV datasets/Synthetic-SNUH/README.md, Supported Tasks
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    Listed when 'its label doesn't depend on ordering a death against a discharge on the same day'. 'its ACES 0.8.2
+    extraction has at least 10 positive and 10 negative samples ... The cut-off of 10 is, for now, the one used
+    for the datasets being added.'
+- id: EV-1502
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/icu_transfer/in_hospital/first_24h.yaml#L14-L25
+  title: MEDS-DEV task icu_transfer/in_hospital/first_24h.yaml, supported_datasets
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    Lists ALOTT, CDSL, INSPECT-OMOP, INSPIRE, MIMIC-III-CareVue, MIMIC-IV, NWICU, PICdb, eICU; comment 'Audit 2026-11:
+    SICdb removed: its cohort has 42 samples, all positive'.
+- id: EV-1503
+  type: pr
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/398
+  title: >-
+    MEDS-DEV PR #398: Task audit 2026-11 (rounds 1-2): definition fixes, follow-up and death-censored variants
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    Open. Proposes <task>_followed.yaml (a record after the target window is required) and <task>_death_censored.yaml
+    variants; 'requiring follow-up drops every patient who died'.
+- id: EV-1504
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/meds/blob/9300f35f0ee06cb60edd67d2c21f9e2dfa46d90b/README.md#L355-L362
+  title: MEDS README, The SubjectSplitSchema schema
+  source: Medical-Event-Data-Standard/meds
+  source_date: '2026-11-13'
+  accessed: '2026-12-09'
+  summary: >-
+    The schema 'defines how subjects were partitioned into groups' with columns subject_id and split. A MEDS subject
+    is never in two splits by construction of the schema (one split per subject_id), provided the ETL does not pass
+    overlapping external splits. This says nothing about one person holding several subject_ids.
+- {id: EV-1505, type: issue, url: 'https://github.com/Medical-Event-Data-Standard/meds/issues/74', title: 'meds
+    #74: [Proposal] Additional split types', source: Medical-Event-Data-Standard/meds, source_date: '2025-03-15',
+  accessed: '2026-12-09', summary: 'Open. ''Right now, MEDS only supports per-subject splits.'''}
+- id: EV-1506
+  type: issue
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/60
+  title: 'MEDS-DEV #60: We need a codified way to indicate what datasets are suitable for what tasks'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2025-01-23'
+  accessed: '2026-12-09'
+  summary: >-
+    Closed 2025-03-08 with the proposal 'For now, just indicate via a list which datasets are suitable for what
+    tasks'. Notes that eICU 'is at the hospital-stay level, not patient level'.
+- id: EV-1507
+  type: issue
+  url: https://github.com/justin13601/ACES/issues/215
+  title: >-
+    ACES #215: Handle incomplete follow-up (right-censoring) for binary labels in fixed-length target windows
+  source: justin13601/ACES
+  source_date: '2026-10-25'
+  accessed: '2026-12-09'
+  summary: >-
+    Open. 'A fixed-length target window gives label = 0 when the subject's record ends before the window closes.'
+    The _ANY_EVENT follow-up workaround also drops true positives whose record ends inside the window.
+- {id: EV-1508, type: pr, url: 'https://github.com/justin13601/ACES/pull/219', title: 'ACES PR #219: Add censoring
+    option for label windows with incomplete follow-up', source: justin13601/ACES, source_date: '2026-10-25', accessed: '2026-12-09',
+  summary: Closed without merge on 2026-10-27; ACES 0.8.2 has no censoring option.}
+- id: EV-1509
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/readmission/README.md
+  title: MEDS-DEV tasks/readmission/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'None of these tasks separates planned from unplanned readmissions, and a record that ends before the target
+    window is over is labelled negative.'
+- id: EV-1510
+  type: issue
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/9
+  title: >-
+    MEDS-DEV #9: How should we handle censoring / loss-of-follow-up for readmission risk prediction?
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2024-08-14'
+  accessed: '2026-12-09'
+  summary: >-
+    Lays out three options (require data after the window; label known outcomes only; include everyone) and notes
+    that the preferred mixed rule cannot be written in ACES. Closed 2025-03-13 when the task was removed.
+- {id: EV-1511, type: issue, url: 'https://github.com/justin13601/ACES/issues/167', title: 'ACES #167: ACES should
+    support "or" constraints over windows, not just "and" constraints', source: justin13601/ACES, source_date: '2025-02-21',
+  accessed: '2026-12-09', summary: Open.}
+- id: EV-1512
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/new_diagnosis/sliding_monthly/end_stage_renal_disease.yaml#L59-L65
+  title: MEDS-DEV task new_diagnosis/sliding_monthly/end_stage_renal_disease.yaml, followup window
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: 'followup: start target.end, end null, has _ANY_EVENT: (1, None).'
+- id: EV-1513
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/readmission/hospital_or_death/30d.yaml#L23-L46
+  title: MEDS-DEV task readmission/hospital_or_death/30d.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: 'outcome: or(death, hospital_admission) as the label of the 30d window.'
+- id: EV-1514
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/fixed_horizon/README.md
+  title: MEDS-DEV tasks/mortality/fixed_horizon/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'The longer windows extend beyond the stay, so their labels are only meaningful on datasets that record deaths
+    after discharge.'
+- id: EV-1515
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/fixed_horizon/28d_after_first_24h_of_icu.yaml#L13-L34
+  title: MEDS-DEV task mortality/fixed_horizon/28d_after_first_24h_of_icu.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    Comments 'Audit 2026-11: CDSL removed: the dataset records deaths after discharge for 0 days, shorter than the
+    28.0-day horizon' (also HIRID, MC-MED, PICdb, eICU).
+- id: EV-1516
+  type: issue
+  url: https://github.com/justin13601/ACES/issues/232
+  title: >-
+    ACES #232: A window ending at an event that never comes returns an all-null row (only subject_id set)
+  source: justin13601/ACES
+  source_date: '2026-11-18'
+  accessed: '2026-12-09'
+  summary: >-
+    Closed 2026-11-19. 'We first saw it in ICU-mortality cohorts on two real MEDS datasets'; reproduced with ACES
+    0.8.0.
+- id: EV-1517
+  type: release-notes
+  url: https://github.com/justin13601/ACES/releases/tag/0.8.1
+  title: ACES release 0.8.1
+  source: justin13601/ACES
+  source_date: '2026-11-19'
+  accessed: '2026-12-09'
+  summary: >-
+    Event-bound windows that never close are dropped instead of returning a null row; boundary events exactly 1
+    microsecond apart are ordered correctly. 'Both bugs were present in every earlier release.'
+- id: EV-1518
+  type: code
+  url: >-
+    https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/config.py#L329-L332
+  title: ACES src/aces/config.py, DerivedPredicateConfig.eval_expr
+  source: justin13601/ACES
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    and() is all_horizontal(col > 0) and or() is any_horizontal(col > 0) over the aggregated predicate columns,
+    so a derived predicate is 0 or 1 per (subject, timestamp).
+- id: EV-1519
+  type: issue
+  url: https://github.com/justin13601/ACES/issues/193
+  title: 'ACES #193: Addressing issues with abnormal labs from MEDS-DEV'
+  source: justin13601/ACES
+  source_date: '2025-10-02'
+  accessed: '2026-12-09'
+  summary: >-
+    Open. 'plain predicates are evaluated per-row, then rows are aggregated by (subject_id, timestamp) via sum,
+    and only then are derived predicates evaluated on the aggregated columns.'
+- id: EV-1520
+  type: issue
+  url: https://github.com/justin13601/ACES/issues/191
+  title: >-
+    ACES #191: Documentation needed to state when (subject_id,timestamp) aggregation of predicate_df happens
+  source: justin13601/ACES
+  source_date: '2025-10-02'
+  accessed: '2026-12-09'
+  summary: >-
+    Open. The documentation does not say that derived predicates are evaluated after the per-timestamp aggregation.
+- id: EV-1521
+  type: pr
+  url: https://github.com/justin13601/ACES/pull/224
+  title: 'ACES PR #224: Document derived predicate nesting and per-timestamp evaluation'
+  source: justin13601/ACES
+  source_date: '2026-10-25'
+  accessed: '2026-12-09'
+  summary: >-
+    Open. States the two consequences: and(A, B) holds across different rows at one timestamp; derived predicates
+    count at most once per timestamp.
+- id: EV-1522
+  type: issue
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/237
+  title: 'MEDS-DEV #237: Abnormal Lab Tasks permit 100% accuracy'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2025-05-30'
+  accessed: '2026-12-09'
+  summary: >-
+    Open. With range-only predicates (code: null) combined through and(), the creatinine cohort had no positive
+    rows; a contributor explains that after per-timestamp aggregation and(has_lab_X, above_threshold) is true when
+    any lab at that timestamp is above the threshold.
+- id: EV-1523
+  type: pr
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/254
+  title: >-
+    MEDS-DEV PR #254: Reverting to old abnormal labs ACES configs and corresponding MIMIC-IV predicates
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2025-10-14'
+  accessed: '2026-12-09'
+  summary: >-
+    Merged. 'The current implementation of ACES neither support null code predicates nor range only predicates,
+    resulting in the current abnormal labs ACES configs to produce incorrect cohorts'.
+- {id: EV-1524, type: pr, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/171', title: 'MEDS-DEV
+    PR #171: Refactor abnormal lab predicates by separating code and its range part', source: Medical-Event-Data-Standard/MEDS-DEV,
+  source_date: '2025-03-08', accessed: '2026-12-09', summary: Merged 2025; the refactor that introduced the range-only
+    predicates.}
+- {id: EV-1525, type: issue, url: 'https://github.com/justin13601/ACES/issues/192', title: 'ACES #192: Null predicate
+    codes are not currently correctly handled', source: justin13601/ACES, source_date: '2025-10-02', accessed: '2026-12-09',
+  summary: Open.}
+- id: EV-1526
+  type: code
+  url: >-
+    https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/config.py#L139-L165
+  title: ACES src/aces/config.py, PlainPredicateConfig._match_expr
+  source: justin13601/ACES
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    A plain string is compared with ==; {regex: ...} uses pl.col(column).str.contains(regex); {any: [...]} uses
+    is_in.
+- id: EV-1527
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/CLAUDE.md#L239-L243
+  title: MEDS-DEV CLAUDE.md, YAML Config Conventions
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: '''Dataset predicates: use code: { regex: "^PATTERN//.*" } syntax''.'
+- id: EV-1528
+  type: pr
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/317
+  title: 'MEDS-DEV PR #317: Validate dataset predicate code coverage against demo data'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-07-15'
+  accessed: '2026-12-09'
+  summary: >-
+    Merged 2026-07-30. Integration test evaluates every unique plain code matcher on the demo build; warns per uncovered
+    matcher and fails only above 10% uncovered; value thresholds and other_cols are excluded.
+- id: EV-1529
+  type: issue
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/265
+  title: 'MEDS-DEV #265: Unit conversion with the existing tasks'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2025-10-23'
+  accessed: '2026-12-09'
+  summary: >-
+    Open. 'several datasets report mmol/L instead of g/dL'; maintainer: thresholds are in both files because fixing
+    them in the task alone 'isn't well supported, so datasets have to define the value range too'.
+- id: EV-1530
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/AUMCdb/predicates.yaml#L12-L17
+  title: MEDS-DEV datasets/AUMCdb/predicates.yaml, creatinine
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: '''Creatinine is in µmol/l ... so the 1.3 mg/dL threshold is converted to 115 µmol/l.'''
+- id: EV-1531
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/abnormal_lab/README.md
+  title: MEDS-DEV tasks/abnormal_lab/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'Each dataset sets the thresholds in its lab_<condition>_<severity> predicates ... in its own units.' 'ACES
+    labels count events, so a single reading below the threshold makes a positive; the tasks cannot require a minimum
+    duration.' 'Every result of a lab with a numeric value, anywhere in the record, is a prediction time, and the
+    prediction is made one minute before the result is recorded.'
+- id: EV-1532
+  type: issue
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/75
+  title: >-
+    MEDS-DEV #75: Abnormal lab predicates should use a revised specification format for codes vs. value ranges
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2025-01-28'
+  accessed: '2026-12-09'
+  summary: >-
+    Closed 2025-03-11. The pattern 'does not have unit-specifying names for predicates possibly enabling range-unit
+    confusion in dataset owners'.
+- id: EV-1533
+  type: issue
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/315
+  title: >-
+    MEDS-DEV #315: MIMIC-IV predicates.yaml lab codes are LAB//<itemid>//<unit>, but the pinned ETL now emits LAB//RESULT//<itemid>//<unit>
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-07-13'
+  accessed: '2026-12-09'
+  summary: >-
+    Closed 2026-10-30. After an ETL code rename the lab predicates matched zero events; one task had an empty or
+    degenerate cohort and others silently lost the hospital-lab part of an or().
+- id: EV-1534
+  type: code
+  url: >-
+    https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/config.py#L117-L128
+  title: ACES src/aces/config.py, MEDS_eval_expr
+  source: justin13601/ACES
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    Criteria are pl.col('numeric_value') >= / > value_min and <= / < value_max, combined with the code match by
+    all_horizontal.
+- id: EV-1535
+  type: docs
+  url: >-
+    https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/docs/source/configuration.md#L63-L91
+  title: ACES documentation, PlainPredicateConfig fields
+  source: justin13601/ACES
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    value_min/value_max 'will be compared against MEDS' numeric_value field'; inclusivity set by value_min_inclusive
+    and value_max_inclusive.
+- id: EV-1536
+  type: issue
+  url: https://github.com/justin13601/ACES/issues/156
+  title: 'ACES #156: ACES: Incorrect label extraction with value_min predicate'
+  source: justin13601/ACES
+  source_date: '2024-12-18'
+  accessed: '2026-12-09'
+  summary: >-
+    Closed 2025-02-17. Reported on ACES 0.6.1 with a synthetic example: four True labels where two were expected.
+- {id: EV-1537, type: pr, url: 'https://github.com/justin13601/ACES/pull/165', title: 'ACES PR #165: Values are
+    now checked in other code matching modes', source: justin13601/ACES, source_date: '2025-02-17', accessed: '2026-12-09',
+  summary: Merged (listed as merged in the pull request list).}
+- id: EV-1538
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MIMIC-III-CareVue/README.md#L43-L44
+  title: MEDS-DEV datasets/MIMIC-III-CareVue/README.md, Supported Tasks
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'A task is listed when every split of its cohort ... has at least 10 positive and 10 negative labels'.
+- id: EV-1539
+  type: pr
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/415
+  title: 'MEDS-DEV PR #415: Synthetic-SNUH: list tasks at a cut-off of 10 positives and negatives'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-04'
+  accessed: '2026-12-09'
+  summary: >-
+    Merged. Cut-off lowered from 11 and 11 to 10 and 10 for this dataset. The rule that excludes labels depending
+    on the order of a death and a same-day discharge stays. Cut-off lowered from 11 to 10; three tasks newly listed.
+    Lists the tasks added at exactly 10 positives. Cut-off of 10.
+- id: EV-1540
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/__init__.py#L54-L70
+  title: MEDS-DEV src/MEDS_DEV/tasks/__init__.py, TaskMetadata
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    supported_datasets is an optional list of strings; the only check is that each name is a registered dataset.
+- id: EV-1541
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/README.md#L174-L180
+  title: MEDS-DEV README, Extracting a task
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'it is guaranteeably true that not all tasks will be appropriate for or supported on all datasets ... We're
+    still figuring out the best way to operationalize this formally'.
+- id: EV-1542
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/CLAUDE.md#L196-L199
+  title: MEDS-DEV CLAUDE.md, Test Fixtures
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'pytest_generate_tests dynamically parametrizes based on which tasks support which datasets (via the supported_datasets
+    field in task metadata).'
+- id: EV-1543
+  type: code
+  url: >-
+    https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/config.py#L1444-L1455
+  title: ACES src/aces/config.py, TaskExtractorConfig.load
+  source: justin13601/ACES
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    A predicate given as a plain string raises 'Predicate ... is not defined correctly in the configuration file'.
+- id: EV-1544
+  type: code
+  url: >-
+    https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/config.py#L296-L314
+  title: ACES src/aces/config.py, DerivedPredicateConfig.__post_init__
+  source: justin13601/ACES
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    Raises unless the expression starts with 'and(' or 'or(' and has at least two input predicates.
+- id: EV-1545
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/new_diagnosis/sliding_monthly/end_stage_renal_disease.yaml#L22-L27
+  title: MEDS-DEV task new_diagnosis/sliding_monthly/end_stage_renal_disease.yaml, predicates
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'Defaults to the disease's own codes (or() needs two members)': expr: or(end_stage_renal_disease, end_stage_renal_disease).
+- id: EV-1546
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/README.md#L161-L168
+  title: MEDS-DEV README, Extracting a task (warning)
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'Right now, we don't have a good way to point to predicates files on disk that are used for datasets not yet
+    configured for MEDS-DEV.'
+- id: EV-1547
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/HIRID/predicates.yaml#L7-L17
+  title: MEDS-DEV datasets/HIRID/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'HiRID records no hospital admission or discharge, so the hospital-level tasks are anchored on the ICU stay,
+    as for SICdb.' hospital_admission: code: ICU_ADMISSION.
+- id: EV-1548
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/AUMCdb/predicates.yaml#L2-L10
+  title: MEDS-DEV datasets/AUMCdb/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    hospital_admission and hospital_discharge use the same regexes as icu_admission and icu_discharge.
+- id: EV-1549
+  type: issue
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/153
+  title: >-
+    MEDS-DEV #153: readmission/general_hospital/30d is actually not suitable for MIMIC-IV, as MIMIC is not general
+    hospital data
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2025-03-04'
+  accessed: '2026-12-09'
+  summary: Closed 2025-03-13; the task was removed.
+- {id: EV-1550, type: issue, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/206', title: 'MEDS-DEV
+    #206: MEDS-DEV Results should track dataset metadata (e.g., versions)', source: Medical-Event-Data-Standard/MEDS-DEV,
+  source_date: '2025-03-26', accessed: '2026-12-09', summary: Open.}
+- id: EV-1551
+  type: issue
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/412
+  title: >-
+    MEDS-DEV #412: Accepted results still use the removed task readmission/general_hospital/30d
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-04'
+  accessed: '2026-12-09'
+  summary: Open.
+- id: EV-1552
+  type: pr
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/474
+  title: >-
+    MEDS-DEV PR #474: Cohort stats: hosted files, freshness check, and cohort checks for results
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    Open draft. 'In the last 12 months on dev, 30 commits modified task files, 877 file modifications in all'.
+- id: EV-1553
+  type: issue
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/35
+  title: >-
+    MEDS-DEV #35: We should track hashes or signatures of given datasets, task label dataframes, and model artifacts
+    with experimental results
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2025-01-15'
+  accessed: '2026-12-09'
+  summary: Open.
+- id: EV-1554
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MIMIC-IV/dataset.yaml
+  title: >-
+    MEDS-DEV datasets/*/dataset.yaml (build_demo present in MIMIC-IV, eICU, MIMIC-III-CareVue only)
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: A search for build_demo over the 19 dataset.yaml files finds it in these three.
+- {id: EV-1555, type: issue, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/400', title: 'MEDS-DEV
+    #400: meds_tab/lr: training fails on demo tasks with only one label class', source: Medical-Event-Data-Standard/MEDS-DEV,
+  source_date: '2026-12-02', accessed: '2026-12-09', summary: Open. Nine rare-diagnosis tasks have no positive labels
+    in the demo's train split.}
+- {id: EV-1556, type: pr, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/312', title: 'MEDS-DEV
+    PR #312: Make build_demo optional, skip demo-less datasets in tests', source: Medical-Event-Data-Standard/MEDS-DEV,
+  source_date: '2026-05-13', accessed: '2026-12-09', summary: Merged (listed as merged in the pull request list).}
+- id: EV-1557
+  type: code
+  url: >-
+    https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/query.py#L293-L302
+  title: ACES src/aces/query.py, label extraction
+  source: justin13601/ACES
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: The label is the label predicate's field of the label window's summary (a count).
+- id: EV-1558
+  type: code
+  url: >-
+    https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/run.py#L26-L32
+  title: ACES src/aces/run.py, MEDS_LABEL_OPTIONAL_TYPES
+  source: justin13601/ACES
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    boolean_value is cast to pl.Boolean; the docstring example maps [1, 0, 100] to [true, false, true].
+- id: EV-1559
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/length_of_stay/README.md
+  title: MEDS-DEV tasks/length_of_stay/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'ACES labels the occurrence of an event, so each task asks whether the stay ends within a window; the positive
+    class is the shorter stay.'
+- id: EV-1560
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/length_of_stay/hospital/discharge_within_7d_after_48h.yaml#L3-L4
+  title: MEDS-DEV task length_of_stay/hospital/discharge_within_7d_after_48h.yaml, description
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'A patient who dies in the window is a negative unless the dataset records a discharge event at death.'
+- id: EV-1561
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/README.md#L12-L15
+  title: MEDS-DEV tasks/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'the output files will be in the meds label schema, with the label for the task appearing in the boolean_label
+    column.'
+- id: EV-1562
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/meds/blob/9300f35f0ee06cb60edd67d2c21f9e2dfa46d90b/src/meds/schema.py#L96-L101
+  title: meds src/meds/schema.py, LabelSchema
+  source: Medical-Event-Data-Standard/meds
+  source_date: '2026-11-13'
+  accessed: '2026-12-09'
+  summary: >-
+    Columns: subject_id, prediction_time, boolean_value, integer_value, float_value, categorical_value.
+- id: EV-1563
+  type: code
+  url: >-
+    https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/run.py#L147-L153
+  title: ACES src/aces/run.py, main
+  source: justin13601/ACES
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: The 'label' column is renamed to LabelSchema.boolean_value_name.
+- {id: EV-1564, type: issue, url: 'https://github.com/justin13601/ACES/issues/216', title: 'ACES #216: Select one
+    prediction time per subject (first / last / random eligible)', source: justin13601/ACES, source_date: '2026-10-25',
+  accessed: '2026-12-09', summary: Open. 'ACES emits every trigger that passes the window constraints'.}
+- id: EV-1565
+  type: issue
+  url: https://github.com/justin13601/ACES/issues/238
+  title: 'ACES #238: Let task configs declare the ACES versions they are written for (aces_version)'
+  source: justin13601/ACES
+  source_date: '2026-11-19'
+  accessed: '2026-12-09'
+  summary: >-
+    Open. 'A config validated on one version can therefore silently give a different cohort on another, and nothing
+    tells the user.'
+- id: EV-1566
+  type: issue
+  url: https://github.com/justin13601/ACES/issues/211
+  title: >-
+    ACES #211: query mutates the window tree's bound offsets, so repeated queries on one config disagree
+  source: justin13601/ACES
+  source_date: '2026-09-16'
+  accessed: '2026-12-09'
+  summary: Closed 2026-11-23; a comment reports the drift on 0.7.3 and none on 0.7.4 and 0.8.2.
+- {id: EV-1567, type: pr, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/337', title: 'MEDS-DEV
+    PR #337: Upgrade to meds 0.4.1 and es-aces 0.7.3', source: Medical-Event-Data-Standard/MEDS-DEV, source_date: '2026-10-26',
+  accessed: '2026-12-09', summary: Merged (listed as merged in the pull request list).}
+- id: EV-1568
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/new_diagnosis/sliding_monthly/end_stage_renal_disease.yaml#L24-L27
+  title: MEDS-DEV task new_diagnosis/sliding_monthly/end_stage_renal_disease.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'Audit 2026-11: new means no earlier record of the disease ... a dataset that records history elsewhere maps
+    it there (MC-MED: past-medical-history codes).'
+- id: EV-1569
+  type: docs
+  url: >-
+    https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/README.md#L265-L272
+  title: MEDS_extract README, note 'Extraction de-duplicates'
+  source: mmcdermott/MEDS_extract
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    'a table that records the same value twice at the same timestamp with no distinguishing column extracted yields
+    one event, not two.'
+- id: EV-1570
+  type: issue
+  url: https://github.com/mmcdermott/MEDS_extract/issues/299
+  title: >-
+    MEDS_extract #299: source_block changes default deduplication behavior in merge_to_MEDS_cohort
+  source: mmcdermott/MEDS_extract
+  source_date: '2026-08-08'
+  accessed: '2026-12-09'
+  summary: >-
+    Open. After migrating from 0.4.1 to 0.7.0, identical events from different source blocks were both retained.
+- id: EV-1571
+  type: issue
+  url: https://github.com/mmcdermott/MEDS_extract/issues/324
+  title: >-
+    MEDS_extract #324: _self metadata silently duplicates events when merge runs a non-default unique_by
+  source: mmcdermott/MEDS_extract
+  source_date: '2026-11-16'
+  accessed: '2026-12-09'
+  summary: Open.
+- id: EV-1572
+  type: docs
+  url: >-
+    https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/README.md#L802-L809
+  title: MEDS_extract README, Null components in composite codes
+  source: mmcdermott/MEDS_extract
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    'if any interpolated component is null, the whole code becomes null and that row is dropped' unless coalesced;
+    each event logs a WARNING with the counts.
+- id: EV-1573
+  type: docs
+  url: >-
+    https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/README.md#L889-L895
+  title: MEDS_extract README, Strict vs. lenient timestamp parsing
+  source: mmcdermott/MEDS_extract
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    Strict by default; with the '?' prefix 'an unparsable value becomes a null timestamp' and 'that row is dropped'.
+- id: EV-1574
+  type: docs
+  url: >-
+    https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/README.md#L30-L38
+  title: MEDS_extract README, migration warning
+  source: mmcdermott/MEDS_extract
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: '0.7.0: ''null components in composite codes now drop rows unless you coalesce them''.'
+- id: EV-1575
+  type: code
+  url: >-
+    https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/src/MEDS_extract/split_and_shard_subjects/split_and_shard_subjects.py#L19-L24
+  title: MEDS_extract split_and_shard_subjects.py, shard_subjects signature
+  source: mmcdermott/MEDS_extract
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: 'seed: int = 1.'
+- id: EV-1576
+  type: code
+  url: >-
+    https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/src/MEDS_extract/split_and_shard_subjects/split_and_shard_subjects.py#L121-L122
+  title: MEDS_extract split_and_shard_subjects.py, default split fractions
+  source: mmcdermott/MEDS_extract
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: 'split_fracs_dict = {''train'': 0.8, ''tuning'': 0.1, ''held_out'': 0.1} when none is given.'
+- id: EV-1577
+  type: issue
+  url: https://github.com/mmcdermott/MEDS_extract/issues/223
+  title: >-
+    MEDS_extract #223: Overlapping external splits violate MEDS's one-shard-per-subject invariant and write duplicate
+    rows to subject_splits.parquet
+  source: mmcdermott/MEDS_extract
+  source_date: '2026-08-05'
+  accessed: '2026-12-09'
+  summary: Open.
+- id: EV-1578
+  type: issue
+  url: https://github.com/mmcdermott/MEDS_transforms/issues/404
+  title: >-
+    MEDS_transforms #404: Make reshard_to_split's shard assignment a pure function of the subject
+  source: mmcdermott/MEDS_transforms
+  source_date: '2026-09-01'
+  accessed: '2026-12-09'
+  summary: >-
+    Open. The assignment uses rng.permutation over the cohort, so it 'is a function of the whole cohort rather than
+    of the subject'.
+- id: EV-1579
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py#L119-L138
+  title: meds_etl src/meds_etl/omop.py, cast_to_datetime
+  source: Medical-Event-Data-Standard/meds_etl
+  source_date: '2026-11-28'
+  accessed: '2026-12-09'
+  summary: >-
+    'if only the date is available, then use that date with a timestamp of 23:59:59' (offset_by('1d').offset_by('-1s')).
+- id: EV-1580
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py#L188-L196
+  title: meds_etl src/meds_etl/omop.py, event time options
+  source: Medical-Event-Data-Standard/meds_etl
+  source_date: '2026-11-28'
+  accessed: '2026-12-09'
+  summary: All candidate time columns are cast with move_to_end_of_day=True.
+- id: EV-1581
+  type: issue
+  url: https://github.com/Medical-Event-Data-Standard/meds/issues/112
+  title: >-
+    meds #112: [Proposal] Recommended unit column in code metadata (codes.parquet): one String per code
+  source: Medical-Event-Data-Standard/meds
+  source_date: '2026-11-17'
+  accessed: '2026-12-09'
+  summary: >-
+    Open. 'MEDS has no field for the unit of a code's numeric_value'; 'the share of numeric events whose unit can
+    be found anywhere ranges from 1% to 99%'.
+- id: EV-1582
+  type: docs
+  url: >-
+    https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/docs/source/configuration.md#L81-L84
+  title: ACES documentation, other_cols
+  source: justin13601/ACES
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: other_cols places constraints on other columns and, for MEDS data, accepts regex or any.
+- id: EV-1583
+  type: issue
+  url: https://github.com/Medical-Event-Data-Standard/meds/issues/56
+  title: >-
+    meds #56: [Proposal] We should add to the MEDS standard some mechanism (e.g., a default code) for the start
+    of record and end of record
+  source: Medical-Event-Data-Standard/meds
+  source_date: '2025-01-28'
+  accessed: '2026-12-09'
+  summary: >-
+    Closed 2025-03-16. Maintainer favoured 'relying on downstream model developers to do this'.
+- id: EV-1584
+  type: code
+  url: >-
+    https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/predicates.py#L1035-L1042
+  title: ACES src/aces/predicates.py, _RECORD_END
+  source: justin13601/ACES
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: _RECORD_END is 1 where timestamp equals the subject's maximum timestamp.

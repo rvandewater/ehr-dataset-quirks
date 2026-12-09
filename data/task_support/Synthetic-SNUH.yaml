@@ -1,0 +1,256 @@
+# Task support: status of each capability an ACES task may need. Schema: schema/task_support.schema.json.
+dataset: Synthetic-SNUH
+etl_release: v0.7.0
+capabilities:
+- capability: hospital_admission
+  status: supported-with-caveat
+  code_pattern: Visit//IP//start
+  caveats: >-
+    Visit//IP//start at 00:00 of visit_start_date (no clock time). Emergency (Visit//ER) and outpatient (Visit//OP)
+    visits are separate.
+  findings: [Synthetic-SNUH-T001, Synthetic-SNUH-C002]
+  verification: verified
+  supported_by: [EV-1614, EV-1615]
+- capability: hospital_discharge
+  status: supported-with-caveat
+  code_pattern: Visit//IP//end
+  caveats: >-
+    Visit//IP//end at 23:59:59 of visit_end_date; ties with every other event of that day, including 43 of 48 deaths.
+  findings: [Synthetic-SNUH-T001, Synthetic-SNUH-L001, Synthetic-SNUH-S004]
+  verification: verified
+  supported_by: [EV-1614, EV-1591]
+- capability: icu_admission
+  status: not-possible
+  caveats: No visit_detail rows and no care sites; deliberately undefined in MEDS-DEV.
+  findings: [Synthetic-SNUH-M002]
+  verification: verified
+  supported_by: [EV-1596]
+- capability: icu_discharge
+  status: not-possible
+  caveats: As icu_admission.
+  findings: [Synthetic-SNUH-M002]
+  verification: verified
+  supported_by: [EV-1596]
+- capability: ed_visit
+  status: supported-with-caveat
+  code_pattern: Visit//ER//start | Visit//ER//end
+  caveats: >-
+    Visit//ER//start (00:00) and Visit//ER//end (23:59:59), date resolution only; ED visits are separate from inpatient
+    visits.
+  findings: [Synthetic-SNUH-T001]
+  verification: verified
+  supported_by: [EV-1616]
+- capability: death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH
+  caveats: MEDS_DEATH at 23:59:59 of death_date; only 48 subjects; usually tied with a discharge.
+  findings: [Synthetic-SNUH-L001, Synthetic-SNUH-L002]
+  verification: verified
+  supported_by: [EV-1617, EV-1594]
+- capability: birth
+  status: supported
+  code_pattern: MEDS_BIRTH
+  caveats: MEDS_BIRTH from year, month and day of birth at 00:00 (synthetic).
+  findings: [Synthetic-SNUH-T004]
+  verification: verified
+  supported_by: [EV-1594]
+- capability: surgery
+  status: unknown
+  caveats: >-
+    procedure_occurrence has 73,044 rows coded as SNOMED procedures (e.g. CTPA SNOMED//16332841000119106), date
+    resolution; no surgery or anaesthesia start/end and no surgery predicate is defined.
+  findings: [Synthetic-SNUH-T001]
+  verification: inferred
+  supported_by: [EV-1585, EV-1618]
+- capability: in_hospital_death
+  status: not-possible
+  caveats: >-
+    Death and discharge are both at 23:59:59 of their dates, so a same-day death cannot be ordered against the discharge;
+    MEDS-DEV does not list in-hospital mortality tasks. Whether the export carries a discharge disposition is not
+    documented.
+  findings: [Synthetic-SNUH-L001, Synthetic-SNUH-L002]
+  verification: verified
+  supported_by: [EV-1591]
+- capability: post_discharge_death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH
+  caveats: >-
+    MEDS_DEATH exists for 48 of 10,000 subjects at date resolution; synthetic, with no documented follow-up model.
+    mortality/post_discharge/32d has fewer than 10 positives.
+  findings: [Synthetic-SNUH-L002]
+  verification: verified
+  supported_by: [EV-1592]
+- capability: readmission_linkage
+  status: supported-with-caveat
+  code_pattern: Visit//IP//start
+  caveats: >-
+    Several inpatient visits per subject are possible (2,211 stays of 2,007 subjects) with synthetic dates, but
+    the 9 readmission tasks have fewer than 10 positives and inter-stay intervals are generated, not observed.
+  findings: [Synthetic-SNUH-S003, Synthetic-SNUH-Q001]
+  verification: verified
+  supported_by: [EV-1611]
+- capability: longitudinal_history
+  status: supported-with-caveat
+  code_pattern: Visit//OP//start
+  caveats: >-
+    Outpatient, emergency and inpatient visits over 2021-2025 with one observation period per person; the history
+    is sampled from aggregate statistics, so long-range dependencies are not trustworthy.
+  findings: [Synthetic-SNUH-Q001]
+  verification: inferred
+  supported_by: [EV-1585]
+- capability: diagnosis_codes
+  status: supported-with-caveat
+  code_pattern: ^SNOMED//.*//start$
+  caveats: >-
+    SNOMED//<concept code>//start (standard concept; source KCD-7). No parent codes, so list concepts explicitly;
+    rare diagnoses are absent (46 tasks undefinable).
+  findings: [Synthetic-SNUH-C001, Synthetic-SNUH-M004, Synthetic-SNUH-Q002]
+  verification: verified
+  supported_by: [EV-1602]
+- capability: diagnosis_codes_timestamped
+  status: supported-with-caveat
+  caveats: >-
+    Conditions carry condition_start_date only and are placed at 23:59:59 of that date. Whether the synthetic date
+    reflects diagnosis or billing time is not documented; OMOP_MEDS moves billing/discharge-type rows to the visit
+    end by default.
+  findings: [Synthetic-SNUH-T001]
+  verification: inferred
+  supported_by: [EV-1619]
+- capability: procedure_codes
+  status: supported-with-caveat
+  code_pattern: SNOMED//16332841000119106
+  caveats: >-
+    SNOMED procedure concepts from procedure_occurrence at date resolution; only the CTPA predicate is defined.
+  findings: [Synthetic-SNUH-T001]
+  verification: verified
+  supported_by: [EV-1618]
+- capability: discharge_disposition
+  status: unknown
+  caveats: >-
+    OMOP_MEDS can emit DISCHARGED_TO// codes when discharged_to_concept_id is filled; whether this export fills
+    it is not documented publicly.
+  findings: []
+  verification: inferred
+  supported_by: [EV-1620]
+- capability: drg
+  status: not-possible
+  caveats: No cost or DRG tables are listed in the export.
+  findings: []
+  verification: inferred
+  supported_by: [EV-1585]
+- capability: subject_is_person
+  status: supported
+  caveats: One subject per virtual person (person 10,000 rows; patients numbered 1-10,000).
+  findings: []
+  verification: verified
+  supported_by: [EV-1585]
+- capability: absolute_time
+  status: supported-with-caveat
+  caveats: Absolute but synthetic dates in 2021-2025; no shifting, no real calendar meaning.
+  findings: [Synthetic-SNUH-T004, Synthetic-SNUH-T001]
+  verification: verified
+  supported_by: [EV-1585]
+- capability: time_of_day_resolution
+  status: not-possible
+  caveats: 'No clock times at all: visit starts at 00:00, everything else at 23:59:59.'
+  findings: [Synthetic-SNUH-T001]
+  verification: verified
+  supported_by: [EV-1588]
+- capability: end_of_record
+  status: supported-with-caveat
+  caveats: >-
+    observation_period has one row per person; OMOP_MEDS can time its end at 23:59:59 of the end date. The period
+    is synthetic.
+  findings: []
+  verification: inferred
+  supported_by: [EV-1621, EV-1585]
+- capability: creatinine
+  status: supported-with-caveat
+  code_pattern: LOINC//2160-0
+  caveats: >-
+    LOINC//2160-0, unit not recorded (median 0.84, consistent with mg/dL); threshold 1.3. Date resolution.
+  findings: [Synthetic-SNUH-M003, Synthetic-SNUH-T003]
+  verification: verified
+  supported_by: [EV-1622]
+- capability: potassium
+  status: supported-with-caveat
+  code_pattern: LOINC//2823-3
+  caveats: >-
+    LOINC//2823-3 (serum/plasma, median 4.2, mmol/L by inference); used by the next-result hyperkalemia tasks.
+  findings: [Synthetic-SNUH-M003]
+  verification: verified
+  supported_by: [EV-1623]
+- capability: sodium
+  status: supported-with-caveat
+  code_pattern: LOINC//2951-2
+  caveats: LOINC//2951-2 (median 140); unit not recorded.
+  findings: [Synthetic-SNUH-M003]
+  verification: verified
+  supported_by: [EV-1624]
+- capability: glucose
+  status: supported-with-caveat
+  code_pattern: LOINC//2345-7 | LOINC//20436-2 | LOINC//20439-6
+  caveats: >-
+    LOINC//2345-7 plus two post-dose glucose codes (20436-2, 20439-6); mg/dL by inference (median 101).
+  findings: [Synthetic-SNUH-M003]
+  verification: verified
+  supported_by: [EV-1625]
+- capability: hemoglobin
+  status: supported-with-caveat
+  code_pattern: LOINC//718-7
+  caveats: LOINC//718-7 (median 13.3, g/dL by inference).
+  findings: [Synthetic-SNUH-M003]
+  verification: verified
+  supported_by: [EV-1626]
+- capability: platelets
+  status: supported-with-caveat
+  code_pattern: LOINC//777-3
+  caveats: LOINC//777-3 (median 231, K/uL by inference).
+  findings: [Synthetic-SNUH-M003]
+  verification: verified
+  supported_by: [EV-1627]
+- capability: wbc
+  status: supported-with-caveat
+  code_pattern: LOINC//6690-2
+  caveats: LOINC//6690-2 (median 6.4, K/uL by inference).
+  findings: [Synthetic-SNUH-M003]
+  verification: verified
+  supported_by: [EV-1628]
+- capability: bicarbonate
+  status: supported-with-caveat
+  code_pattern: LOINC//2028-9
+  caveats: >-
+    LOINC//2028-9 total CO2 (median 26); blood-gas bicarbonate codes 1960-4 and 14627-4 are excluded.
+  findings: [Synthetic-SNUH-M003]
+  verification: verified
+  supported_by: [EV-1629]
+- capability: map
+  status: not-possible
+  caveats: No vital signs in the export.
+  findings: [Synthetic-SNUH-M001]
+  verification: verified
+  supported_by: [EV-1596]
+- capability: spo2
+  status: not-possible
+  caveats: No vital signs in the export.
+  findings: [Synthetic-SNUH-M001]
+  verification: verified
+  supported_by: [EV-1585]
+- capability: label_leak_families
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH | Visit//IP//end | ^SNOMED//.*//start$
+  caveats: >-
+    All events of a day tie at 23:59:59, so any same-day outcome (death, discharge, diagnosis, lab) can sit in the
+    input window of a prediction made at that timestamp; place prediction times at day boundaries and use strict
+    ordering. Conditions at the visit-end day tie with Visit//IP//end.
+  findings: [Synthetic-SNUH-T001, Synthetic-SNUH-L001]
+  verification: inferred
+  supported_by: [EV-1589]
+- capability: cohort_size_caveats
+  status: supported-with-caveat
+  caveats: >-
+    10,000 subjects, 2,211 inpatient stays, 48 deaths. 36 of 189 definable tasks listed; 150 below 10 positives;
+    many listed tasks have 10-50 positives. The cut-off is on the whole extraction, not per split.
+  findings: [Synthetic-SNUH-S001, Synthetic-SNUH-S002, Synthetic-SNUH-S003]
+  verification: verified
+  supported_by: [EV-1630, EV-1539]

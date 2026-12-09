@@ -1,0 +1,874 @@
+# Evidence records (sources that were opened). Schema: schema/evidence.schema.json. IDs are stable and global.
+dataset: Zigong
+evidence:
+- id: EV-1380
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L1113-L1122
+  title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    sources block: dataset_version "1.1", base_url https://physionet.org/files/icu-infection-zigong-fourth/${sources.dataset_version}.
+- id: EV-1381
+  type: landing-page
+  url: https://physionet.org/content/icu-infection-zigong-fourth/1.1/
+  title: >-
+    PhysioNet: Critical care database comprising patients with infection at Zigong Fourth People's Hospital v1.1
+  source: physionet.org
+  source_date: '2022-06-30'
+  accessed: '2026-12-09'
+  summary: >-
+    Published June 30, 2022, Version 1.1; DOI (v1.1) 10.13026/xpt9-z726; DOI (latest) 10.13026/cgzc-vp58. Release
+    Notes: 'The body temperature variable contains many missing values in the previous version, we provide values
+    for temperature in the updated version in the dtNursingChart table.' Versions: 1.0 Sept. 9, 2021; 1.1 June 30,
+    2022. Access Policy: only credentialed users who sign the DUA; License: PhysioNet Credentialed Health Data License
+    1.5.0; Required training: CITI Data or Specimens Only Research. Methods: 'Patients with age > 18 and who had
+    been transferred to the ICU in the index hospital were included'; 'Infection was defined according to the diagnosis
+    description that contained keywords like infection, pneumonia and -itis ... Some autoimmune or connective tissue
+    diseases were excluded manually.' Infection defined from diagnosis descriptions 'irrespective of the place where
+    the infection was acquired'; the other type 'is the infection acquired after ICU admission'. dtICD.csv: 'If
+    a patient died on hospital discharge, Status_Discharge will be coded as dead for all diagnosis. This table can
+    be used to compute hospital mortality.' 'The overall mortality rate at hospital discharge was 5.8% (161/2790)
+    ... many severely ill patients chose to withdraw life-support interventions and died shortly after a few days
+    of treatment.' Deidentification: 'Event time points were replaced with an offset value measured in hours from
+    the hospital admission time ... The original time points were removed from the dataset.' dtBaseline: 'One line
+    represents one patient entry'; tables 'linked to each other by unique patient keys (i.e. INP_NO or PATIENT_ID)'.
+    'Patients older than 89 years were assigned a random number from 90 to 120 for the age variable.' 'Patients
+    with age > 18 and who had been transferred to the ICU in the index hospital were included in the dataset.' dtDrugs.csv:
+    'medical order prescribed by physicians. The datatime represents the time of prescription and is not necessarily
+    the time of drug administration.' Table 1 lists the seven csv files; Usage Notes: 'there are missing values
+    in many variables. Furthermore, the ventilator parameters are not recorded in a high granularity and no waveform
+    is provided.' dtICD description 'translated from Chinese words'; nursing 'progress notes were written in Chinese'.
+    'The data were arranged into six data tables in .csv format (Table 1)', followed by seven file names. Table
+    list has no ED table. Seven tables listed, none for procedures. Hospital mortality 5.8% (161/2790); Status_Discharge
+    coded dead. Status_Discharge coded dead for all diagnoses of a patient who died. Seven tables listed, none for
+    billing. PATIENT_ID and INP_NO randomly assigned. No per-patient date shift: absolute dates were removed entirely
+    and replaced by offsets from admission (see relative time instead). No clock times exist (offsets only), so
+    timezone and DST issues cannot arise.
+- id: EV-1382
+  type: docs
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L17-L23
+  title: Zigong_MEDS README
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: 'README: extracts the ICU infection database v1.1; seven dt*.csv tables, about 840 MB.'
+- {id: EV-1383, type: landing-page, url: 'https://physionet.org/content/icu-infection-zigong-fourth/1.0/', title: 'PhysioNet:
+    Zigong ICU infection database v1.0', source: physionet.org, source_date: '2021-09-09', accessed: '2026-12-09',
+  summary: 'v1.0 page: Published Sept. 9, 2021; DOI (v1.0) 10.13026/gz5h-e561.'}
+- id: EV-1384
+  type: paper
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8968758/
+  title: >-
+    Xu et al. 2022, Critical Care Database Comprising Patients With Infection, Front Public Health 10:852410
+  source: pmc.ncbi.nlm.nih.gov
+  source_date: '2022-03-17'
+  accessed: '2026-12-09'
+  summary: >-
+    Paper abstract links the dataset at .../icu-infection-zigong-fourth/1.0/. 'All patients who transferred to any
+    type of ICU in the hospital from January 2019 to December 2020 were potentially eligible'; consecutive ICU patients
+    with the diagnosis of infection. 'The dtOutCome table was generated by manual entry during follow-up. The Death_Date
+    was recorded as hours from admission.' 'The long-term mortality followed at 1 to 2 years after discharge was
+    added if the patients' family members were willing to provide such information.' 'The Short-Form Health Survey
+    (SF-36) questionnaire was applied to evaluate the functional outcome of those who survived the critical illness.'
+    'PATIENT_ID was used to identify unique patients and INP_NO was used to identify unique hospital admission.'
+    'a drug may be prescribed by the physician as recorded in the dtDrugs table. However, the drug is actually not
+    administered and thus will not be found in the dtNursingChart table.' 'The database was finally organized into
+    seven tables' plus datDictionary.csv describing the columns. 'some impossible date entries (follow-up date earlier
+    than the discharge date), impossible values from the nursing chart (i.e., respiratory rate = 2), and outliers
+    (i.e., tidal volume = 30) were either removed or updated after a manual check.' 'The study generated a relational
+    database consisting of seven tables'. Long-term mortality followed at 1 to 2 years after discharge if families
+    were willing.
+- id: EV-1385
+  type: docs
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L372-L381
+  title: Zigong_MEDS README
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: 'Testing: ''Zigong has no open demo release, so there are two synthetic checks''.'
+- id: EV-1386
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/README.md
+  title: MEDS-DEV datasets/Zigong/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'Zigong has no demo, so the integration tests do not exercise these pairs.' 'hypotension/first_24h is not supported:
+    the raw MAP column holds only unit strings, and ACES cannot derive MAP from systolic and diastolic pressure.'
+    'Blood-gas hemoglobin is left out, because two of its codes are labelled g/L but hold g/dL values.' 'Labs are
+    LAB//<panel>//<item>//<unit> in SI units, so the creatinine (umol/L) and hemoglobin (g/L) thresholds are converted
+    from the tasks' US units.' 'Age, not birth. There is no MEDS_BIRTH, only AGE_AT_ADMISSION in years.' 'Supported
+    Tasks: Three of the current tasks' (in_icu/first_24h, metabolic_acidosis/first_24h, thrombocytopenia/first_24h).
+    'icu_admission is therefore the admission of subjects whose admission department is an ICU ..., about half of
+    the cohort, at hospital admission. Subjects transferred into an ICU later are not in the in-ICU mortality cohort.'
+    'One admission per subject.' Hypotension task not supported.
+- id: EV-1387
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L124-L131
+  title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: 'infection_site block: code INFECTION_SITE//{InfectionSite}, time 1970-01-01 @ 00:00.'
+- id: EV-1388
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L167-L188
+  title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    dtICD block joins DISCHARGE_DATE_TIME from dtBaseline; diagnosis time = anchor + DISCHARGE_DATE_TIME hours.
+    dtICD, dtOutCome and dtTransfer blocks.
+- id: EV-1389
+  type: docs
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L116-L126
+  title: Zigong_MEDS README
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    Events table: dtICD 'Placed at hospital discharge. The clinician's description is the text_value; diagnosis_sequence
+    and discharge_diagnosis_status are kept.' Events table and line/tube data note.
+- id: EV-1390
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L173-L181
+  title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    diagnosis block: discharge_diagnosis_status: '$Status_Discharge if $Status_Discharge != "NA"'.
+- id: EV-1391
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L794-L808
+  title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    death block: time = discharge if Death_Date < DISCHARGE_DATE_TIME else Death_Date; text_value MOVED_TO_HOSPITAL_DISCHARGE.
+    death block.
+- id: EV-1392
+  type: docs
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L333-L342
+  title: Zigong_MEDS README
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    Data notes, Death dates moved to discharge: 415 of 1,274 deaths before discharge; source time of a moved death
+    is not kept. Data notes on moved deaths. Task-definition advice in Data notes.
+- id: EV-1393
+  type: issue
+  url: https://github.com/rvandewater/Zigong_MEDS/issues/4
+  title: >-
+    Zigong_MEDS #4: Death_Date is coarse: half of decedents have in-stay events after MEDS_DEATH
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-10-22'
+  accessed: '2026-12-09'
+  summary: >-
+    Aggregate profile: 415 death dates before discharge, 31 equal to it; before the fix 634 decedents had in-stay
+    events after MEDS_DEATH. 415 of 1,274 death dates fall before the recorded hospital discharge; 31 equal the
+    discharge time. '8 rows have Follow_Date < Death_Date with a death recorded, and a handful have Follow_Vital
+    = Alive together with a Death_Date.'
+- id: EV-1394
+  type: pr
+  url: https://github.com/rvandewater/Zigong_MEDS/pull/13
+  title: 'Zigong_MEDS PR #13: Move MEDS_DEATH before hospital discharge to discharge'
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-10-30'
+  accessed: '2026-12-09'
+  summary: >-
+    Implements max(death, discharge); merged 2026-10-30, after release 0.3.1 and before 0.4.0. 'Not changed: ...
+    the Follow_Vital = Alive together with Death_Date contradictions from the issue are left as they are.' The 479
+    left over are all dtDrugs prescriptions; bounding them at discharge is left as a follow-up.
+- id: EV-1395
+  type: pr
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/338
+  title: 'MEDS-DEV PR #338: Add the Zigong dataset'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-10-26'
+  accessed: '2026-12-09'
+  summary: >-
+    Notes that 0.3.0 does not yet move deaths; a build of main changes cohorts by 3 to 21 samples. Test plan: mortality/in_icu/first_24h
+    775 samples, 39.9% positive (Zigong-MEDS 0.3.0, ACES 0.7.3); within +-24 h of ICU discharge 635 of 726 deaths
+    are at or before it. 'The age filter removes 1 to 15 samples per abnormal-lab task (48 subjects are younger
+    than 18).' Earlier cohort sizes with ACES 0.7.3 on 0.3.0: 237 to 786 samples per first_24h task. Only subjects
+    admitted straight into an ICU department (1,373 of 2,790) get one. Cohort sizes and prevalence in the test plan.
+- id: EV-1396
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L779-L793
+  title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    Comment above dtOutCome: 'One row per patient. Follow-up answers are timed at Follow_Date; rows without one
+    (247) produce no follow-up events.' Follow-up events at Follow_Date; 247 rows without one.
+- id: EV-1397
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L787-L793
+  title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    follow_up_vital_status and sf36_* blocks, all timed at anchor + Follow_Date hours. follow_up_vital_status block.
+- id: EV-1398
+  type: docs
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L339-L342
+  title: Zigong_MEDS README
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    'Prescriptions are not bounded by discharge. 479 decedents still have prescriptions timed after MEDS_DEATH,
+    typically about 2 h after and for 9 of them more than 24 h after.'
+- id: EV-1399
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L149-L165
+  title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: 'dtDrugs prescription block: time = anchor + Drug_time hours, no discharge condition.'
+- id: EV-1400
+  type: issue
+  url: https://github.com/rvandewater/Zigong_MEDS/issues/3
+  title: >-
+    Zigong_MEDS #3: Most dtTransfer events are administrative changes within one department, not transfers
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-10-22'
+  accessed: '2026-12-09'
+  summary: >-
+    19,961 of 27,500 rows (73%) continue in the same department; reasons listed include 'Patient pre discharge'
+    (2,487). Reason translations are inconsistent and 3 rows have StartTime > StopTime.
+- id: EV-1401
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L225-L243
+  title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    dtTransfer block: TRANSFER_TO at StartTime, TRANSFER_FROM at StopTime, transfer_reason columns.
+- id: EV-1402
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L14-L18
+  title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    Conventions comment and hospital_admission block: time 1970-01-01 @ 00:00 for every subject. Conventions comment
+    on the pseudotime anchor.
+- id: EV-1403
+  type: docs
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L112-L114
+  title: Zigong_MEDS README
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    'Every source time is an offset in hours from hospital admission. The ETL places them on a shared pseudotime
+    anchor, 1970-01-01 00:00 = admission'. Times and coarse nursing timestamps.
+- id: EV-1404
+  type: docs
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L102-L110
+  title: Zigong_MEDS README
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    'hadm_id is the stay only because v1.1 has one stay per patient.' One hospital admission each; hadm_id groups
+    the same events as subject_id. One admission per patient and one row per patient in dtBaseline, so subject-level
+    and stay-level splits coincide; no cross-stay leakage within the dataset.
+- id: EV-1405
+  type: issue
+  url: https://github.com/rvandewater/Zigong_MEDS/issues/2
+  title: 'Zigong_MEDS #2: Emit ICU admission events (derive ICU stays from dtTransfer)'
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-10-22'
+  accessed: '2026-12-09'
+  summary: >-
+    'There is an ICU_DISCHARGE event per stay but no ICU admission event'; ICU_discharge_time equals the stop time
+    of the last ICU-department row in dtTransfer; first ICU transfer starts at hour 0 for most stays, 95th percentile
+    245 h. No ICU admission event; derivation from dtTransfer proposed. ICU_discharge_time equals the stop time
+    of the last ICU-department row in dtTransfer for all stays.
+- id: EV-1406
+  type: docs
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L369-L370
+  title: Zigong_MEDS README
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: '''No ICU admission event. The release records ICU discharge but not ICU entry''.'
+- id: EV-1407
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L132-L139
+  title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: dtBaseline icu_discharge block; no icu_admission block. icu_discharge block.
+- id: EV-1408
+  type: docs
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L318-L327
+  title: Zigong_MEDS README
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    Data notes, Coarse nursing chart timestamps: 'about 1 million rows with a usable ChartTime but only about 23,000
+    distinct (patient, ChartTime) pairs ... This comes from the source release, not the ETL.' Coarse nursing chart
+    timestamps.
+- id: EV-1409
+  type: docs
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L343-L353
+  title: Zigong_MEDS README
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    Data notes, Pseudo date of birth: 130 births are random, 4.7% of the 2,788 subjects with an age; two subjects
+    have no Age.
+- id: EV-1410
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L97-L107
+  title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: 'birth block: MEDS_BIRTH at (1970-01-01 00:00) - Age years. birth block.'
+- id: EV-1411
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L8-L16
+  title: MEDS-DEV datasets/Zigong/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    birth predicate: AGE_AT_ADMISSION with value_max 18 (exclusive) so the adult filter still works. birth: code
+    AGE_AT_ADMISSION, value_max 18, value_max_inclusive False, with explanation. birth predicate override.
+- id: EV-1412
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L204-L211
+  title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    dtLab comment: 'Results timed after hospital discharge (~0.3% of rows) are dropped; pre-admission results (down
+    to about -24 h) are kept.' chart_time kept if ChartTime >= -24 and <= DISCHARGE_DATE_TIME.
+- id: EV-1413
+  type: docs
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L328-L332
+  title: Zigong_MEDS README
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: 'Data notes: Dropped nursing rows; Dropped labs.'
+- id: EV-1414
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L156-L165
+  title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: 'prescription block description: timed at prescription, not necessarily at administration.'
+- id: EV-1415
+  type: issue
+  url: https://github.com/rvandewater/Zigong_MEDS/issues/6
+  title: >-
+    Zigong_MEDS #6: Ventilator columns: F looks like set rate; PS/IPAP, FiO2 and MAP hold only units
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-10-22'
+  accessed: '2026-12-09'
+  summary: >-
+    Table: PSIPAP only cmH2O, R only cmH2O, FIO2 only %, MAP only mmHg (4 rows); Rhythm, Lower_extremity_blood_pressure_monitoring,
+    pupil reflexes and ETCO2 NA in every row; F (documented as no clinical relevance) looks like the ventilator
+    set rate. MAP column: only mmHg in 4 rows.
+- id: EV-1416
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L245-L250
+  title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: Comment above dtNursingChart lists the unmapped columns.
+- id: EV-1417
+  type: docs
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L328-L330
+  title: Zigong_MEDS README
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    '313,974 nursing rows (23%) belong to 723 stays that are not in the cohort (dtBaseline), and all of them have
+    ChartTime = NA; they are dropped.'
+- id: EV-1418
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L196-L223
+  title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    _value_unit: '(extract ... from $Unit) ?? "UNK"'; code LAB//{Category}//{Item}//{_value_unit}.
+- id: EV-1419
+  type: docs
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L149-L185
+  title: Zigong_MEDS README
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    Units: 'A code's unit is in metadata/codes.parquet, and only there: the events have no unit column'; 'The other
+    nursing columns have no unit in the release, its PhysioNet page or the descriptor paper'.
+- id: EV-1420
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L81-L124
+  title: MEDS-DEV datasets/Zigong/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    Comments: 'Blood-gas THB is left out: the EICU one is labelled g/L but has a median of 10.65, i.e. it is really
+    g/dL'; 'Standard bicarbonate and the EICU/ED TCO2(P) codes (median ~58, not plausible as HCO3) are left out.'
+- id: EV-1421
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L207-L215
+  title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    lab_result: code only if /[^.*\s]/ in LabValue; numeric_value $LabValue::?float64; text_value $LabValue; reference_range
+    $Ref.
+- id: EV-1422
+  type: issue
+  url: https://github.com/rvandewater/Zigong_MEDS/issues/1
+  title: 'Zigong_MEDS #1: Map local Chinese-extension ICD-10 diagnosis codes to standard ICD-10'
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-10-22'
+  accessed: '2026-12-09'
+  summary: >-
+    3,301 distinct ICD_Code values over 35,686 rows; none is a bare WHO ICD-10 code; 69 rows hold ICD-O morphology
+    codes; 306 rows contain + or *; no code dictionary.
+- id: EV-1423
+  type: issue
+  url: https://github.com/rvandewater/Zigong_MEDS/issues/23
+  title: >-
+    Zigong_MEDS #23: Which ICD edition token for diagnoses: DIAGNOSIS//ICD//10CN// or DIAGNOSIS//ICD//10//?
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    Open question whether to write DIAGNOSIS//ICD//10CN// or //10//; neither the PhysioNet page nor the paper names
+    a national edition. Edition token undecided.
+- id: EV-1424
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L173-L188
+  title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    diagnosis code f"DIAGNOSIS//ICD//{$ICD_Code}"; comment on Chinese national clinical extension. diagnosis block.
+- id: EV-1425
+  type: issue
+  url: https://github.com/rvandewater/Zigong_MEDS/issues/8
+  title: 'Zigong_MEDS #8: Map lab items to LOINC and drug names to ATC'
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-10-22'
+  accessed: '2026-12-09'
+  summary: >-
+    'LAB//{Category}//{Item}//{Unit} gives 308 codes from 149 distinct Items. 99 items appear under more than one
+    Category ... 3 items have more than one unit'; 'MEDICATION//{DrugName} gives 930 codes from free-form product
+    names.'
+- id: EV-1426
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L34-L60
+  title: MEDS-DEV datasets/Zigong/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    Creatinine needs three panel codes, bicarbonate five, sodium/hemoglobin/WBC/platelets two each.
+- id: EV-1427
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L435-L437
+  title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    Comments: GCS components charted as '<score>→<Chinese label>'; line and tube columns hold length in cm or a
+    status such as removed/unknown in Chinese.
+- id: EV-1428
+  type: issue
+  url: https://github.com/rvandewater/Zigong_MEDS/issues/5
+  title: 'Zigong_MEDS #5: Normalize inconsistently coded SF-36 follow-up answers'
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-10-22'
+  accessed: '2026-12-09'
+  summary: >-
+    SF-36 answers: mostly <ordinal>_<English label>, some labels from another item, some untranslated Chinese, some
+    bare numbers; 16 respondents have answers but no Follow_Date.
+- id: EV-1429
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L41-L55
+  title: MEDS-DEV datasets/Zigong/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: 'value_min 114.92 # umol/L == 1.3 mg/dL (x 88.4); value_max 130 # g/L == 13 g/dL.'
+- id: EV-1430
+  type: issue
+  url: https://github.com/rvandewater/Zigong_MEDS/issues/7
+  title: 'Zigong_MEDS #7: Physiologically implausible nursing vitals pass through unfiltered'
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-10-22'
+  accessed: '2026-12-09'
+  summary: >-
+    Table of out-of-range event counts per NURSING vital; 66 source rows have diastolic > systolic. NURSING//BLOOD_SUGAR
+    bound quoted as > 60 mmol/L. Out-of-range SpO2 counts.
+- id: EV-1431
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L277-L286
+  title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: 'e.g. heart_rate: code only if $heart_rate::?float64 >= 0; RASS/NRS/CPOT bounded by scale.'
+- id: EV-1432
+  type: docs
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L55-L57
+  title: Zigong_MEDS README
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    Lists dtBaseline.csv, dtDrugs.csv, dtICD.csv, dtLab.csv, dtNursingChart.csv, dtOutCome.csv and dtTransfer.csv.
+- id: EV-1433
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L19-L22
+  title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    Conventions comment: 'a missing value is the bare string NA, and missing text in several dtNursingChart and
+    dtLab columns is a quoted empty string. Neither is read as null'.
+- id: EV-1434
+  type: docs
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L439-L453
+  title: Zigong_MEDS README
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    Breaking changes 0.7.0 (2026-12-02): new MEDS_BIRTH event; 0.6.0 (2026-11-27): no breaking changes, AGE_AT_ADMISSION
+    gains unit a.
+- {id: EV-1435, type: pr, url: 'https://github.com/rvandewater/Zigong_MEDS/pull/31', title: 'Zigong_MEDS PR #31:
+    Emit MEDS_BIRTH at admission minus age', source: rvandewater/Zigong_MEDS, source_date: '2026-11-30', accessed: '2026-12-09',
+  summary: 'Adds MEDS_BIRTH for every subject with an age; no existing code, value or time changes.'}
+- id: EV-1436
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/requirements.txt
+  title: MEDS-DEV datasets/Zigong/requirements.txt
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: Zigong-MEDS==0.5.0
+- id: EV-1437
+  type: docs
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L455-L498
+  title: Zigong_MEDS README
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: Breaking changes 0.5.0 (2026-11-20).
+- id: EV-1438
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L1-L5
+  title: MEDS-DEV datasets/Zigong/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'Predicates for Zigong (Zigong-MEDS 0.5.0, MESSY spec; these codes are unchanged since 0.3.0).'
+- id: EV-1439
+  type: docs
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L82-L96
+  title: Zigong_MEDS README
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    'The package contains no Python'; 'Enrichment soft-fails ... the ETL still succeeds with metadata/codes.parquet
+    left exactly as MEDS-Extract writes it'.
+- id: EV-1440
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/pyproject.toml#L44-L49
+  title: Zigong_MEDS pyproject.toml (dependencies and version)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: 'Dependencies: meds-extract[download]>=0.9.2,<0.10; sumeds>=0.6.11,<0.7.'
+- id: EV-1441
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/abnormal_lab/blood_chemistry/elevated_creatinine/first_24h.yaml#L12
+  title: MEDS-DEV tasks/abnormal_lab/blood_chemistry/elevated_creatinine/first_24h.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    Comment: 'Unlisted (fewer than 10 positives or negatives in a split, ACES 0.8.2): CDSL, Zigong'.
+- id: EV-1442
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L23-L32
+  title: MEDS-DEV datasets/Zigong/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    icu_admission regex on ^ADMISSION_DEPARTMENT//(EICU|...|Department of Neurology critical NICU)$ with the explaining
+    comment. icu_admission regex and comment.
+- id: EV-1443
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/readmission/hospital_or_death/30d.yaml#L12-L30
+  title: MEDS-DEV tasks/readmission/hospital_or_death/30d.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: supported_datasets includes Zigong; outcome expr or(death, hospital_admission).
+- id: EV-1444
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/post_discharge/32d.yaml#L13-L22
+  title: MEDS-DEV tasks/mortality/post_discharge/32d.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    supported_datasets includes Zigong (PICdb was removed for 0 days of post-discharge death follow-up).
+- {id: EV-1445, type: release-notes, url: 'https://github.com/rvandewater/Zigong_MEDS/releases', title: Zigong_MEDS
+    releases (0.3.0 to 0.7.0), source: rvandewater/Zigong_MEDS, source_date: '2026-12-02', accessed: '2026-12-09',
+  summary: 0.7.0 published 2026-12-02; 0.6.0 2026-11-27; 0.5.0 2026-11-21.}
+- id: EV-1446
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L72-L80
+  title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-08'
+  summary: 'hospital_admission block: code HOSPITAL_ADMISSION at 1970-01-01 @ 00:00.'
+- id: EV-1447
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L18-L21
+  title: MEDS-DEV datasets/Zigong/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: 'hospital_admission: code HOSPITAL_ADMISSION. hospital_discharge: code HOSPITAL_DISCHARGE.'
+- id: EV-1448
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L140-L147
+  title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-08'
+  summary: hospital_discharge block.
+- id: EV-1449
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L26-L28
+  title: MEDS-DEV datasets/Zigong/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: Department names visible in the icu_admission regex.
+- id: EV-1450
+  type: docs
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L338-L340
+  title: Zigong_MEDS README
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-08'
+  summary: >-
+    'A moved death has the same timestamp as HOSPITAL_DISCHARGE, so count a death at discharge as in-hospital.'
+- id: EV-1451
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L204-L206
+  title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-08'
+  summary: Pre-admission results down to about -24 h are kept.
+- id: EV-1452
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L167-L175
+  title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-08'
+  summary: diagnosis time = anchor + DISCHARGE_DATE_TIME.
+- id: EV-1453
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L1104-L1111
+  title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-08'
+  summary: discharge_department block.
+- id: EV-1454
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L69-L70
+  title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-08'
+  summary: '_defaults: subject_id: $PATIENT_ID.'
+- id: EV-1455
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L34-L59
+  title: MEDS-DEV datasets/Zigong/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: creatinine_1..3 and abnormally_high_creatinine_*.
+- id: EV-1456
+  type: docs
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L173-L177
+  title: Zigong_MEDS README
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-08'
+  summary: Units section code example.
+- id: EV-1457
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L61-L79
+  title: MEDS-DEV datasets/Zigong/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: sodium_1, sodium_2.
+- id: EV-1458
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L354-L362
+  title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-08'
+  summary: blood_sugar block.
+- id: EV-1459
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L123-L142
+  title: MEDS-DEV datasets/Zigong/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: hemoglobin_1, hemoglobin_2 and comment.
+- id: EV-1460
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L164-L182
+  title: MEDS-DEV datasets/Zigong/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: platelets_1, platelets_2.
+- id: EV-1461
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L144-L162
+  title: MEDS-DEV datasets/Zigong/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: wbc_1, wbc_2.
+- id: EV-1462
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L81-L121
+  title: MEDS-DEV datasets/Zigong/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: bicarbonate_1..5 and comment.
+- id: EV-1463
+  type: code
+  url: >-
+    https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L297-L306
+  title: Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/Zigong_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-08'
+  summary: oxygen_saturation block.

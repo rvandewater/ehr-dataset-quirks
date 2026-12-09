@@ -132,6 +132,26 @@ Limited by: [ALOTT-T001](../findings/ALOTT-T001.md) Dates are shifted by a rando
 
 Evidence: [EV-1242](../evidence/ALOTT.md#EV-1242) ([physionet.org/content/alott/1.0.0](https://physionet.org/content/alott/1.0.0/))
 
+### PIC { #PICdb }
+
+<span class="sev sev-medium">caveat</span>
+
+Absolute timestamps shifted 50-100 years into the future per patient (years about 2049-2119). Intervals within a patient, time of day, weekday and season are preserved; calendar year and cross-patient order are not.
+
+Limited by: [PICdb-T001](../findings/PICdb-T001.md) Dates are shifted 50 to 100 years into the future per patient; time of day, weekday and season are kept
+
+Evidence: [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/))
+
+### Zigong { #Zigong }
+
+<span class="sev sev-high">not possible</span>
+
+Timestamps are constructed: 1970-01-01 00:00 plus hours since admission. No real or shifted calendar time.
+
+Limited by: [Zigong-T001](../findings/Zigong-T001.md) All times are hour offsets from hospital admission; the ETL puts every admission at 1970-01-01 00:00
+
+Evidence: [EV-1402](../evidence/Zigong.md#EV-1402) ([rvandewater/Zigong_MEDS@a7608bc: src/Zigong_MEDS/event_configs.yaml#L14-L18](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L14-L18))
+
 ### EHRSHOT { #EHRSHOT }
 
 <span class="sev sev-high">not possible</span>
@@ -162,6 +182,26 @@ Limited by: [MedAlign-L005](../findings/MedAlign-L005.md) Dates are jittered per
 
 Evidence: [EV-0907](../evidence/MedAlign.md#EV-0907) ([redivis.com/datasets/48nr-frxd97exb](https://redivis.com/datasets/48nr-frxd97exb))
 
+### Synthetic-SNUH { #Synthetic-SNUH }
+
+<span class="sev sev-medium">caveat</span>
+
+Absolute but synthetic dates in 2021-2025; no shifting, no real calendar meaning.
+
+Limited by: [Synthetic-SNUH-T004](../findings/Synthetic-SNUH-T004.md) Birth is built from year, month and day of birth at 00:00; all data lie in 2021-2025; [Synthetic-SNUH-T001](../findings/Synthetic-SNUH-T001.md) The export has dates only: every *_datetime column is empty
+
+Evidence: [EV-1585](../evidence/Synthetic-SNUH.md#EV-1585) ([khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0))
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-high">not possible</span>
+
+Dates lie in the far future (years 2795 and later reported); no calendar meaning.
+
+Limited by: [K-MIMIC-T002](../findings/K-MIMIC-T002.md) Dates are shifted into the far future; pandas nanosecond timestamps overflow
+
+Evidence: [EV-1639](../evidence/K-MIMIC.md#EV-1639) ([ji-ch01/K-MIMIC-MEDS@61fb383: README.md](https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/README.md))
+
 ### OMOP route (generic) { #OMOP }
 
 <span class="sev sev-medium">caveat</span> · *inferred*
@@ -174,7 +214,7 @@ Evidence: [EV-0912](../evidence/MedAlign.md#EV-0912) ([rvandewater/OMOP_MEDS@511
 
 ## No record
 
-Unknown for: [PIC](../datasets/PICdb.md), [Zigong](../datasets/Zigong.md), [Synthetic-SNUH](../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (0)
 

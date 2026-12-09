@@ -29,9 +29,9 @@ for a spike at the cap.
 
 | Affected | Checked, not affected | Not assessed |
 |---|---|---|
-| [MIMIC-IV](#MIMIC-IV), [MIMIC-III](#MIMIC-III), [eICU-CRD](#eICU), [AmsterdamUMCdb](#AUMCdb), [HiRID](#HiRID), [SICdb](#SICdb), [NWICU](#NWICU), [INSPIRE](#INSPIRE), [MOVER](#MOVER), [MC-MED](#MC-MED), [CDSL](#CDSL), [EHRSHOT](#EHRSHOT), [INSPECT](#INSPECT), [MedAlign](#MedAlign) | none | [ALOTT](../../datasets/ALOTT.md), [PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [OMOP route (generic)](../../datasets/OMOP.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md) |
+| [MIMIC-IV](#MIMIC-IV), [MIMIC-III](#MIMIC-III), [eICU-CRD](#eICU), [AmsterdamUMCdb](#AUMCdb), [HiRID](#HiRID), [SICdb](#SICdb), [NWICU](#NWICU), [INSPIRE](#INSPIRE), [MOVER](#MOVER), [MC-MED](#MC-MED), [CDSL](#CDSL), [PIC](#PICdb), [Zigong](#Zigong), [EHRSHOT](#EHRSHOT), [INSPECT](#INSPECT), [MedAlign](#MedAlign), [MEDS-DEV and ACES (general)](#MEDS-DEV) | [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md) | [ALOTT](../../datasets/ALOTT.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [OMOP route (generic)](../../datasets/OMOP.md) |
 
-## Datasets affected (14)
+## Datasets affected (17)
 
 ### MIMIC-IV { #MIMIC-IV }
 
@@ -119,6 +119,22 @@ Evidence: [EV-1059](../../evidence/MC-MED.md#EV-1059) [MC_MED_MEDS 0.4.0 src/MC_
 
 Evidence: [EV-1172](../../evidence/CDSL.md#EV-1172) [CDSL_MEDS 0.4.0 README](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L334-L339); [EV-1173](../../evidence/CDSL.md#EV-1173) [CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L126-L135); [EV-1163](../../evidence/CDSL.md#EV-1163) [CDSL_MEDS main tests/regression/full_summary_stats.json (committed aggregate summary statistics of a full 0.4.0 build)](https://github.com/rvandewater/CDSL_MEDS/blob/0a3a15ed09818cf979cd95a445252042fd66f260/tests/regression/full_summary_stats.json); [EV-1174](../../evidence/CDSL.md#EV-1174) [MEDS-DEV datasets/CDSL/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L22-L29)
 
+### PIC { #PICdb }
+
+**[PICdb-T002](../../findings/PICdb-T002.md)** <span class="sev sev-high">high</span> *dataset, verified* · **All patients are children (0 to 18 years, median under one year); ages are not capped.** PIC holds only paediatric patients: mean age 2.5 years, median 0.8 years, and about a quarter of ICU stays are in the neonatal ICU with a mean age of 14.5 days. Because nobody is older than 89 no age top-coding was applied and DOB is a full shifted datetime, emitted as MEDS_BIRTH. Adult reference ranges, adult severity scores and tasks that exclude minors do not apply.
+
+Evidence: [EV-1309](../../evidence/PICdb.md#EV-1309) [PhysioNet: Paediatric Intensive Care database v1.1.0](https://physionet.org/content/picdb/1.1.0/); [EV-1312](../../evidence/PICdb.md#EV-1312) [Zeng et al. 2020, PIC, a paediatric-specific intensive care database, Scientific Data 7:14](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/); [EV-1335](../../evidence/PICdb.md#EV-1335) [PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L112-L117)
+
+### Zigong { #Zigong }
+
+**[Zigong-T005](../../findings/Zigong-T005.md)** <span class="sev sev-medium">medium</span> *dataset, verified* · **Ages above 89 are random numbers from 90 to 120; age is whole years and MEDS_BIRTH is a pseudo date.** De-identification assigned patients older than 89 a random age between 90 and 120. The ETL emits AGE_AT_ADMISSION (years) and, from 0.7.0, MEDS_BIRTH at admission minus Age years, which lands around 1900 on the pseudotime axis. The README counts 130 such subjects (4.7%), so upper age percentiles, mean and SD are artefacts; true birth can be up to a year later than MEDS_BIRTH.
+
+Evidence: [EV-1381](../../evidence/Zigong.md#EV-1381) [PhysioNet: Critical care database comprising patients with infection at Zigong Fourth People's Hospital v1.1](https://physionet.org/content/icu-infection-zigong-fourth/1.1/); [EV-1409](../../evidence/Zigong.md#EV-1409) [Zigong_MEDS README](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L343-L353); [EV-1410](../../evidence/Zigong.md#EV-1410) [Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L97-L107)
+
+**[Zigong-T006](../../findings/Zigong-T006.md)** <span class="sev sev-low">low</span> *dataset, verified* · **Inclusion says 'age > 18' but the release contains minors.** The landing page states that patients older than 18 were included. The MEDS-DEV registration reports that 48 subjects are younger than 18, and MEDS-DEV adds a predicate to exclude them from abnormal-lab tasks. Do not assume an adult-only cohort.
+
+Evidence: [EV-1381](../../evidence/Zigong.md#EV-1381) [PhysioNet: Critical care database comprising patients with infection at Zigong Fourth People's Hospital v1.1](https://physionet.org/content/icu-infection-zigong-fourth/1.1/); [EV-1395](../../evidence/Zigong.md#EV-1395) [MEDS-DEV PR #338: Add the Zigong dataset](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/338); [EV-1411](../../evidence/Zigong.md#EV-1411) [MEDS-DEV datasets/Zigong/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L8-L16)
+
 ### EHRSHOT { #EHRSHOT }
 
 **[EHRSHOT-M003](../../findings/EHRSHOT-M003.md)** <span class="sev sev-medium">medium</span> *dataset, verified* · **Adults aged 19-88 only; children and patients 89 or older are excluded.** Patients aged 18 or younger and 89 or older are removed, as are patients with fewer than 10 events. Paediatric tasks and tasks on the very old cannot be studied. The paper words the bound two ways (under 19 or over 88; &lt;= 18 or >= 89), which agree.
@@ -137,18 +153,26 @@ Evidence: [EV-0878](../../evidence/INSPECT.md#EV-0878) [Huang et al., INSPECT: A
 
 Evidence: [EV-0907](../../evidence/MedAlign.md#EV-0907) [MedAlign on Redivis (overview, usage, table list; read through the public Redivis API)](https://redivis.com/datasets/48nr-frxd97exb)
 
-## Checked and found not affected (0)
+### MEDS-DEV and ACES (general) { #MEDS-DEV }
 
-None recorded.
+**[MEDS-DEV-T007](../../findings/MEDS-DEV-T007.md)** <span class="sev sev-medium">medium</span> *meds-dev, inferred* · **The child exclusion of the first-24h lab tasks is a 'no birth event in the last 6570 days' window and needs a birth event.** The seven abnormal_lab/*/first_24h tasks exclude children with a window from 6570 days before the admission to the admission that must contain no birth event, where birth is the regex 'MEDS_BIRTH.*'. On a dataset that has no MEDS_BIRTH events, or whose birth date is unknown or shifted, the window finds nothing and every subject passes, children included. A dataset must then redefine birth in its predicates file; CDSL, for example, maps it to an age-at-admission code below 18. Nothing warns when the filter is inactive.
 
-## Not assessed (7)
+Evidence: [EV-1486](../../evidence/MEDS-DEV.md#EV-1486) [MEDS-DEV task abnormal_lab/blood_chemistry/elevated_creatinine/first_24h.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/abnormal_lab/blood_chemistry/elevated_creatinine/first_24h.yaml#L26-L70); [EV-1174](../../evidence/CDSL.md#EV-1174) [MEDS-DEV datasets/CDSL/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L22-L29)
+
+## Checked and found not affected (1)
+
+| Dataset | Why | Evidence |
+|---|---|---|
+| [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md) | No age capping is described; birth is given as synthetic year, month and day. | [EV-1631](../../evidence/Synthetic-SNUH.md#EV-1631) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md)) |
+
+## Not assessed (3)
 
 No finding and no explicit all-clear is recorded for these datasets. This means unknown, not unaffected.
 
-[ALOTT](../../datasets/ALOTT.md), [PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [OMOP route (generic)](../../datasets/OMOP.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md)
+[ALOTT](../../datasets/ALOTT.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [OMOP route (generic)](../../datasets/OMOP.md)
 
 ## Tasks and capabilities touched
 
-MEDS-DEV tasks or task groups named by these findings: [mortality](../../tasks/index.md#mortality) (2), [abnormal_lab](../../tasks/index.md#abnormal_lab) (2), [length_of_stay](../../tasks/index.md#length_of_stay) (2), [readmission](../../tasks/index.md#readmission) (2), [icu_transfer](../../tasks/index.md#icu_transfer) (2).
+MEDS-DEV tasks or task groups named by these findings: [abnormal_lab](../../tasks/index.md#abnormal_lab) (3), [mortality](../../tasks/index.md#mortality) (2), [length_of_stay](../../tasks/index.md#length_of_stay) (2), [readmission](../../tasks/index.md#readmission) (2), [icu_transfer](../../tasks/index.md#icu_transfer) (2), [abnormal_lab/blood_chemistry/elevated_creatinine/first_24h](../../tasks/abnormal_lab/blood_chemistry/elevated_creatinine/first_24h.md) (1), [abnormal_lab/blood_chemistry/hyponatremia/first_24h](../../tasks/abnormal_lab/blood_chemistry/hyponatremia/first_24h.md) (1), [abnormal_lab/blood_chemistry/metabolic_acidosis/first_24h](../../tasks/abnormal_lab/blood_chemistry/metabolic_acidosis/first_24h.md) (1), [abnormal_lab/cbc/anemia/first_24h](../../tasks/abnormal_lab/cbc/anemia/first_24h.md) (1), [abnormal_lab/cbc/leukocytosis/first_24h](../../tasks/abnormal_lab/cbc/leukocytosis/first_24h.md) (1), [abnormal_lab/cbc/thrombocytopenia/first_24h](../../tasks/abnormal_lab/cbc/thrombocytopenia/first_24h.md) (1), [abnormal_lab/vital/hypotension/first_24h](../../tasks/abnormal_lab/vital/hypotension/first_24h.md) (1).
 
-Capabilities limited by these findings: [Birth event](../../capabilities/birth.md) (14), [Real time of day](../../capabilities/time_of_day_resolution.md) (3), [Absolute timestamps](../../capabilities/absolute_time.md) (2), [Hospital admission event](../../capabilities/hospital_admission.md) (1), [ICU admission event](../../capabilities/icu_admission.md) (1), [Cohort size and prevalence caveats](../../capabilities/cohort_size_caveats.md) (1), [Creatinine](../../capabilities/creatinine.md) (1), [Potassium](../../capabilities/potassium.md) (1), [Sodium](../../capabilities/sodium.md) (1), [Glucose](../../capabilities/glucose.md) (1), [Hemoglobin](../../capabilities/hemoglobin.md) (1), [Platelets](../../capabilities/platelets.md) (1), [White blood cell count](../../capabilities/wbc.md) (1), [Bicarbonate](../../capabilities/bicarbonate.md) (1), [Mean arterial pressure](../../capabilities/map.md) (1).
+Capabilities limited by these findings: [Birth event](../../capabilities/birth.md) (16), [Real time of day](../../capabilities/time_of_day_resolution.md) (3), [Absolute timestamps](../../capabilities/absolute_time.md) (2), [Hospital admission event](../../capabilities/hospital_admission.md) (1), [ICU admission event](../../capabilities/icu_admission.md) (1), [Cohort size and prevalence caveats](../../capabilities/cohort_size_caveats.md) (1), [Creatinine](../../capabilities/creatinine.md) (1), [Potassium](../../capabilities/potassium.md) (1), [Sodium](../../capabilities/sodium.md) (1), [Glucose](../../capabilities/glucose.md) (1), [Hemoglobin](../../capabilities/hemoglobin.md) (1), [Platelets](../../capabilities/platelets.md) (1), [White blood cell count](../../capabilities/wbc.md) (1), [Bicarbonate](../../capabilities/bicarbonate.md) (1), [Mean arterial pressure](../../capabilities/map.md) (1).

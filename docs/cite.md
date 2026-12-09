@@ -137,11 +137,21 @@ BibTeX entries are on the [dataset page](datasets/ALOTT.md#how-to-cite) and in `
 
 ### PIC
 
-No citation recorded.
+- <a id="li2020pic_physionet"></a>*dataset, required*: Li, H., Zeng, X., & Yu, G. (2020). Paediatric Intensive Care database (version 1.1.0). PhysioNet. RRID:SCR_007345. https://doi.org/10.13026/32x9-wv38 [[source](https://physionet.org/content/picdb/1.1.0/)] (`li2020pic_physionet`)
+- <a id="zeng2020pic"></a>*paper, required*: Zeng, X., Yu, G., Lu, Y. et al. PIC, a paediatric-specific intensive care database. Sci Data 7, 14 (2020). https://doi.org/10.1038/s41597-020-0355-4 [[source](https://physionet.org/content/picdb/1.1.0/)] (`zeng2020pic`)
+- *platform, required*: Pollard, T., Moody, B. E., Lehman, L., Gow, B., Fernandes, C., Xie, C., Johnson, A., Mark, R. G., & Heldt, T. (2026). PhysioNet as a global platform for biomedical research. Nature Health. https://doi.org/10.1038/s44360-026-00096-z [[source](https://physionet.org/content/picdb/1.1.0/)] (`pollard2026physionet`)
+- <a id="picdb_meds_etl"></a>*etl*: PICdb_MEDS: PICdb MEDS Extraction ETL, release 0.3.0. https://github.com/rvandewater/PICdb_MEDS (Zenodo concept DOI 10.5281/zenodo.23676598 per README badge). [[source](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md)] (`picdb_meds_etl`)
+
+BibTeX entries are on the [dataset page](datasets/PICdb.md#how-to-cite) and in `references.bib`.
 
 ### Zigong
 
-No citation recorded.
+- <a id="xu2022zigong_physionet"></a>*dataset, required*: Xu, P., Chen, L., & Zhang, Z. (2022). Critical care database comprising patients with infection at Zigong Fourth People's Hospital (version 1.1). PhysioNet. RRID:SCR_007345. https://doi.org/10.13026/xpt9-z726 [[source](https://physionet.org/content/icu-infection-zigong-fourth/1.1/)] (`xu2022zigong_physionet`)
+- <a id="xu2022zigong_paper"></a>*paper, required*: Xu P, Chen L, Zhu Y, Yu S, Chen R, Huang W, Wu F, Zhang Z. Critical Care Database Comprising Patients With Infection. Front Public Health. 2022 Mar 17;10:852410. doi: 10.3389/fpubh.2022.852410. [[source](https://physionet.org/content/icu-infection-zigong-fourth/1.1/)] (`xu2022zigong_paper`)
+- *platform, required*: Pollard, T., Moody, B. E., Lehman, L., Gow, B., Fernandes, C., Xie, C., Johnson, A., Mark, R. G., & Heldt, T. (2026). PhysioNet as a global platform for biomedical research. Nature Health. https://doi.org/10.1038/s44360-026-00096-z [[source](https://physionet.org/content/icu-infection-zigong-fourth/1.1/)] (`pollard2026physionet`)
+- <a id="zigong_meds_etl"></a>*etl*: Zigong_MEDS: Zigong MEDS Extraction ETL, release 0.7.0. https://github.com/rvandewater/Zigong_MEDS (Zenodo concept DOI 10.5281/zenodo.23676569 per README badge). [[source](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md)] (`zigong_meds_etl`)
+
+BibTeX entries are on the [dataset page](datasets/Zigong.md#how-to-cite) and in `references.bib`.
 
 ### EHRSHOT
 
@@ -167,11 +177,18 @@ BibTeX entries are on the [dataset page](datasets/MedAlign.md#how-to-cite) and i
 
 ### Synthetic-SNUH
 
-No citation recorded.
+- <a id="lee2026syntheticsnuh"></a>*dataset, required*: Lee, Hyung-Chul. Synthetic-SNUH v4: synthetic OMOP CDM and KR Core FHIR records for 10,000 virtual patients (version 4.0.0). KHDP, 2026. https://doi.org/10.23421/2026.03183 [[source](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0)] (`lee2026syntheticsnuh`)
+- <a id="omop_meds_etl"></a>*etl*: van de Water, R. P. and McDermott, M. OMOP_MEDS ETL. https://github.com/rvandewater/OMOP_MEDS (doi:10.5281/zenodo.19398854, as given in MEDS-DEV refs.bib). [[source](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/refs.bib)] (`omop_meds_etl`)
+
+BibTeX entries are on the [dataset page](datasets/Synthetic-SNUH.md#how-to-cite) and in `references.bib`.
 
 ### Synthetic K-MIMIC
 
-No citation recorded.
+- <a id="khdp_syn_icu"></a>*dataset, required*: Synthetic K-MIMIC (version 2.0.0). KHDP, 2025. https://doi.org/10.23421/2025.0723 (no author list is shown on the page that was read). [[source](https://khdp.net/database/data-search-detail/SYN-ICU)] (`khdp_syn_icu`)
+- <a id="choi2026kmimicmeds"></a>*etl*: Choi, J., Lee, H., Lee, H.-C., Jung, J. K-MIMIC-MEDS. 2026. https://github.com/ji-ch01/K-MIMIC-MEDS (paper "Synthetic K-MIMIC in MEDS: Validation and a Transportable Mortality Benchmark", submitted to SD4H @ ICML 2026; publication not verified). [[source](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/refs.bib)] (`choi2026kmimicmeds`)
+- <a id="van_de_Water_K_MIMIC_MEDS_ETL_2026"></a>*etl*: van de Water, R. P. K_MIMIC_MEDS ETL. 2026. https://github.com/rvandewater/K_MIMIC_MEDS [[source](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/refs.bib)] (`van_de_Water_K_MIMIC_MEDS_ETL_2026`)
+
+BibTeX entries are on the [dataset page](datasets/K-MIMIC.md#how-to-cite) and in `references.bib`.
 
 ### OMOP route (generic)
 
@@ -179,4 +196,9 @@ No citation recorded.
 
 ### MEDS-DEV and ACES (general)
 
-No citation recorded.
+- <a id="medsdev2024"></a>*related*: MEDS-DEV paper: OpenReview id DExp3tRRel, ML4H 2024 (identifier and venue as given in the task brief). Title, authors and BibTeX could not be read: see gaps. [[source](https://openreview.net/forum?id=DExp3tRRel)] (`medsdev2024`)
+- *related*: McDermott MBA, Steinberg E, Fries JA, van de Water RP, Pang C, Rockenschaub P, et al. MEDS — An Emerging Data Standard and Ecosystem for Health AI Research. NEJM AI 2026;3(6):AIra2501253. doi:10.1056/AIra2501253 [[source](https://github.com/Medical-Event-Data-Standard/meds/blob/9300f35f0ee06cb60edd67d2c21f9e2dfa46d90b/CITATION.cff)] (`mcdermott2026meds`)
+- *related*: Xu J, Gallifant J, Johnson AEW, McDermott MBA. ACES: Automatic Cohort Extraction System for Event-Stream Datasets. arXiv:2406.19653 (2024); the ACES README states it was presented at ICLR 2025. [[source](https://arxiv.org/abs/2406.19653)] (`xu2024aces`)
+- <a id="mcdermott2025medsextract"></a>*related*: McDermott M, van de Water R, Rockenschaub P. MEDS-Extract (software). Zenodo. doi:10.5281/zenodo.17535804. Publication year not stated in the CITATION.cff read. [[source](https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/CITATION.cff)] (`mcdermott2025medsextract`)
+
+BibTeX entries are on the [dataset page](datasets/MEDS-DEV.md#how-to-cite) and in `references.bib`.

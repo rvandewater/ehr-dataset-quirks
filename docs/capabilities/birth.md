@@ -134,9 +134,25 @@ Limited by: [ALOTT-T002](../findings/ALOTT-T002.md) No age and no birth date any
 
 Evidence: [EV-1242](../evidence/ALOTT.md#EV-1242) ([physionet.org/content/alott/1.0.0](https://physionet.org/content/alott/1.0.0/)), [EV-1246](../evidence/ALOTT.md#EV-1246) ([rvandewater/ALOTT_MEDS@52bab1c: tests/regression/full_summary_stats.json](https://github.com/rvandewater/ALOTT_MEDS/blob/52bab1c9bdf137d9a478bd0dca07cc9cc4046ed2/tests/regression/full_summary_stats.json))
 
+### PIC { #PICdb }
+
+<span class="sev sev-medium">caveat</span> · pattern `MEDS_BIRTH`
+
+MEDS_BIRTH at PATIENTS.DOB, a shifted datetime (not a true date). Not age-capped. 68 newborn admissions start up to a day before it.
+
+Limited by: [PICdb-T002](../findings/PICdb-T002.md) All patients are children (0 to 18 years, median under one year); ages are not capped; [PICdb-T003](../findings/PICdb-T003.md) Some newborn admissions start up to a day before the recorded time of birth; [PICdb-T001](../findings/PICdb-T001.md) Dates are shifted 50 to 100 years into the future per patient; time of day, weekday and season are kept
+
+Evidence: [EV-1335](../evidence/PICdb.md#EV-1335) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L112-L117](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L112-L117)), [EV-1314](../evidence/PICdb.md#EV-1314) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md))
+
 ### Zigong { #Zigong }
 
-No task-support record; status unknown.
+<span class="sev sev-medium">caveat</span> · pattern `MEDS_BIRTH (0.7.0); AGE_AT_ADMISSION with value < 18 (MEDS-DEV predicate on 0.5.0)`
+
+ETL 0.7.0: MEDS_BIRTH at admission minus whole-year Age (pseudo date around 1900; random for ages above 89; absent for two subjects). ETL 0.5.0 (MEDS-DEV pin): no MEDS_BIRTH; MEDS-DEV redefines the birth predicate as AGE_AT_ADMISSION &lt; 18 at admission, which is only valid for the adult-exclusion window.
+
+Limited by: [Zigong-T005](../findings/Zigong-T005.md) Ages above 89 are random numbers from 90 to 120; age is whole years and MEDS_BIRTH is a pseudo date; [Zigong-E001](../findings/Zigong-E001.md) ETL 0.7.0 adds a MEDS_BIRTH event decades before admission; MEDS-DEV pins 0.5.0, which has none; [Zigong-S005](../findings/Zigong-S005.md) MEDS-DEV excludes children by matching AGE_AT_ADMISSION below 18 as the birth predicate
+
+Evidence: [EV-1410](../evidence/Zigong.md#EV-1410) ([rvandewater/Zigong_MEDS@a7608bc: src/Zigong_MEDS/event_configs.yaml#L97-L107](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L97-L107)), [EV-1411](../evidence/Zigong.md#EV-1411) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Zigong/predicates.yaml#L8-L16](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L8-L16))
 
 MEDS-DEV `Zigong` predicate: `AGE_AT_ADMISSION [value < 18]`
 
@@ -170,6 +186,26 @@ Limited by: [MedAlign-L005](../findings/MedAlign-L005.md) Dates are jittered per
 
 Evidence: [EV-0880](../evidence/INSPECT.md#EV-0880) ([Medical-Event-Data-Standard/meds_etl@319ed76: src/meds_etl/omop.py](https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py))
 
+### Synthetic-SNUH { #Synthetic-SNUH }
+
+<span class="sev sev-ok">supported</span> · pattern `MEDS_BIRTH`
+
+MEDS_BIRTH from year, month and day of birth at 00:00 (synthetic).
+
+Limited by: [Synthetic-SNUH-T004](../findings/Synthetic-SNUH-T004.md) Birth is built from year, month and day of birth at 00:00; all data lie in 2021-2025
+
+Evidence: [EV-1594](../evidence/Synthetic-SNUH.md#EV-1594) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L135](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L135))
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-medium">caveat</span> · pattern `MEDS_BIRTH`
+
+MEDS_BIRTH at year resolution (anchor_year - anchor_age); missing for 79 subjects.
+
+Limited by: [K-MIMIC-T003](../findings/K-MIMIC-T003.md) Birth is known by year only, and 79 subjects have no birth event
+
+Evidence: [EV-1650](../evidence/K-MIMIC.md#EV-1650) ([rvandewater/K_MIMIC_MEDS@de3f383: src/K_MIMIC_MEDS/configs/event_configs.yaml#L63-L67](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L63-L67))
+
 ### OMOP route (generic) { #OMOP }
 
 <span class="sev sev-medium">caveat</span> · pattern `MEDS_BIRTH`
@@ -182,7 +218,7 @@ Evidence: [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6
 
 ## No record
 
-Unknown for: [PIC](../datasets/PICdb.md), [Synthetic-SNUH](../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (8)
 

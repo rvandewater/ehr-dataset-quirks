@@ -132,6 +132,26 @@ Limited by: [ALOTT-L003](../findings/ALOTT-L003.md) Admission and discharge code
 
 Evidence: [EV-1266](../evidence/ALOTT.md#EV-1266) ([rvandewater/ALOTT_MEDS@c040534: src/ALOTT_MEDS/event_configs.yaml#L72-L92](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/src/ALOTT_MEDS/event_configs.yaml#L72-L92)), [EV-1296](../evidence/ALOTT.md#EV-1296) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/ALOTT/README.md#L40-L42](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/ALOTT/README.md#L40-L42))
 
+### PIC { #PICdb }
+
+<span class="sev sev-high">not possible</span> · *inferred*
+
+No disposition field. HOSPITAL_DISCHARGE carries the discharging department only; death is a separate MEDS_DEATH event at (almost always) the same time.
+
+Limited by: [PICdb-L004](../findings/PICdb-L004.md) MEDS_DEATH uses the earliest ADMISSIONS.DEATHTIME (fallback DOD) and almost always coincides with discharge; [PICdb-L005](../findings/PICdb-L005.md) Source rows carry HOSPITAL_EXPIRE_FLAG and EXPIRE_FLAG; the ETL does not emit them
+
+Evidence: [EV-1366](../evidence/PICdb.md#EV-1366) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L176-L184](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L176-L184))
+
+### Zigong { #Zigong }
+
+<span class="sev sev-medium">caveat</span> · pattern `^DISCHARGE_DEPARTMENT//.*`
+
+No disposition code. DISCHARGE_DEPARTMENT//&lt;dept> at discharge gives the last department. Death at discharge is in the discharge_diagnosis_status column of diagnosis events ('dead'), not in any code.
+
+Limited by: [Zigong-L004](../findings/Zigong-L004.md) dtICD.Status_Discharge is 'dead' on every diagnosis of a patient who died; the ETL keeps it as an event column
+
+Evidence: [EV-1453](../evidence/Zigong.md#EV-1453) ([rvandewater/Zigong_MEDS@a7608bc: src/Zigong_MEDS/event_configs.yaml#L1104-L1111](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L1104-L1111)), [EV-1381](../evidence/Zigong.md#EV-1381) ([physionet.org/content/icu-infection-zigong-fourth/1.1](https://physionet.org/content/icu-infection-zigong-fourth/1.1/))
+
 ### EHRSHOT { #EHRSHOT }
 
 <span class="sev sev-info">unknown</span>
@@ -156,6 +176,24 @@ No MEDS-DEV predicates; not assessed on data.
 
 Evidence: [EV-0911](../evidence/MedAlign.md#EV-0911) ([github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf87...](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets))
 
+### Synthetic-SNUH { #Synthetic-SNUH }
+
+<span class="sev sev-info">unknown</span> · *inferred*
+
+OMOP_MEDS can emit DISCHARGED_TO// codes when discharged_to_concept_id is filled; whether this export fills it is not documented publicly.
+
+Evidence: [EV-1620](../evidence/Synthetic-SNUH.md#EV-1620) ([rvandewater/OMOP_MEDS@5115be6: docs/reference/time-handling.md#L44](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md#L44))
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-medium">caveat</span> · pattern `^HOSPITAL_DISCHARGE//.*`
+
+Part of the discharge code; includes Died, so it leaks mortality.
+
+Limited by: [K-MIMIC-L004](../findings/K-MIMIC-L004.md) The discharge location carries the outcome: HOSPITAL_DISCHARGE//Died
+
+Evidence: [EV-1645](../evidence/K-MIMIC.md#EV-1645) ([rvandewater/K_MIMIC_MEDS@de3f383: src/K_MIMIC_MEDS/configs/event_configs.yaml#L152-L154](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L152-L154)), [EV-1644](../evidence/K-MIMIC.md#EV-1644) ([Medical-Event-Data-Standard/MEDS-DEV#372](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/372))
+
 ### OMOP route (generic) { #OMOP }
 
 <span class="sev sev-medium">caveat</span> · pattern `DISCHARGED_TO//<vocab>//<code>`
@@ -168,7 +206,7 @@ Evidence: [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6
 
 ## No record
 
-Unknown for: [PIC](../datasets/PICdb.md), [Zigong](../datasets/Zigong.md), [Synthetic-SNUH](../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (0)
 

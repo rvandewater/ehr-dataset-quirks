@@ -1,0 +1,563 @@
+# Evidence records (sources that were opened). Schema: schema/evidence.schema.json. IDs are stable and global.
+dataset: K-MIMIC
+evidence:
+- id: EV-1632
+  type: landing-page
+  url: https://khdp.net/database/data-search-detail/SYN-ICU
+  title: 'KHDP: Synthetic K-MIMIC (SYN-ICU), version 2.0.0'
+  source: khdp.net
+  source_date: '2025-11-25'
+  accessed: '2026-12-09'
+  summary: >-
+    Version 1.0.0 2025.09.03; 2.0.0 2025.11.25; DOI https://doi.org/10.23421/2025.0723; embedded metadata version
+    2.0.0. 'Open', 'Freely available'; License CC-BY-4.0; 'Anyone can access the files, as long as they conform
+    to the terms of the specified license.' 'The dataset includes 1,000 synthetic ICU stay cases'; Tables and columns:
+    CORE, HOSP and ICU modules with 9 tables. 'created using the EHR-safe, a Generative Adversarial Network (GAN)
+    based model'; 'preprocessed through feature extraction, outlier removal, imputation, and hourly aggregation';
+    'The model is designed to output 30 time frames per hospital admission, each representing a one-hour interval'
+    (5 / 20 / 5 frames). 30 time frames per hospital admission. Hourly frames.
+- {id: EV-1633, type: landing-page, url: 'https://khdp.net/database/data-search-detail/SYN-ICU?version=1.0.0', title: 'KHDP:
+    Synthetic K-MIMIC (SYN-ICU), version 1.0.0', source: khdp.net, source_date: '2025-09-03', accessed: '2026-12-09',
+  summary: 'Version 1.0.0 page: DOI https://doi.org/10.23421/2025.0714; same description text.'}
+- id: EV-1634
+  type: code
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L400
+  title: rvandewater/K_MIMIC_MEDS event_configs.yaml (MESSY file)
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: 'dataset_version: ''SYN-ICU''.'
+- id: EV-1635
+  type: docs
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L38-L39
+  title: rvandewater/K_MIMIC_MEDS README.md
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: '''dataset_version is SYN-ICU:<this package''s version>''.'
+- id: EV-1636
+  type: docs
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L44-L49
+  title: rvandewater/K_MIMIC_MEDS README.md
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: 'Data access section. ETL README: ''distributed by KHDP after registration and approval''.'
+- id: EV-1637
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/dataset.yaml
+  title: 'MEDS-DEV PR #372 branch: datasets/K-MIMIC/dataset.yaml'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-04'
+  accessed: '2026-12-09'
+  summary: 'access_policy: public_with_approval; access_details. access_policy: public_with_approval.'
+- id: EV-1638
+  type: docs
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L35-L36
+  title: rvandewater/K_MIMIC_MEDS README.md
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'the release's workbooks (syn_patients.xlsx, syn_admissions.xlsx, ... - 15 files)'; '1,328 subjects'.
+- id: EV-1639
+  type: docs
+  url: >-
+    https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/README.md
+  title: ji-ch01/K-MIMIC-MEDS README.md
+  source: ji-ch01/K-MIMIC-MEDS
+  source_date: '2026-08-24'
+  accessed: '2026-12-09'
+  summary: >-
+    Expected files: 15 syn_*.xlsx; 1,328 patients. icu_mortality_24h: cohort 522, 2 positives, not selected. 'K-MIMIC
+    uses de-identified future years (2795+) that exceed the pandas nanosecond limit (year 2262)'; '74% of events
+    have year > 2262'. '79 out of 1,328 patients have no MEDS_BIRTH event because anchor_age is NaN'. 'Diagnoses
+    ICD are joined with the admissions table on hadm_id to recover their admission timestamp'. Event types and codes
+    table; 1,381,580 events, 204 codes; UNIT_MAP; SHA-256 ids; splits 1,062/132/134. 'UUID -> int64 conversion:
+    K-MIMIC uses UUID strings for all identifiers.' Vocabulary-mapping ablation: 0 / 3 / 11 of 204 codes. Example
+    code PROCEDURE_ICD//KCD8//54.11. Korean unit normalization paragraph. Label table and Known Limitations: 767/88/102
+    patients, 67/6/8 positives; XGBoost AUROC 0.810 [0.631-0.960]. Expected files list. Microsecond timestamps paragraph.
+    Split positives 67/6/8.
+- id: EV-1640
+  type: docs
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L120-L138
+  title: rvandewater/K_MIMIC_MEDS README.md
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    Data quality section 1: table of shares after hospital discharge; ICU stays 31%. Events after discharge.
+- id: EV-1641
+  type: code
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L22-L25
+  title: rvandewater/K_MIMIC_MEDS event_configs.yaml (MESSY file)
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: '''extracts the source AS RECORDED and filters nothing''.'
+- id: EV-1642
+  type: docs
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L140-L143
+  title: rvandewater/K_MIMIC_MEDS README.md
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'All 88 subjects who die have events after their MEDS_DEATH: 8,842 of their 123,676 timed events (7.1%). Death
+    itself always falls before the hospital discharge time.'
+- id: EV-1643
+  type: docs
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L145-L152
+  title: rvandewater/K_MIMIC_MEDS README.md
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: 'Data quality section 3: 114 flagged, 88 with deathtime, 26 without.'
+- id: EV-1644
+  type: pr
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/372
+  title: 'MEDS-DEV PR #372 (open): Add the Synthetic K-MIMIC dataset and its predicates'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-11-13'
+  accessed: '2026-12-09'
+  summary: >-
+    death predicate: or(MEDS_DEATH, HOSPITAL_DISCHARGE//Died); '23 of them are discharged as died and are now counted
+    as deaths at that discharge'. death predicate uses HOSPITAL_DISCHARGE//Died. 'Draft until K-MIMIC-MEDS==0.1.0
+    is on PyPI'; run at main 3ba60fd. 'The release keeps only 17 diagnosis codes and pools the rest as DIAGNOSIS//KCD8//Others';
+    'KCD-8 has no N18.6'; 169 tasks need a diagnosis outside the 17 codes. 'K-MIMIC item ids are opaque (001L3041).
+    Each lab item was chosen from the release's lab dictionary and then checked against its unit and value distribution.'
+    State OPEN (updated 2026-12-04); 36 tasks listed, 48 definable not listed, 177 not defined. Predicates table.
+- id: EV-1645
+  type: code
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L152-L154
+  title: rvandewater/K_MIMIC_MEDS event_configs.yaml (MESSY file)
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    discharge: code f"HOSPITAL_DISCHARGE//{$discharge_location ?? 'UNK'}". discharge event. discharge.
+- id: EV-1646
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/README.md#L73-L85
+  title: 'MEDS-DEV PR #372 branch: datasets/K-MIMIC/README.md'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-04'
+  accessed: '2026-12-09'
+  summary: '''82 of the 88 death times fall after the ICU discharge''; ''No deaths after discharge''.'
+- id: EV-1647
+  type: docs
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L190-L195
+  title: rvandewater/K_MIMIC_MEDS README.md
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: '''One admission and one ICU stay per subject (1,328 subjects).'''
+- id: EV-1648
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/README.md#L75-L94
+  title: 'MEDS-DEV PR #372 branch: datasets/K-MIMIC/README.md'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-04'
+  accessed: '2026-12-09'
+  summary: '''Nothing after the single stay''; icu_transfer too few negatives.'
+- id: EV-1649
+  type: docs
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L196-L197
+  title: rvandewater/K_MIMIC_MEDS README.md
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'anchor_year equals the admission year'. 'The 79 subjects without an anchor_age have no MEDS_BIRTH event.'
+- id: EV-1650
+  type: code
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L63-L67
+  title: rvandewater/K_MIMIC_MEDS event_configs.yaml (MESSY file)
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: 'dob: time $year_of_birth::year. dob.'
+- id: EV-1651
+  type: code
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L179-L218
+  title: rvandewater/K_MIMIC_MEDS event_configs.yaml (MESSY file)
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: 'syn_diagnoses_icd and syn_procedures_icd: time $dischtime.'
+- id: EV-1652
+  type: docs
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L90-L92
+  title: rvandewater/K_MIMIC_MEDS README.md
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: '''Diagnoses and ICD procedures are timed at hospital discharge''.'
+- id: EV-1653
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/README.md#L95-L96
+  title: 'MEDS-DEV PR #372 branch: datasets/K-MIMIC/README.md'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-04'
+  accessed: '2026-12-09'
+  summary: Diagnosis after the ICU stay.
+- id: EV-1654
+  type: code
+  url: >-
+    https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/src/kmimic_meds/etl/meds_convert.py#L337-L369
+  title: ji-ch01/K-MIMIC-MEDS src/kmimic_meds/etl/meds_convert.py
+  source: ji-ch01/K-MIMIC-MEDS
+  source_date: '2026-08-24'
+  accessed: '2026-12-09'
+  summary: >-
+    extract_diagnoses_icd: hadm_to_time maps hadm_id to admittime; df['time'] = hadm_id.map(hadm_to_time). Placed
+    at admittime. Diagnoses at admittime.
+- id: EV-1655
+  type: docs
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L208-L209
+  title: rvandewater/K_MIMIC_MEDS README.md
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'Diagnoses are placed at discharge instead of being static codes (which leak future information)'.
+- id: EV-1656
+  type: docs
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L66-L86
+  title: rvandewater/K_MIMIC_MEDS README.md
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: Relationship to K-MIMIC-MEDS section; events table.
+- id: EV-1657
+  type: pr
+  url: https://github.com/rvandewater/K_MIMIC_MEDS/pull/1
+  title: 'K_MIMIC_MEDS PR #1: Move to MEDS-Extract 0.9 and document PyPI releases'
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-04'
+  accessed: '2026-12-09'
+  summary: >-
+    1,572,953 events, 288 codes. MEDS-Extract 0.8.1 to 0.9.2; data, code-metadata and split digests identical.
+- id: EV-1658
+  type: code
+  url: >-
+    https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/src/kmimic_meds/etl/meds_convert.py#L536-L552
+  title: ji-ch01/K-MIMIC-MEDS src/kmimic_meds/etl/meds_convert.py
+  source: ji-ch01/K-MIMIC-MEDS
+  source_date: '2026-08-24'
+  accessed: '2026-12-09'
+  summary: build_subject_splits uses default_rng(42).
+- id: EV-1659
+  type: code
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L26-L27
+  title: rvandewater/K_MIMIC_MEDS event_configs.yaml (MESSY file)
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: '''hadm_id (a 30-character hex string in this release) ... stay_id is an integer''.'
+- id: EV-1660
+  type: docs
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L210-L211
+  title: rvandewater/K_MIMIC_MEDS README.md
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: '''subject_id and stay_id are integers in this release''.'
+- id: EV-1661
+  type: docs
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L28-L33
+  title: rvandewater/K_MIMIC_MEDS README.md
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: 'Usage: pip install K-MIMIC-MEDS.'
+- id: EV-1662
+  type: code
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L188-L200
+  title: rvandewater/K_MIMIC_MEDS event_configs.yaml (MESSY file)
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: diagnosis code and ICD10 three-character parent. diagnosis.
+- id: EV-1663
+  type: docs
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L83-L86
+  title: rvandewater/K_MIMIC_MEDS README.md
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: 'codes.parquet: labels from syn_d_items and syn_d_labitems plus edi_code.'
+- id: EV-1664
+  type: docs
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L100-L103
+  title: rvandewater/K_MIMIC_MEDS README.md
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: ICD-9 procedure codes paragraph.
+- id: EV-1665
+  type: code
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L203-L227
+  title: rvandewater/K_MIMIC_MEDS event_configs.yaml (MESSY file)
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: Leading-zero restoration; parent only for dotted codes. procedure.
+- id: EV-1666
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/README.md#L65-L80
+  title: 'MEDS-DEV PR #372 branch: datasets/K-MIMIC/README.md'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-04'
+  accessed: '2026-12-09'
+  summary: >-
+    'Artefactual positives ... all below 20 mg/dL, a range typical of glucose values in mmol/L'; 'about a fifth
+    of the positives of thrombocytopenia/next_result_severe are platelet counts of 0'.
+- id: EV-1667
+  type: docs
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L104-L108
+  title: rvandewater/K_MIMIC_MEDS README.md
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: Columns that are empty in this release.
+- id: EV-1668
+  type: code
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L98-L146
+  title: rvandewater/K_MIMIC_MEDS event_configs.yaml (MESSY file)
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: admission_location empty; ethnicity empty; nationality.
+- id: EV-1669
+  type: docs
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L109-L111
+  title: rvandewater/K_MIMIC_MEDS README.md
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: Not extracted.
+- id: EV-1670
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/README.md#L17-L66
+  title: 'MEDS-DEV PR #372 branch: datasets/K-MIMIC/README.md'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-04'
+  accessed: '2026-12-09'
+  summary: Supported Tasks section; counts of 10-19 shown as ranges. Supported Tasks.
+- id: EV-1671
+  type: code
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L98-L102
+  title: rvandewater/K_MIMIC_MEDS event_configs.yaml (MESSY file)
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: admission event.
+- id: EV-1672
+  type: code
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L292-L295
+  title: rvandewater/K_MIMIC_MEDS event_configs.yaml (MESSY file)
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: icu_admission.
+- id: EV-1673
+  type: code
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L302-L304
+  title: rvandewater/K_MIMIC_MEDS event_configs.yaml (MESSY file)
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: icu_discharge.
+- id: EV-1674
+  type: docs
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L135-L136
+  title: rvandewater/K_MIMIC_MEDS README.md
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: 'ICU stays: 31%.'
+- id: EV-1675
+  type: code
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L84-L93
+  title: rvandewater/K_MIMIC_MEDS event_configs.yaml (MESSY file)
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: ed_registration / ed_out.
+- id: EV-1676
+  type: docs
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L192-L194
+  title: rvandewater/K_MIMIC_MEDS README.md
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: Transfers before admission.
+- id: EV-1677
+  type: code
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L73-L76
+  title: rvandewater/K_MIMIC_MEDS event_configs.yaml (MESSY file)
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: death event.
+- id: EV-1678
+  type: docs
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L66-L82
+  title: rvandewater/K_MIMIC_MEDS README.md
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: Events table.
+- id: EV-1679
+  type: docs
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L140-L152
+  title: rvandewater/K_MIMIC_MEDS README.md
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: Data quality sections 2 and 3.
+- id: EV-1680
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/README.md#L81-L85
+  title: 'MEDS-DEV PR #372 branch: datasets/K-MIMIC/README.md'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-04'
+  accessed: '2026-12-08'
+  summary: No deaths after discharge.
+- id: EV-1681
+  type: docs
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L195
+  title: rvandewater/K_MIMIC_MEDS README.md
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: One admission per subject. 1,328 subjects.
+- id: EV-1682
+  type: code
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L179-L192
+  title: rvandewater/K_MIMIC_MEDS event_configs.yaml (MESSY file)
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: Placed at dischtime.
+- id: EV-1683
+  type: code
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L12-L14
+  title: rvandewater/K_MIMIC_MEDS event_configs.yaml (MESSY file)
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: Timestamp format.
+- id: EV-1684
+  type: docs
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L122-L124
+  title: rvandewater/K_MIMIC_MEDS README.md
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: Median delay 6 h, maximum 26 h.
+- id: EV-1685
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/README.md#L78-L80
+  title: 'MEDS-DEV PR #372 branch: datasets/K-MIMIC/README.md'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-04'
+  accessed: '2026-12-08'
+  summary: Artefactual positives.
+- id: EV-1686
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/README.md#L65-L66
+  title: 'MEDS-DEV PR #372 branch: datasets/K-MIMIC/README.md'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-04'
+  accessed: '2026-12-08'
+  summary: Platelet counts of 0.
+- id: EV-1687
+  type: docs
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L78
+  title: rvandewater/K_MIMIC_MEDS README.md
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: ICU_CHART events.
+- id: EV-1688
+  type: docs
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L154-L160
+  title: rvandewater/K_MIMIC_MEDS README.md
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: What this means for tasks.
+- id: EV-1689
+  type: code
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml
+  title: K_MIMIC_MEDS event_configs.yaml
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    Admission, discharge, ICU, chart and lab times have second resolution; only dod and procedure chartdate are
+    dates.
+- id: EV-1690
+  type: docs
+  url: >-
+    https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md
+  title: K_MIMIC_MEDS README, Data quality
+  source: rvandewater/K_MIMIC_MEDS
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    Admissions, ICU stays, transfers, diagnoses and ICD procedures lie within the admission, and no event precedes
+    the admission (apart from ED transfers at edregtime).

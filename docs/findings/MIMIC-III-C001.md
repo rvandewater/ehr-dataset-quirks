@@ -42,7 +42,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 - Related: [MIMIC-III-S005](MIMIC-III-S005.md) ([MIMIC-III](../datasets/MIMIC-III.md)) Diagnosis predicates are ICD-9-CM prefix regexes on discharge-stamped codes
 
-Other datasets with findings under [`coding:icd-version-mix`](../problems/coding/icd-version-mix.md) (9):
+Other datasets with findings under [`coding:icd-version-mix`](../problems/coding/icd-version-mix.md) (13):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L013](MIMIC-IV-L013.md) The ICD-9 to ICD-10 switch (October 2015) makes the code edition a proxy for calendar period
 - [eICU-CRD](../datasets/eICU.md): [eICU-C002](eICU-C002.md) The 'ICD9Code' column mixes ICD-9 and ICD-10 codes in one comma-separated cell, and 16% of diagnosis rows have none
@@ -51,11 +51,15 @@ Other datasets with findings under [`coding:icd-version-mix`](../problems/coding
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-C001](INSPIRE-C001.md) Diagnoses are Korean KCD codes cut to three characters, although documented and labelled as ICD-10-CM
 - [MOVER](../datasets/MOVER.md): [MOVER-C001](MOVER-C001.md) Visit diagnoses are ICD-9-CM although the data are from 2017-2022; ICD-10 exists only in the untimed billing table
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-C001](MC-MED-C001.md) The visit diagnosis is given in both ICD-9-CM and ICD-10-CM; the ETL emits both, so each diagnosis appears twice
+- [PIC](../datasets/PICdb.md): [PICdb-C001](PICdb-C001.md) Diagnoses use a 7-character Chinese extension of ICD-10 plus ICD-O-3 codes; standard ICD-10 only as parent
+- [Zigong](../datasets/Zigong.md): [Zigong-C001](Zigong-C001.md) Diagnoses use the Chinese clinical extension of ICD-10, but no edition is documented and none is in the code
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-C002](INSPECT-C002.md) Codes differ between the two MEDS builds: source codes (ICD) in Stanford's release, standard or source by option in OMOP_MEDS
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-C001](Synthetic-SNUH-C001.md) Diagnoses are standard SNOMED concepts, each derived from exactly one KCD-7 source code
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C001](OMOP-C001.md) Standard concepts by default in OMOP_MEDS, source concepts in meds_etl: the same data yields different codes
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C008](MEDS-DEV-C008.md) Diagnosis-group predicates are ICD-prefix regexes with a mechanical ICD-9 crosswalk, checked at 90% recall and 80% precision
 - *This dataset*: [MIMIC-III-S005](MIMIC-III-S005.md)
 
-Other datasets with findings under [`coding:standard-vocab`](../problems/coding/standard-vocab.md) (14):
+Other datasets with findings under [`coding:standard-vocab`](../problems/coding/standard-vocab.md) (19):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-C001](MIMIC-IV-C001.md) Chart, lab and output items use local itemids; standard vocabularies come only from mimic-code maps with partial coverage; [MIMIC-IV-C006](MIMIC-IV-C006.md) Medication codes are free-text drug names plus NDC; eMAR codes include non-administration events such as 'Not Given'; [MIMIC-IV-C004](MIMIC-IV-C004.md) drg_type HCFA means MS-DRG; the yearly grouper version is not released and titles vary in spelling; [MIMIC-IV-E005](MIMIC-IV-E005.md) 173 lab codes have no description because 56 lab itemids are missing from the mimic-code LOINC map
 - [eICU-CRD](../datasets/eICU.md): [eICU-C001](eICU-C001.md) eICU ships no code dictionary: MEDS codes are raw names and picklist paths; [eICU-M018](eICU-M018.md) Medication names can be NULL and the only drug vocabulary is proprietary HICL/GTC codes, which the ETL does not emit; [eICU-C007](eICU-C007.md) Lab names are a harmonised picklist without LOINC; MEDS LOINC parents cover 50 names through an inferred crosswalk; [eICU-C008](eICU-C008.md) Vital-sign codes have no vocabulary parent; and 1 more
@@ -68,11 +72,16 @@ Other datasets with findings under [`coding:standard-vocab`](../problems/coding/
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-C004](MC-MED-C004.md) Labs, orders and medications use local names and identifiers; no LOINC, RxNorm or ATC in the MEDS build; [MC-MED-C002](MC-MED-C002.md) A few diagnosis values are not ICD codes: IMO placeholders and invalid ICD-9 values
 - [CDSL](../datasets/CDSL.md): [CDSL-C001](CDSL-C001.md) 'ICD-10' diagnoses are treated as ICD-10-CM / CIE-10-ES; no COVID-19 code; ICD-O morphology codes appear in diagnosis slots; [CDSL-C004](CDSL-C004.md) Medications are ATC5 plus ATC7 codes with Spanish names; a course, not an administration
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-C002](ALOTT-C002.md) All non-diagnosis codes are local: Epic procedure ids, flowsheet ids and medication names; no LOINC, RxNorm or NDC; [ALOTT-C001](ALOTT-C001.md) Diagnoses are ICD-10-CM only, as primary and secondary lists; about 4% of cells hold several codes
+- [PIC](../datasets/PICdb.md): [PICdb-C001](PICdb-C001.md) Diagnoses use a 7-character Chinese extension of ICD-10 plus ICD-O-3 codes; standard ICD-10 only as parent; [PICdb-C002](PICdb-C002.md) Item identifiers are local character strings; LOINC exists for part of the lab dictionary only; [PICdb-C003](PICdb-C003.md) Bilingual data: codes are built from English translations, Chinese originals kept as metadata
+- [Zigong](../datasets/Zigong.md): [Zigong-C001](Zigong-C001.md) Diagnoses use the Chinese clinical extension of ICD-10, but no edition is documented and none is in the code; [Zigong-C002](Zigong-C002.md) Labs and drugs use local names; the same analyte appears under several panel categories; [Zigong-E003](Zigong-E003.md) The ETL is a single config with no pre-MEDS step; vocabulary parents come only from optional suMEDS enrichment
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-C005](EHRSHOT-C005.md) Codes are OMOP vocabulary codes plus Stanford-local vocabularies; codes.parquet has no descriptions
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-C002](INSPECT-C002.md) Codes differ between the two MEDS builds: source codes (ICD) in Stanford's release, standard or source by option in OMOP_MEDS
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-C001](Synthetic-SNUH-C001.md) Diagnoses are standard SNOMED concepts, each derived from exactly one KCD-7 source code; [Synthetic-SNUH-M004](Synthetic-SNUH-M004.md) No concept_relationship table: codes have descriptions but no parent codes
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-C002](K-MIMIC-C002.md) Item ids are opaque local codes; labs carry Korean EDI codes and almost nothing matches MIMIC-IV
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C001](OMOP-C001.md) Standard concepts by default in OMOP_MEDS, source concepts in meds_etl: the same data yields different codes; [OMOP-C008](OMOP-C008.md) codes.parquet: custom-concept mappings only in meds_etl; full concept metadata in OMOP_MEDS 0.7.0; [OMOP-I001](OMOP-I001.md) 'OMOP' is a schema, not a dataset: content, vocabularies and conventions are set by each source's ETL
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C008](MEDS-DEV-C008.md) Diagnosis-group predicates are ICD-prefix regexes with a mechanical ICD-9 crosswalk, checked at 90% recall and 80% precision
 - *This dataset*: [MIMIC-III-M004](MIMIC-III-M004.md), [MIMIC-III-M013](MIMIC-III-M013.md), [MIMIC-III-M016](MIMIC-III-M016.md), [MIMIC-III-C003](MIMIC-III-C003.md), [MIMIC-III-C004](MIMIC-III-C004.md)
 
 ## Record
 
-Node `finding:MIMIC-III-C001` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/MIMIC-III-C001/`. Source of truth: `data/findings/MIMIC-III.yaml`. JSON: [`api/datasets/MIMIC-III.json`](../api/datasets/MIMIC-III.json).
+Node `finding:MIMIC-III-C001` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MIMIC-III-C001/`. Source of truth: `data/findings/MIMIC-III.yaml`. JSON: [`api/datasets/MIMIC-III.json`](../api/datasets/MIMIC-III.json).

@@ -38,7 +38,7 @@ Threatens the validity of these MEDS-DEV tasks or task groups on this dataset:
 
 - Related: [MC-MED-M006](MC-MED-M006.md) ([MC-MED](../datasets/MC-MED.md)) ETL does not extract several source columns (medication class/NDC/Active flag, CCS groups, abnormal flags, order result time)
 
-Other datasets with findings under [`leakage:outcome-in-static`](../problems/leakage/outcome-in-static.md) (9):
+Other datasets with findings under [`leakage:outcome-in-static`](../problems/leakage/outcome-in-static.md) (12):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L004](MIMIC-IV-L004.md) DRG events carry APR-DRG severity and risk-of-mortality subclasses as extension columns; [MIMIC-IV-L005](MIMIC-IV-L005.md) The admissions row holds the stay's outcome (deathtime, discharge_location, hospital_expire_flag) next to admission data
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-E006](MIMIC-III-E006.md) No outcome flags are emitted as static or admission-time events; only GENDER is static
@@ -48,10 +48,13 @@ Other datasets with findings under [`leakage:outcome-in-static`](../problems/lea
 - [SICdb](../datasets/SICdb.md): [SICdb-L001](SICdb-L001.md) SURVIVAL_OBSERVATION_WINDOW at admission reveals death within a year in ETL &lt;= 0.3.0, the version MEDS-DEV pins; [SICdb-L007](SICdb-L007.md) Whole-stay summaries (CRRT hours, KDIGO AKI stage, interventions, hospital stay length) sit on the case row; [SICdb-L011](SICdb-L011.md) SAPS3 has no timestamp; the ETL stamps it at ICU admission although the score uses the first hour of ICU data
 - [CDSL](../datasets/CDSL.md): [CDSL-L004](CDSL-L004.md) In the pinned ETL 0.2.0, MECHANICAL_VENTILATION and INPATIENT_DIAGNOSIS sit at hospital admission and reveal the stay's course
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-L003](ALOTT-L003.md) Admission and discharge codes embed admission type, source and discharge destination; reason for visit is in text_value
+- [PIC](../datasets/PICdb.md): [PICdb-L005](PICdb-L005.md) Source rows carry HOSPITAL_EXPIRE_FLAG and EXPIRE_FLAG; the ETL does not emit them
+- [Zigong](../datasets/Zigong.md): [Zigong-L004](Zigong-L004.md) dtICD.Status_Discharge is 'dead' on every diagnosis of a patient who died; the ETL keeps it as an event column
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L005](OMOP-L005.md) DISCHARGED_TO and visit-level attributes: placed at visit end by OMOP_MEDS, and visit joins can carry future information
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T005](MEDS-DEV-T005.md) Static (null-time) rows are dropped by ACES unless used as patient_demographics, but every model sample can read them
 - *This dataset*: [MC-MED-L003](MC-MED-L003.md)
 
-Other datasets with findings under [`leakage:future-info-static`](../problems/leakage/future-info-static.md) (9):
+Other datasets with findings under [`leakage:future-info-static`](../problems/leakage/future-info-static.md) (11):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-T002](MIMIC-IV-T002.md) anchor_year_group is a 3-year window tied to the patient's first encounter, not to each stay
 - [eICU-CRD](../datasets/eICU.md): [eICU-L014](eICU-L014.md) Admission weight and height are stamped at unit admission although eICU has no entry time for them
@@ -59,11 +62,13 @@ Other datasets with findings under [`leakage:future-info-static`](../problems/le
 - [NWICU](../datasets/NWICU.md): [NWICU-T002](NWICU-T002.md) Birth is approximated as 1 January of anchor_year minus anchor_age; ages above 89 are masked
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-L002](INSPIRE-L002.md) Each operation adds a static VITALDB_CASE_ID row, so static rows reveal how many operations a patient will have
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-T009](ALOTT-T009.md) Demographics and allergies have no time and become static events, visible from the start of the record
+- [Zigong](../datasets/Zigong.md): [Zigong-L002](Zigong-L002.md) INFECTION_SITE is emitted at hospital admission although infection status comes from diagnosis descriptions
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L005](INSPECT-L005.md) Stanford's MEDS release keeps unknown times at midnight and does not move billing diagnoses
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-L003](MedAlign-L003.md) The 'time anchor' of each record is its most recent timestamp; questions are asked at the end of the record
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L004](OMOP-L004.md) meds_etl stores the visit end as an 'end' column on the admission row; [OMOP-L005](OMOP-L005.md) DISCHARGED_TO and visit-level attributes: placed at visit end by OMOP_MEDS, and visit joins can carry future information; [OMOP-L006](OMOP-L006.md) Era tables are derived over whole eras; start events carried end-of-era counts before 0.7.0
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T005](MEDS-DEV-T005.md) Static (null-time) rows are dropped by ACES unless used as patient_demographics, but every model sample can read them
 - *This dataset*: [MC-MED-L005](MC-MED-L005.md)
 
 ## Record
 
-Node `finding:MC-MED-L006` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/MC-MED-L006/`. Source of truth: `data/findings/MC-MED.yaml`. JSON: [`api/datasets/MC-MED.json`](../api/datasets/MC-MED.json).
+Node `finding:MC-MED-L006` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MC-MED-L006/`. Source of truth: `data/findings/MC-MED.yaml`. JSON: [`api/datasets/MC-MED.json`](../api/datasets/MC-MED.json).

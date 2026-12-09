@@ -172,7 +172,8 @@ citations:
   source: >-
     https://physionet.org/content/eicu-crd/ (standard PhysioNet citation shown on the page; the article itself was
     not opened)
-  bibtex: null
+  bibtex: |
+    @article{pollard_physionet_2026, title={PhysioNet as a global platform for biomedical research}, volume={1}, ISSN={3005-0693}, url={http://dx.doi.org/10.1038/s44360-026-00096-z}, DOI={10.1038/s44360-026-00096-z}, number={8}, journal={Nature Health}, publisher={Springer Science and Business Media LLC}, author={Pollard, Tom and Moody, Benjamin E. and Lehman, Li-wei H. and Gow, Brian J. and Fernandes, Chrystinne and Xie, Chen and Johnson, Alistair and Mark, Roger G. and Heldt, Thomas}, year={2026}, month=Mar, pages={792–795} }
 - key: PhysioNet-eicu-crd-demo-2.0.1
   role: dataset
   required: false
@@ -180,7 +181,15 @@ citations:
     Johnson, A., Pollard, T., Badawi, O., & Raffa, J. (2021). eICU Collaborative Research Database Demo (version
     2.0.1). PhysioNet. https://doi.org/10.13026/4mxk-na84
   source: https://physionet.org/content/eicu-crd-demo/2.0.1/
-  bibtex: null
+  bibtex: |
+    @misc{PhysioNet-eicu-crd-demo-2.0.1,
+      doi = {10.13026/4MXK-NA84},
+      url = {https://physionet.org/content/eicu-crd-demo/2.0.1/},
+      author = {Johnson, Alistair and Pollard, Tom and Badawi, Omar and Raffa, Jesse},
+      title = {eICU Collaborative Research Database Demo},
+      publisher = {PhysioNet},
+      year = {2021}
+    }
 - key: eicu_meds_software
   role: etl
   required: false
@@ -188,7 +197,16 @@ citations:
     McDermott, Zhu, van de Water. eICU_MEDS: eICU MEDS Extraction ETL (software, MIT licence). Zenodo. https://doi.org/10.5281/zenodo.17535692
   source: >-
     https://github.com/Medical-Event-Data-Standard/eICU_MEDS/blob/afebcb67053993336c4d26f22533443215f136ea/CITATION.cff
-  bibtex: null
+  bibtex: |
+    @misc{eicu_meds_software,
+      doi = {10.5281/ZENODO.17535692},
+      url = {https://zenodo.org/doi/10.5281/zenodo.17535692},
+      author = {McDermott, Matthew and Zhu, Mingcheng and van de Water, Robin Philippus},
+      title = {eICU_MEDS: eICU MEDS Extraction ETL},
+      publisher = {Zenodo},
+      year = {2026},
+      copyright = {MIT License}
+    }
 issue_log:
 - date: '2026-12-08'
   repo: Medical-Event-Data-Standard/eICU_MEDS

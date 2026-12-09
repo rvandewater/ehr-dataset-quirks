@@ -25,9 +25,9 @@ round limits.
 
 | Affected | Checked, not affected | Not assessed |
 |---|---|---|
-| [MIMIC-IV](#MIMIC-IV), [AmsterdamUMCdb](#AUMCdb), [HiRID](#HiRID), [SICdb](#SICdb), [NWICU](#NWICU), [INSPIRE](#INSPIRE), [MC-MED](#MC-MED), [ALOTT](#ALOTT), [EHRSHOT](#EHRSHOT), [INSPECT](#INSPECT), [MedAlign](#MedAlign), [OMOP route (generic)](#OMOP) | none | [MIMIC-III](../../datasets/MIMIC-III.md), [eICU-CRD](../../datasets/eICU.md), [MOVER](../../datasets/MOVER.md), [CDSL](../../datasets/CDSL.md), [PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md) |
+| [MIMIC-IV](#MIMIC-IV), [AmsterdamUMCdb](#AUMCdb), [HiRID](#HiRID), [SICdb](#SICdb), [NWICU](#NWICU), [INSPIRE](#INSPIRE), [MC-MED](#MC-MED), [ALOTT](#ALOTT), [PIC](#PICdb), [Zigong](#Zigong), [EHRSHOT](#EHRSHOT), [INSPECT](#INSPECT), [MedAlign](#MedAlign), [OMOP route (generic)](#OMOP), [MEDS-DEV and ACES (general)](#MEDS-DEV) | none | [MIMIC-III](../../datasets/MIMIC-III.md), [eICU-CRD](../../datasets/eICU.md), [MOVER](../../datasets/MOVER.md), [CDSL](../../datasets/CDSL.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md) |
 
-## Datasets affected (12)
+## Datasets affected (15)
 
 ### MIMIC-IV { #MIMIC-IV }
 
@@ -129,6 +129,18 @@ Evidence: [EV-1049](../../evidence/MC-MED.md#EV-1049) [PhysioNet: Multimodal Cli
 
 Evidence: [EV-1267](../../evidence/ALOTT.md#EV-1267) [ALOTT_MEDS 0.2.0 src/ALOTT_MEDS/event_configs.yaml (MESSY event configuration)](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/src/ALOTT_MEDS/event_configs.yaml#L196-L213); [EV-1252](../../evidence/ALOTT.md#EV-1252) [ALOTT_MEDS 0.2.0 src/ALOTT_MEDS/event_configs.yaml (MESSY event configuration)](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/src/ALOTT_MEDS/event_configs.yaml#L312-L355); [EV-1249](../../evidence/ALOTT.md#EV-1249) [ALOTT_MEDS 0.2.0 README](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/README.md#L343-L361)
 
+### PIC { #PICdb }
+
+**[PICdb-C005](../../findings/PICdb-C005.md)** <span class="sev sev-low">low</span> *etl, verified* · **Susceptibility results put the S/I/R interpretation in the code and the comparator in a side column.** MICROBIOLOGY//SUSCEPTIBILITY//&lt;antibiotic id>//&lt;interpretation> carries the MIC dilution as numeric_value, while the comparison operator (DILUTION_COMPARISON) is only in an extension column, so the number alone is a censored value. A missing interpretation becomes UNK. Specimen and organism events repeat across a culture's antibiotic rows and are de-duplicated.
+
+Evidence: [EV-1355](../../evidence/PICdb.md#EV-1355) [PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L366-L412)
+
+### Zigong { #Zigong }
+
+**[Zigong-M006](../../findings/Zigong-M006.md)** <span class="sev sev-low">low</span> *etl, inferred* · **Lab placeholder values and non-numeric results: numeric_value is null, raw text kept.** Lab values made only of dots or asterisks are dropped as placeholders. Other values are cast leniently: numeric_value is the float when the text parses and null otherwise, with the raw LabValue kept in text_value and the reference range in an extension column. Comparator-style or textual results therefore have no numeric value.
+
+Evidence: [EV-1421](../../evidence/Zigong.md#EV-1421) [Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L207-L215)
+
 ### EHRSHOT { #EHRSHOT }
 
 **[EHRSHOT-M002](../../findings/EHRSHOT-M002.md)** <span class="sev sev-medium">medium</span> *dataset, verified* · **Free-text values are removed; only the 100 most frequent categorical strings are kept.** During de-identification all free text is removed and categorical values are kept only for the 100 most frequent strings, which cover about 65% of categorical values; the rest are blanked. A missing text value therefore does not mean the result was absent.
@@ -153,18 +165,24 @@ Evidence: [EV-0907](../../evidence/MedAlign.md#EV-0907) [MedAlign on Redivis (ov
 
 Evidence: [EV-0928](../../evidence/OMOP.md#EV-0928) [OMOP_MEDS docs: values (v0.7.0)](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/values.md); [EV-0919](../../evidence/OMOP.md#EV-0919) [OMOP_MEDS event_configs.yaml (v0.7.0)](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/src/OMOP_MEDS/configs/event_configs.yaml)
 
+### MEDS-DEV and ACES (general) { #MEDS-DEV }
+
+**[MEDS-DEV-C006](../../findings/MEDS-DEV-C006.md)** <span class="sev sev-medium">medium</span> *meds-dev, inferred* · **Value thresholds compare the float32 numeric_value; rows without a numeric value can never be abnormal.** ACES applies value_min and value_max to the MEDS numeric_value column, which the standard defines as 32-bit float. A result stored only as text (a comparator such as '&lt;0.1', a qualitative result) has a null numeric_value: it can match a code-only predicate, and so trigger a sample or satisfy 'a measurement exists', but never the abnormal predicate, so it is labelled normal. Thresholds are also compared after rounding to float32, which matters for inclusive bounds at values that are not exactly representable. Inclusivity is set per predicate (value_min_inclusive, value_max_inclusive).
+
+Evidence: [EV-1534](../../evidence/MEDS-DEV.md#EV-1534) [ACES src/aces/config.py, MEDS_eval_expr](https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/config.py#L117-L128); [EV-1479](../../evidence/MEDS-DEV.md#EV-1479) [MEDS README, The DataSchema schema](https://github.com/Medical-Event-Data-Standard/meds/blob/9300f35f0ee06cb60edd67d2c21f9e2dfa46d90b/README.md#L96-L102); [EV-1535](../../evidence/MEDS-DEV.md#EV-1535) [ACES documentation, PlainPredicateConfig fields](https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/docs/source/configuration.md#L63-L91)
+
 ## Checked and found not affected (0)
 
 None recorded.
 
-## Not assessed (9)
+## Not assessed (6)
 
 No finding and no explicit all-clear is recorded for these datasets. This means unknown, not unaffected.
 
-[MIMIC-III](../../datasets/MIMIC-III.md), [eICU-CRD](../../datasets/eICU.md), [MOVER](../../datasets/MOVER.md), [CDSL](../../datasets/CDSL.md), [PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md)
+[MIMIC-III](../../datasets/MIMIC-III.md), [eICU-CRD](../../datasets/eICU.md), [MOVER](../../datasets/MOVER.md), [CDSL](../../datasets/CDSL.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md)
 
 ## Tasks and capabilities touched
 
-MEDS-DEV tasks or task groups named by these findings: [abnormal_lab](../../tasks/index.md#abnormal_lab) (5), [abnormal_lab/blood_chemistry/metabolic_acidosis](../../tasks/index.md#abnormal_lab-blood_chemistry-metabolic_acidosis) (1), [new_diagnosis](../../tasks/index.md#new_diagnosis) (1), [disease_progression](../../tasks/index.md#disease_progression) (1).
+MEDS-DEV tasks or task groups named by these findings: [abnormal_lab](../../tasks/index.md#abnormal_lab) (6), [abnormal_lab/blood_chemistry/metabolic_acidosis](../../tasks/index.md#abnormal_lab-blood_chemistry-metabolic_acidosis) (1), [new_diagnosis](../../tasks/index.md#new_diagnosis) (1), [disease_progression](../../tasks/index.md#disease_progression) (1).
 
 Capabilities limited by these findings: [Birth event](../../capabilities/birth.md) (4), [Creatinine](../../capabilities/creatinine.md) (3), [Sodium](../../capabilities/sodium.md) (2), [Hemoglobin](../../capabilities/hemoglobin.md) (2), [Platelets](../../capabilities/platelets.md) (2), [White blood cell count](../../capabilities/wbc.md) (2), [Bicarbonate](../../capabilities/bicarbonate.md) (2), [Mean arterial pressure](../../capabilities/map.md) (2), [History before the index stay](../../capabilities/longitudinal_history.md) (1), [ICU discharge event](../../capabilities/icu_discharge.md) (1), [Discharge disposition](../../capabilities/discharge_disposition.md) (1), [Real time of day](../../capabilities/time_of_day_resolution.md) (1), [Diagnosis codes present](../../capabilities/diagnosis_codes.md) (1), [Potassium](../../capabilities/potassium.md) (1), [Glucose](../../capabilities/glucose.md) (1), [Oxygen saturation (SpO2)](../../capabilities/spo2.md) (1).

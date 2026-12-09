@@ -134,6 +134,26 @@ Limited by: [ALOTT-L001](../findings/ALOTT-L001.md) No death information at all:
 
 Evidence: [EV-1246](../evidence/ALOTT.md#EV-1246) ([rvandewater/ALOTT_MEDS@52bab1c: tests/regression/full_summary_stats.json](https://github.com/rvandewater/ALOTT_MEDS/blob/52bab1c9bdf137d9a478bd0dca07cc9cc4046ed2/tests/regression/full_summary_stats.json)), [EV-1295](../evidence/ALOTT.md#EV-1295) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/ALOTT/README.md#L63](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/ALOTT/README.md#L63))
 
+### PIC { #PICdb }
+
+<span class="sev sev-medium">caveat</span> · pattern `MEDS_DEATH`
+
+MEDS_DEATH at the earliest ADMISSIONS.DEATHTIME, else PATIENTS.DOD. In-hospital deaths only; almost always equal to DISCHTIME (typographical discrepancies possible).
+
+Limited by: [PICdb-L003](../findings/PICdb-L003.md) Deaths are recorded only in hospital: no out-of-hospital follow-up at all; [PICdb-L004](../findings/PICdb-L004.md) MEDS_DEATH uses the earliest ADMISSIONS.DEATHTIME (fallback DOD) and almost always coincides with discharge
+
+Evidence: [EV-1371](../evidence/PICdb.md#EV-1371) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L118-L127](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L118-L127)), [EV-1317](../evidence/PICdb.md#EV-1317) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/admissions.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/admissions.vue))
+
+### Zigong { #Zigong }
+
+<span class="sev sev-medium">caveat</span> · pattern `MEDS_DEATH`
+
+MEDS_DEATH from dtOutCome.Death_Date (hours from admission, about day precision, manually entered at follow-up). Deaths dated before hospital discharge are moved to the discharge timestamp with text_value MOVED_TO_HOSPITAL_DISCHARGE (since 0.4.0). Includes post-discharge deaths reported by families. Prescriptions can follow it.
+
+Limited by: [Zigong-L005](../findings/Zigong-L005.md) Death_Date has about day precision; the ETL moves deaths dated before discharge to the discharge timestamp; [Zigong-L006](../findings/Zigong-L006.md) Out-of-hospital deaths come from manual family follow-up at 1 to 2 years, recorded only if the family agreed; [Zigong-L007](../findings/Zigong-L007.md) Published hospital mortality is 5.8% but far more deaths are dated at or before discharge; [Zigong-L010](../findings/Zigong-L010.md) Prescriptions are not bounded by discharge: orders can follow HOSPITAL_DISCHARGE and MEDS_DEATH
+
+Evidence: [EV-1391](../evidence/Zigong.md#EV-1391) ([rvandewater/Zigong_MEDS@a7608bc: src/Zigong_MEDS/event_configs.yaml#L794-L808](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L794-L808)), [EV-1392](../evidence/Zigong.md#EV-1392) ([rvandewater/Zigong_MEDS@a7608bc: README.md#L333-L342](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L333-L342))
+
 ### EHRSHOT { #EHRSHOT }
 
 <span class="sev sev-medium">caveat</span> · pattern `Condition Type/OMOP4822053 | MEDS_DEATH`
@@ -166,6 +186,26 @@ Limited by: [MedAlign-T002](../findings/MedAlign-T002.md) Only 37 observation_pe
 
 Evidence: [EV-0907](../evidence/MedAlign.md#EV-0907) ([redivis.com/datasets/48nr-frxd97exb](https://redivis.com/datasets/48nr-frxd97exb))
 
+### Synthetic-SNUH { #Synthetic-SNUH }
+
+<span class="sev sev-medium">caveat</span> · pattern `MEDS_DEATH`
+
+MEDS_DEATH at 23:59:59 of death_date; only 48 subjects; usually tied with a discharge.
+
+Limited by: [Synthetic-SNUH-L001](../findings/Synthetic-SNUH-L001.md) Death and discharge share a timestamp, so in-hospital mortality labels depend on tie-breaking; [Synthetic-SNUH-L002](../findings/Synthetic-SNUH-L002.md) Only 48 of 10,000 virtual patients have a death record
+
+Evidence: [EV-1617](../evidence/Synthetic-SNUH.md#EV-1617) ([rvandewater/OMOP_MEDS@5115be6: docs/reference/time-handling.md#L36](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md#L36)), [EV-1594](../evidence/Synthetic-SNUH.md#EV-1594) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L135](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L135))
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-medium">caveat</span> · pattern `MEDS_DEATH | HOSPITAL_DISCHARGE//Died`
+
+MEDS_DEATH from deathtime (else dod) for 88 subjects; 26 flagged deaths have no time; events continue after death. PR #372 uses or(MEDS_DEATH, HOSPITAL_DISCHARGE//Died).
+
+Limited by: [K-MIMIC-L002](../findings/K-MIMIC-L002.md) Every deceased subject has events after the death time; [K-MIMIC-L003](../findings/K-MIMIC-L003.md) 26 admissions flagged as in-hospital deaths have no death time and look alive in MEDS; [K-MIMIC-L005](../findings/K-MIMIC-L005.md) Only in-hospital deaths are recorded; 82 of 88 death times fall after ICU discharge
+
+Evidence: [EV-1677](../evidence/K-MIMIC.md#EV-1677) ([rvandewater/K_MIMIC_MEDS@de3f383: src/K_MIMIC_MEDS/configs/event_configs.yaml#L73-L76](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L73-L76)), [EV-1644](../evidence/K-MIMIC.md#EV-1644) ([Medical-Event-Data-Standard/MEDS-DEV#372](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/372))
+
 ### OMOP route (generic) { #OMOP }
 
 <span class="sev sev-medium">caveat</span> · pattern `MEDS_DEATH`
@@ -178,7 +218,7 @@ Evidence: [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6
 
 ## No record
 
-Unknown for: [PIC](../datasets/PICdb.md), [Zigong](../datasets/Zigong.md), [Synthetic-SNUH](../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (237)
 

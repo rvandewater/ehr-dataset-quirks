@@ -132,6 +132,26 @@ Limited by: [ALOTT-T010](../findings/ALOTT-T010.md) Records are short: the media
 
 Evidence: [EV-1242](../evidence/ALOTT.md#EV-1242) ([physionet.org/content/alott/1.0.0](https://physionet.org/content/alott/1.0.0/)), [EV-1246](../evidence/ALOTT.md#EV-1246) ([rvandewater/ALOTT_MEDS@52bab1c: tests/regression/full_summary_stats.json](https://github.com/rvandewater/ALOTT_MEDS/blob/52bab1c9bdf137d9a478bd0dca07cc9cc4046ed2/tests/regression/full_summary_stats.json)), [EV-0038](../evidence/MIMIC-IV.md#EV-0038) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/readmission/hospital/30d.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/readmission/hospital/30d.yaml))
 
+### PIC { #PICdb }
+
+<span class="sev sev-medium">caveat</span> · pattern `^HOSPITAL_ADMISSION//.*` · *inferred*
+
+SUBJECT_ID links admissions and the per-patient date shift preserves intervals, but only admissions with an ICU stay are in the database and only 3.6% of patients have more than one. Readmissions to general wards are invisible.
+
+Limited by: [PICdb-S005](../findings/PICdb-S005.md) Readmission tasks list PICdb, but only 3.6% of patients have more than one admission and all admissions are ICU admissions; [PICdb-L007](../findings/PICdb-L007.md) PIC contains only hospital admissions with an ICU stay, and the admitting department is often the ICU itself
+
+Evidence: [EV-1312](../evidence/PICdb.md#EV-1312) ([pmc.ncbi.nlm.nih.gov/articles/PMC6957490](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)), [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/))
+
+### Zigong { #Zigong }
+
+<span class="sev sev-high">not possible</span>
+
+Exactly one admission per patient in v1.1; no later admissions are recorded.
+
+Limited by: [Zigong-T002](../findings/Zigong-T002.md) One hospital admission per patient: subject and stay coincide, no readmissions or history; [Zigong-S004](../findings/Zigong-S004.md) Zigong is listed for readmission-or-death and post-discharge mortality although it has one admission per subject
+
+Evidence: [EV-1404](../evidence/Zigong.md#EV-1404) ([rvandewater/Zigong_MEDS@a7608bc: README.md#L102-L110](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/README.md#L102-L110))
+
 ### EHRSHOT { #EHRSHOT }
 
 <span class="sev sev-medium">caveat</span>
@@ -160,6 +180,26 @@ No MEDS-DEV predicates; not assessed on data.
 
 Evidence: [EV-0911](../evidence/MedAlign.md#EV-0911) ([github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf87...](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets))
 
+### Synthetic-SNUH { #Synthetic-SNUH }
+
+<span class="sev sev-medium">caveat</span> · pattern `Visit//IP//start`
+
+Several inpatient visits per subject are possible (2,211 stays of 2,007 subjects) with synthetic dates, but the 9 readmission tasks have fewer than 10 positives and inter-stay intervals are generated, not observed.
+
+Limited by: [Synthetic-SNUH-S003](../findings/Synthetic-SNUH-S003.md) 150 definable tasks fall below the cut-off, including all readmission and disease-progression tasks; [Synthetic-SNUH-Q001](../findings/Synthetic-SNUH-Q001.md) Records are sampled from aggregate statistics and clinical rules, not derived from individual patients
+
+Evidence: [EV-1611](../evidence/Synthetic-SNUH.md#EV-1611) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L82-L109](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L82-L109))
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-high">not possible</span>
+
+One admission and one ICU stay per subject.
+
+Limited by: [K-MIMIC-T001](../findings/K-MIMIC-T001.md) One hospital admission and one ICU stay per subject
+
+Evidence: [EV-1681](../evidence/K-MIMIC.md#EV-1681) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L195](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L195))
+
 ### OMOP route (generic) { #OMOP }
 
 <span class="sev sev-medium">caveat</span>
@@ -172,7 +212,7 @@ Evidence: [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6
 
 ## No record
 
-Unknown for: [PIC](../datasets/PICdb.md), [Zigong](../datasets/Zigong.md), [Synthetic-SNUH](../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (6)
 

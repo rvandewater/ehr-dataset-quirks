@@ -203,3 +203,39 @@ links:
   to: NWICU-S003
   relation: same_as
   note: A near-perfect score exposed a timing artefact in a listed task.
+- from: eICU-S003
+  to: PICdb-L006
+  relation: same_as
+  note: A near-perfect score exposed a timing artefact in a listed task.
+- from: eICU-S003
+  to: MEDS-DEV-L005
+  relation: related_to
+  note: General finding on ICU-transfer tasks in ICU-only databases.
+- from: MIMIC-IV-L007
+  to: MEDS-DEV-L001
+  relation: related_to
+  note: General finding on in-hospital mortality tasks missing deaths stamped after discharge.
+- from: AUMCdb-L005
+  to: MEDS-DEV-S005
+  relation: related_to
+  note: General finding on aliasing hospital predicates to ICU events.
+- from: eICU-S001
+  to: MEDS-DEV-S006
+  relation: related_to
+  note: General finding on predicate files tied to pinned ETL releases.
+- from: eICU-L002
+  to: MEDS-DEV-L007
+  relation: related_to
+  note: General finding on subject-level splits when a subject is not a person.
+- from: MIMIC-III-L002
+  to: Zigong-L001
+  relation: same_as
+  note: The cohort is selected on future information or on the benchmark labels.
+- from: eICU-L001
+  to: Zigong-T001
+  relation: related_to
+  note: The source has only relative times and the ETL constructs calendar timestamps from an arbitrary anchor.
+- from: eICU-L005
+  to: PICdb-L003
+  relation: same_as
+  note: Deaths are known only up to the end of the stay; there is no follow-up after discharge.

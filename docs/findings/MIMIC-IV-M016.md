@@ -40,7 +40,7 @@ Limits these capabilities for defining tasks on this dataset:
 - Related: [MIMIC-IV-T004](MIMIC-IV-T004.md) ([MIMIC-IV](../datasets/MIMIC-IV.md)) Columns ending in 'date' have day resolution and charted times are often rounded to the hour
 - Related: [MIMIC-IV-M001](MIMIC-IV-M001.md) ([MIMIC-IV](../datasets/MIMIC-IV.md)) Bedside vital signs and other charted data exist only for ICU stays; ward patients have labs and medications but no vitals
 
-Other datasets with findings under [`missing:sampling-aggregation`](../problems/missing/sampling-aggregation.md) (11):
+Other datasets with findings under [`missing:sampling-aggregation`](../problems/missing/sampling-aggregation.md) (13):
 
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-T005](MIMIC-III-T005.md) Charted values use hourly charttime blocks and are validated later (storetime); the ETL keeps only charttime
 - [eICU-CRD](../datasets/eICU.md): [eICU-M020](eICU-M020.md) Intake/output: documentation interval varies, totals are cumulative and duplicated, and absence is not zero; [eICU-T013](eICU-T013.md) vitalPeriodic holds 5-minute medians of 1-minute monitor averages, unvalidated
@@ -50,11 +50,13 @@ Other datasets with findings under [`missing:sampling-aggregation`](../problems/
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-M004](INSPIRE-M004.md) All measured values are replaced by 5%-interval percentile values and clipped at the 2.5th and 97.5th percentiles; [INSPIRE-M005](INSPIRE-M005.md) Vitals and labs are 5-minute medians; ICU device use is a derived binary with inferred end times
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-T010](MC-MED-T010.md) Monitor vital signs are one-minute means; charted and monitor values of the same measure are separate codes
 - [CDSL](../datasets/CDSL.md): [CDSL-C004](CDSL-C004.md) Medications are ATC5 plus ATC7 codes with Spanish names; a course, not an administration; [CDSL-M008](CDSL-M008.md) ED data are summarised: first and last ED vitals only, and only for the ED visit that led to admission
+- [PIC](../datasets/PICdb.md): [PICdb-T006](PICdb-T006.md) ICU vital signs are intermittent nurse-charted values; frequent monitoring exists only during surgery; [PICdb-T008](PICdb-T008.md) INPUTEVENTS holds one calculated fluid-intake total per morning, with no item identifier
+- [Zigong](../datasets/Zigong.md): [Zigong-T004](Zigong-T004.md) Nursing chart times are coarse: many readings of one vital share a timestamp
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M008](EHRSHOT-M008.md) Consecutive duplicate codes on a day and valueless copies of valued codes are removed
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-M005](MedAlign-M005.md) Long records: the median EHR is about 78,000 tokens and over 80% exceed 32k tokens
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-M006](OMOP-M006.md) Duplicate rows are merged
 
-Other datasets with findings under [`time:resolution`](../problems/time/resolution.md) (11):
+Other datasets with findings under [`time:resolution`](../problems/time/resolution.md) (16):
 
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-T005](MIMIC-III-T005.md) Charted values use hourly charttime blocks and are validated later (storetime); the ETL keeps only charttime
 - [eICU-CRD](../datasets/eICU.md): [eICU-T013](eICU-T013.md) vitalPeriodic holds 5-minute medians of 1-minute monitor averages, unvalidated
@@ -66,10 +68,15 @@ Other datasets with findings under [`time:resolution`](../problems/time/resoluti
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-L004](MC-MED-L004.md) Deaths are in-hospital only, derived from the discharge disposition; no death date, no registry link; [MC-MED-T004](MC-MED-T004.md) No hospital discharge timestamp: only a whole-day Hosp_LOS; the ETL reconstructs discharge to about one day; [MC-MED-L007](MC-MED-L007.md) Events occur after MEDS_DEATH and after the reconstructed discharge
 - [CDSL](../datasets/CDSL.md): [CDSL-T004](CDSL-T004.md) Lab time is the time of the request, and a time of day exists only for emergency labs
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-T006](ALOTT-T006.md) ICU stays have only a start and an end time (no unit); some ICU stamps precede the hospital admission; [ALOTT-T005](ALOTT-T005.md) Identical same-day events are merged and same-day results cannot be ordered
+- [PIC](../datasets/PICdb.md): [PICdb-T006](PICdb-T006.md) ICU vital signs are intermittent nurse-charted values; frequent monitoring exists only during surgery; [PICdb-T008](PICdb-T008.md) INPUTEVENTS holds one calculated fluid-intake total per morning, with no item identifier
+- [Zigong](../datasets/Zigong.md): [Zigong-L005](Zigong-L005.md) Death_Date has about day precision; the ETL moves deaths dated before discharge to the discharge timestamp; [Zigong-T004](Zigong-T004.md) Nursing chart times are coarse: many readings of one vital share a timestamp
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-C001](MedAlign-C001.md) The paper's EHR format is one XML document per patient; the Redivis release is OMOP tables
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-T003](Synthetic-SNUH-T003.md) Nearly every inpatient lab falls on the admission day; [Synthetic-SNUH-S004](Synthetic-SNUH-S004.md) A stay ending on the admission day spans 00:00 to 23:59:59, and length of stay is counted in whole days
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-Q001](K-MIMIC-Q001.md) The data are GAN-generated (EHR-safe) from SNUH ICU records as 30 hourly frames per admission; [K-MIMIC-T003](K-MIMIC-T003.md) Birth is known by year only, and 79 subjects have no birth event
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T010](MEDS-DEV-T010.md) Window lengths are fixed durations: a year is 365 days and a month 30 days in MEDS-DEV tasks
 - *This dataset*: [MIMIC-IV-T004](MIMIC-IV-T004.md)
 
-Other datasets with findings under [`missing:informative`](../problems/missing/informative.md) (13):
+Other datasets with findings under [`missing:informative`](../problems/missing/informative.md) (16):
 
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-M001](MIMIC-III-M001.md) Only hospital admissions that include an ICU stay are in MIMIC-III; [MIMIC-III-S009](MIMIC-III-S009.md) Readmission tasks on this dataset count only ICU-containing returns before 2008 and treat everything else as negative
 - [eICU-CRD](../datasets/eICU.md): [eICU-M001](eICU-M001.md) What is recorded depends on each hospital's interfaces: absence of data is not absence of care; [eICU-M004](eICU-M004.md) Continuous infusions (vasopressors, sedatives, insulin) are recorded for only about three quarters of hospitals; [eICU-M005](eICU-M005.md) The medication table holds pharmacy orders, not administrations; [eICU-L013](eICU-L013.md) Hospital characteristics and sparse nursing tables fingerprint the site; and 3 more
@@ -81,11 +88,14 @@ Other datasets with findings under [`missing:informative`](../problems/missing/i
 - [MOVER](../datasets/MOVER.md): [MOVER-S002](MOVER-S002.md) Multi-year new-diagnosis tasks are listed although labels only mean 'recorded at a later surgical stay'; [MOVER-M008](MOVER-M008.md) Absence of a complication record is not 'no complication': about 6% of stays have no record and count as negatives; [MOVER-S003](MOVER-S003.md) The complication label covers every surgery of the stay and is only observable at discharge
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-L005](MC-MED-L005.md) PMH and home-medication entries dated at or just after a visit appear mostly for patients who later returned; [MC-MED-M002](MC-MED-M002.md) Data end at ED departure: no inpatient labs, vitals, orders or diagnoses for admitted patients; [MC-MED-M008](MC-MED-M008.md) Payor class records only Medicare and Medicaid: about 60% of visits are PAYOR//UNK
 - [CDSL](../datasets/CDSL.md): [CDSL-M002](CDSL-M002.md) Vital-sign zeros mean 'not measured': most VITAL values are 0
+- [PIC](../datasets/PICdb.md): [PICdb-M001](PICdb-M001.md) Table coverage varies widely by admission: outputs 11.7%, symptoms 6.7%, inputs 41.1%, prescriptions 51.5%; [PICdb-L009](PICdb-L009.md) EMR_SYMPTOMS are NLP extractions from notes including discharge summaries, timed at note recording time
+- [Zigong](../datasets/Zigong.md): [Zigong-L008](Zigong-L008.md) Follow-up events after discharge reveal vital status; SF-36 answers exist only for contacted survivors
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-T007](EHRSHOT-T007.md) The end of a patient's record is the last event; there is no observation-period event in the MEDS release
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L004](INSPECT-L004.md) Censored cases are dropped by INSPECT and counted as negatives by MEDS-DEV
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C006](OMOP-C006.md) Concept 0 means both 'home' and 'unknown' for admitted-from and discharged-to
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-M001](MEDS-DEV-M001.md) Record-end censoring is not modelled: a fixed-horizon window that runs past the end of the record gives a negative label; [MEDS-DEV-E006](MEDS-DEV-E006.md) The end of a subject's record is just its last event; MEDS has no end-of-observation marker; [MEDS-DEV-L006](MEDS-DEV-L006.md) Deaths at or before the prediction time were a shortcut in new-diagnosis and progression tasks until the 2026-11 audit; [MEDS-DEV-M003](MEDS-DEV-M003.md) A death inside the target window counts as 'no outcome' for readmission, diagnosis and progression tasks; and 1 more
 - *This dataset*: [MIMIC-IV-M001](MIMIC-IV-M001.md), [MIMIC-IV-M009](MIMIC-IV-M009.md), [MIMIC-IV-M010](MIMIC-IV-M010.md), [MIMIC-IV-M011](MIMIC-IV-M011.md)
 
 ## Record
 
-Node `finding:MIMIC-IV-M016` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/MIMIC-IV-M016/`. Source of truth: `data/findings/MIMIC-IV.yaml`. JSON: [`api/datasets/MIMIC-IV.json`](../api/datasets/MIMIC-IV.json).
+Node `finding:MIMIC-IV-M016` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MIMIC-IV-M016/`. Source of truth: `data/findings/MIMIC-IV.yaml`. JSON: [`api/datasets/MIMIC-IV.json`](../api/datasets/MIMIC-IV.json).

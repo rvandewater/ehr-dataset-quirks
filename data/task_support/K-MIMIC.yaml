@@ -1,0 +1,240 @@
+# Task support: status of each capability an ACES task may need. Schema: schema/task_support.schema.json.
+dataset: K-MIMIC
+etl_release: none (HEAD de3f383)
+capabilities:
+- capability: hospital_admission
+  status: supported
+  code_pattern: ^HOSPITAL_ADMISSION//.*
+  caveats: HOSPITAL_ADMISSION//<type>//<location>; location is always UNK. One admission per subject.
+  findings: [K-MIMIC-T001, K-MIMIC-M001]
+  verification: verified
+  supported_by: [EV-1671, EV-1644]
+- capability: hospital_discharge
+  status: supported-with-caveat
+  code_pattern: ^HOSPITAL_DISCHARGE//.*
+  caveats: HOSPITAL_DISCHARGE//<location>; 11-19% of events follow it and the code can read Died.
+  findings: [K-MIMIC-L001, K-MIMIC-L004]
+  verification: verified
+  supported_by: [EV-1645, EV-1640]
+- capability: icu_admission
+  status: supported
+  code_pattern: ^ICU_ADMISSION//.*
+  caveats: ICU_ADMISSION//<first_careunit>; one ICU stay per subject, inside the hospital stay.
+  findings: [K-MIMIC-T001]
+  verification: verified
+  supported_by: [EV-1672, EV-1644]
+- capability: icu_discharge
+  status: supported-with-caveat
+  code_pattern: ^ICU_DISCHARGE//.*
+  caveats: ICU_DISCHARGE//<last_careunit>; 31% of ICU events fall after outtime.
+  findings: [K-MIMIC-L001]
+  verification: verified
+  supported_by: [EV-1673, EV-1674]
+- capability: ed_visit
+  status: supported-with-caveat
+  code_pattern: ED_REGISTRATION | ED_OUT
+  caveats: >-
+    ED_REGISTRATION and ED_OUT from the admission row; 28% of transfers are ED transfers starting at edregtime.
+    Only ED stays that led to the admission.
+  findings: [K-MIMIC-T001]
+  verification: verified
+  supported_by: [EV-1675, EV-1676]
+- capability: death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH | HOSPITAL_DISCHARGE//Died
+  caveats: >-
+    MEDS_DEATH from deathtime (else dod) for 88 subjects; 26 flagged deaths have no time; events continue after
+    death. PR #372 uses or(MEDS_DEATH, HOSPITAL_DISCHARGE//Died).
+  findings: [K-MIMIC-L002, K-MIMIC-L003, K-MIMIC-L005]
+  verification: verified
+  supported_by: [EV-1677, EV-1644]
+- capability: birth
+  status: supported-with-caveat
+  code_pattern: MEDS_BIRTH
+  caveats: MEDS_BIRTH at year resolution (anchor_year - anchor_age); missing for 79 subjects.
+  findings: [K-MIMIC-T003]
+  verification: verified
+  supported_by: [EV-1650]
+- capability: surgery
+  status: unknown
+  caveats: >-
+    PROCEDURE//START//<itemid> and PROCEDURE//END//<itemid> from procedureevents and ICD procedures at discharge;
+    no operating-room table and no surgery predicate.
+  findings: []
+  verification: inferred
+  supported_by: [EV-1678]
+- capability: in_hospital_death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH | HOSPITAL_DISCHARGE//Died
+  caveats: >-
+    Death times precede discharge for the 88 timed deaths; 26 flagged deaths need the Died discharge code (23 recovered).
+    Post-death events must be truncated.
+  findings: [K-MIMIC-L002, K-MIMIC-L003, K-MIMIC-L004]
+  verification: verified
+  supported_by: [EV-1679, EV-1644]
+- capability: post_discharge_death
+  status: not-possible
+  caveats: Only in-hospital deaths are recorded.
+  findings: [K-MIMIC-L005]
+  verification: verified
+  supported_by: [EV-1680]
+- capability: readmission_linkage
+  status: not-possible
+  caveats: One admission and one ICU stay per subject.
+  findings: [K-MIMIC-T001]
+  verification: verified
+  supported_by: [EV-1681]
+- capability: longitudinal_history
+  status: not-possible
+  caveats: A single stay sampled as 30 hourly frames; no prior history.
+  findings: [K-MIMIC-T001, K-MIMIC-Q001]
+  verification: verified
+  supported_by: [EV-1632, EV-1681]
+- capability: diagnosis_codes
+  status: supported-with-caveat
+  code_pattern: ^DIAGNOSIS//KCD8//.*
+  caveats: DIAGNOSIS//KCD8//<undotted code>; only 17 distinct codes plus Others.
+  findings: [K-MIMIC-C001]
+  verification: verified
+  supported_by: [EV-1644, EV-1662]
+- capability: diagnosis_codes_timestamped
+  status: not-possible
+  caveats: >-
+    No diagnosis time in the source; K_MIMIC_MEDS places codes at discharge, ji-ch01 at admission (leak).
+  findings: [K-MIMIC-T004, K-MIMIC-E001]
+  verification: verified
+  supported_by: [EV-1682, EV-1654]
+- capability: procedure_codes
+  status: supported-with-caveat
+  code_pattern: ^PROCEDURE//ICD9CM//.*
+  caveats: >-
+    PROCEDURE//<icd_version>//<code> at discharge; only dotted codes are true ICD-9-CM; trailing zeros may be lost.
+  findings: [K-MIMIC-C003, K-MIMIC-T004]
+  verification: inferred
+  supported_by: [EV-1665]
+- capability: discharge_disposition
+  status: supported-with-caveat
+  code_pattern: ^HOSPITAL_DISCHARGE//.*
+  caveats: Part of the discharge code; includes Died, so it leaks mortality.
+  findings: [K-MIMIC-L004]
+  verification: verified
+  supported_by: [EV-1645, EV-1644]
+- capability: drg
+  status: not-possible
+  caveats: No DRG table among the 15 workbooks.
+  findings: []
+  verification: inferred
+  supported_by: [EV-1639]
+- capability: subject_is_person
+  status: supported
+  caveats: One subject per synthetic patient, with one admission each.
+  findings: [K-MIMIC-T001]
+  verification: verified
+  supported_by: [EV-1681]
+- capability: absolute_time
+  status: not-possible
+  caveats: Dates lie in the far future (years 2795 and later reported); no calendar meaning.
+  findings: [K-MIMIC-T002]
+  verification: verified
+  supported_by: [EV-1639]
+- capability: time_of_day_resolution
+  status: supported-with-caveat
+  caveats: >-
+    Second-resolution ISO timestamps, but generated on hourly frames by a GAN; dod and chartdate are dates only.
+  findings: [K-MIMIC-Q001]
+  verification: verified
+  supported_by: [EV-1683, EV-1632]
+- capability: end_of_record
+  status: supported-with-caveat
+  code_pattern: ^HOSPITAL_DISCHARGE//.*
+  caveats: The hospital discharge is the nominal end, but events continue up to about 26 h after it.
+  findings: [K-MIMIC-L001]
+  verification: verified
+  supported_by: [EV-1684]
+- capability: creatinine
+  status: supported-with-caveat
+  code_pattern: LAB//RESULT//001L3041//mg/dL
+  caveats: 'LAB//RESULT//001L3041//mg/dL at storetime (PR #372, unmerged); ji-ch01 code shape differs.'
+  findings: [K-MIMIC-C002, K-MIMIC-E002]
+  verification: verified
+  supported_by: [EV-1644]
+- capability: potassium
+  status: supported-with-caveat
+  code_pattern: LAB//RESULT//001L3044//mmol/L
+  caveats: LAB//RESULT//001L3044//mmol/L; hyperkalaemia tasks have fewer than 10 positives.
+  findings: [K-MIMIC-C002]
+  verification: verified
+  supported_by: [EV-1644]
+- capability: sodium
+  status: supported-with-caveat
+  code_pattern: LAB//RESULT//001L3043//mmol/L
+  caveats: LAB//RESULT//001L3043//mmol/L.
+  findings: [K-MIMIC-C002]
+  verification: verified
+  supported_by: [EV-1644]
+- capability: glucose
+  status: supported-with-caveat
+  code_pattern: LAB//RESULT//001L3005//mg/dL
+  caveats: LAB//RESULT//001L3005//mg/dL; very low values look like mmol/L entries.
+  findings: [K-MIMIC-Q002, K-MIMIC-C002]
+  verification: verified
+  supported_by: [EV-1644, EV-1685]
+- capability: hemoglobin
+  status: supported-with-caveat
+  code_pattern: LAB//RESULT//001L2003//g/dL
+  caveats: LAB//RESULT//001L2003//g/dL; another g/dL CBC item is the MCHC.
+  findings: [K-MIMIC-C002]
+  verification: verified
+  supported_by: [EV-1644]
+- capability: platelets
+  status: supported-with-caveat
+  code_pattern: ^LAB//RESULT//001L2009//.*
+  caveats: LAB//RESULT//001L2009//<x10^3/uL in the source spelling>; some counts of 0.
+  findings: [K-MIMIC-Q002, K-MIMIC-C002]
+  verification: verified
+  supported_by: [EV-1644, EV-1686]
+- capability: wbc
+  status: supported-with-caveat
+  code_pattern: ^LAB//RESULT//001L2001//.*
+  caveats: LAB//RESULT//001L2001//<x10^3/uL in the source spelling>.
+  findings: [K-MIMIC-C002]
+  verification: verified
+  supported_by: [EV-1644]
+- capability: bicarbonate
+  status: supported-with-caveat
+  code_pattern: LAB//RESULT//001L3047//mmol/L | LAB//RESULT//001L30824//mmol/L
+  caveats: Serum total CO2 (001L3047) and blood-gas HCO3 (001L30824) combined.
+  findings: [K-MIMIC-C002]
+  verification: verified
+  supported_by: [EV-1644]
+- capability: map
+  status: supported-with-caveat
+  code_pattern: ICU_CHART//001C_1014_27095//mmHg | ICU_CHART//001C_1017_27095//mmHg
+  caveats: >-
+    Two monitor channels in mmHg (ICU_CHART//001C_1014_27095//mmHg, ICU_CHART//001C_1017_27095//mmHg); hourly-aggregated
+    synthetic values.
+  findings: [K-MIMIC-Q001, K-MIMIC-C002]
+  verification: verified
+  supported_by: [EV-1644]
+- capability: spo2
+  status: unknown
+  caveats: Chart events exist but no SpO2 item is identified in public sources.
+  findings: []
+  verification: inferred
+  supported_by: [EV-1687]
+- capability: label_leak_families
+  status: supported-with-caveat
+  code_pattern: ^HOSPITAL_DISCHARGE//.* | ^DIAGNOSIS//.*
+  caveats: >-
+    Exclude HOSPITAL_DISCHARGE//Died, all events after discharge or death, and (ji-ch01 output) DIAGNOSIS// codes
+    at admission.
+  findings: [K-MIMIC-L001, K-MIMIC-L002, K-MIMIC-L004, K-MIMIC-E001]
+  verification: verified
+  supported_by: [EV-1688, EV-1654]
+- capability: cohort_size_caveats
+  status: supported-with-caveat
+  caveats: >-
+    1,328 subjects, one stay each, 88 timed deaths; PR #372 cut-off is 10/10 on the whole cohort.
+  findings: [K-MIMIC-S001, K-MIMIC-S002]
+  verification: verified
+  supported_by: [EV-1670, EV-1639]

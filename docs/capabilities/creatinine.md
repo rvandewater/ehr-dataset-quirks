@@ -156,9 +156,25 @@ Evidence: [EV-1301](../evidence/ALOTT.md#EV-1301) ([Medical-Event-Data-Standard/
 
 MEDS-DEV `ALOTT` predicate: `LAB//RESULT//33387//BKR CREATININE OR LAB//RESULT//33387//CREATININE SERUM OR LAB//RESULT//10201908//BKR CREATININE OR LAB//RESULT//10201113//BKR CREATININE OR LAB//RESULT//678//BKR CREATININE OR LAB//RESULT//10201908//CREATININE SERUM OR LAB//RESULT//10201113//CREATININE SERUM OR LAB//RESULT//678//CREATININE SERUM OR LAB//RESULT//682//BKR CREATININE OR LAB//RESULT//780//BKR CREATININE OR LAB//RESULT//10201892//BKR CREATININE OR LAB//RESULT//682//CREATININE SERUM OR LAB//RESULT//780//CREATININE ...`
 
+### PIC { #PICdb }
+
+<span class="sev sev-medium">caveat</span> · pattern `LAB//5041//μmol/L | LAB//5032//μmol/L`
+
+Two item ids in μmol/L (LOINC 2160-0). No MEDS-DEV predicate: adult threshold tasks are not applied to this paediatric dataset. Other units of the same item would be separate codes.
+
+Limited by: [PICdb-S002](../findings/PICdb-S002.md) Adult abnormal-lab tasks do not apply to PICdb; paediatric lab codes are documented but no predicates exist; [PICdb-C004](../findings/PICdb-C004.md) Laboratory values are in SI units; [PICdb-L008](../findings/PICdb-L008.md) Lab CHARTTIME is the specimen collection time; results came back 4 to 12 hours later
+
+Evidence: [EV-1314](../evidence/PICdb.md#EV-1314) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md))
+
 ### Zigong { #Zigong }
 
-No task-support record; status unknown.
+<span class="sev sev-medium">caveat</span> · pattern `LAB//Renal function (hospitalized)//Creatinine (enzymatic method) (CRE)//umol/L | LAB//Biochemistry 2//Creatinine (enzymatic method) (CRE)//umol/L | LAB//Biochemical 1//Creatinine (enzymatic method) (CRE)//umol/L`
+
+Three panel-specific codes in umol/L; MEDS-DEV threshold 114.92 umol/L (1.3 mg/dL). Unit is in the code string. Other panels or units for creatinine are not covered by the predicate.
+
+Limited by: [Zigong-C002](../findings/Zigong-C002.md) Labs and drugs use local names; the same analyte appears under several panel categories; [Zigong-C004](../findings/Zigong-C004.md) Labs are in SI units, so MEDS-DEV thresholds are converted (creatinine umol/L, hemoglobin g/L); [Zigong-S002](../findings/Zigong-S002.md) Five Zigong task pairs were unlisted for having fewer than 10 positives or negatives in a split
+
+Evidence: [EV-1455](../evidence/Zigong.md#EV-1455) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Zigong/predicates.yaml#L34-L59](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L34-L59))
 
 MEDS-DEV `Zigong` predicate: `LAB//Renal function (hospitalized)//Creatinine (enzymatic method) (CRE)//umol/L OR LAB//Biochemistry 2//Creatinine (enzymatic method) (CRE)//umol/L OR LAB//Biochemical 1//Creatinine (enzymatic method) (CRE)//umol/L`
 
@@ -192,9 +208,25 @@ Evidence: [EV-0911](../evidence/MedAlign.md#EV-0911) ([github.com/Medical-Event-
 
 ### Synthetic-SNUH { #Synthetic-SNUH }
 
-No task-support record; status unknown.
+<span class="sev sev-medium">caveat</span> · pattern `LOINC//2160-0`
+
+LOINC//2160-0, unit not recorded (median 0.84, consistent with mg/dL); threshold 1.3. Date resolution.
+
+Limited by: [Synthetic-SNUH-M003](../findings/Synthetic-SNUH-M003.md) Measurement units are not recorded; [Synthetic-SNUH-T003](../findings/Synthetic-SNUH-T003.md) Nearly every inpatient lab falls on the admission day
+
+Evidence: [EV-1622](../evidence/Synthetic-SNUH.md#EV-1622) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L30-L37](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L30-L37))
 
 MEDS-DEV `Synthetic-SNUH` predicate: `LOINC//2160-0`
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-medium">caveat</span> · pattern `LAB//RESULT//001L3041//mg/dL`
+
+LAB//RESULT//001L3041//mg/dL at storetime (PR #372, unmerged); ji-ch01 code shape differs.
+
+Limited by: [K-MIMIC-C002](../findings/K-MIMIC-C002.md) Item ids are opaque local codes; labs carry Korean EDI codes and almost nothing matches MIMIC-IV; [K-MIMIC-E002](../findings/K-MIMIC-E002.md) The two MEDS conversions differ in codes, lab timing, units, identifiers and splits
+
+Evidence: [EV-1644](../evidence/K-MIMIC.md#EV-1644) ([Medical-Event-Data-Standard/MEDS-DEV#372](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/372))
 
 ### OMOP route (generic) { #OMOP }
 
@@ -208,7 +240,7 @@ Evidence: [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6
 
 ## No record
 
-Unknown for: [PIC](../datasets/PICdb.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (1)
 

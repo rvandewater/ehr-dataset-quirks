@@ -40,7 +40,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 - Related: [HiRID-E003](HiRID-E003.md) ([HiRID](../datasets/HiRID.md)) MEDS_BIRTH is a pseudo date: admission time minus the binned age, off by up to about five years
 
-Other datasets with findings under [`time:age-capped`](../problems/time/age-capped.md) (13):
+Other datasets with findings under [`time:age-capped`](../problems/time/age-capped.md) (16):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-T003](MIMIC-IV-T003.md) Ages over 89 are recorded as 91; the ETL derives a year-precision birth date from anchor_year minus anchor_age
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-S007](MIMIC-III-S007.md) Task cohorts on MIMIC-III-CareVue include neonates, to whom the adult thresholds are applied; [MIMIC-III-T007](MIMIC-III-T007.md) MIMIC-III contains 7,870 neonates (2001-2008); they make up about a third of the CareVue subset and are not excluded by MEDS-DEV; [MIMIC-III-T003](MIMIC-III-T003.md) Patients older than 89 have their date of birth set 300 years before their first admission
@@ -52,12 +52,15 @@ Other datasets with findings under [`time:age-capped`](../problems/time/age-capp
 - [MOVER](../datasets/MOVER.md): [MOVER-T002](MOVER-T002.md) The BIRTH_DATE column holds an age in whole years capped at 90; birth is derived with half-year uncertainty
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-T002](MC-MED-T002.md) Age is perturbed by -2..+2 years independently at every visit and clipped to 18-90; there is no birth date; [MC-MED-T003](MC-MED-T003.md) ETL 0.3.0/0.4.0 emit a per-visit AGE event and no MEDS_BIRTH; unreleased main replaces AGE by one estimated MEDS_BIRTH
 - [CDSL](../datasets/CDSL.md): [CDSL-T005](CDSL-T005.md) Age is whole years at admission; MEDS_BIRTH (0.4.0) is a pseudo-date up to a year off, and age appears capped at 90
+- [PIC](../datasets/PICdb.md): [PICdb-T002](PICdb-T002.md) All patients are children (0 to 18 years, median under one year); ages are not capped
+- [Zigong](../datasets/Zigong.md): [Zigong-T005](Zigong-T005.md) Ages above 89 are random numbers from 90 to 120; age is whole years and MEDS_BIRTH is a pseudo date; [Zigong-T006](Zigong-T006.md) Inclusion says 'age > 18' but the release contains minors
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M003](EHRSHOT-M003.md) Adults aged 19-88 only; children and patients 89 or older are excluded
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-M003](INSPECT-M003.md) Adults only, age capped: under 18 and 90 or older removed
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-M002](MedAlign-M002.md) Patients aged 90 or older are removed; HIV results and provider identifiers are redacted
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T007](MEDS-DEV-T007.md) The child exclusion of the first-24h lab tasks is a 'no birth event in the last 6570 days' window and needs a birth event
 - *This dataset*: [HiRID-E003](HiRID-E003.md)
 
-Other datasets with findings under [`missing:censored-values`](../problems/missing/censored-values.md) (11):
+Other datasets with findings under [`missing:censored-values`](../problems/missing/censored-values.md) (14):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-C008](MIMIC-IV-C008.md) omr holds only blood pressure, weight, height, BMI and eGFR, with unit-less variants and string values
 - [AmsterdamUMCdb](../datasets/AUMCdb.md): [AUMCdb-M010](AUMCdb-M010.md) The ETL drops numericitems.tag, so base excess loses its minus sign and censored lab values ('&lt;') become plain numbers; [AUMCdb-T003](AUMCdb-T003.md) Age is only a band (18-39, 40-49, ..., 80+); the ETL imputes MEDS_BIRTH from the band, giving 12 distinct birth instants; [AUMCdb-T004](AUMCdb-T004.md) Weight and height are bands with a source flag; the ETL writes them as categorical codes without a numeric value; [AUMCdb-C010](AUMCdb-C010.md) Vasopressor and other weight-based dose rates need the banded weight; doses are mostly not weight-based; and 2 more
@@ -66,12 +69,15 @@ Other datasets with findings under [`missing:censored-values`](../problems/missi
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-M004](INSPIRE-M004.md) All measured values are replaced by 5%-interval percentile values and clipped at the 2.5th and 97.5th percentiles; [INSPIRE-C002](INSPIRE-C002.md) Three-character diagnosis codes cannot express sub-category phenotypes used by cross-dataset tasks; [INSPIRE-M007](INSPIRE-M007.md) Medications have no dose, rate or amount; ward fluids, chemotherapy and rarely used drugs are excluded; [INSPIRE-S004](INSPIRE-S004.md) Lab thresholds are applied to percentile-quantised values with units assumed equivalent to MIMIC-IV's; and 2 more
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-M005](MC-MED-M005.md) Lab results: numeric value parsed where possible, raw result kept as text; patient-specific free-text results were removed
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-M004](ALOTT-M004.md) Result values are free text: numeric where it parses, with Epic's 9999999 sentinel for non-numeric results
+- [PIC](../datasets/PICdb.md): [PICdb-C005](PICdb-C005.md) Susceptibility results put the S/I/R interpretation in the code and the comparator in a side column
+- [Zigong](../datasets/Zigong.md): [Zigong-M006](Zigong-M006.md) Lab placeholder values and non-numeric results: numeric_value is null, raw text kept
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M002](EHRSHOT-M002.md) Free-text values are removed; only the 100 most frequent categorical strings are kept
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-M004](INSPECT-M004.md) HIV results and provider names are redacted
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-M002](MedAlign-M002.md) Patients aged 90 or older are removed; HIV results and provider identifiers are redacted
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C004](OMOP-C004.md) Censored results are in value_operator, not in the number
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C006](MEDS-DEV-C006.md) Value thresholds compare the float32 numeric_value; rows without a numeric value can never be abnormal
 - *This dataset*: [HiRID-M010](HiRID-M010.md), [HiRID-M004](HiRID-M004.md)
 
 ## Record
 
-Node `finding:HiRID-T004` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/HiRID-T004/`. Source of truth: `data/findings/HiRID.yaml`. JSON: [`api/datasets/HiRID.json`](../api/datasets/HiRID.json).
+Node `finding:HiRID-T004` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/HiRID-T004/`. Source of truth: `data/findings/HiRID.yaml`. JSON: [`api/datasets/HiRID.json`](../api/datasets/HiRID.json).

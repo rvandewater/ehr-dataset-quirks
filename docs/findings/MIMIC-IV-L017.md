@@ -40,7 +40,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 - Related: [MIMIC-IV-L016](MIMIC-IV-L016.md) ([MIMIC-IV](../datasets/MIMIC-IV.md)) MIMIC-IV overlaps MIMIC-III for 2008-2012 and patient identifiers cannot be linked between them
 
-Other datasets with findings under [`leakage:split`](../problems/leakage/split.md) (11):
+Other datasets with findings under [`leakage:split`](../problems/leakage/split.md) (12):
 
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-L001](MIMIC-III-L001.md) Full MIMIC-III and MIMIC-IV contain the same 2008-2012 admissions under different IDs and date shifts, and cannot be linked; [MIMIC-III-L012](MIMIC-III-L012.md) Subject-level splits are safe inside one build, but subject_id values are not comparable across MIMIC-III and MIMIC-IV; [MIMIC-III-L013](MIMIC-III-L013.md) A user reports re-identifying MIMIC-III admissions inside MIMIC-IV from diagnoses and preserved clock times
 - [eICU-CRD](../datasets/eICU.md): [eICU-L002](eICU-L002.md) One patient can be several MEDS subjects, and the random split puts them in different splits; [eICU-I005](eICU-I005.md) uniquePid is produced by a record-linkage algorithm across hospitals, not by a source identifier
@@ -53,8 +53,9 @@ Other datasets with findings under [`leakage:split`](../problems/leakage/split.m
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L007](INSPECT-L007.md) Official splits are per patient and exclude RSPECT/RadFusion overlap; INSPECT-OMOP uses random splits
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-L001](MedAlign-L001.md) MedAlign is a test-only benchmark: no training split, and the README says not to train or fine-tune on it; [MedAlign-L004](MedAlign-L004.md) Same STARR-OMOP source as EHRSHOT and INSPECT and as Stanford-pretrained models; overlap is undocumented
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L008](OMOP-L008.md) Random splits by default; no split in meds_etl output
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-L007](MEDS-DEV-L007.md) Splits are per subject, so they protect against leakage only when a subject is a person; [MEDS-DEV-E003](MEDS-DEV-E003.md) MEDS-Extract's default split is a random 80/10/10 draw of subject IDs with seed 1
 - *This dataset*: [MIMIC-IV-L016](MIMIC-IV-L016.md), [MIMIC-IV-I004](MIMIC-IV-I004.md)
 
 ## Record
 
-Node `finding:MIMIC-IV-L017` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/MIMIC-IV-L017/`. Source of truth: `data/findings/MIMIC-IV.yaml`. JSON: [`api/datasets/MIMIC-IV.json`](../api/datasets/MIMIC-IV.json).
+Node `finding:MIMIC-IV-L017` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MIMIC-IV-L017/`. Source of truth: `data/findings/MIMIC-IV.yaml`. JSON: [`api/datasets/MIMIC-IV.json`](../api/datasets/MIMIC-IV.json).

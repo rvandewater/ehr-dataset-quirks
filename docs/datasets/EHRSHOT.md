@@ -939,6 +939,16 @@ Cite the dataset as its host asks, the ETL that produced your MEDS build, and ME
       archivePrefix={arXiv},
       primaryClass={cs.LG}
     }
+
+    @misc{ehrshot_redivis,
+      doi = {10.57761/0GV9-ND83},
+      url = {https://stanford.redivis.com/datasets/53gc-8rhx41kgt?v=3.2},
+      author = {{Shah Lab}},
+      keywords = {healthcare, medical, ehr, few-shot learning, file},
+      title = {EHRSHOT},
+      publisher = {Redivis},
+      year = {2025}
+    }
     ```
 
 ## Gaps

@@ -1078,9 +1078,9 @@ Used by: supports [MIMIC-III-S003](../findings/MIMIC-III-S003.md) (Lab predicate
 
 *code* · Medical-Event-Data-Standard/MEDS-DEV, dated 2026-12-08 · accessed 2026-12-08 · <https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/icu_transfer/in_hospital/first_24h.yaml>
 
-in_stay window requires no icu_admission in the first 24 h; label: icu_admission before discharge or death. Trigger hospital_admission; input is everything up to 24 h after it, which includes the HOSPITAL_ADMISSION code itself; label is a later icu_admission in the stay.
+in_stay window requires no icu_admission in the first 24 h; label: icu_admission before discharge or death. Trigger hospital_admission; input is everything up to 24 h after it, which includes the HOSPITAL_ADMISSION code itself; label is a later icu_admission in the stay. supported_datasets includes PICdb at ec07466.
 
-Used by: supports [MIMIC-III-S004](../findings/MIMIC-III-S004.md) (In an ICU-only cohort, 'ICU transfer' and hospital-triggered tasks select atypical admissions); supports [NWICU-L003](../findings/NWICU-L003.md) (The admission code embeds admission_location, a hospital department that can be an intensive care unit)
+Used by: supports [MIMIC-III-S004](../findings/MIMIC-III-S004.md) (In an ICU-only cohort, 'ICU transfer' and hospital-triggered tasks select atypical admissions); supports [NWICU-L003](../findings/NWICU-L003.md) (The admission code embeds admission_location, a hospital department that can be an intensive care unit); supports [PICdb-S004](../findings/PICdb-S004.md) (ICU-transfer tasks still list PICdb at ec07466 although an audit showed they are meaningless there)
 
 ### EV-0746 · MEDS-DEV datasets/MIMIC-III-CareVue/predicates.yaml, diagnosis groups { #EV-0746 }
 

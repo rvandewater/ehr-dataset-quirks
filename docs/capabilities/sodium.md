@@ -156,9 +156,25 @@ Evidence: [EV-1303](../evidence/ALOTT.md#EV-1303) ([Medical-Event-Data-Standard/
 
 MEDS-DEV `ALOTT` predicate: `LAB//RESULT//33387//BKR SODIUM OR LAB//RESULT//33387//SODIUM OR LAB//RESULT//10201908//BKR SODIUM OR LAB//RESULT//10201113//BKR SODIUM OR LAB//RESULT//678//BKR SODIUM OR LAB//RESULT//10201908//SODIUM OR LAB//RESULT//892//BKR SODIUM OR LAB//RESULT//10201113//SODIUM OR LAB//RESULT//678//SODIUM OR LAB//RESULT//682//BKR SODIUM OR LAB//RESULT//892//SODIUM OR LAB//RESULT//10201892//BKR SODIUM OR LAB//RESULT//682//SODIUM OR LAB//RESULT//10201892//SODIUM`
 
+### PIC { #PICdb }
+
+<span class="sev sev-medium">caveat</span> · pattern `LAB//5230//mmol/L`
+
+One whole-blood item in mmol/L (LOINC 2947-0); no MEDS-DEV predicate.
+
+Limited by: [PICdb-S002](../findings/PICdb-S002.md) Adult abnormal-lab tasks do not apply to PICdb; paediatric lab codes are documented but no predicates exist
+
+Evidence: [EV-1314](../evidence/PICdb.md#EV-1314) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md))
+
 ### Zigong { #Zigong }
 
-No task-support record; status unknown.
+<span class="sev sev-medium">caveat</span> · pattern `LAB//Electrolyte 2//Sodium (NA)//mmol/L | LAB//Electrolyte 1//Sodium (NA)//mmol/L`
+
+Two serum electrolyte panel codes in mmol/L; blood-gas sodium is left out by MEDS-DEV. Threshold 135 mmol/L.
+
+Limited by: [Zigong-C002](../findings/Zigong-C002.md) Labs and drugs use local names; the same analyte appears under several panel categories; [Zigong-S002](../findings/Zigong-S002.md) Five Zigong task pairs were unlisted for having fewer than 10 positives or negatives in a split
+
+Evidence: [EV-1457](../evidence/Zigong.md#EV-1457) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Zigong/predicates.yaml#L61-L79](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L61-L79))
 
 MEDS-DEV `Zigong` predicate: `LAB//Electrolyte 2//Sodium (NA)//mmol/L OR LAB//Electrolyte 1//Sodium (NA)//mmol/L`
 
@@ -196,9 +212,25 @@ Evidence: [EV-0911](../evidence/MedAlign.md#EV-0911) ([github.com/Medical-Event-
 
 ### Synthetic-SNUH { #Synthetic-SNUH }
 
-No task-support record; status unknown.
+<span class="sev sev-medium">caveat</span> · pattern `LOINC//2951-2`
+
+LOINC//2951-2 (median 140); unit not recorded.
+
+Limited by: [Synthetic-SNUH-M003](../findings/Synthetic-SNUH-M003.md) Measurement units are not recorded
+
+Evidence: [EV-1624](../evidence/Synthetic-SNUH.md#EV-1624) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L39-L46](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L39-L46))
 
 MEDS-DEV `Synthetic-SNUH` predicate: `LOINC//2951-2`
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-medium">caveat</span> · pattern `LAB//RESULT//001L3043//mmol/L`
+
+LAB//RESULT//001L3043//mmol/L.
+
+Limited by: [K-MIMIC-C002](../findings/K-MIMIC-C002.md) Item ids are opaque local codes; labs carry Korean EDI codes and almost nothing matches MIMIC-IV
+
+Evidence: [EV-1644](../evidence/K-MIMIC.md#EV-1644) ([Medical-Event-Data-Standard/MEDS-DEV#372](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/372))
 
 ### OMOP route (generic) { #OMOP }
 
@@ -212,7 +244,7 @@ Evidence: [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6
 
 ## No record
 
-Unknown for: [PIC](../datasets/PICdb.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (4)
 

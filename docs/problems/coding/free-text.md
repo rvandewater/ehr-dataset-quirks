@@ -25,9 +25,9 @@ Look at the number of distinct codes per table and at the longest and rarest cod
 
 | Affected | Checked, not affected | Not assessed |
 |---|---|---|
-| [MIMIC-IV](#MIMIC-IV), [MIMIC-III](#MIMIC-III), [eICU-CRD](#eICU), [AmsterdamUMCdb](#AUMCdb), [HiRID](#HiRID), [SICdb](#SICdb), [NWICU](#NWICU), [MOVER](#MOVER), [MC-MED](#MC-MED), [CDSL](#CDSL), [ALOTT](#ALOTT), [EHRSHOT](#EHRSHOT), [MedAlign](#MedAlign), [OMOP route (generic)](#OMOP) | none | [INSPIRE](../../datasets/INSPIRE.md), [PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [INSPECT](../../datasets/INSPECT.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md) |
+| [MIMIC-IV](#MIMIC-IV), [MIMIC-III](#MIMIC-III), [eICU-CRD](#eICU), [AmsterdamUMCdb](#AUMCdb), [HiRID](#HiRID), [SICdb](#SICdb), [NWICU](#NWICU), [MOVER](#MOVER), [MC-MED](#MC-MED), [CDSL](#CDSL), [ALOTT](#ALOTT), [PIC](#PICdb), [Zigong](#Zigong), [EHRSHOT](#EHRSHOT), [MedAlign](#MedAlign), [OMOP route (generic)](#OMOP) | none | [INSPIRE](../../datasets/INSPIRE.md), [INSPECT](../../datasets/INSPECT.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md) |
 
-## Datasets affected (14)
+## Datasets affected (16)
 
 ### MIMIC-IV { #MIMIC-IV }
 
@@ -187,6 +187,22 @@ Evidence: [EV-1281](../../evidence/ALOTT.md#EV-1281) [ALOTT_MEDS 0.2.0 README](h
 
 Evidence: [EV-1267](../../evidence/ALOTT.md#EV-1267) [ALOTT_MEDS 0.2.0 src/ALOTT_MEDS/event_configs.yaml (MESSY event configuration)](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/src/ALOTT_MEDS/event_configs.yaml#L196-L213); [EV-1252](../../evidence/ALOTT.md#EV-1252) [ALOTT_MEDS 0.2.0 src/ALOTT_MEDS/event_configs.yaml (MESSY event configuration)](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/src/ALOTT_MEDS/event_configs.yaml#L312-L355); [EV-1249](../../evidence/ALOTT.md#EV-1249) [ALOTT_MEDS 0.2.0 README](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/README.md#L343-L361)
 
+### PIC { #PICdb }
+
+**[PICdb-C003](../../findings/PICdb-C003.md)** <span class="sev sev-medium">medium</span> *dataset, verified* · **Bilingual data: codes are built from English translations, Chinese originals kept as metadata.** All terms were recorded in Chinese; English labels are translations (standard-code titles for ICD and LOINC, manual translation otherwise). Drug, exam, symptom and surgery codes are built from the translated English strings (MEDICATION//START//&lt;English drug name>//&lt;unit>, EXAM//&lt;type>//&lt;item>, SYMPTOM//&lt;name>//&lt;+/->, SURGERY//START//&lt;name>), i.e. free text without ATC or RxNorm. The ETL keeps the Chinese terms in *_cn metadata columns.
+
+Evidence: [EV-1309](../../evidence/PICdb.md#EV-1309) [PhysioNet: Paediatric Intensive Care database v1.1.0](https://physionet.org/content/picdb/1.1.0/); [EV-1354](../../evidence/PICdb.md#EV-1354) [PICdb_MEDS README](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md#L153-L155)
+
+### Zigong { #Zigong }
+
+**[Zigong-C002](../../findings/Zigong-C002.md)** <span class="sev sev-medium">medium</span> *dataset, verified* · **Labs and drugs use local names; the same analyte appears under several panel categories.** Lab codes combine the panel category and the item name (308 codes from 149 items; 99 items appear under more than one category, e.g. the same analyte in a blood-gas and a chemistry panel), and drugs are 930 free-form product names. There is no LOINC, ATC or RxNorm mapping in the release or the ETL, so every concept predicate must list several panel-specific codes.
+
+Evidence: [EV-1425](../../evidence/Zigong.md#EV-1425) [Zigong_MEDS #8: Map lab items to LOINC and drug names to ATC](https://github.com/rvandewater/Zigong_MEDS/issues/8); [EV-1426](../../evidence/Zigong.md#EV-1426) [MEDS-DEV datasets/Zigong/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L34-L60)
+
+**[Zigong-C003](../../findings/Zigong-C003.md)** <span class="sev sev-low">low</span> *dataset, verified* · **Text content is partly translated, partly Chinese: nursing notes, GCS labels, tube statuses, SF-36 answers.** Diagnosis descriptions and names were translated from Chinese, while nursing progress notes stay in Chinese. GCS components are charted as '&lt;score>→&lt;Chinese label>' (the ETL extracts the leading score as numeric_value and keeps the text; 'T' and 'S' entries have no score), and line/tube columns mix a length in cm with Chinese status words. SF-36 answers are inconsistently coded (labels from other items' scales, untranslated Chinese, bare numbers), so SF36 codes fragment.
+
+Evidence: [EV-1427](../../evidence/Zigong.md#EV-1427) [Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L435-L437); [EV-1428](../../evidence/Zigong.md#EV-1428) [Zigong_MEDS #5: Normalize inconsistently coded SF-36 follow-up answers](https://github.com/rvandewater/Zigong_MEDS/issues/5); [EV-1381](../../evidence/Zigong.md#EV-1381) [PhysioNet: Critical care database comprising patients with infection at Zigong Fourth People's Hospital v1.1](https://physionet.org/content/icu-infection-zigong-fourth/1.1/)
+
 ### EHRSHOT { #EHRSHOT }
 
 **[EHRSHOT-M002](../../findings/EHRSHOT-M002.md)** <span class="sev sev-medium">medium</span> *dataset, verified* · **Free-text values are removed; only the 100 most frequent categorical strings are kept.** During de-identification all free text is removed and categorical values are kept only for the 100 most frequent strings, which cover about 65% of categorical values; the rest are blanked. A missing text value therefore does not mean the result was absent.
@@ -209,14 +225,14 @@ Evidence: [EV-0919](../../evidence/OMOP.md#EV-0919) [OMOP_MEDS event_configs.yam
 
 None recorded.
 
-## Not assessed (7)
+## Not assessed (5)
 
 No finding and no explicit all-clear is recorded for these datasets. This means unknown, not unaffected.
 
-[INSPIRE](../../datasets/INSPIRE.md), [PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [INSPECT](../../datasets/INSPECT.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md)
+[INSPIRE](../../datasets/INSPIRE.md), [INSPECT](../../datasets/INSPECT.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md)
 
 ## Tasks and capabilities touched
 
-MEDS-DEV tasks or task groups named by these findings: [disease_progression](../../tasks/index.md#disease_progression) (2), [abnormal_lab](../../tasks/index.md#abnormal_lab) (2), [mortality](../../tasks/index.md#mortality) (1), [abnormal_lab/blood_chemistry/elevated_creatinine](../../tasks/index.md#abnormal_lab-blood_chemistry-elevated_creatinine) (1), [new_diagnosis/after_discharge_30d_blackout](../../tasks/index.md#new_diagnosis-after_discharge_30d_blackout) (1), [new_diagnosis](../../tasks/index.md#new_diagnosis) (1), [postoperative_complication](../../tasks/index.md#postoperative_complication) (1).
+MEDS-DEV tasks or task groups named by these findings: [abnormal_lab](../../tasks/index.md#abnormal_lab) (3), [disease_progression](../../tasks/index.md#disease_progression) (2), [mortality](../../tasks/index.md#mortality) (1), [abnormal_lab/blood_chemistry/elevated_creatinine](../../tasks/index.md#abnormal_lab-blood_chemistry-elevated_creatinine) (1), [new_diagnosis/after_discharge_30d_blackout](../../tasks/index.md#new_diagnosis-after_discharge_30d_blackout) (1), [new_diagnosis](../../tasks/index.md#new_diagnosis) (1), [postoperative_complication](../../tasks/index.md#postoperative_complication) (1).
 
-Capabilities limited by these findings: [Procedure codes present](../../capabilities/procedure_codes.md) (4), [Diagnosis codes present](../../capabilities/diagnosis_codes.md) (3), [Code families that leak labels](../../capabilities/label_leak_families.md) (2), [DRG or billing summary codes](../../capabilities/drg.md) (1), [Potassium](../../capabilities/potassium.md) (1), [Bicarbonate](../../capabilities/bicarbonate.md) (1), [Creatinine](../../capabilities/creatinine.md) (1), [Discharge disposition](../../capabilities/discharge_disposition.md) (1), [Mean arterial pressure](../../capabilities/map.md) (1), [Oxygen saturation (SpO2)](../../capabilities/spo2.md) (1), [ICU admission event](../../capabilities/icu_admission.md) (1).
+Capabilities limited by these findings: [Procedure codes present](../../capabilities/procedure_codes.md) (5), [Diagnosis codes present](../../capabilities/diagnosis_codes.md) (3), [Code families that leak labels](../../capabilities/label_leak_families.md) (2), [Potassium](../../capabilities/potassium.md) (2), [Bicarbonate](../../capabilities/bicarbonate.md) (2), [Creatinine](../../capabilities/creatinine.md) (2), [DRG or billing summary codes](../../capabilities/drg.md) (1), [Discharge disposition](../../capabilities/discharge_disposition.md) (1), [Mean arterial pressure](../../capabilities/map.md) (1), [Oxygen saturation (SpO2)](../../capabilities/spo2.md) (1), [Surgery or anaesthesia events](../../capabilities/surgery.md) (1), [Sodium](../../capabilities/sodium.md) (1), [Platelets](../../capabilities/platelets.md) (1), [White blood cell count](../../capabilities/wbc.md) (1), [ICU admission event](../../capabilities/icu_admission.md) (1).

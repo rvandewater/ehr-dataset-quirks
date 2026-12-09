@@ -29,7 +29,7 @@ MIMIC-IV v2.1 (November 2022) removed 15,748 subject_ids (23,093 admissions, 3,7
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`identity:version-change`](../problems/identity/version-change.md) (15):
+Other datasets with findings under [`identity:version-change`](../problems/identity/version-change.md) (20):
 
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-I003](MIMIC-III-I003.md) v1.4 removed all observations more than one year from an admission, harmonized times to EST and added MetaVision text data; [MIMIC-III-I001](MIMIC-III-I001.md) MIMIC-III v1.4 (September 2016) is the final release; no newer version exists on PhysioNet; [MIMIC-III-I002](MIMIC-III-I002.md) The CareVue subset v1.4 (2022) is MIMIC-III restricted to CareVue ICU stays, minus every subject with a hospitalization in MIMIC-IV v2.0
 - [eICU-CRD](../datasets/eICU.md): [eICU-I002](eICU-I002.md) Version 2.0 added ten tables, removed time columns and made medication names nullable; [eICU-I001](eICU-I001.md) Version 2.0 is the only version on PhysioNet; the documentation dates it to May 2018, PhysioNet to April 2019; [eICU-I003](eICU-I003.md) The open demo (v2.0.1) holds about 2,500 unit stays from 20 larger hospitals under ODbL
@@ -42,13 +42,18 @@ Other datasets with findings under [`identity:version-change`](../problems/ident
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-I001](MC-MED-I001.md) Latest release is MC-MED 1.0.1 (PhysioNet, 2025-09-25); it re-generated some de-identified MRNs of 1.0.0
 - [CDSL](../datasets/CDSL.md): [CDSL-I001](CDSL-I001.md) One PhysioNet release (1.0.0, 2024-10-25); earlier 'Covid Data Save Lives' versions were distributed by HM Hospitales
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-I001](ALOTT-I001.md) ALOTT has a single release, 1.0.0 (PhysioNet, 2025-03-19)
+- [PIC](../datasets/PICdb.md): [PICdb-I001](PICdb-I001.md) Latest release is PIC v1.1.0 (2020-11-12); current tables sit under V1.1.0/, root-level files are superseded v1.0.0; [PICdb-I002](PICdb-I002.md) v1.1.0 added SURGERY_INFO, primary/other diagnosis categories and more intra-operative vital signs
+- [Zigong](../datasets/Zigong.md): [Zigong-I002](Zigong-I002.md) Version 1.1 differs from 1.0 by added body-temperature values in dtNursingChart; [Zigong-I001](Zigong-I001.md) The ETL converts the ICU infection database v1.1, not the Zigong heart-failure dataset
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-I001](EHRSHOT-I001.md) Three releases share a name but not their content: FEMR/CSV, MEDS, and full OMOP tables; [EHRSHOT-I002](EHRSHOT-I002.md) Seven Redivis versions (v1.0-v3.2) without public release notes; [EHRSHOT-C008](EHRSHOT-C008.md) Three lab codes used on the MEDS release are absent from the OMOP build; [EHRSHOT-Q002](EHRSHOT-Q002.md) Label counts differ between the paper, the website and the repository
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-Q001](INSPECT-Q001.md) Three patient counts: 19,402 (paper), 19,438 (AIMI page), 19,390 (Redivis); [INSPECT-I001](INSPECT-I001.md) EHR and images are hosted separately, with separate licences and versions
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-I001](MedAlign-I001.md) Four Redivis versions (v1.0-v1.3) without public notes; the instruction file name still says v1_2; [MedAlign-Q001](MedAlign-Q001.md) Counts differ between paper and release: 276 vs 275 EHRs, 37,264 vs 46,252 notes, '3.6M events' vs about 0.5M rows
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-I001](Synthetic-SNUH-I001.md) Synthetic-SNUH v4 (4.0.0, 2026-10-23) is an open synthetic OMOP CDM 5.4 / FHIR dataset on KHDP
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-I001](K-MIMIC-I001.md) KHDP lists Synthetic K-MIMIC at version 2.0.0 (2025-11-25); the ETLs do not say which version they read; [K-MIMIC-I003](K-MIMIC-I003.md) The landing page describes 1,000 ICU stays and 9 tables; the ETLs read 15 workbooks with 1,328 subjects; [K-MIMIC-E003](K-MIMIC-E003.md) The two READMEs disagree on whether source identifiers are integers or UUID strings
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-I001](OMOP-I001.md) 'OMOP' is a schema, not a dataset: content, vocabularies and conventions are set by each source's ETL
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-I001](MEDS-DEV-I001.md) MEDS-DEV at commit ec07466: 252 task files, 19 dataset folders, ACES 0.8.2 and meds 0.4.1 pinned
 - *This dataset*: [MIMIC-IV-I002](MIMIC-IV-I002.md), [MIMIC-IV-I007](MIMIC-IV-I007.md), [MIMIC-IV-I008](MIMIC-IV-I008.md), [MIMIC-IV-I003](MIMIC-IV-I003.md), [MIMIC-IV-I005](MIMIC-IV-I005.md), [MIMIC-IV-I001](MIMIC-IV-I001.md), [MIMIC-IV-I006](MIMIC-IV-I006.md)
 
-Other datasets with findings under [`leakage:split`](../problems/leakage/split.md) (11):
+Other datasets with findings under [`leakage:split`](../problems/leakage/split.md) (12):
 
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-L001](MIMIC-III-L001.md) Full MIMIC-III and MIMIC-IV contain the same 2008-2012 admissions under different IDs and date shifts, and cannot be linked; [MIMIC-III-L012](MIMIC-III-L012.md) Subject-level splits are safe inside one build, but subject_id values are not comparable across MIMIC-III and MIMIC-IV; [MIMIC-III-L013](MIMIC-III-L013.md) A user reports re-identifying MIMIC-III admissions inside MIMIC-IV from diagnoses and preserved clock times
 - [eICU-CRD](../datasets/eICU.md): [eICU-L002](eICU-L002.md) One patient can be several MEDS subjects, and the random split puts them in different splits; [eICU-I005](eICU-I005.md) uniquePid is produced by a record-linkage algorithm across hospitals, not by a source identifier
@@ -61,8 +66,9 @@ Other datasets with findings under [`leakage:split`](../problems/leakage/split.m
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L007](INSPECT-L007.md) Official splits are per patient and exclude RSPECT/RadFusion overlap; INSPECT-OMOP uses random splits
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-L001](MedAlign-L001.md) MedAlign is a test-only benchmark: no training split, and the README says not to train or fine-tune on it; [MedAlign-L004](MedAlign-L004.md) Same STARR-OMOP source as EHRSHOT and INSPECT and as Stanford-pretrained models; overlap is undocumented
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L008](OMOP-L008.md) Random splits by default; no split in meds_etl output
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-L007](MEDS-DEV-L007.md) Splits are per subject, so they protect against leakage only when a subject is a person; [MEDS-DEV-E003](MEDS-DEV-E003.md) MEDS-Extract's default split is a random 80/10/10 draw of subject IDs with seed 1
 - *This dataset*: [MIMIC-IV-L016](MIMIC-IV-L016.md), [MIMIC-IV-L017](MIMIC-IV-L017.md)
 
 ## Record
 
-Node `finding:MIMIC-IV-I004` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/MIMIC-IV-I004/`. Source of truth: `data/findings/MIMIC-IV.yaml`. JSON: [`api/datasets/MIMIC-IV.json`](../api/datasets/MIMIC-IV.json).
+Node `finding:MIMIC-IV-I004` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MIMIC-IV-I004/`. Source of truth: `data/findings/MIMIC-IV.yaml`. JSON: [`api/datasets/MIMIC-IV.json`](../api/datasets/MIMIC-IV.json).

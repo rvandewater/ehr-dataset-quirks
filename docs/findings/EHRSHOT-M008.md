@@ -28,7 +28,7 @@ The release removes duplicate codes that occur sequentially on the same day, and
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`missing:sampling-aggregation`](../problems/missing/sampling-aggregation.md) (11):
+Other datasets with findings under [`missing:sampling-aggregation`](../problems/missing/sampling-aggregation.md) (13):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-M016](MIMIC-IV-M016.md) Charted ICU values are nurse-validated entries, typically hourly, not the monitor's raw signal
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-T005](MIMIC-III-T005.md) Charted values use hourly charttime blocks and are validated later (storetime); the ETL keeps only charttime
@@ -39,9 +39,11 @@ Other datasets with findings under [`missing:sampling-aggregation`](../problems/
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-M004](INSPIRE-M004.md) All measured values are replaced by 5%-interval percentile values and clipped at the 2.5th and 97.5th percentiles; [INSPIRE-M005](INSPIRE-M005.md) Vitals and labs are 5-minute medians; ICU device use is a derived binary with inferred end times
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-T010](MC-MED-T010.md) Monitor vital signs are one-minute means; charted and monitor values of the same measure are separate codes
 - [CDSL](../datasets/CDSL.md): [CDSL-C004](CDSL-C004.md) Medications are ATC5 plus ATC7 codes with Spanish names; a course, not an administration; [CDSL-M008](CDSL-M008.md) ED data are summarised: first and last ED vitals only, and only for the ED visit that led to admission
+- [PIC](../datasets/PICdb.md): [PICdb-T006](PICdb-T006.md) ICU vital signs are intermittent nurse-charted values; frequent monitoring exists only during surgery; [PICdb-T008](PICdb-T008.md) INPUTEVENTS holds one calculated fluid-intake total per morning, with no item identifier
+- [Zigong](../datasets/Zigong.md): [Zigong-T004](Zigong-T004.md) Nursing chart times are coarse: many readings of one vital share a timestamp
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-M005](MedAlign-M005.md) Long records: the median EHR is about 78,000 tokens and over 80% exceed 32k tokens
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-M006](OMOP-M006.md) Duplicate rows are merged
 
 ## Record
 
-Node `finding:EHRSHOT-M008` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/EHRSHOT-M008/`. Source of truth: `data/findings/EHRSHOT.yaml`. JSON: [`api/datasets/EHRSHOT.json`](../api/datasets/EHRSHOT.json).
+Node `finding:EHRSHOT-M008` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/EHRSHOT-M008/`. Source of truth: `data/findings/EHRSHOT.yaml`. JSON: [`api/datasets/EHRSHOT.json`](../api/datasets/EHRSHOT.json).

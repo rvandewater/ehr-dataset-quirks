@@ -28,9 +28,9 @@ Compare the list of tables on the dataset's landing page with the tables the ETL
 
 | Affected | Checked, not affected | Not assessed |
 |---|---|---|
-| [MIMIC-IV](#MIMIC-IV), [MIMIC-III](#MIMIC-III), [eICU-CRD](#eICU), [AmsterdamUMCdb](#AUMCdb), [HiRID](#HiRID), [SICdb](#SICdb), [NWICU](#NWICU), [INSPIRE](#INSPIRE), [MOVER](#MOVER), [MC-MED](#MC-MED), [CDSL](#CDSL), [ALOTT](#ALOTT), [EHRSHOT](#EHRSHOT), [INSPECT](#INSPECT), [MedAlign](#MedAlign), [OMOP route (generic)](#OMOP) | none | [PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md) |
+| [MIMIC-IV](#MIMIC-IV), [MIMIC-III](#MIMIC-III), [eICU-CRD](#eICU), [AmsterdamUMCdb](#AUMCdb), [HiRID](#HiRID), [SICdb](#SICdb), [NWICU](#NWICU), [INSPIRE](#INSPIRE), [MOVER](#MOVER), [MC-MED](#MC-MED), [CDSL](#CDSL), [ALOTT](#ALOTT), [PIC](#PICdb), [Zigong](#Zigong), [EHRSHOT](#EHRSHOT), [INSPECT](#INSPECT), [MedAlign](#MedAlign), [Synthetic-SNUH](#Synthetic-SNUH), [OMOP route (generic)](#OMOP) | none | [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md) |
 
-## Datasets affected (16)
+## Datasets affected (19)
 
 ### MIMIC-IV { #MIMIC-IV }
 
@@ -148,6 +148,22 @@ Evidence: [EV-1242](../../evidence/ALOTT.md#EV-1242) [PhysioNet: ALarms, Outcome
 
 Evidence: [EV-1242](../../evidence/ALOTT.md#EV-1242) [PhysioNet: ALarms, Outcomes Telemetry with Timing (ALOTT): a Bedside-EMR Database v1.0.0](https://physionet.org/content/alott/1.0.0/); [EV-1249](../../evidence/ALOTT.md#EV-1249) [ALOTT_MEDS 0.2.0 README](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/README.md#L343-L361); [EV-1274](../../evidence/ALOTT.md#EV-1274) [ALOTT_MEDS 0.2.0 src/ALOTT_MEDS/event_configs.yaml (MESSY event configuration)](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/src/ALOTT_MEDS/event_configs.yaml#L335-L355)
 
+### PIC { #PICdb }
+
+**[PICdb-T006](../../findings/PICdb-T006.md)** <span class="sev sev-high">high</span> *dataset, verified* · **ICU vital signs are intermittent nurse-charted values; frequent monitoring exists only during surgery.** CHARTEVENTS contains no bedside-monitor data: vital signs are those documented and validated by nurses (the paper describes them as daily nurse-recorded), while the anaesthesia system gives one value every 5 minutes only in the operating room (SURGERY_VITAL_SIGNS). Hourly decompensation or early-warning tasks have very sparse ICU inputs, and intra-operative values are a different regime from ICU values.
+
+Evidence: [EV-1338](../../evidence/PICdb.md#EV-1338) [PIC official documentation source (Healthink/PIC pic-doc): CHARTEVENTS page](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/chartevents.vue); [EV-1312](../../evidence/PICdb.md#EV-1312) [Zeng et al. 2020, PIC, a paediatric-specific intensive care database, Scientific Data 7:14](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/); [EV-1309](../../evidence/PICdb.md#EV-1309) [PhysioNet: Paediatric Intensive Care database v1.1.0](https://physionet.org/content/picdb/1.1.0/)
+
+**[PICdb-M004](../../findings/PICdb-M004.md)** <span class="sev sev-medium">medium</span> *dataset, inferred* · **No clinical notes, report contents, waveforms, procedure codes, DRG or transfer history.** Free-text documents are in Chinese and were not released; only NLP-extracted symptoms are. OR_EXAM_REPORTS records that an examination took place (type, item, body part) without the report. There are no bedside waveforms, no coded procedures (SURGERY_INFO has free-text surgery names and anaesthesia methods), no DRG or billing table and no ward transfer table.
+
+Evidence: [EV-1309](../../evidence/PICdb.md#EV-1309) [PhysioNet: Paediatric Intensive Care database v1.1.0](https://physionet.org/content/picdb/1.1.0/); [EV-1345](../../evidence/PICdb.md#EV-1345) [PIC official documentation source (Healthink/PIC pic-doc): OR_EXAM_REPORTS page](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/or_exam_report.vue); [EV-1312](../../evidence/PICdb.md#EV-1312) [Zeng et al. 2020, PIC, a paediatric-specific intensive care database, Scientific Data 7:14](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)
+
+### Zigong { #Zigong }
+
+**[Zigong-M003](../../findings/Zigong-M003.md)** <span class="sev sev-medium">medium</span> *dataset, inferred* · **Seven tables only: no procedures, microbiology, waveforms or administration records.** The release consists of dtBaseline, dtDrugs, dtICD, dtLab, dtTransfer, dtNursingChart and dtOutCome (plus a column dictionary). There is no procedure or surgery table, no microbiology table, no DRG or billing data and no waveforms; the authors state that ventilator parameters are not recorded at high granularity. For an infection cohort the absence of culture results is a notable limit.
+
+Evidence: [EV-1381](../../evidence/Zigong.md#EV-1381) [PhysioNet: Critical care database comprising patients with infection at Zigong Fourth People's Hospital v1.1](https://physionet.org/content/icu-infection-zigong-fourth/1.1/); [EV-1384](../../evidence/Zigong.md#EV-1384) [Xu et al. 2022, Critical Care Database Comprising Patients With Infection, Front Public Health 10:852410](https://pmc.ncbi.nlm.nih.gov/articles/PMC8968758/)
+
 ### EHRSHOT { #EHRSHOT }
 
 **[EHRSHOT-M001](../../findings/EHRSHOT-M001.md)** <span class="sev sev-medium">medium</span> *dataset, verified* · **No clinical text and no images; the 14 chest X-ray labels cannot be recomputed.** The release contains no note text or images. The chest X-ray findings task uses labels produced by running the CheXpert labeler on radiology reports that are not released; only the label files are available. The OMOP release has a note table (2,099,909 rows) without usable text.
@@ -170,6 +186,12 @@ Evidence: [EV-0886](../../evidence/INSPECT.md#EV-0886) [INSPECT EHR on Redivis (
 
 Evidence: [EV-0906](../../evidence/MedAlign.md#EV-0906) [som-shahlab/medalign README.md](https://github.com/som-shahlab/medalign/blob/4a88e4744ea31b1fdea8b191fdc9e4dc05cf624e/README.md); [EV-0909](../../evidence/MedAlign.md#EV-0909) [OMOP_MEDS docs: notes (v0.7.0)](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/notes.md); [EV-0880](../../evidence/INSPECT.md#EV-0880) [meds_etl src/meds_etl/omop.py](https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py)
 
+### Synthetic-SNUH { #Synthetic-SNUH }
+
+**[Synthetic-SNUH-M001](../../findings/Synthetic-SNUH-M001.md)** <span class="sev sev-high">high</span> *dataset, verified* · **No vital signs, notes, allergies, immunisations, imaging or pathology; several OMOP tables are empty.** The usage notes list what is absent: clinical notes, vital signs, allergies, immunisations, imaging and pathology. The tables care_site, device_exposure, location, note, provider and specimen have 0 rows. Blood pressure (MAP) and SpO2 predicates cannot be defined.
+
+Evidence: [EV-1585](../../evidence/Synthetic-SNUH.md#EV-1585) [KHDP: Synthetic-SNUH v4: synthetic OMOP CDM and KR Core FHIR records for 10,000 virtual patients (version 4.0.0)](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0); [EV-1596](../../evidence/Synthetic-SNUH.md#EV-1596) [MEDS-DEV datasets/Synthetic-SNUH/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L24-L25)
+
 ### OMOP route (generic) { #OMOP }
 
 **[OMOP-M002](../../findings/OMOP-M002.md)** <span class="sev sev-medium">medium</span> *etl, verified* · **Note text is not emitted by OMOP_MEDS; meds_etl writes it as text_value.** OMOP_MEDS emits a note event with its class, title and note_id but not note_text; the optional nlp_features setting is broken in 0.7.0 (open issue). meds_etl writes note_text as the event's text value.
@@ -180,14 +202,14 @@ Evidence: [EV-0909](../../evidence/MedAlign.md#EV-0909) [OMOP_MEDS docs: notes (
 
 None recorded.
 
-## Not assessed (5)
+## Not assessed (2)
 
 No finding and no explicit all-clear is recorded for these datasets. This means unknown, not unaffected.
 
-[PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md)
+[Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md)
 
 ## Tasks and capabilities touched
 
-MEDS-DEV tasks or task groups named by these findings: [mortality/in_hospital](../../tasks/index.md#mortality-in_hospital) (1), [icu_transfer](../../tasks/index.md#icu_transfer) (1), [length_of_stay/hospital](../../tasks/index.md#length_of_stay-hospital) (1), [abnormal_lab/vital/hypotension](../../tasks/index.md#abnormal_lab-vital-hypotension) (1), [readmission/hospital](../../tasks/index.md#readmission-hospital) (1), [mortality](../../tasks/index.md#mortality) (1), [new_diagnosis](../../tasks/index.md#new_diagnosis) (1), [disease_progression](../../tasks/index.md#disease_progression) (1), [postoperative_complication](../../tasks/index.md#postoperative_complication) (1), [new_diagnosis/after_admission/pulmonary_embolism_90d](../../tasks/new_diagnosis/after_admission/pulmonary_embolism_90d.md) (1).
+MEDS-DEV tasks or task groups named by these findings: [mortality/in_hospital](../../tasks/index.md#mortality-in_hospital) (1), [icu_transfer](../../tasks/index.md#icu_transfer) (1), [length_of_stay/hospital](../../tasks/index.md#length_of_stay-hospital) (1), [abnormal_lab/vital/hypotension](../../tasks/index.md#abnormal_lab-vital-hypotension) (1), [readmission/hospital](../../tasks/index.md#readmission-hospital) (1), [mortality](../../tasks/index.md#mortality) (1), [new_diagnosis](../../tasks/index.md#new_diagnosis) (1), [disease_progression](../../tasks/index.md#disease_progression) (1), [postoperative_complication](../../tasks/index.md#postoperative_complication) (1), [mortality/decompensation/icu_hourly_24h](../../tasks/mortality/decompensation/icu_hourly_24h.md) (1), [length_of_stay/icu/discharge_in_2h_to_24h_hourly](../../tasks/length_of_stay/icu/discharge_in_2h_to_24h_hourly.md) (1), [new_diagnosis/after_admission/pulmonary_embolism_90d](../../tasks/new_diagnosis/after_admission/pulmonary_embolism_90d.md) (1), [abnormal_lab/vital/hypotension/first_24h](../../tasks/abnormal_lab/vital/hypotension/first_24h.md) (1).
 
-Capabilities limited by these findings: [Procedure codes present](../../capabilities/procedure_codes.md) (4), [Surgery or anaesthesia events](../../capabilities/surgery.md) (4), [DRG or billing summary codes](../../capabilities/drg.md) (3), [History before the index stay](../../capabilities/longitudinal_history.md) (2), [Mean arterial pressure](../../capabilities/map.md) (2), [Oxygen saturation (SpO2)](../../capabilities/spo2.md) (2), [ICU admission event](../../capabilities/icu_admission.md) (1), [Emergency department visit events](../../capabilities/ed_visit.md) (1), [Cohort size and prevalence caveats](../../capabilities/cohort_size_caveats.md) (1), [Diagnosis codes present](../../capabilities/diagnosis_codes.md) (1), [Diagnosis codes carry a meaningful time](../../capabilities/diagnosis_codes_timestamped.md) (1), [Code families that leak labels](../../capabilities/label_leak_families.md) (1).
+Capabilities limited by these findings: [Procedure codes present](../../capabilities/procedure_codes.md) (6), [Surgery or anaesthesia events](../../capabilities/surgery.md) (5), [DRG or billing summary codes](../../capabilities/drg.md) (5), [Oxygen saturation (SpO2)](../../capabilities/spo2.md) (4), [Mean arterial pressure](../../capabilities/map.md) (3), [History before the index stay](../../capabilities/longitudinal_history.md) (2), [Emergency department visit events](../../capabilities/ed_visit.md) (2), [ICU admission event](../../capabilities/icu_admission.md) (1), [Cohort size and prevalence caveats](../../capabilities/cohort_size_caveats.md) (1), [Diagnosis codes present](../../capabilities/diagnosis_codes.md) (1), [Diagnosis codes carry a meaningful time](../../capabilities/diagnosis_codes_timestamped.md) (1), [Real time of day](../../capabilities/time_of_day_resolution.md) (1), [Code families that leak labels](../../capabilities/label_leak_families.md) (1).

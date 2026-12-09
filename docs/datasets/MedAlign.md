@@ -43,7 +43,7 @@ tags:
     | **Latest version** | v1.3 (2025-03-30) |
     | **Host** | Redivis (Stanford Shah Lab) |
     | **Access** | MedAlign Data Set License 1.0, CITI training, DUA; 7-10 business days; no non-HIPAA-compliant APIs |
-    | **MEDS ETL** | no dedicated ETL; OMOP route (meds_etl_omop / OMOP_MEDS) — MEDS route to be confirmed in research |
+    | **MEDS ETL** | no dedicated ETL; OMOP route (meds_etl_omop / OMOP_MEDS) |
     | **MEDS-DEV entry** | none |
     | **Findings** | 20 (3 high, 8 medium, 6 low, 3 info) |
     | **Machine-readable** | [`api/datasets/MedAlign.json`](../api/datasets/MedAlign.json) |
@@ -409,7 +409,17 @@ Cite the dataset as its host asks, the ETL that produced your MEDS build, and ME
 ??? quote "BibTeX"
 
     ```bibtex
+    @article{fleming2024medalign, title={MedAlign: A Clinician-Generated Dataset for Instruction Following with Electronic Medical Records}, volume={38}, ISSN={2159-5399}, url={http://dx.doi.org/10.1609/AAAI.V38I20.30205}, DOI={10.1609/aaai.v38i20.30205}, number={20}, journal={Proceedings of the AAAI Conference on Artificial Intelligence}, publisher={Association for the Advancement of Artificial Intelligence (AAAI)}, author={Fleming, Scott L. and Lozano, Alejandro and Haberkorn, William J. and Jindal, Jenelle A. and Reis, Eduardo and Thapa, Rahul and Blankemeier, Louis and Genkins, Julian Z. and Steinberg, Ethan and Nayak, Ashwin and Patel, Birju and Chiang, Chia-Chun and Callahan, Alison and Huo, Zepeng and Gatidis, Sergios and Adams, Scott and Fayanju, Oluseyi and Shah, Shreya J. and Savage, Thomas and Goh, Ethan and Chaudhari, Akshay S. and Aghaeepour, Nima and Sharp, Christopher and Pfeffer, Michael A. and Liang, Percy and Chen, Jonathan H. and Morse, Keith E. and Brunskill, Emma P. and Fries, Jason A. and Shah, Nigam H.}, year={2024}, month=Mar, pages={22021–22030} }
 
+    @misc{medalign_redivis,
+      doi = {10.57761/5B7C-PM72},
+      url = {https://stanford.redivis.com/datasets/48nr-frxd97exb?v=1.3},
+      author = {{Shah Lab}},
+      keywords = {healthcare, medical, large language models, ehr, instruction following, file},
+      title = {MedAlign},
+      publisher = {Redivis},
+      year = {2025}
+    }
     ```
 
 ## Gaps

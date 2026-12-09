@@ -1217,6 +1217,8 @@ Cite the dataset as its host asks, the ETL that produced your MEDS build, and ME
       url = {https://doi.org/10.13026/kpb9-mt58}
     }
 
+    @article{johnson2023mimiciv, title={MIMIC-IV, a freely accessible electronic health record dataset}, volume={10}, ISSN={2052-4463}, url={http://dx.doi.org/10.1038/s41597-022-01899-x}, DOI={10.1038/s41597-022-01899-x}, number={1}, journal={Scientific Data}, publisher={Springer Science and Business Media LLC}, author={Johnson, Alistair E. W. and Bulgarelli, Lucas and Shen, Lu and Gayles, Alvin and Shammout, Ayad and Horng, Steven and Pollard, Tom J. and Hao, Sicheng and Moody, Benjamin and Gow, Brian and Lehman, Li-wei H. and Celi, Leo A. and Mark, Roger G.}, year={2023}, month=Jan }
+
     @article{pollard_physionet_2026,
       author = {Pollard, Tom and Moody, Benjamin E. and Lehman, Li-wei and Gow, Brian and Fernandes, Chrystinne and Xie, Chen and Johnson, Alistair and Mark, Roger G. and Heldt, Thomas},
       title = {PhysioNet as a global platform for biomedical research},
@@ -1227,6 +1229,35 @@ Cite the dataset as its host asks, the ETL that produced your MEDS build, and ME
       number = {8},
       pages = {792--795},
       doi = {10.1038/s44360-026-00096-z}
+    }
+
+    @misc{johnson2023mimicivdemo,
+      doi = {10.13026/DP1F-EX47},
+      url = {https://physionet.org/content/mimic-iv-demo/2.2/},
+      author = {Johnson, Alistair and Bulgarelli, Lucas and Pollard, Tom and Horng, Steven and Celi, Leo Anthony and Mark, Roger},
+      title = {MIMIC-IV Clinical Database Demo},
+      publisher = {PhysioNet},
+      year = {2023}
+    }
+
+    @misc{vandewater2025mimicivdemomeds,
+      doi = {10.13026/T2Y8-EA41},
+      url = {https://physionet.org/content/mimic-iv-demo-meds/0.0.1/},
+      author = {van de Water, Robin Philippus and Steinberg, Ethan and Wornow, Michael and Rockenschaub, Patrick and McDermott, Matthew},
+      title = {MIMIC-IV demo data in the Medical Event Data Standard (MEDS)},
+      publisher = {PhysioNet},
+      year = {2025}
+    }
+
+    @misc{mimic_iv_meds_etl,
+      doi = {10.5281/ZENODO.17535580},
+      url = {https://zenodo.org/doi/10.5281/zenodo.17535580},
+      author = {McDermott, Matthew and Xu, Justin},
+      keywords = {medical-data, healthcare, ETL, MEDS, MIMIC-IV, electronic-health-records},
+      title = {MIMIC-IV MEDS: An ETL pipeline to extract MIMIC-IV data into the MEDS format},
+      publisher = {Zenodo},
+      year = {2025},
+      copyright = {MIT License}
     }
     ```
 

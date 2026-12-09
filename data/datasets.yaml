@@ -184,8 +184,8 @@ datasets:
   name: MedAlign (Stanford; OMOP-format EHRs of 275 patients)
   group: longitudinal
   host: Redivis (Stanford)
-  latest_version: to-be-verified
-  etl_repo: no dedicated ETL; OMOP route (meds_etl_omop / OMOP_MEDS) — MEDS route to be confirmed in research
+  latest_version: 'v1.3'
+  etl_repo: no dedicated ETL; OMOP route (meds_etl_omop / OMOP_MEDS)
   etl_latest_release: null
   meds_dev_entries: []
 - id: Synthetic-SNUH
@@ -203,7 +203,7 @@ datasets:
   name: Synthetic K-MIMIC (SYN-ICU)
   group: synthetic
   host: KHDP (Korean Health Data Platform)
-  latest_version: to-be-verified
+  latest_version: '2.0.0'
   etl_repo: rvandewater/K_MIMIC_MEDS (no release yet); ji-ch01/K-MIMIC-MEDS (earlier ETL)
   etl_latest_release: null
   meds_dev_entries: []

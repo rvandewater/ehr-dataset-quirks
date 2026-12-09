@@ -32,7 +32,7 @@ A maintainer posted the admissions per calendar year of the original database: 7
 - Related: [AUMCdb-T002](AUMCdb-T002.md) ([AmsterdamUMCdb](../datasets/AUMCdb.md)) The ETL invents timestamps: every patient's first admission is placed at 1 January 2003 or 2010, 00:00
 - Related: [AUMCdb-T008](AUMCdb-T008.md) ([AmsterdamUMCdb](../datasets/AUMCdb.md)) Device data are hourly, nurse-validated values for earlier patients and unvalidated 1-minute values for later ones
 
-Other datasets with findings under [`time:date-shifted`](../problems/time/date-shifted.md) (13):
+Other datasets with findings under [`time:date-shifted`](../problems/time/date-shifted.md) (15):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-M013](MIMIC-IV-M013.md) The ETL does not emit anchor_year_group, so the real time period cannot be recovered from the MEDS data; [MIMIC-IV-T001](MIMIC-IV-T001.md) Dates are shifted per patient into 2100-2200; intervals are kept, calendar time and cross-patient alignment are lost; [MIMIC-IV-T002](MIMIC-IV-T002.md) anchor_year_group is a 3-year window tied to the patient's first encounter, not to each stay
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-T001](MIMIC-III-T001.md) Dates are shifted per patient into 2100-2200; time of day, weekday and season are kept, the year and inter-patient order are lost; [MIMIC-III-T002](MIMIC-III-T002.md) The admission year is not available; the charting system is the only public proxy for calendar period
@@ -44,20 +44,23 @@ Other datasets with findings under [`time:date-shifted`](../problems/time/date-s
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-L008](MC-MED-L008.md) Chronological split provided by the authors drops 13,007 visits; the ETL ignores both provided splits; [MC-MED-T001](MC-MED-T001.md) All dates are shifted per patient into 2150-2350; only the quarter of the first visit is preserved
 - [CDSL](../datasets/CDSL.md): [CDSL-T001](CDSL-T001.md) Dates are shifted per patient_id into the far future; time of day and weekday are kept
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-T001](ALOTT-T001.md) Dates are shifted by a random -180..+180 days per patient; the time of day is kept
+- [PIC](../datasets/PICdb.md): [PICdb-T001](PICdb-T001.md) Dates are shifted 50 to 100 years into the future per patient; time of day, weekday and season are kept
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-L002](EHRSHOT-L002.md) Every patient's dates are shifted by one random offset into 2100-2200; real calendar time is not recoverable
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L006](INSPECT-L006.md) Dates are shifted per patient (2100-2200 style); image, report and EHR are linked only through mapping files
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-L005](MedAlign-L005.md) Dates are jittered per patient; intervals are preserved
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-T002](K-MIMIC-T002.md) Dates are shifted into the far future; pandas nanosecond timestamps overflow
 - *This dataset*: [AUMCdb-T002](AUMCdb-T002.md)
 
-Other datasets with findings under [`quality:source-system-change`](../problems/quality/source-system-change.md) (5):
+Other datasets with findings under [`quality:source-system-change`](../problems/quality/source-system-change.md) (6):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-I002](MIMIC-IV-I002.md) v3.0 (July 2024) added 2020-2022 stays and grew the cohort from 299,712 to 364,627 patients; [MIMIC-IV-M009](MIMIC-IV-M009.md) eMAR (medication administration) exists only after the system's roll-out; sources disagree on when that was; [MIMIC-IV-M010](MIMIC-IV-M010.md) Reported: most 2020-2022 ICU stays have no inputevents, ingredientevents or procedureevents rows
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-M004](MIMIC-III-M004.md) CareVue and MetaVision use disjoint item ids for the same concept, and CareVue has extra free-text duplicates; [MIMIC-III-E002](MIMIC-III-E002.md) The full-MIMIC-III and CareVue builds use identical event definitions; only the source bucket and dataset name differ; [MIMIC-III-M005](MIMIC-III-M005.md) CareVue inputs have a single charttime, asynchronous amounts and rates, and many rows with neither; [MIMIC-III-T002](MIMIC-III-T002.md) The admission year is not available; the charting system is the only public proxy for calendar period; and 3 more
 - [eICU-CRD](../datasets/eICU.md): [eICU-M001](eICU-M001.md) What is recorded depends on each hospital's interfaces: absence of data is not absence of care
 - [HiRID](../datasets/HiRID.md): [HiRID-T002](HiRID-T002.md) Units were rewritten to the latest unit in use so that the admission period cannot be inferred
 - [MOVER](../datasets/MOVER.md): [MOVER-I003](MOVER-I003.md) MOVER is two unlinked datasets: EPIC (2017-2022) and SIS (2015-2017); the MEDS ETL and MEDS-DEV cover EPIC only
+- [PIC](../datasets/PICdb.md): [PICdb-M001](PICdb-M001.md) Table coverage varies widely by admission: outputs 11.7%, symptoms 6.7%, inputs 41.1%, prescriptions 51.5%; [PICdb-M002](PICdb-M002.md) Nursing and EMR system vendors changed during the collection period
 - *This dataset*: [AUMCdb-T008](AUMCdb-T008.md), [AUMCdb-T009](AUMCdb-T009.md), [AUMCdb-C003](AUMCdb-C003.md)
 
 ## Record
 
-Node `finding:AUMCdb-T010` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/AUMCdb-T010/`. Source of truth: `data/findings/AUMCdb.yaml`. JSON: [`api/datasets/AUMCdb.json`](../api/datasets/AUMCdb.json).
+Node `finding:AUMCdb-T010` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/AUMCdb-T010/`. Source of truth: `data/findings/AUMCdb.yaml`. JSON: [`api/datasets/AUMCdb.json`](../api/datasets/AUMCdb.json).

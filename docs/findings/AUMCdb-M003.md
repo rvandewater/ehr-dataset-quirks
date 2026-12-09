@@ -38,7 +38,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 - Related: [AUMCdb-E009](AUMCdb-E009.md) ([AmsterdamUMCdb](../datasets/AUMCdb.md)) Procedure and task orders are stamped at registeredat, the only time the table has
 
-Other datasets with findings under [`missing:modality`](../problems/missing/modality.md) (15):
+Other datasets with findings under [`missing:modality`](../problems/missing/modality.md) (18):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-M001](MIMIC-IV-M001.md) Bedside vital signs and other charted data exist only for ICU stays; ward patients have labs and medications but no vitals; [MIMIC-IV-M004](MIMIC-IV-M004.md) MIMIC-IV-ED is a separate project covering 2011-2019 only, and the released ETL does not map it; [MIMIC-IV-M005](MIMIC-IV-M005.md) Clinical notes are a separate project (MIMIC-IV-Note 2.2) and are not in the MEDS output; [MIMIC-IV-M006](MIMIC-IV-M006.md) Microbiology is in the source but the ETL does not extract it
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-I004](MIMIC-III-I004.md) The open demo is 100 patients who all eventually die, without notes; it is unsuitable for estimating outcome rates; [MIMIC-III-M002](MIMIC-III-M002.md) The ETL does not read notes, microbiology, charted dates, callout, caregivers or the CPT dictionary; [MIMIC-III-M015](MIMIC-III-M015.md) Clinical notes exist in MIMIC-III but not in the demo or the MEDS build; note times are often date-only
@@ -51,12 +51,15 @@ Other datasets with findings under [`missing:modality`](../problems/missing/moda
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-M004](MC-MED-M004.md) No consciousness score (GCS/AVPU), no clinical notes except radiology impressions, no procedures or DRG; [MC-MED-M001](MC-MED-M001.md) Waveforms (lead II ECG, PPG, respiration) are in the release but not in the MEDS build
 - [CDSL](../datasets/CDSL.md): [CDSL-C006](CDSL-C006.md) Imaging metadata: one IMAGING event per image file, so a CT study yields hundreds of identical events
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-M001](ALOTT-M001.md) Telemetry (alarms, 2-second measurements, waveforms) is the bulk of ALOTT and is not in the MEDS build; [ALOTT-M006](ALOTT-M006.md) No coded procedures, DRG, notes or microbiology table; orders are the only procedure signal
+- [PIC](../datasets/PICdb.md): [PICdb-T006](PICdb-T006.md) ICU vital signs are intermittent nurse-charted values; frequent monitoring exists only during surgery; [PICdb-M004](PICdb-M004.md) No clinical notes, report contents, waveforms, procedure codes, DRG or transfer history
+- [Zigong](../datasets/Zigong.md): [Zigong-M003](Zigong-M003.md) Seven tables only: no procedures, microbiology, waveforms or administration records
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M001](EHRSHOT-M001.md) No clinical text and no images; the 14 chest X-ray labels cannot be recomputed
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L003](INSPECT-L003.md) PE labels come from an NLP model on report impressions; the paper shifts PE prediction 24 h before the CT to avoid feature leakage; [INSPECT-M001](INSPECT-M001.md) The note table has 9.7 million rows and no text; only report impressions are released, with the images
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-M004](MedAlign-M004.md) Unlike EHRSHOT and INSPECT, MedAlign includes note text
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-M001](Synthetic-SNUH-M001.md) No vital signs, notes, allergies, immunisations, imaging or pathology; several OMOP tables are empty
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-M002](OMOP-M002.md) Note text is not emitted by OMOP_MEDS; meds_etl writes it as text_value
 - *This dataset*: [AUMCdb-M004](AUMCdb-M004.md), [AUMCdb-M005](AUMCdb-M005.md)
 
 ## Record
 
-Node `finding:AUMCdb-M003` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/AUMCdb-M003/`. Source of truth: `data/findings/AUMCdb.yaml`. JSON: [`api/datasets/AUMCdb.json`](../api/datasets/AUMCdb.json).
+Node `finding:AUMCdb-M003` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/AUMCdb-M003/`. Source of truth: `data/findings/AUMCdb.yaml`. JSON: [`api/datasets/AUMCdb.json`](../api/datasets/AUMCdb.json).

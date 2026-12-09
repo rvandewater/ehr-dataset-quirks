@@ -32,7 +32,7 @@ With polars' default in-memory engine the subject-sharding stage is killed on a 
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`etl:known-bug`](../problems/etl/known-bug.md) (10):
+Other datasets with findings under [`etl:known-bug`](../problems/etl/known-bug.md) (14):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L010](MIMIC-IV-L010.md) Out-of-hospital deaths have a date only; the ETL places them at midnight, before any other event of that day; [MIMIC-IV-E003](MIMIC-IV-E003.md) Seven early ETL releases install a broken pipeline unless their replacement release is used; [MIMIC-IV-E004](MIMIC-IV-E004.md) Demo builds are labelled with dataset_name MIMIC-IV; only dataset_version tells demo from full data; [MIMIC-IV-E005](MIMIC-IV-E005.md) 173 lab codes have no description because 56 lab itemids are missing from the mimic-code LOINC map
 - [eICU-CRD](../datasets/eICU.md): [eICU-E004](eICU-E004.md) ETL releases before 0.1.0 produced empty vital events, multiple births and wrong birth dates; [eICU-L007](eICU-L007.md) CAREPLAN_EOL is stamped at the end-of-life discussion time, usually long before it was saved; [eICU-M021](eICU-M021.md) Most events carry no icustay_id, so labs, vitals and medications cannot be tied to a unit stay
@@ -41,11 +41,15 @@ Other datasets with findings under [`etl:known-bug`](../problems/etl/known-bug.m
 - [NWICU](../datasets/NWICU.md): [NWICU-E003](NWICU-E003.md) A subject could receive two MEDS_DEATH events in a configuration the ETL cannot guard (none in release 0.1.0)
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-T004](INSPIRE-T004.md) Operation attributes sit at 00:00 of the operation day, a median of 11.4 hours before the patient enters the OR; [INSPIRE-C005](INSPIRE-C005.md) Seven ward-vital codes carry a value-scale string as their unit (0/1, 1/2/3/4, ...); [INSPIRE-E002](INSPIRE-E002.md) In ETL releases up to 1.2.0, a death registered on the day it happened is stamped at 00:00, before the actual death
 - [CDSL](../datasets/CDSL.md): [CDSL-L004](CDSL-L004.md) In the pinned ETL 0.2.0, MECHANICAL_VENTILATION and INPATIENT_DIAGNOSIS sit at hospital admission and reveal the stay's course
+- [PIC](../datasets/PICdb.md): [PICdb-L006](PICdb-L006.md) Most ICU admissions are stamped before their hospital admission, which breaks ICU-transfer task logic; [PICdb-M007](PICdb-M007.md) Microbiology rows often lack an antibiotic id; some specimen ids are composites missing from D_ITEMS
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-L004](EHRSHOT-L004.md) Billing rows without a visit that copy a visit-linked billing row keep their original date under OMOP_MEDS 0.7.0
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-C003](INSPECT-C003.md) OMOP_MEDS before 0.7.0 dropped categorical results and built some codes from concept IDs on INSPECT; [INSPECT-E001](INSPECT-E001.md) Visit-less billing copies stay on their date under OMOP_MEDS 0.7.0: 190,929 rows in INSPECT v1.2
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-E001](Synthetic-SNUH-E001.md) Date-only OMOP exports lost every event before OMOP_MEDS PR #43; MEDS-DEV requires 0.7.0
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E001](K-MIMIC-E001.md) The ji-ch01 conversion stamps diagnoses at admission time, leaking discharge diagnoses
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C002](OMOP-C002.md) Before 0.7.0 drug, era, device and specimen codes ended in a concept_id and could collide with real codes; [OMOP-L002](OMOP-L002.md) The billing guard cannot move rows without a visit_occurrence_id; [OMOP-L006](OMOP-L006.md) Era tables are derived over whole eras; start events carried end-of-era counts before 0.7.0; [OMOP-M002](OMOP-M002.md) Note text is not emitted by OMOP_MEDS; meds_etl writes it as text_value; and 5 more
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C002](MEDS-DEV-C002.md) Range-only predicates (code: null) do not work: the 2025 abnormal-lab tasks gave all-negative labels; [MEDS-DEV-M005](MEDS-DEV-M005.md) Stays with no closing event are dropped from event-bound tasks, and before ACES 0.8.1 they produced null rows; [MEDS-DEV-S013](MEDS-DEV-S013.md) The same task file can give different cohorts under different ACES versions, and a file cannot state its version; [MEDS-DEV-T006](MEDS-DEV-T006.md) ACES 0.8.0 and 0.8.1 dropped MEDS_BIRTH rows, so age filters kept children; fixed in 0.8.2; and 3 more
 - *This dataset*: [HiRID-C005](HiRID-C005.md), [HiRID-C009](HiRID-C009.md), [HiRID-E005](HiRID-E005.md)
 
 ## Record
 
-Node `finding:HiRID-E007` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/HiRID-E007/`. Source of truth: `data/findings/HiRID.yaml`. JSON: [`api/datasets/HiRID.json`](../api/datasets/HiRID.json).
+Node `finding:HiRID-E007` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/HiRID-E007/`. Source of truth: `data/findings/HiRID.yaml`. JSON: [`api/datasets/HiRID.json`](../api/datasets/HiRID.json).

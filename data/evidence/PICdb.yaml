@@ -1,0 +1,759 @@
+# Evidence records (sources that were opened). Schema: schema/evidence.schema.json. IDs are stable and global.
+dataset: PICdb
+evidence:
+- id: EV-1309
+  type: landing-page
+  url: https://physionet.org/content/picdb/1.1.0/
+  title: 'PhysioNet: Paediatric Intensive Care database v1.1.0'
+  source: physionet.org
+  source_date: '2020-11-12'
+  accessed: '2026-12-09'
+  summary: >-
+    Published Nov. 12, 2020, Version 1.1.0; DOI (v1.1.0) 10.13026/32x9-wv38; 'a new folder named v1.1.0 was added
+    and it contains all the data files for v1.1.0 PIC database. Another folder named update_to_v1.1.0 only contains
+    the updated files'. Release Notes, PIC v1.1.0: DIAGNOSES_ICD primary and other diagnosis added; dictionaries
+    updated; SURGERY_VITAL_SIGNS more vital signs; SURGERY_INFO new table. Versions: 1.0.0 Dec. 1, 2019; 1.1.0 Nov.
+    12, 2020. Access Policy: credentialed users who sign the DUA; License: PhysioNet Credentialed Health Data License
+    1.5.0; Required training: CITI Data or Specimens Only Research. Usage Notes describe requesting access via the
+    PIC website. 'The clinical data of patients admitted to any of the ICUs between 2010 and 2018 was used to construct
+    the PIC database'; 'we used SUBJECT_ID and HADM_ID, which appear in the ADMISSIONS, PATIENTS, and ICUSTAYS table
+    for data integration and filtering.' 'common symptoms were extracted from clinical progress notes and discharge
+    summaries using NLP ... combined with the document recording time'; 'The average accuracy was 91.9%'; error
+    sources listed. 'all dates were shifted to the future by a random patient-specific offset (50-100 years) resulting
+    in stays that occur sometimes between 2060 and 2120 ... Time of day, day of the week, and approximate seasonality
+    ... were conserved'. 'As all patients admitted to this Children's Hospital must under the age of 18, there was
+    no need to remove ages of >89 years.' 'high resolution vital signs (minute-to-minute) from critical care monitors
+    are not available outside of surgery.' 'We could not release the original clinical documents at this stage';
+    'For many examinations there is only a record of the event, and the content of the associated report is unavailable.'
+    'the local ICD-10 version is an extended version with 7 characters compared to the standard 5-character ICD-10
+    code, and therefore, the Chinese diagnosis is more specific than the English diagnosis.' 'in the PIC database,
+    the ITEMID is a character field, as opposed to an integer (as it is in MIMIC)'; 'Lab tests associated with LOINC
+    codes were translated using the English version of the corresponding LOINC code.' 'All the lab test items, medication
+    names, examinations and diagnoses were recorded using Chinese in the original information systems ... Other
+    clinical terms without a standard code were translated to English and reviewed manually by authors.' 'The ethnicity
+    of patients from ethnic minorities with a very small population were removed and replaced with Other.' Database
+    built from patients admitted to any of the ICUs. All dates for a single patient were shifted by the same constant.
+    Data 'from the patients' entire hospital stay, not only periods in the ICU'; cohort is patients admitted to
+    any ICU. De-identification paragraph. Release notes: SURGERY_VITAL_SIGNS gained SPO2. No age top-coding: all
+    patients are under 18, so the >89 rule was not needed and DOB is a full (shifted) datetime. Timestamps are absolute
+    (shifted) datetimes, not offsets. Patients have one SUBJECT_ID across admissions (random identifiers assigned
+    per patient), so subject-level splits keep a patient together; no overlap with other datasets is documented.
+- id: EV-1310
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L510-L523
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    sources: dataset_version "1.1.0"; include V1.1.0/*.csv; comment that root-level v1.0.0 tables, SQL scripts and
+    the delta are skipped.
+- id: EV-1311
+  type: docs
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md#L284-L285
+  title: PICdb_MEDS README
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    Data notes, Release layout: 'The gzipped files at the release root are the superseded v1.0.0 tables, and this
+    ETL does not read them.'
+- id: EV-1312
+  type: paper
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/
+  title: Zeng et al. 2020, PIC, a paediatric-specific intensive care database, Scientific Data 7:14
+  source: pmc.ncbi.nlm.nih.gov
+  source_date: '2020-01-13'
+  accessed: '2026-12-09'
+  summary: >-
+    Table 1 lists 16 tables without SURGERY_INFO; DIAGNOSES_ICD 13,365 rows. Table 3, Mortality: MIMIC-III 'Death
+    recorded in the hospital and social security database'; PIC 'Death recorded in the hospital'. Table 4: EMR_SYMPTOMS
+    coverage 6.7% of admissions (low). Mean age 2.5 years (Q1-Q3 0.1-3.3); Table 3 median 0.8 years (0.1-3.5); NICU
+    24.4% of patients, mean age 14.5 days. Table 3, Vital signs: MIMIC-III 'Bedside monitor generated (1 hour)';
+    PIC 'Daily nurse recorded & surgery monitor generated (5 minute)'. Table 1: INPUTEVENTS 'Calculated fluid input
+    data every morning for each patient in ICU.' Table 4 'Amount of complete data grouped by table' (coverage rate
+    at the admission level); 'different clinical information systems were implemented at different times which means
+    the data from some information systems was not available before it implemented'. 'the vendors of nursing systems
+    and EMR systems have changed during the time of data collected which make the data more complicated to integrated.'
+    Table 1 lists the 16 tables; limitations: no high-frequency bedside monitor data. Table 1: DIAGNOSES_ICD 'coded
+    using the ICD-10 Chinese code and the ICD-O-3 Chinese code'. Text: 'The PIC encompasses 13,499 distinct hospital
+    admissions from 12,881 distinct paediatric patients'; Table 1 and Table 2: 13,449 admissions. 'Of those patients,
+    468 (3.6%) had multiple hospital admissions.' Table 2: ICU mortality by first care unit from 1.7% (CICU) to
+    14.8% (GICU); NICU mean ICU stay 21.6 days. Table 4: SURGERY_VITAL_SIGNS coverage 47.7%. Table 2: hospital mortality
+    971 (7.2%). 468 patients (3.6%) had multiple hospital admissions. Table 1 lists all tables; none for DRG.
+- id: EV-1313
+  type: issue
+  url: https://github.com/rvandewater/PICdb_MEDS/issues/1
+  title: 'PICdb_MEDS #1: Map PIC''s extended ICD-10 codes to standard ICD-10 when equivalent'
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-10-21'
+  accessed: '2026-12-09'
+  summary: >-
+    Aggregate counts on v1.1.0: DIAGNOSES_ICD 22,712 rows. About 64% of DIAGNOSES_ICD rows could use the standard
+    code; English TITLE is identical for every local code under a standard code.
+- id: EV-1314
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md
+  title: MEDS-DEV datasets/PICdb/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'PICdb has no demo, so the integration tests do not exercise these pairs.' 'Their only rows come from 68 admissions
+    of newborns recorded up to a day before the recorded time of birth, which the age window does not catch.' 'There
+    is no ICU mean arterial pressure: the chart data has only systolic and diastolic pressure, and MAP is recorded
+    only during surgery (SURGERY_VITAL//SV5, SURGERY_VITAL//SV12).' Lists paediatric lab codes with LOINC where
+    available. 'creatinine LAB//5041//μmol/L and LAB//5032//μmol/L (LOINC 2160-0), sodium LAB//5230//mmol/L ...,
+    hemoglobin LAB//5099//g/L ..., WBC LAB//5141//×10^9/L ... and platelets LAB//5129//×10^9/L'. 'Supported Tasks:
+    ... tasks/mortality/in_icu/first_24h.yaml'. 'The abnormal_lab tasks are not supported, although they extract
+    without errors. They exclude patients aged 18 or younger and use adult thresholds, and PIC has no admission
+    at 18 or older.' 'Almost a quarter of the ICU stays start in the NICU; a variant without them may be worth a
+    separate task.' Newborn admissions before recorded birth. Paediatric lab code list. Lab code list does not include
+    potassium. Lab code list does not include glucose. No ICU MAP.
+- id: EV-1315
+  type: docs
+  url: >-
+    https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/diagnoses_icd.vue
+  title: 'PIC official documentation source (Healthink/PIC pic-doc): DIAGNOSES_ICD page'
+  source: Healthink/PIC
+  source_date: '2020-05-21'
+  accessed: '2026-12-09'
+  summary: >-
+    'The ICD codes are generated for billing purposes at the end of the hospital stay.' Columns: ROW_ID, SUBJECT_ID,
+    HADM_ID, SEQ_NUM, ICD10_CODE_CN (no time).
+- id: EV-1316
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L220-L239
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    DIAGNOSES_ICD: 'Diagnoses carry no timestamp of their own; they are placed at hospital discharge.' time = DISCHTIME.
+    Diagnosis and symptom blocks.
+- id: EV-1317
+  type: docs
+  url: >-
+    https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/admissions.vue
+  title: 'PIC official documentation source (Healthink/PIC pic-doc): ADMISSIONS page'
+  source: Healthink/PIC
+  source_date: '2020-05-21'
+  accessed: '2026-12-09'
+  summary: >-
+    'The DIAGNOSIS column provides a preliminary, free text diagnosis for the patient on hospital admission. The
+    diagnosis of Chinese characters is mapped to the ICD10_CODE_CN and usually assigned by the admitting clinician.'
+    'DEATHTIME is only present if the patient died in-hospital, and is almost always the same as the patient's DISCHTIME.
+    However, there can be some discrepancies due to typographical errors.' 'HOSPITAL_EXPIRE_FLAG: This indicates
+    whether the patient died within the given hospitalization.' EDREGTIME, EDOUTTIME documented as ED registration
+    and discharge times. 'Number of rows: 13,449' and 'As of PIC v1.0 there were 1120 distinct diagnoses for 15,033
+    admissions.' 'there can be some discrepancies due to typographical errors'; demographic values 'occasionally
+    change between hospital admissions'. DEATHTIME only for in-hospital deaths.
+- id: EV-1318
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L160-L175
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: admission_diagnosis block at ADMITTIME.
+- id: EV-1319
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/predicates.yaml#L19-L25
+  title: MEDS-DEV datasets/PICdb/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    e.g. essential_hypertension regex ^(ADMISSION_DIAGNOSIS//ICD//10CN//I10|DIAGNOSIS//ICD//10CN//I10).
+- id: EV-1320
+  type: docs
+  url: >-
+    https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/patients.vue
+  title: 'PIC official documentation source (Healthink/PIC pic-doc): PATIENTS page'
+  source: Healthink/PIC
+  source_date: '2020-05-21'
+  accessed: '2026-12-09'
+  summary: >-
+    'The PATIENTS data only contains the date of death as recorded in the hospital database.' 'EXPIRE_FLAG is a
+    binary flag which indicates whether the patient died'. DOD as recorded in the hospital database. Deaths only
+    from the hospital database.
+- id: EV-1321
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/post_discharge/32d.yaml#L13-L14
+  title: MEDS-DEV tasks/mortality/post_discharge/32d.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'Audit 2026-11: PICdb removed: the dataset records deaths after discharge for 0 days, shorter than the 32.0-day
+    horizon'. Audit 2026-11 comment removing PICdb. Audit comment.
+- id: EV-1322
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/fixed_horizon/28d_after_first_24h_of_icu.yaml#L19
+  title: MEDS-DEV tasks/mortality/fixed_horizon/28d_after_first_24h_of_icu.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    Same audit comment for the 28-day fixed-horizon task. Audit 2026-11 comment removing PICdb.
+- id: EV-1323
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L96-L127
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: PATIENTS joins min(DEATHTIME) from ADMISSIONS; death time coalesce(DEATHTIME, DOD).
+- id: EV-1324
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/predicates.yaml#L17
+  title: MEDS-DEV datasets/PICdb/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'MEDS_DEATH (task default) coincides with the last ICU discharge for 968 of the 971 deaths.' Death coincides
+    with the last ICU discharge for 968 of 971 deaths.
+- id: EV-1325
+  type: pr
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/339
+  title: 'MEDS-DEV PR #339: Add the PICdb dataset'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-10-26'
+  accessed: '2026-12-09'
+  summary: >-
+    968 of the 971 deaths are at the last ICU discharge, and none is earlier. Same observation in the registration
+    PR. The seven abnormal_lab tasks extract 0 samples. In-ICU mortality cohort size and prevalence.
+- id: EV-1326
+  type: docs
+  url: >-
+    https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/icustays.vue
+  title: 'PIC official documentation source (Healthink/PIC pic-doc): ICUSTAYS page'
+  source: Healthink/PIC
+  source_date: '2020-05-21'
+  accessed: '2026-12-09'
+  summary: >-
+    LOS is the length of stay for the given ICU stay in fractional days. 'ICUSTAY_ID is a generated identifier that
+    is not based on any raw data identifier'; 'an ICUSTAY_ID groups all ICU admissions within 24 hours of each other'.
+- id: EV-1327
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L96-L218
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: PATIENTS, ADMISSIONS and ICUSTAYS blocks reference neither flag nor LOS.
+- id: EV-1328
+  type: issue
+  url: https://github.com/rvandewater/PICdb_MEDS/issues/24
+  title: >-
+    PICdb_MEDS #24: ICU admissions stamped before the hospital admission (found in a MEDS-DEV audit)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    Of 12,185 hospital stays, 12,108 (99.4%) have an ICU_ADMISSION between 24 h before admission and discharge;
+    at least 2,266 negatives (96.7%) have their only ICU admission in the 24 h before the hospital admission. Audit
+    used picdb_full_0.3.0. ICU admissions stamped before hospital admission. Admitting-department codes and pre-admission
+    ICU stamps leak ICU status.
+- id: EV-1329
+  type: docs
+  url: >-
+    https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/labevents.vue
+  title: 'PIC official documentation source (Healthink/PIC pic-doc): LABEVENTS page'
+  source: Healthink/PIC
+  source_date: '2020-05-21'
+  accessed: '2026-12-09'
+  summary: >-
+    'Note that the time associated with this result is the time of the fluid acquisition, not the time that the
+    values were made available to the clinical staff.' 'The lab analyses the data and returns a result within 4-12
+    hours.' 'there is no associated STORETIME'. Lab time is fluid acquisition time.
+- id: EV-1330
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L241-L267
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: 'LABEVENTS lab block: time = CHARTTIME.'
+- id: EV-1331
+  type: docs
+  url: >-
+    https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/emr_symptoms.vue
+  title: 'PIC official documentation source (Healthink/PIC pic-doc): EMR_SYMPTOMS page'
+  source: Healthink/PIC
+  source_date: '2020-05-21'
+  accessed: '2026-12-09'
+  summary: >-
+    'RECORDTIME represents the time at which the note was recorded - that is - recorded on the clinical information
+    system.'
+- id: EV-1332
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L434-L447
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: 'EMR_SYMPTOMS symptom block: SYMPTOM//{name}//{+/-} at RECORDTIME.'
+- id: EV-1333
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L19-L20
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    Conventions: dates shifted 50-100 years into the future per patient, years 2049-2119 are expected.
+- id: EV-1334
+  type: docs
+  url: >-
+    https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/times.vue
+  title: >-
+    PIC official documentation source (Healthink/PIC pic-doc): time columns and date shifting page
+  source: Healthink/PIC
+  source_date: '2020-05-21'
+  accessed: '2026-12-09'
+  summary: >-
+    'Dates of birth which occur in the present time are not true dates of birth.' 'STORETIME is the time at which
+    the data is recorded in the database: logically it occurs after CHARTTIME, often by hours, but usually not more
+    than that.'
+- id: EV-1335
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L112-L117
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: 'dob block: MEDS_BIRTH at PATIENTS.DOB. dob block.'
+- id: EV-1336
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L186-L218
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: ICUSTAYS blocks.
+- id: EV-1337
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L129-L131
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    'EDREGTIME/EDOUTTIME are identical to ADMITTIME/DISCHTIME in every row, so no separate ED events are emitted.'
+    'LANGUAGE, RELIGION and MARITAL_STATUS each hold a single value across the whole release and are omitted as
+    uninformative.' Chart block keeps numeric_value VALUENUM only. Comment above ADMISSIONS.
+- id: EV-1338
+  type: docs
+  url: >-
+    https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/chartevents.vue
+  title: 'PIC official documentation source (Healthink/PIC pic-doc): CHARTEVENTS page'
+  source: Healthink/PIC
+  source_date: '2020-05-21'
+  accessed: '2026-12-09'
+  summary: '''There is no bedside monitoring data in the chartevents now.'''
+- id: EV-1339
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L269-L329
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: chart and output blocks use CHARTTIME; STORETIME is not referenced.
+- id: EV-1340
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L291-L309
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: '''PIC''s input events record fluid intake amounts only; there is no item identifier.'''
+- id: EV-1341
+  type: docs
+  url: >-
+    https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/prescriptions.vue
+  title: 'PIC official documentation source (Healthink/PIC pic-doc): PRESCRIPTIONS page'
+  source: Healthink/PIC
+  source_date: '2020-05-21'
+  accessed: '2026-12-09'
+  summary: >-
+    'STARTTIME and ENDTIME specify the time for which the prescription was valid.' Columns listed: DRUG_NAME_CN,
+    DRUG_NAME.
+- id: EV-1342
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L331-L364
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    'DRUG_NAME is the Chinese name and DRUG_NAME_EN its English translation (the shipped SQL scripts label these
+    columns DRUG_NAME_CN / DRUG_NAME, but the CSV headers are as used here)'; times from STARTDATE and ENDDATE.
+- id: EV-1343
+  type: docs
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md#L289-L290
+  title: PICdb_MEDS README
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: Data notes, Swapped column names.
+- id: EV-1344
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/predicates.yaml#L1-L5
+  title: MEDS-DEV datasets/PICdb/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    Header comment repeats that there is no ICU MAP. 'Supports mortality/in_icu/first_24h only.'
+- id: EV-1345
+  type: docs
+  url: >-
+    https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/or_exam_report.vue
+  title: 'PIC official documentation source (Healthink/PIC pic-doc): OR_EXAM_REPORTS page'
+  source: Healthink/PIC
+  source_date: '2020-05-21'
+  accessed: '2026-12-09'
+  summary: >-
+    'does not contain the notes of the exam which is in Chinese'. 'EXAMTIME records the date at which the exam was
+    performed. REPORTTIME records the date at which the report was generated.' EXAMTIME and REPORTTIME documented
+    as dates.
+- id: EV-1346
+  type: docs
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md#L123-L166
+  title: PICdb_MEDS README
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    'A missing unit or susceptibility interpretation becomes UNK in the code.' Code metadata, unit: 'PIC's item
+    labels are not used as a unit source ... where the data records a unit, it mostly differs from the label's.'
+- id: EV-1347
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L241-L247
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: _value_unit helper '?? "UNK"'; SURGERY_VITAL unit from D_ITEMS.UNITNAME.
+- id: EV-1348
+  type: docs
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md#L104-L126
+  title: PICdb_MEDS README
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: Events table lists the emitted codes per table.
+- id: EV-1349
+  type: issue
+  url: https://github.com/rvandewater/PICdb_MEDS/issues/22
+  title: >-
+    PICdb_MEDS #22: 5 codes without a description: MEDS_BIRTH/MEDS_DEATH, blank AB_ITEMID susceptibilities, one
+    admission diagnosis outside D_ICD_DIAGNOSES
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-21'
+  accessed: '2026-12-09'
+  summary: >-
+    MICROBIOLOGYEVENTS: 110,582 rows with an id, 67,086 null, 6,201 whitespace-only AB_ITEMID; 2 codes with a blank
+    antibiotic component. One distinct ADMISSIONS.ICD10_CODE_CN value (1 row) is not in D_ICD_DIAGNOSES.
+- id: EV-1350
+  type: issue
+  url: https://github.com/Healthink/PIC/issues/26
+  title: 'Healthink/PIC #26: Version 1.1.0 Updates - PostgreSQL build scripts and data issues'
+  source: Healthink/PIC
+  source_date: '2020-11-06'
+  accessed: '2026-12-09'
+  summary: >-
+    Foreign-key failure: a composite spec_itemid joined with + is not present in d_items. Create-table script problems
+    for v1.1.0: row counts not updated, missing DIAG_CATEGORY column, SURGERY_VITAL_SIGNS VALUE type, SURGER_INFO
+    typo, one SURGERY_INFO row without ANES_START_TIME.
+- id: EV-1351
+  type: docs
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md#L291-L293
+  title: PICdb_MEDS README
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: Data notes, Many-to-many microbiology IDs.
+- id: EV-1352
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L227-L239
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: diagnosis code and parent_codes rule.
+- id: EV-1353
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L253-L264
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: 'LABEVENTS metadata: LOINC parent only if /^[0-9]+-[0-9]$/ matches LOINC_CODE.'
+- id: EV-1354
+  type: docs
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md#L153-L155
+  title: PICdb_MEDS README
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    Code metadata, Chinese source terms kept in their own columns; codes always built from the English or ID columns.
+- id: EV-1355
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L366-L412
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    susceptibility block: numeric_value DILUTION_VALUE; dilution_comparison column; INTERPRETATION ?? UNK.
+- {id: EV-1356, type: issue, url: 'https://github.com/Healthink/PIC/issues/32', title: 'Healthink/PIC #32: About
+    the itemid in surgical vital signs table', source: Healthink/PIC, source_date: '2021-08-20', accessed: '2026-12-09',
+  summary: Only SV1-SV7 in D_ITEMS while SURGERY_VITAL_SIGNS has more item ids.}
+- id: EV-1357
+  type: docs
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md#L362-L411
+  title: PICdb_MEDS README
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: Breaking changes 0.3.0 (2026-11-27) and 0.2.0 (2026-11-20).
+- id: EV-1358
+  type: docs
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md#L82-L102
+  title: PICdb_MEDS README
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    'The package contains no Python ... No pre-MEDS step is needed: every PIC table already carries SUBJECT_ID,
+    and every timestamp has the same format.'
+- id: EV-1359
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L50-L91
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    etl block: encoding utf8; post_stages sumeds_link_unit_siblings, sumeds_normalize_units, sumeds_enrich.
+- id: EV-1360
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L420-L432
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    'Only the examination event is released, not the report content. Rows without an exam time fall back to the
+    report time.'
+- id: EV-1361
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/requirements.txt
+  title: MEDS-DEV datasets/PICdb/requirements.txt
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: PICdb-MEDS==0.2.0
+- id: EV-1362
+  type: docs
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md#L364-L368
+  title: PICdb_MEDS README
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: '0.3.0: no breaking changes.'
+- id: EV-1363
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/predicates.yaml#L12-L16
+  title: MEDS-DEV datasets/PICdb/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: icu_admission regex ^ICU_ADMISSION//.* covers CICU, General ICU, NICU, PICU and SICU.
+- id: EV-1364
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L132-L141
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: admission block.
+- id: EV-1365
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/predicates.yaml#L8-L11
+  title: MEDS-DEV datasets/PICdb/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: hospital_admission regex. hospital_discharge regex.
+- id: EV-1366
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L176-L184
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: discharge block.
+- id: EV-1367
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L186-L203
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: icu_admission block.
+- id: EV-1368
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/predicates.yaml#L12-L14
+  title: MEDS-DEV datasets/PICdb/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: icu_admission regex.
+- id: EV-1369
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L204-L218
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: icu_discharge block.
+- id: EV-1370
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/predicates.yaml#L15-L17
+  title: MEDS-DEV datasets/PICdb/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: icu_discharge regex and death comment.
+- id: EV-1371
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L118-L127
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: death block.
+- id: EV-1372
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L450-L508
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: SURGERY_INFO and SURGERY_VITAL_SIGNS blocks.
+- id: EV-1373
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L160-L239
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: diagnosis and admission_diagnosis blocks.
+- id: EV-1374
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/predicates.yaml#L19-L30
+  title: MEDS-DEV datasets/PICdb/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: Diagnosis-group regexes.
+- id: EV-1375
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L220-L229
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: DIAGNOSES_ICD placed at DISCHTIME.
+- id: EV-1376
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L420-L491
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: SURGERY_INFO and OR_EXAM_REPORTS blocks.
+- id: EV-1377
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L66-L94
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: '_defaults subject_id: $SUBJECT_ID; raw_source_id_columns.'
+- id: EV-1378
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L246-L247
+  title: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: LAB code template.
+- id: EV-1379
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L96-L184
+  title: PICdb_MEDS event_configs.yaml, PATIENTS and ADMISSIONS blocks
+  source: rvandewater/PICdb_MEDS
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    The MEDS build emits neither HOSPITAL_EXPIRE_FLAG nor EXPIRE_FLAG nor a discharge disposition; death appears
+    only as MEDS_DEATH.

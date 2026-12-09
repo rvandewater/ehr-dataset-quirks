@@ -132,6 +132,26 @@ Limited by: [ALOTT-I003](../findings/ALOTT-I003.md) Cohort: admissions to teleme
 
 Evidence: [EV-1246](../evidence/ALOTT.md#EV-1246) ([rvandewater/ALOTT_MEDS@52bab1c: tests/regression/full_summary_stats.json](https://github.com/rvandewater/ALOTT_MEDS/blob/52bab1c9bdf137d9a478bd0dca07cc9cc4046ed2/tests/regression/full_summary_stats.json)), [EV-0387](../evidence/eICU.md#EV-0387) ([Medical-Event-Data-Standard/MEDS-DEV#419](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419)), [EV-1264](../evidence/ALOTT.md#EV-1264) ([Medical-Event-Data-Standard/MEDS-DEV#340](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/340))
 
+### PIC { #PICdb }
+
+<span class="sev sev-medium">caveat</span>
+
+12,881 patients, 13,449 admissions, 13,941 ICU stays, hospital mortality 7.2%. Eight task pairs unlisted for fewer than 10 positives or negatives in a split; long-horizon mortality removed for lack of follow-up; ICU-transfer prevalence 0.748 with artefactual negatives; registration reported 7,569 samples and 8.3% positives for mortality/in_icu/first_24h.
+
+Limited by: [PICdb-S003](../findings/PICdb-S003.md) PICdb was unlisted from 8 tasks for small cohorts and from long-horizon mortality tasks for lack of follow-up; [PICdb-S004](../findings/PICdb-S004.md) ICU-transfer tasks still list PICdb at ec07466 although an audit showed they are meaningless there; [PICdb-S005](../findings/PICdb-S005.md) Readmission tasks list PICdb, but only 3.6% of patients have more than one admission and all admissions are ICU admissions
+
+Evidence: [EV-0387](../evidence/eICU.md#EV-0387) ([Medical-Event-Data-Standard/MEDS-DEV#419](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419)), [EV-0307](../evidence/eICU.md#EV-0307) ([Medical-Event-Data-Standard/MEDS-DEV#481](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481)), [EV-1325](../evidence/PICdb.md#EV-1325) ([Medical-Event-Data-Standard/MEDS-DEV#339](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/339))
+
+### Zigong { #Zigong }
+
+<span class="sev sev-medium">caveat</span>
+
+2,790 subjects, one stay each; ICU-anchored tasks use only about half (direct ICU admissions). Five task pairs were unlisted for fewer than 10 positives or negatives in a split. In-ICU mortality prevalence was reported at about 40% in the registration PR, far above the published 5.8% hospital mortality.
+
+Limited by: [Zigong-S002](../findings/Zigong-S002.md) Five Zigong task pairs were unlisted for having fewer than 10 positives or negatives in a split; [Zigong-S003](../findings/Zigong-S003.md) MEDS-DEV icu_admission is a proxy: admission-department code of patients admitted straight into an ICU; [Zigong-L007](../findings/Zigong-L007.md) Published hospital mortality is 5.8% but far more deaths are dated at or before discharge
+
+Evidence: [EV-0387](../evidence/eICU.md#EV-0387) ([Medical-Event-Data-Standard/MEDS-DEV#419](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419)), [EV-1395](../evidence/Zigong.md#EV-1395) ([Medical-Event-Data-Standard/MEDS-DEV#338](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/338))
+
 ### EHRSHOT { #EHRSHOT }
 
 <span class="sev sev-medium">caveat</span>
@@ -162,6 +182,26 @@ Limited by: [MedAlign-M001](../findings/MedAlign-M001.md) 275 patients: too few 
 
 Evidence: [EV-0907](../evidence/MedAlign.md#EV-0907) ([redivis.com/datasets/48nr-frxd97exb](https://redivis.com/datasets/48nr-frxd97exb))
 
+### Synthetic-SNUH { #Synthetic-SNUH }
+
+<span class="sev sev-medium">caveat</span>
+
+10,000 subjects, 2,211 inpatient stays, 48 deaths. 36 of 189 definable tasks listed; 150 below 10 positives; many listed tasks have 10-50 positives. The cut-off is on the whole extraction, not per split.
+
+Limited by: [Synthetic-SNUH-S001](../findings/Synthetic-SNUH-S001.md) MEDS-DEV lists Synthetic-SNUH for 36 tasks out of 189 definable ones; [Synthetic-SNUH-S002](../findings/Synthetic-SNUH-S002.md) Many listed tasks have only 10 to 50 positive samples in total; [Synthetic-SNUH-S003](../findings/Synthetic-SNUH-S003.md) 150 definable tasks fall below the cut-off, including all readmission and disease-progression tasks
+
+Evidence: [EV-1630](../evidence/Synthetic-SNUH.md#EV-1630) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L25-L92](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L25-L92)), [EV-1539](../evidence/MEDS-DEV.md#EV-1539) ([Medical-Event-Data-Standard/MEDS-DEV#415](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/415))
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-medium">caveat</span>
+
+1,328 subjects, one stay each, 88 timed deaths; PR #372 cut-off is 10/10 on the whole cohort.
+
+Limited by: [K-MIMIC-S001](../findings/K-MIMIC-S001.md) K-MIMIC is not in MEDS-DEV: PR #372 is open and proposes 36 tasks with a whole-cohort cut-off; [K-MIMIC-S002](../findings/K-MIMIC-S002.md) Small cohort: 1,328 subjects and 88 timed deaths make every estimate fragile
+
+Evidence: [EV-1670](../evidence/K-MIMIC.md#EV-1670) ([Medical-Event-Data-Standard/MEDS-DEV@16184f8: src/MEDS_DEV/datasets/K-MIMIC/README.md#L17-L66](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/README.md#L17-L66)), [EV-1639](../evidence/K-MIMIC.md#EV-1639) ([ji-ch01/K-MIMIC-MEDS@61fb383: README.md](https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/README.md))
+
 ### OMOP route (generic) { #OMOP }
 
 <span class="sev sev-info">unknown</span>
@@ -174,7 +214,7 @@ Evidence: [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6
 
 ## No record
 
-Unknown for: [PIC](../datasets/PICdb.md), [Zigong](../datasets/Zigong.md), [Synthetic-SNUH](../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (0)
 

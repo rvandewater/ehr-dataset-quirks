@@ -1051,7 +1051,8 @@ evidence:
   accessed: '2026-12-08'
   summary: >-
     Comment format used for unlisting: 'Unlisted (fewer than 10 positives or negatives in a split, ACES 0.8.2):
-    CDSL'. supported_datasets of icu_transfer/next_24h/first_24h still contains SICdb at ec07466.
+    CDSL'. supported_datasets of icu_transfer/next_24h/first_24h still contains SICdb at ec07466. Example comment:
+    '# Unlisted (fewer than 10 positives or negatives in a split, ACES 0.8.2): CDSL'.
 - id: EV-0836
   type: code
   url: >-

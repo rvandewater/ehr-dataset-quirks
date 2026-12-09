@@ -156,13 +156,25 @@ MEDS-DEV `ALOTT` predicate: `ICU_ADMISSION`
 
 ### PIC { #PICdb }
 
-No task-support record; status unknown.
+<span class="sev sev-medium">caveat</span> · pattern `^ICU_ADMISSION//.*`
+
+ICU_ADMISSION//&lt;first care unit> at ICUSTAYS.INTIME; five units incl. NICU. An ICU stay groups ICU admissions within 24 h. Most ICU admissions are stamped before the hospital admission they belong to (PICdb_MEDS#24), so windows anchored on hospital admission miss them.
+
+Limited by: [PICdb-L006](../findings/PICdb-L006.md) Most ICU admissions are stamped before their hospital admission, which breaks ICU-transfer task logic; [PICdb-T004](../findings/PICdb-T004.md) An ICU stay groups ICU admissions within 24 hours of each other; ICUSTAY_ID is generated; [PICdb-S007](../findings/PICdb-S007.md) Almost a quarter of ICU stays are neonatal; MEDS-DEV pools all five ICU types in one icu_admission predicate
+
+Evidence: [EV-1367](../evidence/PICdb.md#EV-1367) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L186-L203](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L186-L203)), [EV-1368](../evidence/PICdb.md#EV-1368) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/predicates.yaml#L12-L14](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/predicates.yaml#L12-L14)), [EV-1328](../evidence/PICdb.md#EV-1328) ([rvandewater/PICdb_MEDS#24](https://github.com/rvandewater/PICdb_MEDS/issues/24))
 
 MEDS-DEV `PICdb` predicate: `regex ^ICU_ADMISSION//.*`
 
 ### Zigong { #Zigong }
 
-No task-support record; status unknown.
+<span class="sev sev-medium">caveat</span> · pattern `^ADMISSION_DEPARTMENT//(EICU|Emergency department ward \(EICU\)|Intensive care unit \(ICU\)|Respiratory intensive care unit RICU|SICU|Neurosurgery severe NICU|Department of Neurology critical NICU)$`
+
+No ICU admission event or time exists. MEDS-DEV uses the admission-department code of subjects admitted straight into an ICU department, at hospital admission (about half the cohort); later ICU transfers are missed. TRANSFER_TO//&lt;dept> events exist but repeat within a stay (administrative rows) and need a curated ICU department list.
+
+Limited by: [Zigong-T003](../findings/Zigong-T003.md) No ICU admission time exists; only ICU discharge is recorded; [Zigong-S003](../findings/Zigong-S003.md) MEDS-DEV icu_admission is a proxy: admission-department code of patients admitted straight into an ICU; [Zigong-L011](../findings/Zigong-L011.md) Transfer rows record administrative events such as 'Patient pre discharge' in the reason column
+
+Evidence: [EV-1442](../evidence/Zigong.md#EV-1442) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Zigong/predicates.yaml#L23-L32](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L23-L32)), [EV-1405](../evidence/Zigong.md#EV-1405) ([rvandewater/Zigong_MEDS#2](https://github.com/rvandewater/Zigong_MEDS/issues/2))
 
 MEDS-DEV `Zigong` predicate: `regex ^ADMISSION_DEPARTMENT//(EICU|Emergency department ward \(EICU\)|Intensive care unit \(ICU\)|Respiratory intensive care unit RICU|SICU|Neurosurgery severe NICU|Department of Neurology critical NICU)$`
 
@@ -202,6 +214,26 @@ visit_detail has 3,507 rows; ICU concept not verified.
 
 Evidence: [EV-0907](../evidence/MedAlign.md#EV-0907) ([redivis.com/datasets/48nr-frxd97exb](https://redivis.com/datasets/48nr-frxd97exb))
 
+### Synthetic-SNUH { #Synthetic-SNUH }
+
+<span class="sev sev-high">not possible</span>
+
+No visit_detail rows and no care sites; deliberately undefined in MEDS-DEV.
+
+Limited by: [Synthetic-SNUH-M002](../findings/Synthetic-SNUH-M002.md) No visit_detail rows and no care sites, so ICU stays cannot be identified
+
+Evidence: [EV-1596](../evidence/Synthetic-SNUH.md#EV-1596) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L24-L25](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L24-L25))
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-ok">supported</span> · pattern `^ICU_ADMISSION//.*`
+
+ICU_ADMISSION//&lt;first_careunit>; one ICU stay per subject, inside the hospital stay.
+
+Limited by: [K-MIMIC-T001](../findings/K-MIMIC-T001.md) One hospital admission and one ICU stay per subject
+
+Evidence: [EV-1672](../evidence/K-MIMIC.md#EV-1672) ([rvandewater/K_MIMIC_MEDS@de3f383: src/K_MIMIC_MEDS/configs/event_configs.yaml#L292-L295](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L292-L295)), [EV-1644](../evidence/K-MIMIC.md#EV-1644) ([Medical-Event-Data-Standard/MEDS-DEV#372](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/372))
+
 ### OMOP route (generic) { #OMOP }
 
 <span class="sev sev-medium">caveat</span> · pattern `VISIT_DETAIL//<vocab>//<code>//start`
@@ -214,7 +246,7 @@ Evidence: [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6
 
 ## No record
 
-Unknown for: [Synthetic-SNUH](../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (24)
 

@@ -4,7 +4,7 @@
 site_name = "EHR dataset quirks"
 site_description = "A sourced catalogue of the particularities of EHR datasets that have MEDS ETLs: leakage, missing data, time, coding, ETL choices."
 # Set this to the address the site is served from, e.g. https://<user>.github.io/ehr-dataset-quirks/
-site_url = "https://example.org/ehr-dataset-quirks/"
+site_url = "https://rvandewater.github.io/ehr-dataset-quirks/"
 docs_dir = "docs"
 site_dir = "site"
 extra_css = ["stylesheets/extra.css"]
@@ -66,6 +66,7 @@ nav = [
       "problems/quality/index.md",
       { "Known data errors" = "problems/quality/known-errors.md" },
       { "Change of source system or practice" = "problems/quality/source-system-change.md" },
+      { "Limits of synthetic data" = "problems/quality/synthetic-fidelity.md" },
       { "Events outside the stay or after death" = "problems/quality/events-outside-stay.md" },
       { "Documentation disagrees with data or code" = "problems/quality/documentation-drift.md" },
     ] },
@@ -170,14 +171,19 @@ nav = [
       { "HiRID" = "evidence/HiRID.md" },
       { "INSPECT" = "evidence/INSPECT.md" },
       { "INSPIRE" = "evidence/INSPIRE.md" },
+      { "Synthetic K-MIMIC" = "evidence/K-MIMIC.md" },
       { "MC-MED" = "evidence/MC-MED.md" },
+      { "MEDS-DEV and ACES (general)" = "evidence/MEDS-DEV.md" },
       { "MIMIC-III" = "evidence/MIMIC-III.md" },
       { "MIMIC-IV" = "evidence/MIMIC-IV.md" },
       { "MOVER" = "evidence/MOVER.md" },
       { "MedAlign" = "evidence/MedAlign.md" },
       { "NWICU" = "evidence/NWICU.md" },
       { "OMOP route (generic)" = "evidence/OMOP.md" },
+      { "PIC" = "evidence/PICdb.md" },
       { "SICdb" = "evidence/SICdb.md" },
+      { "Synthetic-SNUH" = "evidence/Synthetic-SNUH.md" },
+      { "Zigong" = "evidence/Zigong.md" },
       { "eICU-CRD" = "evidence/eICU.md" },
     ] },
     { "Coverage and gaps" = "sources/coverage.md" },

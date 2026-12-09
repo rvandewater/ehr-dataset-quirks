@@ -39,14 +39,15 @@ Limits these capabilities for defining tasks on this dataset:
 
 - Related: [SICdb-T002](SICdb-T002.md) ([SICdb](../datasets/SICdb.md)) ETL timestamps are constructed: every subject's first admission is placed at 2017-07-02 00:00 and all else is offset from it
 
-Other datasets with findings under [`time:relative-time`](../problems/time/relative-time.md) (4):
+Other datasets with findings under [`time:relative-time`](../problems/time/relative-time.md) (5):
 
 - [eICU-CRD](../datasets/eICU.md): [eICU-L001](eICU-L001.md) ETL pseudo-dates put every hospital discharge on 31 December, so the calendar date reveals time to discharge; [eICU-T001](eICU-T001.md) All times are minute offsets from unit admission; the only calendar information is the hospital discharge year; [eICU-T009](eICU-T009.md) Negative offsets are pre-ICU data, and labs can even precede the hospital admission
 - [AmsterdamUMCdb](../datasets/AUMCdb.md): [AUMCdb-T001](AUMCdb-T001.md) All times are millisecond offsets from the patient's first ICU admission; there are no calendar dates or clock times; [AUMCdb-T002](AUMCdb-T002.md) The ETL invents timestamps: every patient's first admission is placed at 1 January 2003 or 2010, 00:00; [AUMCdb-Q001](AUMCdb-Q001.md) ricu (and cohorts built with it) computes times of second and later ICU stays relative to the first admission (open bug); [AUMCdb-T006](AUMCdb-T006.md) Laboratory results from before the first ICU admission are included with negative offsets, up to years earlier; and 1 more
 - [HiRID](../datasets/HiRID.md): [HiRID-T009](HiRID-T009.md) The merged and imputed stages are derived products with 18 meta-variables; the ETL does not read them
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-T001](INSPIRE-T001.md) All times are minutes relative to each patient's first admission; there are no calendar dates at all; [INSPIRE-T002](INSPIRE-T002.md) The ETL anchors every patient's time zero at 2016-01-01, so all first admissions share one timestamp
+- [Zigong](../datasets/Zigong.md): [Zigong-T001](Zigong-T001.md) All times are hour offsets from hospital admission; the ETL puts every admission at 1970-01-01 00:00
 - *This dataset*: [SICdb-T002](SICdb-T002.md), [SICdb-T004](SICdb-T004.md)
 
 ## Record
 
-Node `finding:SICdb-T001` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/SICdb-T001/`. Source of truth: `data/findings/SICdb.yaml`. JSON: [`api/datasets/SICdb.json`](../api/datasets/SICdb.json).
+Node `finding:SICdb-T001` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/SICdb-T001/`. Source of truth: `data/findings/SICdb.yaml`. JSON: [`api/datasets/SICdb.json`](../api/datasets/SICdb.json).

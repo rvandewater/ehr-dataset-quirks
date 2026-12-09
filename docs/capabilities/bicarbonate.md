@@ -154,9 +154,25 @@ Evidence: [EV-1307](../evidence/ALOTT.md#EV-1307) ([Medical-Event-Data-Standard/
 
 MEDS-DEV `ALOTT` predicate: `LAB//RESULT//33387//CARBON DIOXIDE (CO2) OR LAB//RESULT//10201908//CARBON DIOXIDE (CO2) OR LAB//RESULT//10201113//CARBON DIOXIDE (CO2) OR LAB//RESULT//678//CARBON DIOXIDE (CO2) OR LAB//RESULT//10202804//BKR HCO3 ARTERIAL OR LAB//RESULT//10202804//HCO3 OR LAB//RESULT//682//CARBON DIOXIDE (CO2) OR LAB//RESULT//10261879//HCO3 OR LAB//RESULT//10201892//CARBON DIOXIDE (CO2) OR LAB//RESULT//10201082//CARBON DIOXIDE (CO2) OR LAB//RESULT//33387//CARBON DIOXIDE OR LAB//RESULT//10201908//CARBON DIOXIDE OR ...`
 
+### PIC { #PICdb }
+
+<span class="sev sev-medium">caveat</span> · pattern `LAB//5248//mmol/L | LAB//5224//mmol/L`
+
+Two blood-gas items in mmol/L; no MEDS-DEV predicate.
+
+Limited by: [PICdb-S002](../findings/PICdb-S002.md) Adult abnormal-lab tasks do not apply to PICdb; paediatric lab codes are documented but no predicates exist
+
+Evidence: [EV-1314](../evidence/PICdb.md#EV-1314) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md))
+
 ### Zigong { #Zigong }
 
-No task-support record; status unknown.
+<span class="sev sev-medium">caveat</span> · pattern `LAB//Electrolyte 2//Carbon dioxide (CO2)//mmol/L | LAB//Electrolyte 1//Carbon dioxide (CO2)//mmol/L | LAB//Blood gas analysis combination//Measured bicarbonate (hco3act)//mmol/L | LAB//EICU blood gas analysis//HCO3 - measured bicarbonate (HCO3 -)//mmol/L | LAB//Blood gas analysis in emergency department//HCO3 - measured bicarbonate (HCO3 -)//mmol/L`
+
+Mix of serum total CO2 (two chemistry codes) and measured blood-gas bicarbonate (three codes), mmol/L; standard bicarbonate and implausible TCO2(P) codes are excluded. Arterial and venous specimens are not distinguished.
+
+Limited by: [Zigong-M005](../findings/Zigong-M005.md) Two blood-gas hemoglobin codes are labelled g/L but hold g/dL values; some TCO2 codes are implausible; [Zigong-C002](../findings/Zigong-C002.md) Labs and drugs use local names; the same analyte appears under several panel categories
+
+Evidence: [EV-1462](../evidence/Zigong.md#EV-1462) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Zigong/predicates.yaml#L81-L121](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L81-L121))
 
 MEDS-DEV `Zigong` predicate: `LAB//Electrolyte 2//Carbon dioxide (CO2)//mmol/L OR LAB//Electrolyte 1//Carbon dioxide (CO2)//mmol/L OR LAB//Blood gas analysis combination//Measured bicarbonate (hco3act)//mmol/L OR LAB//EICU blood gas analysis//HCO3 - measured bicarbonate (HCO3 -)//mmol/L OR LAB//Blood gas analysis in emergency department//HCO3 - measured bicarbonate (HCO3 -)//mmol/L`
 
@@ -198,9 +214,25 @@ Evidence: [EV-0911](../evidence/MedAlign.md#EV-0911) ([github.com/Medical-Event-
 
 ### Synthetic-SNUH { #Synthetic-SNUH }
 
-No task-support record; status unknown.
+<span class="sev sev-medium">caveat</span> · pattern `LOINC//2028-9`
+
+LOINC//2028-9 total CO2 (median 26); blood-gas bicarbonate codes 1960-4 and 14627-4 are excluded.
+
+Limited by: [Synthetic-SNUH-M003](../findings/Synthetic-SNUH-M003.md) Measurement units are not recorded
+
+Evidence: [EV-1629](../evidence/Synthetic-SNUH.md#EV-1629) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L48-L56](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L48-L56))
 
 MEDS-DEV `Synthetic-SNUH` predicate: `LOINC//2028-9`
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-medium">caveat</span> · pattern `LAB//RESULT//001L3047//mmol/L | LAB//RESULT//001L30824//mmol/L`
+
+Serum total CO2 (001L3047) and blood-gas HCO3 (001L30824) combined.
+
+Limited by: [K-MIMIC-C002](../findings/K-MIMIC-C002.md) Item ids are opaque local codes; labs carry Korean EDI codes and almost nothing matches MIMIC-IV
+
+Evidence: [EV-1644](../evidence/K-MIMIC.md#EV-1644) ([Medical-Event-Data-Standard/MEDS-DEV#372](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/372))
 
 ### OMOP route (generic) { #OMOP }
 
@@ -214,7 +246,7 @@ Evidence: [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6
 
 ## No record
 
-Unknown for: [PIC](../datasets/PICdb.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (1)
 

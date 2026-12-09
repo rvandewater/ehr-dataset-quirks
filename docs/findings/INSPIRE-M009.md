@@ -37,7 +37,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`missing:concept-absent`](../problems/missing/concept-absent.md) (13):
+Other datasets with findings under [`missing:concept-absent`](../problems/missing/concept-absent.md) (17):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-M011](MIMIC-IV-M011.md) ICU procedure documentation is optional, so absence of a procedure event is not evidence that it was not done
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-M005](MIMIC-III-M005.md) CareVue inputs have a single charttime, asynchronous amounts and rates, and many rows with neither; [MIMIC-III-S002](MIMIC-III-S002.md) MAP is defined from four CareVue chart items mixing invasive and cuff pressures; there is no SpO2 predicate; [MIMIC-III-M012](MIMIC-III-M012.md) Transfers name a care unit only for ICUs; ward stays and discharges become TRANSFER_TO//...//UNK
@@ -50,10 +50,14 @@ Other datasets with findings under [`missing:concept-absent`](../problems/missin
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-M003](MC-MED-M003.md) No ICU stay: no ICU admission time, no ICU discharge, no ICU data; [MC-MED-M004](MC-MED-M004.md) No consciousness score (GCS/AVPU), no clinical notes except radiology impressions, no procedures or DRG; [MC-MED-E004](MC-MED-E004.md) Medication data: orders at order time and only the first administration time; home medications are intervals
 - [CDSL](../datasets/CDSL.md): [CDSL-M004](CDSL-M004.md) No mean arterial pressure, respiratory rate, GCS, weight or height; SpO2 has an unextracted Spanish free-text observation; [CDSL-M005](CDSL-M005.md) Mechanical ventilation is a yes/no flag for the stay: no start, stop or mode
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-L001](ALOTT-L001.md) No death information at all: no death date, no MEDS_DEATH, and no discharge destination that marks a death; [ALOTT-M002](ALOTT-M002.md) The EMR flowsheet has no blood pressure, heart rate or SpO2: only 13 numeric flowsheet items; [ALOTT-T002](ALOTT-T002.md) No age and no birth date anywhere: no MEDS_BIRTH, and age filters cannot be applied; [ALOTT-M006](ALOTT-M006.md) No coded procedures, DRG, notes or microbiology table; orders are the only procedure signal; and 1 more
+- [PIC](../datasets/PICdb.md): [PICdb-M003](PICdb-M003.md) No mean arterial pressure in ICU chart data; MAP exists only intra-operatively; [PICdb-T008](PICdb-T008.md) INPUTEVENTS holds one calculated fluid-intake total per morning, with no item identifier; [PICdb-T005](PICdb-T005.md) ED registration and departure times equal admission and discharge times in every row
+- [Zigong](../datasets/Zigong.md): [Zigong-M001](Zigong-M001.md) No usable mean arterial pressure, FiO2 or pressure-support values: the columns hold only unit strings; [Zigong-T003](Zigong-T003.md) No ICU admission time exists; only ICU discharge is recorded; [Zigong-T008](Zigong-T008.md) Drug events are order times, not administrations
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-C008](EHRSHOT-C008.md) Three lab codes used on the MEDS release are absent from the OMOP build
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-M002](INSPECT-M002.md) Pulmonary-hypertension labels: source codes were not released, so the public code reads labels from the cohort file
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-M002](Synthetic-SNUH-M002.md) No visit_detail rows and no care sites, so ICU stays cannot be identified; [Synthetic-SNUH-Q002](Synthetic-SNUH-Q002.md) Rare codes and rare patient profiles are removed by design
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-C001](K-MIMIC-C001.md) Diagnoses are KCD-8 with only 17 distinct codes; the rest are pooled as Others; [K-MIMIC-T003](K-MIMIC-T003.md) Birth is known by year only, and 79 subjects have no birth event; [K-MIMIC-M001](K-MIMIC-M001.md) Several columns are empty in the release: admission location, language, ethnicity, input rate
 - *This dataset*: [INSPIRE-M006](INSPIRE-M006.md), [INSPIRE-M007](INSPIRE-M007.md), [INSPIRE-M008](INSPIRE-M008.md)
 
 ## Record
 
-Node `finding:INSPIRE-M009` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/INSPIRE-M009/`. Source of truth: `data/findings/INSPIRE.yaml`. JSON: [`api/datasets/INSPIRE.json`](../api/datasets/INSPIRE.json).
+Node `finding:INSPIRE-M009` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/INSPIRE-M009/`. Source of truth: `data/findings/INSPIRE.yaml`. JSON: [`api/datasets/INSPIRE.json`](../api/datasets/INSPIRE.json).

@@ -45,7 +45,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 - Related: [MIMIC-III-T007](MIMIC-III-T007.md) ([MIMIC-III](../datasets/MIMIC-III.md)) MIMIC-III contains 7,870 neonates (2001-2008); they make up about a third of the CareVue subset and are not excluded by MEDS-DEV
 
-Other datasets with findings under [`time:age-capped`](../problems/time/age-capped.md) (13):
+Other datasets with findings under [`time:age-capped`](../problems/time/age-capped.md) (16):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-T003](MIMIC-IV-T003.md) Ages over 89 are recorded as 91; the ETL derives a year-precision birth date from anchor_year minus anchor_age
 - [eICU-CRD](../datasets/eICU.md): [eICU-T003](eICU-T003.md) Age is a string in whole years with '> 89' for the oldest; the ETL sets 90 and derives a pseudo birth date
@@ -57,12 +57,15 @@ Other datasets with findings under [`time:age-capped`](../problems/time/age-capp
 - [MOVER](../datasets/MOVER.md): [MOVER-T002](MOVER-T002.md) The BIRTH_DATE column holds an age in whole years capped at 90; birth is derived with half-year uncertainty
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-T002](MC-MED-T002.md) Age is perturbed by -2..+2 years independently at every visit and clipped to 18-90; there is no birth date; [MC-MED-T003](MC-MED-T003.md) ETL 0.3.0/0.4.0 emit a per-visit AGE event and no MEDS_BIRTH; unreleased main replaces AGE by one estimated MEDS_BIRTH
 - [CDSL](../datasets/CDSL.md): [CDSL-T005](CDSL-T005.md) Age is whole years at admission; MEDS_BIRTH (0.4.0) is a pseudo-date up to a year off, and age appears capped at 90
+- [PIC](../datasets/PICdb.md): [PICdb-T002](PICdb-T002.md) All patients are children (0 to 18 years, median under one year); ages are not capped
+- [Zigong](../datasets/Zigong.md): [Zigong-T005](Zigong-T005.md) Ages above 89 are random numbers from 90 to 120; age is whole years and MEDS_BIRTH is a pseudo date; [Zigong-T006](Zigong-T006.md) Inclusion says 'age > 18' but the release contains minors
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M003](EHRSHOT-M003.md) Adults aged 19-88 only; children and patients 89 or older are excluded
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-M003](INSPECT-M003.md) Adults only, age capped: under 18 and 90 or older removed
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-M002](MedAlign-M002.md) Patients aged 90 or older are removed; HIV results and provider identifiers are redacted
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T007](MEDS-DEV-T007.md) The child exclusion of the first-24h lab tasks is a 'no birth event in the last 6570 days' window and needs a birth event
 - *This dataset*: [MIMIC-III-T007](MIMIC-III-T007.md), [MIMIC-III-S007](MIMIC-III-S007.md)
 
-Other datasets with findings under [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) (9):
+Other datasets with findings under [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) (10):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L013](MIMIC-IV-L013.md) The ICD-9 to ICD-10 switch (October 2015) makes the code edition a proxy for calendar period
 - [eICU-CRD](../datasets/eICU.md): [eICU-L001](eICU-L001.md) ETL pseudo-dates put every hospital discharge on 31 December, so the calendar date reveals time to discharge; [eICU-T002](eICU-T002.md) Hospital stays of the same patient cannot be ordered within a year, so there is no longitudinal history; [eICU-L013](eICU-L013.md) Hospital characteristics and sparse nursing tables fingerprint the site
@@ -70,6 +73,7 @@ Other datasets with findings under [`leakage:deid-artefact`](../problems/leakage
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-T002](INSPIRE-T002.md) The ETL anchors every patient's time zero at 2016-01-01, so all first admissions share one timestamp
 - [MOVER](../datasets/MOVER.md): [MOVER-T007](MOVER-T007.md) 3,839 line/drain removal times in 2057-2058 are a placeholder; the ETL nulls every time after the release date
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-T001](MC-MED-T001.md) All dates are shifted per patient into 2150-2350; only the quarter of the first visit is preserved; [MC-MED-T002](MC-MED-T002.md) Age is perturbed by -2..+2 years independently at every visit and clipped to 18-90; there is no birth date; [MC-MED-T007](MC-MED-T007.md) PMH entries without a date sit at the placeholder 2150-01-01 in ETL 0.3.0/0.4.0 (moved to first ED arrival on main)
+- [Zigong](../datasets/Zigong.md): [Zigong-T001](Zigong-T001.md) All times are hour offsets from hospital admission; the ETL puts every admission at 1970-01-01 00:00; [Zigong-T005](Zigong-T005.md) Ages above 89 are random numbers from 90 to 120; age is whole years and MEDS_BIRTH is a pseudo date
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-L002](EHRSHOT-L002.md) Every patient's dates are shifted by one random offset into 2100-2200; real calendar time is not recoverable; [EHRSHOT-I004](EHRSHOT-I004.md) Person IDs are the source database's IDs; the same patients may appear in INSPECT and MedAlign
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L006](INSPECT-L006.md) Dates are shifted per patient (2100-2200 style); image, report and EHR are linked only through mapping files
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-L004](MedAlign-L004.md) Same STARR-OMOP source as EHRSHOT and INSPECT and as Stanford-pretrained models; overlap is undocumented; [MedAlign-L005](MedAlign-L005.md) Dates are jittered per patient; intervals are preserved; [MedAlign-L006](MedAlign-L006.md) Note text is de-identified by hiding in plain sight: names and identifiers are replaced with realistic surrogates
@@ -77,4 +81,4 @@ Other datasets with findings under [`leakage:deid-artefact`](../problems/leakage
 
 ## Record
 
-Node `finding:MIMIC-III-T003` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/MIMIC-III-T003/`. Source of truth: `data/findings/MIMIC-III.yaml`. JSON: [`api/datasets/MIMIC-III.json`](../api/datasets/MIMIC-III.json).
+Node `finding:MIMIC-III-T003` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MIMIC-III-T003/`. Source of truth: `data/findings/MIMIC-III.yaml`. JSON: [`api/datasets/MIMIC-III.json`](../api/datasets/MIMIC-III.json).

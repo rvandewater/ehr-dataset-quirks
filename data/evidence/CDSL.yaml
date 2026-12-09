@@ -232,7 +232,8 @@ evidence:
   source_date: '2026-12-08'
   accessed: '2026-12-09'
   summary: >-
-    birth: AGE_AT_ADMISSION with value_max 18 (exclusive). birth: AGE_AT_ADMISSION value_max 18.
+    birth: AGE_AT_ADMISSION with value_max 18 (exclusive). birth: AGE_AT_ADMISSION value_max 18. Comment: 'No MEDS_BIRTH:
+    CDSL records the age in whole years at admission ... so birth matches an age below 18 at that admission'.
 - id: EV-1175
   type: docs
   url: >-
@@ -405,7 +406,9 @@ evidence:
   source: Medical-Event-Data-Standard/MEDS-DEV
   source_date: '2026-12-08'
   accessed: '2026-12-09'
-  summary: 'death: code HOSPITAL_DISCHARGE//Death.'
+  summary: >-
+    death: code HOSPITAL_DISCHARGE//Death. 'No MEDS_DEATH: death is only a discharge destination, so it is timed
+    at the (midnight) hospital discharge.' death: code: HOSPITAL_DISCHARGE//Death.
 - id: EV-1192
   type: code
   url: >-

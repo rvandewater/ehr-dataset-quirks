@@ -124,6 +124,26 @@ Limited by: [ALOTT-M006](../findings/ALOTT-M006.md) No coded procedures, DRG, no
 
 Evidence: [EV-1242](../evidence/ALOTT.md#EV-1242) ([physionet.org/content/alott/1.0.0](https://physionet.org/content/alott/1.0.0/))
 
+### PIC { #PICdb }
+
+<span class="sev sev-high">not possible</span> · *inferred*
+
+No DRG or billing table.
+
+Limited by: [PICdb-M004](../findings/PICdb-M004.md) No clinical notes, report contents, waveforms, procedure codes, DRG or transfer history
+
+Evidence: [EV-1312](../evidence/PICdb.md#EV-1312) ([pmc.ncbi.nlm.nih.gov/articles/PMC6957490](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/))
+
+### Zigong { #Zigong }
+
+<span class="sev sev-high">not possible</span> · *inferred*
+
+No DRG or billing data in the release.
+
+Limited by: [Zigong-M003](../findings/Zigong-M003.md) Seven tables only: no procedures, microbiology, waveforms or administration records
+
+Evidence: [EV-1381](../evidence/Zigong.md#EV-1381) ([physionet.org/content/icu-infection-zigong-fourth/1.1](https://physionet.org/content/icu-infection-zigong-fourth/1.1/))
+
 ### EHRSHOT { #EHRSHOT }
 
 <span class="sev sev-info">unknown</span>
@@ -148,6 +168,22 @@ No MEDS-DEV predicates; not assessed on data.
 
 Evidence: [EV-0911](../evidence/MedAlign.md#EV-0911) ([github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf87...](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets))
 
+### Synthetic-SNUH { #Synthetic-SNUH }
+
+<span class="sev sev-high">not possible</span> · *inferred*
+
+No cost or DRG tables are listed in the export.
+
+Evidence: [EV-1585](../evidence/Synthetic-SNUH.md#EV-1585) ([khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0))
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-high">not possible</span> · *inferred*
+
+No DRG table among the 15 workbooks.
+
+Evidence: [EV-1639](../evidence/K-MIMIC.md#EV-1639) ([ji-ch01/K-MIMIC-MEDS@61fb383: README.md](https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/README.md))
+
 ### OMOP route (generic) { #OMOP }
 
 <span class="sev sev-high">not possible</span> · *inferred*
@@ -160,7 +196,7 @@ Evidence: [EV-0873](../evidence/EHRSHOT.md#EV-0873) ([rvandewater/OMOP_MEDS#94](
 
 ## No record
 
-Unknown for: [PIC](../datasets/PICdb.md), [Zigong](../datasets/Zigong.md), [Synthetic-SNUH](../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (0)
 

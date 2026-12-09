@@ -158,13 +158,25 @@ MEDS-DEV `ALOTT` predicate: `regex ^HOSPITAL_DISCHARGE//.*`
 
 ### PIC { #PICdb }
 
-No task-support record; status unknown.
+<span class="sev sev-medium">caveat</span> · pattern `^HOSPITAL_DISCHARGE//.*`
+
+HOSPITAL_DISCHARGE//&lt;discharging department> at DISCHTIME. All DIAGNOSIS//ICD//10CN// codes share the timestamp, and for deaths MEDS_DEATH almost always does too. The suffix is a department, not a disposition.
+
+Limited by: [PICdb-L001](../findings/PICdb-L001.md) Diagnosis codes are billing codes assigned at the end of the stay, with no timestamp; the ETL stamps them at discharge; [PICdb-L004](../findings/PICdb-L004.md) MEDS_DEATH uses the earliest ADMISSIONS.DEATHTIME (fallback DOD) and almost always coincides with discharge
+
+Evidence: [EV-1366](../evidence/PICdb.md#EV-1366) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L176-L184](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L176-L184)), [EV-1365](../evidence/PICdb.md#EV-1365) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/predicates.yaml#L8-L11](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/predicates.yaml#L8-L11))
 
 MEDS-DEV `PICdb` predicate: `regex ^HOSPITAL_DISCHARGE//.*`
 
 ### Zigong { #Zigong }
 
-No task-support record; status unknown.
+<span class="sev sev-medium">caveat</span> · pattern `HOSPITAL_DISCHARGE`
+
+HOSPITAL_DISCHARGE at anchor + DISCHARGE_DATE_TIME hours, one per subject. All diagnoses, DISCHARGE_DEPARTMENT// and moved deaths (MEDS_DEATH) share this timestamp. Prescriptions can be timed after it. The code itself does not encode disposition.
+
+Limited by: [Zigong-L003](../findings/Zigong-L003.md) Diagnoses have no time in the source; the ETL stamps all of them at hospital discharge; [Zigong-L005](../findings/Zigong-L005.md) Death_Date has about day precision; the ETL moves deaths dated before discharge to the discharge timestamp; [Zigong-L010](../findings/Zigong-L010.md) Prescriptions are not bounded by discharge: orders can follow HOSPITAL_DISCHARGE and MEDS_DEATH
+
+Evidence: [EV-1448](../evidence/Zigong.md#EV-1448) ([rvandewater/Zigong_MEDS@a7608bc: src/Zigong_MEDS/event_configs.yaml#L140-L147](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L140-L147)), [EV-1447](../evidence/Zigong.md#EV-1447) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Zigong/predicates.yaml#L18-L21](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L18-L21))
 
 MEDS-DEV `Zigong` predicate: `HOSPITAL_DISCHARGE`
 
@@ -202,9 +214,25 @@ Evidence: [EV-0911](../evidence/MedAlign.md#EV-0911) ([github.com/Medical-Event-
 
 ### Synthetic-SNUH { #Synthetic-SNUH }
 
-No task-support record; status unknown.
+<span class="sev sev-medium">caveat</span> · pattern `Visit//IP//end`
+
+Visit//IP//end at 23:59:59 of visit_end_date; ties with every other event of that day, including 43 of 48 deaths.
+
+Limited by: [Synthetic-SNUH-T001](../findings/Synthetic-SNUH-T001.md) The export has dates only: every *_datetime column is empty; [Synthetic-SNUH-L001](../findings/Synthetic-SNUH-L001.md) Death and discharge share a timestamp, so in-hospital mortality labels depend on tie-breaking; [Synthetic-SNUH-S004](../findings/Synthetic-SNUH-S004.md) A stay ending on the admission day spans 00:00 to 23:59:59, and length of stay is counted in whole days
+
+Evidence: [EV-1614](../evidence/Synthetic-SNUH.md#EV-1614) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L6-L9](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L6-L9)), [EV-1591](../evidence/Synthetic-SNUH.md#EV-1591) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L79-L81](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L79-L81))
 
 MEDS-DEV `Synthetic-SNUH` predicate: `Visit//IP//end`
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-medium">caveat</span> · pattern `^HOSPITAL_DISCHARGE//.*`
+
+HOSPITAL_DISCHARGE//&lt;location>; 11-19% of events follow it and the code can read Died.
+
+Limited by: [K-MIMIC-L001](../findings/K-MIMIC-L001.md) 11-19% of bedside and laboratory events are timestamped after hospital discharge; [K-MIMIC-L004](../findings/K-MIMIC-L004.md) The discharge location carries the outcome: HOSPITAL_DISCHARGE//Died
+
+Evidence: [EV-1645](../evidence/K-MIMIC.md#EV-1645) ([rvandewater/K_MIMIC_MEDS@de3f383: src/K_MIMIC_MEDS/configs/event_configs.yaml#L152-L154](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L152-L154)), [EV-1640](../evidence/K-MIMIC.md#EV-1640) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L120-L138](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L120-L138))
 
 ### OMOP route (generic) { #OMOP }
 
@@ -218,7 +246,7 @@ Evidence: [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6
 
 ## No record
 
-Unknown for: [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (143)
 

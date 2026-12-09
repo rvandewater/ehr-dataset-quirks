@@ -26,8 +26,8 @@ Every dataset with a MEDS ETL or a MEDS-DEV entry that was found on 2026-12-08. 
 | [HiRID](HiRID.md) | 1.1.1 | PhysioNet | rvandewater/HIRID_MEDS (0.3.0) | HIRID | 69 | 9 |
 | [SICdb](SICdb.md) | 1.0.8 | PhysioNet | rvandewater/SICdb_MEDS (0.4.0) | SICdb | 67 | 8 |
 | [NWICU](NWICU.md) | 0.1.0 | PhysioNet | rvandewater/NWICU_MEDS (1.2.0) | NWICU | 52 | 11 |
-| [PIC](PICdb.md) | 1.1.0 | PhysioNet | rvandewater/PICdb_MEDS (0.3.0) | PICdb | 0 | 0 |
-| [Zigong](Zigong.md) | 1.1 | PhysioNet | rvandewater/Zigong_MEDS (0.7.0) | Zigong | 0 | 0 |
+| [PIC](PICdb.md) | 1.1.0 | PhysioNet | rvandewater/PICdb_MEDS (0.3.0) | PICdb | 45 | 9 |
+| [Zigong](Zigong.md) | 1.1 | PhysioNet | rvandewater/Zigong_MEDS (0.7.0) | Zigong | 44 | 13 |
 
 ## Perioperative
 
@@ -55,14 +55,14 @@ Every dataset with a MEDS ETL or a MEDS-DEV entry that was found on 2026-12-08. 
 |---|---|---|---|---|---|---|
 | [EHRSHOT](EHRSHOT.md) | v3.2 (OMOP tables, per MEDS-DEV); MEDS release EHRSHOT_MEDS.zip | Redivis (Stanford) | none for the native MEDS release (som-shahlab/ehrshot-benchmark); rvandewater/OMOP_MEDS for the OMOP release (OMOP_MEDS v0.7.0) | EHRShot, EHRShot-OMOP | 44 | 8 |
 | [INSPECT](INSPECT.md) | v1.2 (per MEDS-DEV) | Redivis / Stanford AIMI | Medical-Event-Data-Standard/meds_etl (meds_etl_omop); rvandewater/OMOP_MEDS (meds_etl 0.3.11; OMOP_MEDS v0.7.0) | INSPECT, INSPECT-OMOP | 28 | 7 |
-| [MedAlign](MedAlign.md) | to-be-verified | Redivis (Stanford) | no dedicated ETL; OMOP route (meds_etl_omop / OMOP_MEDS) — MEDS route to be confirmed in research | none | 20 | 3 |
+| [MedAlign](MedAlign.md) | v1.3 | Redivis (Stanford) | no dedicated ETL; OMOP route (meds_etl_omop / OMOP_MEDS) | none | 20 | 3 |
 
 ## Synthetic
 
 | Dataset | Latest version | Host | MEDS ETL (latest release) | MEDS-DEV entry | Findings | High |
 |---|---|---|---|---|---|---|
-| [Synthetic-SNUH](Synthetic-SNUH.md) | 4.0.0 | KHDP (Korean Health Data Platform) | rvandewater/OMOP_MEDS (v0.7.0) | Synthetic-SNUH | 0 | 0 |
-| [Synthetic K-MIMIC](K-MIMIC.md) | to-be-verified | KHDP (Korean Health Data Platform) | rvandewater/K_MIMIC_MEDS (no release yet); ji-ch01/K-MIMIC-MEDS (earlier ETL) | none | 0 | 0 |
+| [Synthetic-SNUH](Synthetic-SNUH.md) | 4.0.0 | KHDP (Korean Health Data Platform) | rvandewater/OMOP_MEDS (v0.7.0) | Synthetic-SNUH | 23 | 7 |
+| [Synthetic K-MIMIC](K-MIMIC.md) | 2.0.0 | KHDP (Korean Health Data Platform) | rvandewater/K_MIMIC_MEDS (no release yet); ji-ch01/K-MIMIC-MEDS (earlier ETL) | none | 25 | 8 |
 
 ## Generic conversion route
 
@@ -74,7 +74,7 @@ Every dataset with a MEDS ETL or a MEDS-DEV entry that was found on 2026-12-08. 
 
 | Dataset | Latest version | Host | MEDS ETL (latest release) | MEDS-DEV entry | Findings | High |
 |---|---|---|---|---|---|---|
-| [MEDS-DEV and ACES (general)](MEDS-DEV.md) | MEDS-DEV commit ec07466 (2026-12-08) | GitHub | n/a | none | 0 | 0 |
+| [MEDS-DEV and ACES (general)](MEDS-DEV.md) | MEDS-DEV commit ec07466 (2026-12-08) | GitHub | n/a | none | 52 | 17 |
 
 ## Considered and not given a page
 

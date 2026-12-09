@@ -50,4 +50,4 @@ Other datasets with findings under [`time:timezone`](../problems/time/timezone.m
 
 ## Record
 
-Node `finding:eICU-T004` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/eICU-T004/`. Source of truth: `data/findings/eICU.yaml`. JSON: [`api/datasets/eICU.json`](../api/datasets/eICU.json).
+Node `finding:eICU-T004` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/eICU-T004/`. Source of truth: `data/findings/eICU.yaml`. JSON: [`api/datasets/eICU.json`](../api/datasets/eICU.json).

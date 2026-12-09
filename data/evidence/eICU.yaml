@@ -1147,7 +1147,11 @@ evidence:
     ... at least 35.0% of its negatives have their only ICU stamp in the 24 h before admission. The proposed fix
     is a window excluding stays with an ICU admission in the 24 h before admission, on every dataset. That fix is
     still to be measured.' 47.5% of stays have an ICU admission; at least 35.0% of negatives have their only ICU
-    stamp in the 24 h before admission. 'Its ICU times look date-only'.
+    stamp in the 24 h before admission. 'Its ICU times look date-only'. Open PR removing PICdb from both icu_transfer
+    tasks. PICdb: 99.4% of hospital stays have an ICU admission (77 stays without); task prevalence 0.748. Evidence
+    table and removal; PICdb_MEDS#24 raised for the timestamps. ICU-transfer prevalence and negatives. Open. On
+    ICU-only databases nearly every hospital stay has an ICU admission; the few negatives are mostly ICU stays stamped
+    just before the hospital admission; retraining without ICU markers still gave AUROC 0.995 and 0.992.
 - id: EV-0308
   type: docs
   url: >-
@@ -1953,7 +1957,12 @@ evidence:
     a dataset on a task. 'Rule: a pair is unlisted when any split ... has fewer than 10 positive or fewer than 10
     negative labels'; details section 'MC-MED (144 tasks)'. Rule and 'MC-MED (144 tasks)'. Details 'CDSL (15 tasks)'.
     CDSL (15 tasks). ALOTT unlisted from 97 tasks, mostly multi-year new_diagnosis and disease_progression tasks.
-    Details section 'ALOTT (97 tasks)'. ALOTT (97 tasks).
+    Details section 'ALOTT (97 tasks)'. ALOTT (97 tasks). Unlisted pairs, PICdb (8 tasks). PICdb: 8 tasks unlisted.
+    States that the CDSL and Zigong dataset READMEs no longer list their unlisted tasks. Unlisted pairs, Zigong
+    (5 tasks): the four first_24h abnormal-lab tasks and all_cause_mortality_365d. Zigong: 5 tasks unlisted. Merged
+    2026-12-07. 'a pair is unlisted when any split (train, tuning, held_out) of its cohort has fewer than 10 positive
+    or fewer than 10 negative labels. A missing split counts as empty.' Cohorts extracted with ACES 0.8.2 on the
+    full datasets; no label counts are published.
 - id: EV-0388
   type: code
   url: >-
@@ -2029,7 +2038,9 @@ evidence:
     -> DIAGNOSIS//ICD//10CM//'. 'CDSL | CDSL-MEDS 0.0.1 -> 0.2.0 | ... none (labs and stays unchanged; ICD, medication
     and UNK renames are not used)'. Row: 'ALOTT | ALOTT-MEDS 0.0.1 -> 0.2.0 | ... none (no predicate uses the renamed
     medication, order-end or ICD codes) | full 0.2.0: 136 / 0'; rename table 'ALOTT | 127 | DIAGNOSIS//ICD//10//
-    -> DIAGNOSIS//ICD//10CM//'.
+    -> DIAGNOSIS//ICD//10CM//'. PICdb: PICdb-MEDS 0.0.3 -> 0.2.0; '(ADMISSION_)DIAGNOSIS//ICD10_CN// -> ...DIAGNOSIS//ICD//10CN//'.
+    Zigong: Zigong-MEDS 0.3.0 -> 0.5.0, predicates unchanged. Merged 2026-11-23. Pins moved for 12 datasets; the
+    ETL renames broke 100 to 141 diagnosis-group regexes per dataset in a parallel PR until the prefixes were rewritten.
 - id: EV-0394
   type: landing-page
   url: https://physionet.org/content/eicu-crd/
@@ -2135,7 +2146,10 @@ evidence:
     mortality drop CDSL, eICU, HIRID, MC-MED and PICdb, which don't record deaths up to the horizon.' Fixed-horizon
     and post-discharge mortality drop HIRID. 'In-hospital ICU transfer drops SICdb (42 samples, all positive, so
     AUROC is undefined).' 'MC-MED maps it to its ED diagnoses and its past-medical-history codes (PMH//ICD), which
-    recorded existing disease the exclusion missed.' Fixed-horizon and post-discharge mortality drop CDSL.
+    recorded existing disease the exclusion missed.' Fixed-horizon and post-discharge mortality drop CDSL. Merged
+    2026-12-02. Sex-specific outcomes restricted by patient_demographics; <disease>_history exclusion predicates;
+    deaths at or before the prediction time excluded; datasets without death follow-up dropped from fixed-horizon
+    and post-discharge mortality; SICdb dropped from in-hospital ICU transfer.
 - id: EV-0406
   type: docs
   url: >-

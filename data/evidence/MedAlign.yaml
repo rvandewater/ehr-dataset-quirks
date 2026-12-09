@@ -56,7 +56,7 @@ evidence:
   source: Medical-Event-Data-Standard/MEDS-DEV
   source_date: '2026-12-08'
   accessed: '2026-12-09'
-  summary: Dataset folder list. No MedAlign entry.
+  summary: Dataset folder list. No MedAlign entry. No K-MIMIC folder.
 - id: EV-0912
   type: docs
   url: >-

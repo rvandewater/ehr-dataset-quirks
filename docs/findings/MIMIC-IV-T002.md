@@ -42,7 +42,7 @@ Limits these capabilities for defining tasks on this dataset:
 - Related: [MIMIC-IV-L013](MIMIC-IV-L013.md) ([MIMIC-IV](../datasets/MIMIC-IV.md)) The ICD-9 to ICD-10 switch (October 2015) makes the code edition a proxy for calendar period
 - Related: [MIMIC-IV-I002](MIMIC-IV-I002.md) ([MIMIC-IV](../datasets/MIMIC-IV.md)) v3.0 (July 2024) added 2020-2022 stays and grew the cohort from 299,712 to 364,627 patients
 
-Other datasets with findings under [`time:date-shifted`](../problems/time/date-shifted.md) (13):
+Other datasets with findings under [`time:date-shifted`](../problems/time/date-shifted.md) (15):
 
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-T001](MIMIC-III-T001.md) Dates are shifted per patient into 2100-2200; time of day, weekday and season are kept, the year and inter-patient order are lost; [MIMIC-III-T002](MIMIC-III-T002.md) The admission year is not available; the charting system is the only public proxy for calendar period
 - [AmsterdamUMCdb](../datasets/AUMCdb.md): [AUMCdb-T002](AUMCdb-T002.md) The ETL invents timestamps: every patient's first admission is placed at 1 January 2003 or 2010, 00:00; [AUMCdb-T010](AUMCdb-T010.md) The first and last years are partial: 713 admissions in 2003 and 339 in 2016, against 1,400 to 2,500 in other years
@@ -54,12 +54,14 @@ Other datasets with findings under [`time:date-shifted`](../problems/time/date-s
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-L008](MC-MED-L008.md) Chronological split provided by the authors drops 13,007 visits; the ETL ignores both provided splits; [MC-MED-T001](MC-MED-T001.md) All dates are shifted per patient into 2150-2350; only the quarter of the first visit is preserved
 - [CDSL](../datasets/CDSL.md): [CDSL-T001](CDSL-T001.md) Dates are shifted per patient_id into the far future; time of day and weekday are kept
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-T001](ALOTT-T001.md) Dates are shifted by a random -180..+180 days per patient; the time of day is kept
+- [PIC](../datasets/PICdb.md): [PICdb-T001](PICdb-T001.md) Dates are shifted 50 to 100 years into the future per patient; time of day, weekday and season are kept
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-L002](EHRSHOT-L002.md) Every patient's dates are shifted by one random offset into 2100-2200; real calendar time is not recoverable
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L006](INSPECT-L006.md) Dates are shifted per patient (2100-2200 style); image, report and EHR are linked only through mapping files
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-L005](MedAlign-L005.md) Dates are jittered per patient; intervals are preserved
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-T002](K-MIMIC-T002.md) Dates are shifted into the far future; pandas nanosecond timestamps overflow
 - *This dataset*: [MIMIC-IV-M013](MIMIC-IV-M013.md), [MIMIC-IV-T001](MIMIC-IV-T001.md)
 
-Other datasets with findings under [`leakage:future-info-static`](../problems/leakage/future-info-static.md) (9):
+Other datasets with findings under [`leakage:future-info-static`](../problems/leakage/future-info-static.md) (11):
 
 - [eICU-CRD](../datasets/eICU.md): [eICU-L014](eICU-L014.md) Admission weight and height are stamped at unit admission although eICU has no entry time for them
 - [AmsterdamUMCdb](../datasets/AUMCdb.md): [AUMCdb-L006](AUMCdb-L006.md) The admission code contains 'location' (IC, MC, IC&MC, MC&IC), which describes the whole stay including a later transfer
@@ -67,10 +69,12 @@ Other datasets with findings under [`leakage:future-info-static`](../problems/le
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-L002](INSPIRE-L002.md) Each operation adds a static VITALDB_CASE_ID row, so static rows reveal how many operations a patient will have
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-L005](MC-MED-L005.md) PMH and home-medication entries dated at or just after a visit appear mostly for patients who later returned; [MC-MED-L006](MC-MED-L006.md) visits.csv has next-visit outcome and visit-count columns on each row; the ETL does not extract them
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-T009](ALOTT-T009.md) Demographics and allergies have no time and become static events, visible from the start of the record
+- [Zigong](../datasets/Zigong.md): [Zigong-L002](Zigong-L002.md) INFECTION_SITE is emitted at hospital admission although infection status comes from diagnosis descriptions
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L005](INSPECT-L005.md) Stanford's MEDS release keeps unknown times at midnight and does not move billing diagnoses
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-L003](MedAlign-L003.md) The 'time anchor' of each record is its most recent timestamp; questions are asked at the end of the record
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L004](OMOP-L004.md) meds_etl stores the visit end as an 'end' column on the admission row; [OMOP-L005](OMOP-L005.md) DISCHARGED_TO and visit-level attributes: placed at visit end by OMOP_MEDS, and visit joins can carry future information; [OMOP-L006](OMOP-L006.md) Era tables are derived over whole eras; start events carried end-of-era counts before 0.7.0
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T005](MEDS-DEV-T005.md) Static (null-time) rows are dropped by ACES unless used as patient_demographics, but every model sample can read them
 
 ## Record
 
-Node `finding:MIMIC-IV-T002` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/MIMIC-IV-T002/`. Source of truth: `data/findings/MIMIC-IV.yaml`. JSON: [`api/datasets/MIMIC-IV.json`](../api/datasets/MIMIC-IV.json).
+Node `finding:MIMIC-IV-T002` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MIMIC-IV-T002/`. Source of truth: `data/findings/MIMIC-IV.yaml`. JSON: [`api/datasets/MIMIC-IV.json`](../api/datasets/MIMIC-IV.json).

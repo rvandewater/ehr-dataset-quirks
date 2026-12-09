@@ -44,7 +44,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`coding:local-ids`](../problems/coding/local-ids.md) (14):
+Other datasets with findings under [`coding:local-ids`](../problems/coding/local-ids.md) (17):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-S003](MIMIC-IV-S003.md) The MEDS-DEV hemoglobin and WBC predicates use rarely used lab itemids instead of the main hematology items; [MIMIC-IV-C001](MIMIC-IV-C001.md) Chart, lab and output items use local itemids; standard vocabularies come only from mimic-code maps with partial coverage; [MIMIC-IV-I008](MIMIC-IV-I008.md) v3.0 shipped with unintentionally changed lab itemids; anything built on v3.0 has a different lab vocabulary; [MIMIC-IV-Q003](MIMIC-IV-Q003.md) Lab values are copied into the ICU chart and heights are charted twice, so the same measurement appears under several codes
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-M004](MIMIC-III-M004.md) CareVue and MetaVision use disjoint item ids for the same concept, and CareVue has extra free-text duplicates; [MIMIC-III-M009](MIMIC-III-M009.md) Lab values are copied into chartevents; CareVue has charted glucose items that the lab predicates do not cover; [MIMIC-III-S002](MIMIC-III-S002.md) MAP is defined from four CareVue chart items mixing invasive and cuff pressures; there is no SpO2 predicate; [MIMIC-III-C004](MIMIC-III-C004.md) Lab item ids have LOINC for most but not all items; charted items have no standard vocabulary
@@ -57,12 +57,15 @@ Other datasets with findings under [`coding:local-ids`](../problems/coding/local
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-C004](MC-MED-C004.md) Labs, orders and medications use local names and identifiers; no LOINC, RxNorm or ATC in the MEDS build
 - [CDSL](../datasets/CDSL.md): [CDSL-C003](CDSL-C003.md) Lab codes are local item strings with the unit in the code; one analyte has several items
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-C002](ALOTT-C002.md) All non-diagnosis codes are local: Epic procedure ids, flowsheet ids and medication names; no LOINC, RxNorm or NDC; [ALOTT-C003](ALOTT-C003.md) One analyte is spread over many lab codes: panel id times two component spellings; [ALOTT-L004](ALOTT-L004.md) Emergency response team events, the dataset's intended outcome, are ordinary flowsheet rows without a dedicated code
+- [PIC](../datasets/PICdb.md): [PICdb-C002](PICdb-C002.md) Item identifiers are local character strings; LOINC exists for part of the lab dictionary only; [PICdb-M007](PICdb-M007.md) Microbiology rows often lack an antibiotic id; some specimen ids are composites missing from D_ITEMS
+- [Zigong](../datasets/Zigong.md): [Zigong-C002](Zigong-C002.md) Labs and drugs use local names; the same analyte appears under several panel categories
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-C005](EHRSHOT-C005.md) Codes are OMOP vocabulary codes plus Stanford-local vocabularies; codes.parquet has no descriptions; [EHRSHOT-C007](EHRSHOT-C007.md) ICU stays are identified by care-site codes in the MEDS release and by a visit_detail concept in the OMOP release
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-T003](INSPECT-T003.md) Hospital admissions need Stanford-local visit strings; Visit/IP alone is not a stay; [INSPECT-T004](INSPECT-T004.md) ICU stays come as several visit_detail segments; visit_detail source concepts are always 0
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-C001](K-MIMIC-C001.md) Diagnoses are KCD-8 with only 17 distinct codes; the rest are pooled as Others; [K-MIMIC-C002](K-MIMIC-C002.md) Item ids are opaque local codes; labs carry Korean EDI codes and almost nothing matches MIMIC-IV; [K-MIMIC-C003](K-MIMIC-C003.md) Every ICD procedure is labelled ICD9CM, but only the dotted codes are; Excel dropped leading zeros
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C002](OMOP-C002.md) Before 0.7.0 drug, era, device and specimen codes ended in a concept_id and could collide with real codes; [OMOP-M001](OMOP-M001.md) Rows with concept 0 and no source mapping are dropped by meds_etl; OMOP_MEDS emits OMOP_&lt;table>//UNK; [OMOP-C007](OMOP-C007.md) Care site only as free text on the visit event
 - *This dataset*: [MOVER-C003](MOVER-C003.md), [MOVER-C004](MOVER-C004.md)
 
-Other datasets with findings under [`missing:units`](../problems/missing/units.md) (13):
+Other datasets with findings under [`missing:units`](../problems/missing/units.md) (17):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-C002](MIMIC-IV-C002.md) Units are part of the code; rows without a unit get //UNK and one item can be split across several unit codes; [MIMIC-IV-S004](MIMIC-IV-S004.md) MEDS-DEV lab predicates match one exact item-and-unit code, and mean arterial pressure exists only in ICU charting; [MIMIC-IV-C008](MIMIC-IV-C008.md) omr holds only blood pressure, weight, height, BMI and eGFR, with unit-less variants and string values
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-M010](MIMIC-III-M010.md) Units sit in the code string; a row with a missing or different unit becomes a different code
@@ -75,11 +78,15 @@ Other datasets with findings under [`missing:units`](../problems/missing/units.m
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-C005](MC-MED-C005.md) Temperature is in Celsius at triage but Fahrenheit in the vitals table; lab units are part of the code
 - [CDSL](../datasets/CDSL.md): [CDSL-M003](CDSL-M003.md) No units for vital signs, age, urine output or medication dose; only labs carry a unit; [CDSL-L007](CDSL-L007.md) The medication start event carries the course's average daily dose, a quantity known only when the course ends
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-M003](ALOTT-M003.md) No units for flowsheet, lab or order values; values indicate weight in ounces, height in inches, temperature in Fahrenheit
+- [PIC](../datasets/PICdb.md): [PICdb-M005](PICdb-M005.md) Units are part of the code; missing units become UNK and intra-operative vitals take units from the dictionary
+- [Zigong](../datasets/Zigong.md): [Zigong-M004](Zigong-M004.md) Lab unit is part of the code; a missing unit becomes UNK and events carry no unit column
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-C003](EHRSHOT-C003.md) Lab results without a unit: EHRSHOT's labelers skip them, ACES cannot filter on units
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-M003](Synthetic-SNUH-M003.md) Measurement units are not recorded
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C003](OMOP-C003.md) Units: a code modifier from unit concept or source value; before 0.7.0 the unit was a concept_id
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C004](MEDS-DEV-C004.md) Lab thresholds live in each dataset's predicates, in that dataset's units; the task file's numbers are guidance only; [MEDS-DEV-C005](MEDS-DEV-C005.md) Lab predicates are exact code strings that embed item and unit, so an ETL rename silently empties them; [MEDS-DEV-E002](MEDS-DEV-E002.md) MEDS-Extract drops rows whose code has a null component or whose time cannot be parsed leniently; [MEDS-DEV-E005](MEDS-DEV-E005.md) MEDS has no field for units: they sit in the code string, a row column or code metadata, depending on the ETL
 - *This dataset*: [MOVER-C006](MOVER-C006.md)
 
-Other datasets with findings under [`missing:mixed-units`](../problems/missing/mixed-units.md) (11):
+Other datasets with findings under [`missing:mixed-units`](../problems/missing/mixed-units.md) (15):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-C002](MIMIC-IV-C002.md) Units are part of the code; rows without a unit get //UNK and one item can be split across several unit codes; [MIMIC-IV-C003](MIMIC-IV-C003.md) Some lab itemids are recorded in more than one unit, or with a unit that is sometimes missing
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-M010](MIMIC-III-M010.md) Units sit in the code string; a row with a missing or different unit becomes a different code; [MIMIC-III-S003](MIMIC-III-S003.md) Lab predicates name one itemid-and-unit code each, pool chemistry with blood-gas items, and ignore charted copies
@@ -89,11 +96,15 @@ Other datasets with findings under [`missing:mixed-units`](../problems/missing/m
 - [SICdb](../datasets/SICdb.md): [SICdb-C005](SICdb-C005.md) Lab units come from d_references: 'g/L' on cell counts means 10^9/L, and some labs and vitals have no unit; [SICdb-C008](SICdb-C008.md) Medication Amount is per entry and AmountPerMinute a per-minute rate in the same unit; the rate unit was mislabelled until after 0.4.0
 - [NWICU](../datasets/NWICU.md): [NWICU-C003](NWICU-C003.md) One lab item is recorded under several unit spellings, and the unit is part of the MEDS code
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-C005](MC-MED-C005.md) Temperature is in Celsius at triage but Fahrenheit in the vitals table; lab units are part of the code
+- [PIC](../datasets/PICdb.md): [PICdb-C004](PICdb-C004.md) Laboratory values are in SI units; [PICdb-M005](PICdb-M005.md) Units are part of the code; missing units become UNK and intra-operative vitals take units from the dictionary
+- [Zigong](../datasets/Zigong.md): [Zigong-C004](Zigong-C004.md) Labs are in SI units, so MEDS-DEV thresholds are converted (creatinine umol/L, hemoglobin g/L); [Zigong-M004](Zigong-M004.md) Lab unit is part of the code; a missing unit becomes UNK and events carry no unit column; [Zigong-M005](Zigong-M005.md) Two blood-gas hemoglobin codes are labelled g/L but hold g/dL values; some TCO2 codes are implausible
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-C001](EHRSHOT-C001.md) LOINC 6690-2 (leukocytes) holds erythrocyte-scale values; MEDS-DEV uses LOINC 20584-9 for white cells; [EHRSHOT-C002](EHRSHOT-C002.md) Glucose values are in mg/dL even under LOINC codes defined as moles per volume; [EHRSHOT-C004](EHRSHOT-C004.md) The official hyperkalaemia labeler converts mg/dL potassium with the glucose factor 18
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-C001](INSPECT-C001.md) Lab predicates need INSPECT-specific exclusions (WBC 6690-2 partly per uL, haemoglobin and bicarbonate codes)
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-Q002](K-MIMIC-Q002.md) Some glucose results look like mmol/L values recorded under mg/dL
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C003](OMOP-C003.md) Units: a code modifier from unit concept or source value; before 0.7.0 the unit was a concept_id
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C004](MEDS-DEV-C004.md) Lab thresholds live in each dataset's predicates, in that dataset's units; the task file's numbers are guidance only
 - *This dataset*: [MOVER-C002](MOVER-C002.md)
 
 ## Record
 
-Node `finding:MOVER-C005` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/MOVER-C005/`. Source of truth: `data/findings/MOVER.yaml`. JSON: [`api/datasets/MOVER.json`](../api/datasets/MOVER.json).
+Node `finding:MOVER-C005` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MOVER-C005/`. Source of truth: `data/findings/MOVER.yaml`. JSON: [`api/datasets/MOVER.json`](../api/datasets/MOVER.json).

@@ -24,9 +24,9 @@ Diff the table list of the dataset version against the ETL's event configuration
 
 | Affected | Checked, not affected | Not assessed |
 |---|---|---|
-| [MIMIC-IV](#MIMIC-IV), [MIMIC-III](#MIMIC-III), [eICU-CRD](#eICU), [SICdb](#SICdb), [NWICU](#NWICU), [MOVER](#MOVER), [ALOTT](#ALOTT), [MedAlign](#MedAlign), [OMOP route (generic)](#OMOP) | [AmsterdamUMCdb](../../datasets/AUMCdb.md) | [HiRID](../../datasets/HiRID.md), [INSPIRE](../../datasets/INSPIRE.md), [MC-MED](../../datasets/MC-MED.md), [CDSL](../../datasets/CDSL.md), [PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [EHRSHOT](../../datasets/EHRSHOT.md), [INSPECT](../../datasets/INSPECT.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md) |
+| [MIMIC-IV](#MIMIC-IV), [MIMIC-III](#MIMIC-III), [eICU-CRD](#eICU), [SICdb](#SICdb), [NWICU](#NWICU), [MOVER](#MOVER), [ALOTT](#ALOTT), [PIC](#PICdb), [Zigong](#Zigong), [MedAlign](#MedAlign), [Synthetic-SNUH](#Synthetic-SNUH), [OMOP route (generic)](#OMOP) | [AmsterdamUMCdb](../../datasets/AUMCdb.md) | [HiRID](../../datasets/HiRID.md), [INSPIRE](../../datasets/INSPIRE.md), [MC-MED](../../datasets/MC-MED.md), [CDSL](../../datasets/CDSL.md), [EHRSHOT](../../datasets/EHRSHOT.md), [INSPECT](../../datasets/INSPECT.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md) |
 
-## Datasets affected (9)
+## Datasets affected (12)
 
 ### MIMIC-IV { #MIMIC-IV }
 
@@ -98,11 +98,33 @@ Evidence: [EV-1035](../../evidence/MOVER.md#EV-1035) [MOVER_MEDS README, section
 
 Evidence: [EV-1273](../../evidence/ALOTT.md#EV-1273) [ALOTT_MEDS 0.2.0 src/ALOTT_MEDS/event_configs.yaml (MESSY event configuration)](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/src/ALOTT_MEDS/event_configs.yaml#L357-L359); [EV-1249](../../evidence/ALOTT.md#EV-1249) [ALOTT_MEDS 0.2.0 README](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/README.md#L343-L361)
 
+### PIC { #PICdb }
+
+**[PICdb-M004](../../findings/PICdb-M004.md)** <span class="sev sev-medium">medium</span> *dataset, inferred* · **No clinical notes, report contents, waveforms, procedure codes, DRG or transfer history.** Free-text documents are in Chinese and were not released; only NLP-extracted symptoms are. OR_EXAM_REPORTS records that an examination took place (type, item, body part) without the report. There are no bedside waveforms, no coded procedures (SURGERY_INFO has free-text surgery names and anaesthesia methods), no DRG or billing table and no ward transfer table.
+
+Evidence: [EV-1309](../../evidence/PICdb.md#EV-1309) [PhysioNet: Paediatric Intensive Care database v1.1.0](https://physionet.org/content/picdb/1.1.0/); [EV-1345](../../evidence/PICdb.md#EV-1345) [PIC official documentation source (Healthink/PIC pic-doc): OR_EXAM_REPORTS page](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/or_exam_report.vue); [EV-1312](../../evidence/PICdb.md#EV-1312) [Zeng et al. 2020, PIC, a paediatric-specific intensive care database, Scientific Data 7:14](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)
+
+### Zigong { #Zigong }
+
+**[Zigong-M003](../../findings/Zigong-M003.md)** <span class="sev sev-medium">medium</span> *dataset, inferred* · **Seven tables only: no procedures, microbiology, waveforms or administration records.** The release consists of dtBaseline, dtDrugs, dtICD, dtLab, dtTransfer, dtNursingChart and dtOutCome (plus a column dictionary). There is no procedure or surgery table, no microbiology table, no DRG or billing data and no waveforms; the authors state that ventilator parameters are not recorded at high granularity. For an infection cohort the absence of culture results is a notable limit.
+
+Evidence: [EV-1381](../../evidence/Zigong.md#EV-1381) [PhysioNet: Critical care database comprising patients with infection at Zigong Fourth People's Hospital v1.1](https://physionet.org/content/icu-infection-zigong-fourth/1.1/); [EV-1384](../../evidence/Zigong.md#EV-1384) [Xu et al. 2022, Critical Care Database Comprising Patients With Infection, Front Public Health 10:852410](https://pmc.ncbi.nlm.nih.gov/articles/PMC8968758/)
+
 ### MedAlign { #MedAlign }
 
 **[MedAlign-T002](../../findings/MedAlign-T002.md)** <span class="sev sev-medium">medium</span> *dataset, verified* · **Only 37 observation_period rows and 4 death rows for 275 persons.** The Redivis table overview shows observation_period with 37 rows and death with 4 rows for 275 persons. Follow-up end cannot be taken from observation periods for most patients, and mortality cannot be studied.
 
 Evidence: [EV-0907](../../evidence/MedAlign.md#EV-0907) [MedAlign on Redivis (overview, usage, table list; read through the public Redivis API)](https://redivis.com/datasets/48nr-frxd97exb)
+
+### Synthetic-SNUH { #Synthetic-SNUH }
+
+**[Synthetic-SNUH-M001](../../findings/Synthetic-SNUH-M001.md)** <span class="sev sev-high">high</span> *dataset, verified* · **No vital signs, notes, allergies, immunisations, imaging or pathology; several OMOP tables are empty.** The usage notes list what is absent: clinical notes, vital signs, allergies, immunisations, imaging and pathology. The tables care_site, device_exposure, location, note, provider and specimen have 0 rows. Blood pressure (MAP) and SpO2 predicates cannot be defined.
+
+Evidence: [EV-1585](../../evidence/Synthetic-SNUH.md#EV-1585) [KHDP: Synthetic-SNUH v4: synthetic OMOP CDM and KR Core FHIR records for 10,000 virtual patients (version 4.0.0)](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0); [EV-1596](../../evidence/Synthetic-SNUH.md#EV-1596) [MEDS-DEV datasets/Synthetic-SNUH/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L24-L25)
+
+**[Synthetic-SNUH-M004](../../findings/Synthetic-SNUH-M004.md)** <span class="sev sev-medium">medium</span> *dataset, verified* · **No concept_relationship table: codes have descriptions but no parent codes.** The export ships only the concepts it uses and no concept_relationship table. OMOP_MEDS warns and continues, so metadata/codes.parquet describes each code but gives no 'Maps to' or hierarchy parents. Predicates cannot rely on ancestor expansion and must list concept codes explicitly.
+
+Evidence: [EV-1600](../../evidence/Synthetic-SNUH.md#EV-1600) [MEDS-DEV datasets/Synthetic-SNUH/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L133-L134); [EV-1601](../../evidence/Synthetic-SNUH.md#EV-1601) [OMOP_MEDS PR #43: Time events without a datetime at the end of their date; allow exports without concept_relationship](https://github.com/rvandewater/OMOP_MEDS/pull/43)
 
 ### OMOP route (generic) { #OMOP }
 
@@ -116,14 +138,14 @@ Evidence: [EV-0873](../../evidence/EHRSHOT.md#EV-0873) [OMOP_MEDS #94: Tracking:
 |---|---|---|
 | [AmsterdamUMCdb](../../datasets/AUMCdb.md) | All seven tables of the 1.0.2 release are read by the ETL; no released table is left out (individual columns are, see AUMCdb-M011). | [EV-0421](../../evidence/AUMCdb.md#EV-0421) ([prockenschaub/AUMCdb_MEDS@515520c: README.md](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md)) |
 
-## Not assessed (11)
+## Not assessed (8)
 
 No finding and no explicit all-clear is recorded for these datasets. This means unknown, not unaffected.
 
-[HiRID](../../datasets/HiRID.md), [INSPIRE](../../datasets/INSPIRE.md), [MC-MED](../../datasets/MC-MED.md), [CDSL](../../datasets/CDSL.md), [PIC](../../datasets/PICdb.md), [Zigong](../../datasets/Zigong.md), [EHRSHOT](../../datasets/EHRSHOT.md), [INSPECT](../../datasets/INSPECT.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md)
+[HiRID](../../datasets/HiRID.md), [INSPIRE](../../datasets/INSPIRE.md), [MC-MED](../../datasets/MC-MED.md), [CDSL](../../datasets/CDSL.md), [EHRSHOT](../../datasets/EHRSHOT.md), [INSPECT](../../datasets/INSPECT.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md)
 
 ## Tasks and capabilities touched
 
-MEDS-DEV tasks or task groups named by these findings: [disease_progression](../../tasks/index.md#disease_progression) (2), [new_diagnosis/after_discharge_30d_blackout](../../tasks/index.md#new_diagnosis-after_discharge_30d_blackout) (1), [new_diagnosis](../../tasks/index.md#new_diagnosis) (1).
+MEDS-DEV tasks or task groups named by these findings: [disease_progression](../../tasks/index.md#disease_progression) (2), [new_diagnosis/after_discharge_30d_blackout](../../tasks/index.md#new_diagnosis-after_discharge_30d_blackout) (1), [new_diagnosis](../../tasks/index.md#new_diagnosis) (1), [abnormal_lab/vital/hypotension/first_24h](../../tasks/abnormal_lab/vital/hypotension/first_24h.md) (1).
 
-Capabilities limited by these findings: [Emergency department visit events](../../capabilities/ed_visit.md) (3), [Surgery or anaesthesia events](../../capabilities/surgery.md) (3), [DRG or billing summary codes](../../capabilities/drg.md) (3), [History before the index stay](../../capabilities/longitudinal_history.md) (2), [Diagnosis codes present](../../capabilities/diagnosis_codes.md) (2), [Procedure codes present](../../capabilities/procedure_codes.md) (2), [Death event](../../capabilities/death.md) (1), [In-hospital death identifiable](../../capabilities/in_hospital_death.md) (1), [Death after discharge recorded](../../capabilities/post_discharge_death.md) (1), [End of record and censoring](../../capabilities/end_of_record.md) (1).
+Capabilities limited by these findings: [DRG or billing summary codes](../../capabilities/drg.md) (5), [Emergency department visit events](../../capabilities/ed_visit.md) (4), [Surgery or anaesthesia events](../../capabilities/surgery.md) (4), [Procedure codes present](../../capabilities/procedure_codes.md) (4), [Diagnosis codes present](../../capabilities/diagnosis_codes.md) (3), [History before the index stay](../../capabilities/longitudinal_history.md) (2), [Death event](../../capabilities/death.md) (1), [In-hospital death identifiable](../../capabilities/in_hospital_death.md) (1), [Death after discharge recorded](../../capabilities/post_discharge_death.md) (1), [End of record and censoring](../../capabilities/end_of_record.md) (1), [Mean arterial pressure](../../capabilities/map.md) (1), [Oxygen saturation (SpO2)](../../capabilities/spo2.md) (1).

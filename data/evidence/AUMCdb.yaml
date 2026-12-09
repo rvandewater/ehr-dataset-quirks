@@ -577,7 +577,10 @@ evidence:
   accessed: '2026-12-08'
   summary: >-
     MEDS-DEV describes the same mechanism for date-only deaths (INSPECT-OMOP) and adds tasks counting deaths up
-    to 24 h after discharge; AUMCdb is not listed on them. Proposed tasks for date-only deaths.
+    to 24 h after discharge; AUMCdb is not listed on them. Proposed tasks for date-only deaths. Open. Date-only
+    deaths placed at 23:59:59 fall after the discharge and are labelled survival; on INSPECT-OMOP 67% of deaths
+    within 32 days after a discharge are on the discharge date. Table of 8 hand-made cases run with ACES 0.8.2,
+    e.g. discharge and death at the same timestamp gives label 1.
 - id: EV-0460
   type: code
   url: >-
@@ -635,7 +638,7 @@ evidence:
   accessed: '2026-12-08'
   summary: >-
     2024 discussion: AUMCdb 'does not define hospital_discharge', which made the in-ICU task incompatible at the
-    time.
+    time. Closed 2024-11-14. The task was incompatible with AUMCdb, which 'does not define hospital_discharge'.
 - id: EV-0464
   type: issue
   url: https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/64
@@ -728,7 +731,8 @@ evidence:
     HIRID and Zigong (no diagnosis codes with these ICD roots)'. No diagnosis-group predicates added for AUMCdb.
     Original listing rule: non-empty cohort with at least one positive. Diagnosis-group predicates were 'Not added:
     AUMCdb, HIRID and Zigong (no diagnosis codes with these ICD roots)'. No diagnosis-group predicates were added
-    for HIRID.
+    for HIRID. Merged 2026-11-23. Describes how supported_datasets was decided, the diagnosis-group regexes, the
+    ACES pin and the limits of the 100-patient MIMIC-IV demo.
 - id: EV-0472
   type: issue
   url: https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/77

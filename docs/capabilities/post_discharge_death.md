@@ -132,6 +132,26 @@ Limited by: [ALOTT-L001](../findings/ALOTT-L001.md) No death information at all:
 
 Evidence: [EV-1297](../evidence/ALOTT.md#EV-1297) ([rvandewater/ALOTT_MEDS@c040534: README.md#L356-L357](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/README.md#L356-L357))
 
+### PIC { #PICdb }
+
+<span class="sev sev-high">not possible</span>
+
+Deaths are recorded in the hospital only; MEDS-DEV measured 0 days of post-discharge death follow-up.
+
+Limited by: [PICdb-L003](../findings/PICdb-L003.md) Deaths are recorded only in hospital: no out-of-hospital follow-up at all; [PICdb-S003](../findings/PICdb-S003.md) PICdb was unlisted from 8 tasks for small cohorts and from long-horizon mortality tasks for lack of follow-up
+
+Evidence: [EV-1320](../evidence/PICdb.md#EV-1320) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/patients.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/patients.vue)), [EV-1321](../evidence/PICdb.md#EV-1321) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/mortality/post_discharge/32d.yaml#L13-L14](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/post_discharge/32d.yaml#L13-L14))
+
+### Zigong { #Zigong }
+
+<span class="sev sev-medium">caveat</span> · pattern `MEDS_DEATH; FOLLOW_UP_VITAL_STATUS//.*`
+
+Out-of-hospital deaths come from manual follow-up 1 to 2 years after discharge, only where families provided information; no registry. Follow-up length per subject is unknown; FOLLOW_UP_VITAL_STATUS//&lt;status> at Follow_Date marks contact. Absence of MEDS_DEATH is not confirmed survival.
+
+Limited by: [Zigong-L006](../findings/Zigong-L006.md) Out-of-hospital deaths come from manual family follow-up at 1 to 2 years, recorded only if the family agreed; [Zigong-L008](../findings/Zigong-L008.md) Follow-up events after discharge reveal vital status; SF-36 answers exist only for contacted survivors; [Zigong-L009](../findings/Zigong-L009.md) Outcome table contradicts itself: alive at follow-up with a death date, follow-up before death
+
+Evidence: [EV-1384](../evidence/Zigong.md#EV-1384) ([pmc.ncbi.nlm.nih.gov/articles/PMC8968758](https://pmc.ncbi.nlm.nih.gov/articles/PMC8968758/)), [EV-1397](../evidence/Zigong.md#EV-1397) ([rvandewater/Zigong_MEDS@a7608bc: src/Zigong_MEDS/event_configs.yaml#L787-L793](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L787-L793))
+
 ### EHRSHOT { #EHRSHOT }
 
 <span class="sev sev-medium">caveat</span> · *inferred*
@@ -162,6 +182,26 @@ Limited by: [MedAlign-T002](../findings/MedAlign-T002.md) Only 37 observation_pe
 
 Evidence: [EV-0907](../evidence/MedAlign.md#EV-0907) ([redivis.com/datasets/48nr-frxd97exb](https://redivis.com/datasets/48nr-frxd97exb))
 
+### Synthetic-SNUH { #Synthetic-SNUH }
+
+<span class="sev sev-medium">caveat</span> · pattern `MEDS_DEATH`
+
+MEDS_DEATH exists for 48 of 10,000 subjects at date resolution; synthetic, with no documented follow-up model. mortality/post_discharge/32d has fewer than 10 positives.
+
+Limited by: [Synthetic-SNUH-L002](../findings/Synthetic-SNUH-L002.md) Only 48 of 10,000 virtual patients have a death record
+
+Evidence: [EV-1592](../evidence/Synthetic-SNUH.md#EV-1592) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L90](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L90))
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-high">not possible</span>
+
+Only in-hospital deaths are recorded.
+
+Limited by: [K-MIMIC-L005](../findings/K-MIMIC-L005.md) Only in-hospital deaths are recorded; 82 of 88 death times fall after ICU discharge
+
+Evidence: [EV-1680](../evidence/K-MIMIC.md#EV-1680) ([Medical-Event-Data-Standard/MEDS-DEV@16184f8: src/MEDS_DEV/datasets/K-MIMIC/README.md#L81-L85](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/README.md#L81-L85))
+
 ### OMOP route (generic) { #OMOP }
 
 <span class="sev sev-medium">caveat</span>
@@ -174,7 +214,7 @@ Evidence: [EV-0877](../evidence/INSPECT.md#EV-0877) ([Medical-Event-Data-Standar
 
 ## No record
 
-Unknown for: [PIC](../datasets/PICdb.md), [Zigong](../datasets/Zigong.md), [Synthetic-SNUH](../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (36)
 

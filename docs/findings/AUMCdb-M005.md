@@ -30,7 +30,7 @@ The database contains no high-frequency waveform or ECG recordings; device data 
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`missing:modality`](../problems/missing/modality.md) (15):
+Other datasets with findings under [`missing:modality`](../problems/missing/modality.md) (18):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-M001](MIMIC-IV-M001.md) Bedside vital signs and other charted data exist only for ICU stays; ward patients have labs and medications but no vitals; [MIMIC-IV-M004](MIMIC-IV-M004.md) MIMIC-IV-ED is a separate project covering 2011-2019 only, and the released ETL does not map it; [MIMIC-IV-M005](MIMIC-IV-M005.md) Clinical notes are a separate project (MIMIC-IV-Note 2.2) and are not in the MEDS output; [MIMIC-IV-M006](MIMIC-IV-M006.md) Microbiology is in the source but the ETL does not extract it
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-I004](MIMIC-III-I004.md) The open demo is 100 patients who all eventually die, without notes; it is unsuitable for estimating outcome rates; [MIMIC-III-M002](MIMIC-III-M002.md) The ETL does not read notes, microbiology, charted dates, callout, caregivers or the CPT dictionary; [MIMIC-III-M015](MIMIC-III-M015.md) Clinical notes exist in MIMIC-III but not in the demo or the MEDS build; note times are often date-only
@@ -43,13 +43,16 @@ Other datasets with findings under [`missing:modality`](../problems/missing/moda
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-M004](MC-MED-M004.md) No consciousness score (GCS/AVPU), no clinical notes except radiology impressions, no procedures or DRG; [MC-MED-M001](MC-MED-M001.md) Waveforms (lead II ECG, PPG, respiration) are in the release but not in the MEDS build
 - [CDSL](../datasets/CDSL.md): [CDSL-C006](CDSL-C006.md) Imaging metadata: one IMAGING event per image file, so a CT study yields hundreds of identical events
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-M001](ALOTT-M001.md) Telemetry (alarms, 2-second measurements, waveforms) is the bulk of ALOTT and is not in the MEDS build; [ALOTT-M006](ALOTT-M006.md) No coded procedures, DRG, notes or microbiology table; orders are the only procedure signal
+- [PIC](../datasets/PICdb.md): [PICdb-T006](PICdb-T006.md) ICU vital signs are intermittent nurse-charted values; frequent monitoring exists only during surgery; [PICdb-M004](PICdb-M004.md) No clinical notes, report contents, waveforms, procedure codes, DRG or transfer history
+- [Zigong](../datasets/Zigong.md): [Zigong-M003](Zigong-M003.md) Seven tables only: no procedures, microbiology, waveforms or administration records
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M001](EHRSHOT-M001.md) No clinical text and no images; the 14 chest X-ray labels cannot be recomputed
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L003](INSPECT-L003.md) PE labels come from an NLP model on report impressions; the paper shifts PE prediction 24 h before the CT to avoid feature leakage; [INSPECT-M001](INSPECT-M001.md) The note table has 9.7 million rows and no text; only report impressions are released, with the images
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-M004](MedAlign-M004.md) Unlike EHRSHOT and INSPECT, MedAlign includes note text
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-M001](Synthetic-SNUH-M001.md) No vital signs, notes, allergies, immunisations, imaging or pathology; several OMOP tables are empty
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-M002](OMOP-M002.md) Note text is not emitted by OMOP_MEDS; meds_etl writes it as text_value
 - *This dataset*: [AUMCdb-M003](AUMCdb-M003.md), [AUMCdb-M004](AUMCdb-M004.md)
 
-Other datasets with findings under [`time:resolution`](../problems/time/resolution.md) (11):
+Other datasets with findings under [`time:resolution`](../problems/time/resolution.md) (16):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-T004](MIMIC-IV-T004.md) Columns ending in 'date' have day resolution and charted times are often rounded to the hour; [MIMIC-IV-M016](MIMIC-IV-M016.md) Charted ICU values are nurse-validated entries, typically hourly, not the monitor's raw signal
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-T005](MIMIC-III-T005.md) Charted values use hourly charttime blocks and are validated later (storetime); the ETL keeps only charttime
@@ -61,9 +64,14 @@ Other datasets with findings under [`time:resolution`](../problems/time/resoluti
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-L004](MC-MED-L004.md) Deaths are in-hospital only, derived from the discharge disposition; no death date, no registry link; [MC-MED-T004](MC-MED-T004.md) No hospital discharge timestamp: only a whole-day Hosp_LOS; the ETL reconstructs discharge to about one day; [MC-MED-L007](MC-MED-L007.md) Events occur after MEDS_DEATH and after the reconstructed discharge
 - [CDSL](../datasets/CDSL.md): [CDSL-T004](CDSL-T004.md) Lab time is the time of the request, and a time of day exists only for emergency labs
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-T006](ALOTT-T006.md) ICU stays have only a start and an end time (no unit); some ICU stamps precede the hospital admission; [ALOTT-T005](ALOTT-T005.md) Identical same-day events are merged and same-day results cannot be ordered
+- [PIC](../datasets/PICdb.md): [PICdb-T006](PICdb-T006.md) ICU vital signs are intermittent nurse-charted values; frequent monitoring exists only during surgery; [PICdb-T008](PICdb-T008.md) INPUTEVENTS holds one calculated fluid-intake total per morning, with no item identifier
+- [Zigong](../datasets/Zigong.md): [Zigong-L005](Zigong-L005.md) Death_Date has about day precision; the ETL moves deaths dated before discharge to the discharge timestamp; [Zigong-T004](Zigong-T004.md) Nursing chart times are coarse: many readings of one vital share a timestamp
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-C001](MedAlign-C001.md) The paper's EHR format is one XML document per patient; the Redivis release is OMOP tables
+- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-T003](Synthetic-SNUH-T003.md) Nearly every inpatient lab falls on the admission day; [Synthetic-SNUH-S004](Synthetic-SNUH-S004.md) A stay ending on the admission day spans 00:00 to 23:59:59, and length of stay is counted in whole days
+- [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-Q001](K-MIMIC-Q001.md) The data are GAN-generated (EHR-safe) from SNUH ICU records as 30 hourly frames per admission; [K-MIMIC-T003](K-MIMIC-T003.md) Birth is known by year only, and 79 subjects have no birth event
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T010](MEDS-DEV-T010.md) Window lengths are fixed durations: a year is 365 days and a month 30 days in MEDS-DEV tasks
 - *This dataset*: [AUMCdb-T008](AUMCdb-T008.md), [AUMCdb-T012](AUMCdb-T012.md)
 
 ## Record
 
-Node `finding:AUMCdb-M005` in the [graph](../graph/index.md); IRI `https://example.org/ehr-dataset-quirks/findings/AUMCdb-M005/`. Source of truth: `data/findings/AUMCdb.yaml`. JSON: [`api/datasets/AUMCdb.json`](../api/datasets/AUMCdb.json).
+Node `finding:AUMCdb-M005` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/AUMCdb-M005/`. Source of truth: `data/findings/AUMCdb.yaml`. JSON: [`api/datasets/AUMCdb.json`](../api/datasets/AUMCdb.json).

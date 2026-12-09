@@ -536,6 +536,19 @@ tags:
       Check the documentation for the systems in use per period, and whether the dataset or the ETL offers a
       field that separates the periods.
 
+  - tag: quality:synthetic-fidelity
+    title: Limits of synthetic data
+    definition: What a synthetic dataset's generator does not preserve from real records.
+    explanation: |
+      Synthetic records are drawn from a model or from aggregate statistics of real data. Depending on the
+      method they lose rare codes (suppressed small cells), joint distributions across tables, plausible
+      trajectories within a patient, and temporal consistency: events can follow death or fall outside the
+      stay, and every stay can have the same shape. Prevalences and model scores measured on such data say
+      little about the real population. Synthetic sets are useful for testing pipelines and task definitions
+      mechanically; they are not evidence that a task is valid or learnable.
+    check: |
+      Read how the data were generated and what was suppressed. Count events after death and outside stays,
+      and compare outcome prevalence with the published figures for the source population.
   - tag: quality:events-outside-stay
     title: Events outside the stay or after death
     definition: Events recorded before admission, after discharge or after death.

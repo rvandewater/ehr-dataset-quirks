@@ -156,9 +156,25 @@ Evidence: [EV-1306](../evidence/ALOTT.md#EV-1306) ([Medical-Event-Data-Standard/
 
 MEDS-DEV `ALOTT` predicate: `LAB//RESULT//10281581//BKR WBC COUNT OR LAB//RESULT//10201249//BKR WBC COUNT OR LAB//RESULT//1696//WBC (WHITE BLOOD COUNT) OR LAB//RESULT//10201249//WBC (WHITE BLOOD COUNT)`
 
+### PIC { #PICdb }
+
+<span class="sev sev-medium">caveat</span> · pattern `LAB//5141//×10^9/L`
+
+LAB//5141//×10^9/L (LOINC 26464-8). No MEDS-DEV predicate.
+
+Limited by: [PICdb-S002](../findings/PICdb-S002.md) Adult abnormal-lab tasks do not apply to PICdb; paediatric lab codes are documented but no predicates exist; [PICdb-C004](../findings/PICdb-C004.md) Laboratory values are in SI units
+
+Evidence: [EV-1314](../evidence/PICdb.md#EV-1314) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md))
+
 ### Zigong { #Zigong }
 
-No task-support record; status unknown.
+<span class="sev sev-ok">supported</span> · pattern `LAB//Blood analysis (five categories)//White blood cell (WBC)//10^9/L | LAB//Blood analysis + CRP//White blood cell (WBC)//10^9/L`
+
+Two CBC codes in 10^9/L (= K/uL); threshold 11.
+
+Limited by: [Zigong-C002](../findings/Zigong-C002.md) Labs and drugs use local names; the same analyte appears under several panel categories; [Zigong-S002](../findings/Zigong-S002.md) Five Zigong task pairs were unlisted for having fewer than 10 positives or negatives in a split
+
+Evidence: [EV-1461](../evidence/Zigong.md#EV-1461) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Zigong/predicates.yaml#L144-L162](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Zigong/predicates.yaml#L144-L162))
 
 MEDS-DEV `Zigong` predicate: `LAB//Blood analysis (five categories)//White blood cell (WBC)//10^9/L OR LAB//Blood analysis + CRP//White blood cell (WBC)//10^9/L`
 
@@ -200,9 +216,25 @@ Evidence: [EV-0911](../evidence/MedAlign.md#EV-0911) ([github.com/Medical-Event-
 
 ### Synthetic-SNUH { #Synthetic-SNUH }
 
-No task-support record; status unknown.
+<span class="sev sev-medium">caveat</span> · pattern `LOINC//6690-2`
+
+LOINC//6690-2 (median 6.4, K/uL by inference).
+
+Limited by: [Synthetic-SNUH-M003](../findings/Synthetic-SNUH-M003.md) Measurement units are not recorded
+
+Evidence: [EV-1628](../evidence/Synthetic-SNUH.md#EV-1628) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L67-L74](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L67-L74))
 
 MEDS-DEV `Synthetic-SNUH` predicate: `LOINC//6690-2`
+
+### Synthetic K-MIMIC { #K-MIMIC }
+
+<span class="sev sev-medium">caveat</span> · pattern `^LAB//RESULT//001L2001//.*`
+
+LAB//RESULT//001L2001//&lt;x10^3/uL in the source spelling>.
+
+Limited by: [K-MIMIC-C002](../findings/K-MIMIC-C002.md) Item ids are opaque local codes; labs carry Korean EDI codes and almost nothing matches MIMIC-IV
+
+Evidence: [EV-1644](../evidence/K-MIMIC.md#EV-1644) ([Medical-Event-Data-Standard/MEDS-DEV#372](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/372))
 
 ### OMOP route (generic) { #OMOP }
 
@@ -216,7 +248,7 @@ Evidence: [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6
 
 ## No record
 
-Unknown for: [PIC](../datasets/PICdb.md), [Synthetic K-MIMIC](../datasets/K-MIMIC.md), [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
+Unknown for: [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md).
 
 ## Tasks that require it (1)
 

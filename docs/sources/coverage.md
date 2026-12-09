@@ -217,17 +217,22 @@ What this site does not cover, could not fetch, or could not verify. Absence of 
 
 ### PIC
 
-0 findings: none.
+45 findings: 41 verified, 4 inferred.
 
-- No profile was written for this dataset.
-- No task-support record was written for this dataset.
+- Whether ICUSTAYS.INTIME precedes ADMISSIONS.ADMITTIME in the source or the offset arises in conversion is unresolved (PICdb_MEDS#24 open, no reply). (tried: ETL issue 24, ETL config, PIC docs)
+- The live documentation site pic-doc.nbscn.org was not fetched; its source (Healthink/PIC pic-doc, last commit 2020-05-21, describing v1.0) was read instead, so v1.1.0 column details (Diag_Category, SURGERY_INFO) come from the landing page and ETL config. (tried: GitHub source of the docs, pic.nbscn.org home page)
+- Item ids for potassium, glucose and ICU SpO2 are not in any public predicate or config; task_support marks them unknown. (tried: MEDS-DEV README and predicates, ETL config)
+- ricu, YAIB and BlendedICU were not checked for PIC support.
+- MEDS-DEV PR #404 (task audit) was not read in full; the audit comments in the task files were used. (tried: task YAML comments)
 
 ### Zigong
 
-0 findings: none.
+44 findings: 38 verified, 6 inferred.
 
-- No profile was written for this dataset.
-- No task-support record was written for this dataset.
+- datDictionary.csv (column dictionary) is inside the credentialed release and was not read; column meanings are taken from the ETL config comments, the landing page and the paper. (tried: landing page, paper, ETL config)
+- Exact lab item names for potassium and glucose are not in any public code or predicate file; task_support marks them unknown. (tried: MEDS-DEV predicates.yaml, ETL README, ETL issues)
+- Reason for the gap between 5.8% published hospital mortality and the number of deaths dated at or before discharge is not documented; the explanation (day-precision dates, withdrawal of care) is inferred. (tried: landing page, paper, ETL issue 4, MEDS-DEV PR 338)
+- ricu, YAIB and BlendedICU were not checked for Zigong support (not known to cover it).
 
 ### EHRSHOT
 
@@ -272,17 +277,24 @@ What this site does not cover, could not fetch, or could not verify. Absence of 
 
 ### Synthetic-SNUH
 
-0 findings: none.
+23 findings: 21 verified, 2 inferred.
 
-- No profile was written for this dataset.
-- No task-support record was written for this dataset.
+- Version history before 4.0.0 (v1-v3) and their release notes are not shown on the fetched KHDP page; the DOI resolver page rendered only site chrome. (tried: curl of the KHDP version page, curl of the DOI URL)
+- No descriptor paper for Synthetic-SNUH was found on the landing page; the generation method is known only from the page text. (tried: KHDP landing page)
+- The raw OMOP tables were not inspected (policy), so whether discharged_to, type concepts, drug doses or condition dates behave as described is taken from MEDS-DEV documentation only; tables_mapped is inferred. (tried: MEDS-DEV README/predicates, OMOP_MEDS docs)
+- Whether the generator prevents events after death, or keeps events inside the observation period, is not documented. (tried: KHDP landing page, MEDS-DEV README)
+- OMOP_MEDS repo issues/PRs were searched for this dataset by keyword only (search returned nothing); the full issue list is covered by the OMOP entry. (tried: gh search issues)
 
 ### Synthetic K-MIMIC
 
-0 findings: none.
+25 findings: 23 verified, 2 inferred.
 
-- No profile was written for this dataset.
-- No task-support record was written for this dataset.
+- Which KHDP version (1.0.0 or 2.0.0) each ETL was written against, and what changed between them. (tried: KHDP pages for both versions, both ETL READMEs and configs)
+- The K-MIMIC documentation site (sites.google.com/view/k-mimic/modules) and the EHR-safe method paper were not read; the KHDP file list tab was not rendered by a plain fetch. (tried: curl of the KHDP page)
+- The SD4H @ ICML 2026 paper of the ji-ch01 conversion was not located; its acceptance is unverified. (tried: ji-ch01 README)
+- Access procedure conflict (open vs approval) not resolved; no download was attempted. (tried: KHDP page, ETL README, MEDS-DEV PR #372)
+- All aggregate figures (shares after discharge, death counts, 17 diagnosis codes) are those reported by the ETL and PR authors; raw data were not inspected (policy). (tried: READMEs, PR bodies)
+- SpO2 item id and a surgery definition are not publicly documented. The real (non-synthetic) K-MIMIC dataset was not researched. (tried: PR #372 predicates table)
 
 ### OMOP route (generic)
 
@@ -298,7 +310,17 @@ What this site does not cover, could not fetch, or could not verify. Absence of 
 
 ### MEDS-DEV and ACES (general)
 
-0 findings: none.
+52 findings: 40 verified, 12 inferred.
 
-- No profile was written for this dataset.
 - No task-support record was written for this dataset.
+- MEDS-DEV paper (OpenReview DExp3tRRel, ML4H 2024): title, authors, BibTeX and content (tried: OpenReview forum page and API returned a browser challenge (curl and the web-fetch agent); DBLP returned an anti-bot page; Crossref and an arXiv title search returned nothing usable; Semantic Scholar returned HTTP 429. No authors are given here. The MEDS-DEV README contains no citation block.)
+- MEDS-Transforms source and documentation (tried: Cloned at 12a210d (release 0.7.4) but only issue #404 and the release list were read.)
+- meds-eval source code and release list (tried: README at commit 9dfe25c only; the 0.1.1 pin is from MEDS-DEV's pyproject.toml.)
+- Label counts behind the listing rule (tried: PR #419 publishes no counts for privacy reasons; how close each listed pair is to the cut-off of 10 is unknown, and no data were inspected here.)
+- Whether AUMCdb, SICdb, EHRShot, INSPECT and the OMOP entries were ever counted per split (tried: PR #419 lists the ten datasets it counted; the dataset READMEs of the others state their own rules (10 or 11, per split or overall). No statement found for AUMCdb, SICdb, EHRShot, INSPECT.)
+- Behaviour claims marked inferred (T002, T004, T005, T007, T009, C003, C006, L003, L007, M004, E003, E004) (tried: Derived by reading code and configs; nothing was executed, per the constraints. The PR #475 table of hand-made cases is the only run-based evidence for same-timestamp behaviour.)
+- Current state of the open pull requests cited (#398, #428, #474, #475, #481, #484; ACES #224, #242) (tried: States are as read on 2026-12-08/09 through the GitHub REST API; they change daily.)
+- Full bodies of MEDS-DEV PRs #312 and #337 and ACES PRs #165 and #242 (tried: Only title, state and date were read from the pull request lists.)
+- meds_etl converters other than OMOP (MIMIC, eICU) and whether any writes subject splits (tried: A text search of src/ at 319ed76 found no code writing subject_splits; the other converters were not read.)
+- ACES paper content and the MEDS NEJM AI article text (tried: Only bibliographic metadata were read (arXiv API; meds CITATION.cff).)
+- ACES documentation site (readthedocs) as rendered (tried: The markdown sources in docs/source at commit 0634ed5 were read instead.)
