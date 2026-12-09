@@ -1,0 +1,235 @@
+# Task support: status of each capability an ACES task may need. Schema: schema/task_support.schema.json.
+dataset: OMOP
+etl_release: OMOP_MEDS 0.7.0 (meds_etl 0.3.11 noted where it differs)
+capabilities:
+- capability: hospital_admission
+  status: supported-with-caveat
+  code_pattern: Visit//IP//start (source-dependent)
+  caveats: >-
+    Visit concept codes; which concept is an inpatient stay is source-specific; visits overlap.
+  findings: [OMOP-T004, OMOP-S001]
+  verification: verified
+  supported_by: [EV-0919]
+- capability: hospital_discharge
+  status: supported-with-caveat
+  code_pattern: Visit//IP//end
+  caveats: >-
+    //end at visit_end_datetime, else date at 23:59:59; meds_etl has only an 'end' column and a discharged_to event.
+  findings: [OMOP-T001, OMOP-L004]
+  verification: verified
+  supported_by: [EV-0919]
+- capability: icu_admission
+  status: supported-with-caveat
+  code_pattern: VISIT_DETAIL//<vocab>//<code>//start
+  caveats: Only where the source fills visit_detail with an ICU concept.
+  findings: [OMOP-T004, OMOP-C007]
+  verification: verified
+  supported_by: [EV-0919]
+- capability: icu_discharge
+  status: supported-with-caveat
+  code_pattern: VISIT_DETAIL//<vocab>//<code>//end
+  caveats: As icu_admission.
+  findings: [OMOP-T004]
+  verification: verified
+  supported_by: [EV-0919]
+- capability: ed_visit
+  status: supported-with-caveat
+  code_pattern: Visit//ER//start
+  caveats: Visit//ER and Visit//ERIP when the source uses them.
+  findings: [OMOP-S001]
+  verification: verified
+  supported_by: [EV-0919]
+- capability: death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH
+  caveats: MEDS_DEATH; date-only deaths at 23:59:59.
+  findings: [OMOP-L007]
+  verification: verified
+  supported_by: [EV-0919]
+- capability: birth
+  status: supported-with-caveat
+  code_pattern: MEDS_BIRTH
+  caveats: MEDS_BIRTH; missing day/month become 1.
+  findings: [OMOP-T001]
+  verification: verified
+  supported_by: [EV-0919]
+- capability: surgery
+  status: unknown
+  caveats: Depends on procedure vocabularies of the source; no generic predicate.
+  findings: []
+  verification: unverified
+  supported_by: [EV-0919]
+- capability: in_hospital_death
+  status: supported-with-caveat
+  caveats: Only when death times are recorded; not by ordering on date-only sources.
+  findings: [OMOP-L007, OMOP-S002]
+  verification: verified
+  supported_by: [EV-0877]
+- capability: post_discharge_death
+  status: supported-with-caveat
+  caveats: Depends on the source's death capture; same-day ordering problem.
+  findings: [OMOP-L007]
+  verification: verified
+  supported_by: [EV-0877]
+- capability: readmission_linkage
+  status: supported-with-caveat
+  caveats: person_id is longitudinal; needs a source-specific stay definition.
+  findings: [OMOP-T004]
+  verification: verified
+  supported_by: [EV-0919]
+- capability: longitudinal_history
+  status: supported
+  caveats: Person-level by design.
+  findings: []
+  verification: verified
+  supported_by: [EV-0919]
+- capability: diagnosis_codes
+  status: supported
+  code_pattern: SNOMED//<code>//start
+  caveats: SNOMED by default, source vocabulary with prefer_source.
+  findings: [OMOP-C001]
+  verification: verified
+  supported_by: [EV-0926]
+- capability: diagnosis_codes_timestamped
+  status: supported-with-caveat
+  caveats: Billing rows moved to visit end (0.7.0); visit-less rows not; midnight rule optional.
+  findings: [OMOP-L001, OMOP-L002, OMOP-L003]
+  verification: verified
+  supported_by: [EV-0846]
+- capability: procedure_codes
+  status: supported
+  code_pattern: <vocab>//<code>
+  caveats: Point event; //end only for CDM 5.4+.
+  findings: []
+  verification: verified
+  supported_by: [EV-0919]
+- capability: discharge_disposition
+  status: supported-with-caveat
+  code_pattern: DISCHARGED_TO//<vocab>//<code>
+  caveats: DISCHARGED_TO// at visit end; none for concept 0.
+  findings: [OMOP-C006, OMOP-L005]
+  verification: verified
+  supported_by: [EV-0919]
+- capability: drg
+  status: not-possible
+  caveats: cost table (where DRG lives in the CDM) is not converted.
+  findings: [OMOP-M004]
+  verification: inferred
+  supported_by: [EV-0873]
+- capability: subject_is_person
+  status: supported
+  caveats: subject_id = person_id; persons without visits dropped by default.
+  findings: [OMOP-M005]
+  verification: verified
+  supported_by: [EV-0921]
+- capability: absolute_time
+  status: supported-with-caveat
+  caveats: As in the source; many shared OMOP datasets are date-shifted.
+  findings: [OMOP-I001]
+  verification: inferred
+  supported_by: [EV-0912]
+- capability: time_of_day_resolution
+  status: supported-with-caveat
+  caveats: Per column and record type; 23:59:59 and 00:00:00 are placeholders.
+  findings: [OMOP-T001, OMOP-L003]
+  verification: verified
+  supported_by: [EV-0914]
+- capability: end_of_record
+  status: supported
+  caveats: Observation-period end events (OMOP_MEDS only).
+  findings: [OMOP-T005]
+  verification: verified
+  supported_by: [EV-0919]
+- capability: creatinine
+  status: supported-with-caveat
+  code_pattern: LOINC//<code>
+  caveats: >-
+    LOINC//<code> when the source maps to LOINC; units are a modifier and must be checked per source.
+  findings: [OMOP-C003]
+  verification: inferred
+  supported_by: [EV-0919]
+- capability: potassium
+  status: supported-with-caveat
+  code_pattern: LOINC//<code>
+  caveats: >-
+    LOINC//<code> when the source maps to LOINC; units are a modifier and must be checked per source.
+  findings: [OMOP-C003]
+  verification: inferred
+  supported_by: [EV-0919]
+- capability: sodium
+  status: supported-with-caveat
+  code_pattern: LOINC//<code>
+  caveats: >-
+    LOINC//<code> when the source maps to LOINC; units are a modifier and must be checked per source.
+  findings: [OMOP-C003]
+  verification: inferred
+  supported_by: [EV-0919]
+- capability: glucose
+  status: supported-with-caveat
+  code_pattern: LOINC//<code>
+  caveats: >-
+    LOINC//<code> when the source maps to LOINC; units are a modifier and must be checked per source.
+  findings: [OMOP-C003]
+  verification: inferred
+  supported_by: [EV-0919]
+- capability: hemoglobin
+  status: supported-with-caveat
+  code_pattern: LOINC//<code>
+  caveats: >-
+    LOINC//<code> when the source maps to LOINC; units are a modifier and must be checked per source.
+  findings: [OMOP-C003]
+  verification: inferred
+  supported_by: [EV-0919]
+- capability: platelets
+  status: supported-with-caveat
+  code_pattern: LOINC//<code>
+  caveats: >-
+    LOINC//<code> when the source maps to LOINC; units are a modifier and must be checked per source.
+  findings: [OMOP-C003]
+  verification: inferred
+  supported_by: [EV-0919]
+- capability: wbc
+  status: supported-with-caveat
+  code_pattern: LOINC//<code>
+  caveats: >-
+    LOINC//<code> when the source maps to LOINC; units are a modifier and must be checked per source.
+  findings: [OMOP-C003]
+  verification: inferred
+  supported_by: [EV-0919]
+- capability: bicarbonate
+  status: supported-with-caveat
+  code_pattern: LOINC//<code>
+  caveats: >-
+    LOINC//<code> when the source maps to LOINC; units are a modifier and must be checked per source.
+  findings: [OMOP-C003]
+  verification: inferred
+  supported_by: [EV-0919]
+- capability: map
+  status: supported-with-caveat
+  code_pattern: LOINC//<code>
+  caveats: >-
+    LOINC//<code> when the source maps to LOINC; units are a modifier and must be checked per source.
+  findings: [OMOP-C003]
+  verification: inferred
+  supported_by: [EV-0919]
+- capability: spo2
+  status: supported-with-caveat
+  code_pattern: LOINC//<code>
+  caveats: >-
+    LOINC//<code> when the source maps to LOINC; units are a modifier and must be checked per source.
+  findings: [OMOP-C003]
+  verification: inferred
+  supported_by: [EV-0919]
+- capability: label_leak_families
+  status: supported-with-caveat
+  caveats: >-
+    Billing/discharge-type rows, midnight-filled times, era tables, 'end' column (meds_etl), visit-level attributes.
+  findings: [OMOP-L001, OMOP-L003, OMOP-L004, OMOP-L006, OMOP-L005]
+  verification: verified
+  supported_by: [EV-0846, EV-0847]
+- capability: cohort_size_caveats
+  status: unknown
+  caveats: Source-dependent.
+  findings: [OMOP-M005]
+  verification: unverified
+  supported_by: [EV-0919]

@@ -1,0 +1,6588 @@
+{
+ "generated_from": "data/",
+ "last_checked": "2026-12-09",
+ "site": "https://example.org/ehr-dataset-quirks/",
+ "statuses": [
+  "affected",
+  "not-affected",
+  "not-assessed"
+ ],
+ "matrix": {
+  "MIMIC-IV": {
+   "leakage:late-timestamped-codes": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-L001",
+     "MIMIC-IV-L003",
+     "MIMIC-IV-E008"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:end-of-stay-timestamp": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-L002",
+     "MIMIC-IV-L004",
+     "MIMIC-IV-T005",
+     "MIMIC-IV-S006"
+    ],
+    "worst_severity": "medium"
+   },
+   "leakage:outcome-in-static": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-L004",
+     "MIMIC-IV-L005"
+    ],
+    "worst_severity": "medium"
+   },
+   "leakage:label-in-codes": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-L006",
+     "MIMIC-IV-S006"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:death-source": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-L007",
+     "MIMIC-IV-L008",
+     "MIMIC-IV-L009",
+     "MIMIC-IV-L010",
+     "MIMIC-IV-L012",
+     "MIMIC-IV-S005"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:future-info-static": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-T002"
+    ],
+    "worst_severity": "medium"
+   },
+   "leakage:split": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-L016",
+     "MIMIC-IV-L017",
+     "MIMIC-IV-I004"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:cohort-selection": {
+    "status": "not-assessed"
+   },
+   "leakage:deid-artefact": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-L013"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:date-shifted": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-M013",
+     "MIMIC-IV-T001",
+     "MIMIC-IV-T002"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:relative-time": {
+    "status": "not-affected"
+   },
+   "time:date-only": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-L001",
+     "MIMIC-IV-L010",
+     "MIMIC-IV-L011",
+     "MIMIC-IV-T004",
+     "MIMIC-IV-C008"
+    ],
+    "worst_severity": "high"
+   },
+   "time:placeholder-timestamps": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-L003",
+     "MIMIC-IV-L010",
+     "MIMIC-IV-L011",
+     "MIMIC-IV-T004"
+    ],
+    "worst_severity": "high"
+   },
+   "time:age-capped": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-T003"
+    ],
+    "worst_severity": "low"
+   },
+   "time:charttime-vs-storetime": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-L014",
+     "MIMIC-IV-L015",
+     "MIMIC-IV-E006"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:ties-ordering": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-L011",
+     "MIMIC-IV-T005"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:timezone": {
+    "status": "not-affected"
+   },
+   "time:resolution": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-M016",
+     "MIMIC-IV-T004"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:modality": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-M001",
+     "MIMIC-IV-M004",
+     "MIMIC-IV-M005",
+     "MIMIC-IV-M006"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:table": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-M010"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:concept-absent": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-M011"
+    ],
+    "worst_severity": "low"
+   },
+   "missing:units": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-C002",
+     "MIMIC-IV-C008",
+     "MIMIC-IV-S004"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:mixed-units": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-C002",
+     "MIMIC-IV-C003"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:sampling-aggregation": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-M016"
+    ],
+    "worst_severity": "low"
+   },
+   "missing:censored-values": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-C008"
+    ],
+    "worst_severity": "low"
+   },
+   "missing:informative": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-M001",
+     "MIMIC-IV-M009",
+     "MIMIC-IV-M010",
+     "MIMIC-IV-M011",
+     "MIMIC-IV-M016"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:partial-cohort": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-M001",
+     "MIMIC-IV-M002",
+     "MIMIC-IV-M003",
+     "MIMIC-IV-M009",
+     "MIMIC-IV-M014",
+     "MIMIC-IV-S004",
+     "MIMIC-IV-I007"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:linkage": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-L009",
+     "MIMIC-IV-M004",
+     "MIMIC-IV-M012"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:death-followup": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-L008",
+     "MIMIC-IV-L009"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:etl-dropped": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-M003",
+     "MIMIC-IV-M004",
+     "MIMIC-IV-M005",
+     "MIMIC-IV-M006",
+     "MIMIC-IV-M007",
+     "MIMIC-IV-M008",
+     "MIMIC-IV-M013",
+     "MIMIC-IV-C005",
+     "MIMIC-IV-E006"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:local-ids": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-C001",
+     "MIMIC-IV-Q003",
+     "MIMIC-IV-S003",
+     "MIMIC-IV-I008"
+    ],
+    "worst_severity": "high"
+   },
+   "coding:icd-version-mix": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-L013"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:standard-vocab": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-C001",
+     "MIMIC-IV-C006",
+     "MIMIC-IV-C004",
+     "MIMIC-IV-E005"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:free-text": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-C005",
+     "MIMIC-IV-C006",
+     "MIMIC-IV-C004"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:value-conventions": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-C006",
+     "MIMIC-IV-C007",
+     "MIMIC-IV-C008"
+    ],
+    "worst_severity": "medium"
+   },
+   "quality:known-errors": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-L007",
+     "MIMIC-IV-L009",
+     "MIMIC-IV-L012",
+     "MIMIC-IV-C003",
+     "MIMIC-IV-Q001",
+     "MIMIC-IV-Q002",
+     "MIMIC-IV-Q003",
+     "MIMIC-IV-Q004"
+    ],
+    "worst_severity": "high"
+   },
+   "quality:source-system-change": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-M009",
+     "MIMIC-IV-M010",
+     "MIMIC-IV-I002"
+    ],
+    "worst_severity": "medium"
+   },
+   "quality:events-outside-stay": {
+    "status": "not-assessed"
+   },
+   "quality:documentation-drift": {
+    "status": "not-assessed"
+   },
+   "structure:stay-definition": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-L012",
+     "MIMIC-IV-M014",
+     "MIMIC-IV-M015",
+     "MIMIC-IV-Q002"
+    ],
+    "worst_severity": "medium"
+   },
+   "etl:known-bug": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-L010",
+     "MIMIC-IV-E003",
+     "MIMIC-IV-E004",
+     "MIMIC-IV-E005"
+    ],
+    "worst_severity": "medium"
+   },
+   "etl:design-choice": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-L006",
+     "MIMIC-IV-L002",
+     "MIMIC-IV-L004",
+     "MIMIC-IV-L014",
+     "MIMIC-IV-L015",
+     "MIMIC-IV-M008",
+     "MIMIC-IV-M015",
+     "MIMIC-IV-T005",
+     "MIMIC-IV-C002",
+     "MIMIC-IV-C005",
+     "MIMIC-IV-C007",
+     "MIMIC-IV-Q004",
+     "MIMIC-IV-E002",
+     "MIMIC-IV-E008",
+     "MIMIC-IV-E007"
+    ],
+    "worst_severity": "high"
+   },
+   "etl:version-drift": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-L003",
+     "MIMIC-IV-E001",
+     "MIMIC-IV-E002",
+     "MIMIC-IV-E008",
+     "MIMIC-IV-E003",
+     "MIMIC-IV-S001",
+     "MIMIC-IV-I007"
+    ],
+    "worst_severity": "high"
+   },
+   "meds-dev:task-support": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-S001",
+     "MIMIC-IV-S005",
+     "MIMIC-IV-S006",
+     "MIMIC-IV-S002"
+    ],
+    "worst_severity": "medium"
+   },
+   "meds-dev:predicates": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-L007",
+     "MIMIC-IV-S003",
+     "MIMIC-IV-S004"
+    ],
+    "worst_severity": "high"
+   },
+   "identity:access": {
+    "status": "not-assessed"
+   },
+   "identity:version-change": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-IV-I002",
+     "MIMIC-IV-I007",
+     "MIMIC-IV-I008",
+     "MIMIC-IV-I003",
+     "MIMIC-IV-I004",
+     "MIMIC-IV-I005",
+     "MIMIC-IV-I001",
+     "MIMIC-IV-I006"
+    ],
+    "worst_severity": "medium"
+   }
+  },
+  "MIMIC-III": {
+   "leakage:late-timestamped-codes": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-L003",
+     "MIMIC-III-L009",
+     "MIMIC-III-L004",
+     "MIMIC-III-L010",
+     "MIMIC-III-S005"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:end-of-stay-timestamp": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-L003",
+     "MIMIC-III-L005",
+     "MIMIC-III-L004",
+     "MIMIC-III-T010"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:outcome-in-static": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-E006"
+    ],
+    "worst_severity": "info"
+   },
+   "leakage:label-in-codes": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-L005",
+     "MIMIC-III-L011",
+     "MIMIC-III-M009"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:death-source": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-L002",
+     "MIMIC-III-L006",
+     "MIMIC-III-L007",
+     "MIMIC-III-L008",
+     "MIMIC-III-I004"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:future-info-static": {
+    "status": "not-affected"
+   },
+   "leakage:split": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-L001",
+     "MIMIC-III-L012",
+     "MIMIC-III-L013"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:cohort-selection": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-L002",
+     "MIMIC-III-S004"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:deid-artefact": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-L013",
+     "MIMIC-III-T003"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:date-shifted": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-T001",
+     "MIMIC-III-T002"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:relative-time": {
+    "status": "not-affected"
+   },
+   "time:date-only": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-L007",
+     "MIMIC-III-L010",
+     "MIMIC-III-M014",
+     "MIMIC-III-M015",
+     "MIMIC-III-T004"
+    ],
+    "worst_severity": "high"
+   },
+   "time:placeholder-timestamps": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-T004"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:age-capped": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-T007",
+     "MIMIC-III-T003",
+     "MIMIC-III-S007"
+    ],
+    "worst_severity": "high"
+   },
+   "time:charttime-vs-storetime": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-L009",
+     "MIMIC-III-M014",
+     "MIMIC-III-T005"
+    ],
+    "worst_severity": "high"
+   },
+   "time:ties-ordering": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-L003",
+     "MIMIC-III-L007",
+     "MIMIC-III-T010",
+     "MIMIC-III-T009"
+    ],
+    "worst_severity": "high"
+   },
+   "time:timezone": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-T006"
+    ],
+    "worst_severity": "info"
+   },
+   "time:resolution": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-T005"
+    ],
+    "worst_severity": "low"
+   },
+   "missing:modality": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-M002",
+     "MIMIC-III-M015",
+     "MIMIC-III-I004"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:table": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-M002",
+     "MIMIC-III-T009"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:concept-absent": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-M005",
+     "MIMIC-III-M012",
+     "MIMIC-III-S002"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:units": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-M010"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:mixed-units": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-M010",
+     "MIMIC-III-S003"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:sampling-aggregation": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-T005"
+    ],
+    "worst_severity": "low"
+   },
+   "missing:censored-values": {
+    "status": "not-assessed"
+   },
+   "missing:informative": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-M001",
+     "MIMIC-III-S009"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:partial-cohort": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-L002",
+     "MIMIC-III-M001",
+     "MIMIC-III-M008",
+     "MIMIC-III-M011",
+     "MIMIC-III-M016",
+     "MIMIC-III-T007",
+     "MIMIC-III-S004",
+     "MIMIC-III-S009",
+     "MIMIC-III-S006",
+     "MIMIC-III-I004",
+     "MIMIC-III-I002",
+     "MIMIC-III-I005"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:linkage": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-M008",
+     "MIMIC-III-T008",
+     "MIMIC-III-Q002",
+     "MIMIC-III-Q003"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:death-followup": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-L006",
+     "MIMIC-III-S006"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:etl-dropped": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-M002",
+     "MIMIC-III-M003",
+     "MIMIC-III-M005",
+     "MIMIC-III-M014",
+     "MIMIC-III-M015",
+     "MIMIC-III-C006"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:local-ids": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-M004",
+     "MIMIC-III-M009",
+     "MIMIC-III-C004",
+     "MIMIC-III-S002"
+    ],
+    "worst_severity": "high"
+   },
+   "coding:icd-version-mix": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-C001",
+     "MIMIC-III-S005"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:standard-vocab": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-M004",
+     "MIMIC-III-M013",
+     "MIMIC-III-M016",
+     "MIMIC-III-C001",
+     "MIMIC-III-C003",
+     "MIMIC-III-C004"
+    ],
+    "worst_severity": "high"
+   },
+   "coding:free-text": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-M013",
+     "MIMIC-III-C007"
+    ],
+    "worst_severity": "low"
+   },
+   "coding:value-conventions": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-M005",
+     "MIMIC-III-M006",
+     "MIMIC-III-M010",
+     "MIMIC-III-M013",
+     "MIMIC-III-T011",
+     "MIMIC-III-C002",
+     "MIMIC-III-C003",
+     "MIMIC-III-C005",
+     "MIMIC-III-C006",
+     "MIMIC-III-E007",
+     "MIMIC-III-S003"
+    ],
+    "worst_severity": "medium"
+   },
+   "quality:known-errors": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-L008",
+     "MIMIC-III-M006",
+     "MIMIC-III-M009",
+     "MIMIC-III-M011",
+     "MIMIC-III-M007",
+     "MIMIC-III-T010",
+     "MIMIC-III-Q001",
+     "MIMIC-III-Q002",
+     "MIMIC-III-Q003",
+     "MIMIC-III-I003"
+    ],
+    "worst_severity": "medium"
+   },
+   "quality:source-system-change": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-M004",
+     "MIMIC-III-M005",
+     "MIMIC-III-M007",
+     "MIMIC-III-T002",
+     "MIMIC-III-Q003",
+     "MIMIC-III-E002",
+     "MIMIC-III-I002"
+    ],
+    "worst_severity": "high"
+   },
+   "quality:events-outside-stay": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-L011",
+     "MIMIC-III-Q001"
+    ],
+    "worst_severity": "medium"
+   },
+   "quality:documentation-drift": {
+    "status": "not-assessed"
+   },
+   "structure:stay-definition": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-L011",
+     "MIMIC-III-T008"
+    ],
+    "worst_severity": "medium"
+   },
+   "etl:known-bug": {
+    "status": "not-assessed"
+   },
+   "etl:design-choice": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-L007",
+     "MIMIC-III-L009",
+     "MIMIC-III-L010",
+     "MIMIC-III-M003",
+     "MIMIC-III-M006",
+     "MIMIC-III-M010",
+     "MIMIC-III-M007",
+     "MIMIC-III-M012",
+     "MIMIC-III-T011",
+     "MIMIC-III-C002",
+     "MIMIC-III-C005",
+     "MIMIC-III-C007",
+     "MIMIC-III-E002",
+     "MIMIC-III-E007",
+     "MIMIC-III-E004",
+     "MIMIC-III-E005",
+     "MIMIC-III-E001",
+     "MIMIC-III-E006"
+    ],
+    "worst_severity": "high"
+   },
+   "etl:version-drift": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-E001",
+     "MIMIC-III-E003"
+    ],
+    "worst_severity": "info"
+   },
+   "meds-dev:task-support": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-E004",
+     "MIMIC-III-S004",
+     "MIMIC-III-S007",
+     "MIMIC-III-S009",
+     "MIMIC-III-S006",
+     "MIMIC-III-S008",
+     "MIMIC-III-S001"
+    ],
+    "worst_severity": "high"
+   },
+   "meds-dev:predicates": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-S007",
+     "MIMIC-III-S002",
+     "MIMIC-III-S003",
+     "MIMIC-III-S005"
+    ],
+    "worst_severity": "high"
+   },
+   "identity:access": {
+    "status": "not-assessed"
+   },
+   "identity:version-change": {
+    "status": "affected",
+    "findings": [
+     "MIMIC-III-I003",
+     "MIMIC-III-I001",
+     "MIMIC-III-I002"
+    ],
+    "worst_severity": "low"
+   }
+  },
+  "eICU": {
+   "leakage:late-timestamped-codes": {
+    "status": "not-affected"
+   },
+   "leakage:end-of-stay-timestamp": {
+    "status": "affected",
+    "findings": [
+     "eICU-L003",
+     "eICU-L015",
+     "eICU-E003"
+    ],
+    "worst_severity": "medium"
+   },
+   "leakage:outcome-in-static": {
+    "status": "affected",
+    "findings": [
+     "eICU-L011",
+     "eICU-L012"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:label-in-codes": {
+    "status": "affected",
+    "findings": [
+     "eICU-L003",
+     "eICU-L007",
+     "eICU-L010",
+     "eICU-S003"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:death-source": {
+    "status": "affected",
+    "findings": [
+     "eICU-L004",
+     "eICU-L005",
+     "eICU-L006",
+     "eICU-S004"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:future-info-static": {
+    "status": "affected",
+    "findings": [
+     "eICU-L014"
+    ],
+    "worst_severity": "low"
+   },
+   "leakage:split": {
+    "status": "affected",
+    "findings": [
+     "eICU-L002",
+     "eICU-I005"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:cohort-selection": {
+    "status": "not-assessed"
+   },
+   "leakage:deid-artefact": {
+    "status": "affected",
+    "findings": [
+     "eICU-L001",
+     "eICU-L013",
+     "eICU-T002"
+    ],
+    "worst_severity": "high"
+   },
+   "time:date-shifted": {
+    "status": "not-affected"
+   },
+   "time:relative-time": {
+    "status": "affected",
+    "findings": [
+     "eICU-L001",
+     "eICU-T001",
+     "eICU-T009"
+    ],
+    "worst_severity": "high"
+   },
+   "time:date-only": {
+    "status": "not-affected"
+   },
+   "time:placeholder-timestamps": {
+    "status": "affected",
+    "findings": [
+     "eICU-T010"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:age-capped": {
+    "status": "affected",
+    "findings": [
+     "eICU-T003"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:charttime-vs-storetime": {
+    "status": "affected",
+    "findings": [
+     "eICU-L007",
+     "eICU-L008",
+     "eICU-L009",
+     "eICU-L014",
+     "eICU-T008",
+     "eICU-T012",
+     "eICU-T011",
+     "eICU-Q001"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:ties-ordering": {
+    "status": "affected",
+    "findings": [
+     "eICU-T005",
+     "eICU-T014"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:timezone": {
+    "status": "affected",
+    "findings": [
+     "eICU-T004"
+    ],
+    "worst_severity": "low"
+   },
+   "time:resolution": {
+    "status": "affected",
+    "findings": [
+     "eICU-T013"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:modality": {
+    "status": "affected",
+    "findings": [
+     "eICU-M002",
+     "eICU-M003"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:table": {
+    "status": "affected",
+    "findings": [
+     "eICU-M001",
+     "eICU-M006",
+     "eICU-M017"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:concept-absent": {
+    "status": "affected",
+    "findings": [
+     "eICU-M004",
+     "eICU-M005",
+     "eICU-M007",
+     "eICU-M022",
+     "eICU-M016",
+     "eICU-M019"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:units": {
+    "status": "affected",
+    "findings": [
+     "eICU-M011",
+     "eICU-M014",
+     "eICU-C005"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:mixed-units": {
+    "status": "affected",
+    "findings": [
+     "eICU-M012",
+     "eICU-M013",
+     "eICU-M014",
+     "eICU-M015",
+     "eICU-C004"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:sampling-aggregation": {
+    "status": "affected",
+    "findings": [
+     "eICU-M020",
+     "eICU-T013"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:censored-values": {
+    "status": "not-assessed"
+   },
+   "missing:informative": {
+    "status": "affected",
+    "findings": [
+     "eICU-L013",
+     "eICU-M001",
+     "eICU-M004",
+     "eICU-M005",
+     "eICU-M016",
+     "eICU-M017",
+     "eICU-T012"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:partial-cohort": {
+    "status": "affected",
+    "findings": [
+     "eICU-M010",
+     "eICU-M009",
+     "eICU-T007",
+     "eICU-S003",
+     "eICU-S008",
+     "eICU-I003"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:linkage": {
+    "status": "affected",
+    "findings": [
+     "eICU-M021",
+     "eICU-T002",
+     "eICU-S005",
+     "eICU-I005"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:death-followup": {
+    "status": "affected",
+    "findings": [
+     "eICU-L005",
+     "eICU-S006"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:etl-dropped": {
+    "status": "affected",
+    "findings": [
+     "eICU-L011",
+     "eICU-M002",
+     "eICU-M003",
+     "eICU-M007",
+     "eICU-M018",
+     "eICU-M006",
+     "eICU-M008",
+     "eICU-E002"
+    ],
+    "worst_severity": "high"
+   },
+   "coding:local-ids": {
+    "status": "affected",
+    "findings": [
+     "eICU-M022",
+     "eICU-T011",
+     "eICU-C001",
+     "eICU-C002",
+     "eICU-C007",
+     "eICU-C008",
+     "eICU-C010",
+     "eICU-S007"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:icd-version-mix": {
+    "status": "affected",
+    "findings": [
+     "eICU-C002"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:standard-vocab": {
+    "status": "affected",
+    "findings": [
+     "eICU-M018",
+     "eICU-C001",
+     "eICU-C007",
+     "eICU-C008",
+     "eICU-E006"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:free-text": {
+    "status": "affected",
+    "findings": [
+     "eICU-M018",
+     "eICU-C003",
+     "eICU-C001",
+     "eICU-C004",
+     "eICU-C006",
+     "eICU-C005"
+    ],
+    "worst_severity": "high"
+   },
+   "coding:value-conventions": {
+    "status": "affected",
+    "findings": [
+     "eICU-M005",
+     "eICU-M014",
+     "eICU-M020",
+     "eICU-C003",
+     "eICU-C004",
+     "eICU-C006",
+     "eICU-C005",
+     "eICU-C009",
+     "eICU-C011",
+     "eICU-Q003"
+    ],
+    "worst_severity": "high"
+   },
+   "quality:known-errors": {
+    "status": "affected",
+    "findings": [
+     "eICU-L006",
+     "eICU-L015",
+     "eICU-M012",
+     "eICU-M013",
+     "eICU-M020",
+     "eICU-M015",
+     "eICU-T006",
+     "eICU-T005",
+     "eICU-T010",
+     "eICU-T014",
+     "eICU-C006",
+     "eICU-Q001",
+     "eICU-Q002",
+     "eICU-Q003"
+    ],
+    "worst_severity": "high"
+   },
+   "quality:source-system-change": {
+    "status": "affected",
+    "findings": [
+     "eICU-M001"
+    ],
+    "worst_severity": "high"
+   },
+   "quality:events-outside-stay": {
+    "status": "not-assessed"
+   },
+   "quality:documentation-drift": {
+    "status": "not-assessed"
+   },
+   "structure:stay-definition": {
+    "status": "affected",
+    "findings": [
+     "eICU-L002",
+     "eICU-M010",
+     "eICU-T002",
+     "eICU-T006",
+     "eICU-T005",
+     "eICU-T007",
+     "eICU-T009",
+     "eICU-E001",
+     "eICU-S005"
+    ],
+    "worst_severity": "high"
+   },
+   "etl:known-bug": {
+    "status": "affected",
+    "findings": [
+     "eICU-L007",
+     "eICU-M021",
+     "eICU-E004"
+    ],
+    "worst_severity": "medium"
+   },
+   "etl:design-choice": {
+    "status": "affected",
+    "findings": [
+     "eICU-L001",
+     "eICU-L004",
+     "eICU-L006",
+     "eICU-L008",
+     "eICU-L009",
+     "eICU-L012",
+     "eICU-M016",
+     "eICU-T003",
+     "eICU-T008",
+     "eICU-C003",
+     "eICU-C010",
+     "eICU-E001",
+     "eICU-E003",
+     "eICU-E006",
+     "eICU-E002"
+    ],
+    "worst_severity": "high"
+   },
+   "etl:version-drift": {
+    "status": "affected",
+    "findings": [
+     "eICU-L004",
+     "eICU-E003",
+     "eICU-E004",
+     "eICU-E005",
+     "eICU-S001",
+     "eICU-S004"
+    ],
+    "worst_severity": "high"
+   },
+   "meds-dev:task-support": {
+    "status": "affected",
+    "findings": [
+     "eICU-S001",
+     "eICU-S003",
+     "eICU-S004",
+     "eICU-S005",
+     "eICU-S006",
+     "eICU-S008",
+     "eICU-S002"
+    ],
+    "worst_severity": "high"
+   },
+   "meds-dev:predicates": {
+    "status": "affected",
+    "findings": [
+     "eICU-S007"
+    ],
+    "worst_severity": "medium"
+   },
+   "identity:access": {
+    "status": "not-assessed"
+   },
+   "identity:version-change": {
+    "status": "affected",
+    "findings": [
+     "eICU-I002",
+     "eICU-I001",
+     "eICU-I003"
+    ],
+    "worst_severity": "low"
+   }
+  },
+  "AUMCdb": {
+   "leakage:late-timestamped-codes": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-L009"
+    ],
+    "worst_severity": "medium"
+   },
+   "leakage:end-of-stay-timestamp": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-L002"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:outcome-in-static": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-L006",
+     "AUMCdb-L011"
+    ],
+    "worst_severity": "medium"
+   },
+   "leakage:label-in-codes": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-L002"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:death-source": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-L001",
+     "AUMCdb-L003",
+     "AUMCdb-L004"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:future-info-static": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-L006"
+    ],
+    "worst_severity": "medium"
+   },
+   "leakage:split": {
+    "status": "not-affected"
+   },
+   "leakage:cohort-selection": {
+    "status": "not-assessed"
+   },
+   "leakage:deid-artefact": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-L007",
+     "AUMCdb-L012",
+     "AUMCdb-T001"
+    ],
+    "worst_severity": "high"
+   },
+   "time:date-shifted": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-T002",
+     "AUMCdb-T010"
+    ],
+    "worst_severity": "high"
+   },
+   "time:relative-time": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-T001",
+     "AUMCdb-T002",
+     "AUMCdb-T006",
+     "AUMCdb-Q001",
+     "AUMCdb-E004"
+    ],
+    "worst_severity": "high"
+   },
+   "time:date-only": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-L001",
+     "AUMCdb-L004"
+    ],
+    "worst_severity": "high"
+   },
+   "time:placeholder-timestamps": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-T007"
+    ],
+    "worst_severity": "low"
+   },
+   "time:age-capped": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-M008",
+     "AUMCdb-T003"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:charttime-vs-storetime": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-L008",
+     "AUMCdb-L009",
+     "AUMCdb-T005",
+     "AUMCdb-E009"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:ties-ordering": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-T012"
+    ],
+    "worst_severity": "low"
+   },
+   "time:timezone": {
+    "status": "not-affected"
+   },
+   "time:resolution": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-M005",
+     "AUMCdb-T008",
+     "AUMCdb-T012"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:modality": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-M003",
+     "AUMCdb-M004",
+     "AUMCdb-M005"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:table": {
+    "status": "not-affected"
+   },
+   "missing:concept-absent": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-M001",
+     "AUMCdb-M002",
+     "AUMCdb-M006",
+     "AUMCdb-M014",
+     "AUMCdb-M009",
+     "AUMCdb-M017"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:units": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-M012",
+     "AUMCdb-E006"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:mixed-units": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-M013",
+     "AUMCdb-C004",
+     "AUMCdb-C007",
+     "AUMCdb-C005",
+     "AUMCdb-S005"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:sampling-aggregation": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-T008"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:censored-values": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-L007",
+     "AUMCdb-L012",
+     "AUMCdb-M010",
+     "AUMCdb-T003",
+     "AUMCdb-T004",
+     "AUMCdb-C010"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:informative": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-L010",
+     "AUMCdb-L012",
+     "AUMCdb-T006"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:partial-cohort": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-L005",
+     "AUMCdb-M007",
+     "AUMCdb-M008",
+     "AUMCdb-M017",
+     "AUMCdb-T006",
+     "AUMCdb-T009",
+     "AUMCdb-I007"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:linkage": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-M016",
+     "AUMCdb-T011"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:death-followup": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-L003"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:etl-dropped": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-M010",
+     "AUMCdb-M011",
+     "AUMCdb-T008",
+     "AUMCdb-T005",
+     "AUMCdb-T007"
+    ],
+    "worst_severity": "high"
+   },
+   "coding:local-ids": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-L007",
+     "AUMCdb-C001",
+     "AUMCdb-C003",
+     "AUMCdb-S004"
+    ],
+    "worst_severity": "high"
+   },
+   "coding:icd-version-mix": {
+    "status": "not-affected"
+   },
+   "coding:standard-vocab": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-M001",
+     "AUMCdb-C001",
+     "AUMCdb-C009",
+     "AUMCdb-I002"
+    ],
+    "worst_severity": "high"
+   },
+   "coding:free-text": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-L010",
+     "AUMCdb-M004",
+     "AUMCdb-M016",
+     "AUMCdb-C001",
+     "AUMCdb-C002",
+     "AUMCdb-C006",
+     "AUMCdb-E008"
+    ],
+    "worst_severity": "high"
+   },
+   "coding:value-conventions": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-M010",
+     "AUMCdb-M011",
+     "AUMCdb-M014",
+     "AUMCdb-M015",
+     "AUMCdb-C004",
+     "AUMCdb-C007",
+     "AUMCdb-C005",
+     "AUMCdb-C006",
+     "AUMCdb-C010"
+    ],
+    "worst_severity": "high"
+   },
+   "quality:known-errors": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-L004",
+     "AUMCdb-M013",
+     "AUMCdb-C008",
+     "AUMCdb-C009",
+     "AUMCdb-Q001",
+     "AUMCdb-I004"
+    ],
+    "worst_severity": "medium"
+   },
+   "quality:source-system-change": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-T008",
+     "AUMCdb-T009",
+     "AUMCdb-T010",
+     "AUMCdb-C003"
+    ],
+    "worst_severity": "high"
+   },
+   "quality:events-outside-stay": {
+    "status": "not-assessed"
+   },
+   "quality:documentation-drift": {
+    "status": "not-assessed"
+   },
+   "structure:stay-definition": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-L005",
+     "AUMCdb-T009",
+     "AUMCdb-T011",
+     "AUMCdb-Q001",
+     "AUMCdb-S003"
+    ],
+    "worst_severity": "high"
+   },
+   "etl:known-bug": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-M010",
+     "AUMCdb-C002",
+     "AUMCdb-E003",
+     "AUMCdb-E007",
+     "AUMCdb-E008"
+    ],
+    "worst_severity": "high"
+   },
+   "etl:design-choice": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-L002",
+     "AUMCdb-L006",
+     "AUMCdb-L011",
+     "AUMCdb-M015",
+     "AUMCdb-T002",
+     "AUMCdb-T003",
+     "AUMCdb-T004",
+     "AUMCdb-T005",
+     "AUMCdb-T007",
+     "AUMCdb-C006",
+     "AUMCdb-E004",
+     "AUMCdb-E006",
+     "AUMCdb-E007",
+     "AUMCdb-E009",
+     "AUMCdb-E001",
+     "AUMCdb-E005"
+    ],
+    "worst_severity": "high"
+   },
+   "etl:version-drift": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-M012",
+     "AUMCdb-C002",
+     "AUMCdb-E002",
+     "AUMCdb-E003",
+     "AUMCdb-S007"
+    ],
+    "worst_severity": "medium"
+   },
+   "meds-dev:task-support": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-S003",
+     "AUMCdb-S002",
+     "AUMCdb-S001",
+     "AUMCdb-S007",
+     "AUMCdb-S006"
+    ],
+    "worst_severity": "high"
+   },
+   "meds-dev:predicates": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-L001",
+     "AUMCdb-L005",
+     "AUMCdb-C003",
+     "AUMCdb-S003",
+     "AUMCdb-S004",
+     "AUMCdb-S005"
+    ],
+    "worst_severity": "high"
+   },
+   "identity:access": {
+    "status": "not-assessed"
+   },
+   "identity:version-change": {
+    "status": "affected",
+    "findings": [
+     "AUMCdb-I002",
+     "AUMCdb-I004",
+     "AUMCdb-I001",
+     "AUMCdb-I003",
+     "AUMCdb-I005",
+     "AUMCdb-I006"
+    ],
+    "worst_severity": "medium"
+   }
+  },
+  "HiRID": {
+   "leakage:late-timestamped-codes": {
+    "status": "not-affected"
+   },
+   "leakage:end-of-stay-timestamp": {
+    "status": "affected",
+    "findings": [
+     "HiRID-E001"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:outcome-in-static": {
+    "status": "affected",
+    "findings": [
+     "HiRID-L004"
+    ],
+    "worst_severity": "medium"
+   },
+   "leakage:label-in-codes": {
+    "status": "not-affected"
+   },
+   "leakage:death-source": {
+    "status": "affected",
+    "findings": [
+     "HiRID-L002",
+     "HiRID-L003",
+     "HiRID-E001",
+     "HiRID-S002",
+     "HiRID-S003"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:future-info-static": {
+    "status": "not-assessed"
+   },
+   "leakage:split": {
+    "status": "affected",
+    "findings": [
+     "HiRID-L001"
+    ],
+    "worst_severity": "medium"
+   },
+   "leakage:cohort-selection": {
+    "status": "not-assessed"
+   },
+   "leakage:deid-artefact": {
+    "status": "not-assessed"
+   },
+   "time:date-shifted": {
+    "status": "affected",
+    "findings": [
+     "HiRID-T001",
+     "HiRID-T002"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:relative-time": {
+    "status": "affected",
+    "findings": [
+     "HiRID-T009"
+    ],
+    "worst_severity": "info"
+   },
+   "time:date-only": {
+    "status": "not-affected"
+   },
+   "time:placeholder-timestamps": {
+    "status": "not-assessed"
+   },
+   "time:age-capped": {
+    "status": "affected",
+    "findings": [
+     "HiRID-T004",
+     "HiRID-E003"
+    ],
+    "worst_severity": "low"
+   },
+   "time:charttime-vs-storetime": {
+    "status": "affected",
+    "findings": [
+     "HiRID-T007",
+     "HiRID-Q001"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:ties-ordering": {
+    "status": "affected",
+    "findings": [
+     "HiRID-E001"
+    ],
+    "worst_severity": "high"
+   },
+   "time:timezone": {
+    "status": "not-assessed"
+   },
+   "time:resolution": {
+    "status": "affected",
+    "findings": [
+     "HiRID-T006"
+    ],
+    "worst_severity": "info"
+   },
+   "missing:modality": {
+    "status": "affected",
+    "findings": [
+     "HiRID-M001",
+     "HiRID-M002"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:table": {
+    "status": "not-assessed"
+   },
+   "missing:concept-absent": {
+    "status": "affected",
+    "findings": [
+     "HiRID-M001",
+     "HiRID-M005",
+     "HiRID-M003",
+     "HiRID-M006",
+     "HiRID-M007",
+     "HiRID-M013",
+     "HiRID-T005",
+     "HiRID-C015"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:units": {
+    "status": "affected",
+    "findings": [
+     "HiRID-C008",
+     "HiRID-C009",
+     "HiRID-C010"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:mixed-units": {
+    "status": "affected",
+    "findings": [
+     "HiRID-C007",
+     "HiRID-C006"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:sampling-aggregation": {
+    "status": "affected",
+    "findings": [
+     "HiRID-T006",
+     "HiRID-T009"
+    ],
+    "worst_severity": "info"
+   },
+   "missing:censored-values": {
+    "status": "affected",
+    "findings": [
+     "HiRID-M010",
+     "HiRID-M004",
+     "HiRID-T004"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:informative": {
+    "status": "affected",
+    "findings": [
+     "HiRID-L003",
+     "HiRID-M007"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:partial-cohort": {
+    "status": "affected",
+    "findings": [
+     "HiRID-M013",
+     "HiRID-I005",
+     "HiRID-I006"
+    ],
+    "worst_severity": "low"
+   },
+   "missing:linkage": {
+    "status": "affected",
+    "findings": [
+     "HiRID-L001",
+     "HiRID-T003",
+     "HiRID-C003"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:death-followup": {
+    "status": "affected",
+    "findings": [
+     "HiRID-L002",
+     "HiRID-S003"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:etl-dropped": {
+    "status": "affected",
+    "findings": [
+     "HiRID-M008",
+     "HiRID-M010",
+     "HiRID-M009",
+     "HiRID-M011",
+     "HiRID-M012",
+     "HiRID-T007",
+     "HiRID-C004"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:local-ids": {
+    "status": "affected",
+    "findings": [
+     "HiRID-C005",
+     "HiRID-C001",
+     "HiRID-C002",
+     "HiRID-C004",
+     "HiRID-C012",
+     "HiRID-C003",
+     "HiRID-C013",
+     "HiRID-S007",
+     "HiRID-I004"
+    ],
+    "worst_severity": "high"
+   },
+   "coding:icd-version-mix": {
+    "status": "not-affected"
+   },
+   "coding:standard-vocab": {
+    "status": "affected",
+    "findings": [
+     "HiRID-M001",
+     "HiRID-C001",
+     "HiRID-C012",
+     "HiRID-C017"
+    ],
+    "worst_severity": "high"
+   },
+   "coding:free-text": {
+    "status": "affected",
+    "findings": [
+     "HiRID-C012"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:value-conventions": {
+    "status": "affected",
+    "findings": [
+     "HiRID-M008",
+     "HiRID-M004",
+     "HiRID-M011",
+     "HiRID-C007",
+     "HiRID-C008",
+     "HiRID-C011",
+     "HiRID-C016",
+     "HiRID-C006",
+     "HiRID-C009",
+     "HiRID-C010",
+     "HiRID-C015",
+     "HiRID-E008",
+     "HiRID-E009"
+    ],
+    "worst_severity": "medium"
+   },
+   "quality:known-errors": {
+    "status": "affected",
+    "findings": [
+     "HiRID-M004",
+     "HiRID-M009",
+     "HiRID-M012",
+     "HiRID-C002",
+     "HiRID-C014",
+     "HiRID-C017",
+     "HiRID-Q001",
+     "HiRID-Q003",
+     "HiRID-Q002"
+    ],
+    "worst_severity": "medium"
+   },
+   "quality:source-system-change": {
+    "status": "affected",
+    "findings": [
+     "HiRID-T002"
+    ],
+    "worst_severity": "low"
+   },
+   "quality:events-outside-stay": {
+    "status": "affected",
+    "findings": [
+     "HiRID-T008"
+    ],
+    "worst_severity": "low"
+   },
+   "quality:documentation-drift": {
+    "status": "affected",
+    "findings": [
+     "HiRID-S004",
+     "HiRID-I002",
+     "HiRID-I004"
+    ],
+    "worst_severity": "low"
+   },
+   "structure:stay-definition": {
+    "status": "affected",
+    "findings": [
+     "HiRID-T003",
+     "HiRID-T005",
+     "HiRID-T010",
+     "HiRID-T008",
+     "HiRID-E004",
+     "HiRID-S002"
+    ],
+    "worst_severity": "high"
+   },
+   "etl:known-bug": {
+    "status": "affected",
+    "findings": [
+     "HiRID-C005",
+     "HiRID-C009",
+     "HiRID-E005",
+     "HiRID-E007"
+    ],
+    "worst_severity": "high"
+   },
+   "etl:design-choice": {
+    "status": "affected",
+    "findings": [
+     "HiRID-L003",
+     "HiRID-M008",
+     "HiRID-M010",
+     "HiRID-T007",
+     "HiRID-T009",
+     "HiRID-C005",
+     "HiRID-C004",
+     "HiRID-C010",
+     "HiRID-Q003",
+     "HiRID-Q002",
+     "HiRID-E001",
+     "HiRID-E003",
+     "HiRID-E008",
+     "HiRID-E009",
+     "HiRID-E002"
+    ],
+    "worst_severity": "high"
+   },
+   "etl:version-drift": {
+    "status": "affected",
+    "findings": [
+     "HiRID-E005",
+     "HiRID-E004",
+     "HiRID-E006",
+     "HiRID-S001"
+    ],
+    "worst_severity": "high"
+   },
+   "meds-dev:task-support": {
+    "status": "affected",
+    "findings": [
+     "HiRID-T010",
+     "HiRID-S003",
+     "HiRID-S006",
+     "HiRID-S004",
+     "HiRID-S005",
+     "HiRID-S001"
+    ],
+    "worst_severity": "high"
+   },
+   "meds-dev:predicates": {
+    "status": "affected",
+    "findings": [
+     "HiRID-M005",
+     "HiRID-C013",
+     "HiRID-S002",
+     "HiRID-S006",
+     "HiRID-S005",
+     "HiRID-S007"
+    ],
+    "worst_severity": "high"
+   },
+   "identity:access": {
+    "status": "affected",
+    "findings": [
+     "HiRID-I003"
+    ],
+    "worst_severity": "info"
+   },
+   "identity:version-change": {
+    "status": "affected",
+    "findings": [
+     "HiRID-I002",
+     "HiRID-I001"
+    ],
+    "worst_severity": "low"
+   }
+  },
+  "SICdb": {
+   "leakage:late-timestamped-codes": {
+    "status": "affected",
+    "findings": [
+     "SICdb-L008"
+    ],
+    "worst_severity": "medium"
+   },
+   "leakage:end-of-stay-timestamp": {
+    "status": "affected",
+    "findings": [
+     "SICdb-L006",
+     "SICdb-L008",
+     "SICdb-L009",
+     "SICdb-L007",
+     "SICdb-L010"
+    ],
+    "worst_severity": "medium"
+   },
+   "leakage:outcome-in-static": {
+    "status": "affected",
+    "findings": [
+     "SICdb-L001",
+     "SICdb-L007",
+     "SICdb-L011"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:label-in-codes": {
+    "status": "affected",
+    "findings": [
+     "SICdb-L001",
+     "SICdb-L006"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:death-source": {
+    "status": "affected",
+    "findings": [
+     "SICdb-L002",
+     "SICdb-L003",
+     "SICdb-L005",
+     "SICdb-Q001",
+     "SICdb-E005",
+     "SICdb-I004"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:future-info-static": {
+    "status": "not-assessed"
+   },
+   "leakage:split": {
+    "status": "affected",
+    "findings": [
+     "SICdb-T006"
+    ],
+    "worst_severity": "info"
+   },
+   "leakage:cohort-selection": {
+    "status": "not-assessed"
+   },
+   "leakage:deid-artefact": {
+    "status": "not-assessed"
+   },
+   "time:date-shifted": {
+    "status": "affected",
+    "findings": [
+     "SICdb-T002",
+     "SICdb-T003"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:relative-time": {
+    "status": "affected",
+    "findings": [
+     "SICdb-T001",
+     "SICdb-T002",
+     "SICdb-T004"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:date-only": {
+    "status": "affected",
+    "findings": [
+     "SICdb-T007"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:placeholder-timestamps": {
+    "status": "affected",
+    "findings": [
+     "SICdb-T002"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:age-capped": {
+    "status": "affected",
+    "findings": [
+     "SICdb-T008"
+    ],
+    "worst_severity": "low"
+   },
+   "time:charttime-vs-storetime": {
+    "status": "affected",
+    "findings": [
+     "SICdb-L011"
+    ],
+    "worst_severity": "low"
+   },
+   "time:ties-ordering": {
+    "status": "affected",
+    "findings": [
+     "SICdb-T013"
+    ],
+    "worst_severity": "low"
+   },
+   "time:timezone": {
+    "status": "not-assessed"
+   },
+   "time:resolution": {
+    "status": "affected",
+    "findings": [
+     "SICdb-L005",
+     "SICdb-T012"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:modality": {
+    "status": "affected",
+    "findings": [
+     "SICdb-M001"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:table": {
+    "status": "affected",
+    "findings": [
+     "SICdb-M002",
+     "SICdb-M003"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:concept-absent": {
+    "status": "affected",
+    "findings": [
+     "SICdb-M002",
+     "SICdb-M003",
+     "SICdb-M006",
+     "SICdb-M008",
+     "SICdb-T005",
+     "SICdb-S006"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:units": {
+    "status": "affected",
+    "findings": [
+     "SICdb-C005"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:mixed-units": {
+    "status": "affected",
+    "findings": [
+     "SICdb-C005",
+     "SICdb-C008"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:sampling-aggregation": {
+    "status": "affected",
+    "findings": [
+     "SICdb-L009",
+     "SICdb-M004",
+     "SICdb-C009"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:censored-values": {
+    "status": "affected",
+    "findings": [
+     "SICdb-T008",
+     "SICdb-C007"
+    ],
+    "worst_severity": "low"
+   },
+   "missing:informative": {
+    "status": "affected",
+    "findings": [
+     "SICdb-L004",
+     "SICdb-M006",
+     "SICdb-M008"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:partial-cohort": {
+    "status": "affected",
+    "findings": [
+     "SICdb-M009",
+     "SICdb-S004",
+     "SICdb-S007",
+     "SICdb-I005"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:linkage": {
+    "status": "affected",
+    "findings": [
+     "SICdb-M009",
+     "SICdb-M005",
+     "SICdb-T011"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:death-followup": {
+    "status": "affected",
+    "findings": [
+     "SICdb-L002",
+     "SICdb-L003",
+     "SICdb-L004"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:etl-dropped": {
+    "status": "affected",
+    "findings": [
+     "SICdb-M004",
+     "SICdb-M005",
+     "SICdb-M007",
+     "SICdb-E001"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:local-ids": {
+    "status": "affected",
+    "findings": [
+     "SICdb-C001",
+     "SICdb-C002",
+     "SICdb-C003",
+     "SICdb-Q004",
+     "SICdb-S005"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:icd-version-mix": {
+    "status": "affected",
+    "findings": [
+     "SICdb-C004"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:standard-vocab": {
+    "status": "affected",
+    "findings": [
+     "SICdb-C002",
+     "SICdb-C003",
+     "SICdb-Q003"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:free-text": {
+    "status": "affected",
+    "findings": [
+     "SICdb-C001",
+     "SICdb-C004"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:value-conventions": {
+    "status": "affected",
+    "findings": [
+     "SICdb-L010",
+     "SICdb-T012",
+     "SICdb-C006",
+     "SICdb-C008",
+     "SICdb-C009",
+     "SICdb-C007",
+     "SICdb-C010"
+    ],
+    "worst_severity": "medium"
+   },
+   "quality:known-errors": {
+    "status": "affected",
+    "findings": [
+     "SICdb-M005",
+     "SICdb-M007",
+     "SICdb-T010",
+     "SICdb-T009",
+     "SICdb-C005",
+     "SICdb-C007",
+     "SICdb-Q001",
+     "SICdb-Q002",
+     "SICdb-Q004",
+     "SICdb-Q003",
+     "SICdb-Q005",
+     "SICdb-E003",
+     "SICdb-I003"
+    ],
+    "worst_severity": "high"
+   },
+   "quality:source-system-change": {
+    "status": "not-assessed"
+   },
+   "quality:events-outside-stay": {
+    "status": "affected",
+    "findings": [
+     "SICdb-T011"
+    ],
+    "worst_severity": "medium"
+   },
+   "quality:documentation-drift": {
+    "status": "affected",
+    "findings": [
+     "SICdb-Q002",
+     "SICdb-I004",
+     "SICdb-I002"
+    ],
+    "worst_severity": "medium"
+   },
+   "structure:stay-definition": {
+    "status": "affected",
+    "findings": [
+     "SICdb-T004",
+     "SICdb-T005",
+     "SICdb-T010",
+     "SICdb-T009",
+     "SICdb-T006",
+     "SICdb-S002",
+     "SICdb-S007"
+    ],
+    "worst_severity": "medium"
+   },
+   "etl:known-bug": {
+    "status": "affected",
+    "findings": [
+     "SICdb-L001",
+     "SICdb-L009",
+     "SICdb-L010",
+     "SICdb-C008",
+     "SICdb-E003"
+    ],
+    "worst_severity": "high"
+   },
+   "etl:design-choice": {
+    "status": "affected",
+    "findings": [
+     "SICdb-L008",
+     "SICdb-L007",
+     "SICdb-T002",
+     "SICdb-T007",
+     "SICdb-T011",
+     "SICdb-T003",
+     "SICdb-T013",
+     "SICdb-C001",
+     "SICdb-C006",
+     "SICdb-E001",
+     "SICdb-E005"
+    ],
+    "worst_severity": "medium"
+   },
+   "etl:version-drift": {
+    "status": "affected",
+    "findings": [
+     "SICdb-E002",
+     "SICdb-E004",
+     "SICdb-S001"
+    ],
+    "worst_severity": "high"
+   },
+   "meds-dev:task-support": {
+    "status": "affected",
+    "findings": [
+     "SICdb-L003",
+     "SICdb-S006",
+     "SICdb-S004",
+     "SICdb-S003",
+     "SICdb-S008"
+    ],
+    "worst_severity": "high"
+   },
+   "meds-dev:predicates": {
+    "status": "affected",
+    "findings": [
+     "SICdb-S001",
+     "SICdb-S006",
+     "SICdb-S002",
+     "SICdb-S005",
+     "SICdb-S007"
+    ],
+    "worst_severity": "high"
+   },
+   "identity:access": {
+    "status": "affected",
+    "findings": [
+     "SICdb-I006"
+    ],
+    "worst_severity": "info"
+   },
+   "identity:version-change": {
+    "status": "affected",
+    "findings": [
+     "SICdb-I003",
+     "SICdb-I004",
+     "SICdb-I002",
+     "SICdb-I001"
+    ],
+    "worst_severity": "medium"
+   }
+  },
+  "NWICU": {
+   "leakage:late-timestamped-codes": {
+    "status": "affected",
+    "findings": [
+     "NWICU-L001",
+     "NWICU-T005"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:end-of-stay-timestamp": {
+    "status": "affected",
+    "findings": [
+     "NWICU-L001",
+     "NWICU-L002"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:outcome-in-static": {
+    "status": "not-affected"
+   },
+   "leakage:label-in-codes": {
+    "status": "affected",
+    "findings": [
+     "NWICU-L002",
+     "NWICU-L003",
+     "NWICU-T007",
+     "NWICU-S003"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:death-source": {
+    "status": "affected",
+    "findings": [
+     "NWICU-M007",
+     "NWICU-M008",
+     "NWICU-E002"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:future-info-static": {
+    "status": "affected",
+    "findings": [
+     "NWICU-T002"
+    ],
+    "worst_severity": "low"
+   },
+   "leakage:split": {
+    "status": "not-affected"
+   },
+   "leakage:cohort-selection": {
+    "status": "not-assessed"
+   },
+   "leakage:deid-artefact": {
+    "status": "not-assessed"
+   },
+   "time:date-shifted": {
+    "status": "affected",
+    "findings": [
+     "NWICU-T001"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:relative-time": {
+    "status": "not-affected"
+   },
+   "time:date-only": {
+    "status": "affected",
+    "findings": [
+     "NWICU-T006"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:placeholder-timestamps": {
+    "status": "affected",
+    "findings": [
+     "NWICU-T006"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:age-capped": {
+    "status": "affected",
+    "findings": [
+     "NWICU-T002"
+    ],
+    "worst_severity": "low"
+   },
+   "time:charttime-vs-storetime": {
+    "status": "affected",
+    "findings": [
+     "NWICU-T005",
+     "NWICU-Q001"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:ties-ordering": {
+    "status": "affected",
+    "findings": [
+     "NWICU-T007"
+    ],
+    "worst_severity": "high"
+   },
+   "time:timezone": {
+    "status": "not-assessed"
+   },
+   "time:resolution": {
+    "status": "not-assessed"
+   },
+   "missing:modality": {
+    "status": "affected",
+    "findings": [
+     "NWICU-M004"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:table": {
+    "status": "affected",
+    "findings": [
+     "NWICU-M002",
+     "NWICU-M003",
+     "NWICU-C007",
+     "NWICU-S008"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:concept-absent": {
+    "status": "affected",
+    "findings": [
+     "NWICU-M003",
+     "NWICU-M005",
+     "NWICU-M006",
+     "NWICU-M009"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:units": {
+    "status": "affected",
+    "findings": [
+     "NWICU-C003",
+     "NWICU-S007"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:mixed-units": {
+    "status": "affected",
+    "findings": [
+     "NWICU-C003"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:sampling-aggregation": {
+    "status": "not-assessed"
+   },
+   "missing:censored-values": {
+    "status": "affected",
+    "findings": [
+     "NWICU-C008"
+    ],
+    "worst_severity": "low"
+   },
+   "missing:informative": {
+    "status": "affected",
+    "findings": [
+     "NWICU-S004"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:partial-cohort": {
+    "status": "affected",
+    "findings": [
+     "NWICU-M001",
+     "NWICU-M012",
+     "NWICU-S005",
+     "NWICU-I004"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:linkage": {
+    "status": "not-assessed"
+   },
+   "missing:death-followup": {
+    "status": "affected",
+    "findings": [
+     "NWICU-M007",
+     "NWICU-S004"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:etl-dropped": {
+    "status": "affected",
+    "findings": [
+     "NWICU-M011",
+     "NWICU-M010"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:local-ids": {
+    "status": "affected",
+    "findings": [
+     "NWICU-M006",
+     "NWICU-C001",
+     "NWICU-C004"
+    ],
+    "worst_severity": "high"
+   },
+   "coding:icd-version-mix": {
+    "status": "affected",
+    "findings": [
+     "NWICU-C005"
+    ],
+    "worst_severity": "low"
+   },
+   "coding:standard-vocab": {
+    "status": "affected",
+    "findings": [
+     "NWICU-C002",
+     "NWICU-C006"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:free-text": {
+    "status": "affected",
+    "findings": [
+     "NWICU-C006",
+     "NWICU-C008",
+     "NWICU-E006"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:value-conventions": {
+    "status": "affected",
+    "findings": [
+     "NWICU-L003",
+     "NWICU-C003",
+     "NWICU-C007"
+    ],
+    "worst_severity": "high"
+   },
+   "quality:known-errors": {
+    "status": "affected",
+    "findings": [
+     "NWICU-M008",
+     "NWICU-Q001",
+     "NWICU-Q002",
+     "NWICU-E005"
+    ],
+    "worst_severity": "high"
+   },
+   "quality:source-system-change": {
+    "status": "not-assessed"
+   },
+   "quality:events-outside-stay": {
+    "status": "affected",
+    "findings": [
+     "NWICU-T007",
+     "NWICU-T006"
+    ],
+    "worst_severity": "high"
+   },
+   "quality:documentation-drift": {
+    "status": "affected",
+    "findings": [
+     "NWICU-M012",
+     "NWICU-C002",
+     "NWICU-Q003",
+     "NWICU-I003",
+     "NWICU-I004"
+    ],
+    "worst_severity": "medium"
+   },
+   "structure:stay-definition": {
+    "status": "affected",
+    "findings": [
+     "NWICU-M012",
+     "NWICU-T003",
+     "NWICU-T004"
+    ],
+    "worst_severity": "medium"
+   },
+   "etl:known-bug": {
+    "status": "affected",
+    "findings": [
+     "NWICU-E003"
+    ],
+    "worst_severity": "info"
+   },
+   "etl:design-choice": {
+    "status": "affected",
+    "findings": [
+     "NWICU-L004",
+     "NWICU-T002",
+     "NWICU-C004",
+     "NWICU-E002",
+     "NWICU-E006",
+     "NWICU-E005"
+    ],
+    "worst_severity": "medium"
+   },
+   "etl:version-drift": {
+    "status": "affected",
+    "findings": [
+     "NWICU-E001",
+     "NWICU-E004"
+    ],
+    "worst_severity": "medium"
+   },
+   "meds-dev:task-support": {
+    "status": "affected",
+    "findings": [
+     "NWICU-S003",
+     "NWICU-S004",
+     "NWICU-S002",
+     "NWICU-S005",
+     "NWICU-S006",
+     "NWICU-S001"
+    ],
+    "worst_severity": "high"
+   },
+   "meds-dev:predicates": {
+    "status": "affected",
+    "findings": [
+     "NWICU-M005",
+     "NWICU-C005",
+     "NWICU-E004",
+     "NWICU-S006",
+     "NWICU-S007",
+     "NWICU-S008"
+    ],
+    "worst_severity": "medium"
+   },
+   "identity:access": {
+    "status": "affected",
+    "findings": [
+     "NWICU-I002",
+     "NWICU-I001"
+    ],
+    "worst_severity": "low"
+   },
+   "identity:version-change": {
+    "status": "affected",
+    "findings": [
+     "NWICU-I001"
+    ],
+    "worst_severity": "info"
+   }
+  },
+  "INSPIRE": {
+   "leakage:late-timestamped-codes": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-L004",
+     "INSPIRE-T003"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:end-of-stay-timestamp": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-T004"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:outcome-in-static": {
+    "status": "not-affected"
+   },
+   "leakage:label-in-codes": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-L003",
+     "INSPIRE-L004"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:death-source": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-L001",
+     "INSPIRE-M011",
+     "INSPIRE-T005"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:future-info-static": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-L002"
+    ],
+    "worst_severity": "medium"
+   },
+   "leakage:split": {
+    "status": "not-affected"
+   },
+   "leakage:cohort-selection": {
+    "status": "not-assessed"
+   },
+   "leakage:deid-artefact": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-T002"
+    ],
+    "worst_severity": "high"
+   },
+   "time:date-shifted": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-T001"
+    ],
+    "worst_severity": "high"
+   },
+   "time:relative-time": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-T001",
+     "INSPIRE-T002"
+    ],
+    "worst_severity": "high"
+   },
+   "time:date-only": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-T003",
+     "INSPIRE-T004",
+     "INSPIRE-T005",
+     "INSPIRE-T007"
+    ],
+    "worst_severity": "high"
+   },
+   "time:placeholder-timestamps": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-T003",
+     "INSPIRE-T004",
+     "INSPIRE-T005",
+     "INSPIRE-E002"
+    ],
+    "worst_severity": "high"
+   },
+   "time:age-capped": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-T006"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:charttime-vs-storetime": {
+    "status": "not-assessed"
+   },
+   "time:ties-ordering": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-E003"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:timezone": {
+    "status": "not-assessed"
+   },
+   "time:resolution": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-M005",
+     "INSPIRE-T007"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:modality": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-M010"
+    ],
+    "worst_severity": "low"
+   },
+   "missing:table": {
+    "status": "not-assessed"
+   },
+   "missing:concept-absent": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-M006",
+     "INSPIRE-M007",
+     "INSPIRE-M008",
+     "INSPIRE-M009"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:units": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-C004",
+     "INSPIRE-C005"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:mixed-units": {
+    "status": "not-affected"
+   },
+   "missing:sampling-aggregation": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-M004",
+     "INSPIRE-M005"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:censored-values": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-M004",
+     "INSPIRE-M007",
+     "INSPIRE-T006",
+     "INSPIRE-C002",
+     "INSPIRE-Q005",
+     "INSPIRE-S004"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:informative": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-M006",
+     "INSPIRE-S005"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:partial-cohort": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-M002",
+     "INSPIRE-M003",
+     "INSPIRE-M001",
+     "INSPIRE-M008"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:linkage": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-M002",
+     "INSPIRE-M011",
+     "INSPIRE-M012",
+     "INSPIRE-T003",
+     "INSPIRE-Q001",
+     "INSPIRE-Q002",
+     "INSPIRE-E004"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:death-followup": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-L001",
+     "INSPIRE-M011",
+     "INSPIRE-S005"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:etl-dropped": {
+    "status": "not-assessed"
+   },
+   "coding:local-ids": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-C004"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:icd-version-mix": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-C001"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:standard-vocab": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-C001",
+     "INSPIRE-C003",
+     "INSPIRE-C004",
+     "INSPIRE-C006"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:free-text": {
+    "status": "not-assessed"
+   },
+   "coding:value-conventions": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-C005",
+     "INSPIRE-C006"
+    ],
+    "worst_severity": "low"
+   },
+   "quality:known-errors": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-M012",
+     "INSPIRE-C003",
+     "INSPIRE-Q001",
+     "INSPIRE-Q002",
+     "INSPIRE-Q003",
+     "INSPIRE-Q005"
+    ],
+    "worst_severity": "high"
+   },
+   "quality:source-system-change": {
+    "status": "not-assessed"
+   },
+   "quality:events-outside-stay": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-L003",
+     "INSPIRE-Q003",
+     "INSPIRE-E002"
+    ],
+    "worst_severity": "high"
+   },
+   "quality:documentation-drift": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-M008",
+     "INSPIRE-C001",
+     "INSPIRE-C003",
+     "INSPIRE-C006",
+     "INSPIRE-Q004"
+    ],
+    "worst_severity": "medium"
+   },
+   "structure:stay-definition": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-M002",
+     "INSPIRE-M003",
+     "INSPIRE-Q001",
+     "INSPIRE-S003"
+    ],
+    "worst_severity": "high"
+   },
+   "etl:known-bug": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-T004",
+     "INSPIRE-C005",
+     "INSPIRE-E002"
+    ],
+    "worst_severity": "high"
+   },
+   "etl:design-choice": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-L002",
+     "INSPIRE-T002",
+     "INSPIRE-E004",
+     "INSPIRE-E005"
+    ],
+    "worst_severity": "high"
+   },
+   "etl:version-drift": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-E003",
+     "INSPIRE-E001",
+     "INSPIRE-E006"
+    ],
+    "worst_severity": "medium"
+   },
+   "meds-dev:task-support": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-S003",
+     "INSPIRE-S001",
+     "INSPIRE-S002"
+    ],
+    "worst_severity": "high"
+   },
+   "meds-dev:predicates": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-C002",
+     "INSPIRE-S005",
+     "INSPIRE-S001",
+     "INSPIRE-S004"
+    ],
+    "worst_severity": "high"
+   },
+   "identity:access": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-I001"
+    ],
+    "worst_severity": "info"
+   },
+   "identity:version-change": {
+    "status": "affected",
+    "findings": [
+     "INSPIRE-Q005",
+     "INSPIRE-I002",
+     "INSPIRE-I003"
+    ],
+    "worst_severity": "medium"
+   }
+  },
+  "MOVER": {
+   "leakage:late-timestamped-codes": {
+    "status": "affected",
+    "findings": [
+     "MOVER-L001"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:end-of-stay-timestamp": {
+    "status": "affected",
+    "findings": [
+     "MOVER-L004",
+     "MOVER-M003",
+     "MOVER-T003",
+     "MOVER-T004"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:outcome-in-static": {
+    "status": "not-affected"
+   },
+   "leakage:label-in-codes": {
+    "status": "affected",
+    "findings": [
+     "MOVER-L002",
+     "MOVER-L003",
+     "MOVER-T004"
+    ],
+    "worst_severity": "medium"
+   },
+   "leakage:death-source": {
+    "status": "affected",
+    "findings": [
+     "MOVER-M002",
+     "MOVER-Q003"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:future-info-static": {
+    "status": "not-assessed"
+   },
+   "leakage:split": {
+    "status": "not-affected"
+   },
+   "leakage:cohort-selection": {
+    "status": "not-assessed"
+   },
+   "leakage:deid-artefact": {
+    "status": "affected",
+    "findings": [
+     "MOVER-T007"
+    ],
+    "worst_severity": "low"
+   },
+   "time:date-shifted": {
+    "status": "affected",
+    "findings": [
+     "MOVER-T001"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:relative-time": {
+    "status": "not-affected"
+   },
+   "time:date-only": {
+    "status": "affected",
+    "findings": [
+     "MOVER-M006",
+     "MOVER-T006"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:placeholder-timestamps": {
+    "status": "affected",
+    "findings": [
+     "MOVER-L001",
+     "MOVER-M006",
+     "MOVER-T003",
+     "MOVER-T006",
+     "MOVER-T007",
+     "MOVER-T009",
+     "MOVER-S003"
+    ],
+    "worst_severity": "high"
+   },
+   "time:age-capped": {
+    "status": "affected",
+    "findings": [
+     "MOVER-T002"
+    ],
+    "worst_severity": "low"
+   },
+   "time:charttime-vs-storetime": {
+    "status": "affected",
+    "findings": [
+     "MOVER-T005"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:ties-ordering": {
+    "status": "affected",
+    "findings": [
+     "MOVER-T004"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:timezone": {
+    "status": "not-assessed"
+   },
+   "time:resolution": {
+    "status": "affected",
+    "findings": [
+     "MOVER-Q007"
+    ],
+    "worst_severity": "low"
+   },
+   "missing:modality": {
+    "status": "affected",
+    "findings": [
+     "MOVER-M004"
+    ],
+    "worst_severity": "low"
+   },
+   "missing:table": {
+    "status": "affected",
+    "findings": [
+     "MOVER-M009"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:concept-absent": {
+    "status": "affected",
+    "findings": [
+     "MOVER-M003",
+     "MOVER-M006",
+     "MOVER-M008",
+     "MOVER-I004"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:units": {
+    "status": "affected",
+    "findings": [
+     "MOVER-C005",
+     "MOVER-C006"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:mixed-units": {
+    "status": "affected",
+    "findings": [
+     "MOVER-C002",
+     "MOVER-C005"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:sampling-aggregation": {
+    "status": "not-affected"
+   },
+   "missing:censored-values": {
+    "status": "not-assessed"
+   },
+   "missing:informative": {
+    "status": "affected",
+    "findings": [
+     "MOVER-M008",
+     "MOVER-S002",
+     "MOVER-S003"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:partial-cohort": {
+    "status": "affected",
+    "findings": [
+     "MOVER-M001",
+     "MOVER-M011",
+     "MOVER-M005",
+     "MOVER-I003"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:linkage": {
+    "status": "affected",
+    "findings": [
+     "MOVER-M005",
+     "MOVER-M007",
+     "MOVER-T008",
+     "MOVER-Q001",
+     "MOVER-Q002"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:death-followup": {
+    "status": "affected",
+    "findings": [
+     "MOVER-M002",
+     "MOVER-M011",
+     "MOVER-S002",
+     "MOVER-S005"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:etl-dropped": {
+    "status": "affected",
+    "findings": [
+     "MOVER-M007",
+     "MOVER-M009",
+     "MOVER-M010",
+     "MOVER-M012",
+     "MOVER-I003"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:local-ids": {
+    "status": "affected",
+    "findings": [
+     "MOVER-C003",
+     "MOVER-C004",
+     "MOVER-C005"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:icd-version-mix": {
+    "status": "affected",
+    "findings": [
+     "MOVER-C001"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:standard-vocab": {
+    "status": "affected",
+    "findings": [
+     "MOVER-C001",
+     "MOVER-C002",
+     "MOVER-S006"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:free-text": {
+    "status": "affected",
+    "findings": [
+     "MOVER-C001",
+     "MOVER-C004",
+     "MOVER-C007"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:value-conventions": {
+    "status": "affected",
+    "findings": [
+     "MOVER-T002",
+     "MOVER-C002",
+     "MOVER-C003",
+     "MOVER-C007",
+     "MOVER-C006",
+     "MOVER-Q005"
+    ],
+    "worst_severity": "medium"
+   },
+   "quality:known-errors": {
+    "status": "affected",
+    "findings": [
+     "MOVER-M004",
+     "MOVER-T007",
+     "MOVER-Q001",
+     "MOVER-Q002",
+     "MOVER-Q003",
+     "MOVER-Q005",
+     "MOVER-Q006",
+     "MOVER-Q007",
+     "MOVER-I004"
+    ],
+    "worst_severity": "medium"
+   },
+   "quality:source-system-change": {
+    "status": "affected",
+    "findings": [
+     "MOVER-I003"
+    ],
+    "worst_severity": "medium"
+   },
+   "quality:events-outside-stay": {
+    "status": "affected",
+    "findings": [
+     "MOVER-M005",
+     "MOVER-Q006"
+    ],
+    "worst_severity": "medium"
+   },
+   "quality:documentation-drift": {
+    "status": "affected",
+    "findings": [
+     "MOVER-T003",
+     "MOVER-C006",
+     "MOVER-Q003",
+     "MOVER-Q004"
+    ],
+    "worst_severity": "high"
+   },
+   "structure:stay-definition": {
+    "status": "affected",
+    "findings": [
+     "MOVER-M001",
+     "MOVER-M003",
+     "MOVER-T008",
+     "MOVER-I004"
+    ],
+    "worst_severity": "high"
+   },
+   "etl:known-bug": {
+    "status": "not-assessed"
+   },
+   "etl:design-choice": {
+    "status": "affected",
+    "findings": [
+     "MOVER-L001",
+     "MOVER-L002",
+     "MOVER-L004",
+     "MOVER-M009",
+     "MOVER-M010",
+     "MOVER-M012",
+     "MOVER-T006",
+     "MOVER-T009",
+     "MOVER-E002",
+     "MOVER-E003"
+    ],
+    "worst_severity": "high"
+   },
+   "etl:version-drift": {
+    "status": "affected",
+    "findings": [
+     "MOVER-E001",
+     "MOVER-E002",
+     "MOVER-E003"
+    ],
+    "worst_severity": "medium"
+   },
+   "meds-dev:task-support": {
+    "status": "affected",
+    "findings": [
+     "MOVER-S002",
+     "MOVER-S001",
+     "MOVER-S003",
+     "MOVER-S004",
+     "MOVER-S005"
+    ],
+    "worst_severity": "high"
+   },
+   "meds-dev:predicates": {
+    "status": "affected",
+    "findings": [
+     "MOVER-S001",
+     "MOVER-S004",
+     "MOVER-S006"
+    ],
+    "worst_severity": "medium"
+   },
+   "identity:access": {
+    "status": "affected",
+    "findings": [
+     "MOVER-I001"
+    ],
+    "worst_severity": "info"
+   },
+   "identity:version-change": {
+    "status": "affected",
+    "findings": [
+     "MOVER-I002"
+    ],
+    "worst_severity": "medium"
+   }
+  },
+  "MC-MED": {
+   "leakage:late-timestamped-codes": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-L001"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:end-of-stay-timestamp": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-L001",
+     "MC-MED-L003",
+     "MC-MED-T006"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:outcome-in-static": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-L003",
+     "MC-MED-L006"
+    ],
+    "worst_severity": "medium"
+   },
+   "leakage:label-in-codes": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-L001",
+     "MC-MED-L005",
+     "MC-MED-L002",
+     "MC-MED-L003",
+     "MC-MED-L009",
+     "MC-MED-L010",
+     "MC-MED-C007"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:death-source": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-L004",
+     "MC-MED-S003"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:future-info-static": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-L005",
+     "MC-MED-L006"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:split": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-L008"
+    ],
+    "worst_severity": "medium"
+   },
+   "leakage:cohort-selection": {
+    "status": "not-assessed"
+   },
+   "leakage:deid-artefact": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-T001",
+     "MC-MED-T002",
+     "MC-MED-T007"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:date-shifted": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-L008",
+     "MC-MED-T001"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:relative-time": {
+    "status": "not-affected"
+   },
+   "time:date-only": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-T006"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:placeholder-timestamps": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-T006",
+     "MC-MED-T005",
+     "MC-MED-T007"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:age-capped": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-T002",
+     "MC-MED-T003"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:charttime-vs-storetime": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-T011"
+    ],
+    "worst_severity": "low"
+   },
+   "time:ties-ordering": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-T012",
+     "MC-MED-T005"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:timezone": {
+    "status": "not-assessed"
+   },
+   "time:resolution": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-L004",
+     "MC-MED-L007",
+     "MC-MED-T004"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:modality": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-M004",
+     "MC-MED-M001"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:table": {
+    "status": "not-assessed"
+   },
+   "missing:concept-absent": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-M003",
+     "MC-MED-M004",
+     "MC-MED-E004"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:units": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-C005"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:mixed-units": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-C005"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:sampling-aggregation": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-T010"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:censored-values": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-M005"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:informative": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-L005",
+     "MC-MED-M002",
+     "MC-MED-M008"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:partial-cohort": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-M002",
+     "MC-MED-M007",
+     "MC-MED-S005",
+     "MC-MED-I003"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:linkage": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-M007",
+     "MC-MED-S005"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:death-followup": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-L004",
+     "MC-MED-S003"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:etl-dropped": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-M005",
+     "MC-MED-M006",
+     "MC-MED-M009",
+     "MC-MED-M001"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:local-ids": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-C004"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:icd-version-mix": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-C001"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:standard-vocab": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-C004",
+     "MC-MED-C002"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:free-text": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-C006",
+     "MC-MED-C007"
+    ],
+    "worst_severity": "low"
+   },
+   "coding:value-conventions": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-M005",
+     "MC-MED-M008",
+     "MC-MED-T010",
+     "MC-MED-C003"
+    ],
+    "worst_severity": "medium"
+   },
+   "quality:known-errors": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-C002"
+    ],
+    "worst_severity": "low"
+   },
+   "quality:source-system-change": {
+    "status": "not-affected"
+   },
+   "quality:events-outside-stay": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-L007"
+    ],
+    "worst_severity": "low"
+   },
+   "quality:documentation-drift": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-T002",
+     "MC-MED-E003",
+     "MC-MED-S001"
+    ],
+    "worst_severity": "medium"
+   },
+   "structure:stay-definition": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-M003",
+     "MC-MED-T004",
+     "MC-MED-T009",
+     "MC-MED-T008"
+    ],
+    "worst_severity": "high"
+   },
+   "etl:known-bug": {
+    "status": "not-assessed"
+   },
+   "etl:design-choice": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-L008",
+     "MC-MED-M006",
+     "MC-MED-M009",
+     "MC-MED-T004",
+     "MC-MED-T003",
+     "MC-MED-T008",
+     "MC-MED-T012",
+     "MC-MED-T005",
+     "MC-MED-T011",
+     "MC-MED-C006",
+     "MC-MED-E004"
+    ],
+    "worst_severity": "high"
+   },
+   "etl:version-drift": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-T003",
+     "MC-MED-T007",
+     "MC-MED-C003",
+     "MC-MED-E002",
+     "MC-MED-E003",
+     "MC-MED-E001"
+    ],
+    "worst_severity": "medium"
+   },
+   "meds-dev:task-support": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-L010",
+     "MC-MED-S003",
+     "MC-MED-S001",
+     "MC-MED-S002",
+     "MC-MED-S005"
+    ],
+    "worst_severity": "high"
+   },
+   "meds-dev:predicates": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-L009",
+     "MC-MED-T009",
+     "MC-MED-S004"
+    ],
+    "worst_severity": "high"
+   },
+   "identity:access": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-I002"
+    ],
+    "worst_severity": "info"
+   },
+   "identity:version-change": {
+    "status": "affected",
+    "findings": [
+     "MC-MED-I001"
+    ],
+    "worst_severity": "low"
+   }
+  },
+  "CDSL": {
+   "leakage:late-timestamped-codes": {
+    "status": "affected",
+    "findings": [
+     "CDSL-L003",
+     "CDSL-L004",
+     "CDSL-L005",
+     "CDSL-L007",
+     "CDSL-T003"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:end-of-stay-timestamp": {
+    "status": "affected",
+    "findings": [
+     "CDSL-L005"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:outcome-in-static": {
+    "status": "affected",
+    "findings": [
+     "CDSL-L004"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:label-in-codes": {
+    "status": "affected",
+    "findings": [
+     "CDSL-L003",
+     "CDSL-L006"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:death-source": {
+    "status": "affected",
+    "findings": [
+     "CDSL-L001",
+     "CDSL-L002",
+     "CDSL-L006",
+     "CDSL-E003"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:future-info-static": {
+    "status": "not-affected"
+   },
+   "leakage:split": {
+    "status": "affected",
+    "findings": [
+     "CDSL-E004",
+     "CDSL-I003"
+    ],
+    "worst_severity": "medium"
+   },
+   "leakage:cohort-selection": {
+    "status": "affected",
+    "findings": [
+     "CDSL-S004",
+     "CDSL-I004"
+    ],
+    "worst_severity": "medium"
+   },
+   "leakage:deid-artefact": {
+    "status": "not-assessed"
+   },
+   "time:date-shifted": {
+    "status": "affected",
+    "findings": [
+     "CDSL-T001"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:relative-time": {
+    "status": "not-affected"
+   },
+   "time:date-only": {
+    "status": "affected",
+    "findings": [
+     "CDSL-L002",
+     "CDSL-T002",
+     "CDSL-T003",
+     "CDSL-T004",
+     "CDSL-S003"
+    ],
+    "worst_severity": "high"
+   },
+   "time:placeholder-timestamps": {
+    "status": "affected",
+    "findings": [
+     "CDSL-M005",
+     "CDSL-T002",
+     "CDSL-T003",
+     "CDSL-T005"
+    ],
+    "worst_severity": "high"
+   },
+   "time:age-capped": {
+    "status": "affected",
+    "findings": [
+     "CDSL-T005"
+    ],
+    "worst_severity": "low"
+   },
+   "time:charttime-vs-storetime": {
+    "status": "affected",
+    "findings": [
+     "CDSL-T004"
+    ],
+    "worst_severity": "high"
+   },
+   "time:ties-ordering": {
+    "status": "affected",
+    "findings": [
+     "CDSL-L002",
+     "CDSL-L005",
+     "CDSL-T002",
+     "CDSL-C002"
+    ],
+    "worst_severity": "high"
+   },
+   "time:timezone": {
+    "status": "not-assessed"
+   },
+   "time:resolution": {
+    "status": "affected",
+    "findings": [
+     "CDSL-T004"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:modality": {
+    "status": "affected",
+    "findings": [
+     "CDSL-C006"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:table": {
+    "status": "not-assessed"
+   },
+   "missing:concept-absent": {
+    "status": "affected",
+    "findings": [
+     "CDSL-M004",
+     "CDSL-M005"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:units": {
+    "status": "affected",
+    "findings": [
+     "CDSL-L007",
+     "CDSL-M003"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:mixed-units": {
+    "status": "not-affected"
+   },
+   "missing:sampling-aggregation": {
+    "status": "affected",
+    "findings": [
+     "CDSL-M008",
+     "CDSL-C004"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:censored-values": {
+    "status": "not-assessed"
+   },
+   "missing:informative": {
+    "status": "affected",
+    "findings": [
+     "CDSL-M002"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:partial-cohort": {
+    "status": "affected",
+    "findings": [
+     "CDSL-M008",
+     "CDSL-I004"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:linkage": {
+    "status": "affected",
+    "findings": [
+     "CDSL-M001",
+     "CDSL-I003"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:death-followup": {
+    "status": "affected",
+    "findings": [
+     "CDSL-L001",
+     "CDSL-M001",
+     "CDSL-S005"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:etl-dropped": {
+    "status": "affected",
+    "findings": [
+     "CDSL-M004",
+     "CDSL-M006",
+     "CDSL-M007",
+     "CDSL-E005"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:local-ids": {
+    "status": "affected",
+    "findings": [
+     "CDSL-C003"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:icd-version-mix": {
+    "status": "not-affected"
+   },
+   "coding:standard-vocab": {
+    "status": "affected",
+    "findings": [
+     "CDSL-C001",
+     "CDSL-C004"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:free-text": {
+    "status": "affected",
+    "findings": [
+     "CDSL-M004",
+     "CDSL-C004",
+     "CDSL-C005"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:value-conventions": {
+    "status": "affected",
+    "findings": [
+     "CDSL-M002",
+     "CDSL-C001",
+     "CDSL-C005"
+    ],
+    "worst_severity": "high"
+   },
+   "quality:known-errors": {
+    "status": "affected",
+    "findings": [
+     "CDSL-M002",
+     "CDSL-C001"
+    ],
+    "worst_severity": "high"
+   },
+   "quality:source-system-change": {
+    "status": "not-assessed"
+   },
+   "quality:events-outside-stay": {
+    "status": "affected",
+    "findings": [
+     "CDSL-L002",
+     "CDSL-T002"
+    ],
+    "worst_severity": "high"
+   },
+   "quality:documentation-drift": {
+    "status": "affected",
+    "findings": [
+     "CDSL-E006",
+     "CDSL-S001"
+    ],
+    "worst_severity": "low"
+   },
+   "structure:stay-definition": {
+    "status": "affected",
+    "findings": [
+     "CDSL-M001",
+     "CDSL-M006",
+     "CDSL-E006",
+     "CDSL-I003"
+    ],
+    "worst_severity": "high"
+   },
+   "etl:known-bug": {
+    "status": "affected",
+    "findings": [
+     "CDSL-L004"
+    ],
+    "worst_severity": "high"
+   },
+   "etl:design-choice": {
+    "status": "affected",
+    "findings": [
+     "CDSL-L007",
+     "CDSL-T003",
+     "CDSL-T006",
+     "CDSL-T007",
+     "CDSL-C006",
+     "CDSL-C002",
+     "CDSL-E005"
+    ],
+    "worst_severity": "high"
+   },
+   "etl:version-drift": {
+    "status": "affected",
+    "findings": [
+     "CDSL-L004",
+     "CDSL-L005",
+     "CDSL-L006",
+     "CDSL-T005",
+     "CDSL-T006",
+     "CDSL-C004",
+     "CDSL-E001",
+     "CDSL-E002"
+    ],
+    "worst_severity": "high"
+   },
+   "meds-dev:task-support": {
+    "status": "affected",
+    "findings": [
+     "CDSL-L003",
+     "CDSL-S003",
+     "CDSL-S002",
+     "CDSL-S004",
+     "CDSL-S001",
+     "CDSL-S005"
+    ],
+    "worst_severity": "high"
+   },
+   "meds-dev:predicates": {
+    "status": "affected",
+    "findings": [
+     "CDSL-C003",
+     "CDSL-E001",
+     "CDSL-E003"
+    ],
+    "worst_severity": "high"
+   },
+   "identity:access": {
+    "status": "affected",
+    "findings": [
+     "CDSL-I002"
+    ],
+    "worst_severity": "medium"
+   },
+   "identity:version-change": {
+    "status": "affected",
+    "findings": [
+     "CDSL-I001"
+    ],
+    "worst_severity": "medium"
+   }
+  },
+  "ALOTT": {
+   "leakage:late-timestamped-codes": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-L002"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:end-of-stay-timestamp": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-L002"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:outcome-in-static": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-L003"
+    ],
+    "worst_severity": "low"
+   },
+   "leakage:label-in-codes": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-L002",
+     "ALOTT-L003",
+     "ALOTT-L004",
+     "ALOTT-S006"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:death-source": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-L001"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:future-info-static": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-T009"
+    ],
+    "worst_severity": "low"
+   },
+   "leakage:split": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-E004"
+    ],
+    "worst_severity": "info"
+   },
+   "leakage:cohort-selection": {
+    "status": "not-assessed"
+   },
+   "leakage:deid-artefact": {
+    "status": "not-assessed"
+   },
+   "time:date-shifted": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-T001"
+    ],
+    "worst_severity": "low"
+   },
+   "time:relative-time": {
+    "status": "not-affected"
+   },
+   "time:date-only": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-T003",
+     "ALOTT-T004",
+     "ALOTT-S005"
+    ],
+    "worst_severity": "high"
+   },
+   "time:placeholder-timestamps": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-T003",
+     "ALOTT-T004"
+    ],
+    "worst_severity": "high"
+   },
+   "time:age-capped": {
+    "status": "not-assessed"
+   },
+   "time:charttime-vs-storetime": {
+    "status": "not-affected"
+   },
+   "time:ties-ordering": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-L002",
+     "ALOTT-T004",
+     "ALOTT-T005"
+    ],
+    "worst_severity": "high"
+   },
+   "time:timezone": {
+    "status": "not-assessed"
+   },
+   "time:resolution": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-T006",
+     "ALOTT-T005"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:modality": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-M001",
+     "ALOTT-M006"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:table": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-M005"
+    ],
+    "worst_severity": "low"
+   },
+   "missing:concept-absent": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-L001",
+     "ALOTT-M002",
+     "ALOTT-M006",
+     "ALOTT-T002",
+     "ALOTT-T007"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:units": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-M003"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:mixed-units": {
+    "status": "not-assessed"
+   },
+   "missing:sampling-aggregation": {
+    "status": "not-assessed"
+   },
+   "missing:censored-values": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-M004"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:informative": {
+    "status": "not-assessed"
+   },
+   "missing:partial-cohort": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-T010",
+     "ALOTT-I003"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:linkage": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-T008"
+    ],
+    "worst_severity": "low"
+   },
+   "missing:death-followup": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-L001",
+     "ALOTT-T010",
+     "ALOTT-S003"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:etl-dropped": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-M001",
+     "ALOTT-M005"
+    ],
+    "worst_severity": "high"
+   },
+   "coding:local-ids": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-L004",
+     "ALOTT-C002",
+     "ALOTT-C003"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:icd-version-mix": {
+    "status": "not-affected"
+   },
+   "coding:standard-vocab": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-C002",
+     "ALOTT-C001"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:free-text": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-M004",
+     "ALOTT-C004"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:value-conventions": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-M003",
+     "ALOTT-M004",
+     "ALOTT-C004",
+     "ALOTT-C001"
+    ],
+    "worst_severity": "high"
+   },
+   "quality:known-errors": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-C001"
+    ],
+    "worst_severity": "low"
+   },
+   "quality:source-system-change": {
+    "status": "not-assessed"
+   },
+   "quality:events-outside-stay": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-T003",
+     "ALOTT-T006",
+     "ALOTT-S004"
+    ],
+    "worst_severity": "high"
+   },
+   "quality:documentation-drift": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-T002",
+     "ALOTT-E003",
+     "ALOTT-S001",
+     "ALOTT-I002"
+    ],
+    "worst_severity": "high"
+   },
+   "structure:stay-definition": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-T006",
+     "ALOTT-T008"
+    ],
+    "worst_severity": "high"
+   },
+   "etl:known-bug": {
+    "status": "not-assessed"
+   },
+   "etl:design-choice": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-T003",
+     "ALOTT-T004",
+     "ALOTT-T005",
+     "ALOTT-T009"
+    ],
+    "worst_severity": "high"
+   },
+   "etl:version-drift": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-C004",
+     "ALOTT-E001",
+     "ALOTT-E002"
+    ],
+    "worst_severity": "medium"
+   },
+   "meds-dev:task-support": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-S003",
+     "ALOTT-S002",
+     "ALOTT-S004",
+     "ALOTT-S005",
+     "ALOTT-S001",
+     "ALOTT-S006"
+    ],
+    "worst_severity": "high"
+   },
+   "meds-dev:predicates": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-C003",
+     "ALOTT-S005"
+    ],
+    "worst_severity": "medium"
+   },
+   "identity:access": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-I002"
+    ],
+    "worst_severity": "medium"
+   },
+   "identity:version-change": {
+    "status": "affected",
+    "findings": [
+     "ALOTT-I001"
+    ],
+    "worst_severity": "info"
+   }
+  },
+  "PICdb": {
+   "leakage:late-timestamped-codes": {
+    "status": "not-assessed"
+   },
+   "leakage:end-of-stay-timestamp": {
+    "status": "not-assessed"
+   },
+   "leakage:outcome-in-static": {
+    "status": "not-assessed"
+   },
+   "leakage:label-in-codes": {
+    "status": "not-assessed"
+   },
+   "leakage:death-source": {
+    "status": "not-assessed"
+   },
+   "leakage:future-info-static": {
+    "status": "not-assessed"
+   },
+   "leakage:split": {
+    "status": "not-assessed"
+   },
+   "leakage:cohort-selection": {
+    "status": "not-assessed"
+   },
+   "leakage:deid-artefact": {
+    "status": "not-assessed"
+   },
+   "time:date-shifted": {
+    "status": "not-assessed"
+   },
+   "time:relative-time": {
+    "status": "not-assessed"
+   },
+   "time:date-only": {
+    "status": "not-assessed"
+   },
+   "time:placeholder-timestamps": {
+    "status": "not-assessed"
+   },
+   "time:age-capped": {
+    "status": "not-assessed"
+   },
+   "time:charttime-vs-storetime": {
+    "status": "not-assessed"
+   },
+   "time:ties-ordering": {
+    "status": "not-assessed"
+   },
+   "time:timezone": {
+    "status": "not-assessed"
+   },
+   "time:resolution": {
+    "status": "not-assessed"
+   },
+   "missing:modality": {
+    "status": "not-assessed"
+   },
+   "missing:table": {
+    "status": "not-assessed"
+   },
+   "missing:concept-absent": {
+    "status": "not-assessed"
+   },
+   "missing:units": {
+    "status": "not-assessed"
+   },
+   "missing:mixed-units": {
+    "status": "not-assessed"
+   },
+   "missing:sampling-aggregation": {
+    "status": "not-assessed"
+   },
+   "missing:censored-values": {
+    "status": "not-assessed"
+   },
+   "missing:informative": {
+    "status": "not-assessed"
+   },
+   "missing:partial-cohort": {
+    "status": "not-assessed"
+   },
+   "missing:linkage": {
+    "status": "not-assessed"
+   },
+   "missing:death-followup": {
+    "status": "not-assessed"
+   },
+   "missing:etl-dropped": {
+    "status": "not-assessed"
+   },
+   "coding:local-ids": {
+    "status": "not-assessed"
+   },
+   "coding:icd-version-mix": {
+    "status": "not-assessed"
+   },
+   "coding:standard-vocab": {
+    "status": "not-assessed"
+   },
+   "coding:free-text": {
+    "status": "not-assessed"
+   },
+   "coding:value-conventions": {
+    "status": "not-assessed"
+   },
+   "quality:known-errors": {
+    "status": "not-assessed"
+   },
+   "quality:source-system-change": {
+    "status": "not-assessed"
+   },
+   "quality:events-outside-stay": {
+    "status": "not-assessed"
+   },
+   "quality:documentation-drift": {
+    "status": "not-assessed"
+   },
+   "structure:stay-definition": {
+    "status": "not-assessed"
+   },
+   "etl:known-bug": {
+    "status": "not-assessed"
+   },
+   "etl:design-choice": {
+    "status": "not-assessed"
+   },
+   "etl:version-drift": {
+    "status": "not-assessed"
+   },
+   "meds-dev:task-support": {
+    "status": "not-assessed"
+   },
+   "meds-dev:predicates": {
+    "status": "not-assessed"
+   },
+   "identity:access": {
+    "status": "not-assessed"
+   },
+   "identity:version-change": {
+    "status": "not-assessed"
+   }
+  },
+  "Zigong": {
+   "leakage:late-timestamped-codes": {
+    "status": "not-assessed"
+   },
+   "leakage:end-of-stay-timestamp": {
+    "status": "not-assessed"
+   },
+   "leakage:outcome-in-static": {
+    "status": "not-assessed"
+   },
+   "leakage:label-in-codes": {
+    "status": "not-assessed"
+   },
+   "leakage:death-source": {
+    "status": "not-assessed"
+   },
+   "leakage:future-info-static": {
+    "status": "not-assessed"
+   },
+   "leakage:split": {
+    "status": "not-assessed"
+   },
+   "leakage:cohort-selection": {
+    "status": "not-assessed"
+   },
+   "leakage:deid-artefact": {
+    "status": "not-assessed"
+   },
+   "time:date-shifted": {
+    "status": "not-assessed"
+   },
+   "time:relative-time": {
+    "status": "not-assessed"
+   },
+   "time:date-only": {
+    "status": "not-assessed"
+   },
+   "time:placeholder-timestamps": {
+    "status": "not-assessed"
+   },
+   "time:age-capped": {
+    "status": "not-assessed"
+   },
+   "time:charttime-vs-storetime": {
+    "status": "not-assessed"
+   },
+   "time:ties-ordering": {
+    "status": "not-assessed"
+   },
+   "time:timezone": {
+    "status": "not-assessed"
+   },
+   "time:resolution": {
+    "status": "not-assessed"
+   },
+   "missing:modality": {
+    "status": "not-assessed"
+   },
+   "missing:table": {
+    "status": "not-assessed"
+   },
+   "missing:concept-absent": {
+    "status": "not-assessed"
+   },
+   "missing:units": {
+    "status": "not-assessed"
+   },
+   "missing:mixed-units": {
+    "status": "not-assessed"
+   },
+   "missing:sampling-aggregation": {
+    "status": "not-assessed"
+   },
+   "missing:censored-values": {
+    "status": "not-assessed"
+   },
+   "missing:informative": {
+    "status": "not-assessed"
+   },
+   "missing:partial-cohort": {
+    "status": "not-assessed"
+   },
+   "missing:linkage": {
+    "status": "not-assessed"
+   },
+   "missing:death-followup": {
+    "status": "not-assessed"
+   },
+   "missing:etl-dropped": {
+    "status": "not-assessed"
+   },
+   "coding:local-ids": {
+    "status": "not-assessed"
+   },
+   "coding:icd-version-mix": {
+    "status": "not-assessed"
+   },
+   "coding:standard-vocab": {
+    "status": "not-assessed"
+   },
+   "coding:free-text": {
+    "status": "not-assessed"
+   },
+   "coding:value-conventions": {
+    "status": "not-assessed"
+   },
+   "quality:known-errors": {
+    "status": "not-assessed"
+   },
+   "quality:source-system-change": {
+    "status": "not-assessed"
+   },
+   "quality:events-outside-stay": {
+    "status": "not-assessed"
+   },
+   "quality:documentation-drift": {
+    "status": "not-assessed"
+   },
+   "structure:stay-definition": {
+    "status": "not-assessed"
+   },
+   "etl:known-bug": {
+    "status": "not-assessed"
+   },
+   "etl:design-choice": {
+    "status": "not-assessed"
+   },
+   "etl:version-drift": {
+    "status": "not-assessed"
+   },
+   "meds-dev:task-support": {
+    "status": "not-assessed"
+   },
+   "meds-dev:predicates": {
+    "status": "not-assessed"
+   },
+   "identity:access": {
+    "status": "not-assessed"
+   },
+   "identity:version-change": {
+    "status": "not-assessed"
+   }
+  },
+  "EHRSHOT": {
+   "leakage:late-timestamped-codes": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-L003",
+     "EHRSHOT-L005",
+     "EHRSHOT-L004",
+     "EHRSHOT-E006"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:end-of-stay-timestamp": {
+    "status": "not-assessed"
+   },
+   "leakage:outcome-in-static": {
+    "status": "not-assessed"
+   },
+   "leakage:label-in-codes": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-L003",
+     "EHRSHOT-L007"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:death-source": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-M006"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:future-info-static": {
+    "status": "not-assessed"
+   },
+   "leakage:split": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-L006",
+     "EHRSHOT-S003",
+     "EHRSHOT-I004"
+    ],
+    "worst_severity": "medium"
+   },
+   "leakage:cohort-selection": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-L001",
+     "EHRSHOT-S004"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:deid-artefact": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-L002",
+     "EHRSHOT-I004"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:date-shifted": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-L002"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:relative-time": {
+    "status": "not-affected"
+   },
+   "time:date-only": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-L005",
+     "EHRSHOT-M006",
+     "EHRSHOT-T001",
+     "EHRSHOT-T005"
+    ],
+    "worst_severity": "high"
+   },
+   "time:placeholder-timestamps": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-L005",
+     "EHRSHOT-T001",
+     "EHRSHOT-T002",
+     "EHRSHOT-E006"
+    ],
+    "worst_severity": "high"
+   },
+   "time:age-capped": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-M003"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:charttime-vs-storetime": {
+    "status": "not-assessed"
+   },
+   "time:ties-ordering": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-L007",
+     "EHRSHOT-T001"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:timezone": {
+    "status": "not-assessed"
+   },
+   "time:resolution": {
+    "status": "not-assessed"
+   },
+   "missing:modality": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-M001"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:table": {
+    "status": "not-assessed"
+   },
+   "missing:concept-absent": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-C008"
+    ],
+    "worst_severity": "low"
+   },
+   "missing:units": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-C003"
+    ],
+    "worst_severity": "low"
+   },
+   "missing:mixed-units": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-C001",
+     "EHRSHOT-C002",
+     "EHRSHOT-C004"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:sampling-aggregation": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-M008"
+    ],
+    "worst_severity": "low"
+   },
+   "missing:censored-values": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-M002"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:informative": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-T007"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:partial-cohort": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-L001",
+     "EHRSHOT-M003",
+     "EHRSHOT-M004",
+     "EHRSHOT-S002"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:linkage": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-M005"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:death-followup": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-M006",
+     "EHRSHOT-T007"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:etl-dropped": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-M007",
+     "EHRSHOT-T003",
+     "EHRSHOT-C005"
+    ],
+    "worst_severity": "high"
+   },
+   "coding:local-ids": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-C005",
+     "EHRSHOT-C007"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:icd-version-mix": {
+    "status": "not-affected"
+   },
+   "coding:standard-vocab": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-C005"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:free-text": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-M002"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:value-conventions": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-C001",
+     "EHRSHOT-C002",
+     "EHRSHOT-C006",
+     "EHRSHOT-E001"
+    ],
+    "worst_severity": "medium"
+   },
+   "quality:known-errors": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-M004",
+     "EHRSHOT-M007",
+     "EHRSHOT-T005",
+     "EHRSHOT-T006",
+     "EHRSHOT-C004"
+    ],
+    "worst_severity": "medium"
+   },
+   "quality:source-system-change": {
+    "status": "not-assessed"
+   },
+   "quality:events-outside-stay": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-T006"
+    ],
+    "worst_severity": "low"
+   },
+   "quality:documentation-drift": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-Q003",
+     "EHRSHOT-Q001",
+     "EHRSHOT-Q002",
+     "EHRSHOT-S005"
+    ],
+    "worst_severity": "medium"
+   },
+   "structure:stay-definition": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-M005",
+     "EHRSHOT-T003",
+     "EHRSHOT-T004",
+     "EHRSHOT-T002",
+     "EHRSHOT-C007"
+    ],
+    "worst_severity": "high"
+   },
+   "etl:known-bug": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-L004"
+    ],
+    "worst_severity": "medium"
+   },
+   "etl:design-choice": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-Q003"
+    ],
+    "worst_severity": "medium"
+   },
+   "etl:version-drift": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-T005",
+     "EHRSHOT-E006",
+     "EHRSHOT-I001"
+    ],
+    "worst_severity": "high"
+   },
+   "meds-dev:task-support": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-M001",
+     "EHRSHOT-T003",
+     "EHRSHOT-C003",
+     "EHRSHOT-S001",
+     "EHRSHOT-S002",
+     "EHRSHOT-S003",
+     "EHRSHOT-S004",
+     "EHRSHOT-S005"
+    ],
+    "worst_severity": "high"
+   },
+   "meds-dev:predicates": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-T004",
+     "EHRSHOT-C001",
+     "EHRSHOT-C006",
+     "EHRSHOT-C007"
+    ],
+    "worst_severity": "high"
+   },
+   "identity:access": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-I003"
+    ],
+    "worst_severity": "info"
+   },
+   "identity:version-change": {
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-C008",
+     "EHRSHOT-Q002",
+     "EHRSHOT-I001",
+     "EHRSHOT-I002"
+    ],
+    "worst_severity": "high"
+   }
+  },
+  "INSPECT": {
+   "leakage:late-timestamped-codes": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-L002",
+     "INSPECT-L005",
+     "INSPECT-E001",
+     "INSPECT-S003"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:end-of-stay-timestamp": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-L002"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:outcome-in-static": {
+    "status": "not-assessed"
+   },
+   "leakage:label-in-codes": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-L003",
+     "INSPECT-M002"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:death-source": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-T001"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:future-info-static": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-L005"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:split": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-L007"
+    ],
+    "worst_severity": "medium"
+   },
+   "leakage:cohort-selection": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-M005"
+    ],
+    "worst_severity": "medium"
+   },
+   "leakage:deid-artefact": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-L006"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:date-shifted": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-L006"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:relative-time": {
+    "status": "not-affected"
+   },
+   "time:date-only": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-L001",
+     "INSPECT-T001"
+    ],
+    "worst_severity": "high"
+   },
+   "time:placeholder-timestamps": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-L005"
+    ],
+    "worst_severity": "high"
+   },
+   "time:age-capped": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-M003"
+    ],
+    "worst_severity": "low"
+   },
+   "time:charttime-vs-storetime": {
+    "status": "not-assessed"
+   },
+   "time:ties-ordering": {
+    "status": "not-assessed"
+   },
+   "time:timezone": {
+    "status": "not-assessed"
+   },
+   "time:resolution": {
+    "status": "not-assessed"
+   },
+   "missing:modality": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-L003",
+     "INSPECT-M001"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:table": {
+    "status": "not-assessed"
+   },
+   "missing:concept-absent": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-M002"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:units": {
+    "status": "not-assessed"
+   },
+   "missing:mixed-units": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-C001"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:sampling-aggregation": {
+    "status": "not-assessed"
+   },
+   "missing:censored-values": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-M004"
+    ],
+    "worst_severity": "low"
+   },
+   "missing:informative": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-L004"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:partial-cohort": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-M005",
+     "INSPECT-M003",
+     "INSPECT-Q001"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:linkage": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-L001",
+     "INSPECT-L006"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:death-followup": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-L004",
+     "INSPECT-T001"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:etl-dropped": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-L007",
+     "INSPECT-T002",
+     "INSPECT-C003"
+    ],
+    "worst_severity": "high"
+   },
+   "coding:local-ids": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-T003",
+     "INSPECT-T004"
+    ],
+    "worst_severity": "high"
+   },
+   "coding:icd-version-mix": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-C002"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:standard-vocab": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-C002"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:free-text": {
+    "status": "not-assessed"
+   },
+   "coding:value-conventions": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-C001"
+    ],
+    "worst_severity": "medium"
+   },
+   "quality:known-errors": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-L003",
+     "INSPECT-M006"
+    ],
+    "worst_severity": "high"
+   },
+   "quality:source-system-change": {
+    "status": "not-assessed"
+   },
+   "quality:events-outside-stay": {
+    "status": "not-assessed"
+   },
+   "quality:documentation-drift": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-Q001",
+     "INSPECT-Q002",
+     "INSPECT-Q003",
+     "INSPECT-S001"
+    ],
+    "worst_severity": "medium"
+   },
+   "structure:stay-definition": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-T002",
+     "INSPECT-T003",
+     "INSPECT-T004"
+    ],
+    "worst_severity": "high"
+   },
+   "etl:known-bug": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-C003",
+     "INSPECT-E001"
+    ],
+    "worst_severity": "medium"
+   },
+   "etl:design-choice": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-C002"
+    ],
+    "worst_severity": "medium"
+   },
+   "etl:version-drift": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-C003",
+     "INSPECT-S003"
+    ],
+    "worst_severity": "medium"
+   },
+   "meds-dev:task-support": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-L001",
+     "INSPECT-L002",
+     "INSPECT-L004",
+     "INSPECT-T002",
+     "INSPECT-S002",
+     "INSPECT-S001"
+    ],
+    "worst_severity": "high"
+   },
+   "meds-dev:predicates": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-M002",
+     "INSPECT-T003",
+     "INSPECT-C001"
+    ],
+    "worst_severity": "high"
+   },
+   "identity:access": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-I001"
+    ],
+    "worst_severity": "info"
+   },
+   "identity:version-change": {
+    "status": "affected",
+    "findings": [
+     "INSPECT-Q001",
+     "INSPECT-I001"
+    ],
+    "worst_severity": "medium"
+   }
+  },
+  "MedAlign": {
+   "leakage:late-timestamped-codes": {
+    "status": "affected",
+    "findings": [
+     "MedAlign-T001"
+    ],
+    "worst_severity": "medium"
+   },
+   "leakage:end-of-stay-timestamp": {
+    "status": "not-assessed"
+   },
+   "leakage:outcome-in-static": {
+    "status": "not-assessed"
+   },
+   "leakage:label-in-codes": {
+    "status": "not-assessed"
+   },
+   "leakage:death-source": {
+    "status": "not-assessed"
+   },
+   "leakage:future-info-static": {
+    "status": "affected",
+    "findings": [
+     "MedAlign-L003"
+    ],
+    "worst_severity": "medium"
+   },
+   "leakage:split": {
+    "status": "affected",
+    "findings": [
+     "MedAlign-L001",
+     "MedAlign-L004"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:cohort-selection": {
+    "status": "affected",
+    "findings": [
+     "MedAlign-L002"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:deid-artefact": {
+    "status": "affected",
+    "findings": [
+     "MedAlign-L004",
+     "MedAlign-L005",
+     "MedAlign-L006"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:date-shifted": {
+    "status": "affected",
+    "findings": [
+     "MedAlign-L005"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:relative-time": {
+    "status": "not-affected"
+   },
+   "time:date-only": {
+    "status": "affected",
+    "findings": [
+     "MedAlign-T001"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:placeholder-timestamps": {
+    "status": "affected",
+    "findings": [
+     "MedAlign-T001"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:age-capped": {
+    "status": "affected",
+    "findings": [
+     "MedAlign-M002"
+    ],
+    "worst_severity": "low"
+   },
+   "time:charttime-vs-storetime": {
+    "status": "not-assessed"
+   },
+   "time:ties-ordering": {
+    "status": "not-assessed"
+   },
+   "time:timezone": {
+    "status": "not-assessed"
+   },
+   "time:resolution": {
+    "status": "affected",
+    "findings": [
+     "MedAlign-C001"
+    ],
+    "worst_severity": "low"
+   },
+   "missing:modality": {
+    "status": "affected",
+    "findings": [
+     "MedAlign-M004"
+    ],
+    "worst_severity": "info"
+   },
+   "missing:table": {
+    "status": "affected",
+    "findings": [
+     "MedAlign-T002"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:concept-absent": {
+    "status": "not-assessed"
+   },
+   "missing:units": {
+    "status": "not-assessed"
+   },
+   "missing:mixed-units": {
+    "status": "not-assessed"
+   },
+   "missing:sampling-aggregation": {
+    "status": "affected",
+    "findings": [
+     "MedAlign-M005"
+    ],
+    "worst_severity": "low"
+   },
+   "missing:censored-values": {
+    "status": "affected",
+    "findings": [
+     "MedAlign-M002"
+    ],
+    "worst_severity": "low"
+   },
+   "missing:informative": {
+    "status": "not-assessed"
+   },
+   "missing:partial-cohort": {
+    "status": "affected",
+    "findings": [
+     "MedAlign-L001",
+     "MedAlign-L002",
+     "MedAlign-M001",
+     "MedAlign-M003",
+     "MedAlign-S002"
+    ],
+    "worst_severity": "high"
+   },
+   "missing:linkage": {
+    "status": "not-assessed"
+   },
+   "missing:death-followup": {
+    "status": "affected",
+    "findings": [
+     "MedAlign-T002"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:etl-dropped": {
+    "status": "not-assessed"
+   },
+   "coding:local-ids": {
+    "status": "not-assessed"
+   },
+   "coding:icd-version-mix": {
+    "status": "not-assessed"
+   },
+   "coding:standard-vocab": {
+    "status": "not-assessed"
+   },
+   "coding:free-text": {
+    "status": "affected",
+    "findings": [
+     "MedAlign-L006"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:value-conventions": {
+    "status": "affected",
+    "findings": [
+     "MedAlign-C001"
+    ],
+    "worst_severity": "low"
+   },
+   "quality:known-errors": {
+    "status": "not-assessed"
+   },
+   "quality:source-system-change": {
+    "status": "not-assessed"
+   },
+   "quality:events-outside-stay": {
+    "status": "not-assessed"
+   },
+   "quality:documentation-drift": {
+    "status": "affected",
+    "findings": [
+     "MedAlign-Q001",
+     "MedAlign-Q002"
+    ],
+    "worst_severity": "low"
+   },
+   "structure:stay-definition": {
+    "status": "affected",
+    "findings": [
+     "MedAlign-L003"
+    ],
+    "worst_severity": "medium"
+   },
+   "etl:known-bug": {
+    "status": "not-assessed"
+   },
+   "etl:design-choice": {
+    "status": "affected",
+    "findings": [
+     "MedAlign-M004"
+    ],
+    "worst_severity": "info"
+   },
+   "etl:version-drift": {
+    "status": "affected",
+    "findings": [
+     "MedAlign-S001"
+    ],
+    "worst_severity": "info"
+   },
+   "meds-dev:task-support": {
+    "status": "affected",
+    "findings": [
+     "MedAlign-M001",
+     "MedAlign-S001"
+    ],
+    "worst_severity": "high"
+   },
+   "meds-dev:predicates": {
+    "status": "not-assessed"
+   },
+   "identity:access": {
+    "status": "affected",
+    "findings": [
+     "MedAlign-I002"
+    ],
+    "worst_severity": "medium"
+   },
+   "identity:version-change": {
+    "status": "affected",
+    "findings": [
+     "MedAlign-Q001",
+     "MedAlign-I001"
+    ],
+    "worst_severity": "low"
+   }
+  },
+  "Synthetic-SNUH": {
+   "leakage:late-timestamped-codes": {
+    "status": "not-assessed"
+   },
+   "leakage:end-of-stay-timestamp": {
+    "status": "not-assessed"
+   },
+   "leakage:outcome-in-static": {
+    "status": "not-assessed"
+   },
+   "leakage:label-in-codes": {
+    "status": "not-assessed"
+   },
+   "leakage:death-source": {
+    "status": "not-assessed"
+   },
+   "leakage:future-info-static": {
+    "status": "not-assessed"
+   },
+   "leakage:split": {
+    "status": "not-assessed"
+   },
+   "leakage:cohort-selection": {
+    "status": "not-assessed"
+   },
+   "leakage:deid-artefact": {
+    "status": "not-assessed"
+   },
+   "time:date-shifted": {
+    "status": "not-assessed"
+   },
+   "time:relative-time": {
+    "status": "not-assessed"
+   },
+   "time:date-only": {
+    "status": "not-assessed"
+   },
+   "time:placeholder-timestamps": {
+    "status": "not-assessed"
+   },
+   "time:age-capped": {
+    "status": "not-assessed"
+   },
+   "time:charttime-vs-storetime": {
+    "status": "not-assessed"
+   },
+   "time:ties-ordering": {
+    "status": "not-assessed"
+   },
+   "time:timezone": {
+    "status": "not-assessed"
+   },
+   "time:resolution": {
+    "status": "not-assessed"
+   },
+   "missing:modality": {
+    "status": "not-assessed"
+   },
+   "missing:table": {
+    "status": "not-assessed"
+   },
+   "missing:concept-absent": {
+    "status": "not-assessed"
+   },
+   "missing:units": {
+    "status": "not-assessed"
+   },
+   "missing:mixed-units": {
+    "status": "not-assessed"
+   },
+   "missing:sampling-aggregation": {
+    "status": "not-assessed"
+   },
+   "missing:censored-values": {
+    "status": "not-assessed"
+   },
+   "missing:informative": {
+    "status": "not-assessed"
+   },
+   "missing:partial-cohort": {
+    "status": "not-assessed"
+   },
+   "missing:linkage": {
+    "status": "not-assessed"
+   },
+   "missing:death-followup": {
+    "status": "not-assessed"
+   },
+   "missing:etl-dropped": {
+    "status": "not-assessed"
+   },
+   "coding:local-ids": {
+    "status": "not-assessed"
+   },
+   "coding:icd-version-mix": {
+    "status": "not-assessed"
+   },
+   "coding:standard-vocab": {
+    "status": "not-assessed"
+   },
+   "coding:free-text": {
+    "status": "not-assessed"
+   },
+   "coding:value-conventions": {
+    "status": "not-assessed"
+   },
+   "quality:known-errors": {
+    "status": "not-assessed"
+   },
+   "quality:source-system-change": {
+    "status": "not-assessed"
+   },
+   "quality:events-outside-stay": {
+    "status": "not-assessed"
+   },
+   "quality:documentation-drift": {
+    "status": "not-assessed"
+   },
+   "structure:stay-definition": {
+    "status": "not-assessed"
+   },
+   "etl:known-bug": {
+    "status": "not-assessed"
+   },
+   "etl:design-choice": {
+    "status": "not-assessed"
+   },
+   "etl:version-drift": {
+    "status": "not-assessed"
+   },
+   "meds-dev:task-support": {
+    "status": "not-assessed"
+   },
+   "meds-dev:predicates": {
+    "status": "not-assessed"
+   },
+   "identity:access": {
+    "status": "not-assessed"
+   },
+   "identity:version-change": {
+    "status": "not-assessed"
+   }
+  },
+  "K-MIMIC": {
+   "leakage:late-timestamped-codes": {
+    "status": "not-assessed"
+   },
+   "leakage:end-of-stay-timestamp": {
+    "status": "not-assessed"
+   },
+   "leakage:outcome-in-static": {
+    "status": "not-assessed"
+   },
+   "leakage:label-in-codes": {
+    "status": "not-assessed"
+   },
+   "leakage:death-source": {
+    "status": "not-assessed"
+   },
+   "leakage:future-info-static": {
+    "status": "not-assessed"
+   },
+   "leakage:split": {
+    "status": "not-assessed"
+   },
+   "leakage:cohort-selection": {
+    "status": "not-assessed"
+   },
+   "leakage:deid-artefact": {
+    "status": "not-assessed"
+   },
+   "time:date-shifted": {
+    "status": "not-assessed"
+   },
+   "time:relative-time": {
+    "status": "not-assessed"
+   },
+   "time:date-only": {
+    "status": "not-assessed"
+   },
+   "time:placeholder-timestamps": {
+    "status": "not-assessed"
+   },
+   "time:age-capped": {
+    "status": "not-assessed"
+   },
+   "time:charttime-vs-storetime": {
+    "status": "not-assessed"
+   },
+   "time:ties-ordering": {
+    "status": "not-assessed"
+   },
+   "time:timezone": {
+    "status": "not-assessed"
+   },
+   "time:resolution": {
+    "status": "not-assessed"
+   },
+   "missing:modality": {
+    "status": "not-assessed"
+   },
+   "missing:table": {
+    "status": "not-assessed"
+   },
+   "missing:concept-absent": {
+    "status": "not-assessed"
+   },
+   "missing:units": {
+    "status": "not-assessed"
+   },
+   "missing:mixed-units": {
+    "status": "not-assessed"
+   },
+   "missing:sampling-aggregation": {
+    "status": "not-assessed"
+   },
+   "missing:censored-values": {
+    "status": "not-assessed"
+   },
+   "missing:informative": {
+    "status": "not-assessed"
+   },
+   "missing:partial-cohort": {
+    "status": "not-assessed"
+   },
+   "missing:linkage": {
+    "status": "not-assessed"
+   },
+   "missing:death-followup": {
+    "status": "not-assessed"
+   },
+   "missing:etl-dropped": {
+    "status": "not-assessed"
+   },
+   "coding:local-ids": {
+    "status": "not-assessed"
+   },
+   "coding:icd-version-mix": {
+    "status": "not-assessed"
+   },
+   "coding:standard-vocab": {
+    "status": "not-assessed"
+   },
+   "coding:free-text": {
+    "status": "not-assessed"
+   },
+   "coding:value-conventions": {
+    "status": "not-assessed"
+   },
+   "quality:known-errors": {
+    "status": "not-assessed"
+   },
+   "quality:source-system-change": {
+    "status": "not-assessed"
+   },
+   "quality:events-outside-stay": {
+    "status": "not-assessed"
+   },
+   "quality:documentation-drift": {
+    "status": "not-assessed"
+   },
+   "structure:stay-definition": {
+    "status": "not-assessed"
+   },
+   "etl:known-bug": {
+    "status": "not-assessed"
+   },
+   "etl:design-choice": {
+    "status": "not-assessed"
+   },
+   "etl:version-drift": {
+    "status": "not-assessed"
+   },
+   "meds-dev:task-support": {
+    "status": "not-assessed"
+   },
+   "meds-dev:predicates": {
+    "status": "not-assessed"
+   },
+   "identity:access": {
+    "status": "not-assessed"
+   },
+   "identity:version-change": {
+    "status": "not-assessed"
+   }
+  },
+  "OMOP": {
+   "leakage:late-timestamped-codes": {
+    "status": "affected",
+    "findings": [
+     "OMOP-L001",
+     "OMOP-L003",
+     "OMOP-L002"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:end-of-stay-timestamp": {
+    "status": "affected",
+    "findings": [
+     "OMOP-L004"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:outcome-in-static": {
+    "status": "affected",
+    "findings": [
+     "OMOP-L005"
+    ],
+    "worst_severity": "medium"
+   },
+   "leakage:label-in-codes": {
+    "status": "affected",
+    "findings": [
+     "OMOP-L001"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:death-source": {
+    "status": "affected",
+    "findings": [
+     "OMOP-L007"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:future-info-static": {
+    "status": "affected",
+    "findings": [
+     "OMOP-L004",
+     "OMOP-L005",
+     "OMOP-L006"
+    ],
+    "worst_severity": "high"
+   },
+   "leakage:split": {
+    "status": "affected",
+    "findings": [
+     "OMOP-L008"
+    ],
+    "worst_severity": "medium"
+   },
+   "leakage:cohort-selection": {
+    "status": "not-assessed"
+   },
+   "leakage:deid-artefact": {
+    "status": "not-assessed"
+   },
+   "time:date-shifted": {
+    "status": "not-assessed"
+   },
+   "time:relative-time": {
+    "status": "not-assessed"
+   },
+   "time:date-only": {
+    "status": "affected",
+    "findings": [
+     "OMOP-L003",
+     "OMOP-L007",
+     "OMOP-T001",
+     "OMOP-S002"
+    ],
+    "worst_severity": "high"
+   },
+   "time:placeholder-timestamps": {
+    "status": "affected",
+    "findings": [
+     "OMOP-L003",
+     "OMOP-T001",
+     "OMOP-T002"
+    ],
+    "worst_severity": "high"
+   },
+   "time:age-capped": {
+    "status": "not-assessed"
+   },
+   "time:charttime-vs-storetime": {
+    "status": "not-assessed"
+   },
+   "time:ties-ordering": {
+    "status": "affected",
+    "findings": [
+     "OMOP-L007"
+    ],
+    "worst_severity": "high"
+   },
+   "time:timezone": {
+    "status": "affected",
+    "findings": [
+     "OMOP-T003"
+    ],
+    "worst_severity": "medium"
+   },
+   "time:resolution": {
+    "status": "not-assessed"
+   },
+   "missing:modality": {
+    "status": "affected",
+    "findings": [
+     "OMOP-M002"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:table": {
+    "status": "affected",
+    "findings": [
+     "OMOP-M004"
+    ],
+    "worst_severity": "low"
+   },
+   "missing:concept-absent": {
+    "status": "not-assessed"
+   },
+   "missing:units": {
+    "status": "affected",
+    "findings": [
+     "OMOP-C003"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:mixed-units": {
+    "status": "affected",
+    "findings": [
+     "OMOP-C003"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:sampling-aggregation": {
+    "status": "affected",
+    "findings": [
+     "OMOP-M006"
+    ],
+    "worst_severity": "low"
+   },
+   "missing:censored-values": {
+    "status": "affected",
+    "findings": [
+     "OMOP-C004"
+    ],
+    "worst_severity": "low"
+   },
+   "missing:informative": {
+    "status": "affected",
+    "findings": [
+     "OMOP-C006"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:partial-cohort": {
+    "status": "affected",
+    "findings": [
+     "OMOP-M005"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:linkage": {
+    "status": "affected",
+    "findings": [
+     "OMOP-L002"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:death-followup": {
+    "status": "affected",
+    "findings": [
+     "OMOP-T005"
+    ],
+    "worst_severity": "medium"
+   },
+   "missing:etl-dropped": {
+    "status": "affected",
+    "findings": [
+     "OMOP-M001",
+     "OMOP-M002",
+     "OMOP-M003",
+     "OMOP-M004",
+     "OMOP-T005"
+    ],
+    "worst_severity": "medium"
+   },
+   "coding:local-ids": {
+    "status": "affected",
+    "findings": [
+     "OMOP-M001",
+     "OMOP-C002",
+     "OMOP-C007"
+    ],
+    "worst_severity": "high"
+   },
+   "coding:icd-version-mix": {
+    "status": "affected",
+    "findings": [
+     "OMOP-C001"
+    ],
+    "worst_severity": "high"
+   },
+   "coding:standard-vocab": {
+    "status": "affected",
+    "findings": [
+     "OMOP-C001",
+     "OMOP-C008",
+     "OMOP-I001"
+    ],
+    "worst_severity": "high"
+   },
+   "coding:free-text": {
+    "status": "affected",
+    "findings": [
+     "OMOP-C007"
+    ],
+    "worst_severity": "low"
+   },
+   "coding:value-conventions": {
+    "status": "affected",
+    "findings": [
+     "OMOP-C006",
+     "OMOP-C004",
+     "OMOP-C005"
+    ],
+    "worst_severity": "medium"
+   },
+   "quality:known-errors": {
+    "status": "affected",
+    "findings": [
+     "OMOP-Q002",
+     "OMOP-Q003"
+    ],
+    "worst_severity": "medium"
+   },
+   "quality:source-system-change": {
+    "status": "not-assessed"
+   },
+   "quality:events-outside-stay": {
+    "status": "not-assessed"
+   },
+   "quality:documentation-drift": {
+    "status": "affected",
+    "findings": [
+     "OMOP-Q001"
+    ],
+    "worst_severity": "medium"
+   },
+   "structure:stay-definition": {
+    "status": "affected",
+    "findings": [
+     "OMOP-T004"
+    ],
+    "worst_severity": "medium"
+   },
+   "etl:known-bug": {
+    "status": "affected",
+    "findings": [
+     "OMOP-L002",
+     "OMOP-L006",
+     "OMOP-M002",
+     "OMOP-M003",
+     "OMOP-T003",
+     "OMOP-C002",
+     "OMOP-C005",
+     "OMOP-Q002",
+     "OMOP-E003"
+    ],
+    "worst_severity": "high"
+   },
+   "etl:design-choice": {
+    "status": "affected",
+    "findings": [
+     "OMOP-L008",
+     "OMOP-M005",
+     "OMOP-M006",
+     "OMOP-T004",
+     "OMOP-T002",
+     "OMOP-C001",
+     "OMOP-Q001"
+    ],
+    "worst_severity": "high"
+   },
+   "etl:version-drift": {
+    "status": "affected",
+    "findings": [
+     "OMOP-L001",
+     "OMOP-T001",
+     "OMOP-C002",
+     "OMOP-C003",
+     "OMOP-C008",
+     "OMOP-E002",
+     "OMOP-E001"
+    ],
+    "worst_severity": "high"
+   },
+   "meds-dev:task-support": {
+    "status": "affected",
+    "findings": [
+     "OMOP-Q003",
+     "OMOP-S002",
+     "OMOP-S001"
+    ],
+    "worst_severity": "high"
+   },
+   "meds-dev:predicates": {
+    "status": "affected",
+    "findings": [
+     "OMOP-S001"
+    ],
+    "worst_severity": "medium"
+   },
+   "identity:access": {
+    "status": "not-assessed"
+   },
+   "identity:version-change": {
+    "status": "affected",
+    "findings": [
+     "OMOP-I001"
+    ],
+    "worst_severity": "info"
+   }
+  },
+  "MEDS-DEV": {
+   "leakage:late-timestamped-codes": {
+    "status": "not-assessed"
+   },
+   "leakage:end-of-stay-timestamp": {
+    "status": "not-assessed"
+   },
+   "leakage:outcome-in-static": {
+    "status": "not-assessed"
+   },
+   "leakage:label-in-codes": {
+    "status": "not-assessed"
+   },
+   "leakage:death-source": {
+    "status": "not-assessed"
+   },
+   "leakage:future-info-static": {
+    "status": "not-assessed"
+   },
+   "leakage:split": {
+    "status": "not-assessed"
+   },
+   "leakage:cohort-selection": {
+    "status": "not-assessed"
+   },
+   "leakage:deid-artefact": {
+    "status": "not-assessed"
+   },
+   "time:date-shifted": {
+    "status": "not-assessed"
+   },
+   "time:relative-time": {
+    "status": "not-assessed"
+   },
+   "time:date-only": {
+    "status": "not-assessed"
+   },
+   "time:placeholder-timestamps": {
+    "status": "not-assessed"
+   },
+   "time:age-capped": {
+    "status": "not-assessed"
+   },
+   "time:charttime-vs-storetime": {
+    "status": "not-assessed"
+   },
+   "time:ties-ordering": {
+    "status": "not-assessed"
+   },
+   "time:timezone": {
+    "status": "not-assessed"
+   },
+   "time:resolution": {
+    "status": "not-assessed"
+   },
+   "missing:modality": {
+    "status": "not-assessed"
+   },
+   "missing:table": {
+    "status": "not-assessed"
+   },
+   "missing:concept-absent": {
+    "status": "not-assessed"
+   },
+   "missing:units": {
+    "status": "not-assessed"
+   },
+   "missing:mixed-units": {
+    "status": "not-assessed"
+   },
+   "missing:sampling-aggregation": {
+    "status": "not-assessed"
+   },
+   "missing:censored-values": {
+    "status": "not-assessed"
+   },
+   "missing:informative": {
+    "status": "not-assessed"
+   },
+   "missing:partial-cohort": {
+    "status": "not-assessed"
+   },
+   "missing:linkage": {
+    "status": "not-assessed"
+   },
+   "missing:death-followup": {
+    "status": "not-assessed"
+   },
+   "missing:etl-dropped": {
+    "status": "not-assessed"
+   },
+   "coding:local-ids": {
+    "status": "not-assessed"
+   },
+   "coding:icd-version-mix": {
+    "status": "not-assessed"
+   },
+   "coding:standard-vocab": {
+    "status": "not-assessed"
+   },
+   "coding:free-text": {
+    "status": "not-assessed"
+   },
+   "coding:value-conventions": {
+    "status": "not-assessed"
+   },
+   "quality:known-errors": {
+    "status": "not-assessed"
+   },
+   "quality:source-system-change": {
+    "status": "not-assessed"
+   },
+   "quality:events-outside-stay": {
+    "status": "not-assessed"
+   },
+   "quality:documentation-drift": {
+    "status": "not-assessed"
+   },
+   "structure:stay-definition": {
+    "status": "not-assessed"
+   },
+   "etl:known-bug": {
+    "status": "not-assessed"
+   },
+   "etl:design-choice": {
+    "status": "not-assessed"
+   },
+   "etl:version-drift": {
+    "status": "not-assessed"
+   },
+   "meds-dev:task-support": {
+    "status": "not-assessed"
+   },
+   "meds-dev:predicates": {
+    "status": "not-assessed"
+   },
+   "identity:access": {
+    "status": "not-assessed"
+   },
+   "identity:version-change": {
+    "status": "not-assessed"
+   }
+  }
+ }
+}

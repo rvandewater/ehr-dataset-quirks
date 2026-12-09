@@ -1,0 +1,1092 @@
+# Findings of one dataset. Schema: schema/finding.schema.json. Evidence records: data/evidence/. See AGENTS.md.
+dataset: MC-MED
+findings:
+- id: MC-MED-I001
+  title: >-
+    Latest release is MC-MED 1.0.1 (PhysioNet, 2025-09-25); it re-generated some de-identified MRNs of 1.0.0
+  statement: >-
+    PhysioNet lists two versions: 1.0.0 (March 3, 2025) and 1.0.1 (Sept. 25, 2025; version DOI 10.13026/wvyw-g663,
+    latest-version DOI 10.13026/xgx1-7x47). The only stated change in 1.0.1 is that 'a small number of de-identified
+    MRNs were re-generated to prevent possible overlap between de-ID MRNs and extant (but unrelated) original MRNs'.
+    Subject ids (the ETL uses MRN as subject_id) are therefore not guaranteed to match between 1.0.0 and 1.0.1,
+    so subject lists, splits and cached labels built on 1.0.0 should not be reused. The 1.0.0 page called itself
+    'a provisional submission for peer reviewers only'.
+  scope: dataset
+  dataset_version: 1.0.1
+  tables: [visits, meds, pmh]
+  tags: ['identity:version-change']
+  severity: low
+  supported_by: [EV-1049, EV-1050, EV-1051, EV-1052]
+  related:
+  - {id: MC-MED-I002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-I002
+  title: >-
+    Credentialed PhysioNet access with CITI training; no demo subset; also offered on Nightingale Open Science
+  statement: >-
+    Files need a credentialed PhysioNet account, the 'CITI Data or Specimens Only Research' training and the PhysioNet
+    Credentialed Health Data Use Agreement 1.5.0 (licence: PhysioNet Credentialed Health Data License 1.5.0). The
+    paper also names Nightingale Open Science as a second access route (analysis in a secure cloud environment).
+    There is no open demo subset, so MEDS-DEV provides only a full build and the ETL is tested on synthetic data.
+    The ETL downloads only the seven tabular CSVs and skips the waveform tree.
+  scope: dataset
+  dataset_version: 1.0.1
+  tags: ['identity:access']
+  severity: info
+  supported_by: [EV-1049, EV-1053, EV-1054, EV-1055]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-I003
+  title: >-
+    Cohort: 118,385 adult ED visits to monitored beds of one hospital (Stanford), Sept 2020 to Sept 2022
+  statement: >-
+    MC-MED holds 118,385 adult ED visits by 70,545 patients aged 18 or older 'to monitored beds of the Stanford
+    adult ED between September 2020 and September 2022'. It is single-centre, ED-only, restricted to visits that
+    were placed in a monitored bed, and entirely within the COVID-19 period. Clinical data come from the Epic EHR
+    via the STARR warehouse; monitoring data from Philips IntelliVue monitors. ED disposition per the public summary
+    table: Discharge 59.34%, Inpatient 24.90%, Observation 13.42%, ICU 2.34% (2,766 visits). Cross-dataset comparisons
+    with hospital-wide or ICU datasets compare very different populations.
+  scope: dataset
+  dataset_version: 1.0.1
+  tables: [visits]
+  tags: ['missing:partial-cohort']
+  severity: medium
+  supported_by: [EV-1049, EV-1053, EV-1056]
+  related:
+  - {id: MC-MED-M001, relation: related_to}
+  - {id: MC-MED-M002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-T001
+  title: >-
+    All dates are shifted per patient into 2150-2350; only the quarter of the first visit is preserved
+  statement: >-
+    Each patient (MRN) gets one random time shift in seconds, applied to every datetime field of that patient, so
+    intervals within a patient are preserved. Shifted dates are 'anchored between 2150 and 2350', preserving the
+    season (January-March, April-June, July-September, October-December) of the patient's first visit; a first visit
+    in February 'might be shifted to January or March, but not to July'. Real calendar time, day of week and the
+    order of events across patients are lost: no temporal (calendar) split or COVID-wave analysis can be derived
+    from the timestamps, and because the shift moves the date within a quarter, the time of day is the only fine-grained
+    calendar feature left. The ETL keeps the shifted times as they are.
+  scope: dataset
+  dataset_version: 1.0.1
+  tags: ['time:date-shifted', 'leakage:deid-artefact']
+  severity: medium
+  supported_by: [EV-1053, EV-1049, EV-1057]
+  related:
+  - {id: MC-MED-L008, relation: related_to}
+  - {id: MC-MED-T007, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-T002
+  title: >-
+    Age is perturbed by -2..+2 years independently at every visit and clipped to 18-90; there is no birth date
+  statement: >-
+    visits.Age is a whole number of years to which a random number from {-2,-1,0,1,2} was added, then clipped: adjusted
+    ages below 18 are set to 18 and ages above 90 to 90. The PhysioNet page says 'ages and date-times were randomly
+    shifted at the patient level', but the ETL maintainer's aggregate analysis of the release shows the age offset
+    is drawn per visit: the recorded age goes down in 16,450 of 47,840 consecutive visit pairs. A patient's age
+    is therefore inconsistent across visits by up to about 4 years, ages 18 and 90 are bounds, and exact age cannot
+    be recovered. Age-based cohort filters (for example adult-only, or age bands) are noisy on this dataset.
+  scope: dataset
+  dataset_version: 1.0.1
+  tables: [visits]
+  tags: ['time:age-capped', 'leakage:deid-artefact', 'quality:documentation-drift']
+  severity: medium
+  supported_by: [EV-1053, EV-1049, EV-1058]
+  related:
+  - {id: MC-MED-T003, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-T003
+  title: >-
+    ETL 0.3.0/0.4.0 emit a per-visit AGE event and no MEDS_BIRTH; unreleased main replaces AGE by one estimated
+    MEDS_BIRTH
+  statement: >-
+    In the released ETL (0.3.0, which MEDS-DEV pins, and 0.4.0) the perturbed age is a numeric AGE event at each
+    ED arrival and no subject has MEDS_BIRTH, so MEDS tools that derive age from the birth code get nothing. On
+    main (pyproject version 0.5.0, not tagged or on PyPI as of 2026-12-09) the mcmed_subject_birth pre-stage instead
+    emits one MEDS_BIRTH per patient: the mean over the patient's visits of Arrival_time minus (Age + 0.5) years,
+    leaving out ages of 18 and 90 unless the patient has no other. AGE is removed. Ages computed from that MEDS_BIRTH
+    differ from the recorded per-visit Age by up to a few years (p1 to p99: -2.5 to +2.5 years for multi-visit patients),
+    and single-visit patients' births are accurate only to a few years. Models trained on 0.4.0 output and on a
+    0.5.0 build see different age features.
+  scope: etl
+  dataset_version: 1.0.1
+  etl_version: main after 0.4.0 (commit d1ebee1, pyproject 0.5.0, unreleased)
+  observed_in: [MC_MED_MEDS@0.4.0]
+  tables: [visits]
+  tags: ['etl:version-drift', 'etl:design-choice', 'time:age-capped']
+  severity: medium
+  supported_by: [EV-1059, EV-1060, EV-1061, EV-1062, EV-1063]
+  related:
+  - {id: MC-MED-T002, relation: related_to}
+  - {id: MC-MED-E003, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-T004
+  title: >-
+    No hospital discharge timestamp: only a whole-day Hosp_LOS; the ETL reconstructs discharge to about one day
+  statement: >-
+    visits.csv has timestamps for arrival, rooming, disposition decision, admission order and ED departure, but
+    none for hospital discharge; admitted visits carry only Hosp_LOS, 'Length of hospital stay (including post-ED
+    admission), days', which the ETL found to be whole days (0 for about 4% of admissions). The ETL places HOSPITAL_DISCHARGE//{DC_dispo}
+    at Arrival_time + Hosp_LOS days, clamped to no earlier than ED departure, assuming Hosp_LOS spans the whole
+    encounter. The result keeps the clock time of the arrival and is 'only accurate to about a day'. Any ACES window
+    anchored on hospital_discharge (length of stay, readmission gaps, in-hospital mortality end, post-discharge
+    windows) inherits that error, and short horizons such as 48 h are comparable in size to it.
+  scope: etl
+  dataset_version: 1.0.1
+  etl_version: 0.4.0 (commit 5434ebd)
+  observed_in: [MC_MED_MEDS@0.4.0]
+  tables: [visits]
+  tags: ['time:resolution', 'etl:design-choice', 'structure:stay-definition']
+  severity: high
+  affects_tasks: [length_of_stay/hospital, readmission/hospital, readmission/hospital_or_death, mortality/in_hospital,
+    new_diagnosis/after_discharge, new_diagnosis/after_discharge_30d_blackout]
+  mitigation: >-
+    Treat hospital_discharge as day-resolution: avoid sub-day horizons after it and add a gap of at least a day
+    around it.
+  supported_by: [EV-1049, EV-1064, EV-1065, EV-1066]
+  related:
+  - {id: MC-MED-L003, relation: related_to}
+  - {id: MC-MED-L008, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-T005
+  title: >-
+    Triage has no timestamp: triage vitals, acuity and chief complaints are stamped at ED arrival
+  statement: >-
+    visits.csv gives triage vital signs, ESI acuity and chief complaints as columns of the visit row without a triage
+    time. The ETL places all TRIAGE//... events (and PAYOR, and AGE in 0.4.0) at Arrival_time. Information recorded
+    some minutes after arrival therefore appears at the arrival instant, and a prediction 'at ED arrival' with an
+    inclusive input window already sees triage acuity and vitals. The dataset documents these fields as 'data available
+    at the time of patient arrival'.
+  scope: etl
+  dataset_version: 1.0.1
+  etl_version: 0.4.0 (commit 5434ebd)
+  observed_in: [MC_MED_MEDS@0.4.0]
+  tables: [visits]
+  tags: ['time:placeholder-timestamps', 'etl:design-choice', 'time:ties-ordering']
+  severity: low
+  supported_by: [EV-1067, EV-1049]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-T006
+  title: >-
+    Past medical history and home medications are per-patient lists with dates only; the ETL stamps them at 00:00
+  statement: >-
+    pmh.csv (Noted_date) and meds.csv (Entry_date, Start_date, End_date) are keyed by patient (MRN), not by visit,
+    and their date fields have type 'date' while every other table has full datetimes. The ETL emits PMH//ICD//...
+    at Noted_date and HOME_MEDICATION//START//{Med_ID} / HOME_MEDICATION//END//{Med_ID} at Entry_date / End_date,
+    i.e. at midnight of the shifted date, with no hadm_id. An entry made during an ED visit is thus placed before
+    the visit's arrival time on the same day and is visible to any prediction made that day. The maintainer also
+    found that stamped dates and shifted clock times 'seem to be offset by part of a day', so an entry stamped on
+    day D can belong to D or D+1.
+  scope: etl
+  dataset_version: 1.0.1
+  etl_version: 0.4.0 (commit 5434ebd)
+  observed_in: [MC_MED_MEDS@0.4.0]
+  tables: [pmh, meds]
+  tags: ['time:date-only', 'time:placeholder-timestamps', 'leakage:end-of-stay-timestamp']
+  severity: medium
+  mitigation: >-
+    Do not treat PMH/home-medication events dated on the day of a visit as known before arrival.
+  supported_by: [EV-1049, EV-1068, EV-1069]
+  related:
+  - {id: MC-MED-L005, relation: related_to}
+  - {id: MC-MED-T007, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-T007
+  title: >-
+    PMH entries without a date sit at the placeholder 2150-01-01 in ETL 0.3.0/0.4.0 (moved to first ED arrival on
+    main)
+  statement: >-
+    A missing Noted_date ('typically marked as 1900-01-01' in the source EHR) was de-identified to 2150-01-01, the
+    start of the shifted timeline, instead of being shifted with the patient. Releases 0.3.0 and 0.4.0 place these
+    PMH//... events at 2150-01-01, decades before the patient's visits; main (0.5.0, unreleased) places them at
+    the patient's first ED arrival (47 events in v1.0.1). In either build the true date of those diagnoses is unknown.
+    A handful of real-dated PMH entries also precede the estimated MEDS_BIRTH on main.
+  scope: etl
+  dataset_version: 1.0.1
+  etl_version: main after 0.4.0 (commit d1ebee1, pyproject 0.5.0, unreleased)
+  observed_in: [MC_MED_MEDS@0.4.0]
+  tables: [pmh]
+  tags: ['time:placeholder-timestamps', 'etl:version-drift', 'leakage:deid-artefact']
+  severity: low
+  supported_by: [EV-1053, EV-1070, EV-1071, EV-1061]
+  related:
+  - {id: MC-MED-T006, relation: related_to}
+  - {id: MC-MED-E003, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-T008
+  title: >-
+    One CSN is an ED visit plus any admission that follows; every visit gets hadm_id, and there is no ICU-stay id
+  statement: >-
+    subject_id is the de-identified MRN (a person within this dataset) and the visit id CSN is carried in an extra
+    hadm_id column (named csn up to ETL 0.2.0). A CSN covers the ED visit and the hospital admission that follows
+    it, so hadm_id is set on every ED visit, including the roughly 59% discharged from the ED without admission.
+    A stay filter on hadm_id is not a hospital-admission filter; admitted visits are those with a HOSPITAL_ADMISSION//{Admit_service}
+    event. PMH, home-medication and MEDS_BIRTH events have no hadm_id. There is no ICU-stay id.
+  scope: etl
+  dataset_version: 1.0.1
+  etl_version: 0.4.0 (commit 5434ebd)
+  observed_in: [MC_MED_MEDS@0.4.0]
+  tables: [visits]
+  tags: ['structure:stay-definition', 'etl:design-choice']
+  severity: medium
+  supported_by: [EV-1072, EV-1073, EV-1074, EV-1049]
+  related:
+  - {id: MC-MED-T009, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-T009
+  title: >-
+    Hospital admission is the admission order time, and ICU admission is only an ED disposition decision
+  statement: >-
+    Admit_time is documented as 'For admitted patients, time of admission order', not arrival on a ward; the ETL
+    emits HOSPITAL_ADMISSION//{Admit_service} there, so the patient is usually still in the ED (boarding) for some
+    time after the 'admission'. There is no ICU admission time: MEDS-DEV defines icu_admission as the code ED_DISPOSITION//ICU
+    at Dispo_time, the decision to admit to the ICU (2.3% of visits), a median 2.3 h (IQR 1.4-3.8 h) before the
+    patient leaves the ED. 'First 24 h of ICU' windows on MC-MED thus start in the ED and contain ED data only.
+  scope: meds-dev
+  dataset_version: 1.0.1
+  etl_version: 0.3.0 (pinned by MEDS-DEV at ec07466)
+  observed_in: [MC_MED_MEDS@0.3.0]
+  tables: [visits]
+  tags: ['structure:stay-definition', 'meds-dev:predicates']
+  severity: high
+  affects_tasks: [mortality/in_hospital, mortality/fixed_horizon, icu_transfer/in_hospital, length_of_stay/hospital]
+  supported_by: [EV-1049, EV-1075, EV-1076, EV-1077]
+  related:
+  - {id: MC-MED-M003, relation: related_to}
+  - {id: MC-MED-S004, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-T010
+  title: >-
+    Monitor vital signs are one-minute means; charted and monitor values of the same measure are separate codes
+  statement: >-
+    numerics.csv holds 12 measures (HR, RR, SpO2, SBP, DBP, MAP, Temp, Perf, Pain, LPM_O2, 1min_HRV, 5min_HRV) with
+    a Source of 'Chart' (recorded by nursing) or 'Monitor' (bedside monitor database). Where the monitor observes
+    more often than once a minute, values are 'aggregated to the mean value over the 60 seconds preceding the timestamp'.
+    The ETL keeps the source in the code (VITAL//{Measure}//{Chart|Monitor}), so one concept has two codes with
+    very different sampling density, and a predicate must OR them. Monitoring data were assigned to visits from
+    bed location and rooming/departure times, because the monitoring database is keyed by bed.
+  scope: dataset
+  dataset_version: 1.0.1
+  tables: [numerics]
+  tags: ['missing:sampling-aggregation', 'coding:value-conventions']
+  severity: medium
+  affects_tasks: [abnormal_lab]
+  supported_by: [EV-1049, EV-1078, EV-1079]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-T011
+  title: >-
+    Labs and radiology are timed at result time; order time is a separate ORDER event and there is no collection
+    time
+  statement: >-
+    labs.csv and rads.csv carry Order_time and Result_time only (no specimen collection or study time). The ETL
+    emits LAB//... and RADIOLOGY//... at Result_time, when the value was reported, which is the leakage-safe choice;
+    the order itself appears as ORDER//{Order_type}//{Procedure_ID} at Order_time from orders.csv. The docs note
+    that labs.Order_time 'may not exactly match the timestamps in the orders table, since the laboratory may modify
+    or further specify orders'. Results can be reported after ED departure.
+  scope: etl
+  dataset_version: 1.0.1
+  etl_version: 0.4.0 (commit 5434ebd)
+  observed_in: [MC_MED_MEDS@0.4.0]
+  tables: [labs, rads, orders]
+  tags: ['time:charttime-vs-storetime', 'etl:design-choice']
+  severity: low
+  supported_by: [EV-1049, EV-1080, EV-1053]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-T012
+  title: >-
+    Many events share the arrival, departure and discharge timestamps, so same-time ordering is undefined
+  statement: >-
+    At Arrival_time the ETL emits ED_ARRIVAL, PAYOR, AGE (0.4.0), TRIAGE//ESI, all chief complaints and six triage
+    vitals. At Departure_time it emits ED_DEPARTURE (with ED length of stay as numeric_value) together with up to
+    eight ED_DIAGNOSIS codes. At the reconstructed discharge time it emits HOSPITAL_DISCHARGE//{DC_dispo} (numeric_value
+    Hosp_LOS) together with MEDS_DEATH for deaths. An ACES window that ends inclusively on one of these anchors
+    takes in everything stamped there.
+  scope: etl
+  dataset_version: 1.0.1
+  etl_version: 0.4.0 (commit 5434ebd)
+  observed_in: [MC_MED_MEDS@0.4.0]
+  tables: [visits]
+  tags: ['time:ties-ordering', 'etl:design-choice']
+  severity: medium
+  supported_by: [EV-1081, EV-1082]
+  related:
+  - {id: MC-MED-L001, relation: related_to}
+  - {id: MC-MED-L003, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-09'
+- id: MC-MED-L001
+  title: >-
+    The primary ED diagnosis (ICD-9 and ICD-10) and its free-text name are stamped at ED departure
+  statement: >-
+    visits.csv gives the 'primary visit diagnosis' as up to four ICD-10 codes (Dx_ICD10), up to four ICD-9 codes
+    (Dx_ICD9) and a name (Dx_name), without a time. The ETL places ED_DIAGNOSIS//ICD//10CM//... and ED_DIAGNOSIS//ICD//9CM//...
+    at Departure_time (Dispo_time when departure is missing, about 0.2% of visits) and puts Dx_name in text_value
+    of the first ICD-10 event. These are end-of-ED-visit summaries. For a task that predicts during the ED stay
+    they are in the future; for tasks anchored on hospital admission (the admission order, which precedes ED departure)
+    plus 24 or 48 h, the ED diagnosis is inside the input window and can state the outcome (for example sepsis,
+    intracranial haemorrhage, pulmonary embolism).
+  scope: etl
+  dataset_version: 1.0.1
+  etl_version: 0.4.0 (commit 5434ebd)
+  observed_in: [MC_MED_MEDS@0.4.0]
+  tables: [visits]
+  tags: ['leakage:end-of-stay-timestamp', 'leakage:late-timestamped-codes', 'leakage:label-in-codes']
+  severity: high
+  affects_tasks: [mortality/in_hospital, length_of_stay/hospital, new_diagnosis/after_admission, icu_transfer/in_hospital]
+  mitigation: >-
+    For predictions during or shortly after the ED stay, drop ^ED_DIAGNOSIS// (and its text_value) from the inputs
+    or predict before ED_DEPARTURE.
+  supported_by: [EV-1049, EV-1083, EV-0167]
+  related:
+  - {id: MC-MED-T012, relation: related_to}
+  - {id: MC-MED-L010, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-L002
+  title: >-
+    ED disposition, admission and departure events encode the visit outcome (admit, ICU, discharge; ED length of
+    stay)
+  statement: >-
+    ED_DISPOSITION//{ED_dispo} (Discharge, Inpatient, Observation, ICU, ...) is emitted at the disposition decision
+    time, HOSPITAL_ADMISSION//{Admit_service} at the admission order and ED_DEPARTURE at departure with the ED length
+    of stay in hours as numeric_value. For ED tasks such as 'will this visit be admitted' or 'ED length of stay',
+    these codes are the label; for ICU-transfer tasks the ED_DISPOSITION//ICU code is the MEDS-DEV icu_admission
+    predicate itself. They are correctly timed, but must not fall in an input window that ends after the disposition
+    decision.
+  scope: etl
+  dataset_version: 1.0.1
+  etl_version: 0.4.0 (commit 5434ebd)
+  observed_in: [MC_MED_MEDS@0.4.0]
+  tables: [visits]
+  tags: ['leakage:label-in-codes']
+  severity: medium
+  affects_tasks: [icu_transfer/in_hospital]
+  supported_by: [EV-1084, EV-1076, EV-1049]
+  related:
+  - {id: MC-MED-T009, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-09'
+- id: MC-MED-L003
+  title: >-
+    HOSPITAL_DISCHARGE carries the discharge disposition in the code (including Expired) and the hospital LOS as
+    value
+  statement: >-
+    For admitted visits the ETL emits HOSPITAL_DISCHARGE//{DC_dispo} with numeric_value = Hosp_LOS in days. The
+    code itself says whether the patient died (dispositions starting with 'Expired'), went home or to a facility,
+    and the value is the length of stay. In the raw visits.csv these fields sit on the visit row, i.e. a per-visit
+    static table holding outcomes. The ETL places them at the reconstructed discharge time rather than at arrival,
+    so they leak only if an input window reaches the discharge; because that time is accurate to about a day, a
+    window ending 'shortly before discharge' can still contain them or miss in-stay events.
+  scope: etl
+  dataset_version: 1.0.1
+  etl_version: 0.4.0 (commit 5434ebd)
+  observed_in: [MC_MED_MEDS@0.4.0]
+  tables: [visits]
+  tags: ['leakage:label-in-codes', 'leakage:end-of-stay-timestamp', 'leakage:outcome-in-static']
+  severity: medium
+  affects_tasks: [mortality/in_hospital, length_of_stay/hospital, readmission/hospital_or_death]
+  mitigation: >-
+    Exclude ^HOSPITAL_DISCHARGE// (code and value) from inputs of any task whose prediction time is not strictly
+    after discharge plus a day.
+  supported_by: [EV-1085, EV-1049, EV-1086]
+  related:
+  - {id: MC-MED-T004, relation: related_to}
+  - {id: MC-MED-L004, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-L004
+  title: >-
+    Deaths are in-hospital only, derived from the discharge disposition; no death date, no registry link
+  statement: >-
+    MC-MED has no death table or death date. The only death signal is a hospital discharge disposition (DC_dispo)
+    starting with 'Expired' on an admitted visit. The ETL emits MEDS_DEATH for those visits at the reconstructed
+    discharge time (ED departure, then disposition time, as fallbacks): 810 deaths among 70,545 subjects in a full
+    build. Deaths after discharge, at other hospitals, or of patients never admitted via this ED are not captured,
+    so 'a subject without MEDS_DEATH is not known to be alive', and the death time is accurate only to about a day
+    and keeps the arrival's clock time. Any post-discharge or fixed-horizon mortality label counts only deaths during
+    a later MC-MED admission.
+  scope: dataset
+  dataset_version: 1.0.1
+  tables: [visits]
+  tags: ['leakage:death-source', 'missing:death-followup', 'time:resolution']
+  severity: high
+  affects_tasks: [mortality/post_discharge, mortality/fixed_horizon, mortality/in_hospital, readmission/hospital_or_death,
+    new_diagnosis/after_discharge_30d_blackout/all_cause_mortality_365d, disease_progression]
+  mitigation: >-
+    Use MC-MED only for in-hospital mortality of admitted ED visits; treat absence of MEDS_DEATH as unknown, not
+    alive.
+  supported_by: [EV-1087, EV-1088, EV-1082, EV-1089, EV-1090]
+  related:
+  - {id: MC-MED-S003, relation: related_to}
+  - {id: MC-MED-L008, relation: related_to}
+  - {id: MC-MED-T004, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-L005
+  title: >-
+    PMH and home-medication entries dated at or just after a visit appear mostly for patients who later returned
+  statement: >-
+    An open ETL issue (2026-12-07) reports, from aggregates over 25,619 hospital admissions that follow an ED visit,
+    that a home-medication start dated on the admission day is present for 20.4% of admissions with a later MC-MED
+    visit, for fewer than 20 admissions without one, and for none of the 599 in-hospital deaths; a PMH entry dated
+    the day after admission is about twice as frequent when a later visit exists. The per-patient pmh.csv and meds.csv
+    lists appear to reflect the record as of a later encounter, so the mere presence of such an entry tells a model
+    that the patient came back, and therefore survived. No fix exists in any ETL release.
+  scope: dataset
+  dataset_version: 1.0.1
+  tables: [pmh, meds]
+  tags: ['leakage:future-info-static', 'leakage:label-in-codes', 'missing:informative']
+  severity: high
+  affects_tasks: [mortality/in_hospital, readmission/hospital, readmission/hospital_or_death, length_of_stay/hospital,
+    new_diagnosis/after_discharge]
+  mitigation: >-
+    For predictions made during a stay, drop PMH// and HOME_MEDICATION// events dated on or after the day before
+    the visit's arrival, or restrict history to entries dated well before the visit.
+  supported_by: [EV-1069, EV-1049]
+  related:
+  - {id: MC-MED-T006, relation: related_to}
+  - {id: MC-MED-L009, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-L006
+  title: >-
+    visits.csv has next-visit outcome and visit-count columns on each row; the ETL does not extract them
+  statement: >-
+    Each visit row carries 'Visits' (total number of visits of this patient in the dataset), 'Visit_no', 'Hours_to_next_visit'
+    and 'Dispo_class_next_visit' (the disposition of the next ED visit). These are future information relative to
+    the visit: anyone building features from the raw table would leak return visits and their outcome. The MEDS
+    ETL does not read these columns (the next visit is recoverable from its own events), so the MEDS build is not
+    affected.
+  scope: dataset
+  dataset_version: 1.0.1
+  tables: [visits]
+  tags: ['leakage:outcome-in-static', 'leakage:future-info-static']
+  severity: medium
+  affects_tasks: [readmission/hospital]
+  supported_by: [EV-1049, EV-1091]
+  related:
+  - {id: MC-MED-M006, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-L007
+  title: Events occur after MEDS_DEATH and after the reconstructed discharge
+  statement: >-
+    Because death and discharge times are reconstructed to day accuracy, in-stay vitals, labs or orders can fall
+    after them. On the full release 58 subjects have an event after MEDS_DEATH: 46 have in-stay events a median
+    4.5 h later, fewer than 20 have a later ED visit and fewer than 20 have a PMH or home-medication entry dated
+    after the death. After the clamp to ED departure, 6,669 in-stay events still fall after the hospital discharge
+    event. Tasks that assume death or discharge is the last event of a stay need a tolerance.
+  scope: etl
+  dataset_version: 1.0.1
+  etl_version: 0.4.0 (commit 5434ebd)
+  observed_in: [MC_MED_MEDS@0.4.0]
+  tables: [visits, pmh, meds]
+  tags: ['quality:events-outside-stay', 'time:resolution']
+  severity: low
+  affects_tasks: [mortality/in_hospital, readmission/hospital_or_death]
+  supported_by: [EV-1082, EV-1066, EV-1087]
+  related:
+  - {id: MC-MED-T004, relation: related_to}
+  - {id: MC-MED-L004, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-L008
+  title: >-
+    Chronological split provided by the authors drops 13,007 visits; the ETL ignores both provided splits
+  statement: >-
+    The release ships a random patient-level split (80/10/10 of visits) and a chronological split in which validation
+    visits follow all training visits and test visits follow all validation visits; to keep each patient in one
+    set, 13,007 visits are removed, giving 78/11/11. Because timestamps are shifted per patient, the chronological
+    order cannot be reconstructed from the data, so the provided split_chrono_* files are the only way to get a
+    temporal split. The ETL does not use them: MEDS-Extract draws its own random subject-level split (56,436 / 7,054
+    / 7,055 subjects), and provided splits must be passed via external_splits_json_fp. Both schemes are subject-level,
+    so there is no patient overlap between splits.
+  scope: etl
+  dataset_version: 1.0.1
+  etl_version: 0.4.0 (commit 5434ebd)
+  observed_in: [MC_MED_MEDS@0.4.0]
+  tables: [split_chrono_train, split_random_train]
+  tags: ['leakage:split', 'etl:design-choice', 'time:date-shifted']
+  severity: medium
+  supported_by: [EV-1049, EV-1092, EV-1089]
+  related:
+  - {id: MC-MED-T001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-L009
+  title: >-
+    Past-medical-history codes hold existing disease: MEDS-DEV adds them to the 'new diagnosis' exclusion
+  statement: >-
+    ED diagnoses are one primary diagnosis per visit, so a chronic disease is often recorded only in pmh.csv. The
+    MEDS-DEV audit (2026-11) found that without PMH codes a patient whose history lists the disease counted as a
+    new case and the model read the history code; removing PMH codes from the inputs lowered AUROC by 0.023 (median,
+    up to 0.066) on 25 MC-MED tasks. Each MC-MED '<disease>_history' predicate is therefore or(ED_DIAGNOSIS group,
+    PMH group); PMH codes extend the exclusion only, never the label.
+  scope: meds-dev
+  dataset_version: 1.0.1
+  etl_version: 0.3.0 (pinned by MEDS-DEV at ec07466)
+  observed_in: [MC_MED_MEDS@0.3.0]
+  tables: [pmh, visits]
+  tags: ['meds-dev:predicates', 'leakage:label-in-codes']
+  severity: medium
+  affects_tasks: [new_diagnosis/after_discharge, new_diagnosis/after_discharge_30d_blackout, new_diagnosis/sliding_monthly,
+    disease_progression]
+  supported_by: [EV-1093, EV-0405, EV-1094]
+  related:
+  - {id: MC-MED-L005, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-L010
+  title: >-
+    Phenotyping tasks scored AUROC 0.998-1.000 on MC-MED because the stay's diagnosis was in the inputs (tasks removed)
+  statement: >-
+    Accepted MEDS-DEV results for phenotyping/hospital_stay/heart_failure and .../septicemia on MC-MED had AUROC
+    0.9985 and 0.9998. The label was a diagnosis recorded between admission and discharge while the prediction was
+    at discharge, so the ED diagnosis (stamped at ED departure) was a feature. A later audit named the top features
+    on MC-MED: LAB//BNP, NT-PRO for heart failure, ED_DIAGNOSIS//ICD//10CM//A41.9 for septicemia, and PMH//ICD sepsis
+    and heart-failure codes. The phenotyping tasks were removed from MEDS-DEV on 2026-12-08.
+  scope: meds-dev
+  dataset_version: 1.0.1
+  etl_version: 0.3.0 (pinned by MEDS-DEV at ec07466)
+  observed_in: [MC_MED_MEDS@0.3.0]
+  tables: [visits, pmh]
+  tags: ['leakage:label-in-codes', 'meds-dev:task-support']
+  severity: info
+  supported_by: [EV-0166, EV-0167]
+  related:
+  - {id: MC-MED-L001, relation: related_to}
+  - {id: MC-MED-L009, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-M001
+  title: Waveforms (lead II ECG, PPG, respiration) are in the release but not in the MEDS build
+  statement: >-
+    MC-MED's distinguishing modality is continuous waveforms stored as WFDB records per visit: one ECG lead (II),
+    photoplethysmogram (Pleth) and respiration (Resp), with segments of constant signal for 10 s or longer removed.
+    The ETL does not extract the waveform records or waveform_summary.csv; only the minute-level numerics derived
+    from the monitors enter MEDS. Events can be linked back to waveforms through hadm_id (waveforms/{last 3 digits
+    of CSN}/{CSN}/). The dataset authors confirmed in their repository that the ECG is single-lead.
+  scope: etl
+  dataset_version: 1.0.1
+  etl_version: 0.4.0 (commit 5434ebd)
+  observed_in: [MC_MED_MEDS@0.4.0]
+  tables: [waveforms, waveform_summary]
+  tags: ['missing:modality', 'missing:etl-dropped']
+  severity: info
+  supported_by: [EV-1049, EV-1095, EV-1096]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-M002
+  title: >-
+    Data end at ED departure: no inpatient labs, vitals, orders or diagnoses for admitted patients
+  statement: >-
+    Orders, labs and imaging are those 'placed by the ED physician during the visit' / 'ordered during the ED visit',
+    and monitoring covers the ED bed. After ED departure an admitted patient contributes only the reconstructed
+    HOSPITAL_DISCHARGE (disposition, LOS) and possibly MEDS_DEATH. MEDS-DEV found 0 lab results and no vital sign
+    more than 24 h after departure for ICU visits, and that tasks labelling a measurement 24-48 h after admission
+    extract fewer than 100 samples from about 48,000 admissions (only patients boarding in the ED for over a day).
+    Hospital-stay tasks on MC-MED therefore predict an inpatient outcome from ED data alone, and inputs 'up to admission
+    + 24 h' are in practice inputs up to ED departure.
+  scope: dataset
+  dataset_version: 1.0.1
+  tables: [orders, labs, numerics, rads]
+  tags: ['missing:partial-cohort', 'missing:informative']
+  severity: high
+  affects_tasks: [abnormal_lab, length_of_stay/hospital, mortality/in_hospital, icu_transfer/in_hospital]
+  supported_by: [EV-1049, EV-1097, EV-1077]
+  related:
+  - {id: MC-MED-I003, relation: related_to}
+  - {id: MC-MED-M003, relation: related_to}
+  - {id: MC-MED-S002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-M003
+  title: 'No ICU stay: no ICU admission time, no ICU discharge, no ICU data'
+  statement: >-
+    The only ICU information is the ED disposition 'ICU' (2,766 visits, 2.34%) and, for admitted patients, the admitting
+    service. There is no ICU arrival or discharge time and no data from the ICU. MEDS-DEV leaves icu_discharge 'deliberately
+    undefined', so every task whose windows use icu_discharge cannot be extracted, and ICU length-of-stay and ICU-readmission
+    tasks do not list MC-MED. Tasks that only need the ICU admission as trigger (first N hours 'of ICU') do run,
+    on ED data.
+  scope: dataset
+  dataset_version: 1.0.1
+  tables: [visits]
+  tags: ['missing:concept-absent', 'structure:stay-definition']
+  severity: high
+  affects_tasks: [mortality/in_icu, length_of_stay/icu, readmission/icu, icu_transfer, mortality/decompensation]
+  supported_by: [EV-1076, EV-1049, EV-1098]
+  related:
+  - {id: MC-MED-T009, relation: related_to}
+  - {id: MC-MED-S004, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-M004
+  title: >-
+    No consciousness score (GCS/AVPU), no clinical notes except radiology impressions, no procedures or DRG
+  statement: >-
+    The 12 numerics measures are HR, RR, SpO2, SBP, DBP, MAP, Temp, Perf, Pain, LPM_O2 and two HRV measures; there
+    is no Glasgow Coma Scale or AVPU, which a user requested in the dataset repository because qSOFA/NEWS-type scores
+    need it (the request is open, without a reply). The only free text is the de-identified radiology 'Impression'
+    and the diagnosis name. The release has no procedure-code, DRG, microbiology or inpatient-diagnosis table; orders
+    carry local procedure identifiers only.
+  scope: dataset
+  dataset_version: 1.0.1
+  tables: [numerics, rads, orders]
+  tags: ['missing:concept-absent', 'missing:modality']
+  severity: medium
+  supported_by: [EV-1049, EV-1099]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-M005
+  title: >-
+    Lab results: numeric value parsed where possible, raw result kept as text; patient-specific free-text results
+    were removed
+  statement: >-
+    labs.csv has Component_result ('may be numeric or categorical') and Component_value ('assigns a numeric value
+    to all results', typed as string). The ETL parses Component_value to numeric_value (null if not numeric) and
+    keeps the raw Component_result as text_value (for example 'Positive' or '<0.5'), so comparator-coded results
+    have no reliable numeric value. The authors removed 'laboratory results with qualitative free-text interpretations
+    unique to a specific patient' and results containing dates or names. Events whose value is missing are still
+    emitted. Panel-level fields (Display_name, Abnormal, Component_abnormal, normal ranges) are not extracted.
+  scope: etl
+  dataset_version: 1.0.1
+  etl_version: 0.4.0 (commit 5434ebd)
+  observed_in: [MC_MED_MEDS@0.4.0]
+  tables: [labs]
+  tags: ['missing:censored-values', 'coding:value-conventions', 'missing:etl-dropped']
+  severity: medium
+  affects_tasks: [abnormal_lab]
+  supported_by: [EV-1049, EV-1100, EV-1066]
+  related:
+  - {id: MC-MED-C004, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-M006
+  title: >-
+    ETL does not extract several source columns (medication class/NDC/Active flag, CCS groups, abnormal flags, order
+    result time)
+  statement: >-
+    Beyond waveforms, the event configuration reads no column for: meds.NDC, Generic_name, Med_class, Med_subclass,
+    Active and Start_date (home medications are coded by local Med_ID at Entry_date/End_date, with Name as description);
+    pmh.CCS and DescCCS; labs.Order_time, Display_name, Abnormal, Component_abnormal and normal ranges; rads.Order_time;
+    orders.Result_time; visits.Visit_no, Visits and the next-visit columns. Medication administrations keep only
+    the first administration time of an order, without dose or route (the source has none).
+  scope: etl
+  dataset_version: 1.0.1
+  etl_version: 0.4.0 (commit 5434ebd)
+  observed_in: [MC_MED_MEDS@0.4.0]
+  tables: [meds, pmh, labs, rads, orders, visits]
+  tags: ['missing:etl-dropped', 'etl:design-choice']
+  severity: low
+  supported_by: [EV-1101, EV-1102, EV-1049]
+  related:
+  - {id: MC-MED-L006, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-09'
+- id: MC-MED-M007
+  title: >-
+    Some patients' first visit in the release is not their visit number 1; the record starts mid-history
+  statement: >-
+    The ETL maintainer found 494 patients whose lowest Visit_no in the release is 2 or higher, which the paper does
+    not explain. Together with the cohort definition (only visits to monitored beds within two years), this means
+    a patient's earlier ED visits can be absent, so 'first visit', 'no prior visit' and readmission look-backs are
+    not reliable; the only longitudinal history before the first released visit is the PMH and home-medication lists.
+  scope: dataset
+  dataset_version: 1.0.1
+  tables: [visits]
+  tags: ['missing:partial-cohort', 'missing:linkage']
+  severity: low
+  affects_tasks: [readmission/hospital]
+  supported_by: [EV-1058, EV-1049]
+  related:
+  - {id: MC-MED-I003, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-M008
+  title: 'Payor class records only Medicare and Medicaid: about 60% of visits are PAYOR//UNK'
+  statement: >-
+    The ETL comment states that MC-MED records only Medicare and Medicaid in Payor_class, so the roughly 60% of
+    visits with neither get PAYOR//UNK. UNK here means 'neither', not 'missing', and should not be imputed. More
+    generally, missing categorical values are quoted empty strings in the CSVs and the ETL maps them to UNK in the
+    code (race, ethnicity, arrival mode, acuity, order type, admit service, dispositions, lab unit).
+  scope: etl
+  dataset_version: 1.0.1
+  etl_version: 0.4.0 (commit 5434ebd)
+  observed_in: [MC_MED_MEDS@0.4.0]
+  tables: [visits]
+  tags: ['missing:informative', 'coding:value-conventions']
+  severity: low
+  supported_by: [EV-1103, EV-1104, EV-1066]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-M009
+  title: >-
+    Rows without a parsable timestamp are dropped; non-admitted visits have no admission or discharge event
+  statement: >-
+    Every time is parsed leniently against several ISO-8601 layouts and rows matching none are dropped with a logged
+    count; in v1.0.1 all timestamps match the first layout, so each dropped row is one with a missing time (for
+    example orders never administered produce no MEDICATION_ADMINISTRATION, visits without Admit_time produce no
+    HOSPITAL_ADMISSION, visits without Hosp_LOS no HOSPITAL_DISCHARGE). A death visit without Hosp_LOS still gets
+    MEDS_DEATH at ED departure but no HOSPITAL_DISCHARGE event.
+  scope: etl
+  dataset_version: 1.0.1
+  etl_version: 0.4.0 (commit 5434ebd)
+  observed_in: [MC_MED_MEDS@0.4.0]
+  tables: [visits, orders]
+  tags: ['etl:design-choice', 'missing:etl-dropped']
+  severity: low
+  supported_by: [EV-1057, EV-1105]
+  related:
+  - {id: MC-MED-L004, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-C001
+  title: >-
+    The visit diagnosis is given in both ICD-9-CM and ICD-10-CM; the ETL emits both, so each diagnosis appears twice
+  statement: >-
+    Dx_ICD9 and Dx_ICD10 are parallel columns for the same primary visit diagnosis (the data are from 2020-2022,
+    so ICD-9 is a mapped code, not a coding era). The ETL emits one event per listed code in each column: up to
+    four ED_DIAGNOSIS//ICD//10CM//<code> and four ED_DIAGNOSIS//ICD//9CM//<code> events per visit, dotted. PMH codes
+    are ICD-10 ('Dx10') or ICD-9 ('Dx9') per row (754,115 vs 1,226 rows). A predicate should match both editions
+    or deliberately one; counting diagnosis events double-counts.
+  scope: dataset
+  dataset_version: 1.0.1
+  tables: [visits, pmh]
+  tags: ['coding:icd-version-mix']
+  severity: medium
+  affects_tasks: [new_diagnosis, disease_progression]
+  supported_by: [EV-1049, EV-1083, EV-1106, EV-1107]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-C002
+  title: 'A few diagnosis values are not ICD codes: IMO placeholders and invalid ICD-9 values'
+  statement: >-
+    In a full 0.3.0 build, 9 diagnosis codes (331 events) are not valid ICD: values of the form IMO#### (Intelligent
+    Medical Objects EHR placeholder codes) appear under both ED_DIAGNOSIS//ICD//10CM, //9CM and PMH//ICD//10CM,
+    and three ICD-9 values are malformed or have an invalid fifth digit. They are kept as recorded, without a description.
+    In the same build 6,107 of 6,109 ED ICD-10 codes and 3,715 of 3,718 ED ICD-9 codes validated against ICD-10-CM
+    / ICD-9-CM.
+  scope: dataset
+  dataset_version: 1.0.1
+  tables: [visits, pmh]
+  tags: ['quality:known-errors', 'coding:standard-vocab']
+  severity: low
+  supported_by: [EV-1106, EV-1066]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-C003
+  title: >-
+    PMH ICD codes are stored without the dot; the ETL re-inserts it so PMH and ED diagnoses share one layout
+  statement: >-
+    pmh.csv writes codes undotted (for example E119) with CodeType Dx10/Dx9. The ETL restores the dot after the
+    third character (after the fourth for ICD-9 E codes) and emits PMH//ICD//10CM//E11.9 or PMH//ICD//9CM//<code>.
+    Up to release 0.2.0 the layout was PMH//ICD10CM//<code> and ED_DIAGNOSIS//ICD10CM//<code>; 0.3.0 renamed all
+    four families to .../ICD//10CM//... and .../ICD//9CM//.... Regexes written for one layout silently match nothing
+    on the other.
+  scope: etl
+  dataset_version: 1.0.1
+  etl_version: 0.4.0 (commit 5434ebd)
+  observed_in: [MC_MED_MEDS@0.4.0]
+  introduced_by: [MC_MED_MEDS@0.3.0]
+  tables: [pmh, visits]
+  tags: ['coding:value-conventions', 'etl:version-drift']
+  severity: medium
+  affects_tasks: [new_diagnosis, disease_progression]
+  supported_by: [EV-1071, EV-1108, EV-0393]
+  related:
+  - {id: MC-MED-E001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-C004
+  title: >-
+    Labs, orders and medications use local names and identifiers; no LOINC, RxNorm or ATC in the MEDS build
+  statement: >-
+    Lab codes are LAB//{Component_name}//{Component_units}: the local Epic component name (for example CREATININE,
+    'POC:CREATININE,ISTAT', 'SODIUM.WHOLE BLD') plus the unit string, with no LOINC. Orders are ORDER//{Order_type}//{Procedure_ID}
+    and MEDICATION_ADMINISTRATION//{Procedure_ID}, where Procedure_ID is documented as 'mapped to CPT codes' but
+    is a local identifier; about 1% of orders (mostly medications) have no ID and use the order name instead. Home
+    medications are HOME_MEDICATION//START|END//{Med_ID}, a local id; the NDC column is not used. Only ICD codes
+    get vocabulary parents (via suMEDS). A full build has about 56,000 distinct codes, 45,296 of them seen in fewer
+    than 20 subjects.
+  scope: etl
+  dataset_version: 1.0.1
+  etl_version: 0.4.0 (commit 5434ebd)
+  observed_in: [MC_MED_MEDS@0.4.0]
+  tables: [labs, orders, meds]
+  tags: ['coding:local-ids', 'coding:standard-vocab']
+  severity: medium
+  supported_by: [EV-1109, EV-1049, EV-1110, EV-1089]
+  related:
+  - {id: MC-MED-C005, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-C005
+  title: >-
+    Temperature is in Celsius at triage but Fahrenheit in the vitals table; lab units are part of the code
+  statement: >-
+    Triage_Temp is documented in degrees C and numerics Temp in degrees Fahrenheit, so TRIAGE//TEMP//degC and VITAL//Temp//{Chart,Monitor}
+    cannot be pooled without conversion. Perf, Pain and the HRV measures have no stated unit. For labs the unit
+    string is the last code segment (stripped of whitespace since 0.3.0; UNK when missing), so one component measured
+    in two units gives two codes and a unit-less result gives LAB//<name>//UNK; a threshold predicate must list
+    each unit variant it accepts. codes.parquet carries a UCUM unit per code (unit_source_value keeps the recorded
+    spelling).
+  scope: dataset
+  dataset_version: 1.0.1
+  tables: [visits, numerics, labs]
+  tags: ['missing:mixed-units', 'missing:units']
+  severity: medium
+  affects_tasks: [abnormal_lab]
+  supported_by: [EV-1049, EV-1111, EV-1112, EV-1113]
+  related:
+  - {id: MC-MED-C004, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-C006
+  title: >-
+    Chief complaints are free text (752 distinct values), up to 8 per visit, split into fixed slots by the ETL
+  statement: >-
+    visits.CC holds up to eight comma-separated complaints as free text without a vocabulary. The ETL emits one
+    TRIAGE//CHIEF_COMPLAINT//<text> event per complaint through eight fixed regex slots (10,750 comma-joined codes
+    before the fix, 752 after). A complaint repeated within one field yields duplicate events (a few dozen in total).
+    Since 0.4.0 the 721 complaints that are listed first in at least one visit carry their own text as description;
+    31 never listed first remain undescribed. Events and codes are identical in 0.3.0 and 0.4.0.
+  scope: etl
+  dataset_version: 1.0.1
+  etl_version: 0.4.0 (commit 5434ebd)
+  observed_in: [MC_MED_MEDS@0.4.0]
+  tables: [visits]
+  tags: ['coding:free-text', 'etl:design-choice']
+  severity: low
+  supported_by: [EV-1114, EV-1066, EV-1106, EV-1115]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-C007
+  title: >-
+    Radiology impressions and diagnosis names are stored as text_value; impressions were de-identified automatically
+  statement: >-
+    RADIOLOGY//{Study} events carry the report 'Impression' as text_value and the first ED_DIAGNOSIS ICD-10 event
+    carries Dx_name. Impressions were de-identified with the Stanford MIDRC Penn Deidentifier, PHI replaced by '___',
+    and checked by human reviewers. Study names are local free-text labels (for example 'XR CHEST 1 VIEW'), one
+    code per distinct name. Models that consume text_value see diagnostic conclusions at the radiology result time.
+  scope: etl
+  dataset_version: 1.0.1
+  etl_version: 0.4.0 (commit 5434ebd)
+  observed_in: [MC_MED_MEDS@0.4.0]
+  tables: [rads, visits]
+  tags: ['coding:free-text', 'leakage:label-in-codes']
+  severity: low
+  supported_by: [EV-1049, EV-1116]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-E001
+  title: >-
+    MEDS-DEV pins MC-MED-MEDS 0.3.0; 0.4.0 changes only code metadata, so events and codes are identical
+  statement: >-
+    MEDS-DEV's requirements.txt pins MC-MED-MEDS==0.3.0 while the latest release is 0.4.0 (2026-11-27). The only
+    change in 0.4.0 is that chief-complaint codes gain a description and code_template in metadata/codes.parquet:
+    'Codes and events are unchanged, so nothing breaks and nothing needs migrating.' The event-config diff between
+    the two tags is that metadata block. Predicates written for 0.3.0 work unchanged on 0.4.0.
+  scope: meds-dev
+  dataset_version: 1.0.1
+  etl_version: 0.3.0 vs 0.4.0
+  observed_in: [MC_MED_MEDS@0.3.0, MC_MED_MEDS@0.4.0]
+  tags: ['etl:version-drift']
+  severity: info
+  supported_by: [EV-1117, EV-1108, EV-1118, EV-1119]
+  related:
+  - {id: MC-MED-E002, relation: related_to}
+  - {id: MC-MED-E003, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-E002
+  title: >-
+    ETL 0.3.0 renamed codes and the stay column: ICD//<edition>//, HOME_MEDICATION//START|END//, csn to hadm_id
+  statement: >-
+    Compared with 0.1.x/0.2.0, release 0.3.0 (2026-11-20/21) changed: ICD codes from ED_DIAGNOSIS//ICD10CM//<code>
+    / PMH//ICD9CM//<code> to ED_DIAGNOSIS//ICD//10CM//<code> / PMH//ICD//9CM//<code>; home medications from HOME_MEDICATION//<Med_ID>
+    and HOME_MEDICATION_END//<Med_ID> to HOME_MEDICATION//START//<Med_ID> and HOME_MEDICATION//END//<Med_ID>; the
+    visit-id column from csn to hadm_id; lab unit segments are whitespace-stripped (blank becomes UNK); codes.parquet
+    units are UCUM with unit_source_value and unit-free stem rows; intermediate stage outputs are deleted. Builds
+    from 0.2.0 or earlier are incompatible with current MEDS-DEV predicates.
+  scope: etl
+  dataset_version: 1.0.1
+  etl_version: 0.4.0 (commit 5434ebd)
+  observed_in: [MC_MED_MEDS@0.4.0]
+  introduced_by: [MC_MED_MEDS@0.3.0]
+  tags: ['etl:version-drift']
+  severity: medium
+  supported_by: [EV-1108, EV-1120, EV-1086]
+  related:
+  - {id: MC-MED-C003, relation: related_to}
+  - {id: MC-MED-E001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-E003
+  title: >-
+    Unreleased main (version 0.5.0) changes output; a MEDS-DEV audit already ran on a '0.5.0' build
+  statement: >-
+    The default branch declares version 0.5.0 and lists '0.5.0 (2026-12-01)' breaking changes (AGE replaced by MEDS_BIRTH;
+    undated PMH entries moved from 2150-01-01 to the first ED arrival), and its committed summary statistics are
+    of a '1.0.1:0.5.0' build. No 0.5.0 tag, GitHub release or PyPI version exists as of 2026-12-09 (latest 0.4.0).
+    MEDS-DEV PR #484 lists the MC-MED build used by the leakage audit as 0.5.0 against a pin of 0.3.0. Results labelled
+    only 'MC-MED' may therefore come from 0.3.0, 0.4.0 or an unreleased 0.5.0 build, which differ in the age/birth
+    representation and in 47 PMH timestamps.
+  scope: etl
+  dataset_version: 1.0.1
+  etl_version: main after 0.4.0 (commit d1ebee1, pyproject 0.5.0, unreleased)
+  observed_in: [MC_MED_MEDS@0.4.0]
+  tags: ['etl:version-drift', 'quality:documentation-drift']
+  severity: medium
+  supported_by: [EV-1062, EV-1089, EV-1063, EV-1118, EV-0031]
+  related:
+  - {id: MC-MED-T003, relation: related_to}
+  - {id: MC-MED-T007, relation: related_to}
+  - {id: MC-MED-E001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-E004
+  title: >-
+    Medication data: orders at order time and only the first administration time; home medications are intervals
+  statement: >-
+    orders.csv gives, for medication orders, only First_admin_time; the ETL emits MEDICATION_ADMINISTRATION//{Procedure_ID}
+    once per order at that time (no dose, route, or repeat administrations) alongside ORDER//Medications//... at
+    Order_time. Orders of other types have no administration event. Home medications are a separate family, HOME_MEDICATION//START//{Med_ID}
+    at Entry_date and HOME_MEDICATION//END//{Med_ID} at End_date, representing the outpatient medication list, not
+    ED treatment.
+  scope: etl
+  dataset_version: 1.0.1
+  etl_version: 0.4.0 (commit 5434ebd)
+  observed_in: [MC_MED_MEDS@0.4.0]
+  tables: [orders, meds]
+  tags: ['missing:concept-absent', 'etl:design-choice']
+  severity: low
+  supported_by: [EV-1049, EV-1121]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-S001
+  title: MEDS-DEV README says no task supports MC-MED, but 23 task files list it at commit ec07466
+  statement: >-
+    The MC-MED dataset README in MEDS-DEV still says 'None of the current tasks' and shows the pre-0.3.0 code layout
+    (ED_DIAGNOSIS//ICD10CM//<code>, AGE event), reflecting the state when the dataset was added (PR #367, eight
+    tasks). At commit ec07466, 23 task YAMLs list MC-MED in supported_datasets: 3 length_of_stay/hospital, 6 mortality/in_hospital,
+    1 mortality/fixed_horizon (7 d), 1 new_diagnosis/after_admission, 2 new_diagnosis/after_discharge, 6 new_diagnosis/after_discharge_30d_blackout,
+    1 new_diagnosis/sliding_monthly, 2 readmission/hospital and 1 readmission/hospital_or_death. The task YAMLs,
+    not the README, are authoritative.
+  scope: meds-dev
+  dataset_version: 1.0.1
+  etl_version: 0.3.0 (pinned by MEDS-DEV at ec07466)
+  observed_in: [MC_MED_MEDS@0.3.0]
+  tags: ['meds-dev:task-support', 'quality:documentation-drift']
+  severity: medium
+  supported_by: [EV-1122, EV-0608, EV-1077]
+  related:
+  - {id: MC-MED-S002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-S002
+  title: MC-MED was unlisted from 144 tasks for too few positives or negatives in a split
+  statement: >-
+    MEDS-DEV PR #419 unlists a (task, dataset) pair when any split has fewer than 10 positive or fewer than 10 negative
+    labels (ACES 0.8.2, full datasets). MC-MED lost 144 tasks, the most of any dataset, mainly new_diagnosis/after_discharge_30d_blackout,
+    disease_progression and the abnormal_lab until_discharge tasks; 139 task files at ec07466 carry the 'Unlisted
+    (...)' comment naming MC-MED. The causes are structural: two years of data, one primary diagnosis per ED visit,
+    in-hospital deaths only and no inpatient measurements. FoMoH new-diagnosis tasks list MC-MED although 'their
+    cohorts are too small for held-out evaluation'.
+  scope: meds-dev
+  dataset_version: 1.0.1
+  etl_version: 0.3.0 (pinned by MEDS-DEV at ec07466)
+  observed_in: [MC_MED_MEDS@0.3.0]
+  tags: ['meds-dev:task-support']
+  severity: medium
+  affects_tasks: [new_diagnosis/after_discharge_30d_blackout, disease_progression, abnormal_lab, readmission/icu]
+  supported_by: [EV-0387, EV-0608, EV-1012]
+  related:
+  - {id: MC-MED-S001, relation: related_to}
+  - {id: MC-MED-M002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-S003
+  title: >-
+    MC-MED was removed from long-horizon mortality tasks but is still listed for 7-day and 365-day death tasks
+  statement: >-
+    The 2026-11 audit removed MC-MED from mortality/post_discharge/32d and the 28/90/365-day fixed-horizon tasks
+    because 'the dataset records deaths after discharge for 0 days'. It is still listed for mortality/fixed_horizon/7d_after_first_24h_of_icu
+    and for new_diagnosis/after_discharge_30d_blackout/all_cause_mortality_365d, whose label is a MEDS_DEATH 30
+    to 365 days after a hospital discharge. On MC-MED such a death can only be an in-hospital death during a later
+    admission through this ED, and 'a record that ends before the target window is over is labelled negative', so
+    negatives include unobserved deaths. Readmission-or-death has the same limitation.
+  scope: meds-dev
+  dataset_version: 1.0.1
+  etl_version: 0.3.0 (pinned by MEDS-DEV at ec07466)
+  observed_in: [MC_MED_MEDS@0.3.0]
+  tags: ['meds-dev:task-support', 'missing:death-followup', 'leakage:death-source']
+  severity: high
+  affects_tasks: [mortality/fixed_horizon/7d_after_first_24h_of_icu, new_diagnosis/after_discharge_30d_blackout/all_cause_mortality_365d,
+    readmission/hospital_or_death/30d]
+  supported_by: [EV-1123, EV-1124, EV-1125, EV-1126, EV-0405]
+  related:
+  - {id: MC-MED-L004, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-09'
+- id: MC-MED-S004
+  title: >-
+    MEDS-DEV predicates: icu_admission is ED_DISPOSITION//ICU, icu_discharge is undefined, no potassium/glucose/SpO2
+    predicates
+  statement: >-
+    The MC-MED predicates file defines hospital_admission (^HOSPITAL_ADMISSION//.*), hospital_discharge (^HOSPITAL_DISCHARGE//.*),
+    icu_admission (ED_DISPOSITION//ICU), creatinine, sodium, bicarbonate, hemoglobin, wbc, platelets, map and diagnosis
+    groups with PMH history variants. It defines no icu_discharge (deliberately), and no potassium, glucose or spo2
+    predicate. Lab predicates list explicit code+unit strings chosen from an aggregate code summary: serum and i-STAT
+    creatinine; serum, i-STAT and whole-blood sodium; serum CO2 only (i-STAT/blood-gas TCO2 excluded because it
+    runs a few mmol/L higher); CBC and co-oximetry haemoglobin (calculated i-STAT haemoglobin excluded); MAP from
+    both Chart and Monitor. Every predicate code has events in a full 0.3.0 build.
+  scope: meds-dev
+  dataset_version: 1.0.1
+  etl_version: 0.3.0 (pinned by MEDS-DEV at ec07466)
+  observed_in: [MC_MED_MEDS@0.3.0]
+  tags: ['meds-dev:predicates']
+  severity: medium
+  affects_tasks: [abnormal_lab]
+  supported_by: [EV-1127, EV-1077, EV-1054]
+  related:
+  - {id: MC-MED-T009, relation: related_to}
+  - {id: MC-MED-M003, relation: related_to}
+  - {id: MC-MED-C004, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MC-MED-S005
+  title: Readmission tasks on MC-MED see only re-admissions through the same ED's monitored beds
+  statement: >-
+    readmission/hospital/30d and readmission/hospital_or_death/30d list MC-MED. A 'readmission' is a later HOSPITAL_ADMISSION//...
+    event, which exists only for a later visit to a monitored bed of the Stanford adult ED that ended in admission,
+    within the two-year window. Direct or elective admissions, admissions via unmonitored ED beds and admissions
+    elsewhere are invisible, the index discharge time is accurate to about a day, and the record has no end-of-follow-up
+    marker, so patients discharged near the end of the collection period are labelled negative without 30 days of
+    follow-up.
+  scope: meds-dev
+  dataset_version: 1.0.1
+  etl_version: 0.3.0 (pinned by MEDS-DEV at ec07466)
+  observed_in: [MC_MED_MEDS@0.3.0]
+  tags: ['meds-dev:task-support', 'missing:partial-cohort', 'missing:linkage']
+  severity: medium
+  affects_tasks: [readmission/hospital, readmission/hospital_or_death]
+  supported_by: [EV-1128, EV-1049, EV-1129]
+  related:
+  - {id: MC-MED-I003, relation: related_to}
+  - {id: MC-MED-T004, relation: related_to}
+  - {id: MC-MED-M007, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-09'

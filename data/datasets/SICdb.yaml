@@ -1,0 +1,855 @@
+# Dataset profile. Schema: schema/dataset.schema.json. See AGENTS.md.
+id: SICdb
+name: Salzburg Intensive Care database (SICdb)
+summary: >-
+  Single-centre Austrian ICU database (University Hospital Salzburg, four ICU/intermediate-care units, admissions
+  2013-2021, adults only) published on PhysioNet under contributor-review access; latest version 1.0.8 (2024-09-10)
+  with 27,350 ICU cases of about 21,600 patients. All times are offsets in seconds from the PDMS case admission;
+  only the admission year is kept. It offers once-per-minute monitor signals (packed; hourly aggregates in a separate
+  column), laboratory results, medication, device intervals, one primary ICD-10 diagnosis per case and 1-year mortality
+  including out-of-hospital deaths from Statistics Austria. There are no notes, microbiology, procedure codes, secondary
+  diagnoses or ward data. The MEDS ETL (SICdb-MEDS, a single MEDS-Extract MESSY config since 0.1.0) builds a patient-level
+  timeline on a constructed origin date and keeps local ids in the codes.
+proposed_tags:
+- tag: identity:access-and-citation
+  meaning: access route, approval steps and required citations for the dataset
+  used_by: [SICdb-I006]
+  why: No seed tag covers credentialing / per-study contributor approval and mandatory citations.
+identity:
+  host: >-
+    PhysioNet (data); documentation wiki at www.sicdb.com; code and issue tracker at github.com/nrodemund/sicdb
+  landing_page: https://physionet.org/content/sicdb/1.0.8/
+  access: >-
+    Contributor-review: credentialed PhysioNet user, CITI 'Data or Specimens Only Research' training, signed DUA,
+    and approval of each study by the SICdb contributors. MEDS-DEV classifies it as public_with_approval.
+  licence: >-
+    PhysioNet Contributor Review Health Data License 1.5.0 (DUA: PhysioNet Contributor Review Health Data Use Agreement
+    1.5.0); wiki text is CC BY 4.0
+  latest_version: 1.0.8
+  latest_version_date: '2024-09-10'
+  version_verified_from: >-
+    https://physionet.org/content/sicdb/1.0.8/ (header 'Published: Sept. 10, 2024. Version: 1.0.8' and Versions
+    list, opened 2026-12-08)
+  doi: 10.13026/8m72-6j83 (v1.0.8); 10.13026/ezs8-6v88 (latest version)
+  population: >-
+    Adult (>= 18 years) patients admitted to ICU or intermediate-care units of the anaesthesiology and intensive
+    care department; mainly surgical, cardiac-surgical and neurological/neurosurgical patients; the internal-medicine
+    ICU is not included.
+  sites: >-
+    1 hospital (University Hospital Salzburg, Austria); four units, 41 of the hospital's 58 ICU/IMC beds
+  years: 2013-2021
+  sizes: >-
+    1.0.8: 27,350 cases (the PhysioNet text says 'more than 27350 admissions'), 21,566 subjects in the MEDS build;
+    1.0.6 as described in the data descriptor: 27,386 admissions of 21,583 patients. Seven data tables. Laboratory
+    about 17.9 million rows, medication about 5.1 million rows, data_range 183,339 rows, data_ref about 381 thousand
+    rows, unitlog 139,968 rows (ETL config comments). Full MEDS build (main): 68,584,759 measurements, 7,979,178
+    events, 4,547 codes, 4,142 subjects with a death.
+  sizes_source: >-
+    PhysioNet landing page; Sci Data 2024 paper; SICdb_MEDS messy.yaml comments and committed summary-stat JSON
+    (tests/regression)
+version_history:
+- version: 1.0.8
+  date: 2024-09-10 (PhysioNet); wiki says 07/2024
+  changes: >-
+    LOINC mapped to laboratory references: d_references.LOINC_code, LOINC_short, LOINC_long. No other change stated.
+  source: https://physionet.org/content/sicdb/1.0.8/#release-notes
+- version: 1.0.7
+  date: 2024-04 (release notes); never a separate PhysioNet version
+  changes: >-
+    Added cases.HospitalDischargeDay, HospitalStayDays, AdmissionUrgency; HFNC, RASS, NRS-11 and SOFA data; removed
+    36 invalid cases; recalculated OffsetAfterFirstAdmission; TimeOfStay capping (issues 2-4 of nrodemund/sicdb).
+  source: https://physionet.org/content/sicdb/1.0.8/#release-notes
+- version: 1.0.6
+  date: 2023-06-12 (PhysioNet); wiki says 05/2023
+  changes: >-
+    Fixed the ECG heart-rate mapping (DataID 707) and renamed heart-rate signals; about 150 weight/height fixes;
+    Premedication reference ids; data_ref.FieldID; KDIGO_AKI_168 (use with caution); cases.ICUOffset; norepinephrine
+    per kg; more signals.
+  source: https://www.sicdb.com/Documentation/Version
+- version: 1.0.5
+  date: 2023-02-14 (PhysioNet)
+  changes: >-
+    Mortality data merged: OffsetOfDeath changed from in-hospital to 1-year mortality; 190 implausible height/weight
+    values removed or fixed; CRRT data; DrainageSum. The PhysioNet release notes of 1.0.5 say only 'The current
+    version is 1.0.5.'
+  source: https://www.sicdb.com/Documentation/Version
+- version: 1.0.4
+  date: null
+  changes: >-
+    Units for signals; structural changes. Version described in the 2023 Intensive Care Medicine letter. Not on
+    PhysioNet.
+  source: https://www.sicdb.com/Documentation/Version
+- {version: 1.0.0-1.0.3, date: null, changes: No public record found., source: 'https://www.sicdb.com/Documentation/Version'}
+structure_time: >-
+  Unit of record is the PDMS case (CaseID), linked to a patient (PatientID); a re-admission is normally a new case.
+  Every time is an offset in seconds from the case admission; cases of one patient are linked by OffsetAfterFirstAdmission;
+  the only calendar information is AdmissionYear. Case admission can precede ICU arrival (ICUOffset), e.g. surgery
+  documented in the same PDMS. TimeOfStay is the case close. Hospital discharge is a day count (since 1.0.7). OffsetOfDeath
+  is death within one year of admission. Age, weight and height are binned by 5 (age capped at 90). Signals are
+  stored per hour with a mean (or sum) value, a sample count and a packed array of 60 once-per-minute floats. The
+  MEDS ETL places each subject's first admission at 2017-07-02 00:00:00 and adds offsets; subject_id = PatientID,
+  icustay_id = CaseID.
+coding_systems: >-
+  Local ids throughout, resolved by d_references (labels partly German): LaboratoryID, DrugID, DataID (signals,
+  devices), FieldID (data_ref), and reference ids for sex, units, discharge states and admission attributes. LOINC
+  for laboratory analytes only, since 1.0.8 (403 of 427 analytes have a value; 393 valid). One dotted ICD-10 main
+  diagnosis per case (labelled ICD-10-GM by the ETL). No ATC/RxNorm, no procedure vocabulary, no DRG. Units come
+  from d_references.ReferenceUnit; weight in grams.
+etl:
+  repo: https://github.com/rvandewater/SICdb_MEDS
+  version_read: 0.4.0 (latest release); main also read
+  commit_read: >-
+    2621a12fbcfc2628410b4f7042ad00bbef65b145 (tag 0.4.0); main e1c27c6a3f045ff5b01c602762b783e8aaccf584 (2026-12-08);
+    tag 0.3.0 dc5d6d9f0679943ff566813ee0b24a167047a6f6
+  release_date: '2026-11-27'
+  builds_on: >-
+    MEDS-Extract >=0.9.2,<0.10 (MESSY config, dftly expressions); sumeds >=0.6.11 for code metadata and parent codes
+  tables_mapped: [cases, laboratory, medication, data_ref, data_range, data_float_h (hourly Val and cnt only), 'd_references
+      (joined for labels, units, LOINC)']
+  tables_not_mapped: [unitlog (ward transfers; deliberately skipped), data_float_h.rawdata (once-per-minute signal)]
+  notes: >-
+    Releases 0.0.1 (2025-02-19) to 0.0.8 (2026-10-12) used a pre_MEDS.py script and readable codes; 0.1.0 (2026-11-02)
+    rebuilt the ETL as one MESSY config with id-based codes; 0.3.0 (2026-11-21) renamed ICD, interval and stay-id
+    conventions; 0.4.0 (2026-11-27) moved SURVIVAL_OBSERVATION_WINDOW to the death time. Main carries three unreleased
+    output changes (medication amount on END, MEDICATION_RATE unit per minute, VITAL at the end of the hour) while
+    still reporting 0.4.0. Releases 0.0.1-0.0.7 had sex inverted. Zenodo DOI 10.5281/zenodo.14893939. Licence MIT.
+  other_routes: >-
+    ricu (eth-mds/ricu) has a 'sic' source configured for PhysioNet 1.0.6 with 66 of 121 concepts mapped; stays
+    are CaseID from ICUOffset to TimeOfStay. YAIB-cohorts and BlendedICU were cloned and contain no SICdb support.
+meds_dev:
+  entry: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/SICdb
+  commit_read: ec074667122d11295a34cf8743fd713b45f00a81
+  etl_version_pinned: SICdb-MEDS==0.3.0 (requirements.txt); 0.4.0 is the latest ETL release
+  tasks_listed: 64
+  tasks_notes: >-
+    64 of 252 task files list SICdb in supported_datasets: 12 abnormal_lab, 7 disease_progression, 1 icu_transfer
+    (next_24h/first_24h; removal proposed in PR 481), 5 length_of_stay, 21 mortality (fixed horizons 1d-365d, decompensation,
+    next_24h, post_discharge/32d, in_hospital, in_icu), 14 new_diagnosis after-discharge tasks (13 diagnosis-based
+    plus all_cause_mortality_365d) and 4 readmission tasks. The dataset README still names the original 8. No demo
+    dataset, so no SICdb task is exercised in CI. Predicates: stay anchors by regex, item-id lists for creatinine,
+    sodium, bicarbonate, hemoglobin, wbc, platelets and MAP, and 41 diagnosis-group regexes; none for potassium,
+    glucose or SpO2.
+citations:
+- key: PhysioNet-sicdb-1.0.8
+  role: dataset
+  required: true
+  text: >-
+    Rodemund, N., Kokoefer, A., Wernly, B., & Cozowicz, C. (2024). Salzburg Intensive Care database (SICdb), a freely
+    accessible intensive care database (version 1.0.8). PhysioNet. RRID:SCR_007345. https://doi.org/10.13026/8m72-6j83
+  source: https://physionet.org/content/sicdb/1.0.8/
+  bibtex: |
+    @misc{PhysioNet-sicdb-1.0.8,
+      author = {Rodemund, Niklas and Kokoefer, Andreas and Wernly, Bernhard and Cozowicz, Crispiana},
+      title = {{Salzburg Intensive Care database (SICdb), a freely accessible intensive care database}},
+      howpublished = {PhysioNet},
+      year = {2024},
+      month = sep,
+      note = {Version 1.0.8},
+      doi = {10.13026/8m72-6j83},
+      url = {https://doi.org/10.13026/8m72-6j83},
+    }
+- key: rodemundHarnessingBigData2024
+  role: related
+  required: true
+  text: >-
+    Rodemund, N., Wernly, B., Jung, C., Cozowicz, C., & Koköfer, A. (2024). Harnessing Big Data in Critical Care:
+    Exploring a new European Dataset. Scientific Data, 11, 320. https://doi.org/10.1038/s41597-024-03164-9
+  source: https://doi.org/10.1038/s41597-024-03164-9
+  bibtex: |
+    @article{rodemundHarnessingBigData2024,
+      author = {Rodemund, Niklas and Wernly, Bernhard and Jung, Christian and Cozowicz, Crispiana and Kok{\"o}fer, Andreas},
+      title = {{Harnessing Big Data in Critical Care: Exploring a New European Dataset}},
+      journal = {Scientific Data},
+      volume = {11},
+      number = {1},
+      pages = {320},
+      year = {2024},
+      month = mar,
+      doi = {10.1038/s41597-024-03164-9},
+    }
+- key: pollardPhysioNet2026
+  role: platform
+  required: true
+  text: >-
+    Pollard et al. (2026). PhysioNet platform paper. Nature Health, 1(8), 792-795. https://doi.org/10.1038/s44360-026-00096-z
+    (author list and title as given on the PhysioNet landing page; not copied here in full)
+  source: https://physionet.org/content/sicdb/1.0.8/
+  bibtex: null
+- key: rodemundSICdbICM2023
+  role: related
+  required: false
+  text: >-
+    Rodemund, N., et al. (2023). The Salzburg Intensive Care database (SICdb): an openly available critical care
+    dataset. Intensive Care Medicine, 49(6), 700-702. https://doi.org/10.1007/s00134-023-07046-3
+  source: https://doi.org/10.1007/s00134-023-07046-3
+  bibtex: null
+- key: sadeghiSICdbMIMIC2024
+  role: related
+  required: false
+  text: >-
+    Sadeghi, S., Hempel, L., Rodemund, N., & Kirsten, T. (2024). Salzburg Intensive Care database (SICdb): a detailed
+    exploration and comparative analysis with MIMIC-IV. Scientific Reports, 14, 11438. https://doi.org/10.1038/s41598-024-61380-0
+  source: https://doi.org/10.1038/s41598-024-61380-0
+  bibtex: null
+- key: van_de_Water_SICdb_MEDS_ETL_2025
+  role: etl
+  required: false
+  text: van de Water, R. P. (2025). SICdb_MEDS ETL. https://doi.org/10.5281/zenodo.14893939
+  source: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/e1c27c6a3f045ff5b01c602762b783e8aaccf584/CITATION.cff
+  bibtex: |
+    @software{van_de_Water_SICdb_MEDS_ETL_2025,
+      author = {van de Water, Robin Philippus},
+      doi = {10.5281/zenodo.14893939},
+      license = {MIT},
+      month = feb,
+      title = {{SICdb\_MEDS ETL}},
+      url = {https://github.com/rvandewater/SICdb_MEDS},
+      year = {2025},
+    }
+issue_log:
+- date: '2024-03-30'
+  repo: nrodemund/sicdb
+  number: 2
+  kind: issue
+  state: closed
+  url: https://github.com/nrodemund/sicdb/issues/2
+  title: Invalid cases
+  takeaway: Invalid cases reported on 1.0.6; 36 cases removed in 1.0.7.
+  findings: [SICdb-I003]
+- date: '2024-03-30'
+  repo: nrodemund/sicdb
+  number: 3
+  kind: issue
+  state: closed
+  url: https://github.com/nrodemund/sicdb/issues/3
+  title: Invalid OffsetAfterFirstAdmission
+  takeaway: Between-case offsets wrong in some 1.0.6 cases; recalculated in 1.0.7.
+  findings: [SICdb-T009]
+- date: '2024-03-30'
+  repo: nrodemund/sicdb
+  number: 4
+  kind: issue
+  state: closed
+  url: https://github.com/nrodemund/sicdb/issues/4
+  title: Overestimation of TimeOfStay
+  takeaway: Case close could overstate the ICU stay; capping introduced in 1.0.7.
+  findings: [SICdb-T010]
+- date: '2024-06-27'
+  repo: nrodemund/sicdb
+  number: 5
+  kind: issue
+  state: open
+  url: https://github.com/nrodemund/sicdb/issues/5
+  title: Issues about the outcome and time related fields of the SICDB v1.0.6
+  takeaway: >-
+    Maintainer answers on death-time precision, follow-up length (at least 180 days; one year for admissions before
+    2021), the sepsis flag being a physician impression, zero-length ICU stays and inconsistent death fields.
+  findings: [SICdb-L002, SICdb-L005, SICdb-Q001, SICdb-C010, SICdb-T010]
+- date: '2024-07-11'
+  repo: nrodemund/sicdb
+  number: 6
+  kind: issue
+  state: closed
+  url: https://github.com/nrodemund/sicdb/issues/6
+  title: Issues about the Glasgow Coma Scale (GCS) Score in SICDB v1.0.6
+  takeaway: GCS is not reliable.
+  findings: [SICdb-M006]
+- date: '2025-04-16'
+  repo: nrodemund/sicdb
+  number: 8
+  kind: issue
+  state: open
+  url: https://github.com/nrodemund/sicdb/issues/8
+  title: HFNC and RR
+  takeaway: Unanswered question on HFNC and respiratory-rate data.
+  findings: [SICdb-M008]
+- date: '2025-06-23'
+  repo: nrodemund/sicdb
+  number: 9
+  kind: issue
+  state: open
+  url: https://github.com/nrodemund/sicdb/issues/9
+  title: Inquiry Regarding Availability of Comprehensive ICD Diagnosis Codes in SICDB (v1.0.8)
+  takeaway: >-
+    Only the primary diagnosis is released, so disease cohorts are tiny (about 70 cirrhosis cases).
+  findings: [SICdb-M002, SICdb-S006]
+- date: '2025-10-23'
+  repo: rvandewater/SICdb_MEDS
+  number: 1
+  kind: issue
+  state: open
+  url: https://github.com/rvandewater/SICdb_MEDS/issues/1
+  title: Add a way to aggregate waveform
+  takeaway: The once-per-minute signal is not extracted.
+  findings: [SICdb-M004]
+- date: '2026-08-04'
+  repo: rvandewater/SICdb_MEDS
+  number: 3
+  kind: pr
+  state: merged
+  url: https://github.com/rvandewater/SICdb_MEDS/pull/3
+  title: 'Migrate to MEDS-Extract 0.8: rebuild the config against real data, pure-config package'
+  takeaway: Rebuild behind 0.1.0; records documentation errors found against the data.
+  findings: [SICdb-Q002, SICdb-E001, SICdb-E004]
+- date: '2026-08-10'
+  repo: rvandewater/SICdb_MEDS
+  number: 4
+  kind: issue
+  state: closed
+  url: https://github.com/rvandewater/SICdb_MEDS/issues/4
+  title: 'Sex labels are inverted: every subject''s sex is wrong in released cohorts'
+  takeaway: Sex mapping swapped in releases 0.0.1-0.0.7.
+  findings: [SICdb-E003]
+- date: '2026-11-20'
+  repo: rvandewater/SICdb_MEDS
+  number: 25
+  kind: pr
+  state: merged
+  url: https://github.com/rvandewater/SICdb_MEDS/pull/25
+  title: >-
+    Combined: ICD edition codes, icustay_id, interval tokens, cleanup of intermediates, single-unit stems (supersedes
+    #19, #21, #22, #23, #24)
+  takeaway: The 0.3.0 renames of code families and the stay-id column.
+  findings: [SICdb-E004]
+- date: '2026-11-21'
+  repo: rvandewater/SICdb_MEDS
+  number: 26
+  kind: issue
+  state: open
+  url: https://github.com/rvandewater/SICdb_MEDS/issues/26
+  title: 'Units: g/L on cell counts is 10*9/L; None/null units on labs and vitals'
+  takeaway: Unit strings in the source mislead for cell counts; several codes have no unit.
+  findings: [SICdb-C005]
+- date: '2026-11-27'
+  repo: rvandewater/SICdb_MEDS
+  number: 27
+  kind: issue
+  state: closed
+  url: https://github.com/rvandewater/SICdb_MEDS/issues/27
+  title: >-
+    SURVIVAL_OBSERVATION_WINDOW is timed at admission but exists only for patients who die within a year
+  takeaway: Label leak in 0.1.0-0.3.0; fixed in 0.4.0 by PR 28.
+  findings: [SICdb-L001, SICdb-S001]
+- date: '2026-12-03'
+  repo: rvandewater/SICdb_MEDS
+  number: 29
+  kind: pr
+  state: merged
+  url: https://github.com/rvandewater/SICdb_MEDS/pull/29
+  title: Put the administered amount on MEDICATION_ADMINISTRATION//END, not //START
+  takeaway: Unreleased on main.
+  findings: [SICdb-L010, SICdb-E002]
+- date: '2026-12-04'
+  repo: rvandewater/SICdb_MEDS
+  number: 30
+  kind: pr
+  state: merged
+  url: https://github.com/rvandewater/SICdb_MEDS/pull/30
+  title: MEDICATION_RATE's unit is the amount's unit per minute
+  takeaway: Unreleased on main.
+  findings: [SICdb-C008, SICdb-E002]
+- date: '2026-12-04'
+  repo: rvandewater/SICdb_MEDS
+  number: 31
+  kind: pr
+  state: merged
+  url: https://github.com/rvandewater/SICdb_MEDS/pull/31
+  title: Stamp hourly VITAL values at the end of their hour, not the start
+  takeaway: Unreleased on main.
+  findings: [SICdb-L009, SICdb-E002]
+- date: '2026-10-19'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 333
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/333
+  title: Fix SICdb predicates to match SICdb-MEDS 0.0.8 output
+  takeaway: Earlier predicate errors, including a neutrophil fraction used as WBC.
+  findings: [SICdb-S005, SICdb-Q003]
+- date: '2026-11-03'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 363
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/363
+  title: Add the SICdb dataset and its predicates
+  takeaway: Dataset entry with a cohort-size table for eight tasks.
+  findings: [SICdb-S008, SICdb-S002]
+- date: '2026-11-20'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 375
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/375
+  title: 'from Claude: Add 215 literature-cited tasks and diagnosis-group predicates; pin ACES 0.8.2'
+  takeaway: Source of most SICdb task listings.
+  findings: [SICdb-S003, SICdb-S006]
+- date: '2026-11-21'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 387
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/387
+  title: 'Datasets: predicates, pins and build commands for the 2026-11 ETL releases'
+  takeaway: Pins SICdb-MEDS 0.3.0.
+  findings: [SICdb-S001]
+- date: '2026-12-07'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 449
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/449
+  title: >-
+    Label leakage: 17 near-perfect AUROC results on phenotyping, ICU-transfer and decompensation tasks (exact datasets
+    listed)
+  takeaway: ICU-transfer tasks on ICU-only databases are among the suspect results.
+  findings: [SICdb-S004]
+- date: '2026-12-08'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 481
+  kind: pr
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481
+  title: Remove ICU-only databases (PICdb, SICdb, eICU) from the ICU-transfer tasks (#449)
+  takeaway: Proposes unlisting SICdb from icu_transfer/next_24h/first_24h.
+  findings: [SICdb-S004]
+- date: '2026-12-08'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 484
+  kind: pr
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/484
+  title: Fail when a dataset was built by another ETL version than the pinned one
+  takeaway: Records that the SICdb pin (0.3.0) and an audit build (0.4.0) differ.
+  findings: [SICdb-S001]
+- date: '2023-04-26'
+  repo: eth-mds/ricu
+  number: 32
+  kind: issue
+  state: open
+  url: https://github.com/eth-mds/ricu/issues/32
+  title: Inconsistent origin for `patient`
+  takeaway: >-
+    Raised while integrating SICdb: the patient-level time origin differs between ricu sources.
+  findings: [SICdb-T001]
+- date: '2025-03-03'
+  repo: eth-mds/ricu
+  number: 74
+  kind: issue
+  state: open
+  url: https://github.com/eth-mds/ricu/issues/74
+  title: d_references table in SICdb causing error while loading the concepts
+  takeaway: >-
+    Loading the sic concept dictionary fails with an id-variable error on d_references; ricu is configured for 1.0.6.
+  findings: [SICdb-C002]
+- date: '2026-12-08'
+  repo: eth-mds/ricu
+  number: 82
+  kind: issue
+  state: open
+  url: https://github.com/eth-mds/ricu/issues/82
+  title: 'SICdb concept mappings: review hr source (DataID 708 vs 707) and improve resp coverage'
+  takeaway: Heart-rate item choice and respiratory-rate coverage.
+  findings: [SICdb-Q004, SICdb-M008]
+not_affected:
+- tag: coding:icd-version-mix
+  statement: Diagnoses are ICD-10 only; there is no ICD-9 era in the data.
+  supported_by: [EV-0774]
+- tag: leakage:split
+  statement: >-
+    The ETL splits by subject (PatientID), so a patient's cases never straddle train and held-out splits.
+  supported_by: [EV-0765]
+- tag: missing:partial-cohort
+  statement: 'Children are not a hidden subgroup: patients under 18 are excluded outright.'
+  supported_by: [EV-0764]
+gaps:
+- what: Official Documentation.pdf shipped with the PhysioNet files
+  tried: >-
+    Listed among the gated files; not opened because access is restricted. The ETL comments quote it; the wiki was
+    used instead.
+- what: Versions 1.0.0-1.0.3 and the exact content of 1.0.4
+  tried: >-
+    Wiki Version page, PhysioNet version list and release notes; nothing earlier than 1.0.4 is described.
+- what: PhysioNet release notes of 1.0.5
+  tried: >-
+    Opened /content/sicdb/1.0.5/; the notes say only 'The current version is 1.0.5.' Changes taken from the wiki.
+- {what: PhysioNet page for 1.0.7, tried: /content/sicdb/1.0.7/ returns 404.}
+- {what: A known-issues or FAQ page on the wiki, tried: 'Special:AllPages lists none.'}
+- what: Wiki 'treatment' table
+  tried: >-
+    Pages exist in the wiki but the table is not in the File List; not established whether it ships.
+- what: Potassium, glucose and SpO2 item codes in the MEDS build
+  tried: >-
+    No MEDS-DEV predicate; patterns are inferred from ricu item ids plus the ETL code template, not checked against
+    codes.parquet (data not inspected by design).
+- {what: 'Numbers quoted from ETL config comments and PR texts (row counts, percentages)', tried: 'Taken as stated
+    by the ETL author; not recomputed, since no data was opened.'}
+- {what: Read-the-docs / rendered documentation of the ETL, tried: 'Not opened; README, config and release notes
+    read from the repository.'}
+- {what: ACES tracker, tried: 'gh search for ''SICdb'' in justin13601/ACES issues and PRs: no hits.'}
+- {what: YAIB and BlendedICU support, tried: 'Shallow clones of YAIB-cohorts and BlendedICU searched: no SICdb content.'}
+- {what: PhysioNet platform paper citation details, tried: Only what the landing page prints was read; the paper
+    itself was not opened.}
+sources_read:
+- url: https://physionet.org/content/sicdb/1.0.8/
+  type: landing-page
+  note: >-
+    PhysioNet: Salzburg Intensive Care database (SICdb), a freely accessible intensive care database v1.0.8
+- {url: 'https://physionet.org/content/sicdb/1.0.8/#release-notes', type: release-notes, note: 'PhysioNet SICdb
+    v1.0.8, Release Notes section (v1.0.6, v1.0.7, v1.0.8)'}
+- {url: 'https://physionet.org/content/sicdb/1.0.6/', type: landing-page, note: 'PhysioNet: SICdb v1.0.6'}
+- {url: 'https://physionet.org/content/sicdb/1.0.5/', type: landing-page, note: 'PhysioNet: SICdb v1.0.5'}
+- {url: 'https://www.sicdb.com/Documentation/Main_Page', type: docs, note: 'SICdb Documentation wiki: Main Page'}
+- {url: 'https://www.sicdb.com/Documentation/Introduction', type: docs, note: 'SICdb Documentation wiki: Introduction'}
+- {url: 'https://www.sicdb.com/Documentation/Version', type: release-notes, note: 'SICdb Documentation wiki: Version
+    (changelog 1.0.4 to 1.0.8)'}
+- {url: 'https://www.sicdb.com/Documentation/Data_Description_Cases', type: docs, note: 'SICdb Documentation wiki:
+    Data Description Cases (cases.csv.gz field list)'}
+- {url: 'https://www.sicdb.com/Documentation/Case_Data', type: docs, note: 'SICdb Documentation wiki: Case Data
+    (field list, linked data, known limitations)'}
+- {url: 'https://www.sicdb.com/Documentation/Case_Description', type: docs, note: 'SICdb Documentation wiki: Case
+    Description (case selection, units, validation)'}
+- {url: 'https://www.sicdb.com/Documentation/Mortality', type: docs, note: 'SICdb Documentation wiki: Mortality'}
+- {url: 'https://www.sicdb.com/Documentation/Float_Data_Hourly', type: docs, note: 'SICdb Documentation wiki: Float
+    Data Hourly (data_float_h)'}
+- {url: 'https://www.sicdb.com/Documentation/Signal_Data', type: docs, note: 'SICdb Documentation wiki: Signal Data'}
+- {url: 'https://www.sicdb.com/Documentation/Deserialize_Raw_Data', type: docs, note: 'SICdb Documentation wiki:
+    Deserialize Raw Data'}
+- {url: 'https://www.sicdb.com/Documentation/Laboratory_Data', type: docs, note: 'SICdb Documentation wiki: Laboratory
+    Data (laboratory.csv.gz)'}
+- {url: 'https://www.sicdb.com/Documentation/Medication_Data', type: docs, note: 'SICdb Documentation wiki: Medication
+    Data (medication.csv.gz, known limitations)'}
+- {url: 'https://www.sicdb.com/Documentation/Data_Description_Data_Range', type: docs, note: 'SICdb Documentation
+    wiki: Data Description Data Range (data_range.csv.gz)'}
+- {url: 'https://www.sicdb.com/Documentation/Data_ref', type: docs, note: 'SICdb Documentation wiki: Data ref (data_ref.csv.gz,
+    predefined fields)'}
+- {url: 'https://www.sicdb.com/Documentation/Data_Description_References', type: docs, note: 'SICdb Documentation
+    wiki: Data Description References (d_references.csv.gz)'}
+- {url: 'https://www.sicdb.com/Documentation/Data_Description_Unitlog', type: docs, note: 'SICdb Documentation wiki:
+    Data Description Unitlog'}
+- {url: 'https://www.sicdb.com/Documentation/File_List', type: docs, note: 'SICdb Documentation wiki: File List'}
+- {url: 'https://www.sicdb.com/Documentation/Generated_Field', type: docs, note: 'SICdb Documentation wiki: Generated
+    Field'}
+- {url: 'https://www.sicdb.com/Documentation/Special:AllPages', type: docs, note: 'SICdb Documentation wiki: list
+    of all pages'}
+- url: https://doi.org/10.1038/s41597-024-03164-9
+  type: paper
+  note: >-
+    Rodemund et al., Harnessing Big Data in Critical Care: Exploring a new European Dataset, Scientific Data 11,
+    320 (2024)
+- url: https://doi.org/10.1038/s41598-024-61380-0
+  type: paper
+  note: >-
+    Sadeghi et al., Salzburg Intensive Care database (SICdb): a detailed exploration and comparative analysis with
+    MIMIC-IV, Scientific Reports 14, 11438 (2024)
+- url: https://doi.org/10.1007/s00134-023-07046-3
+  type: paper
+  note: >-
+    Rodemund et al., The Salzburg Intensive Care database (SICdb): an openly available critical care dataset, Intensive
+    Care Medicine 49, 700-702 (2023)
+- {url: 'https://github.com/nrodemund/sicdb/issues/2', type: issue, note: 'nrodemund/sicdb#2: Invalid cases'}
+- {url: 'https://github.com/nrodemund/sicdb/issues/3', type: issue, note: 'nrodemund/sicdb#3: Invalid OffsetAfterFirstAdmission'}
+- {url: 'https://github.com/nrodemund/sicdb/issues/4', type: issue, note: 'nrodemund/sicdb#4: Overestimation of
+    TimeOfStay'}
+- {url: 'https://github.com/nrodemund/sicdb/issues/5', type: issue, note: 'nrodemund/sicdb#5: Issues about the outcome
+    and time related fields of the SICDB v1.0.6'}
+- {url: 'https://github.com/nrodemund/sicdb/issues/6', type: issue, note: 'nrodemund/sicdb#6: Issues about the Glasgow
+    Coma Scale (GCS) Score in SICDB v1.0.6'}
+- url: https://github.com/nrodemund/sicdb/issues/9
+  type: issue
+  note: >-
+    nrodemund/sicdb#9: Inquiry Regarding Availability of Comprehensive ICD Diagnosis Codes in SICDB (v1.0.8)
+- url: >-
+    https://github.com/nrodemund/sicdb/blob/44a27cc8dc7923917a7b07c01717a4e63e464ee4/Scripts/Unpack%20raw%20data/unpack.py
+  type: code
+  note: nrodemund/sicdb Scripts/Unpack raw data/unpack.py (minute-data unpack script)
+- url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/e1c27c6a3f045ff5b01c602762b783e8aaccf584/README.md
+  type: docs
+  note: SICdb_MEDS README (main, incl. Breaking changes per release)
+- url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/e1c27c6a3f045ff5b01c602762b783e8aaccf584/README.md#breaking-changes
+  type: release-notes
+  note: SICdb_MEDS README, Breaking changes section (Unreleased, 0.4.0, 0.3.0)
+- {url: 'https://github.com/rvandewater/SICdb_MEDS/releases', type: release-notes, note: SICdb_MEDS GitHub releases
+    (0.0.1 to 0.4.0)}
+- url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/e1c27c6a3f045ff5b01c602762b783e8aaccf584/pyproject.toml#L5-L45
+  type: code
+  note: SICdb_MEDS pyproject.toml on main (version string and dependency pins)
+- url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/e1c27c6a3f045ff5b01c602762b783e8aaccf584/tests/regression/full_summary_stats.json
+  type: code
+  note: >-
+    SICdb_MEDS tests/regression/full_summary_stats.json (aggregate fingerprint of the full build)
+- {url: 'https://github.com/rvandewater/SICdb_MEDS/issues/1', type: issue, note: 'SICdb_MEDS#1: Add a way to aggregate
+    waveform'}
+- {url: 'https://github.com/rvandewater/SICdb_MEDS/issues/2', type: issue, note: 'SICdb_MEDS#2: Track: update to
+    MEDS-Extract 0.7 (major breaking change, pending release)'}
+- {url: 'https://github.com/rvandewater/SICdb_MEDS/issues/4', type: issue, note: 'SICdb_MEDS#4: Sex labels are inverted:
+    every subject''s sex is wrong in released cohorts'}
+- {url: 'https://github.com/rvandewater/SICdb_MEDS/issues/26', type: issue, note: 'SICdb_MEDS#26: Units: g/L on
+    cell counts is 10*9/L; None/null units on labs and vitals'}
+- url: https://github.com/rvandewater/SICdb_MEDS/issues/27
+  type: issue
+  note: >-
+    SICdb_MEDS#27: SURVIVAL_OBSERVATION_WINDOW is timed at admission but exists only for patients who die within
+    a year
+- url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/fcc6c219d9c3bdedf8de84a8b64b7f65e1aeab6c/src/SICdb_MEDS/pre_MEDS.py#L60-L62
+  type: code
+  note: SICdb_MEDS 0.0.8 pre_MEDS.py (sex mapping)
+- url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/fa28efe50b0856d181b72b107a9ba6b92b6b0edf/src/SICdb_MEDS/pre_MEDS.py#L60-L62
+  type: code
+  note: SICdb_MEDS 0.0.7 pre_MEDS.py (sex mapping)
+- url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/fcc6c219d9c3bdedf8de84a8b64b7f65e1aeab6c/src/SICdb_MEDS/configs/event_configs.yaml
+  type: code
+  note: SICdb_MEDS 0.0.8 configs/event_configs.yaml (old event configuration)
+- url: https://github.com/rvandewater/SICdb_MEDS/pull/3
+  type: pr
+  note: >-
+    SICdb_MEDS#3: Migrate to MEDS-Extract 0.8: rebuild the config against real data, pure-config package
+- {url: 'https://github.com/rvandewater/SICdb_MEDS/pull/7', type: pr, note: 'SICdb_MEDS#7: Describe every code and
+    ship suMEDS rules for same-dataset ICD-10-GM parents'}
+- {url: 'https://github.com/rvandewater/SICdb_MEDS/pull/16', type: pr, note: 'SICdb_MEDS#16: Make codes.parquet
+    unit one String per code'}
+- url: https://github.com/rvandewater/SICdb_MEDS/pull/25
+  type: pr
+  note: >-
+    SICdb_MEDS#25: Combined: ICD edition codes, icustay_id, interval tokens, cleanup of intermediates, single-unit
+    stems
+- {url: 'https://github.com/rvandewater/SICdb_MEDS/pull/28', type: pr, note: 'SICdb_MEDS#28: Place SURVIVAL_OBSERVATION_WINDOW
+    at the death, not the case admission'}
+- {url: 'https://github.com/rvandewater/SICdb_MEDS/pull/29', type: pr, note: 'SICdb_MEDS#29: Put the administered
+    amount on MEDICATION_ADMINISTRATION//END, not //START'}
+- {url: 'https://github.com/rvandewater/SICdb_MEDS/pull/30', type: pr, note: 'SICdb_MEDS#30: MEDICATION_RATE''s
+    unit is the amount''s unit per minute'}
+- {url: 'https://github.com/rvandewater/SICdb_MEDS/pull/31', type: pr, note: 'SICdb_MEDS#31: Stamp hourly VITAL
+    values at the end of their hour, not the start'}
+- url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L63-L112
+  type: code
+  note: 'SICdb_MEDS 0.4.0 messy.yaml: timeline comment block (offsets, origin, measurements)'
+- url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L132-L158
+  type: code
+  note: 'SICdb_MEDS 0.4.0 messy.yaml: cases _table.cols (derived time columns)'
+- url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L160-L175
+  type: code
+  note: 'SICdb_MEDS 0.4.0 messy.yaml: cases.birth event'
+- url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L177-L192
+  type: code
+  note: 'SICdb_MEDS 0.4.0 messy.yaml: cases.death event'
+- url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L194-L205
+  type: code
+  note: 'SICdb_MEDS 0.4.0 messy.yaml: cases.sex event'
+- url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L207-L216
+  type: code
+  note: 'SICdb_MEDS 0.4.0 messy.yaml: cases.admission_year event'
+- url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L218-L265
+  type: code
+  note: 'SICdb_MEDS 0.4.0 messy.yaml: admission-time reference-coded events of cases'
+- url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L266-L279
+  type: code
+  note: 'SICdb_MEDS 0.4.0 messy.yaml: cases.survival_observation_window event'
+- url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/dc5d6d9f0679943ff566813ee0b24a167047a6f6/src/SICdb_MEDS/messy.yaml#L266-L275
+  type: code
+  note: 'SICdb_MEDS 0.3.0 messy.yaml: cases.survival_observation_window event (time: $_adm)'
+- url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L280-L288
+  type: code
+  note: 'SICdb_MEDS 0.4.0 messy.yaml: cases.icu_admission event'
+- url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L289-L325
+  type: code
+  note: >-
+    SICdb_MEDS 0.4.0 messy.yaml: discharge, discharge_unit, hospital_unit, hospital_discharge events
+- url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L327-L392
+  type: code
+  note: 'SICdb_MEDS 0.4.0 messy.yaml: weight, height, saps3, crrt_hours, hospital_stay_days events'
+- url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L394-L435
+  type: code
+  note: 'SICdb_MEDS 0.4.0 messy.yaml: diagnosis and diagnosis_secondary_text events'
+- url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L437-L479
+  type: code
+  note: 'SICdb_MEDS 0.4.0 messy.yaml: heart surgery events'
+- url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L481-L542
+  type: code
+  note: 'SICdb_MEDS 0.4.0 messy.yaml: laboratory table and lab event'
+- url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L544-L608
+  type: code
+  note: >-
+    SICdb_MEDS 0.4.0 messy.yaml: medication table (administration, medication_end, infusion_rate)
+- url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L610-L675
+  type: code
+  note: 'SICdb_MEDS 0.4.0 messy.yaml: data_ref table (baseline and derived events)'
+- url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L676-L717
+  type: code
+  note: 'SICdb_MEDS 0.4.0 messy.yaml: data_range table (device events)'
+- url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L718-L777
+  type: code
+  note: 'SICdb_MEDS 0.4.0 messy.yaml: data_float_h table (vital event)'
+- url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L779-L794
+  type: code
+  note: 'SICdb_MEDS 0.4.0 messy.yaml: unitlog comment block (not extracted)'
+- url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/e1c27c6a3f045ff5b01c602762b783e8aaccf584/src/SICdb_MEDS/messy.yaml#L544-L636
+  type: code
+  note: >-
+    SICdb_MEDS main messy.yaml: medication table (amount on END, rate unit per minute; unreleased)
+- url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/e1c27c6a3f045ff5b01c602762b783e8aaccf584/src/SICdb_MEDS/messy.yaml#L746-L823
+  type: code
+  note: 'SICdb_MEDS main messy.yaml: data_float_h table (value at end of hour; unreleased)'
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/SICdb/predicates.yaml
+  type: code
+  note: MEDS-DEV src/MEDS_DEV/datasets/SICdb/predicates.yaml
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/SICdb/predicates.yaml#L1-L18
+  type: code
+  note: 'MEDS-DEV SICdb predicates.yaml: stay predicates and their comments'
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/SICdb/predicates.yaml#L20-L165
+  type: code
+  note: 'MEDS-DEV SICdb predicates.yaml: lab predicates and their comments'
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/SICdb/predicates.yaml#L167-L186
+  type: code
+  note: 'MEDS-DEV SICdb predicates.yaml: map predicates'
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/SICdb/predicates.yaml#L188-L277
+  type: code
+  note: 'MEDS-DEV SICdb predicates.yaml: diagnosis-group predicates'
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/SICdb/README.md
+  type: docs
+  note: MEDS-DEV src/MEDS_DEV/datasets/SICdb/README.md
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/SICdb/dataset.yaml
+  type: code
+  note: MEDS-DEV src/MEDS_DEV/datasets/SICdb/dataset.yaml
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/SICdb/requirements.txt
+  type: code
+  note: MEDS-DEV src/MEDS_DEV/datasets/SICdb/requirements.txt (SICdb-MEDS==0.3.0)
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/icu_transfer/in_hospital/first_24h.yaml#L14
+  type: code
+  note: MEDS-DEV task icu_transfer/in_hospital/first_24h.yaml (audit comment)
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/icu_transfer/next_24h/first_24h.yaml#L11-L21
+  type: code
+  note: MEDS-DEV task icu_transfer/next_24h/first_24h.yaml (supported_datasets)
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/fixed_horizon/365d_after_first_24h_of_icu.yaml#L1-L36
+  type: code
+  note: MEDS-DEV task mortality/fixed_horizon/365d_after_first_24h_of_icu.yaml
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/disease_progression/ovarian_cancer_mortality_1095d.yaml
+  type: code
+  note: MEDS-DEV task disease_progression/ovarian_cancer_mortality_1095d.yaml
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/new_diagnosis/after_discharge_30d_blackout/cirrhosis_1825d.yaml
+  type: code
+  note: MEDS-DEV task new_diagnosis/after_discharge_30d_blackout/cirrhosis_1825d.yaml
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/readmission/hospital/30d.yaml
+  type: code
+  note: MEDS-DEV task readmission/hospital/30d.yaml
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/in_icu/first_24h.yaml
+  type: code
+  note: MEDS-DEV task mortality/in_icu/first_24h.yaml
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/post_discharge/32d.yaml
+  type: code
+  note: MEDS-DEV task mortality/post_discharge/32d.yaml
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks
+  type: code
+  note: MEDS-DEV src/MEDS_DEV/tasks (supported_datasets lists of all task files)
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/310', type: pr, note: 'MEDS-DEV#310: Add the
+    SICdb dataset (closed, superseded)'}
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/333', type: pr, note: 'MEDS-DEV#333: Fix SICdb
+    predicates to match SICdb-MEDS 0.0.8 output'}
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/363', type: pr, note: 'MEDS-DEV#363: Add the
+    SICdb dataset and its predicates'}
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/375
+  type: pr
+  note: >-
+    MEDS-DEV#375: Add 215 literature-cited tasks and diagnosis-group predicates; pin ACES 0.8.2
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/387', type: pr, note: 'MEDS-DEV#387: Datasets:
+    predicates, pins and build commands for the 2026-11 ETL releases'}
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/388', type: pr, note: 'MEDS-DEV#388: Tasks
+    (#375) + predicates (#387) with fixes from an end-to-end audit'}
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/404', type: pr, note: 'MEDS-DEV#404: Task
+    audit 2026-11 (rounds 1-2): definition fixes only, no variant files'}
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/430
+  type: pr
+  note: >-
+    MEDS-DEV#430: Describe every dataset from its official source, with a two-sentence ETL summary
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/449
+  type: issue
+  note: >-
+    MEDS-DEV#449: Label leakage: 17 near-perfect AUROC results on phenotyping, ICU-transfer and decompensation tasks
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481
+  type: pr
+  note: >-
+    MEDS-DEV#481: Remove ICU-only databases (PICdb, SICdb, eICU) from the ICU-transfer tasks (#449)
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/484', type: pr, note: 'MEDS-DEV#484: Fail
+    when a dataset was built by another ETL version than the pinned one'}
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/177', type: issue, note: 'MEDS-DEV#177:
+    Additional ICU Mortality related tasks should be added.'}
+- url: >-
+    https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/concept-dict.json
+  type: code
+  note: eth-mds/ricu inst/extdata/config/concept-dict.json (sic sources per concept)
+- url: >-
+    https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/data-sources.json#L9574-L9593
+  type: code
+  note: 'eth-mds/ricu inst/extdata/config/data-sources.json (sic source: url and id_cfg)'
+- url: >-
+    https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/R/data-load.R#L170-L179
+  type: code
+  note: eth-mds/ricu R/data-load.R load_difftime.sic_tbl (seconds to minutes)
+- url: >-
+    https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/R/callback-itm.R#L612-L623
+  type: code
+  note: eth-mds/ricu R/callback-itm.R sic_dur and sic_rate_kg callbacks
+- {url: 'https://github.com/eth-mds/ricu/issues/31', type: issue, note: 'eth-mds/ricu#31: New database available:
+    Salzburg Intensive Care database (SICdb)'}
+- {url: 'https://github.com/eth-mds/ricu/issues/32', type: issue, note: 'eth-mds/ricu#32: Inconsistent origin for
+    `patient`'}
+- {url: 'https://github.com/eth-mds/ricu/issues/74', type: issue, note: 'eth-mds/ricu#74: d_references table in
+    SICdb causing error while loading the concepts'}
+- url: https://github.com/eth-mds/ricu/issues/82
+  type: issue
+  note: >-
+    eth-mds/ricu#82: SICdb concept mappings: review hr source (DataID 708 vs 707) and improve resp coverage
+- url: https://github.com/mmcdermott/MEDS_extract/issues/312
+  type: issue
+  note: >-
+    MEDS_extract#312: MEDS_DEATH has a different definition in each ETL (lists SICdb_MEDS 0.0.8)
+- {url: 'https://github.com/rvandewater/YAIB-cohorts', type: code, note: Cloned; no SICdb content found}
+- {url: 'https://github.com/USM-CHU-FGuyon/BlendedICU', type: code, note: Cloned; no SICdb content found}

@@ -1,0 +1,655 @@
+# Controlled vocabulary of theme tags. Every tag used by a finding must be defined here (scripts/validate.py
+# checks this). `explanation` and `check` are the hand-written text of the theme page; the lists of affected,
+# not-affected and not-assessed datasets on that page are generated from the findings and dataset profiles.
+namespaces:
+  leakage:
+    title: Information leakage
+    description: >-
+      Ways in which information from after the prediction time, or the label itself, can reach a model's input:
+      through late-recorded codes, summary rows, static fields, splits or de-identification artefacts.
+  time:
+    title: Time representation
+    description: >-
+      How time is recorded and altered: date shifting, relative offsets, date-only fields, placeholder times,
+      measurement versus entry time, resolution and ordering.
+  missing:
+    title: Missing data
+    description: >-
+      What is structurally absent: modalities, tables, concepts, units, raw resolution, parts of the population,
+      links between records, follow-up, and what an ETL leaves out.
+  coding:
+    title: Coding systems, units and values
+    description: >-
+      Which vocabularies identify events, how they change within a dataset, and how values are encoded.
+  quality:
+    title: Data quality
+    description: >-
+      Documented errors and changes of source system or practice within the data period.
+  structure:
+    title: Structure
+    description: >-
+      How patients, admissions and stays are defined and linked.
+  etl:
+    title: ETL particulars
+    description: >-
+      Properties of the MEDS ETL rather than of the source data: bugs, design choices and differences between versions.
+  meds-dev:
+    title: MEDS-DEV status
+    description: >-
+      Properties of the dataset's MEDS-DEV entry: which tasks list it and how its predicates are defined.
+  identity:
+    title: Identity and versions
+    description: >-
+      What changed between versions of the dataset.
+
+tags:
+  # ------------------------------------------------------------------ leakage
+  - tag: leakage:late-timestamped-codes
+    title: Codes recorded after the fact
+    definition: Diagnosis, billing, DRG or procedure codes that are assigned after the care they describe but can be used as features.
+    explanation: |
+      Billing diagnoses, DRGs and many procedure codes are assigned by coders after discharge, from the whole
+      record of the stay. Source tables often give them no timestamp at all, only a link to the admission. An ETL
+      then has to choose a time: admission, discharge, midnight of some date, or none. Whatever it chooses, the
+      code summarises the entire stay, including its outcome (a code for cardiac arrest, a DRG with a mortality
+      weight, a "palliative care" code).
+
+      If the codes are stamped at admission, every in-stay task sees the future. If they are stamped at
+      discharge, in-stay tasks are safe only if the input window ends strictly before the discharge event, and
+      tasks whose prediction time *is* discharge (readmission, post-discharge diagnosis) use codes that in real
+      operation would arrive days later. Diagnoses entered by clinicians during care are a different thing from
+      billing codes, but several datasets mix both, or record the time a diagnosis was *entered* rather than
+      when it became known.
+    check: |
+      List the codes of diagnosis, procedure and DRG vocabularies in the MEDS build and look at where they sit
+      relative to the admission and discharge events of the same stay. If they share a timestamp with discharge,
+      check whether your task's input window includes that timestamp (`end_inclusive`). Read the ETL's event
+      configuration for the timestamp column used.
+  - tag: leakage:end-of-stay-timestamp
+    title: Events stamped at the end of the stay
+    definition: Events that the dataset or the ETL places at discharge, at midnight or at the end of the stay and that summarise the stay.
+    explanation: |
+      Some rows describe a whole stay but need one timestamp: severity scores computed over the first 24 hours,
+      totals, final diagnoses, discharge summaries, registry data. Datasets and ETLs place them at the discharge
+      time, at the end of the last day, or at an arbitrary offset. They are then simultaneous with, or just
+      before, the outcome events that tasks predict, and they carry information accumulated over the stay.
+
+      The problem is the same as for late-recorded codes but applies to any table. It interacts with window
+      boundaries: an input window that ends "at discharge, inclusive" contains them.
+    check: |
+      For each stay, count events that share their timestamp with the discharge or death event. Any code family
+      that appears only there is a summary row. Check the ETL configuration for tables whose time column is a
+      discharge or end time.
+  - tag: leakage:outcome-in-static
+    title: Outcome information in admission-time or static rows
+    definition: Death flags, discharge disposition, length of stay or similar outcome fields stored on the admission or patient row.
+    explanation: |
+      Source tables are normalised by entity, not by time. The admissions row holds the admission time *and* the
+      discharge time, the discharge disposition and an in-hospital death flag; the patient row may hold a date of
+      death or a final status. An ETL that emits the whole row at the admission timestamp, or as static (null
+      time) data, hands the outcome to any model at time zero.
+
+      Careful ETLs split such rows: admission attributes at the admission time, discharge attributes at the
+      discharge time. The split has to be checked per column. Columns that look harmless can still be outcome
+      proxies: discharge unit, total length of stay, number of ICU stays, "admission count" computed over the
+      whole record.
+    check: |
+      Inspect the static (null-timestamp) events and the events at the admission timestamp in the MEDS build:
+      none should encode death, disposition, length of stay or a count that depends on later events. Read the
+      ETL's event configuration for the admissions and patient tables column by column.
+  - tag: leakage:label-in-codes
+    title: Label derivable from a code
+    definition: A task label can be read directly from a code that is present at or before the prediction time.
+    explanation: |
+      ETLs often encode the discharge disposition in the code itself, for example a hospital-discharge code with a
+      "died" or "expired" suffix, or emit a death event at the same instant as the discharge. That is correct as
+      data, and useful for defining labels, but it means that any input window that reaches the discharge event
+      contains the label. The same applies to transfer codes that name the destination (an ICU transfer task
+      whose input includes the transfer event) and to laboratory tasks whose input window includes the result.
+
+      The risk is highest for tasks defined at or after discharge, and for sliding-window tasks whose windows
+      can end on the event.
+    check: |
+      For each task, list the predicates that define the label and search the input window for the same codes
+      and for codes that carry the same information under another name (disposition suffixes, death flags,
+      destination units).
+  - tag: leakage:death-source
+    title: Source and completeness of death information
+    definition: Where death information comes from, whether out-of-hospital deaths are recorded, and until when.
+    explanation: |
+      Datasets differ in what "death" means. Some record only in-hospital deaths, from the discharge status.
+      Some add deaths from a state or national registry, with follow-up censored at a fixed interval after the
+      last discharge or at an extraction date. Some give a date without a time, or an offset, or only a flag.
+      Two sources within one dataset can disagree (a time of death from the hospital system and a date of death
+      from a registry).
+
+      Consequences: post-discharge mortality tasks are undefined or biased where follow-up is missing; a
+      patient with no recorded death is not known to be alive; a date-only death placed at midnight can precede
+      the patient's last measurements; and death information linked from registries can be recorded for
+      patients long after their data ends, so that the *presence* of a death record depends on follow-up length.
+    check: |
+      Find how the ETL builds the death event (which column, which time) and whether a death without time is
+      placed at the start or the end of the day. Compare the number of death events with in-hospital death
+      dispositions. Do not define post-discharge mortality on a dataset whose documentation does not state an
+      out-of-hospital source.
+  - tag: leakage:future-info-static
+    title: Static fields computed with future information
+    definition: Demographic or static fields whose value depends on events later than the prediction time.
+    explanation: |
+      Static fields are assumed to be known from the start, but many are computed at extraction time over the
+      whole record: an age defined relative to an anchor year chosen from the patient's admissions, a year group
+      that reveals when the patient was treated, the "last known" weight, marital status or insurance, a patient
+      identifier ordering that follows time, or a count of admissions. Used as features, they tell the model
+      something about the future, most often about the calendar period (and therefore practice patterns) or
+      about survival up to a later event.
+    check: |
+      For every static code, ask from which rows and at which time its value was derived. Check the dataset
+      documentation for fields described as "most recent", "last" or computed by the de-identification.
+  - tag: leakage:split
+    title: Split leakage and patient overlap
+    definition: The same person on both sides of a split, through stay-level splits, several IDs per person, or overlap between datasets.
+    explanation: |
+      MEDS splits by `subject_id`. That protects against leakage only if one subject is one person. It is not,
+      when a dataset's unit of record is the stay and the ETL uses the stay as subject, when a person receives a
+      new identifier at each admission or each hospital, or when a dataset cannot link stays of the same person
+      at all. Then the same person can be in training and held-out data.
+
+      A second form is overlap between datasets: the same hospital and years released under two names, so that
+      "external validation" is partly internal.
+    check: |
+      Check what the ETL uses as `subject_id` and whether the source has a person-level identifier above it.
+      For external validation, check site and period overlap between the two datasets.
+  - tag: leakage:cohort-selection
+    title: Cohort selected on future information
+    definition: Membership of the released cohort depends on what happened to the patient later.
+    explanation: |
+      Some releases are defined by an outcome or by later events. A subset that removes every patient seen again
+      in a later period keeps those who died or never returned; a disease-specific extract includes only
+      patients who received the diagnosis by the end of the stay; a dataset of completed stays has no patient
+      still in hospital. Every subject then carries information about its future simply by being present.
+      Prevalences of death and readmission are distorted, and a model trained on the cohort is conditioned on a
+      fact that is unknown at prediction time.
+    check: |
+      Read how the cohort was selected and ask, for each criterion, whether it was knowable at the prediction
+      time of your task. Compare outcome prevalences with those of the parent population where one exists.
+  - tag: leakage:deid-artefact
+    title: De-identification artefacts
+    definition: Artefacts of de-identification that reveal order, calendar period or outcome.
+    explanation: |
+      De-identification changes values in ways that are not random with respect to the outcome or the period.
+      Ages above a threshold are replaced by a constant; dates are shifted so that some anchor event falls in a
+      fixed range; rare values are masked or binned; identifiers are assigned in a particular order. A model can
+      learn from these artefacts: a capped age marks the oldest patients exactly, a shifted year range can mark
+      the source system, an offset of zero marks the first stay.
+    check: |
+      Read the dataset's de-identification section. Look for constants, spikes and impossible values (ages of
+      300, years in the 2100s) in static and time fields.
+
+  # ------------------------------------------------------------------ time
+  - tag: time:date-shifted
+    title: Date shifting
+    definition: Dates are shifted per patient; real calendar time is lost and only intervals within a patient are preserved.
+    explanation: |
+      Most de-identified datasets shift every date of a patient by a patient-specific offset. Intervals within a
+      patient are preserved; the calendar date is not. Depending on the scheme, weekday, season and time of day
+      may or may not be preserved, and the shifted years can be far in the future.
+
+      Consequences: events of different patients cannot be ordered against each other; temporal validation
+      (train on earlier, test on later years) is impossible without an extra field; calendar features are
+      meaningless or, worse, encode the shifting scheme; and joins to external calendar data are impossible.
+    check: |
+      Read how the shift is drawn and what it preserves. If the dataset offers a coarse real period (a year
+      group), note that it is a static field derived from future information.
+  - tag: time:relative-time
+    title: Relative time only
+    definition: Times are offsets from an admission rather than timestamps; the ETL must invent absolute dates.
+    explanation: |
+      Some datasets publish no dates at all, only offsets (minutes, milliseconds or days) from the admission to
+      the unit or hospital. MEDS needs absolute timestamps, so the ETL constructs them from a pseudo-date,
+      sometimes using a real coarse field (a discharge year, an admission time of day).
+
+      The constructed timeline is correct within a stay. Across stays of the same patient it is only as good as
+      the ordering information the source provides: stays may be placed in the wrong order or overlap, and gaps
+      between stays are usually invented. Anything that depends on the time between stays (readmission within N
+      days, history windows) inherits this.
+    check: |
+      Read how the ETL anchors each stay and how it orders several stays of one patient. Do not use tasks that
+      depend on between-stay intervals unless the source provides them.
+  - tag: time:date-only
+    title: Date-only events
+    definition: Events recorded with a date but no time of day, and how the ETL places them within the day.
+    explanation: |
+      Diagnoses, procedures, outpatient measurements, deaths from registries and many OMOP tables carry a date
+      only. An ETL has to place them within the day: at 00:00:00 (before everything else that day), at 23:59:59
+      (after everything), or at the time of another event. Placing them at midnight makes information from the
+      whole day available at its start; placing them at the end hides them from tasks that predict during the
+      day and can put a death after later events.
+    check: |
+      Find the tables with date-only columns in the source documentation and read how the ETL converts them.
+      In the MEDS build, a spike of events at exactly 00:00:00 or 23:59:59 marks them.
+  - tag: time:placeholder-timestamps
+    title: Placeholder times (midnight, offset zero)
+    definition: Timestamps at 00:00:00, or offsets of zero, that stand for "time unknown" inside time columns.
+    explanation: |
+      A timestamp column does not guarantee a real time. Source systems and exports store date-only facts in
+      timestamp fields with the time set to 00:00:00, mixed with rows that have real times. The rows cannot be
+      told apart with certainty: a measurement can truly be taken at midnight.
+
+      The same happens in offset-based datasets, where a missing time is stored as offset 0 and the event
+      lands exactly on the admission.
+
+      Events at false midnights precede the rest of the day's events, which makes same-day information leak
+      backwards by up to 24 hours and distorts time-of-day features.
+    check: |
+      Compare the share of events at exactly 00:00:00 with the share expected by chance (about 1 in 1440 at
+      minute resolution), per table. Check whether the ETL has an option to move such rows to the end of the day.
+  - tag: time:age-capped
+    title: Age capping and age representation
+    definition: Ages that are top-coded, shifted, binned or otherwise altered, and how birth is represented.
+    explanation: |
+      Privacy rules require hiding high ages. Datasets replace them by a constant, by a string, by a shifted
+      birth date that yields ages of 300, or publish age in bins only. ETLs then build a birth event from what
+      is available: a year of birth, an age at admission, or the midpoint of a bin.
+
+      Age is among the strongest predictors in most tasks, so the representation matters: capped ages form a
+      point mass, binned ages lose resolution, and a birth date derived from an age at one admission can be
+      inconsistent with another admission.
+    check: |
+      Read how the ETL derives the birth event and what it does with capped values. Check the age distribution
+      for a spike at the cap.
+  - tag: time:charttime-vs-storetime
+    title: Measurement time versus recording time
+    definition: The difference between when something happened and when it was entered, validated or resulted.
+    explanation: |
+      Most systems keep several times per record: the time a sample was drawn and the time its result was
+      available; the time a value was measured and the time a nurse validated or stored it; the time an order was
+      written, started and stopped. Datasets usually expose the clinical time (when it happened) as the main
+      column.
+
+      A model that uses a laboratory value at its draw time sees a result that was not yet known, by minutes to
+      days (cultures, pathology). Values entered retrospectively are stamped in the past. For tasks with short
+      horizons this is real leakage; for most others it is a small bias. ETLs differ in which column they use.
+    check: |
+      For laboratory, microbiology and charted data, find which time column the ETL uses and whether the source
+      offers a result or store time. If only the draw time exists, treat short-horizon tasks with caution.
+  - tag: time:ties-ordering
+    title: Simultaneous events and ordering
+    definition: Events that share a timestamp, so that their order is undefined or set by the ETL.
+    explanation: |
+      MEDS orders events by time only. When several events share a timestamp, their order is arbitrary unless
+      the ETL defines one. This matters when one of them is a trigger or an outcome: an admission and the first
+      measurements, a discharge and a death, a diagnosis stamped at discharge. Task windows with inclusive or
+      exclusive ends then decide silently what is input and what is label, and sequence models see a different
+      order from run to run.
+    check: |
+      Look at what shares a timestamp with admission, discharge and death events. Check the task windows'
+      `start_inclusive` and `end_inclusive` settings against that.
+  - tag: time:timezone
+    title: Time zones and daylight saving
+    definition: Time zone, daylight-saving or clock problems in recorded times.
+    explanation: |
+      Recorded times are local wall-clock times unless stated otherwise. Daylight-saving changes create one
+      repeated and one missing hour per year; multi-site datasets span time zones; some exports convert to UTC
+      and some do not; device clocks drift from the hospital information system. After date shifting, the true
+      offset can no longer be reconstructed.
+    check: |
+      Read the documentation for the time zone of each table. Be suspicious of intervals of exactly one hour
+      between events that should be simultaneous.
+  - tag: time:resolution
+    title: Coarse or irregular time resolution
+    definition: Timestamped data whose real resolution is coarser than its format suggests.
+    explanation: |
+      A timestamp with seconds does not mean second resolution. Values may be recorded per hour, per shift or
+      per day, rounded to a grid, or jittered by the de-identification. Resolution can also change within a
+      dataset: high-frequency monitor data for some years or units, hourly nurse-validated data for others.
+    check: |
+      Look at the distribution of the minutes and seconds of timestamps per table, and at the interval between
+      successive measurements of the same code.
+
+  # ------------------------------------------------------------------ missing
+  - tag: missing:modality
+    title: Missing modality
+    definition: A whole kind of data is absent from the dataset or from its MEDS build (notes, waveforms, imaging, microbiology).
+    explanation: |
+      Datasets are extracts of some systems of a hospital, not of the whole record. Free-text notes are often
+      withheld for privacy; waveforms and images are released separately or not at all; microbiology, pathology
+      and outpatient data may be absent. A MEDS build covers at most the structured part.
+
+      Across datasets, this limits which tasks can be defined at all and makes "the same model" see different
+      inputs. A task that relies on, say, culture results cannot be compared between a dataset that has them and
+      one that does not.
+    check: |
+      Compare the list of tables on the dataset's landing page with the tables the ETL maps.
+  - tag: missing:table
+    title: Table not released or not mapped
+    definition: A specific table that exists in the source or in the documentation but is not released, or not mapped by the ETL.
+    explanation: |
+      Narrower than a missing modality: a specific table is documented but withheld, released only in an earlier
+      version, or left out by the ETL. Typical examples are provider and caregiver tables, derived score tables,
+      order tables and tables that duplicate others.
+    check: |
+      Diff the table list of the dataset version against the ETL's event configuration.
+  - tag: missing:concept-absent
+    title: Clinical concept absent or not identifiable
+    definition: A clinical concept that is structurally missing, or present but not identifiable, in a dataset.
+    explanation: |
+      Harmonisation efforts map each dataset to a common list of concepts (heart rate, mean arterial pressure,
+      Glasgow Coma Scale, urine output, vasopressor rates, ventilation). For every dataset some concepts have no
+      source item: the variable was not recorded in that system, was recorded only as free text, or exists only
+      as a component (systolic and diastolic but no mean pressure; GCS total but no components).
+
+      A cross-dataset task or feature set that needs the concept is then silently empty for that dataset, or is
+      filled by a proxy with a different meaning.
+    check: |
+      Use a concept dictionary of a harmonisation project as a checklist and look up, per dataset, which
+      concepts have no item. In a MEDS build, check that the codes behind each task predicate occur at all.
+  - tag: missing:units
+    title: Units missing
+    definition: Units of measurement that are absent, NULL or not carried into the MEDS build.
+    explanation: |
+      Many source tables have a unit column that is empty for a large share of rows, or have no unit column, the
+      unit being implied by the item. MEDS has no mandatory unit field; ETLs put the unit in the code, in an
+      extra column, in code metadata, or drop it. Without units, numeric values of the same code cannot be
+      compared across datasets, and thresholds in task predicates (a creatinine above 1.2) are meaningless.
+    check: |
+      Check where the ETL puts the unit. Count numeric events whose unit is null. For predicates with value
+      thresholds, confirm the unit of the codes they select.
+  - tag: missing:mixed-units
+    title: Mixed units for one item
+    definition: Several units for the same item, or unit conventions that differ between datasets or change over time.
+    explanation: |
+      One item can be recorded in several units: different laboratories, a change of analyser, manual entry, or
+      national conventions (mmol/L versus mg/dL, kPa versus mmHg, °C versus °F). If the unit is not part of the
+      code, values of different units share one distribution. Across datasets, the same concept in different
+      unit systems makes shared thresholds wrong by a constant factor.
+    check: |
+      For each numeric code, look at the units present and at the value distribution for more than one mode.
+      Convert before applying shared thresholds.
+  - tag: missing:sampling-aggregation
+    title: Aggregated or downsampled values
+    definition: Values that are medians, averages, validated subsets or downsampled versions of what was measured.
+    explanation: |
+      High-frequency monitor data are rarely released raw. Datasets publish medians per interval, values that a
+      nurse validated once an hour, hourly aggregates, or a fixed grid. The released value is then a summary
+      with less variance and fewer extremes than the signal, and the sampling rate itself depends on unit, year
+      and acuity. ETLs may add a further choice between a raw and an aggregated table.
+
+      Tasks defined on extremes (hypotension below a threshold) are sensitive to this: an event visible in
+      minute data can vanish in hourly medians.
+    check: |
+      Read how each vital-sign table was produced. Compare the measurement frequency per code across datasets
+      before comparing event rates.
+  - tag: missing:censored-values
+    title: Censored, binned or clipped values
+    definition: Values that are top- or bottom-coded, given with comparators, binned or clipped.
+    explanation: |
+      Laboratory results outside the reportable range come as text ("<0.1", ">500"); de-identification bins or
+      clips rare extremes; some datasets publish age, weight and height only in categories. Parsing such values
+      as numbers drops the comparator rows or turns them into nulls, which removes exactly the extreme values.
+    check: |
+      Look for non-numeric values in numeric fields and at how the ETL parses them. Check for point masses at
+      round limits.
+  - tag: missing:informative
+    title: Informative missingness
+    definition: Whether something was recorded depends on the patient's state, the unit or the outcome.
+    explanation: |
+      In routine data, a measurement exists because someone decided to take it. Sicker patients are measured
+      more often; some items are charted only in some units, hospitals or years; some tables are filled only for
+      patients who survived to a certain point or only when a score was calculated. The presence of an event is
+      then a feature, and its absence is not a normal value.
+
+      Models exploit this, which is not wrong in itself, but it does not transfer between datasets with
+      different recording practices, and it can amount to leakage when recording is triggered by the outcome.
+    check: |
+      Compare the presence of each code family by unit, site, year and outcome.
+  - tag: missing:partial-cohort
+    title: Partial cohort
+    definition: The dataset covers a selected part of the population or of each patient's care.
+    explanation: |
+      No dataset holds everyone. Selection is by setting (ICU only, emergency department only, surgical cases),
+      by disease, by a sampling rule, by a consent or privacy filter, or by a subset definition made for a
+      benchmark. Within the selected patients, coverage can also be partial: only the ICU part of a hospital
+      stay, only the index admission.
+
+      Tasks defined over the whole hospital course (in-hospital mortality, readmission) mean something different
+      when only part of the stay or only some admissions are visible, and prevalence differs for reasons that
+      have nothing to do with the patients.
+    check: |
+      Read the inclusion criteria and sampling description in the paper and on the landing page. Check whether
+      events before and after the selected episode are present.
+  - tag: missing:linkage
+    title: Missing or unreliable links
+    definition: Links between tables, stays or patients that are absent or unreliable.
+    explanation: |
+      Tables link through identifiers that are not always filled: laboratory results without an admission
+      identifier, ICU stays that cannot be matched to hospital admissions, emergency visits not linked to the
+      following admission, patients whose separate admissions cannot be linked. ETLs then attach events by time
+      alone or leave them outside any stay.
+    check: |
+      Count events without a stay identifier and events outside any admission interval.
+  - tag: missing:death-followup
+    title: No or limited follow-up after discharge
+    definition: Post-discharge outcomes (death, readmission elsewhere) are unavailable or limited.
+    explanation: |
+      A hospital extract ends at discharge. Deaths after discharge are known only if the dataset was linked to
+      a registry; readmissions are known only if they happened at the same institution and within the extract
+      period. For patients admitted near the end of the period, follow-up is shorter than for others.
+
+      Tasks with post-discharge horizons (30-day mortality, 30-day readmission) are therefore undefined, or
+      biased towards "no event", on datasets without follow-up, and right-censored near the end of the period.
+    check: |
+      Find the dataset's statement on out-of-hospital deaths and on the extraction end date. Exclude index
+      events whose horizon passes the end of each patient's observable period.
+  - tag: missing:etl-dropped
+    title: Dropped or unmapped by the ETL
+    definition: Data that is present in the source but dropped, filtered or left unmapped by the MEDS ETL.
+    explanation: |
+      An ETL is a selection. Columns without a place in the MEDS schema, tables judged redundant, rows with null
+      timestamps or null subject identifiers, free text and waveforms are left out. Some drops are documented,
+      many are implicit in the event configuration. The MEDS build is then smaller than the dataset in ways that
+      differ between ETLs and between versions of the same ETL.
+    check: |
+      Diff the source table and column lists against the ETL's event configuration; read the ETL's changelog.
+      Compare the summary statistics of two ETL versions before treating their outputs as the same dataset.
+
+  # ------------------------------------------------------------------ coding
+  - tag: coding:local-ids
+    title: Local item identifiers
+    definition: Events identified by local item IDs or names without a standard vocabulary.
+    explanation: |
+      ICU systems identify charted items, laboratory tests and drugs by local identifiers or by display names.
+      Datasets release these as they are, sometimes with a dictionary table. ETLs build codes from them, often
+      by concatenating table name, item name and unit. The resulting codes are specific to the dataset and the
+      ETL version: the same concept has a different code in every dataset, several items can stand for one
+      concept, and renaming in the dictionary changes the code.
+
+      Cross-dataset models and shared task predicates need a mapping, which is separate work and is where most
+      harmonisation errors arise.
+    check: |
+      Look at the code strings in the MEDS build and at `metadata/codes.parquet` for parent codes. Check how
+      the MEDS-DEV predicates of the dataset select items.
+  - tag: coding:icd-version-mix
+    title: ICD versions and national variants
+    definition: Diagnosis and procedure codes in more than one ICD version or in a national variant.
+    explanation: |
+      US data switch from ICD-9-CM to ICD-10-CM/PCS in October 2015, so a dataset spanning that date has both;
+      other countries use their own modifications (ICD-10-GM, KCD, ICD-10-CN) or local procedure classifications.
+      Codes may be stored with or without the dot, with version in a separate column.
+
+      A predicate written for one version misses the other; code-frequency features shift at the switch date,
+      which also acts as a marker of the calendar period in date-shifted data.
+    check: |
+      List the diagnosis vocabularies and their share per period. Check that task predicates cover every
+      version present.
+  - tag: coding:standard-vocab
+    title: Standard vocabularies
+    definition: Whether LOINC, SNOMED CT, RxNorm, ATC or OMOP concepts are available, and how completely.
+    explanation: |
+      Some datasets ship mappings to standard vocabularies for part of their items, some ship none, and OMOP
+      datasets store both a source and a standard concept. Mappings are usually partial and of uneven quality,
+      and ETLs differ in whether they expose the standard code as the event code, as a parent code in metadata,
+      or not at all. For OMOP sources the choice between source and standard concepts changes every code.
+    check: |
+      Check which vocabulary the event codes use and what share of events has a mapping in the code metadata.
+  - tag: coding:free-text
+    title: Free text and non-English content used as codes
+    definition: Free-text or semi-structured fields used as codes, and content in languages other than English.
+    explanation: |
+      Where no dictionary exists, ETLs use text fields as codes: drug names as typed, diagnosis strings,
+      free-text order descriptions. The code space becomes large and noisy, with spelling variants and embedded
+      doses. In datasets from non-English-speaking countries the item names and categorical values are in the
+      local language, sometimes with a translated dictionary of varying completeness.
+    check: |
+      Look at the number of distinct codes per table and at the longest and rarest code strings.
+  - tag: coding:value-conventions
+    title: Value conventions
+    definition: Value encodings that need care, such as categorical values as numbers, numbers as text, rates versus amounts.
+    explanation: |
+      The same column can hold different kinds of values: numeric results, categorical results coded as
+      integers, text such as "negative", scores, and durations. Drug data mix rates, amounts and totals, with
+      start and end times, and with weight-normalised and absolute doses. ETLs decide what becomes
+      `numeric_value`, what becomes text and what goes into the code.
+    check: |
+      For the codes you rely on, check the type and range of `numeric_value` and whether start and end of
+      infusions are separate events.
+
+  # ------------------------------------------------------------------ quality
+  - tag: quality:known-errors
+    title: Known data errors
+    definition: Documented data errors such as implausible values, duplicates, inconsistent records.
+    explanation: |
+      Every dataset has documented errors: implausible values from manual entry, duplicated rows, events
+      outside the stay, deaths before admission, inconsistent identifiers, mislabeled units. Maintainers fix
+      some between versions and document others as known. ETLs generally pass values through unchanged.
+    check: |
+      Read the dataset's changelog and issue tracker. Apply plausibility ranges before computing statistics or
+      thresholds.
+  - tag: quality:source-system-change
+    title: Change of source system or practice
+    definition: A change of EHR or ICU system, or of recording practice, within the data period.
+    explanation: |
+      Over a decade a hospital changes its systems. Item identifiers, units, charting frequency and the set of
+      recorded variables change with them. In date-shifted data the change cannot be located on a calendar, but
+      it is visible through the item vocabulary, and it splits the dataset into parts that behave like different
+      datasets.
+    check: |
+      Check the documentation for the systems in use per period, and whether the dataset or the ETL offers a
+      field that separates the periods.
+
+  - tag: quality:events-outside-stay
+    title: Events outside the stay or after death
+    definition: Events recorded before admission, after discharge or after death.
+    explanation: |
+      Records do not respect the boundaries that tasks assume. Laboratory results arrive after discharge,
+      orders are closed administratively days after a death, charting continues after the recorded time of
+      death, and pre-admission values are attached to the stay. Synthetic data can violate the boundaries
+      wholesale. A task that ends its windows at discharge or death, or that requires "no events after death",
+      then drops or mislabels these subjects, and a model can learn from post-outcome events that sit inside a
+      window.
+    check: |
+      Count events after each subject's death event and after each discharge event, per code family.
+  - tag: quality:documentation-drift
+    title: Documentation disagrees with data or code
+    definition: Official documentation, papers and code disagree with each other or with the released data.
+    explanation: |
+      Documentation is written for one version and outlives it. Table descriptions keep columns that were
+      removed, papers give periods or counts that a later release changed, ETL documentation describes the
+      behaviour of an earlier release, and two official sources contradict each other. A reader who relies on
+      one source inherits its errors; findings on this site record such disagreements with the sources on both
+      sides.
+    check: |
+      When a property matters for your task, confirm it in a second source (the code, the changelog, an issue)
+      and note the version each source describes.
+
+  # ------------------------------------------------------------------ structure
+  - tag: structure:stay-definition
+    title: Definition of patients, admissions and stays
+    definition: How patients, hospital admissions and ICU stays are defined, and how transfers and readmissions are represented.
+    explanation: |
+      "Admission", "stay" and "patient" mean different things in different datasets: an ICU stay can be a
+      contiguous episode or a single bed location; a hospital admission can be missing altogether in an ICU-only
+      dataset; a readmission can be a new stay, a new patient, or invisible. Task triggers such as "ICU
+      admission" and outcomes such as "ICU discharge" or "readmission" depend on these definitions, so the same
+      task name can describe different events.
+    check: |
+      Read how the ETL defines admission, discharge and transfer events, and what the MEDS-DEV predicates of the
+      dataset select for them.
+
+  # ------------------------------------------------------------------ etl
+  - tag: etl:known-bug
+    title: Known ETL bug
+    definition: An open or recently fixed bug in the MEDS ETL that changes its output.
+    explanation: |
+      ETLs are software under development. Bugs that drop rows, misplace timestamps or mislabel codes are found
+      and fixed over time, so a MEDS build is only as good as the ETL version that made it. Benchmark entries
+      may pin an older version than the latest release.
+    check: |
+      Record the ETL version of every MEDS build (`metadata/dataset.json`) and read the ETL's issues and
+      releases since that version.
+  - tag: etl:design-choice
+    title: ETL design choice
+    definition: A decision of the ETL that changes what the data mean.
+    explanation: |
+      Converting to MEDS requires decisions that the source does not dictate: which timestamp to use, where to
+      put static and summary rows, how to build codes, whether to keep units in the code, how to split start and
+      end of intervals, which of several overlapping tables to keep. Two ETLs for the same dataset can therefore
+      produce different data, and the same decision made differently for two datasets breaks comparability.
+    check: |
+      Read the ETL's event configuration and README section on design choices before using a MEDS build.
+  - tag: etl:version-drift
+    title: Differences between ETL versions
+    definition: Differences between versions of an ETL, or between the version a benchmark pins and the latest release.
+    explanation: |
+      Code strings, event placement and table coverage change between ETL releases. Models, task predicates and
+      summary statistics made for one version do not necessarily apply to another. MEDS-DEV pins an ETL version
+      per dataset; results obtained with a newer release are not the benchmark's dataset.
+    check: |
+      Compare the version in `metadata/dataset.json` with the version pinned in the benchmark and read the
+      release notes in between.
+
+  # ------------------------------------------------------------------ meds-dev
+  - tag: meds-dev:task-support
+    title: MEDS-DEV task support
+    definition: Which MEDS-DEV tasks list the dataset, which do not, and why.
+    explanation: |
+      MEDS-DEV records per task the datasets for which it can be extracted. A task is listed for a dataset when
+      its predicates can be defined and enough positive and negative labels result. Whether a task is listed
+      says nothing about whether it means the same thing as on another dataset: a "hospital discharge" in an
+      ICU-only dataset, or a death event without out-of-hospital follow-up, changes the label.
+    check: |
+      See the [task pages](../../tasks/index.md), then read the findings of the dataset for the predicates
+      the task uses.
+  - tag: meds-dev:predicates
+    title: MEDS-DEV predicates
+    definition: Predicate definitions that are approximate, dataset-specific or risky.
+    explanation: |
+      Each dataset supplies a `predicates.yaml` that maps abstract predicates (ICU admission, death, a
+      laboratory test) to its codes, often by regular expression. Approximations enter here: a proxy code where
+      the concept is missing, a regular expression that matches more or less than intended, a threshold in a
+      unit the dataset does not use, a discharge predicate that also matches death.
+    check: |
+      Read the dataset's `predicates.yaml` next to the code list of the MEDS build and count the matches of
+      every predicate.
+
+  # ------------------------------------------------------------------ identity
+  - tag: identity:access
+    title: Access procedure and obstacles
+    definition: How the dataset is obtained, and what stands in the way of obtaining or sharing it.
+    explanation: |
+      Access terms decide who can reproduce a result. Datasets differ in whether a project description is
+      reviewed per request, how long approval takes, whether a public demo exists, whether derived data may be
+      shared, and whether the host or the terms changed between versions. A benchmark entry for a dataset that
+      few can obtain, or that has no demo, is tested less and its problems surface later.
+    check: |
+      Read the current terms on the landing page; check whether a demo exists and whether it matches the full
+      release in schema and version.
+  - tag: identity:version-change
+    title: Changes between dataset versions
+    definition: Notable changes between versions of the dataset.
+    explanation: |
+      Datasets are revised: patients are added or removed, tables are renamed, identifiers are regenerated,
+      errors are fixed, follow-up is extended. Results obtained on one version are not directly comparable with
+      another, and patient identifiers are not always stable across versions. Citing the exact version, and
+      knowing which version an ETL targets, is part of describing an experiment.
+    check: |
+      Read the release notes between the version you use and the version the ETL was written for.

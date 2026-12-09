@@ -1,0 +1,1080 @@
+# Dataset profile. Schema: schema/dataset.schema.json. See AGENTS.md.
+id: AUMCdb
+name: >-
+  AmsterdamUMCdb (Amsterdam University Medical Centers Database), legacy release 1.0.2, 'version Rembrandt'
+summary: >-
+  AmsterdamUMCdb is a de-identified single-centre database of 23,106 adult ICU and medium-care admissions (20,109
+  patients, 2003-2016) from Amsterdam UMC, distributed by DANS after an approved access request. All times are millisecond
+  offsets from the patient's first ICU admission; calendar time exists only as two year groups, and age, weight
+  and height only as bands, so the MEDS ETL constructs timestamps (first admission at 1 January 2003 or 2010) and
+  an imputed birth date. Only the ICU stay is recorded: no hospital stay, no ICD codes, comorbidities, microbiology
+  results, notes or waveforms; items are local ids with Dutch names. Death dates come from other hospital systems
+  (partly date-only, incomplete after discharge) and do not line up with the ICU discharge, whose code spells out
+  in-unit death ('Overleden'). Device data are hourly validated values for earlier patients and 1-minute values
+  for later ones. MEDS-DEV lists 35 tasks for AUMCdb, with hospital predicates aliased to ICU events and listings
+  not re-verified in the late-2026 audits.
+proposed_tags: []
+identity:
+  host: DANS Data Station Life Sciences
+  landing_page: https://lifesciences.datastations.nl/dataset.xhtml?persistentId=doi:10.17026/dans-22u-f8vd
+  access: >-
+    Restricted files; personal approval through the AmsterdamUMCdb access portal (institutional email, CITI Data
+    or Specimens Only Research completion report, practising intensivist as reference, End User License accepted
+    by applicant and reference), then file request at DANS
+  licence: >-
+    DANS Licence (as named on the DANS record) plus the AmsterdamUMCdb End User License (lawful, non-commercial
+    scientific research)
+  latest_version: >-
+    1.0.2 (publicly downloadable; titled 'version Rembrandt' at DANS, DANS record version 3.4). An OMOP release
+    1.5.0 exists for collaborators only.
+  latest_version_date: '2020-02-29'
+  version_verified_from: >-
+    https://lifesciences.datastations.nl/api/datasets/:persistentId/versions?persistentId=doi:10.17026/dans-22u-f8vd
+  doi: 10.17026/dans-22u-f8vd
+  population: >-
+    Adult patients admitted to the intensive care unit or medium care (high-dependency) unit of a mixed medical-surgical
+    department.
+  sites: >-
+    One academic centre, Amsterdam UMC, the Netherlands (project page: location AMC; up to 32 ICU beds and 12 high-dependency
+    beds).
+  years: 2003-2016
+  sizes: >-
+    23,106 admissions of 20,109 patients; almost 1.0 billion clinical observations; nearly 5.0 million medication
+    records (numericitems 977,625,612 rows per ricu)
+  sizes_source: https://pmc.ncbi.nlm.nih.gov/articles/PMC8132908/
+version_history:
+- version: Van Gogh (announced, not released)
+  date: null
+  changes: >-
+    Forthcoming two-site release (AMC and VUmc), 2002-2023, OMOP CDM, provisionally about 65,000 patients and 74,000
+    admissions; a 'Van Gogh 2026.01' build was used at the ESICM datathon in January 2026.
+  source: https://amsterdammedicaldatascience.nl/
+- version: DANS record 3.4 (data unchanged, 1.0.2)
+  date: '2026-11-30'
+  changes: >-
+    Dataset renamed 'AmsterdamUMCdb - version Rembrandt' with improved metadata; data files unchanged (dated 2023-12-12
+    after the migration to the Data Station).
+  source: >-
+    https://lifesciences.datastations.nl/api/datasets/:persistentId/versions?persistentId=doi:10.17026/dans-22u-f8vd
+- version: 1.5.0 (Rembrandt OMOP)
+  date: '2024-05-10'
+  changes: >-
+    Same admissions converted to OMOP CDM 5.4 with AMSTEL; vocabulary mapping coverage above 95%; minor quasi-identifiers
+    removed. Available only to collaborators and datathon participants, not at DANS.
+  source: >-
+    https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/CHANGELOG.md
+- version: 1.0.2
+  date: '2020-02-29'
+  changes: >-
+    Additional quasi-identifiers removed; IC patients wrongly labelled MC in admissions.location fixed; temperature
+    values corrected (Fahrenheit-to-Celsius conversion error).
+  source: https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/changelog
+- version: 1.0.1
+  date: '2020-01-19'
+  changes: >-
+    Outlier suppression against re-identification; 'length' columns renamed heightgroup and heightsource; CSV export
+    format changed.
+  source: https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/changelog
+- {version: '1.0', date: '2019-11-19', changes: First public release., source: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/changelog'}
+structure_time: >-
+  Seven tables: admissions (one row per ICU/MCU admission, keyed by admissionid, with patientid and admissioncount)
+  and six item tables keyed by admissionid. De-identification was risk-based (k-anonymity and l-diversity over quasi-identifiers):
+  265 admissions of 60 patients were deleted, weight, height and/or diagnosis fields suppressed for 415 patients,
+  free text and imaging removed. There is **no date shifting because there are no dates**: every time is a millisecond
+  offset from the patient's first ICU admission (admittedat = 0), also for later admissions; the admission year
+  is released only as `2003-2009` or `2010-2016`. Age (`18-39` ... `80+`), weight and height are bands. Observations
+  carry measuredat, registeredat and updatedat; lab results before the first admission have negative offsets. dateofdeath
+  comes from other hospital systems and is partly date-only. Device data are stored at up to one value per minute,
+  but for earlier patients only hourly nurse-validated values were archived.
+coding_systems: >-
+  Local integer itemids with Dutch item names, Dutch categorical values and Dutch category names; no ICD, DRG, CPT
+  or RxNorm. AmsterdamUMC publishes an item dictionary (4,985 items; 472 with an English name; 387 mapped: 169 LOINC,
+  210 ATC, 8 SNOMED CT) and, for the OMOP release, a concept dictionary. Units are in a text column per row (European
+  conventions: mmol/l, µmol/l, 10^9/l, mmHg; some kPa), with placeholders 'Geen'/'None' for 436 numeric items and
+  a few mislabelled units; a `tag` column carries the minus sign or '<' comparator of some lab values. Drug records
+  carry per-row dose, dose-time, rate and administered units. Files are Windows-1252 encoded.
+etl:
+  repo: https://github.com/prockenschaub/AUMCdb_MEDS
+  version_read: 0.4.0
+  commit_read: 515520c2d7ab667c96e4ad05f0d118473a7d9bff
+  release_date: '2026-11-27'
+  builds_on: >-
+    MEDS-Extract >= 0.9.2, < 0.10 (single MESSY config, no Python); suMEDS >= 0.6.11 post-stages; output MEDS 0.4.1
+  tables_mapped: [admissions, numericitems, listitems, freetextitems, procedureorderitems, processitems, drugitems]
+  tables_not_mapped: []
+  notes: >-
+    Commit read is the default-branch head, one commit after tag 0.4.0 (98fa3bc); that commit only regenerates the
+    summary statistics. subject_id = patientid; admissionid is written as icustay_id. Timestamps = 1 January of
+    the admission's year group (2003 or 2010) + offset. MEDS_BIRTH is imputed from the age band (80+ becomes 79.5
+    years); MEDS_DEATH at dateofdeath; GENDER static; all three from the first admission only. ICU_ADMISSION//{location}//{urgency}//{origin}//{specialty}
+    at admittedat; ICU_DISCHARGE//{destination} at dischargedat (destination 'Overleden' = died in unit); weight
+    and height bands as codes without values. numericitems become MEASURE//{item}//{unit} with numeric_value at
+    measuredat; listitems MEASURE//{item}//{islabresult}//{value}; freetextitems MEASURE//{item}//{islabresult}
+    with text_value; procedureorderitems PROCEDURE//{category}//{item} at registeredat; processitems PROCESS//START|END//{item};
+    drugitems DRUG//START (with action), DRUG//RATE, DRUG//DOSE at start and DRUG//END at stop. Codes use Dutch
+    item names, not itemids; missing components become UNK; rows with measuredat = -1899 are dropped. Not mapped:
+    numericitems.tag (sign and comparator), registeredat/updatedat and the validation flag (registeredby), fluidin/fluidout,
+    administered dose, dose time unit and per-kg flag, solution columns, lengthofstay. 0.4.0 differs from 0.3.0
+    (pinned by MEDS-DEV) in 436 MEASURE code strings for placeholder units. Releases before 0.1.0 mis-decoded the
+    Windows-1252 files; statistics before 0.3.0 came from a partial copy of numericitems.
+  other_routes:
+  - name: AMSTEL (OMOP CDM 5.4 conversion by AmsterdamUMC)
+    url: https://github.com/AmsterdamUMC/AMSTEL
+    note: >-
+      Official ETL behind release 1.5.0; an OMOP-to-MEDS route would need the collaborator-only OMOP data. Repository
+      not read in this session beyond references to it.
+  - name: ricu / YAIB-cohorts
+    url: https://github.com/eth-mds/ricu
+    note: >-
+      Not MEDS: R harmonisation of AUMCdb 1.0.2 into concept time series, used by YAIB; has an open bug for later
+      admissions.
+meds_dev:
+  entry: AUMCdb
+  commit_read: ec074667122d11295a34cf8743fd713b45f00a81
+  etl_version_pinned: AUMCdb-MEDS==0.3.0
+  tasks_listed: [abnormal_lab/blood_chemistry/hyponatremia/until_discharge_after_24h, abnormal_lab/cbc/anemia/until_discharge_after_24h,
+    abnormal_lab/cbc/leukocytosis/until_discharge_after_24h, abnormal_lab/cbc/thrombocytopenia/until_discharge_after_24h,
+    length_of_stay/hospital/discharge_within_7d_after_48h, length_of_stay/hospital/shorter_than_48h_after_24h, length_of_stay/hospital/shorter_than_7d_after_24h,
+    length_of_stay/icu/discharge_in_2h_to_24h_hourly, length_of_stay/icu/shorter_than_3d_after_24h, mortality/decompensation/icu_hourly_24h,
+    mortality/fixed_horizon/1d_after_first_24h_of_icu, mortality/fixed_horizon/28d_after_first_24h_of_icu, mortality/fixed_horizon/2d_after_first_24h_of_icu,
+    mortality/fixed_horizon/365d_after_first_24h_of_icu, mortality/fixed_horizon/3d_after_first_24h_of_icu, mortality/fixed_horizon/7d_after_first_24h_of_icu,
+    mortality/fixed_horizon/90d_after_first_24h_of_icu, mortality/in_hospital/first_12h_of_icu, mortality/in_hospital/first_24h,
+    mortality/in_hospital/first_24h_of_icu, mortality/in_hospital/first_48h, mortality/in_hospital/first_48h_of_icu,
+    mortality/in_hospital/first_72h_of_icu, mortality/in_icu/first_24h, mortality/in_icu/first_24h_gap_2h, mortality/in_icu/first_24h_gap_4h,
+    mortality/in_icu/first_24h_gap_6h, mortality/in_icu/first_24h_gap_8h, mortality/next_24h/first_24h, mortality/post_discharge/32d,
+    new_diagnosis/after_discharge_30d_blackout/all_cause_mortality_365d, readmission/hospital/30d, readmission/hospital_or_death/30d,
+    readmission/icu/30d, readmission/icu/same_hospital_stay]
+  tasks_notes: >-
+    Support is recorded per task file in metadata.supported_datasets (35 of 252 task files at this commit); the
+    dataset README still names only mortality/in_icu/first_24h. predicates.yaml defines icu_admission and icu_discharge
+    by regex and aliases hospital_admission and hospital_discharge to the same regexes; death comes from the tasks
+    (MEDS_DEATH). Lab predicates use native units with converted thresholds and cover only some item variants (sodium,
+    potassium and haemoglobin miss the blood-gas items; hemoglobin_3 is defined but unused); the glucose threshold
+    is in mg/dL on a mmol/l code but unused; bicarbonate predicates are commented out. No diagnosis, lab_* or SpO2
+    predicates. The AUMCdb listings were not re-run in the 2026-11 task audit nor in the check for at least 10 positives
+    and negatives per split. No demo build.
+citations:
+- key: thoral2021amsterdamumcdb
+  role: paper
+  required: true
+  text: >-
+    Thoral PJ, Peppink JM, Driessen RH, et al. Sharing ICU Patient Data Responsibly Under the Society of Critical
+    Care Medicine/European Society of Intensive Care Medicine Joint Data Science Collaboration: The Amsterdam University
+    Medical Centers Database (AmsterdamUMCdb) Example. Crit Care Med. 2021;49(6):e563-e577. doi:10.1097/CCM.0000000000004916.
+    PMID: 33625129; PMCID: PMC8132908.
+  source: >-
+    https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/README.md
+  bibtex: |
+    @article{thoral2021amsterdamumcdb,
+      title = {Sharing {ICU} Patient Data Responsibly Under the {Society of Critical Care Medicine}/{European Society of
+    Intensive Care Medicine} Joint Data Science Collaboration: The {Amsterdam University Medical Centers Database} ({AmsterdamUMCdb}) Example},
+      author = {Thoral, Patrick J. and Peppink, Jan M. and Driessen, Ronald H. and Sijbrands, Eric J. G. and Kompanje, Erwin
+    J. O. and Kaplan, Lewis and Bailey, Heatherlee and Kesecioglu, Jozef and Cecconi, Maurizio and Churpek, Matthew and Clermont, Gilles and van der Schaar, Mihaela and Ercole, Ari and Girbes, Armand R. J. and Elbers, Paul W. G.},
+      journal = {Critical Care Medicine},
+      year = {2021},
+      volume = {49},
+      number = {6},
+      pages = {e563--e577},
+      doi = {10.1097/CCM.0000000000004916}
+    }
+- key: elbers2019amsterdamumcdb_dans
+  role: dataset
+  required: false
+  text: >-
+    P.W.G. Elbers, 2019, "AmsterdamUMCdb - version Rembrandt", https://doi.org/10.17026/DANS-22U-F8VD, DANS Data
+    Station Life Sciences, V3
+  source: https://lifesciences.datastations.nl/dataset.xhtml?persistentId=doi:10.17026/dans-22u-f8vd
+  bibtex: |
+    @misc{elbers2019amsterdamumcdb_dans,
+      author = {Elbers, P. W. G.},
+      title = {{AmsterdamUMCdb} - version {Rembrandt}},
+      year = {2019},
+      publisher = {DANS Data Station Life Sciences},
+      version = {V3},
+      doi = {10.17026/DANS-22U-F8VD},
+      url = {https://doi.org/10.17026/DANS-22U-F8VD}
+    }
+- key: vandewater2025aumcdb_meds
+  role: etl
+  required: false
+  text: >-
+    van de Water R, Rockenschaub P, Renc P, McDermott M. The AUMCdb MEDS ETL. 2025. doi:10.5281/zenodo.17531824.
+    https://github.com/prockenschaub/AUMCdb_MEDS
+  source: >-
+    https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md
+  bibtex: |
+    @software{vandewater2025aumcdb_meds,
+      author = {van de Water, Robin and Rockenschaub, Patrick and Renc, Pawel and McDermott, Matthew},
+      title = {{The AUMCdb MEDS ETL}},
+      year = {2025},
+      doi = {10.5281/zenodo.17531824},
+      url = {https://github.com/prockenschaub/AUMCdb_MEDS},
+      license = {MIT}
+    }
+issue_log:
+- date: '2026-12-08'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 484
+  kind: pr
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/484
+  title: Fail when a dataset was built by another ETL version than the pinned one
+  takeaway: AUMCdb pin is 0.3.0 while the audit build was 0.4.0.
+  findings: [AUMCdb-S007, AUMCdb-E002]
+- date: '2026-12-08'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 475
+  kind: pr
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/475
+  title: >-
+    Add in-hospital mortality tasks that count deaths up to 24h after discharge (for date-only deaths)
+  takeaway: >-
+    Documents the date-only-death mislabelling mechanism (for INSPECT-OMOP); AUMCdb not listed.
+  findings: [AUMCdb-L001]
+- date: '2026-12-06'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 430
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/430
+  title: Describe every dataset from its official source, with a two-sentence ETL summary
+  takeaway: >-
+    Notes that DANS lists 'version Rembrandt' V3.4 and that AUMCdb's dataset.yaml has no access_policy.
+  findings: [AUMCdb-I001]
+- date: '2026-12-05'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 419
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419
+  title: Unlist datasets from tasks with fewer than 10 positives or negatives in a split
+  takeaway: AUMCdb was not among the datasets checked.
+  findings: [AUMCdb-S002]
+- date: '2026-11-22'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 388
+  kind: pr
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/388
+  title: Tasks (#375) + predicates (#387) with fixes from an end-to-end audit
+  takeaway: AUMCdb's 35 task pairs were not run in the audit.
+  findings: [AUMCdb-S002]
+- date: '2026-11-21'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 387
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/387
+  title: 'Datasets: predicates, pins and build commands for the 2026-11 ETL releases'
+  takeaway: >-
+    Pin 0.0.3 to 0.3.0; creatinine predicate fixed (broken µ); 30 predicate codes verified on a full 0.3.0 build.
+  findings: [AUMCdb-C002, AUMCdb-S007]
+- date: '2026-11-21'
+  repo: prockenschaub/AUMCdb_MEDS
+  number: 30
+  kind: pr
+  state: merged
+  url: https://github.com/prockenschaub/AUMCdb_MEDS/pull/30
+  title: Placeholder-unit codes end in AmsterdamUMC's documented unit or UNK
+  takeaway: Source of the 0.4.0 code renames for 436 items.
+  findings: [AUMCdb-M012, AUMCdb-E002]
+- date: '2026-11-21'
+  repo: prockenschaub/AUMCdb_MEDS
+  number: 29
+  kind: issue
+  state: open
+  url: https://github.com/prockenschaub/AUMCdb_MEDS/issues/29
+  title: >-
+    2 codes without a description: dictionary item 18123 has a U+FFFD character, so the item-name join misses it
+  takeaway: Defect in the public dictionary file.
+  findings: [AUMCdb-E008]
+- date: '2026-11-21'
+  repo: prockenschaub/AUMCdb_MEDS
+  number: 28
+  kind: issue
+  state: open
+  url: https://github.com/prockenschaub/AUMCdb_MEDS/issues/28
+  title: >-
+    DRUG//START codes carry the action, DRUG//END codes don't: no START/END twin for drug orders
+  takeaway: Drug start and end codes do not pair.
+  findings: [AUMCdb-E007]
+- date: '2026-11-20'
+  repo: prockenschaub/AUMCdb_MEDS
+  number: 21
+  kind: pr
+  state: merged
+  url: https://github.com/prockenschaub/AUMCdb_MEDS/pull/21
+  title: Write each event's ICU admission as icustay_id
+  takeaway: admissionid exposed as icustay_id from 0.3.0.
+  findings: [AUMCdb-T011, AUMCdb-E003]
+- date: '2026-11-20'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 375
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/375
+  title: 'from Claude: Add 215 literature-cited tasks and diagnosis-group predicates; pin ACES 0.8.2'
+  takeaway: 34 new tasks listed for AUMCdb; no ward-to-ICU transfers; no diagnosis predicates.
+  findings: [AUMCdb-S001, AUMCdb-S006]
+- date: '2026-11-20'
+  repo: rvandewater/alignEHR
+  number: 54
+  kind: issue
+  state: open
+  url: https://github.com/rvandewater/alignEHR/issues/54
+  title: 'Time anchors and MEDS_BIRTH differ per ETL: one midpoint rule for birth'
+  takeaway: AUMCdb 80+ band is placed at 79.5 years.
+  findings: [AUMCdb-T003]
+- date: '2026-11-01'
+  repo: rvandewater/alignEHR
+  number: 18
+  kind: issue
+  state: open
+  url: https://github.com/rvandewater/alignEHR/issues/18
+  title: AmsterdamUMCdb results are on a partial local copy
+  takeaway: A local copy held about 15% of numericitems; pre-0.3.0 baselines affected.
+  findings: [AUMCdb-E003]
+- date: '2026-10-20'
+  repo: prockenschaub/AUMCdb_MEDS
+  number: 9
+  kind: issue
+  state: closed
+  url: https://github.com/prockenschaub/AUMCdb_MEDS/issues/9
+  title: >-
+    Raw AUMCdb CSVs are Windows-1252 (cp1252): current ETL corrupts ~6% of codes, MEDS-Extract 0.7 migration (#8)
+    crashes
+  takeaway: Encoding bug in ETL builds before 0.1.0.
+  findings: [AUMCdb-C002]
+- date: '2026-09-07'
+  repo: AmsterdamUMC/AmsterdamUMCdb
+  number: 137
+  kind: issue
+  state: open
+  url: https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/137
+  title: Possible incorrect LOINC mapping for CK-MB (itemid 6824)
+  takeaway: Dictionary vocabulary mapping error.
+  findings: [AUMCdb-C009]
+- date: '2026-08-04'
+  repo: prockenschaub/AUMCdb_MEDS
+  number: 8
+  kind: pr
+  state: merged
+  url: https://github.com/prockenschaub/AUMCdb_MEDS/pull/8
+  title: Migrate to MEDS-Extract 0.7
+  takeaway: Config-only ETL; notes the per-admission year-group anchor assumption.
+  findings: [AUMCdb-E004]
+- date: '2026-05-13'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 305
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/305
+  title: Complete the AUMCdb dataset registration
+  takeaway: dataset.yaml, requirements and full predicate set added.
+  findings: [AUMCdb-S001]
+- date: '2024-10-25'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 28
+  kind: issue
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/28
+  title: Task mortality/in_icu/first_24h includes hospital_discharge
+  takeaway: AUMCdb had no hospital_discharge predicate.
+  findings: [AUMCdb-L005]
+- date: '2024-10-25'
+  repo: justin13601/ACES
+  number: 146
+  kind: issue
+  state: closed
+  url: https://github.com/justin13601/ACES/issues/146
+  title: Add predicate warning or specific error code
+  takeaway: ACES error on an undefined predicate, found with AUMCdb.
+  findings: [AUMCdb-L005]
+- date: '2024-09-02'
+  repo: AmsterdamUMC/AmsterdamUMCdb
+  number: 106
+  kind: issue
+  state: closed
+  url: https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/106
+  title: Question regarding ventilator modes
+  takeaway: 'Two regimes: hourly validated data versus complete minute data.'
+  findings: [AUMCdb-T008, AUMCdb-T012]
+- date: '2024-06-27'
+  repo: AmsterdamUMC/AmsterdamUMCdb
+  number: 105
+  kind: issue
+  state: closed
+  url: https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/105
+  title: Mortality outcomes in AmsterdamUMCdb
+  takeaway: Out-of-hospital deaths not reliably documented; 28/30 days at most.
+  findings: [AUMCdb-L003]
+- date: '2024-05-03'
+  repo: AmsterdamUMC/AmsterdamUMCdb
+  number: 99
+  kind: issue
+  state: closed
+  url: https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/99
+  title: SvO2 measurements
+  takeaway: Arterial/venous specimen is a separate free-text item.
+  findings: [AUMCdb-M016]
+- date: '2024-03-18'
+  repo: AmsterdamUMC/AmsterdamUMCdb
+  number: 97
+  kind: issue
+  state: closed
+  url: https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/97
+  title: Implausible amount of infused crystalloids
+  takeaway: User errors are left in the data on purpose.
+  findings: [AUMCdb-C008]
+- date: '2024-01-31'
+  repo: AmsterdamUMC/AmsterdamUMCdb
+  number: 96
+  kind: issue
+  state: closed
+  url: https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/96
+  title: Pre-ICU admission data
+  takeaway: Only lab results exist before ICU admission.
+  findings: [AUMCdb-T006, AUMCdb-M007]
+- date: '2023-09-19'
+  repo: AmsterdamUMC/AmsterdamUMCdb
+  number: 90
+  kind: issue
+  state: closed
+  url: https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/90
+  title: Palliative/DNR/DNI orders
+  takeaway: Code status is the list item Beleid (I, II, III).
+  findings: [AUMCdb-L010]
+- date: '2023-06-27'
+  repo: AmsterdamUMC/AmsterdamUMCdb
+  number: 84
+  kind: issue
+  state: closed
+  url: https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/84
+  title: Units for certain drug dosages (steroids) missing
+  takeaway: Drug units are per record.
+  findings: [AUMCdb-C007]
+- date: '2023-04-04'
+  repo: AmsterdamUMC/AmsterdamUMCdb
+  number: 77
+  kind: issue
+  state: closed
+  url: https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/77
+  title: Where do I find the patients' medical history?
+  takeaway: No comorbidities; planned for version 2.0.
+  findings: [AUMCdb-M002]
+- date: '2022-10-06'
+  repo: AmsterdamUMC/AmsterdamUMCdb
+  number: 68
+  kind: issue
+  state: closed
+  url: https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/68
+  title: Questions from sofa script
+  takeaway: FiO2 entry errors; bilirubin unit label wrong.
+  findings: [AUMCdb-C008, AUMCdb-M013]
+- date: '2022-10-04'
+  repo: eth-mds/ricu
+  number: 20
+  kind: issue
+  state: open
+  url: https://github.com/eth-mds/ricu/issues/20
+  title: '[AUMC] Error in difftimes for second ICU stays'
+  takeaway: ricu mis-times later admissions.
+  findings: [AUMCdb-Q001, AUMCdb-T001]
+- date: '2022-07-25'
+  repo: AmsterdamUMC/AmsterdamUMCdb
+  number: 64
+  kind: issue
+  state: closed
+  url: https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/64
+  title: Destinations
+  takeaway: Destinations are undocumented numbers.
+  findings: [AUMCdb-L007]
+- date: '2022-03-28'
+  repo: AmsterdamUMC/AmsterdamUMCdb
+  number: 61
+  kind: issue
+  state: closed
+  url: https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/61
+  title: Measurements after date of death
+  takeaway: dateofdeath and dischargedat come from different systems; date-only.
+  findings: [AUMCdb-L001, AUMCdb-L004]
+- date: '2022-03-28'
+  repo: AmsterdamUMC/AmsterdamUMCdb
+  number: 59
+  kind: issue
+  state: closed
+  url: https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/59
+  title: Duplicate measurements
+  takeaway: Duplicate lab items for one analyte.
+  findings: [AUMCdb-C003]
+- date: '2022-03-28'
+  repo: AmsterdamUMC/AmsterdamUMCdb
+  number: 58
+  kind: issue
+  state: closed
+  url: https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/58
+  title: Locations MC&IC and IC&MC
+  takeaway: Location order is the patient's path; MCU not in the system for all of 2003-2009.
+  findings: [AUMCdb-T009, AUMCdb-L006]
+- date: '2022-02-14'
+  repo: AmsterdamUMC/AmsterdamUMCdb
+  number: 57
+  kind: issue
+  state: closed
+  url: https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/57
+  title: Where can I find the results of blood culture?
+  takeaway: No culture results.
+  findings: [AUMCdb-M003]
+- date: '2022-02-01'
+  repo: AmsterdamUMC/AmsterdamUMCdb
+  number: 56
+  kind: issue
+  state: closed
+  url: https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/56
+  title: Best Practice to Extract In-hospital Mortality Label
+  takeaway: In-hospital mortality cannot be determined.
+  findings: [AUMCdb-L005, AUMCdb-L001]
+- date: '2021-11-02'
+  repo: AmsterdamUMC/AmsterdamUMCdb
+  number: 48
+  kind: issue
+  state: closed
+  url: https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/48
+  title: follow up time
+  takeaway: No per-patient follow-up information.
+  findings: [AUMCdb-L003]
+- date: '2021-04-20'
+  repo: AmsterdamUMC/AmsterdamUMCdb
+  number: 26
+  kind: issue
+  state: closed
+  url: https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/26
+  title: Ethnicity of patients
+  takeaway: No ethnicity.
+  findings: [AUMCdb-M006]
+- date: '2020-11-19'
+  repo: AmsterdamUMC/AmsterdamUMCdb
+  number: 19
+  kind: issue
+  state: closed
+  url: https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/19
+  title: Information on AUMC ICUs
+  takeaway: Beds and admissions per year.
+  findings: [AUMCdb-I007, AUMCdb-T010]
+- date: '2020-11-12'
+  repo: AmsterdamUMC/AmsterdamUMCdb
+  number: 14
+  kind: issue
+  state: closed
+  url: https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/14
+  title: ICD codes
+  takeaway: No ICD codes.
+  findings: [AUMCdb-M001]
+- date: '2020-08-10'
+  repo: AmsterdamUMC/AmsterdamUMCdb
+  number: 12
+  kind: issue
+  state: closed
+  url: https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/12
+  title: Units of measurement
+  takeaway: Base excess sign is in the tag column.
+  findings: [AUMCdb-M010]
+- date: '2020-07-24'
+  repo: AmsterdamUMC/AmsterdamUMCdb
+  number: 10
+  kind: issue
+  state: closed
+  url: https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/10
+  title: Negative Date of Death?
+  takeaway: 269 rows with negative dateofdeath.
+  findings: [AUMCdb-L004]
+- date: '2020-02-20'
+  repo: AmsterdamUMC/AmsterdamUMCdb
+  number: 5
+  kind: issue
+  state: closed
+  url: https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/5
+  title: confused numeric items
+  takeaway: Manual versus interfaced item ids; item groups per analyte.
+  findings: [AUMCdb-C003, AUMCdb-M013]
+not_affected:
+- tag: leakage:split
+  statement: >-
+    Splits are by subject_id = patientid, and a patient's ICU admissions share that id, so admissions of one patient
+    cannot fall in different splits. No overlap with other public ICU datasets is documented (different hospital
+    and country).
+  supported_by: [EV-0450]
+- tag: time:date-shifted
+  statement: >-
+    There is no per-patient random date shift to undo or account for: the source has no dates at all, only offsets
+    and a two-level year group.
+  supported_by: [EV-0432]
+- tag: coding:icd-version-mix
+  statement: No ICD codes of any version are present, so there is no ICD-9/ICD-10 switch.
+  supported_by: [EV-0469]
+- tag: leakage:late-timestamped-codes
+  statement: >-
+    There are no billing, DRG or discharge-diagnosis tables that would be stamped at discharge; the only diagnosis-like
+    data are admission-reason list items (see AUMCdb-L009 for their own timing caveat).
+  supported_by: [EV-0425]
+- tag: leakage:outcome-in-static
+  statement: >-
+    The ETL emits no static outcome fields: the only static (null-time) event is GENDER; lengthofstay is not mapped
+    and destination and death are placed at their own times.
+  supported_by: [EV-0455]
+- tag: time:timezone
+  statement: >-
+    No timezone or daylight-saving handling applies, because no clock times are released; all times are offsets.
+  supported_by: [EV-0433]
+- tag: missing:table
+  statement: >-
+    All seven tables of the 1.0.2 release are read by the ETL; no released table is left out (individual columns
+    are, see AUMCdb-M011).
+  supported_by: [EV-0421]
+gaps:
+- what: >-
+    https://amsterdammedicaldatascience.nl/amsterdamumcdb/ (the URL cited by MEDS-DEV's README) returns HTTP 404;
+    the site root was read instead. The End User License text (arfeula PDF) was not opened.
+  tried: [WebFetch, curl of site root]
+- what: >-
+    Paper full text was read only through WebFetch extraction of the PMC page (two targeted passes); statements
+    about date handling, banding rules and MetaVision are not in the article, and Table 1 numbers were taken from
+    the extraction, not from a direct view of the table.
+  tried: [WebFetch on PMC8132908]
+- what: >-
+    How often dateofdeath falls after dischargedat for patients with destination 'Overleden', and so how many in-ICU
+    deaths MEDS-DEV mortality tasks mislabel, is not publicly documented; L001, L002 and S003 are inferred from
+    maintainer statements, ETL config and task definitions, not measured.
+  tried: ['dataset issues #10, #48, #56, #61, #105', ricu and YAIB callbacks]
+- what: >-
+    Meaning and number of rows with measuredat = -1899 (dropped by the ETL) is not documented by the dataset.
+  tried: [wiki, dataset issues, ETL config and old pre_MEDS.py]
+- what: >-
+    When APACHE/NICE and admission-diagnosis list items are stamped relative to admission is not documented; L009
+    is inferred.
+  tried: [wiki listitems, reason_for_admission.sql, 'issues #49, #67, #80']
+- what: >-
+    Which site the 1.0.2 data come from: the 2026 project page says location AMC, a 2020 maintainer answer points
+    to VUmc as the project's origin. Not resolved.
+  tried: [project page, 'issue #19', paper]
+- what: >-
+    AMSTEL repository and the OMOP 1.5.0 data model details were not read; OMOP release facts come from the AmsterdamUMCdb
+    README, changelog and project page.
+  tried: []
+- what: >-
+    MEDS-DEV result submissions and cohort sizes for AUMCdb: none found; issue titles of recent batches name other
+    datasets only. Not checked against _web result files.
+  tried: [MEDS-DEV issue list since 2026-11-24, 'PRs #375, #388, #419']
+- what: >-
+    GitHub search was rate-limited for rvandewater/YAIB (one query failed); YAIB main-repo issues mentioning AUMCdb
+    were listed only partially and not read.
+  tried: [gh search issues]
+- what: >-
+    ETL test files and sumeds_rules.yaml were not read line by line (README describes them); synthetic fixtures
+    were not opened by design.
+  tried: []
+sources_read:
+- url: >-
+    https://lifesciences.datastations.nl/api/datasets/:persistentId/versions?persistentId=doi:10.17026/dans-22u-f8vd
+  type: landing-page
+  note: >-
+    DANS Dataverse API: public dataset metadata and version list for doi:10.17026/dans-22u-f8vd
+- {url: 'https://lifesciences.datastations.nl/dataset.xhtml?persistentId=doi:10.17026/dans-22u-f8vd', type: landing-page,
+  note: 'DANS Data Station Life Sciences: AmsterdamUMCdb - version Rembrandt'}
+- {url: 'https://amsterdammedicaldatascience.nl/', type: landing-page, note: 'Amsterdam Medical Data Science: AmsterdamUMCdb
+    project page'}
+- url: >-
+    https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/README.md
+  type: docs
+  note: AmsterdamUMCdb repository README
+- url: >-
+    https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/CHANGELOG.md
+  type: release-notes
+  note: AmsterdamUMCdb CHANGELOG.md (database and package)
+- url: >-
+    https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md
+  type: docs
+  note: AUMCdb_MEDS README
+- url: >-
+    https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/datathons/2026-01-esicm-datathon-colab/README.md
+  type: docs
+  note: 8th ESICM Critical Care Datathon 2026 README
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/changelog', type: release-notes, note: 'AmsterdamUMCdb
+    wiki: changelog'}
+- url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8132908/
+  type: paper
+  note: >-
+    Thoral et al. 2021, Sharing ICU Patient Data Responsibly ... The AmsterdamUMCdb Example, Crit Care Med 49(6):e563-e577
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki', type: docs, note: 'AmsterdamUMCdb wiki: home'}
+- url: >-
+    https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/data-sources.json#L9062
+  type: code
+  note: 'ricu inst/extdata/config/data-sources.json (aumc source: id config, table row counts)'
+- {url: 'https://access.amsterdammedicaldatascience.nl/', type: landing-page, note: AmsterdamUMCdb access portal}
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/AUMCdb/dataset.yaml
+  type: code
+  note: MEDS-DEV src/MEDS_DEV/datasets/AUMCdb/dataset.yaml
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/19', type: issue, note: 'AmsterdamUMCdb issue #19:
+    Information on AUMC ICUs'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/91', type: issue, note: 'AmsterdamUMCdb issue #91:
+    Vasopressin use'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/80', type: issue, note: 'AmsterdamUMCdb issue #80:
+    Identifying patients with a MI diagnosis'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions', type: docs, note: 'AmsterdamUMCdb wiki:
+    admissions table'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/numericitems', type: docs, note: 'AmsterdamUMCdb wiki:
+    numericitems table'}
+- {url: 'https://github.com/eth-mds/ricu/issues/20', type: issue, note: 'ricu issue #20: [AUMC] Error in difftimes
+    for second ICU stays'}
+- url: >-
+    https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L1-L26
+  type: code
+  note: 'src/AUMCdb_MEDS/configs/messy.yaml (header: how pseudo-timestamps work)'
+- url: >-
+    https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L139-L162
+  type: code
+  note: >-
+    src/AUMCdb_MEDS/configs/messy.yaml (admissions table columns: origin, birth, death, admission and discharge
+    times)
+- url: >-
+    https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/tests/regression/full_summary_stats.json
+  type: code
+  note: >-
+    tests/regression/full_summary_stats.json (committed aggregate fingerprint of the full 1.0.2 build)
+- url: https://github.com/rvandewater/alignEHR/issues/54
+  type: issue
+  note: >-
+    alignEHR issue #54: Time anchors and MEDS_BIRTH differ per ETL: one midpoint rule for birth
+- url: >-
+    https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/concept-dict.json
+  type: code
+  note: ricu inst/extdata/config/concept-dict.json (aumc concept items and unit conversions)
+- url: >-
+    https://github.com/USM-CHU-FGuyon/BlendedICU/blob/5d3a68f381634a9581636ddcf36238cb153c02d5/amsterdam_preprocessing/flat_and_labels.py#L41-L103
+  type: code
+  note: >-
+    BlendedICU amsterdam_preprocessing/flat_and_labels.py (labels, origin translation, band decoding)
+- url: >-
+    https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L199-L239
+  type: code
+  note: >-
+    src/AUMCdb_MEDS/configs/messy.yaml (ICU admission, ICU discharge, weight and height events)
+- url: >-
+    https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L270-L330
+  type: code
+  note: src/AUMCdb_MEDS/configs/messy.yaml (numericitems event)
+- url: >-
+    https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L332-L377
+  type: code
+  note: src/AUMCdb_MEDS/configs/messy.yaml (listitems and freetextitems events)
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/96', type: issue, note: 'AmsterdamUMCdb issue #96:
+    Pre-ICU admission data'}
+- url: >-
+    https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L241-L268
+  type: code
+  note: >-
+    src/AUMCdb_MEDS/configs/messy.yaml (comment block on joins, the -1899 rows, descriptions and units)
+- url: >-
+    https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/tables/numericitems.ipynb
+  type: docs
+  note: tables/numericitems.ipynb (table notebook, markdown cells)
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/106', type: issue, note: 'AmsterdamUMCdb issue #106:
+    Question regarding ventilator modes'}
+- url: >-
+    https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/amsterdamumcdb/dictionary/legacy/dictionary.csv
+  type: docs
+  note: >-
+    amsterdamumcdb/dictionary/legacy/dictionary.csv (public item dictionary for v1.0.2 with per-item counts)
+- url: >-
+    https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/amsterdamumcdb/sql/common/legacy/mean_abp.sql
+  type: code
+  note: amsterdamumcdb/sql/common/legacy/mean_abp.sql (validated flag from registeredby)
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/58', type: issue, note: 'AmsterdamUMCdb issue #58:
+    Locations MC&IC and IC&MC'}
+- url: >-
+    https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L74-L137
+  type: code
+  note: >-
+    src/AUMCdb_MEDS/configs/messy.yaml (etl options, encoding, raw_source_id_columns, null handling)
+- {url: 'https://github.com/prockenschaub/AUMCdb_MEDS/pull/21', type: pr, note: Write each event's ICU admission
+    as icustay_id}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/61', type: issue, note: 'AmsterdamUMCdb issue #61:
+    Measurements after date of death'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/10', type: issue, note: 'AmsterdamUMCdb issue #10:
+    Negative Date of Death?'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/56', type: issue, note: 'AmsterdamUMCdb issue #56:
+    Best Practice to Extract In-hospital Mortality Label'}
+- url: >-
+    https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L174-L195
+  type: code
+  note: src/AUMCdb_MEDS/configs/messy.yaml (birth, gender and death events)
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/in_icu/first_24h.yaml
+  type: code
+  note: MEDS-DEV task definition mortality/in_icu/first_24h
+- url: >-
+    https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/R/callback-itm.R#L754-L765
+  type: code
+  note: ricu R/callback-itm.R (aumc_death and aumc_bxs callbacks)
+- url: >-
+    https://github.com/rvandewater/YAIB-cohorts/blob/74ac699f5d4117613f9c48bdc4e0852099c42e19/ricu-extensions/callbacks/callback-icu-mortality.R#L2-L14
+  type: code
+  note: YAIB-cohorts ricu-extensions/callbacks/callback-icu-mortality.R (aumc_death_icu)
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/475
+  type: pr
+  note: >-
+    MEDS-DEV #475: Add in-hospital mortality tasks that count deaths up to 24h after discharge (for date-only deaths)
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/429
+  type: issue
+  note: >-
+    MEDS-DEV #429: In-hospital mortality on MIMIC-IV misses deaths stamped after the DIED discharge
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/post_discharge/32d.yaml
+  type: code
+  note: MEDS-DEV task definition mortality/post_discharge/32d
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/readmission/icu/30d.yaml
+  type: code
+  note: MEDS-DEV task definition readmission/icu/30d
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/AUMCdb/predicates.yaml
+  type: code
+  note: MEDS-DEV src/MEDS_DEV/datasets/AUMCdb/predicates.yaml
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/105', type: issue, note: 'AmsterdamUMCdb issue #105:
+    Mortality outcomes in AmsterdamUMCdb'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/48', type: issue, note: 'AmsterdamUMCdb issue #48:
+    follow up time'}
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/in_hospital/first_24h.yaml
+  type: code
+  note: MEDS-DEV task definition mortality/in_hospital/first_24h
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/28', type: issue, note: 'MEDS-DEV #28: Task
+    mortality/in_icu/first_24h includes hospital_discharge'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/64', type: issue, note: 'AmsterdamUMCdb issue #64:
+    Destinations'}
+- url: >-
+    https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/amsterdamumcdb/sql/diagnosis/legacy/reason_for_admission.sql
+  type: code
+  note: >-
+    amsterdamumcdb/sql/diagnosis/legacy/reason_for_admission.sql (reason for admission from listitems)
+- url: >-
+    https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/amsterdamumcdb/sql/common/legacy/gcs.sql
+  type: code
+  note: amsterdamumcdb/sql/common/legacy/gcs.sql (GCS from component items)
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/listitems', type: docs, note: 'AmsterdamUMCdb wiki:
+    listitems table'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/90', type: issue, note: 'AmsterdamUMCdb issue #90:
+    Palliative/DNR/DNI orders'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/14', type: issue, note: 'AmsterdamUMCdb issue #14:
+    ICD codes'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/33', type: issue, note: 'AmsterdamUMCdb issue #33:
+    CHF, ESRD and Sepsis'}
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/375
+  type: pr
+  note: >-
+    MEDS-DEV #375: from Claude: Add 215 literature-cited tasks and diagnosis-group predicates; pin ACES 0.8.2
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/77', type: issue, note: 'AmsterdamUMCdb issue #77:
+    Where do I find the patients'' medical history?'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/51', type: issue, note: 'AmsterdamUMCdb issue #51:
+    Comorbidities'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/21', type: issue, note: 'AmsterdamUMCdb issue #21:
+    Some variables related to sepsis'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/22', type: issue, note: 'AmsterdamUMCdb issue #22:
+    Diabetes diagnosis'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/57', type: issue, note: 'AmsterdamUMCdb issue #57:
+    Where can I find the results of blood culture?'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/20', type: issue, note: 'AmsterdamUMCdb issue #20:
+    Where to find culture information for sepsis-3 cohort'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/freetextitems', type: docs, note: 'AmsterdamUMCdb wiki:
+    freetextitems table'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/29', type: issue, note: 'AmsterdamUMCdb issue #29:
+    High Resolution Waveforms'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/109', type: issue, note: 'AmsterdamUMCdb issue #109:
+    ECG reading data'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/26', type: issue, note: 'AmsterdamUMCdb issue #26:
+    Ethnicity of patients'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/12', type: issue, note: 'AmsterdamUMCdb issue #12:
+    Units of measurement'}
+- url: >-
+    https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L441-L522
+  type: code
+  note: src/AUMCdb_MEDS/configs/messy.yaml (drugitems events)
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/drugitems', type: docs, note: 'AmsterdamUMCdb wiki:
+    drugitems table'}
+- url: >-
+    https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/amsterdamumcdb/sql/functions/legacy/get_fluidbalance.sql
+  type: code
+  note: >-
+    amsterdamumcdb/sql/functions/legacy/get_fluidbalance.sql (fluid balance from fluidin and fluidout)
+- url: >-
+    https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/R/callback-itm.R#L558-L578
+  type: code
+  note: ricu R/callback-itm.R (aumc_rate_kg callback)
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/84', type: issue, note: 'AmsterdamUMCdb issue #84:
+    Units for certain drug dosages (steroids) missing'}
+- url: >-
+    https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md#breaking-changes
+  type: release-notes
+  note: AUMCdb_MEDS README, section Breaking changes (0.3.0, 0.4.0)
+- {url: 'https://github.com/prockenschaub/AUMCdb_MEDS/pull/30', type: pr, note: Placeholder-unit codes end in AmsterdamUMC's
+    documented unit or UNK}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/5', type: issue, note: 'AmsterdamUMCdb issue #5:
+    confused numeric items'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/68', type: issue, note: 'AmsterdamUMCdb issue #68:
+    Questions from sofa script'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/11', type: issue, note: 'AmsterdamUMCdb issue #11:
+    Building SOFA on AUMC'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/processitems', type: docs, note: 'AmsterdamUMCdb wiki:
+    processitems table'}
+- url: >-
+    https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L379-L439
+  type: code
+  note: src/AUMCdb_MEDS/configs/messy.yaml (procedureorderitems and processitems events)
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/60', type: issue, note: 'AmsterdamUMCdb issue #60:
+    Recordings labelled as "(Set)"'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/99', type: issue, note: 'AmsterdamUMCdb issue #99:
+    SvO2 measurements'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/55', type: issue, note: 'AmsterdamUMCdb issue #55:
+    Mental Health Patients'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/52', type: issue, note: 'AmsterdamUMCdb issue #52:
+    language problem of the database!'}
+- url: https://github.com/rvandewater/alignEHR/issues/8
+  type: issue
+  note: >-
+    alignEHR issue #8: Local codes without vocabulary parents (ALOTT, CDSL, AUMCdb) need curation
+- url: https://github.com/prockenschaub/AUMCdb_MEDS/issues/9
+  type: issue
+  note: >-
+    Raw AUMCdb CSVs are Windows-1252 (cp1252): current ETL corrupts ~6% of codes, MEDS-Extract 0.7 migration (#8)
+    crashes
+- url: >-
+    https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/setup-amsterdamumcdb/postgres/postgres-load-data-csv.sql#L7
+  type: code
+  note: >-
+    setup-amsterdamumcdb/postgres/postgres-load-data-csv.sql (official loader, client encoding)
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/387', type: pr, note: 'MEDS-DEV #387: Datasets:
+    predicates, pins and build commands for the 2026-11 ETL releases'}
+- url: >-
+    https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/R/setup-import.R#L138-L140
+  type: code
+  note: ricu R/setup-import.R (aumc import with latin1 encoding)
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/59', type: issue, note: 'AmsterdamUMCdb issue #59:
+    Duplicate measurements'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/50', type: issue, note: 'AmsterdamUMCdb issue #50:
+    Laboratory vs blood gas sodium values'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/18', type: issue, note: 'AmsterdamUMCdb issue #18:
+    fewer eosinophils than basophils?'}
+- {url: 'https://github.com/eth-mds/ricu/issues/16', type: issue, note: 'ricu issue #16: SaO2 and SpO2 are conflated'}
+- {url: 'https://github.com/USM-CHU-FGuyon/BlendedICU/issues/12', type: issue, note: 'BlendedICU issue #12: Clarification
+    regarding O2_saturation in AmsterdamUMC'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/97', type: issue, note: 'AmsterdamUMCdb issue #97:
+    Implausible amount of infused crystalloids'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/38', type: issue, note: 'AmsterdamUMCdb issue #38:
+    Apache II bugs'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/137', type: issue, note: 'AmsterdamUMCdb issue #137:
+    Possible incorrect LOINC mapping for CK-MB (itemid 6824)'}
+- url: >-
+    https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/pyproject.toml
+  type: code
+  note: pyproject.toml (dependencies of AUMCdb-MEDS)
+- {url: 'https://github.com/prockenschaub/AUMCdb_MEDS/releases/tag/0.4.0', type: release-notes, note: AUMCdb_MEDS
+    release 0.4.0}
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/AUMCdb/requirements.txt
+  type: code
+  note: MEDS-DEV src/MEDS_DEV/datasets/AUMCdb/requirements.txt (ETL pin)
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/484', type: pr, note: 'MEDS-DEV #484: Fail
+    when a dataset was built by another ETL version than the pinned one'}
+- {url: 'https://github.com/rvandewater/alignEHR/issues/18', type: issue, note: 'alignEHR issue #18: AmsterdamUMCdb
+    results are on a partial local copy'}
+- {url: 'https://github.com/prockenschaub/AUMCdb_MEDS/pull/8', type: pr, note: Migrate to MEDS-Extract 0.7}
+- url: https://github.com/prockenschaub/AUMCdb_MEDS/issues/28
+  type: issue
+  note: >-
+    DRUG//START codes carry the action, DRUG//END codes don't: no START/END twin for drug orders
+- url: https://github.com/prockenschaub/AUMCdb_MEDS/issues/29
+  type: issue
+  note: >-
+    2 codes without a description: dictionary item 18123 has a U+FFFD character, so the item-name join misses it
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/procedureorderitems', type: docs, note: 'AmsterdamUMCdb
+    wiki: procedureorderitems table'}
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/AUMCdb/README.md
+  type: docs
+  note: MEDS-DEV src/MEDS_DEV/datasets/AUMCdb/README.md
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/388', type: pr, note: 'MEDS-DEV #388: Tasks
+    (#375) + predicates (#387) with fixes from an end-to-end audit'}
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419
+  type: pr
+  note: >-
+    MEDS-DEV #419: Unlist datasets from tasks with fewer than 10 positives or negatives in a split
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/readmission/icu/same_hospital_stay.yaml
+  type: code
+  note: MEDS-DEV task definition readmission/icu/same_hospital_stay
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/readmission/hospital/30d.yaml
+  type: code
+  note: MEDS-DEV task definition readmission/hospital/30d
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/abnormal_lab/cbc/anemia/until_discharge_after_24h.yaml
+  type: code
+  note: MEDS-DEV task definition abnormal_lab/cbc/anemia/until_discharge_after_24h
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/abnormal_lab/blood_chemistry/hypoglycemia/next_result_mild_or_worse.yaml
+  type: code
+  note: >-
+    MEDS-DEV task definition abnormal_lab/blood_chemistry/hypoglycemia/next_result_mild_or_worse
+- url: >-
+    https://github.com/rvandewater/YAIB-cohorts/blob/74ac699f5d4117613f9c48bdc4e0852099c42e19/README.md
+  type: docs
+  note: YAIB-cohorts README
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/25', type: issue, note: 'AmsterdamUMCdb issue #25:
+    Urine output and serum creatinine measurements'}
+- {url: 'https://github.com/justin13601/ACES/issues/146', type: issue, note: 'ACES issue #146: Add predicate warning
+    or specific error code'}
+- {url: 'https://github.com/prockenschaub/AUMCdb_MEDS/issues/7', type: issue, note: Update to MEDS-Extract 0.7 (major
+    breaking change)}
+- {url: 'https://github.com/prockenschaub/AUMCdb_MEDS/pull/10', type: pr, note: Describe every code from the public
+    AmsterdamUMCdb dictionary}
+- {url: 'https://github.com/prockenschaub/AUMCdb_MEDS/pull/12', type: pr, note: Add a full-release summary-stats
+    baseline and a script to regenerate it}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/7', type: issue, note: 'AmsterdamUMCdb issue #7:
+    Preferred Citation'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/46', type: issue, note: 'AmsterdamUMCdb issue #46:
+    encoding problem'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/49', type: issue, note: 'AmsterdamUMCdb issue #49:
+    SQL issue in reason_for_admission.ipynb'}
+- {url: 'https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/123', type: issue, note: 'AmsterdamUMCdb issue #123:
+    Question regarding value anomalies'}
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/27', type: pr, note: 'MEDS-DEV #27: Adding
+    AUMCdb to MEDS-DEV'}
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/305', type: pr, note: 'MEDS-DEV #305: Complete
+    the AUMCdb dataset registration'}
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/430
+  type: pr
+  note: >-
+    MEDS-DEV #430: Describe every dataset from its official source, with a two-sentence ETL summary
+- {url: 'https://github.com/justin13601/ACES/issues/103', type: issue, note: 'ACES issue #103: Error when using
+    expr predicate in has clause'}
+- url: https://github.com/prockenschaub/AUMCdb_MEDS/blob/0.0.3/src/AUMCdb_MEDS/pre_MEDS.py
+  type: code
+  note: >-
+    Old pre-MEDS script of ETL 0.0.3 (year-group origin, age midpoint, first-admission filter, -1899 filter)
+- url: >-
+    https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/CITATION.cff
+  type: code
+  note: ETL citation file (Zenodo DOI)
+- url: https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues
+  type: issue
+  note: >-
+    All 66 non-access issues of the dataset repository read (titles of all 80 issues and 59 PRs listed)
+- url: >-
+    https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/tables/admissions.ipynb
+  type: docs
+  note: Table notebooks, markdown cells only (outputs not read)
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/449', type: issue, note: Label-leakage audit
+    issue; AUMCdb not among the affected results}
+- {url: 'https://github.com/rvandewater/alignEHR/issues/55', type: issue, note: Stay ids across ETLs; AUMCdb admissionid}

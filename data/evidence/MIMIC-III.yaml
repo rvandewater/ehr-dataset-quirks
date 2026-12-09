@@ -1,0 +1,1577 @@
+# Evidence records (sources that were opened). Schema: schema/evidence.schema.json. IDs are stable and global.
+dataset: MIMIC-III
+evidence:
+- id: EV-0612
+  type: landing-page
+  url: https://physionet.org/content/mimiciii/1.4/
+  title: MIMIC-III Clinical Database v1.4 (PhysioNet)
+  source: physionet.org
+  source_date: '2016-09-04'
+  accessed: '2026-12-08'
+  summary: >-
+    Page shows 'Published Sept. 4, 2016, Version 1.4', DOI (v1.4) 10.13026/C2XW26, DOI (latest) 10.13026/cd7z-wg25,
+    one entry under Versions, licence and training requirements. Abstract: data 'associated with over forty thousand
+    patients who stayed in critical care units'.
+- id: EV-0613
+  type: release-notes
+  url: https://physionet.org/content/mimiciii/1.4/#release-notes
+  title: MIMIC-III Clinical Database v1.4 (PhysioNet), Release Notes
+  source: physionet.org
+  source_date: '2016-09-04'
+  accessed: '2026-12-08'
+  summary: >-
+    'MIMIC-III v1.4 was released on 2 September 2016. It was a major release enhancing data quality and providing
+    a large amount of additional data for Metavision patients.' v1.4 issue list: '#201 - Data in tables may now
+    only occur within 1 year of a patient's hospital admission admittime and dischtime', '#186 - Data has been harmonized
+    into EST', '#88', '#197', '#196', '#188'. v1.2: '#152 - The STARTTIME and ENDTIME columns have been renamed
+    STARTDATE and ENDDATE for the PRESCRIPTIONS table to reflect the lack of time information.' v1.2: '#144 - Dates
+    of birth for patients > 89 are now shifted by 300 years for clarity.' v1.4: '#186 - Data has been harmonized
+    into EST'. '#201 - Data in tables may now only occur within 1 year of a patient's hospital admission admittime
+    and dischtime. Observations outside this range corresponded to typographical errors in the charttime, and this
+    unreliable data has been removed.' v1.4 '#197 - ... a single observation was duplicated and assigned to two
+    icustay_id ... this affected 37 icustay_id and 80 hadm_id'. v1.4 #201: data only within 1 year of admission.
+- id: EV-0614
+  type: landing-page
+  url: https://physionet.org/content/mimic3-carevue/1.4/
+  title: MIMIC-III Clinical Database CareVue subset v1.4 (PhysioNet)
+  source: physionet.org
+  source_date: '2022-09-21'
+  accessed: '2026-12-08'
+  summary: >-
+    Methods: 'We extracted CareVue stays from the downloaded icustays table using dbsource = carevue ... Any subject
+    with a hospitalization in MIMIC-IV v2.0 was removed. This resulted in 6,636 unique individuals being removed';
+    Data Description: MetaVision tables 'are empty'. Abstract: 'both databases contain the same admissions which
+    occurred between 2008 - 2012'; Background: 'new subject_id values were generated for each patient, and the individuals
+    in MIMIC-III cannot be linked to MIMIC-IV'. Usage Notes: 'the removal of patients present in MIMIC-IV results
+    in a bias towards mortality, as surviving patients have been removed. Researchers should make note of this bias'.
+    'new subject_id values were generated for each patient [in MIMIC-IV], and the individuals in MIMIC-III cannot
+    be linked to MIMIC-IV'. 'The date shifting approach in MIMIC-III was chosen to preserve day of the week and
+    season ... the date shifting approach was changed in MIMIC-IV to preserve year of admission (with added noise),
+    while the day of the week and season was obscured.' 'For labevents and noteevents, we retained only data documented
+    before the discharge date of the last hospitalization in the CareVue subset.' Admissions filtered by hadm_id
+    of CareVue stays; subjects with a MIMIC-IV hospitalization removed. Subset derivation and removal of MIMIC-IV
+    patients. labevents retained only before the discharge date of the last hospitalization in the subset.
+- id: EV-0615
+  type: landing-page
+  url: https://physionet.org/content/mimiciii-demo/1.4/
+  title: MIMIC-III Clinical Database Demo v1.4 (PhysioNet)
+  source: physionet.org
+  source_date: '2019-04-24'
+  accessed: '2026-12-08'
+  summary: >-
+    Methods: 'These patients were selected randomly from the subset of patients in the dataset who eventually die.
+    Consequently, all patients will have a date of death (DOD).' Data Description: 'all rows in the NOTEEVENTS table
+    have been removed'. 'The demo shares an identical schema, except all rows in the NOTEEVENTS table have been
+    removed.'
+- id: EV-0616
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MIMIC-III-CareVue/README.md#L145-L157
+  title: MEDS-DEV datasets/MIMIC-III-CareVue/README.md, MEDS Transformation
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    'The demo recipe (dataset_key=demo) builds the 100-patient MIMIC-III demo, which also has MetaVision stays.'
+- id: EV-0617
+  type: code
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/src/MIMIC_III_MEDS/messy.yaml#L559-L611
+  title: src/MIMIC_III_MEDS/messy.yaml (MESSY spec of MIMIC-III-MEDS 0.0.2), INPUTEVENTS_MV block
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    Comment: MetaVision inputs exist in 'full MIMIC-III and the demo; empty in the CareVue subset'. input_start
+    / input_end have no condition on statusdescription; statusdescription is a column of input_end.
+- id: EV-0618
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic-website/blob/81822278432bc33e101116427e05fa4f69265a01/docs/iii/tables/patients.md
+  title: MIMIC-III documentation (mimic-website source), The patients table
+  source: MIT-LCP/mimic-website
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    'Number of rows: 46,520'. 'DOD merged together DOD_HOSP and DOD_SSN, giving priority to DOD_HOSP if both were
+    recorded.' 'EXPIRE_FLAG is a binary flag which indicates whether the patient died, i.e. whether DOD is null
+    or not.' 'The date of birth was then set to exactly 300 years before their first admission'; 'The median age
+    for the patients whose date of birth was shifted is 91.4.' DOB set to exactly 300 years before first admission
+    for patients older than 89. 'SUBJECT_ID is a unique identifier which specifies an individual patient.' There
+    is no anchor-year or other derived static field; date of birth is a real shifted date except for patients over
+    89.
+- id: EV-0619
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic-website/blob/81822278432bc33e101116427e05fa4f69265a01/docs/iii/tables/admissions.md
+  title: MIMIC-III documentation (mimic-website source), The admissions table
+  source: MIT-LCP/mimic-website
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    'Number of rows: 58976'; admissions cover 'an admission period between 1 June 2001 and 10 October 2012'. 'HOSPITAL_EXPIRE_FLAG
+    ... indicates whether the patient died within the given hospitalization.' 'Organ donor accounts are sometimes
+    created for patients who died in the hospital. These are distinct hospital admissions with very short, sometimes
+    negative lengths of stay. Furthermore, their DEATHTIME is frequently the same as the earlier patient admission's
+    DEATHTIME.' ADMISSION_TYPE includes 'NEWBORN', which 'indicates that the HADM_ID pertains to the patient's birth'.
+    'EDREGTIME, EDOUTTIME: Time that the patient was registered and discharged from the emergency department.' 'DEATHTIME
+    is only present if the patient died in-hospital, and is almost always the same as the patient's DISCHTIME. However,
+    there can be some discrepancies due to typographical errors.' 'The values occasionally change between hospital
+    admissions (HADM_ID) for a single patient ... reasonable for some fields (e.g. MARITAL_STATUS, RELIGION), but
+    less reasonable for others (e.g. ETHNICITY).' 'All text data, except for that in the INSURANCE column, is stored
+    in upper case.' 'does not use a systematic ontology. As of MIMIC-III v1.0 there were 15,693 distinct diagnoses
+    for 58,976 admissions'; 'it is not recommended to use it to stratify patients'.
+- id: EV-0620
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic-website/blob/81822278432bc33e101116427e05fa4f69265a01/docs/iii/tables/icustays.md
+  title: MIMIC-III documentation (mimic-website source), The icustays table
+  source: MIT-LCP/mimic-website
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    'Number of rows: 61,532'. DBSOURCE: 'Patients admitted between 2001 - 2008 had their data managed by the CareVue
+    information system ... between 2008 - 2012 ... Metavision'. 'ICUSTAY_ID is a generated identifier that is not
+    based on any raw data identifier'; 'As an ICUSTAY_ID groups all ICU admissions within 24 hours of each other,
+    it is possible for a patient to be transferred from one type of ICU to another and have the same ICUSTAY_ID.'
+    ICUSTAY_ID groups all ICU admissions within 24 hours of each other.
+- id: EV-0621
+  type: paper
+  url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4878278/fullTextXML
+  title: >-
+    Johnson et al., MIMIC-III, a freely accessible critical care database, Scientific Data 3:160035, doi 10.1038/sdata.2016.35
+    (full text via Europe PMC)
+  source: ebi.ac.uk
+  source_date: '2016-05-24'
+  accessed: '2026-12-08'
+  summary: >-
+    Patient characteristics: 38,597 distinct adult patients, 49,785 hospital admissions, 7870 neonates admitted
+    between 2001 and 2008; Table 1 lists 53,423 distinct ICU stays. 'Out-of-hospital mortality dates were obtained
+    using the Social Security Administration Death Master File.' Deidentification: dates shifted 'by a random offset
+    for each individual patient in a consistent manner to preserve intervals, resulting in stays which occur sometime
+    between the years 2100 and 2200'. Physiologic data are 'nurse-verified vital signs, approximately hourly'. 'it
+    contains data for 7870 neonates admitted between 2001 and 2008'.
+- id: EV-0622
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MIMIC-III-CareVue/README.md#L3-L27
+  title: MEDS-DEV datasets/MIMIC-III-CareVue/README.md, Description and caveats
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    'It holds 23,692 subjects, 26,836 hospital admissions and 28,391 ICU stays'. 'Ages over 89 are shifted by MIMIC-III
+    to about 300 years (820 subjects)'. 'About a third of the subjects (7,870) are neonates (8,100 NICU stays).
+    Task cohorts are not restricted by age.' 'Full MIMIC-III repeats MIMIC-IV's 2008-2012 admissions ... so it is
+    not offered here.'
+- id: EV-0623
+  type: code
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/tests/regression/carevue_summary_stats.json
+  title: >-
+    tests/regression/carevue_summary_stats.json (committed aggregate meds_summary_stats fingerprint of a 0.0.1 CareVue
+    build)
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-05'
+  accessed: '2026-12-08'
+  summary: >-
+    counts.n_subjects 23692, counts.n_events 6305222, counts.n_measurements 201373080. counts.n_subjects_with_death
+    8934 of counts.n_subjects 23692 (0.0.1 CareVue build). splits.by_split: train 18954, tuning 2369, held_out 2369
+    subjects; n_subjects_in_data_without_split 0. layout.data_columns.time: Datetime(time_unit='us', time_zone=None).
+    layout.extra_data_columns: drg_mortality, drg_severity, hadm_id, icustay_id, link_order_id, order_id, ordercategorydescription,
+    source_block, statusdescription, text_value. dataset block: meds_version 0.4.1, etl_name MEDS_transforms 0.7.4,
+    dataset_version '1.4:0.0.1'. code_metadata.n_codes 38739 vs counts.n_unique_codes 29906 observed in data (8,833
+    metadata-only parent rows). counts.n_static_measurements 23692 = n_subjects (one static event per subject).
+    per_subject.follow_up_days quantiles: p50 8.9, p75 23.3, p95 185.8 days (0.0.1 CareVue build). per_subject.follow_up_days
+    p50 8.9 days. Split sizes. Within one MEDS build splits are by subject and every subject is in exactly one split;
+    the CareVue build has no patient overlap with MIMIC-IV by construction (the full build does).
+- id: EV-0624
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/1521
+  title: 'mimic-code issue #1521: How much of MIMIC-IV is MIMIC-III?'
+  source: MIT-LCP/mimic-code
+  source_date: '2023-04-23'
+  accessed: '2026-12-08'
+  summary: >-
+    Maintainer: 'Most of the data in 2008 - 2012 is in MIMIC-III'; 'there are probably patients in MIMIC-III who
+    are also in later years of MIMIC-IV, since a patient can be readmitted'.
+- id: EV-0625
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/1479
+  title: >-
+    mimic-code issue #1479: Is there a MIMIC-III and MIMIC-IV overlap for cases annotated with ICD-10?
+  source: MIT-LCP/mimic-code
+  source_date: '2023-02-06'
+  accessed: '2026-12-08'
+  summary: >-
+    Maintainer: 'combining the MIMIC-III CareVue subset and MIMIC-IV is your safest option'. Maintainer: 'I don't
+    think there are any admissions in MIMIC-III with ICD-10.'
+- id: EV-0626
+  type: docs
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/README.md#L10-L32
+  title: MIMIC-III-MEDS README (0.0.2), releases table and CareVue subset paragraph
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    ETL README: full MIMIC-III 'repeats MIMIC-IV's 2008-2012 admissions under different identifiers and date shifts,
+    which cannot be linked or removed'. 'Every build is named after its spec, the demo build included ... Both demo
+    builds are the same data.'
+- id: EV-0627
+  type: docs
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/README.md#L236-L245
+  title: MIMIC-III-MEDS README (0.0.2), Cohort (CareVue subset)
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    'Mortality-biased ... Survivors are therefore under-represented, and death and readmission rates are higher
+    than in MIMIC-III as a whole.' 'MIMIC-III includes neonatal ICU stays (NICU), and so does the subset. Restrict
+    tasks to adults by age at admission or by care unit where needed.' 'LABEVENTS keeps only rows before the discharge
+    of the subject's last CareVue hospitalization.'
+- id: EV-0628
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic-website/blob/81822278432bc33e101116427e05fa4f69265a01/docs/iii/tables/diagnoses_icd.md
+  title: MIMIC-III documentation (mimic-website source), The diagnoses_icd table
+  source: MIT-LCP/mimic-website
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    'The ICD codes are generated for billing purposes at the end of the hospital stay.' Columns: ROW_ID, SUBJECT_ID,
+    HADM_ID, SEQ_NUM, ICD9_CODE. 'All ICD codes in MIMIC-III are ICD-9 based'; decimal point implied. All diagnoses
+    and procedures are ICD-9-CM; there is no ICD-10 and no version switch inside MIMIC-III.
+- id: EV-0629
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/563
+  title: >-
+    mimic-code issue #563: Should we treat all diagnoses in drg_code and diagnoses_icd as discharge diagnoses?
+  source: MIT-LCP/mimic-code
+  source_date: '2019-06-01'
+  accessed: '2026-12-08'
+  summary: >-
+    Maintainer: 'DRGs are also assigned at discharge'; 'There's no systematic way to get admission diagnosis from
+    the diagnoses_icd table.'
+- id: EV-0630
+  type: code
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/src/MIMIC_III_MEDS/messy.yaml#L227-L258
+  title: src/MIMIC_III_MEDS/messy.yaml (MESSY spec of MIMIC-III-MEDS 0.0.2), DIAGNOSES_ICD block
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    Comment 'Billed diagnoses carry no time of their own, so they are timed at the admission's discharge'; time:
+    $dischtime. diagnosis event has code, hadm_id, time only; seq_num is not read. 'MIMIC-III bills codes its dictionary
+    does not list (in the CareVue subset 132 of 5,053 codes, mostly codes retired before the dictionary's edition)';
+    code stays undotted. seq_num is not read by the DIAGNOSES_ICD block. code: DIAGNOSIS//ICD//9CM//<icd9_code ??
+    UNK>. time: $dischtime (joined from ADMISSIONS).
+- id: EV-0631
+  type: docs
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/README.md#L186-L196
+  title: MIMIC-III-MEDS README (0.0.2), Event timing
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    'Billing codes (DIAGNOSIS, PROCEDURE//ICD, DRG, CPT) have no time of their own and are timed at the admission's
+    dischtime'. 'a result appears before it was available; allow for that in prediction windows'. 'Prescriptions
+    have dates only: startdate and enddate parse to midnight, so a start can come before the admission it belongs
+    to on the same day.' 'Times are shifted per patient into 2100-2200, preserving intervals, day of the week and
+    season.' 'PATIENTS.dod, for deaths outside the hospital, is a date (midnight).' Lab results at charttime 'MIMIC-IV-MEDS
+    times LAB//RESULT at storetime'; prescriptions at midnight. Times are shifted per patient into 2100-2200. Event
+    timing section.
+- id: EV-0632
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic-website/blob/81822278432bc33e101116427e05fa4f69265a01/docs/iii/tables/procedures_icd.md
+  title: MIMIC-III documentation (mimic-website source), The procedures_icd table
+  source: MIT-LCP/mimic-website
+  source_date: null
+  accessed: '2026-12-08'
+  summary: '''The ICD codes are generated for billing purposes at the end of the hospital stay.'''
+- id: EV-0633
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/856
+  title: 'mimic-code issue #856: cptevents has no charttime values'
+  source: MIT-LCP/mimic-code
+  source_date: '2021-02-01'
+  accessed: '2026-12-08'
+  summary: >-
+    Maintainer: 'In MIMIC-III there was a chartdate column but that was because we added respiratory therapist billed
+    CPT codes to the table. The hospital billed CPT codes never had a date.' Maintainer: 'We don't have access to
+    physician billed CPT codes in general'.
+- id: EV-0634
+  type: code
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/src/MIMIC_III_MEDS/messy.yaml#L260-L282
+  title: src/MIMIC_III_MEDS/messy.yaml (MESSY spec of MIMIC-III-MEDS 0.0.2), PROCEDURES_ICD block
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    'Timed at discharge, like the diagnoses: PROCEDURES_ICD has no date'; time: $dischtime. 'some billed codes are
+    not in the dictionary (15 of 1,582 in the CareVue subset, such as 3601, retired in 2005)'. PROCEDURE//ICD//9CM//<icd9_code>
+    at $dischtime.
+- id: EV-0635
+  type: code
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/src/MIMIC_III_MEDS/messy.yaml#L284-L314
+  title: src/MIMIC_III_MEDS/messy.yaml (MESSY spec of MIMIC-III-MEDS 0.0.2), DRGCODES block
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    DRG event at $dischtime with text_value: $description, drg_severity and drg_mortality columns. code: DRG//<drg_type>//<3-digit
+    code>; parents MS-DRG//, APR-DRG//, CMS-DRG//; title in text_value. DRG//<drg_type>//<code> at $dischtime with
+    text_value, drg_severity, drg_mortality.
+- id: EV-0636
+  type: code
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/src/MIMIC_III_MEDS/messy.yaml#L316-L340
+  title: src/MIMIC_III_MEDS/messy.yaml (MESSY spec of MIMIC-III-MEDS 0.0.2), CPTEVENTS block
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    'Timed at discharge, like the other billing codes: chartdate is mostly null, and where set it is the day the
+    billed service happened'. 'MIMIC-III distributes no CPT titles (for licensing reasons); the section headers
+    come with each row'. CPT//<code> at $dischtime.
+- id: EV-0637
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic-website/blob/81822278432bc33e101116427e05fa4f69265a01/docs/iii/tables/drgcodes.md
+  title: MIMIC-III documentation (mimic-website source), The drgcodes table
+  source: MIT-LCP/mimic-website
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    DRG_SEVERITY and DRG_MORTALITY 'provide additional granularity to DRG codes in the APR DRG type'. 'HCFA-DRG
+    and MS-DRG codes have multiple descriptions as they have changed over time. Sometimes these descriptions are
+    similar, but sometimes they are completely different diagnoses.' 'All patients have an HCFA-DRG or MS-DRG code,
+    but not all patients have an APR-DRG code.' DRG types and changing descriptions.
+- id: EV-0638
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/207
+  title: 'mimic-code issue #207: Identify postoperative ICU admissions?'
+  source: MIT-LCP/mimic-code
+  source_date: '2017-04-29'
+  accessed: '2026-12-08'
+  summary: >-
+    Maintainer: timing of surgery cannot be identified from CPT or ICD procedure codes. Maintainer: timing of surgery
+    relative to ICU admission cannot be identified from CPT or ICD procedure codes.
+- id: EV-0639
+  type: code
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/src/MIMIC_III_MEDS/messy.yaml#L178-L188
+  title: >-
+    src/MIMIC_III_MEDS/messy.yaml (MESSY spec of MIMIC-III-MEDS 0.0.2), ADMISSIONS discharge event
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    code: f"HOSPITAL_DISCHARGE//{$discharge_location ?? 'UNK'}" at $dischtime. code: HOSPITAL_DISCHARGE//<discharge_location
+    ?? UNK> at $dischtime. HOSPITAL_DISCHARGE//<discharge_location>. HOSPITAL_DISCHARGE//<discharge_location ??
+    UNK>.
+- id: EV-0640
+  type: code
+  url: >-
+    https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iii/concepts/severityscores/oasis.sql#L82-L92
+  title: mimic-code mimic-iii/concepts/severityscores/oasis.sql (ICU mortality flag logic)
+  source: MIT-LCP/mimic-code
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    ICU mortality flag uses "adm.discharge_location = 'DEAD/EXPIRED'". discharge_location value 'DEAD/EXPIRED' marks
+    deaths. 'DEAD/EXPIRED' value.
+- id: EV-0641
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/8
+  title: >-
+    mimic-code issue #8: Error in HOSPITAL_EXPIRE_FLAG column linking to DOD_HOSP in PATIENTS table
+  source: MIT-LCP/mimic-code
+  source_date: '2015-10-09'
+  accessed: '2026-12-08'
+  summary: >-
+    Maintainer: 'DISCHARGE_LOCATION usually specifies death, but for these 4160 patients it did not, even though
+    they died before discharge'; fixed in v1.2 by using DEATHTIME. DISCHARGE_LOCATION 'usually specifies death'
+    but not always.
+- id: EV-0642
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/525
+  title: 'mimic-code issue #525: Description for DISCHARGE_LOCATION in ADMISSIONS is missing'
+  source: MIT-LCP/mimic-code
+  source_date: '2019-02-05'
+  accessed: '2026-12-08'
+  summary: >-
+    Open issue: the admissions documentation has no description of DISCHARGE_LOCATION. DISCHARGE_LOCATION is undocumented
+    on the admissions page.
+- id: EV-0643
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic-website/blob/81822278432bc33e101116427e05fa4f69265a01/docs/iii/about/datatypes.md
+  title: MIMIC-III documentation (mimic-website source), Types of data in the database
+  source: MIT-LCP/mimic-website
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    'The DOD_SSN ... contains dates of death up to 90 days in the future for Metavision patients. It contains dates
+    of death up to 4 years in the future for CareVue patients.' Hospital-acquired tables 'contain information recorded
+    in the hospital, but not necessarily during the patient's ICU stay'. DOD_SSN: up to 90 days for Metavision patients,
+    up to 4 years for CareVue patients. DOD_SSN follow-up limits.
+- id: EV-0644
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/185
+  title: 'mimic-code issue #185: The time from admission to death.'
+  source: MIT-LCP/mimic-code
+  source_date: '2017-03-09'
+  accessed: '2026-12-08'
+  summary: >-
+    Maintainer: 'The death records were acquired in early 2013. The last patient discharged was in late 2012, so
+    you have at least 90 days of follow up for all patients ... CareVue ... longer follow up time (4 years).' Death
+    records acquired in early 2013; at least 90 days of follow-up for all.
+- id: EV-0645
+  type: code
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/src/MIMIC_III_MEDS/messy.yaml#L190-L225
+  title: >-
+    src/MIMIC_III_MEDS/messy.yaml (MESSY spec of MIMIC-III-MEDS 0.0.2), PATIENTS block (gender, birth, death)
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    joins ADMISSIONS {deathtime: min}; dod_final: $deathtime ?? $dod; death time: coalesce(datetime parse, date
+    parse). MEDS_BIRTH at $dob; description: 'kept as recorded'. gender: time: null (static). gender is the only
+    event with time: null. MEDS_DEATH at coalesce(datetime, date) of dod_final = min(deathtime) ?? dod. MEDS_BIRTH
+    at $dob; >89 kept as recorded. MEDS_DEATH from min(deathtime) else dod.
+- id: EV-0646
+  type: docs
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/README.md#L170-L176
+  title: MIMIC-III-MEDS README (0.0.2), Deaths
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    'Each subject gets at most one MEDS_DEATH: at the earliest ADMISSIONS.deathtime ..., else at PATIENTS.dod, the
+    date of death (midnight) ... hospital_expire_flag and expire_flag are not used.' 'hospital_expire_flag and expire_flag
+    are not used.' 'at the earliest ADMISSIONS.deathtime ..., else at PATIENTS.dod, the date of death (midnight)'.
+    The MEDS build emits no outcome flag as a static or admission-time event: hospital_expire_flag and expire_flag
+    are not read and GENDER is the only static event (the discharge code and billing codes at discharge are a separate
+    matter).
+- id: EV-0647
+  type: code
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/tests/test_deaths.py#L8-L18
+  title: tests/test_deaths.py (one MEDS_DEATH per subject)
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    Test: a subject with both a deathtime and a later dod gets the deathtime; a subject with only dod gets midnight
+    of that date.
+- id: EV-0648
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/789
+  title: 'mimic-code issue #789: mortality and mortality day'
+  source: MIT-LCP/mimic-code
+  source_date: '2020-08-04'
+  accessed: '2026-12-08'
+  summary: >-
+    Maintainer on dod being a date stored in a datetime column: 'easiest just to truncate everything to a date'.
+- id: EV-0649
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/190
+  title: >-
+    mimic-code issue #190: Is patients.dod_hosp != null <=> admission.hospital_expire_flag == 1 ?
+  source: MIT-LCP/mimic-code
+  source_date: '2017-03-24'
+  accessed: '2026-12-08'
+  summary: >-
+    Maintainer: 'deathtime ... only exists when a time of death is recorded'; 'There are patients who have a date
+    of death but no time of death recorded'; 'dod_hosp does not necessarily correspond to the last hadm_id ... for
+    many patients it's more than a year or two after their last hospitalization'. deathtime only exists when a time
+    of death is recorded.
+- id: EV-0650
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/135
+  title: 'mimic-code issue #135: Confusion over expire_flags'
+  source: MIT-LCP/mimic-code
+  source_date: '2016-09-30'
+  accessed: '2026-12-08'
+  summary: >-
+    expire_flag in patients 'show[s] whether a dod is recorded at all', unlike hospital_expire_flag; documentation
+    corrected.
+- id: EV-0651
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic-website/blob/81822278432bc33e101116427e05fa4f69265a01/docs/iii/tables/labevents.md
+  title: MIMIC-III documentation (mimic-website source), The labevents table
+  source: MIT-LCP/mimic-website
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    'the time associated with this result is the time of the fluid acquisition, not the time that the values were
+    made available'; 'there is no associated STORETIME'; 'returns a result within 4-12 hours'. 'Laboratory measurements
+    for outpatients do not have a HADM_ID.' labevents holds 'out of hospital laboratory measurements from clinics
+    which the patient has visited'. Outpatient lab results have no HADM_ID.
+- id: EV-0652
+  type: code
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/src/MIMIC_III_MEDS/messy.yaml#L342-L373
+  title: src/MIMIC_III_MEDS/messy.yaml (MESSY spec of MIMIC-III-MEDS 0.0.2), LABEVENTS block
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    time: $charttime; comment: 'MIMIC-III records only charttime, when the specimen was drawn (MIMIC-IV times its
+    results at storetime)'. lab event reads valuenum, value, valueuom; flag is not read. _value_unit: stripped valueuom
+    or 'UNK'; code LAB//RESULT//<itemid>//<unit>. parent_codes: LOINC//<loinc_code> from D_LABITEMS; null gives
+    no parent. LAB//RESULT//<itemid>//<unit> at $charttime.
+- id: EV-0653
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/375
+  title: 'mimic-code issue #375: storetime / charttime in chartevents'
+  source: MIT-LCP/mimic-code
+  source_date: '2018-01-16'
+  accessed: '2026-12-08'
+  summary: >-
+    Maintainer: for labs copied into chartevents 'the chart time is the time the blood was drawn, and so often it
+    is a few hours before the data is really available'; storetime approximates availability. Maintainer: 'Store
+    time can be treated as an upper limit on when the data was visible.'
+- id: EV-0654
+  type: code
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/src/MIMIC_III_MEDS/messy.yaml#L375-L418
+  title: src/MIMIC_III_MEDS/messy.yaml (MESSY spec of MIMIC-III-MEDS 0.0.2), PRESCRIPTIONS block
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    time: $startdate / $enddate; comment 'MIMIC-III records the start and end as dates, which parse to midnight'.
+    code built from $drug, $route and dose_unit_rx; numeric_value: $dose_val_rx::?float; parent NDC//<11 digits>,
+    none for '0'.
+- id: EV-0655
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic-website/blob/81822278432bc33e101116427e05fa4f69265a01/docs/iii/tables/prescriptions.md
+  title: MIMIC-III documentation (mimic-website source), The prescriptions table
+  source: MIT-LCP/mimic-website
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    'The table does not specify if an order was later cancelled as of MIMIC-III v1.0.' Table source: 'Hospital provider
+    order entry database'; drug, drug_name_poe, drug_name_generic, formulary_drug_cd, gsn, ndc columns.
+- {id: EV-0656, type: issue, url: 'https://github.com/MIT-LCP/mimic-code/issues/384', title: 'mimic-code issue #384:
+    meaning of startdate/enddate in table prescriptions', source: MIT-LCP/mimic-code, source_date: '2018-01-27',
+  accessed: '2026-12-08', summary: 'Maintainer: prescription rows are orders; number and frequency of doses given
+    are unknown.'}
+- id: EV-0657
+  type: code
+  url: >-
+    https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/R/callback-itm.R#L745-L751
+  title: ricu R/callback-itm.R, mimic_abx_presc
+  source: eth-mds/ricu
+  source_date: '2025-09-03'
+  accessed: '2026-12-08'
+  summary: mimic_abx_presc adds 720 minutes to the prescription date.
+- id: EV-0658
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/666
+  title: 'mimic-code issue #666: Time problems in admissions'
+  source: MIT-LCP/mimic-code
+  source_date: '2020-01-12'
+  accessed: '2026-12-08'
+  summary: >-
+    Maintainer: 'usually these are organ donor accounts. If you look at the diagnosis field in the admission table,
+    it denotes whether the admission was for organ donation.'
+- id: EV-0659
+  type: code
+  url: >-
+    https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iii/concepts/cookbook/mortality.sql
+  title: >-
+    mimic-code mimic-iii/concepts/cookbook/mortality.sql (in-hospital, 30-day, 1-year mortality)
+  source: MIT-LCP/mimic-code
+  source_date: null
+  accessed: '2026-12-08'
+  summary: Cookbook query filters "lower(diagnosis) NOT LIKE '%organ donor%'".
+- id: EV-0660
+  type: code
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/src/MIMIC_III_MEDS/messy.yaml#L118-L131
+  title: >-
+    src/MIMIC_III_MEDS/messy.yaml (MESSY spec of MIMIC-III-MEDS 0.0.2), ADMISSIONS admission event
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    Admission event with text_value: $diagnosis; no filter on admissions. text_value: $diagnosis; comment 'It is
+    known at admission, so it is safe at this time.' admission code uses admission_type and admission_location only.
+    code: HOSPITAL_ADMISSION//<admission_type ?? UNK>//<admission_location ?? UNK> at $admittime; text_value: $diagnosis.
+- id: EV-0661
+  type: code
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/src/MIMIC_III_MEDS/messy.yaml#L42-L92
+  title: src/MIMIC_III_MEDS/messy.yaml (MESSY spec of MIMIC-III-MEDS 0.0.2), etl block
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    _defaults subject_id: $subject_id. pre_stages: mimic3_text_columns for PROCEDURES_ICD and D_ICD_PROCEDURES icd9_code.
+    post_stages: sumeds_link_unit_siblings, sumeds_normalize_units, sumeds_enrich.
+- id: EV-0662
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/1598
+  title: 'mimic-code issue #1598: missing icustay records'
+  source: MIT-LCP/mimic-code
+  source_date: '2023-07-22'
+  accessed: '2026-12-08'
+  summary: >-
+    User comment (2023-08-24): 'I'm currently detecting MIMIC-III data by matching all diagnoses of an admission,
+    as well as hours, minutes and seconds of admittime'; maintainer points to the CareVue subset.
+- id: EV-0663
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/644
+  title: 'mimic-code issue #644: Is the exact time shifted in mimic?'
+  source: MIT-LCP/mimic-code
+  source_date: '2019-11-09'
+  accessed: '2026-12-08'
+  summary: >-
+    Maintainer: 'The exact time is preserved' in MIMIC-III; 'time is preserved in MIMIC-IV as well'.
+- id: EV-0664
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic-website/blob/81822278432bc33e101116427e05fa4f69265a01/docs/iii/about/time.md
+  title: MIMIC-III documentation (mimic-website source), Time types
+  source: MIT-LCP/mimic-website
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    'The date shifting preserved the following: Time of day ... Day of the week ... Seasonality'; 'removed the following:
+    Year - The year is randomly distributed between 2100 - 2200. Day of the month ... Inter-patient information'.
+    'measurements in a CHARTDATE column will always have 00:00:00 ... This does not mean it was recorded at midnight:
+    it indicates that we do not have the exact time, only the date.' 'even if data is recorded at 04:23, in many
+    cases it is still charted as occurring at 04:00'; 'STORETIME ... logically it occurs after CHARTTIME, often
+    by hours'; it is 'also possible that the STORETIME occurs before the CHARTTIME'. 'Time of day - a measurement
+    made at 15:00:00 was actually made at 15:00:00 local standard time.' What date shifting preserved and removed.
+    TIME vs DATE suffixes; hourly charttime blocks. Timestamps are absolute (shifted) datetimes, not offsets from
+    admission. No median or interval aggregation is applied by the release or the ETL; charted values are the nurse-validated
+    entries (about hourly), which is a sampling of the monitor signal but not an aggregate.
+- id: EV-0665
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/538
+  title: 'mimic-code issue #538: Is there any way to determine the patient''s hospitalization year?'
+  source: MIT-LCP/mimic-code
+  source_date: '2019-03-08'
+  accessed: '2026-12-08'
+  summary: >-
+    Maintainer: 'We do not currently make the year of hospitalization available with MIMIC-III.'
+- id: EV-0666
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/442
+  title: 'mimic-code issue #442: Date Shift - Ordered Admissions'
+  source: MIT-LCP/mimic-code
+  source_date: '2018-06-28'
+  accessed: '2026-12-08'
+  summary: >-
+    Maintainer: 'You can split the data using the dbsource column in icustays ... The CareVue group were admitted
+    first.'
+- id: EV-0667
+  type: code
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/src/MIMIC_III_MEDS/messy.yaml#L447-L467
+  title: src/MIMIC_III_MEDS/messy.yaml (MESSY spec of MIMIC-III-MEDS 0.0.2), ICUSTAYS block
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    ICUSTAYS events carry first_careunit / last_careunit only; dbsource is not read. ICU_ADMISSION at $intime and
+    ICU_DISCHARGE at $outtime from ICUSTAYS. ICU_ADMISSION//<first_careunit ?? UNK> at $intime. ICU_DISCHARGE//<last_careunit
+    ?? UNK> at $outtime.
+- id: EV-0668
+  type: docs
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/README.md#L162-L168
+  title: MIMIC-III-MEDS README (0.0.2), Birth
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    'an age above 200 means over 89. MIMIC-IV-MEDS ... records 91 for them; to match it, cap ages at 91 when computing
+    them.'
+- id: EV-0669
+  type: code
+  url: >-
+    https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/R/callback-itm.R#L190-L193
+  title: ricu R/callback-itm.R, mimic_age
+  source: eth-mds/ricu
+  source_date: '2025-09-03'
+  accessed: '2026-12-08'
+  summary: 'mimic_age: ifelse(x > 90, 90, x).'
+- id: EV-0670
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic-website/blob/81822278432bc33e101116427e05fa4f69265a01/docs/iii/tables/noteevents.md
+  title: MIMIC-III documentation (mimic-website source), The noteevents table
+  source: MIT-LCP/mimic-website
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    'notes with a CATEGORY value of Discharge Summary, ECG, and Echo never have a CHARTTIME, only CHARTDATE'. 'Number
+    of rows: 2,083,180'. 'Number of rows: 2,083,180'; 'notes with a CATEGORY value of Discharge Summary, ECG, and
+    Echo never have a CHARTTIME, only CHARTDATE'.
+- id: EV-0671
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic-website/blob/81822278432bc33e101116427e05fa4f69265a01/docs/iii/tables/microbiologyevents.md
+  title: MIMIC-III documentation (mimic-website source), The microbiologyevents table
+  source: MIT-LCP/mimic-website
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    'Not all observations have a CHARTTIME, but all observations have a CHARTDATE.' 'Number of rows: 631,726'. 'Store
+    time is not available. Blood cultures generally take days to complete, and the charttime should be considered
+    as when the culture was relevant, not when it was available'; 'If the organism is null, then the culture had
+    no growth reported.'
+- id: EV-0672
+  type: code
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/src/MIMIC_III_MEDS/messy.yaml#L469-L495
+  title: src/MIMIC_III_MEDS/messy.yaml (MESSY spec of MIMIC-III-MEDS 0.0.2), CHARTEVENTS block
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    time: $charttime; storetime is not read. code: ICU_CHART//<itemid>//<unit>; D_ITEMS supplies only the label.
+    Rows with error = 1 give a null code and are dropped; 'error ... MetaVision only; null for CareVue'. ICU_CHART//<itemid>//<unit>
+    at $charttime; error = 1 rows dropped.
+- id: EV-0673
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/637
+  title: 'mimic-code issue #637: DOB for patients'
+  source: MIT-LCP/mimic-code
+  source_date: '2019-10-31'
+  accessed: '2026-12-08'
+  summary: >-
+    Maintainer: 'MIMIC-III has neonates (age ~ 0 years), and MIMIC-IV does not'; 'anything < 1 year is a neonate.
+    Typically it is 0 days as they are admitted when they are born.' Maintainer: 'MIMIC-III has neonates (age ~
+    0 years), and MIMIC-IV does not.'
+- id: EV-0674
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/288
+  title: 'mimic-code issue #288: Multiple hadm_ids for some icustay_ids in chartevents table'
+  source: MIT-LCP/mimic-code
+  source_date: '2017-08-20'
+  accessed: '2026-12-08'
+  summary: >-
+    Maintainers: a new icustay_id 'typically requires a patient to leave the ICU for >24h'; multiple hadm_id per
+    icustay_id are mostly administrative readmissions for organ donors. Multiple hadm_id per icustay_id in chartevents:
+    'we had a slight regression'.
+- {id: EV-0675, type: issue, url: 'https://github.com/MIT-LCP/mimic-code/issues/649', title: 'mimic-code issue #649:
+    the overlap ICUSTAY_ID with the difference HADM_ID', source: MIT-LCP/mimic-code, source_date: '2019-11-22',
+  accessed: '2026-12-08', summary: 'Maintainer (2019): ''unfortunately a known issue'' in v1.4.'}
+- id: EV-0676
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/159
+  title: 'mimic-code issue #159: admittime less than edouttime?'
+  source: MIT-LCP/mimic-code
+  source_date: '2016-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    Maintainer: order can be edregtime, admittime, edouttime, dischtime: 'registered in hospital system a little
+    later', then discharged from the ED. Order can be edregtime, admittime, edouttime, dischtime.
+- id: EV-0677
+  type: code
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/src/MIMIC_III_MEDS/messy.yaml#L100-L117
+  title: src/MIMIC_III_MEDS/messy.yaml (MESSY spec of MIMIC-III-MEDS 0.0.2), ADMISSIONS ED events
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    ED_REGISTRATION at $edregtime and ED_OUT at $edouttime; a null time yields no event. ED_REGISTRATION at $edregtime,
+    ED_OUT at $edouttime; null time gives no event.
+- id: EV-0678
+  type: docs
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/README.md#L110-L143
+  title: MIMIC-III-MEDS README (0.0.2), Code families table
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    Code family table: discharge, diagnoses, procedures, DRG and CPT all timed at the admission's dischtime. 'Where
+    MIMIC-III and MIMIC-IV record the same thing, the codes are spelled as MIMIC-IV-MEDS spells them, so that a
+    model or task definition carries over.' Code family table with the time of each family.
+- id: EV-0679
+  type: code
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/src/MIMIC_III_MEDS/messy.yaml#L132-L177
+  title: >-
+    src/MIMIC_III_MEDS/messy.yaml (MESSY spec of MIMIC-III-MEDS 0.0.2), ADMISSIONS demographic events
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    Events at $admittime; 'Nulls are deliberately not coalesced here'; RACE from $ethnicity. race: code RACE//<ethnicity>;
+    comment 'MIMIC-III's ethnicity holds the same race and ethnicity categories that MIMIC-IV (from v2.0) calls
+    race'.
+- id: EV-0680
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/547
+  title: >-
+    mimic-code issue #547: Extract data about patients before first ICU admission after hospital first admission
+  source: MIT-LCP/mimic-code
+  source_date: '2019-04-09'
+  accessed: '2026-12-08'
+  summary: >-
+    Maintainer: 'we have limited our data collection to patients who were admitted to the ICU. Consequently, every
+    patient hospitalization in the database will ultimately result in an ICU stay ... Any cohort you derive from
+    MIMIC-III will be biased' for pre-ICU questions. Maintainer: 'every patient hospitalization in the database
+    will ultimately result in an ICU stay'. Maintainer: every hospitalization in MIMIC-III includes an ICU stay.
+    Every hospitalization in the database includes an ICU stay.
+- id: EV-0681
+  type: docs
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/README.md#L92-L108
+  title: MIMIC-III-MEDS README (0.0.2), Raw data layout and tables not read
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    'Tables not read: NOTEEVENTS (free text), CALLOUT (ICU discharge requests), DATETIMEEVENTS (charted dates ...),
+    MICROBIOLOGYEVENTS, and the dictionaries CAREGIVERS and D_CPT'. MICROBIOLOGYEVENTS is listed under tables not
+    read. 'INPUTEVENTS_MV and PROCEDUREEVENTS_MV hold no rows ... they are still downloaded'.
+- id: EV-0682
+  type: code
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/src/MIMIC_III_MEDS/messy.yaml#L19-L40
+  title: src/MIMIC_III_MEDS/messy.yaml (MESSY spec of MIMIC-III-MEDS 0.0.2), sources block
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: 'exclude: [''NOTEEVENTS*'', ''noteevents*'', ''checksum_md5_*''].'
+- id: EV-0683
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MIMIC-III-CareVue/dataset.yaml#L1-L38
+  title: MEDS-DEV datasets/MIMIC-III-CareVue/dataset.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: '''It maps the hospital and ICU tables except notes, microbiology and charted dates''.'
+- id: EV-0684
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic-website/blob/81822278432bc33e101116427e05fa4f69265a01/docs/iii/tables/datetimeevents.md
+  title: MIMIC-III documentation (mimic-website source), The datetimeevents table
+  source: MIT-LCP/mimic-website
+  source_date: null
+  accessed: '2026-12-08'
+  summary: '''Number of rows: 4,485,937''.'
+- id: EV-0685
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic-website/blob/81822278432bc33e101116427e05fa4f69265a01/docs/iii/tables/callout.md
+  title: MIMIC-III documentation (mimic-website source), The callout table
+  source: MIT-LCP/mimic-website
+  source_date: null
+  accessed: '2026-12-08'
+  summary: '''Number of rows: 34499''.'
+- id: EV-0686
+  type: code
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/src/MIMIC_III_MEDS/messy.yaml#L517-L557
+  title: src/MIMIC_III_MEDS/messy.yaml (MESSY spec of MIMIC-III-MEDS 0.0.2), INPUTEVENTS_CV block
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    CareVue input events read amount, rate, units and order ids; stopped and newbottle are not read. input_amount
+    / input_rate point events at $charttime, emitted only when the amount or rate is non-empty.
+- id: EV-0687
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic-website/blob/81822278432bc33e101116427e05fa4f69265a01/docs/iii/tables/d_items.md
+  title: MIMIC-III documentation (mimic-website source), The d_items table
+  source: MIT-LCP/mimic-website
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    'there are duplicate ITEMID for each concept. For example, heart rate is captured both as an ITEMID of 211 (CareVue)
+    and as an ITEMID of 220045 (Metavision)'; 'additional ITEMID which correspond to misspellings or synonymous
+    descriptions'. 'UNITNAME ... is not always available, and this may be because the unit of measurement varies,
+    a unit of measurement does not make sense for the given data type, or the unit of measurement is simply missing.'
+- id: EV-0688
+  type: docs
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/README.md#L145-L160
+  title: MIMIC-III-MEDS README (0.0.2), Item ids and Units
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    'the CareVue chart ids (ICU_CHART//211//bpm, heart rate) have no MIMIC-IV counterpart, which is the charting-system
+    shift'. 'Every code that carries a numeric_value from a unit column ends in that unit ... UNK where missing
+    or blank ... the unit as recorded stays in unit_source_value'; siblings share a unit-less parent. 'The hospital
+    lab's item ids (D_LABITEMS, 50xxx) are shared with MIMIC-IV, so LAB//RESULT//50912//mg/dL means the same in
+    both datasets'.
+- id: EV-0689
+  type: code
+  url: >-
+    https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iii/concepts/firstday/vitals_first_day.sql#L33-L45
+  title: >-
+    mimic-code mimic-iii/concepts/firstday/vitals_first_day.sql (item ids per vital sign, CareVue and MetaVision)
+  source: MIT-LCP/mimic-code
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    Each vital sign lists CareVue and MetaVision item ids side by side, e.g. heart rate (211, 220045), mean BP (456,
+    52, 6702, 443, 220052, 220181, 225312). MeanBP items (456, 52, 6702, 443, 220052, 220181, 225312); SpO2 items
+    (646, 220277). MeanBP item ids for both systems.
+- id: EV-0690
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic-website/blob/81822278432bc33e101116427e05fa4f69265a01/docs/iii/about/io.md
+  title: MIMIC-III documentation (mimic-website source), Inputs and outputs
+  source: MIT-LCP/mimic-website
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    'for CareVue data, the rate and volume will be asynchronous, and only the CHARTTIME will be available. For rates,
+    the CHARTTIME will correspond to a start time ... For volumes, the CHARTTIME will correspond to an end time.'
+    'For Metavision data, there is no concept of a volume in the database: only a RATE ... the volumes in the database
+    for Metavision patients are derived from the rates.'
+- id: EV-0691
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/448
+  title: >-
+    mimic-code issue #448: inputevents_cv table has rows with 'rate' and 'amount' fields as null
+  source: MIT-LCP/mimic-code
+  source_date: '2018-07-26'
+  accessed: '2026-12-08'
+  summary: >-
+    Maintainer: null rate/amount rows occur because 'the treatment has stopped (see the stopped column)', 'a new
+    bag ... has been placed (see the newbottle column)', or 'the caregiver is not documenting the rate/amount'.
+- id: EV-0692
+  type: code
+  url: >-
+    https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iii/concepts/durations/dobutamine_dose.sql#L240-L250
+  title: mimic-code mimic-iii/concepts/durations/dobutamine_dose.sql
+  source: MIT-LCP/mimic-code
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    Comment: 'vaso_amount for carevue is not accurate'. "and statusdescription != 'Rewritten' -- only valid orders".
+- id: EV-0693
+  type: code
+  url: >-
+    https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iii/concepts/durations/norepinephrine_dose.sql#L1-L30
+  title: mimic-code mimic-iii/concepts/durations/norepinephrine_dose.sql
+  source: MIT-LCP/mimic-code
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    Comment on item 30120: 'measured in mcgkgmin ** there are clear errors, perhaps actually mcgmin'.
+- id: EV-0694
+  type: code
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/tests/test_mimic3_releases.py
+  title: >-
+    tests/test_mimic3_releases.py (leading zeros, error rows, CareVue inputs, >89 birth, outpatient labs, empty
+    MetaVision tables)
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    test_carevue_inputs_are_amount_and_rate_points. test_outpatient_labs_without_an_admission_are_kept. test_icd9_procedure_codes_keep_their_leading_zeros;
+    test_padded_codes. test_carevue_release_builds_with_empty_metavision_tables: no INFUSION//(START|END), PROCEDURE//(START|END)
+    or SUBJECT_WEIGHT_AT_INFUSION events; everything else as in the full build. Outpatient labs without an admission
+    are kept.
+- id: EV-0695
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic-website/blob/81822278432bc33e101116427e05fa4f69265a01/docs/iii/tables/inputevents_mv.md
+  title: MIMIC-III documentation (mimic-website source), The inputevents_mv table
+  source: MIT-LCP/mimic-website
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    'Rewritten - Incorrect information was input ... the rates/amounts described were not delivered and so should
+    not be used'; 'A bolus will be listed as ending one minute after it started'.
+- id: EV-0696
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/14
+  title: 'mimic-code issue #14: Negative (and excessive) quantities in IOEVENTS table'
+  source: MIT-LCP/mimic-code
+  source_date: '2015-10-22'
+  accessed: '2026-12-08'
+  summary: >-
+    Maintainer analysis: negative amounts in inputevents_mv 'appear to be associated with a cancellation'.
+- id: EV-0697
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic-website/blob/81822278432bc33e101116427e05fa4f69265a01/docs/iii/tables/chartevents.md
+  title: MIMIC-III documentation (mimic-website source), The chartevents table
+  source: MIT-LCP/mimic-website
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    'WARNING and ERROR are Metavision specific columns'; 'RESULTSTATUS and STOPPED are CareVue specific columns'.
+    'they are frequently repeated within CHARTEVENTS ... the values are copied from the database storing laboratory
+    values'; 'labevents should be taken as the ground truth'. 'even though laboratory values are captured elsewhere
+    (LABEVENTS), they are frequently repeated within CHARTEVENTS'.
+- id: EV-0698
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic-website/blob/81822278432bc33e101116427e05fa4f69265a01/docs/iii/tables/outputevents.md
+  title: MIMIC-III documentation (mimic-website source), The outputevents table
+  source: MIT-LCP/mimic-website
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    'ISERROR is a Metavision checkbox where a care giver can specify that an observation is an error.'
+- id: EV-0699
+  type: code
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/src/MIMIC_III_MEDS/messy.yaml#L497-L515
+  title: src/MIMIC_III_MEDS/messy.yaml (MESSY spec of MIMIC-III-MEDS 0.0.2), OUTPUTEVENTS block
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: Rows flagged iserror = 1 are dropped.
+- {id: EV-0700, type: issue, url: 'https://github.com/MIT-LCP/mimic-code/issues/154', title: 'mimic-code issue #154:
+    Measurements in chartevents where error = 1', source: MIT-LCP/mimic-code, source_date: '2016-11-21', accessed: '2026-12-08',
+  summary: mimic-code discussion on excluding error = 1 rows while keeping NULL.}
+- id: EV-0701
+  type: code
+  url: >-
+    https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iii/concepts/firstday/vitals_first_day.sql#L96-L108
+  title: >-
+    mimic-code mimic-iii/concepts/firstday/vitals_first_day.sql (SpO2 and glucose chart item ids)
+  source: MIT-LCP/mimic-code
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    '-- GLUCOSE, both lab and fingerstick': 807 Fingerstick Glucose, 811 Glucose (70-105), 1529 Glucose, 3745 BloodGlucose,
+    3744 Blood Glucose (CareVue chartevents item ids). CareVue chartevents glucose items exist: 807 Fingerstick
+    Glucose, 811 Glucose (70-105), 1529 Glucose, 3745, 3744 ('both lab and fingerstick').
+- id: EV-0702
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MIMIC-III-CareVue/predicates.yaml#L75-L94
+  title: MEDS-DEV datasets/MIMIC-III-CareVue/predicates.yaml, glucose
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    glucose predicates use LAB//RESULT//50931//mg/dL and LAB//RESULT//50809//mg/dL only. glucose: any of LAB//RESULT//50931//mg/dL,
+    LAB//RESULT//50809//mg/dL. Predicate definition and thresholds.
+- {id: EV-0703, type: issue, url: 'https://github.com/MIT-LCP/mimic-code/issues/613', title: 'mimic-code issue #613:
+    UCUM units?', source: MIT-LCP/mimic-code, source_date: '2019-09-13', accessed: '2026-12-08', summary: Open request
+    for UCUM units in MIMIC; none provided in MIMIC-III.}
+- id: EV-0704
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic-website/blob/81822278432bc33e101116427e05fa4f69265a01/docs/iii/tables/transfers.md
+  title: MIMIC-III documentation (mimic-website source), The transfers table
+  source: MIT-LCP/mimic-website
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    'If the ward is not an ICU then in most cases the care unit is null'; 'the same WARDID may be considered as
+    an ICU for patient A but not an ICU for patient B'.
+- id: EV-0705
+  type: code
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/src/MIMIC_III_MEDS/messy.yaml#L431-L445
+  title: src/MIMIC_III_MEDS/messy.yaml (MESSY spec of MIMIC-III-MEDS 0.0.2), TRANSFERS block
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: 'code: TRANSFER_TO//<eventtype>//<curr_careunit ?? UNK> at $intime.'
+- id: EV-0706
+  type: docs
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/README.md#L230-L234
+  title: MIMIC-III-MEDS README (0.0.2), Transfers
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    'a ward and the discharge rows have none, so they are TRANSFER_TO//transfer//UNK and TRANSFER_TO//discharge//UNK'.
+- id: EV-0707
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/206
+  title: 'mimic-code issue #206: Data source: hospital vs. ICU'
+  source: MIT-LCP/mimic-code
+  source_date: '2017-04-29'
+  accessed: '2026-12-08'
+  summary: >-
+    Maintainer: 'it's likely better to use that table by joining to hadm_id'; prescriptions frequently lie outside
+    the ICU stay.
+- id: EV-0708
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/332
+  title: 'mimic-code issue #332: When were MicrobiologyEvents data collected'
+  source: MIT-LCP/mimic-code
+  source_date: '2017-11-18'
+  accessed: '2026-12-08'
+  summary: >-
+    Maintainer: 'The time is when the specimen was collected. We don't have the time that the result was available.'
+- id: EV-0709
+  type: code
+  url: >-
+    https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/R/callback-itm.R#L41-L44
+  title: ricu R/callback-itm.R, mimic_sampling (microbiology times)
+  source: eth-mds/ricu
+  source_date: '2025-09-03'
+  accessed: '2026-12-08'
+  summary: mimic_sampling combines date and time with a 12-hour shift for date-only rows.
+- id: EV-0710
+  type: docs
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/README.md#L34-L76
+  title: MIMIC-III-MEDS README (0.0.2), Usage
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: '''The download fetches every table except NOTEEVENTS (free text, not read)''.'
+- id: EV-0711
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/354
+  title: 'mimic-code issue #354: CHARTDATE timestamp ambiguity'
+  source: MIT-LCP/mimic-code
+  source_date: '2017-12-20'
+  accessed: '2026-12-08'
+  summary: >-
+    Maintainer: for date-only notes 'the safest approach for predictive models is to only use the note on the next
+    day'; notes may be updated after charting.
+- id: EV-0712
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic-website/blob/81822278432bc33e101116427e05fa4f69265a01/docs/iii/tables/cptevents.md
+  title: MIMIC-III documentation (mimic-website source), The cptevents table
+  source: MIT-LCP/mimic-website
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    'There are two possible cost centers: ICU and Resp'; 'The respiratory cost center bills for ventilation regardless
+    of duration'; 'Non-invasive ventilation and mechanical ventilation use the same CPT code.'
+- id: EV-0713
+  type: docs
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/README.md#L198-L212
+  title: MIMIC-III-MEDS README (0.0.2), ICD-9 procedure codes
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    '0331 (insertion of a totally implantable vascular access device) and 331 (thoracoscopic lung biopsy) would
+    both become 331. In D_ICD_PROCEDURES, 3,882 codes collapse to 3,809.'
+- id: EV-0714
+  type: issue
+  url: https://github.com/mmcdermott/MEDS_extract/issues/143
+  title: >-
+    MEDS_extract issue #143: strings-first ingestion (read all CSV sources with infer_schema=False)
+  source: mmcdermott/MEDS_extract
+  source_date: '2026-07-23'
+  accessed: '2026-12-08'
+  summary: 'Upstream design issue: schema inference ''corrupts identifier-like values'' in MEDS_extract.'
+- id: EV-0715
+  type: docs
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/README.md#L214-L219
+  title: MIMIC-III-MEDS README (0.0.2), DRG
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    'The DRG title varies in spelling across rows of one code, so it is in text_value, not the description.'
+- id: EV-0716
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic-website/blob/81822278432bc33e101116427e05fa4f69265a01/docs/iii/tables/d_labitems.md
+  title: MIMIC-III documentation (mimic-website source), The d_labitems table
+  source: MIT-LCP/mimic-website
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    'Number of rows: 753'; 'the codes were assigned post-hoc, and may not be present for every lab measurement';
+    'the data is consistent across all years in the database. Consequently, there is usually only one ITEMID associated
+    with each concept'.
+- {id: EV-0717, type: issue, url: 'https://github.com/MIT-LCP/mimic-code/issues/643', title: 'mimic-code issue #643:
+    Lymphocytes and monocytes value and units mismatch?', source: MIT-LCP/mimic-code, source_date: '2019-11-08',
+  accessed: '2026-12-08', summary: 'Maintainer: ''in general you should not combine itemid for labs and be very
+    careful''.'}
+- id: EV-0718
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/199
+  title: 'mimic-code issue #199: Sequence in diagnoses_icd table'
+  source: MIT-LCP/mimic-code
+  source_date: '2017-04-19'
+  accessed: '2026-12-08'
+  summary: >-
+    Maintainer: 'seq_num = 1 typically indicates the primary reason for admission, but for seq_num > 1 the order
+    is less meaningful'.
+- {id: EV-0719, type: issue, url: 'https://github.com/MIT-LCP/mimic-code/issues/355', title: 'mimic-code issue #355:
+    Relation between diagnosis and billing', source: MIT-LCP/mimic-code, source_date: '2017-12-22', accessed: '2026-12-08',
+  summary: 'Maintainer: ''seq_num cannot be used to join between tables''.'}
+- {id: EV-0720, type: issue, url: 'https://github.com/MIT-LCP/mimic-code/issues/24', title: 'mimic-code issue #24:
+    47 diagnoses_icd.sequence are null. Why?', source: MIT-LCP/mimic-code, source_date: '2015-11-07', accessed: '2026-12-08',
+  summary: 'Maintainer: null entries ''appear in the raw hospital data for reasons unknown to us''.'}
+- id: EV-0721
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/655
+  title: >-
+    mimic-code issue #655: Which attributes can be seen as the pre-admission diagnosis and the discharge diagnosis?
+  source: MIT-LCP/mimic-code
+  source_date: '2019-12-18'
+  accessed: '2026-12-08'
+  summary: 'Maintainer: ''there is very little consistency in what people enter into it''.'
+- id: EV-0722
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/209
+  title: 'mimic-code issue #209: Discharge before admission?'
+  source: MIT-LCP/mimic-code
+  source_date: '2017-05-05'
+  accessed: '2026-12-08'
+  summary: >-
+    'select * from admissions where admittime > dischtime; finds 98 rows'; maintainer: 'They're pretty much all
+    administrative errors ... both the admission and discharge were on the same day'.
+- id: EV-0723
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/178
+  title: 'mimic-code issue #178: Deathtime before admittime?'
+  source: MIT-LCP/mimic-code
+  source_date: '2017-02-22'
+  accessed: '2026-12-08'
+  summary: >-
+    'In 88 cases, a patient's deathtime in admissions is before their admittime'; maintainer: errors in the hospital
+    database are reflected, plus organ-donor accounts.
+- id: EV-0724
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/1412
+  title: 'mimic-code issue #1412: The installation of MIMIC-III Clinical Database CareVue subset'
+  source: MIT-LCP/mimic-code
+  source_date: '2022-10-27'
+  accessed: '2026-12-08'
+  summary: >-
+    Maintainer (2022-12-21): 'it looks like that misses these hadm_id which do not have an associated subject_id
+    .. or are associated with another one? Not sure exactly ... who knows when I'll get around to updating the dataset'.
+- {id: EV-0725, type: issue, url: 'https://github.com/MIT-LCP/mimic-code/issues/503', title: 'mimic-code issue #503:
+    some icustay_id appear in inputevents_mv and inputevents_cv both', source: MIT-LCP/mimic-code, source_date: '2018-11-13',
+  accessed: '2026-12-08', summary: 'Maintainer: ''an icustay_id can occur in both but it will not be for the same
+    data''.'}
+- {id: EV-0726, type: release-notes, url: 'https://github.com/rvandewater/MIMIC_III_MEDS/releases/tag/0.0.2', title: MIMIC-III-MEDS
+    release 0.0.2, source: rvandewater/MIMIC_III_MEDS, source_date: '2026-12-06', accessed: '2026-12-08', summary: Release
+    0.0.2 published 2026-12-06 (tag 0.0.2 = commit ceae4073).}
+- {id: EV-0727, type: release-notes, url: 'https://github.com/rvandewater/MIMIC_III_MEDS/releases/tag/0.0.1', title: MIMIC-III-MEDS
+    release 0.0.1, source: rvandewater/MIMIC_III_MEDS, source_date: '2026-12-06', accessed: '2026-12-08', summary: Release
+    0.0.1 published 2026-12-06.}
+- id: EV-0728
+  type: code
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/pyproject.toml
+  title: pyproject.toml of MIMIC-III-MEDS 0.0.2 (dependencies, entry points)
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    dependencies: 'MEDS-extract[download]>=0.9.2,<0.10', 'sumeds>=0.6.11,<0.7'; entry points MIMIC-III and MIMIC-III-CareVue.
+- {id: EV-0729, type: issue, url: 'https://github.com/rvandewater/MIMIC_III_MEDS/issues?q=is%3Aissue', title: 'Issue
+    and PR lists of rvandewater/MIMIC_III_MEDS (both empty on 2026-12-08, via gh)', source: rvandewater/MIMIC_III_MEDS,
+  source_date: null, accessed: '2026-12-08', summary: No issues and no pull requests exist in the repository.}
+- id: EV-0730
+  type: code
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/src/MIMIC_III_MEDS/messy_carevue.yaml#L1-L42
+  title: >-
+    src/MIMIC_III_MEDS/messy_carevue.yaml (generated CareVue spec), header, sources and etl.dataset_name
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    'GENERATED FILE ... changing only this header, the dataset source bucket and etl.dataset_name'; base_url https://physionet.org/files/mimic3-carevue/1.4.
+- id: EV-0731
+  type: code
+  url: https://github.com/rvandewater/MIMIC_III_MEDS/commit/3092d189
+  title: Commit 'Give the CareVue subset its own spec; name the demo build MIMIC-III'
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    'New spec messy_carevue.yaml, registered as MIMIC-III-CareVue ... The carevue bucket is gone from the MIMIC-III
+    spec ... The demo baseline is regenerated: only its dataset name and timestamps change.'
+- id: EV-0732
+  type: docs
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/README.md#L291-L314
+  title: MIMIC-III-MEDS README (0.0.2), Summary statistics
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    'The demo and carevue baselines are committed (carevue from a 0.0.1 build of the CareVue subset); there is no
+    full baseline yet.'
+- id: EV-0733
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MIMIC-III-CareVue/requirements.txt
+  title: MEDS-DEV datasets/MIMIC-III-CareVue/requirements.txt (MIMIC-III-MEDS==0.0.2)
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    MIMIC-III-MEDS==0.0.2. MEDS-DEV pins MIMIC-III-MEDS 0.0.2, which is the latest release; 0.0.1 and 0.0.2 produce
+    the same events.
+- id: EV-0734
+  type: pr
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/427
+  title: 'MEDS-DEV PR #427: Add the MIMIC-III CareVue subset dataset'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-05'
+  accessed: '2026-12-08'
+  summary: >-
+    Checks listed: integration tests on the demo built from 0.0.2; label thresholds checked on the complete CareVue
+    build. 'Listed for 88 tasks: mortality, readmission, length of stay, ICU transfer, abnormal labs ..., phenotyping,
+    and some new-diagnosis and disease-progression tasks.' 'On the complete CareVue build (CHARTEVENTS included),
+    every listed task passes the label threshold'; 'no counts are given here'.
+- id: EV-0735
+  type: docs
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/README.md#L247-L289
+  title: MIMIC-III-MEDS README (0.0.2), Enriching code metadata with suMEDS
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    'Enrichment soft-fails: without internet the ETL still succeeds with codes.parquet as MEDS-Extract writes it';
+    dataset.json sumeds_enrichment.enriched.
+- id: EV-0736
+  type: docs
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/README.md#L221-L228
+  title: MIMIC-III-MEDS README (0.0.2), Inputs
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    CareVue: INFUSION//AMOUNT and INFUSION//RATE point events; MetaVision: INFUSION//START / INFUSION//END 'as in
+    MIMIC-IV-MEDS'.
+- id: EV-0737
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MIMIC-III-CareVue/README.md#L41-L130
+  title: MEDS-DEV datasets/MIMIC-III-CareVue/README.md, Supported Tasks
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    'That holds for these 85 tasks', followed by the list. Lists tasks/icu_transfer/in_hospital/first_24h.yaml and
+    tasks/icu_transfer/next_24h/first_24h.yaml. Listed new_diagnosis and disease_progression tasks. 'A task is listed
+    when every split of its cohort on the full CareVue build has at least 10 positive and 10 negative labels (cohorts
+    extracted with ACES 0.8.2).' Lists readmission/hospital/30d, four disease-specific variants, readmission/hospital_or_death/30d,
+    readmission/icu/30d and readmission/icu/same_hospital_stay. Listing rule and the 85 tasks.
+- id: EV-0738
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MIMIC-III-CareVue/predicates.yaml#L170-L196
+  title: MEDS-DEV datasets/MIMIC-III-CareVue/predicates.yaml, mean arterial pressure
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    map: any of ICU_CHART//52//mmHg, ICU_CHART//456//mmHg, ICU_CHART//6702//mmHg, ICU_CHART//443//mmHg; abnormally_low_map
+    value_max 65. abnormally_low_map: value_max 65 mmHg. map and abnormally_low_map definitions.
+- id: EV-0739
+  type: code
+  url: >-
+    https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/concept-dict.json#L3767-L3832
+  title: ricu concept-dict.json, concept map (mean arterial pressure)
+  source: eth-mds/ricu
+  source_date: '2025-09-03'
+  accessed: '2026-12-08'
+  summary: 'ricu map ids for mimic: [52, 443, 456, 6072, 220052, 220181, 225312].'
+- id: EV-0740
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/1623
+  title: >-
+    mimic-code issue #1623: Incomplete Extraction of Neonatal Blood Pressure and Oxygen Saturation Data - MIMIC
+    III
+  source: MIT-LCP/mimic-code
+  source_date: '2023-08-10'
+  accessed: '2026-12-08'
+  summary: >-
+    Open issue: incomplete extraction of neonatal blood pressure and oxygen saturation with the standard item ids.
+- id: EV-0741
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/1957
+  title: 'mimic-code issue #1957: Spo2 availability in mimic iii'
+  source: MIT-LCP/mimic-code
+  source_date: '2025-12-18'
+  accessed: '2026-12-08'
+  summary: >-
+    Open issue on SpO2 availability in a neonatal MIMIC-III cohort. Open issue on SpO2 availability in neonates.
+- id: EV-0742
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MIMIC-III-CareVue/predicates.yaml#L13-L16
+  title: MEDS-DEV datasets/MIMIC-III-CareVue/predicates.yaml, comment on labs
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    'Chemistry and blood-gas items are combined, as are MIMIC-III's two hemoglobin and two WBC items ... MIMIC-IV
+    adds its MetaVision charted copies of these labs; CareVue has none.'
+- id: EV-0743
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MIMIC-III-CareVue/predicates.yaml#L17-L26
+  title: MEDS-DEV datasets/MIMIC-III-CareVue/predicates.yaml, creatinine
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    creatinine: code LAB//RESULT//50912//mg/dL; abnormally_high_creatinine value_min 1.3. Predicate definition and
+    thresholds.
+- id: EV-0744
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MIMIC-III-CareVue/README.md#L132-L143
+  title: MEDS-DEV datasets/MIMIC-III-CareVue/README.md, Notes on the predicates
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    'A measurement needs a numeric value. CareVue has no charted copies of these labs, unlike MetaVision.' 'Diagnoses
+    are the ICD-9-CM parts of the MIMIC-IV entry's groups that a supported task uses, plus hyperlipidemia (ICD-9-CM
+    272.0-272.4).' 'Most new_diagnosis and disease_progression tasks have too few cases: the subset spans 2001-2008,
+    and subjects who came back during MIMIC-IV's period were removed, so few subjects have long follow-up.' Most
+    new_diagnosis and disease_progression tasks have too few cases.
+- id: EV-0745
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/icu_transfer/in_hospital/first_24h.yaml
+  title: MEDS-DEV task icu_transfer/in_hospital/first_24h
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    in_stay window requires no icu_admission in the first 24 h; label: icu_admission before discharge or death.
+    Trigger hospital_admission; input is everything up to 24 h after it, which includes the HOSPITAL_ADMISSION code
+    itself; label is a later icu_admission in the stay.
+- id: EV-0746
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MIMIC-III-CareVue/predicates.yaml#L198-L246
+  title: MEDS-DEV datasets/MIMIC-III-CareVue/predicates.yaml, diagnosis groups
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    Diagnosis groups as regexes, e.g. type_2_diabetes: '^DIAGNOSIS//ICD//9CM//(250|3620)'; comment 'MIMIC-III records
+    diagnoses per admission, without times; MIMIC-III-MEDS times them at discharge.' Diagnosis groups as ICD-9-CM
+    regexes.
+- id: EV-0747
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/new_diagnosis/after_discharge/essential_hypertension_1y.yaml
+  title: MEDS-DEV task new_diagnosis/after_discharge/essential_hypertension_1y
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    new_diagnosis/after_discharge task: history exclusion up to the trigger, 1-day gap, label is a diagnosis code
+    within 364 days.
+- id: EV-0748
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MIMIC-III-CareVue/predicates.yaml#L107-L131
+  title: MEDS-DEV datasets/MIMIC-III-CareVue/predicates.yaml, hemoglobin
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: 'abnormally_low_hemoglobin: value_max 13 g/dL. Predicate definition and thresholds.'
+- id: EV-0749
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MIMIC-III-CareVue/predicates.yaml#L1-L11
+  title: MEDS-DEV datasets/MIMIC-III-CareVue/predicates.yaml, anchor predicates
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    hospital_admission: regex ^HOSPITAL_ADMISSION//.* hospital_discharge: regex ^HOSPITAL_DISCHARGE//.* icu_admission:
+    regex ^ICU_ADMISSION//.* icu_discharge: regex ^ICU_DISCHARGE//.*
+- id: EV-0750
+  type: code
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/src/MIMIC_III_MEDS/messy.yaml#L613-L633
+  title: >-
+    src/MIMIC_III_MEDS/messy.yaml (MESSY spec of MIMIC-III-MEDS 0.0.2), PROCEDUREEVENTS_MV block
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    PROCEDURE//START//<itemid> and PROCEDURE//END//<itemid> from PROCEDUREEVENTS_MV (empty in the CareVue subset).
+    PROCEDURE//START / PROCEDURE//END from PROCEDUREEVENTS_MV.
+- id: EV-0751
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic-website/blob/81822278432bc33e101116427e05fa4f69265a01/docs/iii/tables/services.md
+  title: MIMIC-III documentation (mimic-website source), The services table
+  source: MIT-LCP/mimic-website
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    'if interested in identifying surgical patients, the recommended method is searching for patients admitted under
+    a surgical service'.
+- id: EV-0752
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MIMIC-III-CareVue/predicates.yaml#L54-L73
+  title: MEDS-DEV datasets/MIMIC-III-CareVue/predicates.yaml, potassium
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: Predicate definition and thresholds.
+- id: EV-0753
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MIMIC-III-CareVue/predicates.yaml#L28-L52
+  title: MEDS-DEV datasets/MIMIC-III-CareVue/predicates.yaml, sodium
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: Predicate definition and thresholds.
+- id: EV-0754
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MIMIC-III-CareVue/predicates.yaml#L144-L168
+  title: MEDS-DEV datasets/MIMIC-III-CareVue/predicates.yaml, platelets
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: Predicate definition and thresholds.
+- id: EV-0755
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MIMIC-III-CareVue/predicates.yaml#L133-L142
+  title: MEDS-DEV datasets/MIMIC-III-CareVue/predicates.yaml, wbc
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: Predicate definition and thresholds.
+- id: EV-0756
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MIMIC-III-CareVue/predicates.yaml#L96-L105
+  title: MEDS-DEV datasets/MIMIC-III-CareVue/predicates.yaml, bicarbonate
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: Predicate definition and thresholds.

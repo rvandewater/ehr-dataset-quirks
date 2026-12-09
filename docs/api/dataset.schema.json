@@ -1,0 +1,363 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Dataset profile",
+  "description": "Profile of one dataset: identity, versions, ETL, MEDS-DEV status, citations, issue log, gaps. Extra keys are allowed.",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "summary",
+    "identity",
+    "citations"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 40
+    },
+    "identity": {
+      "type": "object",
+      "required": [
+        "host",
+        "latest_version"
+      ],
+      "properties": {
+        "host": {
+          "type": "string"
+        },
+        "landing_page": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "access": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "licence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "latest_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "latest_version_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version_verified_from": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "doi": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "population": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sites": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "years": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sizes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sizes_source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "version_history": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "object",
+        "required": [
+          "version"
+        ],
+        "properties": {
+          "version": {
+            "type": "string"
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "changes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "structure_time": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "coding_systems": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "etl": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "meds_dev": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "role",
+          "text"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_:.-]+$"
+          },
+          "role": {
+            "enum": [
+              "dataset",
+              "paper",
+              "platform",
+              "etl",
+              "related"
+            ]
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "text": {
+            "type": "string"
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "bibtex": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^\\s*@"
+          }
+        }
+      }
+    },
+    "issue_log": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "object",
+        "required": [
+          "repo",
+          "url",
+          "title",
+          "takeaway"
+        ],
+        "properties": {
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "repo": {
+            "type": "string"
+          },
+          "number": {
+            "type": [
+              "integer",
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "enum": [
+              "issue",
+              "pr",
+              "discussion"
+            ]
+          },
+          "state": {
+            "enum": [
+              "open",
+              "closed",
+              "merged"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https?://"
+          },
+          "title": {
+            "type": "string"
+          },
+          "takeaway": {
+            "type": "string"
+          },
+          "findings": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "not_affected": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "object",
+        "required": [
+          "tag",
+          "statement"
+        ],
+        "properties": {
+          "tag": {
+            "type": "string"
+          },
+          "statement": {
+            "type": "string"
+          },
+          "supported_by": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string",
+              "pattern": "^EV-[0-9]{4,}$"
+            }
+          }
+        }
+      }
+    },
+    "gaps": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "object",
+        "required": [
+          "what"
+        ],
+        "properties": {
+          "what": {
+            "type": "string"
+          },
+          "tried": {
+            "type": [
+              "array",
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "sources_read": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1206 @@
+# Evidence records (sources that were opened). Schema: schema/evidence.schema.json. IDs are stable and global.
+dataset: MC-MED
+evidence:
+- id: EV-1049
+  type: landing-page
+  url: https://physionet.org/content/mc-med/1.0.1/
+  title: 'PhysioNet: Multimodal Clinical Monitoring in the Emergency Department (MC-MED) v1.0.1'
+  source: physionet.org
+  source_date: '2025-09-25'
+  accessed: '2026-12-09'
+  summary: >-
+    Header 'Published Sept. 25, 2025 · Version 1.0.1'; Discovery: DOI (v1.0.1) 10.13026/wvyw-g663, DOI (latest)
+    10.13026/xgx1-7x47; Versions: 1.0.0 March 3, 2025; 1.0.1 Sept. 25, 2025. Access box: 'Only credentialed users
+    who sign the DUA can access the files'; License 'PhysioNet Credentialed Health Data License 1.5.0'; Required
+    training 'CITI Data or Specimens Only Research'. Background: '118,385 adult ED visits to monitored beds of the
+    Stanford adult ED between September 2020 and September 2022'; Methods: '70,545 unique patients aged 18 or older',
+    STARR / Epic, Philips IntelliVue; Table 11 ED Disposition counts. Deidentification: 'Datetime fields are shifted
+    by a random interval for each patient (MRN) ... anchored between 2150 and 2350, preserving seasonality'; lists
+    the shifted fields per table. Table 1: Age 'Patient age in years at time of visit (Random perturbation of age
+    +/- 2 years, Ages greater than 90 set to 90)'; Deidentification: 'ages and date-times were randomly shifted
+    at the patient level'. Table 1: Hosp_LOS 'Length of hospital stay (including post-ED admission), days'; the
+    listed shifted timestamps are Arrival_time, Roomed_time, Dispo_time, Admit_time, Departure_time only. Visits:
+    'Data available at the time of patient arrival include: patient demographics ..., triage vital signs ..., triage
+    acuity ... and chief complaint'. Table 3 (Meds): Entry_date, Start_date, End_date of data type 'date'; Table
+    4 (PMH): Noted_date 'Date when the diagnosis was recorded', data type 'date'; both tables 'organized by patient
+    (MRN)'. Table 11: ED Disposition 'Discharge 70246 (59.34%)'. Table 1: Admit_time 'For admitted patients, time
+    of admission order'; Dispo_time 'Time of disposition decision'. Numerics: 'Where underlying observations are
+    made more frequently than once per minute, they are aggregated to the mean value over the 60 seconds preceding
+    the timestamp'; Source 'recorded by nursing (Chart) or derived directly from the monitoring database (Monitor)';
+    Methods: monitor data 'are associated with ED beds rather than patient visits'. Labs: 'Order_time is the shifted
+    time the test was ordered (which may not exactly match the timestamps in the orders table ...), and Result_time
+    gives the time the result was reported'; Rads: Result_time 'reflects when the attending radiologist's impression
+    was posted'. Visits: 'Data summarizing the visit itself include ED disposition ..., and primary diagnosis, by
+    ICD9 ... and ICD10 ... codes, accompanied by free-text descriptions (Dx_name)'; Table 1: Dx_ICD9/Dx_ICD10 'Primary
+    visit diagnosis'. Table 11: ED Disposition groups Discharge, Inpatient, Observation, ICU. Table 1: DC_dispo
+    'Final disposition of patient from the hospital'; Hosp_LOS; both are columns of visits.csv. Meds: 'Active indicates
+    whether a patient was thought to be using the medication at the time of the visit'; meds and PMH are 'organized
+    by patient (MRN)', i.e. one list per patient, not per visit. Visits: 'the visits table includes the number of
+    visits from a given patient in the dataset (Visits), the sequence of a given visit (Visit_no), the hours from
+    ED departure until a patient's next ED visit (Hours_to_next_visit), and the disposition of the next ED visit';
+    Table 1 rows. Methods, Train-Validation-Test Splits: random patient-level split and chronological split; 'This
+    results in 13,007 visits being removed from these sets, and exact splits of 78%, 11%, and 11%'. Data Description:
+    waveform folder structure with II/, Pleth/, Resp/ subfolders; Methods: 'waveform segments with constant values
+    for 10 seconds or longer were removed'. Orders: 'all orders placed by the ED physician during the visit'; Labs:
+    'results for lab tests ordered during the ED visit (CSN)'; Numerics: 'by visit (CSN)' from ED monitors. Table
+    11: ED Disposition ICU 2766 (2.34%). Numerics: 'Measure indicates one of 12 measurements' (listed); Data Description
+    lists the seven tables visits, pmh, meds, orders, labs, rads, numerics. Table 5: Component_result 'Lab result
+    (Removed results containing dates or names)'; Component_value 'Lab value (Sometimes identical to result, sometimes
+    different, e.g. result may be categorical and value numeric ...)', type string; Deidentification: 'Laboratory
+    results with qualitative free-text interpretations unique to a specific patient were removed.' Tables 2-6 list
+    the source columns, including NDC, Med_class, Med_subclass, Active, Start_date, CCS, DescCCS, Abnormal, Component_abnormal,
+    Component_nml_low/high. Table 1: Visit_no 'The visit number for this patient in the dataset'; cohort 'visits
+    to monitored beds'. Table 1: Dx_ICD9 'Primary visit diagnosis, ICD9 code'; Dx_ICD10 'Primary visit diagnosis,
+    ICD10 code'; Table 4: CodeType 'Whether code is ICD9 or ICD10'. Table 2: Procedure_ID 'Identifier for order
+    (Mapped to CPT codes)'; Table 3: Med_ID 'Medication identifier (mapped to NDC id)', NDC 'National Drug Code
+    identifier'. Table 1: Triage_Temp 'Temperature at triage (C)'; Table 7: 'Temp Body temperature, degrees Fahrenheit'.
+    Rads: 'Impression gives the de-identified free text summary of the resulting radiology report'; Deidentification:
+    'Radiology reports were deidentified with the Stanford MIDRC Penn Deidentifier ... Any PHI was replaced with
+    three underscores'. Orders: 'First_admin_time when a medication order is administered to a patient'; Table 2
+    has no dose or route column. Cohort: 'adult ED visits to monitored beds of the Stanford adult ED between September
+    2020 and September 2022'. Data Description lists only visits, pmh, meds, orders, labs, rads, numerics and waveforms.
+    Table 4: Noted_date 'Date when the diagnosis was recorded', type date. Table 2: Procedure_ID 'Identifier for
+    order (Mapped to CPT codes)'. Data Description: no DRG or billing table among the seven tables. Tables 3-4 date
+    types; Numerics one-minute means. Collection period and per-patient date shifting. Table 7: 'SpO2 Oxygen saturation
+    by pulse oximetry, %'. Times are absolute (shifted) ISO-8601 datetimes, not offsets from admission.
+- id: EV-1050
+  type: release-notes
+  url: https://physionet.org/content/mc-med/1.0.1/#release-notes
+  title: PhysioNet MC-MED v1.0.1, Release Notes section
+  source: physionet.org
+  source_date: '2025-09-25'
+  accessed: '2026-12-09'
+  summary: >-
+    'A small number of de-identified MRNs were re-generated to prevent possible overlap between de-ID MRNs and extant
+    (but unrelated) original MRNs.' MRNs re-generated in 1.0.1.
+- id: EV-1051
+  type: landing-page
+  url: https://physionet.org/content/mc-med/1.0.0/
+  title: 'PhysioNet: Multimodal Clinical Monitoring in the Emergency Department (MC-MED) v1.0.0'
+  source: physionet.org
+  source_date: '2025-03-03'
+  accessed: '2026-12-09'
+  summary: >-
+    v1.0.0 page, published March 3, 2025; Release Notes: 'This is a provisional submission for peer reviewers only
+    and will be updated when made public.'
+- id: EV-1052
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L52-L102
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: '_defaults: subject_id: $MRN; sources.dataset_version ''1.0.1''.'
+- id: EV-1053
+  type: paper
+  url: https://www.nature.com/articles/s41597-025-05419-5
+  title: >-
+    Kansal et al., MC-MED, multimodal clinical monitoring in the emergency department. Sci Data 12, 1094 (2025)
+  source: nature.com
+  source_date: '2025-07-01'
+  accessed: '2026-12-09'
+  summary: >-
+    Data Records: 'accessible through PhysioNet (where data can be downloaded by eligible researchers after signing
+    a data use agreement) and Nightingale Open Science (where data can be analyzed on a secure cloud computing environment
+    ...)'. Background & Summary: '118,385 adult ED visits to monitored beds of the Stanford Health Care ED between
+    September 2020 and September 2022'; Methods repeat the patient count. Methods, Deidentification: 'We generated
+    a time-shift value for each patient, measured in seconds, that is applied consistently to that patient's datetime
+    fields ... anchored to new dates between 2150 and 2350, preserving the approximate seasonality of each patient's
+    first visit ... time intervals between events in a patient's trajectory are preserved.' Deidentification: 'Age
+    at time of visit was altered by adding or subtracting a uniformly random number of years ranging from 0 to 2.
+    Adjusted ages below 18 ... were set to 18, and ages exceeding 90 were set to 90'; Technical Validation: 'ages
+    were randomly perturbed by adding a number from {-2,-1,0,1,2} to the original age'. Technical Validation, check
+    6: 'some diagnoses had missing Noted_date in the pmh table (typically marked as 1900-01-01), for which the de-identified
+    timestamp was set to 2150-01-01'. Technical Validation check 5: 'All event timestamps in a visit fall between
+    arrival and departure times, with certain appropriate exceptions (e.g. results reported after ED departure).'
+    'time intervals between events in a patient's trajectory are preserved'. Deidentification of datetime fields.
+    Two years from one Epic installation; no source-system change is documented.
+- id: EV-1054
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MC-MED/README.md#L44-L49
+  title: MEDS-DEV datasets/MC-MED/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'MC-MED has no public demo, so only build_full is provided.' 'Every predicate code has events in a full 0.3.0
+    build.'
+- id: EV-1055
+  type: docs
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/README.md#L42-L57
+  title: MC_MED_MEDS 0.4.0 README
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    'Only the tabular CSVs the ETL reads are downloaded (visits, orders, labs, rads, numerics, meds, pmh); the WFDB
+    waveform tree is skipped.'
+- id: EV-1056
+  type: landing-page
+  url: https://physionet.org/content/mc-med/1.0.1/#usage-notes
+  title: 'PhysioNet: Multimodal Clinical Monitoring in the Emergency Department (MC-MED) v1.0.1'
+  source: physionet.org
+  source_date: '2025-09-25'
+  accessed: '2026-12-09'
+  summary: >-
+    Usage Notes: 'MC-MED is from a single center, and data may contain noise or missingness. Time shifts and de-identification
+    protect privacy but may limit certain analyses.'
+- id: EV-1057
+  type: docs
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/README.md#L139-L145
+  title: MC_MED_MEDS 0.4.0 README
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    'Timestamps are shifted per patient into 2150-2350 by the dataset authors.' 'Rows matching none are dropped,
+    and MEDS-Extract logs a WARNING with the count ... In v1.0.1 every timestamp matches the first layout, so every
+    dropped row is one whose time is missing.' Timestamps caveat.
+- id: EV-1058
+  type: issue
+  url: https://github.com/rvandewater/MC_MED_MEDS/issues/25
+  title: 'MC_MED_MEDS #25: Emit an estimated MEDS_BIRTH instead of the per-visit AGE measurement'
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-30'
+  accessed: '2026-12-09'
+  summary: >-
+    'The paper doesn't say whether the age offset is drawn once per patient or once per visit. The data shows per
+    visit ... In 16,450 of 47,840 consecutive visit pairs, the recorded age goes down.' 'A first-visit-only version
+    (Visit_no == 1) also missed 494 patients, because their lowest Visit_no in the release is 2 or higher. The paper
+    doesn't explain why.' Proposal and analysis of the per-visit age perturbation. 494 patients without a Visit_no
+    == 1 row.
+- id: EV-1059
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L151-L162
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    visits.age: code 'AGE', time Arrival_time, numeric_value $Age; header note: 'no birth date exists, so age is
+    emitted as a numeric AGE event at each ED arrival and there is no MEDS_BIRTH'. visits.age block: code 'AGE'.
+- id: EV-1060
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/d1ebee115ead990bda33c4aad6d4e5e3bb243c95/src/MC_MED_MEDS/configs/event_configs.yaml#L418-L435
+  title: >-
+    MC_MED_MEDS main (d1ebee1) src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-12-04'
+  accessed: '2026-12-09'
+  summary: >-
+    subject_birth.birth: code 'MEDS_BIRTH' at birth_time written by the mcmed_subject_birth pre-stage; the age event
+    is gone. subject_birth.birth: MEDS_BIRTH (main only).
+- id: EV-1061
+  type: pr
+  url: https://github.com/rvandewater/MC_MED_MEDS/pull/26
+  title: 'MC_MED_MEDS PR #26: Replace per-visit AGE with one estimated MEDS_BIRTH per patient'
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-30'
+  accessed: '2026-12-09'
+  summary: >-
+    'The per-visit AGE measurement is replaced by one estimated MEDS_BIRTH per patient'; full-release table: 70,545
+    / 70,545 subjects with MEDS_BIRTH; multi-visit p1/p10/p50/p90/p99 difference -2.5/-1.6/0.0/+1.6/+2.5 years.
+    'PMH//... events at the 2150-01-01 placeholder: 47 -> 0 (all now at the patient's first ED arrival)'; 'Events
+    before MEDS_BIRTH: 50 -> a handful (fewer than 20), all PMH//... events with real dates'.
+- id: EV-1062
+  type: docs
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/d1ebee115ead990bda33c4aad6d4e5e3bb243c95/README.md#L341-L359
+  title: MC_MED_MEDS main (d1ebee1) README
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-12-04'
+  accessed: '2026-12-09'
+  summary: >-
+    Breaking changes '0.5.0 (2026-12-01)': AGE replaced by MEDS_BIRTH. Breaking changes section headed '0.5.0 (2026-12-01)'.
+- id: EV-1063
+  type: release-notes
+  url: https://pypi.org/project/MC-MED-MEDS/
+  title: 'PyPI: MC-MED-MEDS release history'
+  source: pypi.org
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    Latest version on PyPI is 0.4.0 (2026-11-27); no 0.5.0 release. Release history ends at 0.4.0 (2026-11-27).
+- id: EV-1064
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L375-L400
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    visits.hospital_discharge: time = max(Departure_time, Arrival_time + Hosp_LOS*86400 s); comment 'MC-MED has
+    no discharge timestamp ... Hosp_LOS is a whole number of days (0 for ~4% of admissions), so the result is clamped
+    to no earlier than ED departure'. visits.hospital_discharge block and comment.
+- id: EV-1065
+  type: docs
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/README.md#L169-L173
+  title: MC_MED_MEDS 0.4.0 README
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    'Hospital discharge has no timestamp in MC-MED ... It is still only accurate to about a day: in-stay vitals,
+    labs or orders can occur after it.'
+- id: EV-1066
+  type: pr
+  url: https://github.com/rvandewater/MC_MED_MEDS/pull/1
+  title: >-
+    MC_MED_MEDS PR #1: Fix code mapping problems found by running the ETL on MC-MED with suMEDS
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-05'
+  accessed: '2026-12-09'
+  summary: >-
+    Before the clamp the discharge preceded ED departure in 1,987 visits and 1.07M in-stay events came after it;
+    after: 0 visits and 6,669 events. 'In-stay events after the discharge: 1.07M -> 6,669'. Known limitations: 'Measurement
+    events whose value is missing are still emitted. MESSY has no row filter to drop them.' 'The largest case was
+    PAYOR//, about 60% of visits.' 'ED ICD-10 codes valid in suMEDS: 6,107 of 6,109'; 'ED ICD-9 codes valid in suMEDS:
+    3,715 of 3,718'. 'Chief-complaint codes drop from 10,750 to 752'; 'A complaint repeated within one CC field
+    yields duplicate events in different slots (a few dozen in total).'
+- id: EV-1067
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L174-L293
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    'Triage. MC-MED gives no separate triage timestamp, so triage is placed at ED arrival'; triage_acuity, triage_chief_complaint_1..8,
+    triage_temp/hr/rr/spo2/sbp/dbp all use *arrival_time.
+- id: EV-1068
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L535-L583
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    pmh events use time $Noted_date parsed as '%Y-%m-%d' first; meds: home_medication at Entry_date, home_medication_end
+    at End_date; neither sets hadm_id.
+- id: EV-1069
+  type: issue
+  url: https://github.com/rvandewater/MC_MED_MEDS/issues/27
+  title: >-
+    MC_MED_MEDS #27: PMH and home-medication entries dated near a visit seem to depend on a later visit
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-12-07'
+  accessed: '2026-12-09'
+  summary: >-
+    'pmh.csv and meds.csv are per-patient lists with dates only, and the ETL places each entry at 00:00 of its date';
+    'stamped dates and shifted clock times seem to be offset by part of a day, and an entry stamped on day D can
+    belong to D or D+1 in clock time'. 'it looks like a home-medication start dated around the admission, or a PMH
+    entry dated after the admission day, is in the release mostly when the patient came back to the ED later. A
+    model that sees such an entry during the stay can tell that the patient returned, and so that they survived';
+    counts as quoted in the statement; 'I don't have a clean fix to suggest'. Dependence of near-visit PMH/home-medication
+    entries on a later visit. PMH/home-medication dependence on a later visit.
+- id: EV-1070
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/d1ebee115ead990bda33c4aad6d4e5e3bb243c95/src/MC_MED_MEDS/configs/event_configs.yaml#L552-L576
+  title: >-
+    MC_MED_MEDS main (d1ebee1) src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-12-04'
+  accessed: '2026-12-09'
+  summary: >-
+    pmh &noted_time: Arrival_time (min over the patient's visits) if $Noted_date[:10] == '2150-01-01' else Noted_date.
+- id: EV-1071
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L535-L566
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    0.4.0 pmh events use Noted_date directly, with no placeholder handling. 'pmh.csv writes ICD codes without the
+    dot and labels them Dx10 / Dx9; the dot is restored (after the 3rd character, or the 4th for ICD-9 E codes)'.
+- id: EV-1072
+  type: docs
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/README.md#L61-L73
+  title: MC_MED_MEDS 0.4.0 README
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    'In MC-MED a CSN ... is the ED visit together with any hospital admission that follows it ... So hadm_id here
+    is set for every ED visit, including those that end in discharge from the ED without an admission ... There
+    is no ICU-stay id.'
+- id: EV-1073
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L14-L39
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: 'Header notes on MRN/CSN and hadm_id; visit-scoped events set hadm_id: $CSN.'
+- id: EV-1074
+  type: issue
+  url: https://github.com/rvandewater/alignEHR/issues/55
+  title: >-
+    alignEHR #55: Stay ids: HiRID, INSPIRE and AUMCdb write none, and the others name them five ways
+  source: rvandewater/alignEHR
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: Cross-ETL issue on stay-id naming that motivated renaming csn to hadm_id.
+- id: EV-1075
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L303-L320
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    visits.hospital_admission at Admit_time ('Only admitted visits have an Admit_time'); visits.ed_disposition code
+    ED_DISPOSITION//{ED_dispo} at Dispo_time.
+- id: EV-1076
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MC-MED/predicates.yaml#L14-L19
+  title: MEDS-DEV datasets/MC-MED/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'ED_DISPOSITION//ICU is the ED's decision to admit a patient to the ICU, at the disposition time (2.3% of visits).
+    The patient then boards in the ED until departure (median 2.3 h), so it precedes arrival in the ICU by a few
+    hours.' icu_admission: code ED_DISPOSITION//ICU. 'MC-MED records no ICU discharge and no labs or vital signs
+    after ED departure, so icu_discharge is deliberately undefined.' icu_admission: code ED_DISPOSITION//ICU with
+    explanatory comment. 'icu_discharge is deliberately undefined'.
+- id: EV-1077
+  type: pr
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/367
+  title: 'MEDS-DEV #367: Add the MC-MED dataset and its predicates'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-11-05'
+  accessed: '2026-12-09'
+  summary: >-
+    Predicates table: icu_admission 'placed at the disposition time, a median of 2.3 h (IQR 1.4-3.8 h) before the
+    patient leaves the ED'. 'It also has no labs or vital signs after ED departure (0 lab results, and no vital
+    sign more than 24 h after departure, for the ICU visits)'; per-task sample counts 78, 56, <20, 65, 83, 26. 'No
+    task lists MC-MED in supported_datasets' (state on 2026-11-05). Predicates table with exclusions: 'Whole-blood
+    i-STAT / blood-gas TCO2 excluded (median 28 vs 24 mmol/L)'; 'chosen from a suMEDS code summary of the full release
+    (codes seen in at least 20 subjects ...), not from patient-level data'. 'Whole-blood i-STAT / blood-gas TCO2
+    excluded (median 28 vs 24 mmol/L)'. Per-task sample counts for the first_24h abnormal-lab tasks.
+- id: EV-1078
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L507-L540
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    numerics.vital: code f"VITAL//{$Measure}//{$Source}" at $Time, numeric_value $Value. numerics.vital block.
+- id: EV-1079
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MC-MED/predicates.yaml#L121-L140
+  title: MEDS-DEV datasets/MC-MED/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    map = or(VITAL//MAP//Chart, VITAL//MAP//Monitor); 'Monitor values are means over the preceding minute.' map_1/_2
+    predicates.
+- id: EV-1080
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L428-L505
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    labs.lab and rads.radiology_report use Result_time; orders.order uses Order_time; orders.medication_administration
+    uses First_admin_time.
+- id: EV-1081
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L142-L425
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    ed_arrival, age, payor and all triage_* events share *arrival_time; ed_departure and ed_diagnosis_* share Departure_time;
+    hospital_discharge and death share the reconstructed discharge time.
+- id: EV-1082
+  type: pr
+  url: https://github.com/rvandewater/MC_MED_MEDS/pull/3
+  title: 'MC_MED_MEDS PR #3: Emit MEDS_DEATH for in-hospital deaths'
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-05'
+  accessed: '2026-12-09'
+  summary: >-
+    'n_events is unchanged because each death shares its timestamp with an existing event'; 'Every admitted death
+    has the same time as its HOSPITAL_DISCHARGE//Expired... event.' '810 MEDS_DEATH events for 810 subjects. That
+    is every death disposition in the source'. '58 subjects have an event after their MEDS_DEATH: 46 have in-stay
+    events a median of 4.5 h later ...; fewer than 20 have a later ED visit; fewer than 20 have a past-history or
+    home-medication entry dated after the death.' 810 MEDS_DEATH events; placement and later events.
+- id: EV-1083
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L334-L373
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    'ED diagnoses, recorded at ED departure (at the disposition decision for the ~0.2% of visits without a departure
+    time)'; ed_diagnosis_icd10_1 has text_value $Dx_name. ed_diagnosis_icd10_1..4 and ed_diagnosis_icd9_1..4 slots;
+    'Dx_ICD10 / Dx_ICD9 hold up to 4, joined by ", "'.
+- id: EV-1084
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L295-L332
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    ed_disposition (Dispo_time), hospital_admission (Admit_time), ed_departure with numeric_value $ED_LOS (Departure_time).
+- id: EV-1085
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L375-L425
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    visits.hospital_discharge: code f"HOSPITAL_DISCHARGE//{DC_dispo or 'UNK'}", numeric_value $Hosp_LOS; visits.death:
+    'MEDS_DEATH' if /^Expired/ in $DC_dispo. visits.death and hospital_discharge blocks.
+- id: EV-1086
+  type: pr
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/381
+  title: 'MEDS-DEV #381: MC-MED: the visit''s CSN is in hadm_id; build with MC-MED-MEDS 0.3.0'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    'the HOSPITAL_ADMISSION/DISCHARGE regexes match 64 and 35 codes' in a full 0.3.0 build. 'renames MC-MED-MEDS's
+    csn column (the visit's CSN) to hadm_id ... no predicate or task reads it'. HOSPITAL_ADMISSION/DISCHARGE regexes
+    match 64 and 35 codes in a full 0.3.0 build. Regex match counts 64 / 35.
+- id: EV-1087
+  type: docs
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/README.md#L149-L156
+  title: MC_MED_MEDS 0.4.0 README
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    'Deaths are in-hospital only. MC-MED records a death as a hospital discharge disposition starting with Expired,
+    and no death registry is linked, so deaths after discharge are not captured and a subject without MEDS_DEATH
+    is not known to be alive.' 'MEDS_DEATH is not always a subject's last event ... the source data has a few patients
+    with a later ED visit or a past-medical-history or home-medication entry dated after their death.' Deaths caveat.
+- id: EV-1088
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L401-L425
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    visits.death block with coalesce(max(Departure_time, Arrival_time + Hosp_LOS), Dispo_time). visits.death block.
+- id: EV-1089
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/d1ebee115ead990bda33c4aad6d4e5e3bb243c95/tests/regression/full_summary_stats.json
+  title: >-
+    MC_MED_MEDS main tests/regression/full_summary_stats.json (committed aggregate summary statistics of a full
+    build)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-12-04'
+  accessed: '2026-12-09'
+  summary: >-
+    counts.n_subjects_with_death 810; counts.n_subjects 70545. splits.by_split: train 56436, tuning 7054, held_out
+    7055 subjects. codes.n_unique_codes 56444; codes.n_codes_below_min_cell_size 45296 (min_cell_size 20). dataset.dataset_version
+    '1.0.1:0.5.0'; counts.n_subjects_with_birth 70545. per_subject.follow_up_days median 750 (from a build on main).
+- id: EV-1090
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/post_discharge/32d.yaml#L11-L12
+  title: MEDS-DEV task mortality/post_discharge/32d.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'Audit 2026-11: MC-MED removed: the dataset records deaths after discharge for 0 days, shorter than the 32.0-day
+    horizon'. Audit comment: 'records deaths after discharge for 0 days'.
+- id: EV-1091
+  type: docs
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/README.md#L176-L178
+  title: MC_MED_MEDS 0.4.0 README
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    'Not extracted: waveforms and waveform_summary.csv, the next-visit outcome columns (Hours_to_next_visit, Dispo_class_next_visit;
+    these follow from the next visit's events), and the lab panel-level fields'.
+- id: EV-1092
+  type: docs
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/README.md#L179-L181
+  title: MC_MED_MEDS 0.4.0 README
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    'Splits: MEDS-Extract draws its own random subject-level splits. To use MC-MED's provided split_random_* / split_chrono_*
+    files instead, convert them to a {split: [subject_ids]} JSON and pass it via external_splits_json_fp.' Both
+    the authors' splits and the ETL's split are patient-level, so one patient's visits never straddle splits; no
+    evidence of one person under several MRNs was found.
+- id: EV-1093
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MC-MED/predicates.yaml#L729-L740
+  title: MEDS-DEV datasets/MC-MED/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'Audit 2026-11: past-medical-history entries (PMH//ICD) record diseases the patient already has; without them
+    a patient whose history lists the disease counts as a new case ... (removing PMH codes from the inputs lowered
+    AUROC by 0.023 median, up to 0.066, on 25 MC-MED tasks). They extend the new exclusion only, never the label.'
+- id: EV-1094
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/new_diagnosis/after_discharge/essential_hypertension_1y.yaml#L26-L29
+  title: MEDS-DEV task new_diagnosis/after_discharge/essential_hypertension_1y.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'a dataset that records history elsewhere maps it there (MC-MED: past-medical-history codes)'.
+- id: EV-1095
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L40-L68
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    'Not extracted: the waveform records themselves (WFDB signal files, not tabular events), waveform_summary.csv,
+    ...'; sources.include lists seven CSVs.
+- id: EV-1096
+  type: issue
+  url: https://github.com/dkimlab/MCMED/issues/2
+  title: 'dkimlab/MCMED #2: ECG information missing'
+  source: dkimlab/MCMED
+  source_date: '2025-03-05'
+  accessed: '2026-12-09'
+  summary: >-
+    User: 'only one lead ECG (II) was taken, not a standard 12-lead ECG. Is this correct?' Maintainer comment (2025-07-28):
+    'yes, you are right'.
+- id: EV-1097
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MC-MED/README.md#L24-L40
+  title: MEDS-DEV datasets/MC-MED/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'MC-MED's labs and vital signs end at ED departure, so only patients still boarding in the ED more than a day
+    after their admission order qualify. On the full release each of these tasks extracts fewer than 100 samples
+    from about 48,000 admissions'.
+- id: EV-1098
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/readmission/icu/same_hospital_stay.yaml#L11-L22
+  title: MEDS-DEV task readmission/icu/same_hospital_stay.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: '''Unlisted (fewer than 10 positives or negatives in a split, ACES 0.8.2): MC-MED''.'
+- id: EV-1099
+  type: issue
+  url: https://github.com/dkimlab/MCMED/issues/6
+  title: >-
+    dkimlab/MCMED #6: Feature request: Add consciousness assessment data (e.g., GCS score) to the MCMED
+  source: dkimlab/MCMED
+  source_date: '2026-04-22'
+  accessed: '2026-12-09'
+  summary: >-
+    'the MCMED lacks any direct or proxy variables for patients' level of consciousness at triage or during ED stay,
+    such as the Glasgow Coma Scale (GCS) score or AVPU'; open, no maintainer reply as of 2026-12-09.
+- id: EV-1100
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L453-L484
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    labs.lab: numeric_value $Component_value::?float64, text_value $Component_result; comment 'numeric_value is
+    the parsed Component_value (null for non-numeric results); text_value keeps the raw Component_result (e.g. "Positive",
+    "<0.5")'.
+- id: EV-1101
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L428-L583
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    Columns referenced per table: meds uses Med_ID, Entry_date, End_date, Name; pmh uses CodeType, Code, Noted_date,
+    Desc10; labs uses Component_name, Component_units, Component_value, Component_result, Result_time; orders uses
+    Order_type, Procedure_ID, Procedure_name, Order_time, First_admin_time.
+- id: EV-1102
+  type: docs
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/README.md#L174-L178
+  title: MC_MED_MEDS 0.4.0 README
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    'Home medications are placed at Entry_date (when they were recorded), not Start_date, so they never appear before
+    the information was available.' 'Not extracted: ... the lab panel-level fields (Display_name, Abnormal, normal
+    ranges).'
+- id: EV-1103
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L21-L24
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    'MC-MED records only Medicare and Medicaid; the ~60% of visits with neither are PAYOR//UNK.'; header note on
+    quoted empty strings mapped to UNK.
+- id: EV-1104
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L163-L172
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: visits.payor block.
+- id: EV-1105
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L311-L410
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    hospital_admission: 'Only admitted visits have an Admit_time; all others drop (logged) here'; hospital_discharge:
+    'without one, both branches are null and the row drops'; death: 'A death visit without a Hosp_LOS falls back
+    to ED departure'.
+- id: EV-1106
+  type: issue
+  url: https://github.com/rvandewater/MC_MED_MEDS/issues/23
+  title: >-
+    MC_MED_MEDS #23: 761 codes without a description: slot-coded chief complaints, and IMO placeholder / invalid
+    ICD values
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-21'
+  accessed: '2026-12-09'
+  summary: >-
+    'Desc10 is blank for 25,807 of 754,115 Dx10 rows and 62 of 1,226 Dx9 rows' (row counts of pmh.csv by CodeType).
+    Section 2 table: 'IMO####: EHR placeholder codes (Intelligent Medical Objects), not ICD codes' (2 + 2 + 2 codes);
+    invalid ICD-9 shapes; '9 codes, 331 events'. 'Distinct complaints: all 752; occur in slot 1 at least once 721;
+    occur only in slots 2-8: 31 (348 events)'.
+- id: EV-1107
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MC-MED/predicates.yaml#L142-L146
+  title: MEDS-DEV datasets/MC-MED/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    Diagnosis-group predicates match both editions, e.g. heart_failure: '^(ED_DIAGNOSIS//ICD//10CM//I50|ED_DIAGNOSIS//ICD//9CM//428)'.
+    Diagnosis-group regexes over both editions.
+- id: EV-1108
+  type: docs
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/README.md#breaking-changes
+  title: MC_MED_MEDS 0.4.0 README
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    Breaking changes 0.3.0: 'ICD codes name the vocabulary and its edition apart, ICD//<edition>//<code>' with the
+    migration regex. Breaking changes '0.4.0 (2026-11-27)': chief-complaint codes get a description; 'Codes and
+    events are unchanged'. Breaking changes '0.3.0 (2026-11-20)' with migration regexes for each rename.
+- id: EV-1109
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L421-L583
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    orders: 'About 1% of orders (mostly medications) have an empty Procedure_ID; their Procedure_name is then the
+    only identifier'; labs.lab code f"LAB//{$Component_name}//{$_value_unit}"; meds code f"HOME_MEDICATION//START//{$Med_ID}".
+- id: EV-1110
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MC-MED/predicates.yaml#L25-L51
+  title: MEDS-DEV datasets/MC-MED/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    Predicate codes such as LAB//CREATININE//mg/dL, LAB//POC:CREATININE,ISTAT//mg/dL, LAB//SODIUM.WHOLE BLD//mmol/L.
+- id: EV-1111
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L228-L540
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    triage_temp code 'TRIAGE//TEMP//degC' unit 'Cel'; numerics unit '[degF]' if $Measure == 'Temp'; labs _value_unit
+    '... ?? "UNK"'.
+- id: EV-1112
+  type: docs
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/README.md#L109-L136
+  title: MC_MED_MEDS 0.4.0 README
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    Units table: 'none for Perf, Pain and the HRV measures, which have no stated unit'; 0.3.0: 'The unit in a lab
+    code is stripped of surrounding whitespace, and a blank one is UNK'.
+- id: EV-1113
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MC-MED/predicates.yaml#L103-L110
+  title: MEDS-DEV datasets/MC-MED/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    wbc comment: 'Counts without a unit and CSF counts are excluded.' wbc predicates and comment.
+- id: EV-1114
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L184-L227
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    'Chief complaints: one event per complaint (CC holds up to 8, joined by "," or ", ")' and the note on code_template
+    per slot.
+- {id: EV-1115, type: pr, url: 'https://github.com/rvandewater/MC_MED_MEDS/pull/24', title: 'MC_MED_MEDS PR #24:
+    Describe chief-complaint codes with their complaint text', source: rvandewater/MC_MED_MEDS, source_date: '2026-11-21',
+  accessed: '2026-12-09', summary: Adds the description for slot-1 complaints (released as 0.4.0).}
+- id: EV-1116
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L486-L505
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: 'rads.radiology_report: code f"RADIOLOGY//{$Study}", text_value $Impression at Result_time.'
+- id: EV-1117
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MC-MED/requirements.txt
+  title: MEDS-DEV datasets/MC-MED/requirements.txt
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: '''MC-MED-MEDS==0.3.0''.'
+- id: EV-1118
+  type: release-notes
+  url: https://github.com/rvandewater/MC_MED_MEDS/releases
+  title: MC_MED_MEDS GitHub releases (0.1.0 to 0.4.0)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    Releases 0.3.0 (2026-11-21) and 0.4.0 (2026-11-27, latest). Latest GitHub release 0.4.0; no 0.5.0 tag.
+- id: EV-1119
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MC-MED/predicates.yaml#L1-L3
+  title: MEDS-DEV datasets/MC-MED/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: '''Codes are those of MC-MED-MEDS 0.3.0 (unchanged for these predicates since 0.1.0).'''
+- id: EV-1120
+  type: pr
+  url: https://github.com/rvandewater/MC_MED_MEDS/pull/21
+  title: >-
+    MC_MED_MEDS PR #21: Combined: ICD editions, interval tokens, lab unit strip, cleanup intermediates, single-unit
+    stems
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: Combined PR carrying the ICD edition, interval token, lab unit strip and stem changes.
+- id: EV-1121
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L441-L583
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    orders.medication_administration: 'Medication orders only: first administration time (null for all other order
+    types -> dropped)'; meds: home_medication / home_medication_end.
+- id: EV-1122
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MC-MED/README.md#L24-L69
+  title: MEDS-DEV datasets/MC-MED/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'Supported Tasks: None of the current tasks. Every one of them needs a hospital or ICU stay, and MC-MED records
+    the ED visit only'; 'Diagnoses are dotted ICD codes: ED_DIAGNOSIS//ICD10CM//<code>'.
+- id: EV-1123
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/fixed_horizon/28d_after_first_24h_of_icu.yaml#L13-L22
+  title: MEDS-DEV task mortality/fixed_horizon/28d_after_first_24h_of_icu.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'Audit 2026-11: MC-MED removed: the dataset records deaths after discharge for 0 days, shorter than the 28.0-day
+    horizon'.
+- id: EV-1124
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/post_discharge/32d.yaml#L11-L14
+  title: MEDS-DEV task mortality/post_discharge/32d.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: Same audit comment for the 32-day post-discharge task.
+- id: EV-1125
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/fixed_horizon/7d_after_first_24h_of_icu.yaml#L1-L25
+  title: MEDS-DEV task mortality/fixed_horizon/7d_after_first_24h_of_icu.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    supported_datasets includes MC-MED; description: 'A record that ends before the horizon is over is labelled
+    negative.'
+- id: EV-1126
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/new_diagnosis/after_discharge_30d_blackout/all_cause_mortality_365d.yaml#L1-L22
+  title: MEDS-DEV task new_diagnosis/after_discharge_30d_blackout/all_cause_mortality_365d.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    supported_datasets includes MC-MED; 'Death within 365 days of a hospital discharge ... A record that ends before
+    the target window is over is labelled negative.'
+- id: EV-1127
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MC-MED/predicates.yaml#L1-L140
+  title: MEDS-DEV datasets/MC-MED/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    Predicate definitions and comments for hospital_admission, icu_admission, creatinine, sodium, bicarbonate, hemoglobin,
+    wbc, platelets, map.
+- id: EV-1128
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/readmission/hospital/30d.yaml#L10-L32
+  title: MEDS-DEV task readmission/hospital/30d.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    supported_datasets includes MC-MED; predicates hospital_discharge / hospital_admission. readmission/hospital/30d
+    lists MC-MED.
+- id: EV-1129
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L311-L320
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    hospital_admission exists only where visits.Admit_time is set. visits.hospital_admission block.
+- id: EV-1130
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MC-MED/predicates.yaml#L5-L12
+  title: MEDS-DEV datasets/MC-MED/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    hospital_admission: code regex ^HOSPITAL_ADMISSION//.* hospital_discharge: code regex ^HOSPITAL_DISCHARGE//.*;
+    'accurate to about a day'.
+- id: EV-1131
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L303-L310
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: visits.ed_disposition block.
+- id: EV-1132
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L142-L332
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: visits.ed_arrival, ed_roomed, ed_disposition, ed_departure blocks.
+- id: EV-1133
+  type: docs
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/README.md#L75-L89
+  title: MC_MED_MEDS 0.4.0 README
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: Events table.
+- id: EV-1134
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/in_hospital/first_24h.yaml#L10-L25
+  title: MEDS-DEV task mortality/in_hospital/first_24h.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: supported_datasets includes MC-MED.
+- id: EV-1135
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/new_diagnosis/after_discharge_30d_blackout/all_cause_mortality_365d.yaml#L13-L22
+  title: MEDS-DEV task new_diagnosis/after_discharge_30d_blackout/all_cause_mortality_365d.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: Still lists MC-MED.
+- id: EV-1136
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L538-L583
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: pmh and meds blocks.
+- id: EV-1137
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L336-L373
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: ed_diagnosis_* slots.
+- id: EV-1138
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L538-L566
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: pmh events.
+- id: EV-1139
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L336-L340
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: '''ED diagnoses, recorded at ED departure ...''.'
+- id: EV-1140
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L434-L440
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: orders.order block.
+- id: EV-1141
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L303-L400
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: ed_disposition and hospital_discharge blocks.
+- id: EV-1142
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L100-L102
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: '_defaults: subject_id: $MRN.'
+- id: EV-1143
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L142-L583
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: time expressions per event.
+- id: EV-1144
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/fixed_horizon/7d_after_first_24h_of_icu.yaml#L1-L8
+  title: MEDS-DEV task mortality/fixed_horizon/7d_after_first_24h_of_icu.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: '''A record that ends before the horizon is over is labelled negative.'''
+- id: EV-1145
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MC-MED/predicates.yaml#L25-L43
+  title: MEDS-DEV datasets/MC-MED/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: creatinine_1/_2 and abnormally_high_creatinine predicates.
+- id: EV-1146
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L466-L484
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: labs.lab block. labs.lab code template.
+- id: EV-1147
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MC-MED/predicates.yaml
+  title: MEDS-DEV datasets/MC-MED/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: No potassium predicate in the file. No glucose predicate in the file.
+- id: EV-1148
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MC-MED/predicates.yaml#L45-L70
+  title: MEDS-DEV datasets/MC-MED/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: sodium_1..3 and abnormally_low_sodium predicates.
+- id: EV-1149
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MC-MED/predicates.yaml#L82-L101
+  title: MEDS-DEV datasets/MC-MED/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: hemoglobin_1/_2 predicates and comment.
+- id: EV-1150
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MC-MED/predicates.yaml#L112-L119
+  title: MEDS-DEV datasets/MC-MED/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: platelets predicates.
+- id: EV-1151
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MC-MED/predicates.yaml#L72-L80
+  title: MEDS-DEV datasets/MC-MED/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: bicarbonate predicates and comment.
+- id: EV-1152
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L261-L540
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: numerics.vital code template and triage_spo2.
+- id: EV-1153
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MC-MED/predicates.yaml#L729-L732
+  title: MEDS-DEV datasets/MC-MED/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: PMH history predicates comment.
+- id: EV-1154
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L295-L425
+  title: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: visits events.
+- id: EV-1155
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L119-L141
+  title: MC_MED_MEDS 0.4.0 event_configs.yaml, static visit events
+  source: rvandewater/MC_MED_MEDS
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    In the MEDS build no outcome sits in static (null-time) rows: static codes are only GENDER, RACE and ETHNICITY;
+    dispositions and LOS are timed events and the next-visit columns are not extracted.
+- id: EV-1156
+  type: code
+  url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L466-L505
+  title: MC_MED_MEDS 0.4.0 event_configs.yaml, labs and rads
+  source: rvandewater/MC_MED_MEDS
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    Labs and radiology are placed at result time, not order time, so results are not visible before they were reported.

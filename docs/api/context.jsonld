@@ -1,0 +1,150 @@
+{
+ "@context": {
+  "schema": "https://schema.org/",
+  "skos": "http://www.w3.org/2004/02/skos/core#",
+  "prov": "http://www.w3.org/ns/prov#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "q": "https://example.org/ehr-dataset-quirks/graph/#",
+  "name": "schema:name",
+  "description": "schema:description",
+  "notation": "skos:notation",
+  "prefLabel": "skos:prefLabel",
+  "definition": "skos:definition",
+  "version": "schema:version",
+  "softwareVersion": "schema:softwareVersion",
+  "datePublished": "schema:datePublished",
+  "dateAccessed": "q:dateAccessed",
+  "dateChecked": "q:dateChecked",
+  "severity": "q:severity",
+  "scope": "q:scope",
+  "verification": "q:verification",
+  "category": "q:category",
+  "mitigation": "q:mitigation",
+  "evidenceType": "q:evidenceType",
+  "sourceName": "q:sourceName",
+  "kind": "q:kind",
+  "status": "q:status",
+  "codePattern": "q:codePattern",
+  "caveats": "q:caveats",
+  "basis": "q:basis",
+  "reason": "q:reason",
+  "entry": "q:medsDevEntry",
+  "citationText": "schema:citation",
+  "identifier": "schema:identifier",
+  "url": {
+   "@id": "schema:url",
+   "@type": "@id"
+  },
+  "codeRepository": {
+   "@id": "schema:codeRepository",
+   "@type": "@id"
+  },
+  "inScheme": {
+   "@id": "skos:inScheme",
+   "@type": "@id"
+  },
+  "about": {
+   "@id": "schema:about",
+   "@type": "@id"
+  },
+  "instanceOf": {
+   "@id": "dcterms:subject",
+   "@type": "@id"
+  },
+  "supportedBy": {
+   "@id": "prov:wasDerivedFrom",
+   "@type": "@id"
+  },
+  "contradictedBy": {
+   "@id": "q:contradictedBy",
+   "@type": "@id"
+  },
+  "affects": {
+   "@id": "q:affects",
+   "@type": "@id"
+  },
+  "limits": {
+   "@id": "q:limits",
+   "@type": "@id"
+  },
+  "observedIn": {
+   "@id": "q:observedIn",
+   "@type": "@id"
+  },
+  "introducedBy": {
+   "@id": "q:introducedBy",
+   "@type": "@id"
+  },
+  "mitigatedBy": {
+   "@id": "q:mitigatedBy",
+   "@type": "@id"
+  },
+  "relatedTo": {
+   "@id": "schema:isRelatedTo",
+   "@type": "@id"
+  },
+  "sameProblemAs": {
+   "@id": "q:sameProblemAs",
+   "@type": "@id"
+  },
+  "broader": {
+   "@id": "skos:broader",
+   "@type": "@id"
+  },
+  "narrower": {
+   "@id": "skos:narrower",
+   "@type": "@id"
+  },
+  "hasVersion": {
+   "@id": "dcterms:hasVersion",
+   "@type": "@id"
+  },
+  "hasTable": {
+   "@id": "schema:hasPart",
+   "@type": "@id"
+  },
+  "converts": {
+   "@id": "q:converts",
+   "@type": "@id"
+  },
+  "citedBy": {
+   "@id": "dcterms:isReferencedBy",
+   "@type": "@id"
+  },
+  "provides": {
+   "@id": "q:provides",
+   "@type": "@id"
+  },
+  "notAffectedBy": {
+   "@id": "q:notAffectedBy",
+   "@type": "@id"
+  },
+  "requires": {
+   "@id": "q:requires",
+   "@type": "@id"
+  },
+  "listedFor": {
+   "@id": "q:listedFor",
+   "@type": "@id"
+  },
+  "dataset": {
+   "@id": "q:dataset",
+   "@type": "@id"
+  },
+  "capability": {
+   "@id": "q:capability",
+   "@type": "@id"
+  },
+  "problem": {
+   "@id": "q:problem",
+   "@type": "@id"
+  },
+  "task": {
+   "@id": "q:task",
+   "@type": "@id"
+  },
+  "id": "@id",
+  "type": "@type"
+ }
+}

@@ -1,0 +1,402 @@
+id: OMOP
+name: OMOP CDM sources (generic OMOP to MEDS route)
+summary: 'Not a dataset but a schema: any OMOP CDM 5.3/5.4 source converted to MEDS with OMOP_MEDS (current) or
+  meds_etl (superseded). The two converters differ in codes, times and leak handling, and OMOP_MEDS changed substantially
+  in 0.7.0. Source conventions (midnight for unknown time, billing rows at visit start) decide which tasks are valid.'
+proposed_tags: []
+identity:
+  host: n/a (schema; each source has its own host)
+  landing_page: https://github.com/rvandewater/OMOP_MEDS
+  access: Per source
+  licence: Per source; OMOP_MEDS and meds_etl are open source
+  latest_version: OMOP CDM v5.4 (v5.3 also supported; 5.5 configs exist in OMOP_MEDS)
+  latest_version_date: null
+  version_verified_from: https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/omop-versions.md
+  doi: null
+  population: Per source
+  sites: Per source
+  years: Per source
+  sizes: null
+  sizes_source: null
+version_history:
+- version: OMOP CDM v5.3
+  date: null
+  changes: Value used for dataset_version in this entry; e.g. discharge_to_concept_id
+  source: https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/omop-versions.md
+- version: OMOP CDM v5.4
+  date: null
+  changes: Value used for dataset_version; renames such as discharged_to_concept_id, procedure end fields
+  source: https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/omop-versions.md
+- version: OMOP_MEDS 0.7.0
+  date: '2026-12-03'
+  changes: Billing leak guard on by default, midnight rule, concept_code codes, categorical values, time rules
+  source: https://github.com/rvandewater/OMOP_MEDS/releases
+- version: OMOP_MEDS 0.6.0
+  date: '2026-11-25'
+  changes: Empty datetimes to 23:59:59
+  source: https://github.com/rvandewater/OMOP_MEDS/releases
+- version: OMOP_MEDS 0.5.0
+  date: '2026-11-12'
+  changes: Not read
+  source: https://github.com/rvandewater/OMOP_MEDS/releases
+- version: OMOP_MEDS 0.4.0
+  date: '2026-11-03'
+  changes: Not read
+  source: https://github.com/rvandewater/OMOP_MEDS/releases
+- version: meds_etl 0.3.11
+  date: '2025-07-07'
+  changes: Last release; no notes
+  source: https://github.com/Medical-Event-Data-Standard/meds_etl/releases
+- version: meds_etl 0.3.9
+  date: '2025-03-28'
+  changes: discharged_to events at visit end
+  source: https://github.com/Medical-Event-Data-Standard/meds_etl/releases
+structure_time: Person-level tables with *_date and *_datetime pairs; unknown time is NULL or 00:00:00 depending
+  on the source; visits may overlap; visit_detail holds unit-level segments.
+coding_systems: Standard concepts (SNOMED, LOINC, RxNorm, ...) plus source concepts and source values; converters
+  choose between them.
+etl:
+  repo: https://github.com/rvandewater/OMOP_MEDS
+  version_read: 0.7.0
+  commit_read: 5115be6cbe7d6af61c122529679ba5a5bc7f6522
+  release_date: '2026-12-03'
+  builds_on: MEDS-Extract (meds-extract-run spec=OMOP)
+  tables_mapped:
+  - person
+  - death
+  - observation
+  - measurement
+  - visit_occurrence
+  - observation_period
+  - drug_exposure
+  - specimen
+  - device_exposure
+  - dose_era
+  - condition_occurrence
+  - drug_era
+  - procedure_occurrence
+  - condition_era
+  - note
+  - visit_detail
+  - payer_plan_period (opt-in)
+  - note_nlp (opt-in)
+  - episode (opt-in)
+  tables_not_mapped:
+  - cost
+  - location
+  - fact_relationship
+  - episode_event
+  - cohort tables
+  - note text
+  notes: main (a750148, 2026-12-08) is two commits ahead of v0.7.0 (docs and pre-MEDS hardening).
+  other_routes:
+  - name: meds_etl (meds_etl_omop) 0.3.11
+    url: https://github.com/Medical-Event-Data-Standard/meds_etl
+    note: Superseded; MEDS 0.3.3; source concepts; 'end' column; read at main 319ed76 (18 commits after 0.3.11)
+  - name: FEMR Stanford pipeline
+    url: https://github.com/som-shahlab/femr
+    note: STARR-specific transforms (move_billing_codes, move_to_day_end); prior art for the 0.7.0 guards
+meds_dev:
+  entry: []
+  commit_read: ec074667122d11295a34cf8743fd713b45f00a81
+  etl_version_pinned: OMOP_MEDS==0.7.0 (in EHRShot-OMOP and INSPECT-OMOP)
+  tasks_listed: 0
+  tasks_notes: 'No generic OMOP entry (removed 2025, MEDS-DEV #132/#180); see EHRSHOT and INSPECT.'
+citations: []
+issue_log:
+- date: '2026-11-28'
+  repo: rvandewater/OMOP_MEDS
+  number: 54
+  kind: issue
+  state: closed
+  url: https://github.com/rvandewater/OMOP_MEDS/issues/54
+  title: Midnight-filled datetimes are kept at 00:00:00 and leak same-day events
+  takeaway: Midnight-filled times leak; fixed by option in 0.7.0.
+  findings:
+  - OMOP-L003
+- date: '2026-11-28'
+  repo: rvandewater/OMOP_MEDS
+  number: 48
+  kind: issue
+  state: closed
+  url: https://github.com/rvandewater/OMOP_MEDS/issues/48
+  title: Event codes built from concept_id collide with real codes
+  takeaway: concept_id codes collide.
+  findings:
+  - OMOP-C002
+- date: '2026-11-28'
+  repo: rvandewater/OMOP_MEDS
+  number: 50
+  kind: issue
+  state: closed
+  url: https://github.com/rvandewater/OMOP_MEDS/issues/50
+  title: Categorical results (value_as_concept_id) are dropped
+  takeaway: Categorical results dropped.
+  findings:
+  - OMOP-M003
+- date: '2026-11-29'
+  repo: rvandewater/OMOP_MEDS
+  number: 67
+  kind: issue
+  state: closed
+  url: https://github.com/rvandewater/OMOP_MEDS/issues/67
+  title: 'Gender code built from gender_source_concept_id: GENDER//0'
+  takeaway: GENDER//0.
+  findings:
+  - OMOP-C005
+- date: '2026-11-30'
+  repo: rvandewater/OMOP_MEDS
+  number: 91
+  kind: issue
+  state: closed
+  url: https://github.com/rvandewater/OMOP_MEDS/issues/91
+  title: Era start events carry occurrence counts only known at era end
+  takeaway: Era counts leak.
+  findings:
+  - OMOP-L006
+- date: '2026-11-30'
+  repo: rvandewater/OMOP_MEDS
+  number: 94
+  kind: issue
+  state: closed
+  url: https://github.com/rvandewater/OMOP_MEDS/issues/94
+  title: 'Tracking: extract more from OMOP tables (survey results)'
+  takeaway: Field survey and 0.7.0 status.
+  findings:
+  - OMOP-M004
+- date: '2026-12-02'
+  repo: rvandewater/OMOP_MEDS
+  number: 116
+  kind: issue
+  state: open
+  url: https://github.com/rvandewater/OMOP_MEDS/issues/116
+  title: nlp_features is broken when enabled
+  takeaway: nlp_features broken.
+  findings:
+  - OMOP-M002
+- date: '2026-12-07'
+  repo: rvandewater/OMOP_MEDS
+  number: 122
+  kind: issue
+  state: open
+  url: https://github.com/rvandewater/OMOP_MEDS/issues/122
+  title: Billing rows without a visit that copy a visit-linked billing row stay on their date
+  takeaway: Visit-less billing copies.
+  findings:
+  - OMOP-L002
+- date: '2025-04-04'
+  repo: rvandewater/OMOP_MEDS
+  number: 6
+  kind: issue
+  state: closed
+  url: https://github.com/rvandewater/OMOP_MEDS/issues/6
+  title: Make config for All of Us
+  takeaway: All of Us configuration.
+  findings:
+  - OMOP-Q003
+- date: '2024-04-04'
+  repo: Medical-Event-Data-Standard/meds_etl
+  number: 17
+  kind: pr
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/meds_etl/pull/17
+  title: Fix critical bug that lost data (PR)
+  takeaway: Early data-loss bug.
+  findings:
+  - OMOP-Q002
+- date: '2024-05-11'
+  repo: Medical-Event-Data-Standard/meds_etl
+  number: 28
+  kind: issue
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/meds_etl/issues/28
+  title: end times in properties leak future information
+  takeaway: '''end'' column leaks.'
+  findings:
+  - OMOP-L004
+- date: '2024-06-19'
+  repo: Medical-Event-Data-Standard/meds_etl
+  number: 32
+  kind: issue
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/meds_etl/issues/32
+  title: source/non-standard codes are intentional
+  takeaway: Source codes intentional.
+  findings:
+  - OMOP-C001
+- date: '2025-05-07'
+  repo: Medical-Event-Data-Standard/meds_etl
+  number: 61
+  kind: issue
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/meds_etl/issues/61
+  title: null times with +00:00 format
+  takeaway: Timezone suffix gives null times.
+  findings:
+  - OMOP-T003
+- date: '2025-04-07'
+  repo: Medical-Event-Data-Standard/meds_etl
+  number: 58
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/meds_etl/issues/58
+  title: supertype error on datetime columns (All of Us export)
+  takeaway: All of Us tz-aware error.
+  findings:
+  - OMOP-T003
+not_affected: []
+gaps:
+- what: OHDSI CDM convention pages
+  tried: 'Quoted through OMOP_MEDS issue #54 and docs; ohdsi.github.io not opened directly'
+- what: 'OMOP_MEDS release notes for 0.1.0-0.5.0 and issue bodies other than #6, #48, #50, #54, #67, #91, #94, #116,
+    #117, #122'
+  tried: Titles and dates listed only
+- what: Exact dates of several meds_etl issues (dates left null where not retained)
+  tried: Issue list read earlier in the session
+- what: All of Us specifics beyond the three issues (CDR versions, date shifting, suppression rules)
+  tried: No All of Us documentation was opened
+- what: Default value of join_on_visit in the shipped configuration
+  tried: Only the function signature default (True) was read
+- what: docs/reference/codes.md, options.md, optional-tables.md, vocabulary.md
+  tried: Not read in detail
+- what: Citation for OMOP_MEDS / meds_etl
+  tried: No CITATION file looked up
+sources_read:
+- url: https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/record-type.md
+  type: docs
+  note: 'OMOP_MEDS docs: record type and billing leak guard (v0.7.0)'
+- url: https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/src/OMOP_MEDS/configs/pre_MEDS/common.yaml#L17-L23
+  type: code
+  note: 'OMOP_MEDS configs/pre_MEDS/common.yaml: known_at_visit_end (v0.7.0)'
+- url: https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/upgrading.md
+  type: docs
+  note: 'OMOP_MEDS docs: upgrading (v0.7.0)'
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md
+  type: docs
+  note: MEDS-DEV datasets/EHRShot-OMOP/README.md
+- url: https://github.com/rvandewater/OMOP_MEDS/issues/122
+  type: issue
+  note: 'OMOP_MEDS #122: Billing rows without a visit that copy a visit-linked billing row stay on their date'
+- url: https://github.com/rvandewater/OMOP_MEDS/issues/54
+  type: issue
+  note: 'OMOP_MEDS #54: Midnight-filled datetimes are kept at 00:00:00 and leak same-day events'
+- url: https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/times.md
+  type: docs
+  note: 'OMOP_MEDS docs: times (v0.7.0)'
+- url: https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md
+  type: docs
+  note: 'OMOP_MEDS docs: time handling (v0.7.0)'
+- url: https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py#L119-L142
+  type: code
+  note: 'meds_etl omop.py: cast_to_datetime'
+- url: https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py#L285-L309
+  type: code
+  note: 'meds_etl omop.py: metadata columns (visit_id, unit, end)'
+- url: https://github.com/Medical-Event-Data-Standard/meds_etl/issues/28
+  type: issue
+  note: 'meds_etl #28: end times in properties leak future information'
+- url: https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py#L672-L729
+  type: code
+  note: 'meds_etl omop.py: table definitions'
+- url: https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/visits.md
+  type: docs
+  note: 'OMOP_MEDS docs: visits (v0.7.0)'
+- url: https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/src/OMOP_MEDS/configs/event_configs.yaml
+  type: code
+  note: OMOP_MEDS event_configs.yaml (v0.7.0)
+- url: https://github.com/rvandewater/OMOP_MEDS/issues/91
+  type: issue
+  note: 'OMOP_MEDS #91: Era start events carry occurrence counts only known at era end'
+- url: https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/src/OMOP_MEDS/pre_meds_utils.py#L420-L495
+  type: code
+  note: OMOP_MEDS pre_meds_utils.get_patient_link (v0.7.0)
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md
+  type: docs
+  note: MEDS-DEV datasets/INSPECT-OMOP/README.md
+- url: https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/splits.md
+  type: docs
+  note: 'OMOP_MEDS docs: splits (v0.7.0)'
+- url: https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py
+  type: code
+  note: meds_etl src/meds_etl/omop.py (main)
+- url: https://github.com/Medical-Event-Data-Standard/meds_etl/issues/61
+  type: issue
+  note: 'meds_etl #61: null times with +00:00 format'
+- url: https://github.com/Medical-Event-Data-Standard/meds_etl/issues/58
+  type: issue
+  note: 'meds_etl #58: supertype error on datetime columns (All of Us export)'
+- url: https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/README.md
+  type: docs
+  note: meds_etl README (main)
+- url: https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/meds-etl-omop.md
+  type: docs
+  note: 'OMOP_MEDS docs: comparison with meds_etl_omop (v0.7.0)'
+- url: https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/concepts.md
+  type: docs
+  note: 'OMOP_MEDS docs: concepts (v0.7.0)'
+- url: https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/notes.md
+  type: docs
+  note: 'OMOP_MEDS docs: notes (v0.7.0)'
+- url: https://github.com/rvandewater/OMOP_MEDS/issues/116
+  type: issue
+  note: 'OMOP_MEDS #116: nlp_features is broken when enabled'
+- url: https://github.com/rvandewater/OMOP_MEDS/issues/50
+  type: issue
+  note: 'OMOP_MEDS #50: Categorical results (value_as_concept_id) are dropped'
+- url: https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/values.md
+  type: docs
+  note: 'OMOP_MEDS docs: values (v0.7.0)'
+- url: https://github.com/rvandewater/OMOP_MEDS/issues/94
+  type: issue
+  note: 'OMOP_MEDS #94: Tracking: extract more from OMOP tables (survey results)'
+- url: https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py#L206-L233
+  type: code
+  note: 'meds_etl omop.py: code selection (source concept preferred)'
+- url: https://github.com/Medical-Event-Data-Standard/meds_etl/issues/32
+  type: issue
+  note: 'meds_etl #32: source/non-standard codes are intentional'
+- url: https://github.com/rvandewater/OMOP_MEDS/issues/48
+  type: issue
+  note: 'OMOP_MEDS #48: Event codes built from concept_id collide with real codes'
+- url: https://github.com/Medical-Event-Data-Standard/meds_etl/issues/35
+  type: issue
+  note: 'meds_etl #35: unit from unit_concept_id when unit_source_value is null'
+- url: https://github.com/rvandewater/OMOP_MEDS/issues/67
+  type: issue
+  note: 'OMOP_MEDS #67: Gender code built from gender_source_concept_id: GENDER//0'
+- url: https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/omop-versions.md
+  type: docs
+  note: 'OMOP_MEDS docs: OMOP versions (v0.7.0)'
+- url: https://github.com/Medical-Event-Data-Standard/meds_etl/pull/17
+  type: pr
+  note: 'meds_etl #17: Fix critical bug that lost data (PR)'
+- url: https://github.com/Medical-Event-Data-Standard/meds/issues/17
+  type: issue
+  note: 'meds #17: All of Us OMOP export (extra person columns, partial tables)'
+- url: https://github.com/Medical-Event-Data-Standard/meds_etl/issues/18
+  type: issue
+  note: 'meds_etl #18: All of Us workbench error'
+- url: https://github.com/rvandewater/OMOP_MEDS/issues/6
+  type: issue
+  note: 'OMOP_MEDS #6: Make config for All of Us'
+- url: https://github.com/Medical-Event-Data-Standard/meds_etl/issues/60
+  type: issue
+  note: 'meds_etl #60: upgrade to MEDS 0.4'
+- url: https://github.com/Medical-Event-Data-Standard/meds_etl/issues/51
+  type: issue
+  note: 'meds_etl #51: proposal to deprecate in favour of OMOP_MEDS'
+- url: https://github.com/rvandewater/OMOP_MEDS/issues/117
+  type: issue
+  note: 'OMOP_MEDS #117: Follow-ups from the 0.7.0 release review'
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/132
+  type: issue
+  note: 'MEDS-DEV #132: Separate OMOP dataset into Columbia and Stanford datasets'
+- url: https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/redivis.md
+  type: docs
+  note: 'OMOP_MEDS docs: Redivis datasets (v0.7.0)'
+- url: https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/README.md
+  type: docs
+  note: OMOP_MEDS README (v0.7.0)
+- url: https://github.com/som-shahlab/femr/blob/a67aad87c44c4ec9581c65d079287b27ceb391fc/src/femr/transforms/stanford.py
+  type: code
+  note: FEMR transforms/stanford.py (STARR-OMOP transforms)

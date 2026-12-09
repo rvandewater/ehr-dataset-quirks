@@ -1,0 +1,338 @@
+# Task support: status of each capability an ACES task may need. Schema: schema/task_support.schema.json.
+dataset: HiRID
+etl_release: 0.3.0
+capabilities:
+- capability: hospital_admission
+  status: not-possible
+  code_pattern: ICU_ADMISSION (MEDS-DEV alias; this is the ICU admission)
+  caveats: >-
+    HiRID records no hospital admission. MEDS-DEV's predicates.yaml sets hospital_admission to the literal code
+    ICU_ADMISSION, so a task triggered on it starts at ICU admission. Releases up to 0.2.0 named this same ICU event
+    HOSPITAL_ADMISSION; a pattern for both is ^(HOSPITAL|ICU)_ADMISSION$.
+  findings: [HiRID-T005, HiRID-S002, HiRID-E004]
+  verification: verified
+  supported_by: [EV-0590, EV-0532, EV-0582]
+- capability: hospital_discharge
+  status: not-possible
+  code_pattern: ICU_DISCHARGE (MEDS-DEV alias; last ICU observation)
+  caveats: >-
+    No hospital discharge time or destination exists. MEDS-DEV aliases hospital_discharge to ICU_DISCHARGE, which
+    is itself constructed (last observation of the stay). Windows ending at 'hospital discharge' end at the last
+    ICU observation; anything on the ward afterwards, including death, is outside the data.
+  findings: [HiRID-T005, HiRID-S002, HiRID-E001, HiRID-L002]
+  verification: verified
+  supported_by: [EV-0590, EV-0545]
+- capability: icu_admission
+  status: supported
+  code_pattern: ICU_ADMISSION
+  caveats: >-
+    One literal ICU_ADMISSION event per subject at general_table.admissiontime (shifted clock time, second resolution),
+    no suffix. About 9,300 stays have observations up to an hour before it, and cumulative fluid counters may start
+    earlier. Each subject has exactly one, so there is never a second ICU admission to exclude or to detect. Extracts
+    made with HIRID_MEDS 0.2.0 or older use HOSPITAL_ADMISSION instead.
+  findings: [HiRID-T003, HiRID-T008, HiRID-E004]
+  verification: verified
+  supported_by: [EV-0545, EV-0590, EV-0546]
+- capability: icu_discharge
+  status: supported-with-caveat
+  code_pattern: ICU_DISCHARGE
+  caveats: >-
+    ICU_DISCHARGE is not a recorded time: it is the stay's latest observation_tables.datetime. It ties exactly with
+    MEDS_DEATH for patients who died, is missing for one stay without observations, ignores pharma records (2 stays
+    have a later medication) and would move with any mistyped late timestamp. Length of stay computed from it is
+    'time until the last charted observation'. The code has no disposition suffix.
+  findings: [HiRID-E001, HiRID-T005, HiRID-Q001]
+  verification: verified
+  supported_by: [EV-0545, EV-0546, EV-0590]
+- capability: ed_visit
+  status: not-possible
+  caveats: >-
+    HiRID contains ICU data only; there is no emergency department arrival, registration or departure.
+  findings: [HiRID-T005, HiRID-M003]
+  verification: verified
+  supported_by: [EV-0527]
+- capability: death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH
+  caveats: >-
+    MEDS_DEATH exists only for the 2,062 stays whose discharge_status is 'dead' and means death by ICU discharge.
+    Its time is constructed (last observation, identical to ICU_DISCHARGE), so 'time of death' is not real and ordering
+    against other events at that timestamp is arbitrary. The 239 stays with a missing status have no death event
+    and are indistinguishable from survivors in the MEDS output. Deaths after ICU discharge are never recorded.
+  findings: [HiRID-L002, HiRID-L003, HiRID-E001]
+  verification: verified
+  supported_by: [EV-0545, EV-0543, EV-0590]
+- capability: birth
+  status: supported-with-caveat
+  code_pattern: MEDS_BIRTH
+  caveats: >-
+    MEDS_BIRTH is a pseudo date: admissiontime minus the binned age in years (5-year bins, 90 for everyone above
+    89), so it can be off by about five years and carries the admission's clock time. Ages derived from it take
+    only 15 values. It is suitable for coarse age features, not for age thresholds finer than the bins.
+  findings: [HiRID-T004, HiRID-E003]
+  verification: verified
+  supported_by: [EV-0545, EV-0544]
+- capability: surgery
+  status: not-possible
+  caveats: >-
+    There is no procedure, operation or anaesthesia table and no surgery timestamp. Whether a stay follows surgery
+    can only be approximated from the APACHE II/IV admission group, an observation variable whose numeric value
+    is a group code (OBSERVATION//APACHE II Group//UNK, OBSERVATION//APACHE IV Group//UNK by the ETL's template).
+    MEDS-DEV defines no surgery predicate for HIRID.
+  findings: [HiRID-M002, HiRID-M001, HiRID-C010]
+  verification: inferred
+  supported_by: [EV-0527, EV-0561, EV-0539]
+- capability: in_hospital_death
+  status: not-possible
+  code_pattern: MEDS_DEATH (in-ICU deaths only)
+  caveats: >-
+    Only death by ICU discharge is known (MEDS_DEATH at the last observation). Deaths on the ward after transfer
+    out of the ICU are not recorded, so true in-hospital mortality cannot be labelled. The MEDS-DEV tasks under
+    mortality/in_hospital that list HIRID yield in-ICU mortality because hospital_discharge is aliased to ICU_DISCHARGE.
+  findings: [HiRID-L002, HiRID-S002, HiRID-E001]
+  verification: verified
+  supported_by: [EV-0532, EV-0590, EV-0041]
+- capability: post_discharge_death
+  status: not-possible
+  caveats: >-
+    No death information exists after ICU discharge: no date of death, no registry linkage, follow-up of zero days.
+    MEDS-DEV removed HIRID from the 28, 90 and 365 day fixed-horizon tasks for this reason; the 1 to 7 day tasks
+    still list it and label every patient who leaves the ICU alive inside the horizon as a survivor.
+  findings: [HiRID-L002, HiRID-S003]
+  verification: verified
+  supported_by: [EV-0557, EV-0405, EV-0391]
+- capability: readmission_linkage
+  status: not-possible
+  caveats: >-
+    Each ICU (re-)admission has its own patientid and the data set states that admissions of one person cannot be
+    linked. Every MEDS subject has exactly one ICU_ADMISSION. No readmission task can be defined, and none lists
+    HIRID.
+  findings: [HiRID-T003, HiRID-L001]
+  verification: verified
+  supported_by: [EV-0527, EV-0546]
+- capability: longitudinal_history
+  status: not-possible
+  caveats: >-
+    A subject's record covers one ICU stay (median about one day) plus the pseudo birth event. There is no pre-admission
+    history, no outpatient data and no earlier stays. Tasks that require a look-back period or prior diagnoses cannot
+    be met.
+  findings: [HiRID-T003, HiRID-T010, HiRID-M001]
+  verification: verified
+  supported_by: [EV-0590, EV-0547]
+- capability: diagnosis_codes
+  status: not-possible
+  caveats: >-
+    No diagnosis table and no ICD, SNOMED or other diagnosis vocabulary. The APACHE II/IV admission group (about
+    20 categories, missing for 189 stays per the benchmark paper) is the only diagnostic information.
+  findings: [HiRID-M001]
+  verification: verified
+  supported_by: [EV-0562, EV-0471, EV-0539]
+- capability: diagnosis_codes_timestamped
+  status: not-possible
+  caveats: >-
+    There are no diagnosis codes. The APACHE group observation carries whatever datetime it was charted at; the
+    sources read do not say when during the stay it is entered, so it should not be assumed to be known at admission.
+  findings: [HiRID-M001, HiRID-E009]
+  verification: inferred
+  supported_by: [EV-0561, EV-0552]
+- capability: procedure_codes
+  status: not-possible
+  caveats: >-
+    No procedure codes or procedure table. Some treatments can be inferred from observation variables (ventilator
+    mode and airway code, 'Haemofiltration/CRRT' in the public variable sheet) and from pharma ids (blood products,
+    fluids), all as local names.
+  findings: [HiRID-M002, HiRID-C012]
+  verification: inferred
+  supported_by: [EV-0527, EV-0533]
+- capability: discharge_disposition
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH co-timed with ICU_DISCHARGE (dead); ICU_DISCHARGE alone (alive or unknown)
+  caveats: >-
+    The only disposition is alive or dead at ICU discharge (missing for 239 stays); there is no destination. In
+    MEDS it is expressed solely by the presence of MEDS_DEATH at the ICU_DISCHARGE timestamp. The ICU_DISCHARGE
+    code is a bare literal and does not reveal death, but the co-timed MEDS_DEATH does, so both must stay out of
+    input windows.
+  findings: [HiRID-L002, HiRID-L003, HiRID-E001, HiRID-M003]
+  verification: verified
+  supported_by: [EV-0532, EV-0545]
+- capability: drg
+  status: not-possible
+  caveats: No billing or DRG data of any kind.
+  findings: [HiRID-M001]
+  verification: verified
+  supported_by: [EV-0532]
+- capability: subject_is_person
+  status: not-possible
+  caveats: >-
+    subject_id is the HiRID patientid, which identifies one ICU admission, not a person. The same person can appear
+    under several subject_ids, and the MEDS train/tuning/held_out split is therefore a stay-level split.
+  findings: [HiRID-T003, HiRID-L001]
+  verification: verified
+  supported_by: [EV-0545, EV-0527]
+- capability: absolute_time
+  status: supported-with-caveat
+  caveats: >-
+    Timestamps are absolute date-times from the source, shifted per admission by a random offset so that admission
+    lies in 2100-2200. Intervals within a stay are real; the year is not, and stays cannot be ordered in calendar
+    time or split temporally. Pseudo birth events reach back to about 2010-2100, so min/max year filters must not
+    assume all events are after 2100.
+  findings: [HiRID-T001, HiRID-E003]
+  verification: verified
+  supported_by: [EV-0527, EV-0588, EV-0547]
+- capability: time_of_day_resolution
+  status: supported
+  caveats: >-
+    Clock times are real: the documentation says time of day, day of week and seasonality were preserved by the
+    shift, and events have second resolution. No table is date-only or stamped at midnight by convention. Exceptions
+    created by the ETL: MEDS_BIRTH (admission clock time, decades earlier) and ICU_DISCHARGE / MEDS_DEATH (time
+    of the last observation). Cumulative fluid counters reset at 12:00, and their first record can be stamped at
+    that reset time. Observations use the measurement time, not the entry time.
+  findings: [HiRID-T001, HiRID-T007, HiRID-C008, HiRID-E001]
+  verification: verified
+  supported_by: [EV-0527, EV-0533, EV-0552]
+- capability: end_of_record
+  status: supported-with-caveat
+  code_pattern: ICU_DISCHARGE
+  caveats: >-
+    A subject's data end at ICU_DISCHARGE, defined as the last observation (2 stays have a later medication event;
+    one stay has no ICU_DISCHARGE). Nothing after the ICU is recorded, so the end of record is administrative censoring
+    for every outcome except in-ICU death. Fixed-horizon tasks that treat 'record ended' as negative mislabel post-ICU
+    deaths.
+  findings: [HiRID-E001, HiRID-L002, HiRID-S003, HiRID-T010]
+  verification: verified
+  supported_by: [EV-0546, EV-0590]
+- capability: creatinine
+  status: supported
+  code_pattern: OBSERVATION//Creatinine [Moles/volume] in Blood//umol/l
+  caveats: >-
+    One variable id (20000600), one code, values in umol/l; MEDS-DEV converts the 1.3 mg/dL threshold to 114.92
+    umol/l and excludes urine creatinine (two ids named '... in Urine'). The code string includes the unit exactly
+    as spelled ('umol/l'). Values sit at the sample time (datetime), not when the result was entered.
+  findings: [HiRID-C007, HiRID-C006, HiRID-T007]
+  verification: verified
+  supported_by: [EV-0567, EV-0533]
+- capability: potassium
+  status: supported-with-caveat
+  code_pattern: >-
+    OBSERVATION//Potassium [Moles/volume] in Blood//mmol/l (inferred from the code template; no MEDS-DEV predicate)
+  caveats: >-
+    No MEDS-DEV predicate exists. By the ETL's code template and the public variable sheet, blood potassium is 'Potassium
+    [Moles/volume] in Blood' in mmol/l; four variable ids (20000500, 24000520, 24000833, 24000867) share that name
+    and unit and are merged into one code, with coinciding duplicates dropped. Whether the ids are laboratory or
+    blood-gas analysers is not documented. Confirm the exact code string in metadata/codes.parquet of your build
+    before use.
+  findings: [HiRID-S005, HiRID-C004, HiRID-S007]
+  verification: inferred
+  supported_by: [EV-0533, EV-0552, EV-0161]
+- capability: sodium
+  status: supported
+  code_pattern: OBSERVATION//Sodium [Moles/volume] in Blood//mmol/l
+  caveats: >-
+    One code in mmol/l (numerically equal to mEq/L) that pools five variable ids sharing the name 'Sodium [Moles/volume]
+    in Blood'; urine sodium is a separate code and excluded. Because the ids are merged, laboratory and other analyser
+    sources cannot be separated and same-time equal values are de-duplicated.
+  findings: [HiRID-C004, HiRID-S007]
+  verification: verified
+  supported_by: [EV-0567, EV-0533]
+- capability: glucose
+  status: supported-with-caveat
+  code_pattern: >-
+    OBSERVATION//Glucose [Moles/volume] in Serum or Plasma//mmol/l (inferred from the code template; no MEDS-DEV
+    predicate)
+  caveats: >-
+    No MEDS-DEV predicate exists. By the code template and the variable sheet, glucose is 'Glucose [Moles/volume]
+    in Serum or Plasma' in mmol/l (three ids: 20005110, 24000523, 24000585, merged into one code); a CSF glucose
+    variable has its own name. Thresholds in mg/dL must be divided by 18.016 (the factor ricu uses). Confirm the
+    code string in codes.parquet.
+  findings: [HiRID-S005, HiRID-C007, HiRID-C004]
+  verification: inferred
+  supported_by: [EV-0533, EV-0161, EV-0561]
+- capability: hemoglobin
+  status: supported
+  code_pattern: >-
+    OBSERVATION//Hemoglobin [Mass/volume] in Blood//g/l | OBSERVATION//Hemoglobin [Mass/volume] in Arterial blood//g/L
+  caveats: >-
+    Two codes combined with or(): hemoglobin 'in Blood' (ids 20000900 and 24000836, unit spelled 'g/l') and 'in
+    Arterial blood' (blood gas, id 24000548, unit spelled 'g/L'). Values are in g/L, so the 13 g/dL threshold is
+    130. The median is about 98 g/L, so most ICU stays are 'anemic' in the first 24 hours and the anemia task keeps
+    a small, balanced cohort.
+  findings: [HiRID-C006, HiRID-C007, HiRID-S006, HiRID-S007]
+  verification: verified
+  supported_by: [EV-0567, EV-0555]
+- capability: platelets
+  status: supported
+  code_pattern: OBSERVATION//Platelets [#/volume] in Blood//G/l
+  caveats: >-
+    One variable id (20000110), one code, unit G/l (10^9/L, numerically equal to K/uL); threshold 150 unchanged.
+  findings: [HiRID-C006]
+  verification: verified
+  supported_by: [EV-0567, EV-0533]
+- capability: wbc
+  status: supported
+  code_pattern: OBSERVATION//Leukocytes [#/volume] in Blood//G/l
+  caveats: >-
+    One variable id (20000700), one code, unit G/l (equal to K/uL); threshold 11 unchanged. Neutrophil and band-form
+    percentages are separate codes and excluded (an earlier draft of the predicates had included the band percentage).
+  findings: [HiRID-C006]
+  verification: verified
+  supported_by: [EV-0567, EV-0555]
+- capability: bicarbonate
+  status: supported-with-caveat
+  code_pattern: OBSERVATION//Bicarbonate [Moles/volume] in Arterial blood//mmol/l
+  caveats: >-
+    Only arterial blood-gas bicarbonate exists (id 20004200, mmol/l); there is no serum bicarbonate or total CO2.
+    The predicate therefore measures something different from chemistry-panel bicarbonate on other datasets and
+    is present only for patients with arterial sampling. Some arterial samples are mislabelled venous samples.
+  findings: [HiRID-M005, HiRID-C014]
+  verification: verified
+  supported_by: [EV-0567, EV-0533]
+- capability: map
+  status: supported-with-caveat
+  code_pattern: >-
+    OBSERVATION//Invasive mean arterial pressure//mmHg | OBSERVATION//Non-invasive mean arterial pressure//mmHg
+  caveats: >-
+    Two codes combined with or(): invasive (id 110) and non-invasive (id 610) mean arterial pressure in mmHg. The
+    invasive signal arrives about every two minutes and no artefact filter is applied, so abnormally_low_map (a
+    single reading below 65) fires in almost every stay; the first-24h hypotension task kept 1,271 stays (38% positive).
+    Consider a sustained-duration definition for HIRID.
+  findings: [HiRID-S006, HiRID-Q003, HiRID-T006]
+  verification: verified
+  supported_by: [EV-0611, EV-0555]
+- capability: spo2
+  status: supported-with-caveat
+  code_pattern: >-
+    OBSERVATION//Peripheral oxygen saturation//% (inferred from the code template; no MEDS-DEV predicate)
+  caveats: >-
+    No MEDS-DEV predicate exists. By the code template and the variable sheet, pulse oximetry is 'Peripheral oxygen
+    saturation' in % (ids 4000 and 8280, merged into one code) and blood-gas saturation is 'Oxygen saturation in
+    Arterial blood' in % (id 20000800); keep them apart. Signals are two-minute monitor values without artefact
+    filtering. Confirm the code strings in codes.parquet.
+  findings: [HiRID-C013, HiRID-S005, HiRID-Q003]
+  verification: inferred
+  supported_by: [EV-0533, EV-0506]
+- capability: label_leak_families
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH; ICU_DISCHARGE
+  caveats: >-
+    HIRID has no diagnosis, billing or disposition codes, so leakage comes from constructed end-of-stay events and
+    from the shape of the record. Keep MEDS_DEATH and ICU_DISCHARGE out of every input window (they are co-timed
+    at the last observation), and place the prediction time well before the end of the stay: the end of charting
+    is itself the label for death and length-of-stay tasks. Lab and manually charted values are stamped at measurement
+    time, before entry, so leave a gap after the input window for strict real-time claims. If you build from raw
+    files, do not join general_table.discharge_status as a static feature. The label variables of the abnormal-lab
+    tasks (for example OBSERVATION//Creatinine...) are legitimate inputs before the prediction time only.
+  findings: [HiRID-E001, HiRID-L004, HiRID-T007, HiRID-L003]
+  verification: inferred
+  supported_by: [EV-0545, EV-0456, EV-0532]
+- capability: cohort_size_caveats
+  status: supported-with-caveat
+  caveats: >-
+    Stays are short (median about one day), so tasks requiring 48 hours in the ICU keep roughly 9,000 of 33,905
+    stays (in-ICU mortality 9,150 samples, 9.7% positive, at the time HIRID was added with HIRID-MEDS 0.1.0). First-24h
+    lab tasks that exclude already-abnormal stays are smaller: anemia 847 (50.9% positive), hypotension 1,271 (38.2%),
+    metabolic acidosis 3,728 (6.2%). All HIRID pairs checked in December 2026 passed the rule of at least 10 positive
+    and 10 negative labels per split; the PR publishes no counts. Label counts for the 26 tasks added later are
+    not public. 239 stays of unknown outcome are counted as survivors.
+  findings: [HiRID-S006, HiRID-T010, HiRID-L003, HiRID-S004]
+  verification: verified
+  supported_by: [EV-0555, EV-0387, EV-0537]

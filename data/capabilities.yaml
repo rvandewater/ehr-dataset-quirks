@@ -1,0 +1,155 @@
+# Capabilities: what a dataset's MEDS build must provide for an ACES task to be definable and valid.
+# Graph nodes of type Capability. Two sources:
+#  1. the curated list below (anchors, outcomes, code families, structure, measurements), assessed per dataset in
+#     data/task_support/<dataset>.yaml;
+#  2. every predicate name used by a MEDS-DEV task (data/meds_dev.yaml): these become Capability nodes of kind
+#     `predicate` automatically, and a dataset "provides" them when its MEDS-DEV predicates.yaml defines them.
+# A curated capability whose id equals a MEDS-DEV predicate name (hospital_admission, death, creatinine, ...) is the
+# same node.
+kinds:
+  anchor: Anchor events
+  outcome: Outcomes and follow-up
+  codes: Code families
+  structure: Structure and time
+  measurement: Measurements
+  meta: Task-author notes
+  predicate: Other MEDS-DEV predicates (mostly diagnosis phenotypes)
+
+capabilities:
+  - id: hospital_admission
+    kind: anchor
+    title: Hospital admission event
+    description: An event marking the start of a hospital admission, usable as trigger or window bound.
+  - id: hospital_discharge
+    kind: anchor
+    title: Hospital discharge event
+    description: An event marking the end of a hospital admission. Check whether its code or timestamp also carries the disposition.
+  - id: icu_admission
+    kind: anchor
+    title: ICU admission event
+    description: An event marking the start of an ICU stay.
+  - id: icu_discharge
+    kind: anchor
+    title: ICU discharge event
+    description: An event marking the end of an ICU stay.
+  - id: ed_visit
+    kind: anchor
+    title: Emergency department visit events
+    description: Events marking arrival at and departure from the emergency department.
+  - id: death
+    kind: anchor
+    title: Death event
+    description: A `MEDS_DEATH` event. Its source, time resolution and placement relative to discharge decide which mortality tasks are valid.
+  - id: birth
+    kind: anchor
+    title: Birth event
+    description: A `MEDS_BIRTH` event, from which age is computed. Often constructed from an age or a year of birth.
+  - id: surgery
+    kind: anchor
+    title: Surgery or anaesthesia events
+    description: Events marking the start and end of an operation or anaesthesia (MEDS-DEV predicates `surgery`, `surgery_start`, `surgery_end`).
+  - id: in_hospital_death
+    kind: outcome
+    title: In-hospital death identifiable
+    description: A death during the stay can be identified, and it is clear whether through a death event, a discharge disposition, or both.
+  - id: post_discharge_death
+    kind: outcome
+    title: Death after discharge recorded
+    description: Out-of-hospital deaths are recorded from a stated source, up to a stated limit. Needed for fixed-horizon and post-discharge mortality tasks.
+  - id: readmission_linkage
+    kind: outcome
+    title: Readmissions linkable with real intervals
+    description: Several admissions of one person are linked under one subject, and the time between them is real rather than constructed.
+  - id: longitudinal_history
+    kind: outcome
+    title: History before the index stay
+    description: Data from before the index admission (earlier stays, outpatient care) are present, as needed for history windows and new-diagnosis tasks.
+  - id: diagnosis_codes
+    kind: codes
+    title: Diagnosis codes present
+    description: Coded diagnoses exist, in a named vocabulary.
+  - id: diagnosis_codes_timestamped
+    kind: codes
+    title: Diagnosis codes carry a meaningful time
+    description: Diagnoses carry the time they became known, rather than being stamped at admission, discharge or midnight.
+  - id: procedure_codes
+    kind: codes
+    title: Procedure codes present
+    description: Coded procedures exist, in a named vocabulary, with a stated time.
+  - id: discharge_disposition
+    kind: codes
+    title: Discharge disposition
+    description: Where the discharge disposition is encoded, and whether the discharge code itself reveals death.
+  - id: drg
+    kind: codes
+    title: DRG or billing summary codes
+    description: Whether DRG or similar stay-summary billing codes exist and where the ETL places them.
+  - id: subject_is_person
+    kind: structure
+    title: Subject is a person
+    description: "`subject_id` identifies a person across stays, not a single stay. Decides whether subject-level splits prevent leakage and whether per-subject history exists."
+  - id: absolute_time
+    kind: structure
+    title: Absolute timestamps
+    description: Timestamps come from (possibly shifted) absolute dates in the source rather than being constructed from offsets.
+  - id: time_of_day_resolution
+    kind: structure
+    title: Real time of day
+    description: Event times are real clock times; which events are date-only or sit at midnight or at a constructed time.
+  - id: end_of_record
+    kind: structure
+    title: End of record and censoring
+    description: What marks the end of a subject's data, and how censoring should be handled in label windows.
+  - id: creatinine
+    kind: measurement
+    title: Creatinine
+    description: Serum or plasma creatinine results, with a known unit.
+  - id: potassium
+    kind: measurement
+    title: Potassium
+    description: Blood potassium results, with a known unit.
+  - id: sodium
+    kind: measurement
+    title: Sodium
+    description: Blood sodium results, with a known unit.
+  - id: glucose
+    kind: measurement
+    title: Glucose
+    description: Blood glucose results (laboratory or point of care), with a known unit.
+  - id: hemoglobin
+    kind: measurement
+    title: Hemoglobin
+    description: Hemoglobin results, with a known unit.
+  - id: platelets
+    kind: measurement
+    title: Platelets
+    description: Platelet counts, with a known unit.
+  - id: wbc
+    kind: measurement
+    title: White blood cell count
+    description: White blood cell counts, with a known unit.
+  - id: bicarbonate
+    kind: measurement
+    title: Bicarbonate
+    description: Bicarbonate results, with a known unit.
+  - id: map
+    kind: measurement
+    title: Mean arterial pressure
+    description: Mean arterial pressure measurements (invasive or non-invasive), as a recorded item rather than computed.
+  - id: spo2
+    kind: measurement
+    title: Oxygen saturation (SpO2)
+    description: Peripheral oxygen saturation measurements.
+  - id: label_leak_families
+    kind: meta
+    title: Code families that leak labels
+    description: The code families that reveal a label if left in the input window on this dataset, and what to exclude.
+  - id: cohort_size_caveats
+    kind: meta
+    title: Cohort size and prevalence caveats
+    description: Publicly documented caveats about cohort size or label prevalence for tasks on this dataset.
+
+# Rule-based requirements (Task -requires-> Capability beyond the predicates named in a task's configuration) are
+# derived mechanically from each task's trigger, windows and label by `task_requirements()` in scripts/model.py and
+# are marked `basis: rule` in the graph, with the reason. They are inferences about the task, not statements of
+# MEDS-DEV.

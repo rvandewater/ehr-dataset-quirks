@@ -1,0 +1,45 @@
+# Build the site and publish it to GitHub Pages. In the repository settings, set Pages > Source to "GitHub Actions".
+# Follows https://zensical.org/docs/publish-your-site/ with a validation step added before the build.
+name: Documentation
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/configure-pages@v6
+        if: github.event_name != 'pull_request'
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: 3.x
+      - run: pip install zensical jsonschema pyyaml
+      - name: Validate the data (schemas, references, graph integrity)
+        run: python scripts/validate.py
+      - name: Check that the generated pages match the data
+        run: python scripts/generate.py --check
+      - run: zensical build --clean
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: site
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment

@@ -1,0 +1,397 @@
+# Task support: status of each capability an ACES task may need. Schema: schema/task_support.schema.json.
+dataset: MIMIC-III
+etl_release: 0.0.2
+capabilities:
+- capability: hospital_admission
+  status: supported
+  code_pattern: ^HOSPITAL_ADMISSION//.*
+  caveats: >-
+    HOSPITAL_ADMISSION//<admission_type>//<admission_location> at admissions.admittime (minute resolution); the
+    free-text admitting diagnosis is text_value. INSURANCE//, LANGUAGE//, MARITAL_STATUS//, RELIGION// and RACE//
+    events share the timestamp. Every admission in MIMIC-III contains an ICU stay, so this is not a general inpatient
+    population. NEWBORN admissions (neonates) match the pattern; filter on the type component or on age. Organ-donor
+    accounts are admissions after death, and 98 admissions have admittime after dischtime. Same-day prescription
+    events sit at 00:00, before the admission. ED_REGISTRATION may precede and ED_OUT follow the admission. Codes
+    are identical in 0.0.1 and 0.0.2 (the MEDS-DEV pin is 0.0.2, the latest release).
+  findings: [MIMIC-III-M001, MIMIC-III-T007, MIMIC-III-L011, MIMIC-III-Q001, MIMIC-III-L010]
+  verification: verified
+  supported_by: [EV-0660, EV-0749]
+- capability: hospital_discharge
+  status: supported-with-caveat
+  code_pattern: ^HOSPITAL_DISCHARGE//.*
+  caveats: >-
+    HOSPITAL_DISCHARGE//<discharge_location or UNK> at admissions.dischtime. The code carries the disposition, including
+    DEAD/EXPIRED. Every DIAGNOSIS//ICD, PROCEDURE//ICD, DRG and CPT event of the stay, and a TRANSFER_TO//discharge//UNK
+    event, have the same timestamp with no defined order; for in-hospital deaths MEDS_DEATH is (almost always) at
+    the same time too. dischtime is administrative and can precede admittime. For discharge-triggered tasks an input
+    window that is inclusive at the trigger contains all of these. Codes are identical in 0.0.1 and 0.0.2 (the MEDS-DEV
+    pin is 0.0.2, the latest release).
+  findings: [MIMIC-III-L005, MIMIC-III-L003, MIMIC-III-L004, MIMIC-III-T010, MIMIC-III-Q001]
+  verification: verified
+  supported_by: [EV-0639, EV-0749, EV-0640]
+- capability: icu_admission
+  status: supported
+  code_pattern: ^ICU_ADMISSION//.*
+  caveats: >-
+    ICU_ADMISSION//<first_careunit> at icustays.intime. icustay_id is generated from transfers and merges ICU admissions
+    less than 24 hours apart, so a quick return to the ICU is not a new event. Care units include NICU (neonates).
+    A TRANSFER_TO//<eventtype>//<careunit> event usually shares the time. In the CareVue build all stays are CareVue-charted
+    (2001-2008); the full build mixes CareVue and MetaVision stays. In this ICU-only cohort nearly every hospital
+    admission has such an event. Codes are identical in 0.0.1 and 0.0.2 (the MEDS-DEV pin is 0.0.2, the latest release).
+  findings: [MIMIC-III-T008, MIMIC-III-T007, MIMIC-III-M001, MIMIC-III-S004]
+  verification: verified
+  supported_by: [EV-0667, EV-0749, EV-0620]
+- capability: icu_discharge
+  status: supported-with-caveat
+  code_pattern: ^ICU_DISCHARGE//.*
+  caveats: >-
+    ICU_DISCHARGE//<last_careunit> at icustays.outtime. outtime is administratively recorded and can be later than
+    the hospital dischtime or differ from deathtime by hours; maintainers advise adding a tolerance when deciding
+    whether a death happened in the ICU. Because stays within 24 hours are merged, the event marks the end of the
+    last ICU segment. Codes are identical in 0.0.1 and 0.0.2 (the MEDS-DEV pin is 0.0.2, the latest release).
+  findings: [MIMIC-III-T008, MIMIC-III-T010]
+  verification: verified
+  supported_by: [EV-0667, EV-0749, EV-0100]
+- capability: ed_visit
+  status: supported-with-caveat
+  code_pattern: ^ED_REGISTRATION$ | ^ED_OUT$
+  caveats: >-
+    ED_REGISTRATION at admissions.edregtime and ED_OUT at admissions.edouttime, only for admissions that came through
+    the ED and have the times recorded. There is no ED module: no triage, ED vitals or ED diagnoses, and ED visits
+    that did not lead to an ICU-containing admission are absent. The hospital admittime can lie between the two
+    ED times. No MEDS-DEV predicate is defined for them.
+  findings: [MIMIC-III-T009, MIMIC-III-M001]
+  verification: verified
+  supported_by: [EV-0677, EV-0676]
+- capability: death
+  status: supported-with-caveat
+  code_pattern: ^MEDS_DEATH$
+  caveats: >-
+    One MEDS_DEATH per subject: the earliest admissions.deathtime (in-hospital death with a recorded time), else
+    patients.dod at 00:00:00 of the date of death (hospital record or Social Security death file). A midnight time
+    means date-only: a death on the day of a live discharge sorts before that discharge. deathtime can precede admittime
+    (88 cases) and organ-donor admissions follow death. The source of the death (hospital vs SSN) is not kept. The
+    MEDS-DEV predicates.yaml defines no death predicate; tasks use the regex MEDS_DEATH.* themselves. Codes are
+    identical in 0.0.1 and 0.0.2 (the MEDS-DEV pin is 0.0.2, the latest release).
+  findings: [MIMIC-III-L007, MIMIC-III-L006, MIMIC-III-L008, MIMIC-III-Q001, MIMIC-III-L011]
+  verification: verified
+  supported_by: [EV-0645, EV-0646, EV-0041]
+- capability: birth
+  status: supported-with-caveat
+  code_pattern: ^MEDS_BIRTH$
+  caveats: >-
+    MEDS_BIRTH at patients.dob (a date, shifted with the patient's other dates). For patients older than 89 the
+    date of birth is exactly 300 years before the first admission, so age computes as about 300; cap it (MIMIC-IV-MEDS
+    uses 91, ricu 90). Neonates are born at or just before their first admission. Age is otherwise exact to the
+    day, unlike MIMIC-IV's anchor-year construction.
+  findings: [MIMIC-III-T003, MIMIC-III-T007]
+  verification: verified
+  supported_by: [EV-0645, EV-0618]
+- capability: surgery
+  status: not-possible
+  caveats: >-
+    No operating-room or anaesthesia table exists in MIMIC-III. ICD-9 procedure and CPT codes are stamped at discharge
+    and carry no procedure time; PROCEDURE//START and PROCEDURE//END come from MetaVision bedside procedures (lines,
+    ventilation, imaging) and exist only in the full and demo builds, not in the CareVue build. Surgical patients
+    can be identified by SERVICE// codes (surgical services) but not timed. MEDS-DEV lists none of its surgery-anchored
+    tasks for this dataset.
+  findings: [MIMIC-III-L004, MIMIC-III-E002]
+  verification: verified
+  supported_by: [EV-0638, EV-0750, EV-0751]
+- capability: in_hospital_death
+  status: supported-with-caveat
+  code_pattern: ^MEDS_DEATH$ ; ^HOSPITAL_DISCHARGE//DEAD/EXPIRED$
+  caveats: >-
+    Two signals: a MEDS_DEATH at a non-midnight time (admissions.deathtime), and the discharge code HOSPITAL_DISCHARGE//DEAD/EXPIRED.
+    They usually coincide in time but not always: deathtime exists only when a time of death was recorded, discharge_location
+    missed about 4,160 deaths before the v1.2 fix of the flag, and deathtime can differ from dischtime through typing
+    errors. A date-only (midnight) MEDS_DEATH on the discharge day is indistinguishable from an in-hospital death
+    in a window ending at discharge-or-death. hospital_expire_flag is not emitted. ICU death needs a tolerance around
+    ICU_DISCHARGE.
+  findings: [MIMIC-III-L007, MIMIC-III-L008, MIMIC-III-L005, MIMIC-III-T010]
+  verification: inferred
+  supported_by: [EV-0645, EV-0639, EV-0649, EV-0641]
+- capability: post_discharge_death
+  status: supported-with-caveat
+  code_pattern: ^MEDS_DEATH$
+  caveats: >-
+    Out-of-hospital deaths come from patients.dod (hospital record merged with the Social Security Death Master
+    File) as MEDS_DEATH at midnight of the date. Documented follow-up: up to 4 years for CareVue patients and 90
+    days for MetaVision patients (death records acquired early 2013). In the CareVue build horizons up to 365 days
+    are within the documented follow-up; in a full build anything beyond 90 days is censored for 2008-2012 stays.
+    No death record means unknown, not alive. The CareVue subset is mortality-biased by construction. Date-only
+    deaths on the discharge day sort before the discharge.
+  findings: [MIMIC-III-L006, MIMIC-III-L007, MIMIC-III-L002]
+  verification: verified
+  supported_by: [EV-0643, EV-0644, EV-0037]
+- capability: readmission_linkage
+  status: supported-with-caveat
+  caveats: >-
+    subject_id links a person's admissions and intervals between them are true (one date shift per patient). But
+    only admissions containing an ICU stay are recorded, so a readmission without ICU care is invisible; in the
+    CareVue build only CareVue-era admissions remain and every patient with a 2008-2019 hospitalization was removed.
+    Organ-donor accounts appear as readmissions after death. ICU readmissions within 24 hours are merged into one
+    ICU stay.
+  findings: [MIMIC-III-M001, MIMIC-III-S009, MIMIC-III-L002, MIMIC-III-L011, MIMIC-III-T008]
+  verification: inferred
+  supported_by: [EV-0680, EV-0614, EV-0038]
+- capability: longitudinal_history
+  status: supported-with-caveat
+  caveats: >-
+    History before the index stay consists of earlier ICU-containing admissions and outpatient laboratory results
+    (LAB//RESULT events with null hadm_id). Since v1.4 nothing lies more than one year from an admission. There
+    are no outpatient diagnoses, visits or medications. In the CareVue build labs stop at the last CareVue discharge.
+  findings: [MIMIC-III-M008, MIMIC-III-M011, MIMIC-III-M001]
+  verification: verified
+  supported_by: [EV-0651, EV-0613, EV-0694]
+- capability: diagnosis_codes
+  status: supported
+  code_pattern: ^DIAGNOSIS//ICD//9CM//.*
+  caveats: >-
+    ICD-9-CM only, undotted, as DIAGNOSIS//ICD//9CM//<code> (the MIMIC-IV-MEDS spelling for ICD-9); dotted ICD9CM//
+    parents are in codes.parquet. No ICD-10, so ICD-10 patterns match nothing. Codes are billing codes for ICU-containing
+    admissions only. seq_num is dropped, so a primary diagnosis cannot be selected. MEDS-DEV diagnosis predicates
+    are prefix regexes (e.g. ^DIAGNOSIS//ICD//9CM//428); its type_2_diabetes group matches all of 250.
+  findings: [MIMIC-III-C001, MIMIC-III-C006, MIMIC-III-S005]
+  verification: verified
+  supported_by: [EV-0630, EV-0746]
+- capability: diagnosis_codes_timestamped
+  status: not-possible
+  caveats: >-
+    Diagnoses have no time in the source and are coded after the stay; the ETL stamps every code at the admission's
+    dischtime, tied with the discharge event (and death). They say what was billed for a stay, not when a condition
+    became known. A 'new diagnosis' is dated to the discharge of the ICU-containing admission in which it was billed.
+  findings: [MIMIC-III-L003, MIMIC-III-T010]
+  verification: verified
+  supported_by: [EV-0628, EV-0630]
+- capability: procedure_codes
+  status: supported-with-caveat
+  code_pattern: ^PROCEDURE//ICD//9CM//.* ; ^CPT//.* ; ^PROCEDURE//(START|END)//.*
+  caveats: >-
+    PROCEDURE//ICD//9CM//<undotted ICD-9 volume 3 code> (leading zeros preserved) and CPT//<5 characters>, both
+    at dischtime; CPT covers only ICU and respiratory-therapy billing and has no titles. Timed bedside procedures
+    (PROCEDURE//START//<itemid>, PROCEDURE//END//<itemid>) exist only for MetaVision stays, i.e. not in the CareVue
+    build.
+  findings: [MIMIC-III-L004, MIMIC-III-C002, MIMIC-III-M016, MIMIC-III-E002]
+  verification: verified
+  supported_by: [EV-0634, EV-0636, EV-0750]
+- capability: discharge_disposition
+  status: supported-with-caveat
+  code_pattern: ^HOSPITAL_DISCHARGE//.*
+  caveats: >-
+    Encoded in the discharge event code itself: HOSPITAL_DISCHARGE//<discharge_location>, at dischtime. The values
+    are MIMIC-III's own upper-case strings (documented only through code, e.g. DEAD/EXPIRED); they differ from MIMIC-IV's
+    (DIED). The code reveals in-hospital death and other dispositions, so it must not be an input for outcomes at
+    or before discharge.
+  findings: [MIMIC-III-L005]
+  verification: verified
+  supported_by: [EV-0639, EV-0640, EV-0642]
+- capability: drg
+  status: supported-with-caveat
+  code_pattern: ^DRG//.*
+  caveats: >-
+    DRG//<HCFA|MS|APR>//<3-digit code> at dischtime, title in text_value, APR severity and mortality classes in
+    the drg_severity and drg_mortality columns. Three groupers with overlapping numbers; HCFA/MS codes changed meaning
+    over time; several rows per admission. Assigned at discharge for billing: a whole-stay summary.
+  findings: [MIMIC-III-L004, MIMIC-III-C003]
+  verification: verified
+  supported_by: [EV-0635, EV-0637]
+- capability: subject_is_person
+  status: supported
+  caveats: >-
+    subject_id is MIMIC-III's patient identifier; a subject has all their ICU-containing admissions. Splits are
+    by subject. The identifier is not comparable with MIMIC-IV, and the full build shares real patients with MIMIC-IV
+    under other ids; the CareVue build does not.
+  findings: [MIMIC-III-L012, MIMIC-III-L001]
+  verification: verified
+  supported_by: [EV-0661, EV-0618]
+- capability: absolute_time
+  status: supported-with-caveat
+  caveats: >-
+    Absolute timestamps, shifted per patient into 2100-2200 by one offset: intervals within a subject are real,
+    weekday, season and time of day are preserved, the year and any relation between subjects are not. No calendar
+    splits; the year is unavailable. Births of patients over 89 lie 300 years before first admission.
+  findings: [MIMIC-III-T001, MIMIC-III-T002, MIMIC-III-T003]
+  verification: verified
+  supported_by: [EV-0664, EV-0631]
+- capability: time_of_day_resolution
+  status: supported-with-caveat
+  caveats: >-
+    Real clock times (local standard time) for admissions, transfers, ICU stays, charted values, outputs, inputs
+    and labs. Charted values are often snapped to the hour block. Labs are at specimen collection, not result. Date-only
+    at 00:00: MEDICATION//START and //END (prescriptions), MEDS_DEATH from patients.dod, MEDS_BIRTH. Stamped at
+    discharge rather than at their own time: DIAGNOSIS, PROCEDURE//ICD, DRG, CPT.
+  findings: [MIMIC-III-T004, MIMIC-III-T005, MIMIC-III-L009, MIMIC-III-L010, MIMIC-III-L007, MIMIC-III-T006]
+  verification: verified
+  supported_by: [EV-0664, EV-0631]
+- capability: end_of_record
+  status: supported-with-caveat
+  caveats: >-
+    No explicit end-of-record event. A subject's data end at the last hospital discharge (billing codes) or the
+    last lab, followed only by MEDS_DEATH if a death is known. In the CareVue build labs are cut at the last CareVue
+    discharge and the committed statistics show a median follow-up of about 9 days per subject. Absence of later
+    events is censoring (non-ICU care is not recorded), not health; death follow-up ends about 4 years (CareVue)
+    or 90 days (MetaVision) after discharge.
+  findings: [MIMIC-III-M008, MIMIC-III-L006, MIMIC-III-M001, MIMIC-III-S006]
+  verification: inferred
+  supported_by: [EV-0614, EV-0623, EV-0643]
+- capability: creatinine
+  status: supported-with-caveat
+  code_pattern: LAB//RESULT//50912//mg/dL
+  caveats: >-
+    MEDS-DEV: creatinine = LAB//RESULT//50912//mg/dL (value >= 0); abnormally_high_creatinine > 1.3 mg/dL. One serum
+    item; ricu uses the same item. Lab events are LAB//RESULT//<itemid>//<unit> at labevents.charttime (specimen
+    collection, hours before the result was known), numeric_value = valuenum, text_value = value; outpatient results
+    are included. The unit is the raw valueuom string in the code and UNK when missing, so an exact-code predicate
+    misses rows with another unit spelling. Thresholds in MEDS-DEV are adult values and neonates are in the cohort.
+    Codes are identical in 0.0.1 and 0.0.2 (the MEDS-DEV pin is 0.0.2, the latest release).
+  findings: [MIMIC-III-L009, MIMIC-III-M010, MIMIC-III-S003, MIMIC-III-S007]
+  verification: verified
+  supported_by: [EV-0743, EV-0652, EV-0161]
+- capability: potassium
+  status: supported-with-caveat
+  code_pattern: LAB//RESULT//50971//mEq/L | LAB//RESULT//50822//mEq/L
+  caveats: >-
+    MEDS-DEV: 50971 (chemistry) or 50822 (blood-gas, whole blood), both mEq/L; hyperkalemia thresholds > 5.5, >
+    6, > 7. ricu uses 50971 only, so the blood-gas item is a MEDS-DEV addition. Lab events are LAB//RESULT//<itemid>//<unit>
+    at labevents.charttime (specimen collection, hours before the result was known), numeric_value = valuenum, text_value
+    = value; outpatient results are included. The unit is the raw valueuom string in the code and UNK when missing,
+    so an exact-code predicate misses rows with another unit spelling. Thresholds in MEDS-DEV are adult values and
+    neonates are in the cohort. Codes are identical in 0.0.1 and 0.0.2 (the MEDS-DEV pin is 0.0.2, the latest release).
+  findings: [MIMIC-III-L009, MIMIC-III-M010, MIMIC-III-S003, MIMIC-III-S007]
+  verification: verified
+  supported_by: [EV-0752, EV-0652, EV-0161]
+- capability: sodium
+  status: supported-with-caveat
+  code_pattern: LAB//RESULT//50983//mEq/L | LAB//RESULT//50824//mEq/L
+  caveats: >-
+    MEDS-DEV: 50983 (chemistry) or 50824 (blood-gas, whole blood); hyponatremia < 135 (abnormally_low), <= 135,
+    < 130, < 125 mEq/L. ricu uses 50983 only. Lab events are LAB//RESULT//<itemid>//<unit> at labevents.charttime
+    (specimen collection, hours before the result was known), numeric_value = valuenum, text_value = value; outpatient
+    results are included. The unit is the raw valueuom string in the code and UNK when missing, so an exact-code
+    predicate misses rows with another unit spelling. Thresholds in MEDS-DEV are adult values and neonates are in
+    the cohort. Codes are identical in 0.0.1 and 0.0.2 (the MEDS-DEV pin is 0.0.2, the latest release).
+  findings: [MIMIC-III-L009, MIMIC-III-M010, MIMIC-III-S003, MIMIC-III-S007]
+  verification: verified
+  supported_by: [EV-0753, EV-0652, EV-0161]
+- capability: glucose
+  status: supported-with-caveat
+  code_pattern: LAB//RESULT//50931//mg/dL | LAB//RESULT//50809//mg/dL
+  caveats: >-
+    MEDS-DEV: 50931 (chemistry) or 50809 (blood-gas); hypoglycemia <= 70.2, < 63, < 54 mg/dL. ricu uses the same
+    two. Bedside and charted glucose (CareVue chart items such as 807 fingerstick, 811, 1529) are ICU_CHART codes
+    outside the predicate and remain in the inputs. Lab events are LAB//RESULT//<itemid>//<unit> at labevents.charttime
+    (specimen collection, hours before the result was known), numeric_value = valuenum, text_value = value; outpatient
+    results are included. The unit is the raw valueuom string in the code and UNK when missing, so an exact-code
+    predicate misses rows with another unit spelling. Thresholds in MEDS-DEV are adult values and neonates are in
+    the cohort. Codes are identical in 0.0.1 and 0.0.2 (the MEDS-DEV pin is 0.0.2, the latest release).
+  findings: [MIMIC-III-L009, MIMIC-III-M010, MIMIC-III-S003, MIMIC-III-S007, MIMIC-III-M009]
+  verification: verified
+  supported_by: [EV-0702, EV-0652, EV-0161]
+- capability: hemoglobin
+  status: supported-with-caveat
+  code_pattern: LAB//RESULT//51222//g/dL | LAB//RESULT//50811//g/dL
+  caveats: >-
+    MEDS-DEV: 51222 (hematology) or 50811 (blood-gas); abnormally_low < 13, anemia < 12, < 11, < 7 g/dL, without
+    sex-specific thresholds. ricu uses 51222 only. Lab events are LAB//RESULT//<itemid>//<unit> at labevents.charttime
+    (specimen collection, hours before the result was known), numeric_value = valuenum, text_value = value; outpatient
+    results are included. The unit is the raw valueuom string in the code and UNK when missing, so an exact-code
+    predicate misses rows with another unit spelling. Thresholds in MEDS-DEV are adult values and neonates are in
+    the cohort. Codes are identical in 0.0.1 and 0.0.2 (the MEDS-DEV pin is 0.0.2, the latest release).
+  findings: [MIMIC-III-L009, MIMIC-III-M010, MIMIC-III-S003, MIMIC-III-S007]
+  verification: verified
+  supported_by: [EV-0748, EV-0652, EV-0161]
+- capability: platelets
+  status: supported-with-caveat
+  code_pattern: LAB//RESULT//51265//K/uL
+  caveats: >-
+    MEDS-DEV: LAB//RESULT//51265//K/uL; thrombocytopenia < 150, < 100, < 50 K/uL. One item, as in ricu. Lab events
+    are LAB//RESULT//<itemid>//<unit> at labevents.charttime (specimen collection, hours before the result was known),
+    numeric_value = valuenum, text_value = value; outpatient results are included. The unit is the raw valueuom
+    string in the code and UNK when missing, so an exact-code predicate misses rows with another unit spelling.
+    Thresholds in MEDS-DEV are adult values and neonates are in the cohort. Codes are identical in 0.0.1 and 0.0.2
+    (the MEDS-DEV pin is 0.0.2, the latest release).
+  findings: [MIMIC-III-L009, MIMIC-III-M010, MIMIC-III-S003, MIMIC-III-S007]
+  verification: verified
+  supported_by: [EV-0754, EV-0652, EV-0161]
+- capability: wbc
+  status: supported-with-caveat
+  code_pattern: LAB//RESULT//51301//K/uL | LAB//RESULT//51300//K/uL
+  caveats: >-
+    MEDS-DEV: 51301 or 51300 (two WBC items), K/uL; abnormally_high > 11. ricu uses 51301 only. Lab events are LAB//RESULT//<itemid>//<unit>
+    at labevents.charttime (specimen collection, hours before the result was known), numeric_value = valuenum, text_value
+    = value; outpatient results are included. The unit is the raw valueuom string in the code and UNK when missing,
+    so an exact-code predicate misses rows with another unit spelling. Thresholds in MEDS-DEV are adult values and
+    neonates are in the cohort. Codes are identical in 0.0.1 and 0.0.2 (the MEDS-DEV pin is 0.0.2, the latest release).
+  findings: [MIMIC-III-L009, MIMIC-III-M010, MIMIC-III-S003, MIMIC-III-S007]
+  verification: verified
+  supported_by: [EV-0755, EV-0652, EV-0161]
+- capability: bicarbonate
+  status: supported-with-caveat
+  code_pattern: LAB//RESULT//50882//mEq/L
+  caveats: >-
+    MEDS-DEV: LAB//RESULT//50882//mEq/L (serum bicarbonate); abnormally_low < 22 mEq/L. Blood-gas calculated bicarbonate
+    / total CO2 items are not included. One item, as in ricu. Lab events are LAB//RESULT//<itemid>//<unit> at labevents.charttime
+    (specimen collection, hours before the result was known), numeric_value = valuenum, text_value = value; outpatient
+    results are included. The unit is the raw valueuom string in the code and UNK when missing, so an exact-code
+    predicate misses rows with another unit spelling. Thresholds in MEDS-DEV are adult values and neonates are in
+    the cohort. Codes are identical in 0.0.1 and 0.0.2 (the MEDS-DEV pin is 0.0.2, the latest release).
+  findings: [MIMIC-III-L009, MIMIC-III-M010, MIMIC-III-S003, MIMIC-III-S007]
+  verification: verified
+  supported_by: [EV-0756, EV-0652, EV-0161]
+- capability: map
+  status: supported-with-caveat
+  code_pattern: ICU_CHART//52//mmHg | ICU_CHART//456//mmHg | ICU_CHART//6702//mmHg | ICU_CHART//443//mmHg
+  caveats: >-
+    MEDS-DEV (CareVue build): ICU_CHART//52//mmHg (Arterial BP Mean), ICU_CHART//456//mmHg (NBP Mean), ICU_CHART//6702//mmHg
+    (Arterial BP Mean #2), ICU_CHART//443//mmHg (Manual BP Mean(calc)); hypotension < 65 mmHg. Invasive, cuff and
+    calculated means are pooled; exact unit string required. Values are nurse-validated, roughly hourly, at charttime;
+    only during ICU stays. A full build also needs MetaVision items 220052, 220181, 225312 (not in the MEDS-DEV
+    predicate, which targets the CareVue build). ricu lists 6072 instead of 6702. Neonates are in the cohort and
+    have physiologically lower MAP. Codes are identical in 0.0.1 and 0.0.2 (the MEDS-DEV pin is 0.0.2, the latest
+    release).
+  findings: [MIMIC-III-S002, MIMIC-III-M004, MIMIC-III-T005, MIMIC-III-S007, MIMIC-III-M010]
+  verification: verified
+  supported_by: [EV-0738, EV-0689, EV-0672]
+- capability: spo2
+  status: unknown
+  code_pattern: ^ICU_CHART//(646|834)//.*
+  caveats: >-
+    No spo2 predicate exists in the MEDS-DEV entry and no listed task uses one. Charted SpO2 would be an ICU_CHART
+    code: mimic-code uses item 646 (CareVue) and 220277 (MetaVision), ricu adds 834 and 226253 and the lab item
+    50817. The unit segment of the code depends on the recorded valueuom and was not verified from public sources,
+    so match by item id (^ICU_CHART//646//). Open mimic-code issues report gaps for neonates with these items.
+  findings: [MIMIC-III-S002, MIMIC-III-M004]
+  verification: inferred
+  supported_by: [EV-0689, EV-0161, EV-0741]
+- capability: label_leak_families
+  status: supported-with-caveat
+  code_pattern: >-
+    ^HOSPITAL_DISCHARGE//.* ; ^DIAGNOSIS//ICD//.* ; ^PROCEDURE//ICD//.* ; ^DRG//.* ; ^CPT//.* ; ^TRANSFER_TO//discharge//.*
+  caveats: >-
+    Families that leak a label if inside the input window: (1) HOSPITAL_DISCHARGE//<location>, which names death
+    and disposition; (2) DIAGNOSIS//ICD, PROCEDURE//ICD, DRG (plus drg_severity, drg_mortality, title text) and
+    CPT, all stamped at dischtime and summarising the stay; (3) TRANSFER_TO//discharge//UNK at the discharge time;
+    (4) MEDS_DEATH at midnight for date-only deaths, which precedes same-day events; (5) LAB//RESULT at collection
+    time and MEDICATION//START at midnight, which precede real availability by hours; (6) HOSPITAL_ADMISSION text_value
+    of organ-donor accounts; (7) for lab-label tasks, charted copies of the analyte in ICU_CHART. Place within-stay
+    prediction times strictly before the discharge timestamp, add a gap for labs, and for discharge-time tasks decide
+    explicitly whether the stay's billing codes are admissible inputs.
+  findings: [MIMIC-III-L003, MIMIC-III-L004, MIMIC-III-L005, MIMIC-III-L007, MIMIC-III-L009, MIMIC-III-L010, MIMIC-III-L011,
+    MIMIC-III-M009]
+  verification: inferred
+  supported_by: [EV-0678, EV-0167, EV-0166]
+- capability: cohort_size_caveats
+  status: supported-with-caveat
+  caveats: >-
+    85 tasks list MIMIC-III-CareVue under the rule of at least 10 positive and 10 negative labels per split (ACES
+    0.8.2, full CareVue build); the counts are unpublished and were produced by the dataset PR, not by the MEDS-DEV
+    audit (PR #419). Most new_diagnosis and disease_progression tasks are unlisted for too few cases. Publicly documented
+    prevalence caveats: mortality-biased cohort (survivors who returned in 2008-2019 removed), about a third of
+    subjects are neonates and cohorts are not age-restricted, all admissions include an ICU stay (ICU-transfer and
+    readmission labels), 23,692 subjects split 18,954 / 2,369 / 2,369. The demo (100 patients who all die) gives
+    no usable prevalence.
+  findings: [MIMIC-III-S001, MIMIC-III-S006, MIMIC-III-S008, MIMIC-III-L002, MIMIC-III-T007, MIMIC-III-S004, MIMIC-III-S009,
+    MIMIC-III-I004]
+  verification: verified
+  supported_by: [EV-0737, EV-0387, EV-0744, EV-0623]

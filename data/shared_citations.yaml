@@ -1,0 +1,95 @@
+# Citations that are not specific to one dataset. Each was read from the source named in `source` on 2026-12-08.
+this_site: |
+  This site has no formal publication. Cite a finding by its ID together with the site URL and the date you
+  accessed it, and cite the underlying sources given as evidence. Always cite the dataset itself as its host
+  asks; the entries below and on the dataset pages give the preferred forms.
+citations:
+  - key: mcdermott2026meds
+    label: MEDS
+    role: related
+    text: >-
+      McDermott MBA, Steinberg E, Fries JA, van de Water RP, Pang C, Rockenschaub P, et al. MEDS — An Emerging
+      Data Standard and Ecosystem for Health AI Research. NEJM AI 2026;3(6). doi:10.1056/AIra2501253
+    source: https://github.com/Medical-Event-Data-Standard/meds/blob/9300f35f0ee06cb60edd67d2c21f9e2dfa46d90b/README.md
+    bibtex: |
+      @article{mcdermott2026meds,
+        title     = {MEDS --- An Emerging Data Standard and Ecosystem for Health AI Research},
+        author    = {McDermott, Matthew B. A. and Steinberg, Ethan and Fries, Jason A. and van de Water, Robin P. and Pang, Chao and Rockenschaub, Patrick and Renc, Pawel and Oh, Jungwoo and Stankevi{\v{c}}i{\=u}t{\.e}, Kamil{\.e} and Xu, Justin and Pollard, Tom J. and Oufattole, Nassim and Wornow, Michael and Bergamaschi, Teya S. and Jeong, Hyewon and Lee, Simon A. and Jeanselme, Vincent and Klein, Kiril V. and Odgaard, Mikkel and Montgomery, Maria E. and Sitek, Arkadiusz and Nielsen, Mads and Chiang, Jeffrey N. and Dagan, Noa and Kohane, Isaac and Joshi, Shalmali and Choi, Edward and Shah, Nigam H.},
+        journal   = {NEJM AI},
+        volume    = {3},
+        number    = {6},
+        pages     = {AIra2501253},
+        year      = {2026},
+        publisher = {Massachusetts Medical Society},
+        doi       = {10.1056/AIra2501253},
+        url       = {https://doi.org/10.1056/AIra2501253}
+      }
+  - key: mcdermott2025medstutorial
+    label: MEDS tutorial (KDD 2025)
+    role: related
+    text: >-
+      McDermott MBA, Xu J, Bergamaschi TS, Jeong H, Lee SA, Oufattole N, et al. MEDS: Building Models and Tools in
+      a Reproducible Health AI Ecosystem. Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and
+      Data Mining V.2 (KDD '25), 2025, pp. 6243-6244. doi:10.1145/3711896.3737608
+    source: https://doi.org/10.1145/3711896.3737608
+    bibtex: |
+      @inproceedings{mcdermott2025medstutorial,
+        title     = {MEDS: Building Models and Tools in a Reproducible Health AI Ecosystem},
+        author    = {McDermott, Matthew B. A. and Xu, Justin and Bergamaschi, Teya S. and Jeong, Hyewon and Lee, Simon A. and Oufattole, Nassim and Rockenschaub, Patrick and Stankevi{\v{c}}i{\=u}t{\.e}, Kamil{\.e} and Steinberg, Ethan and Sun, Jimeng and van de Water, Robin P. and Wornow, Michael and Wu, John and Wu, Zhenbang},
+        booktitle = {Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2},
+        series    = {KDD '25},
+        pages     = {6243--6244},
+        year      = {2025},
+        publisher = {ACM},
+        doi       = {10.1145/3711896.3737608}
+      }
+  - key: xu2024aces
+    label: ACES (task extraction used by MEDS-DEV)
+    role: related
+    text: >-
+      Xu J, Gallifant J, Johnson AEW, McDermott MBA. ACES: Automatic Cohort Extraction System for Event-Stream
+      Datasets. arXiv:2406.19653 (2024); presented at ICLR 2025.
+    source: https://arxiv.org/abs/2406.19653
+    bibtex: |
+      @misc{xu2024aces,
+        title         = {ACES: Automatic Cohort Extraction System for Event-Stream Datasets},
+        author        = {Xu, Justin and Gallifant, Jack and Johnson, Alistair E. W. and McDermott, Matthew B. A.},
+        year          = {2024},
+        eprint        = {2406.19653},
+        archivePrefix = {arXiv},
+        note          = {Presented at ICLR 2025},
+        url           = {https://arxiv.org/abs/2406.19653}
+      }
+  - key: medsextract2024
+    label: MEDS-Extract (the library most ETLs here are built on)
+    role: related
+    text: >-
+      McDermott M and contributors. MEDS Extract: ETL Pipelines for Converting EHR Data to MEDS Format. 2024.
+      https://github.com/mmcdermott/MEDS_extract
+    source: https://github.com/mmcdermott/MEDS_extract#readme
+    bibtex: |
+      @software{medsextract2024,
+        title  = {MEDS Extract: ETL Pipelines for Converting EHR Data to MEDS Format},
+        author = {McDermott, Matthew and contributors},
+        year   = {2024},
+        url    = {https://github.com/mmcdermott/MEDS_extract}
+      }
+  - key: goldberger2000physionet
+    label: PhysioNet platform (asked for by PhysioNet for any resource it hosts)
+    role: platform
+    text: >-
+      Goldberger AL, Amaral LAN, Glass L, Hausdorff JM, Ivanov PCh, Mark RG, et al. PhysioBank, PhysioToolkit, and
+      PhysioNet: Components of a New Research Resource for Complex Physiologic Signals. Circulation
+      2000;101(23):e215-e220. doi:10.1161/01.CIR.101.23.e215
+    source: https://doi.org/10.1161/01.CIR.101.23.e215
+    bibtex: |
+      @article{goldberger2000physionet,
+        title   = {PhysioBank, PhysioToolkit, and PhysioNet: Components of a New Research Resource for Complex Physiologic Signals},
+        author  = {Goldberger, Ary L. and Amaral, Luis A. N. and Glass, Leon and Hausdorff, Jeffrey M. and Ivanov, Plamen Ch. and Mark, Roger G. and Mietus, Joseph E. and Moody, George B. and Peng, Chung-Kang and Stanley, H. Eugene},
+        journal = {Circulation},
+        volume  = {101},
+        number  = {23},
+        pages   = {e215--e220},
+        year    = {2000},
+        doi     = {10.1161/01.CIR.101.23.e215}
+      }

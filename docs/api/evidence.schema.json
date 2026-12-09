@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidence",
+  "description": "One source that was opened: a documentation page, a file of code at a commit, an issue, a pull request, a discussion, a paper, release notes or a landing page. A node of type Evidence in the graph. One record may support several findings.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "type", "url", "title", "source", "accessed", "summary"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^EV-[0-9]{4,}$", "description": "Stable ID, unique across all evidence files; never reused."},
+    "type": {"enum": ["docs", "code", "issue", "pr", "discussion", "paper", "release-notes", "landing-page"]},
+    "url": {"type": "string", "pattern": "^https?://", "description": "For code, a permalink with the commit SHA."},
+    "title": {"type": "string", "minLength": 3},
+    "source": {"type": "string", "description": "Repository (owner/name) or host the source belongs to."},
+    "source_date": {"type": ["string", "null"], "description": "Date of the source (issue opened, release, publication, commit), if known."},
+    "accessed": {"type": "string", "format": "date", "description": "Date the source was opened."},
+    "summary": {"type": "string", "minLength": 5, "description": "Paraphrase of what the source says that is relevant; short quotes of public text allowed, never patient data."}
+  }
+}

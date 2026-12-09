@@ -1,0 +1,33 @@
+{
+ "generated_from": "data/",
+ "last_checked": "2026-12-09",
+ "site": "https://example.org/ehr-dataset-quirks/",
+ "registry": {
+  "id": "MEDS-DEV",
+  "title": "MEDS-DEV and ACES (general)",
+  "name": "MEDS-DEV benchmark and ACES task extraction: findings that apply to every dataset (not a dataset)",
+  "group": "benchmark",
+  "host": "GitHub",
+  "latest_version": "MEDS-DEV commit ec07466 (2026-12-08)",
+  "etl_repo": "n/a",
+  "etl_latest_release": null,
+  "meds_dev_entries": []
+ },
+ "profile": {},
+ "versions": [
+  {
+   "version": "MEDS-DEV commit ec07466 (2026-12-08)",
+   "date": null,
+   "changes": null,
+   "source": null,
+   "latest": true
+  }
+ ],
+ "findings": [],
+ "task_support": {},
+ "meds_dev": {
+  "commit": "ec074667122d11295a34cf8743fd713b45f00a81",
+  "entries": {}
+ },
+ "evidence": []
+}

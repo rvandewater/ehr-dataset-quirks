@@ -1,0 +1,873 @@
+# Evidence records (sources that were opened). Schema: schema/evidence.schema.json. IDs are stable and global.
+dataset: CDSL
+evidence:
+- id: EV-1157
+  type: landing-page
+  url: https://physionet.org/content/covid-data-shared-learning/1.0.0/
+  title: >-
+    PhysioNet: COVID Data for Shared Learning (CDSL): A comprehensive, multimodal COVID-19 dataset from HM Hospitales
+    v1.0.0
+  source: physionet.org
+  source_date: '2024-10-25'
+  accessed: '2026-12-09'
+  summary: >-
+    Header 'Published Oct. 25, 2024 · Version 1.0.0'; Release Notes: 'CDSL v1.0.0: First release on PhysioNet ...
+    CDSL alpha release: An early version of the CDSL dataset was made available on the HM Hospitales website [5],
+    under the name Covid Data Saves Lives'; Background: 'the first CDSL instance available since April 2020'. Access
+    box (policy, licence, DUA, required training) and Usage Notes (HM Hospitales Data Science Commission). Methods:
+    'A unique admission identifier (patient_id) was assigned to each patient'; patient_01 additional information:
+    'ant_admission_date_in - the date of any previous admissions for the patient'. Abstract; diagnosis_er_02 description:
+    'COVID-19 was not included in the ICD-10 version available at the time of CDSL registrations.' Anonymization
+    bullet on date shifting. medication_05: drug_start_date / drug_end_date 'the date when the administration of
+    the drug started/ended'. lab_06 column list: lab_number (starts with I for inpatient, U for emergency episode),
+    lab_date, time_lab '(only for emergency)'. medication_05: 'daily_avrg_dose - average daily dose administered'.
+    patient_01 additional information: ant_admission_date_in, ant_diag_inpat. vital_signs_04 column list including
+    'sat_02_ing_obs - observations (in Spanish) related to the oxygen saturation measurement'. 'mechvent - whether
+    the patient was on mechanical ventilation during their stay.' ICU Admission Information: icu_date_in, icu_date_out,
+    icu_days, icu_n_ing. Column lists of patient_01, diagnosis_hosp_03, vital_signs_04, lab_06. ED Information paragraph
+    of patient_01. diagnosis_er_02: 'COVID-19 was not included in the ICD-10 version available at the time of CDSL
+    registrations.' medication_05 column list; additional_tables: descriptions of atc5 and atc7 categories (in Spanish).
+    Usage Notes: 'certain table columns contain values in Spanish, such as drug_commercial_name in the medication
+    table'. 'CDSL comprises a total of 1,444,764 radiological images, consisting of 4,608 X-rays and 1,440,156 CT
+    scans'; metadata file has image_id 'Unique identifier for each JPG'. ED Information paragraph. diagnosis tables:
+    procedures without dates. ant_admission_date_in / ant_diag_inpat columns. destin_discharge, destin_emerg columns.
+    Data Description: six tables, none with DRG. 'A unique admission identifier (patient_id) was assigned to each
+    patient'. Anonymization: single date shift per patient_id preserving time of day and day of week. time_lab 'only
+    for emergency'. All diagnoses are ICD-10 (2020-2021 data); there is no ICD-9. Timestamps are shifted calendar
+    datetimes, not offsets from admission.
+- id: EV-1158
+  type: docs
+  url: https://github.com/theonesp/covidhm-code
+  title: >-
+    theonesp/covidhm-code README (dataset authors' code repository; README and issue list only)
+  source: theonesp/covidhm-code
+  source_date: '2024-12-18'
+  accessed: '2026-12-09'
+  summary: >-
+    README: 'public code repository for the different versions of the repository Covid Data Save Lives: CovidHM_V2-code,
+    CovidHM_V3-code (including Physionet's version)'. Issue list: #1 'ER Admission Diagnosis translation' (open,
+    2020-05-06).
+- id: EV-1159
+  type: docs
+  url: >-
+    https://communities.springernature.com/posts/covid-data-for-shared-learning-cdsl-from-pandemic-response-to-a-lasting-research-resource
+  title: >-
+    Springer Nature Research Communities, Behind the Paper: CDSL: From Pandemic Response to a Lasting Research Resource
+    (read through a summarising fetch)
+  source: communities.springernature.com
+  source_date: '2026-09-30'
+  accessed: '2026-12-09'
+  summary: >-
+    First version released 25 April 2020 with 2,310 hospitalization episodes; later restructured into a relational
+    database; PhysioNet release October 2024.
+- id: EV-1160
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/README.md#L10-L20
+  title: MEDS-DEV datasets/CDSL/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'Access Policy: Contributor review ... Required training: CITI Data or Specimens Only Research'.
+- id: EV-1161
+  type: paper
+  url: https://www.nature.com/articles/s41597-026-08184-1
+  title: >-
+    Ritoré-Hidalgo et al. 2026, CDSL: a multimodal publicly accessible dataset of electronic health records and
+    chest imaging from hospitalized COVID-19 patients, Scientific Data (abstract and metadata only; article in early-access
+    form)
+  source: nature.com
+  source_date: '2026-09-08'
+  accessed: '2026-12-09'
+  summary: >-
+    Abstract: 'de-identified medical data from 4,479 hospitalization episodes, represented by distinct patient_id
+    values'. '4,479 hospitalization episodes, represented by distinct patient_id values'.
+- id: EV-1162
+  type: docs
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L322-L323
+  title: CDSL_MEDS 0.4.0 README
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    'One admission per subject. patient_id is CDSL's admission identifier and becomes the MEDS subject_id.' 'One
+    admission per subject.'
+- id: EV-1163
+  type: code
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0a3a15ed09818cf979cd95a445252042fd66f260/tests/regression/full_summary_stats.json
+  title: >-
+    CDSL_MEDS main tests/regression/full_summary_stats.json (committed aggregate summary statistics of a full 0.4.0
+    build)
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-04'
+  accessed: '2026-12-09'
+  summary: >-
+    counts.n_subjects 4479; n_subjects_with_death 550. time.by_year: years with more than 5,000 measurements span
+    2100-2194 (the earlier years hold only the MEDS_BIRTH pseudo-events). per_subject.age_years quantiles: p50 69.0,
+    p95 90.0, p99 90.0; n_subjects_with_birth 4479. per_subject.span_days p50 25206.7; follow_up_days p50 7.44 (p25
+    4.5, p75 11.7, p95 26.5). counts.n_static_measurements 0. per_subject.follow_up_days p50 7.44. counts.numeric.n_zero
+    943536 of 2280103 numeric values. counts.n_measurements 3993747; codes.concentration.n_codes_covering_50pct
+    7. splits.by_split: train 3583, tuning 448, held_out 448. time.by_year range. counts and splits. The MEDS build
+    has no static (null-time) events (0 static measurements); sex and age are timed at admission.
+- id: EV-1164
+  type: docs
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L305-L306
+  title: CDSL_MEDS 0.4.0 README
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    'Deidentified dates. Dates are shifted but preserve chronology within a patient, and are emitted as supplied.'
+- id: EV-1165
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/README.md#L46-L48
+  title: MEDS-DEV datasets/CDSL/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'HOSPITAL_ADMISSION and HOSPITAL_DISCHARGE//<destination> are recorded to the day and placed at midnight, so
+    the first 24 hours of the abnormal-lab tasks is the admission day. ICU_ADMISSION and ICU_DISCHARGE carry a time
+    of day.' Admission/discharge at midnight; ICU with time of day.
+- id: EV-1166
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L8-L17
+  title: MEDS-DEV datasets/CDSL/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'Hospital admission and discharge are recorded to the day (at midnight); ICU admission and discharge carry a
+    time of day.'
+- id: EV-1167
+  type: code
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L64-L80
+  title: CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    hospital_admission / hospital_discharge: time parsed from admission_d_inpat / discharge_date as supplied.
+- id: EV-1168
+  type: issue
+  url: https://github.com/rvandewater/CDSL_MEDS/issues/32
+  title: >-
+    CDSL_MEDS #32: Medication and death events are stamped at 00:00 of their date (found in a MEDS-DEV audit)
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'All 550 death stamps (MEDS_DEATH / HOSPITAL_DISCHARGE//Death, at the discharge date) are at 00:00:00.' 'Every
+    medication stamp is at midnight. All 115,649 MEDICATION//START and all 115,649 MEDICATION//END stamps are at
+    exactly 00:00:00'; table of END stamps relative to death; 'The audit model's top 20 features are 16 MEDICATION//END
+    codes and the midazolam start.' 'Every death stamp is at midnight ... The ICU discharge has a time of day, so
+    a patient who dies in the ICU is recorded as dead at midnight and discharged from the ICU hours later'; 'Hours
+    after the midnight death stamp but before the ICU discharge are counted as alive.' Measured aggregates and 'On
+    the MEDS-DEV side, we are proposing to remove CDSL from sub-day tasks such as hourly decompensation'. Proposal
+    to remove CDSL from sub-day tasks. Death at midnight, ICU discharge hours later. All 550 death stamps at 00:00:00.
+    Medication and death stamps at 00:00:00. Medication/death midnight stamps.
+- id: EV-1169
+  type: code
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L582-L615
+  title: CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    medication_start / medication_end: time from drug_start_date / drug_end_date. medication_05 block.
+- id: EV-1170
+  type: code
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L617-L641
+  title: CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: 'laboratory_result: time f"{$lab_date[0:10]} {$time_lab}" parsed leniently. lab_06 block.'
+- id: EV-1171
+  type: docs
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L131-L136
+  title: CDSL_MEDS 0.4.0 README
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    'A row with a missing time produces no event.' 'A missing discharge destination or ATC7 code becomes UNKNOWN
+    ... A row with a missing time produces no event.'
+- id: EV-1172
+  type: docs
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L334-L339
+  title: CDSL_MEDS 0.4.0 README
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    'Pseudo date of birth ... MEDS_BIRTH is placed age years of 365.25 days before hospital admission ... the true
+    birth can be up to a year later.'
+- id: EV-1173
+  type: code
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L126-L135
+  title: CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: birth block.
+- id: EV-1174
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L22-L29
+  title: MEDS-DEV datasets/CDSL/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    birth: AGE_AT_ADMISSION with value_max 18 (exclusive). birth: AGE_AT_ADMISSION value_max 18.
+- id: EV-1175
+  type: docs
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L411-L417
+  title: CDSL_MEDS 0.4.0 README
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: Breaking changes 0.4.0.
+- id: EV-1176
+  type: code
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L116-L143
+  title: CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: age_at_admission and sex blocks use admission_d_inpat.
+- id: EV-1177
+  type: docs
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L324-L333
+  title: CDSL_MEDS 0.4.0 README
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    Data notes, Death. Death data note. 'The release follows no patient after discharge, so MEDS_DEATH is in-hospital
+    death only'. 'The release follows no patient after discharge'.
+- id: EV-1178
+  type: code
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L82-L98
+  title: CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: death block and description. death block.
+- id: EV-1179
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/fixed_horizon/28d_after_first_24h_of_icu.yaml#L13
+  title: MEDS-DEV task mortality/fixed_horizon/28d_after_first_24h_of_icu.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'Audit 2026-11: CDSL removed: the dataset records deaths after discharge for 0 days, shorter than the 28.0-day'
+    horizon. Audit comment. Audit comment: deaths after discharge recorded for 0 days.
+- id: EV-1180
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/README.md#L49-L51
+  title: MEDS-DEV datasets/CDSL/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'Death is only a discharge destination ... timed at the (midnight) hospital discharge. For most ICU deaths that
+    falls before the ICU discharge, so the in-ICU target window still sees it.'
+- id: EV-1181
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/decompensation/icu_hourly_24h.yaml#L14-L16
+  title: MEDS-DEV task mortality/decompensation/icu_hourly_24h.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: supported_datasets still includes CDSL. supported_datasets includes CDSL.
+- id: EV-1182
+  type: code
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/20c64a46450146f94165947e4ff84b180993eb68/src/CDSL_MEDS/event_configs.yaml#L116-L159
+  title: CDSL_MEDS 0.2.0 src/CDSL_MEDS/event_configs.yaml (version pinned by MEDS-DEV)
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-11-21'
+  accessed: '2026-12-09'
+  summary: >-
+    inpatient_diagnosis and mechanical_ventilation: time $admission_d_inpat; description 'placed at hospital admission,
+    not at the start of ventilation'.
+- id: EV-1183
+  type: issue
+  url: https://github.com/rvandewater/CDSL_MEDS/issues/28
+  title: >-
+    CDSL_MEDS #28: MECHANICAL_VENTILATION and INPATIENT_DIAGNOSIS describe the whole stay but are timed at hospital
+    admission
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    'Placed at admission, both are visible to any model at every prediction time in the stay ... both codes were
+    top SHAP features of a CDSL task predicted 24 hours into the stay'. Stay-level summaries at admission.
+- id: EV-1184
+  type: code
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L145-L195
+  title: CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: '0.4.0: both at $discharge_date with comments citing #28. Timing comments.'
+- id: EV-1185
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/requirements.txt
+  title: MEDS-DEV datasets/CDSL/requirements.txt
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: '''CDSL-MEDS==0.2.0''.'
+- id: EV-1186
+  type: issue
+  url: https://github.com/rvandewater/CDSL_MEDS/issues/16
+  title: >-
+    CDSL_MEDS #16: Diagnoses, procedures and neoplasms are dated 1970-01-01: before birth and admission, and they
+    leak into predictions
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    'Every diagnosis, procedure and neoplasm code ... is written at the fixed time 1970-01-01 00:00:00 ... It is
+    also a label leak'; fix: time at hospital discharge. 1970-01-01 placement and fix. 1970 diagnoses.
+- id: EV-1187
+  type: code
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L310-L580
+  title: CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    diagnosis_er_02 and diagnosis_hosp_03 blocks join patient_01.discharge_date. diagnosis_er_02 and diagnosis_hosp_03
+    slot events with identical code templates.
+- id: EV-1188
+  type: docs
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L307-L315
+  title: CDSL_MEDS 0.4.0 README
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    'Coded diagnoses at discharge ... Both the emergency-department and the hospital table are placed there, since
+    the release does not say when the ED codes were finalised.'; Breaking changes 0.2.0.
+- id: EV-1189
+  type: code
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L73-L98
+  title: CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: hospital_discharge and death blocks.
+- id: EV-1190
+  type: docs
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L419-L434
+  title: CDSL_MEDS 0.4.0 README
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    Breaking changes 0.3.0: 'New code MEDS_DEATH ... 550 events ... A predicate or mapping that counts deaths from
+    HOSPITAL_DISCHARGE//Death and also from MEDS_DEATH ... now counts each death twice'.
+- id: EV-1191
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L18-L21
+  title: MEDS-DEV datasets/CDSL/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: 'death: code HOSPITAL_DISCHARGE//Death.'
+- id: EV-1192
+  type: code
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L586-L591
+  title: CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: 'medication_start: numeric_value $daily_avrg_dose.'
+- id: EV-1193
+  type: docs
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L178-L181
+  title: CDSL_MEDS 0.4.0 README
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    'The release and its PhysioNet documentation give no unit for the vital signs, age, urine output or medication
+    dose'.
+- id: EV-1194
+  type: issue
+  url: https://github.com/rvandewater/CDSL_MEDS/issues/26
+  title: 'CDSL_MEDS #26: VITAL codes: no documented unit, and 0 stands for not measured'
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-11-21'
+  accessed: '2026-12-09'
+  summary: >-
+    Table of values and zeros per VITAL code; 'A 0 there means not measured (no patient has a heart rate or temperature
+    of 0). The ETL copies them as numeric_value = 0.' 'The PhysioNet project page ... names the columns ... but
+    gives no units. Only lab_06.ud_result carries units'; 'The non-zero values fit /min, mm[Hg], Cel, % and mg/dL.
+    That is an inference from the values, not documentation'. VITAL//BLOOD_GLUCOSE: 232,105 values, 232,005 zeros.
+    Zero counts for blood pressures. VITAL//OXYGEN_SATURATION: 232,105 values, 115,123 zeros; non-zero median 94.4.
+- id: EV-1195
+  type: docs
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L340-L341
+  title: CDSL_MEDS 0.4.0 README
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    'No units for vitals ... Zero values are kept because the release defines no missing-value sentinel.'
+- id: EV-1196
+  type: docs
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L178-L186
+  title: CDSL_MEDS 0.4.0 README
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    Units paragraph. Each lab code has exactly one unit because the unit is part of the code (LAB//<item>//<unit>);
+    MEDS-Extract fails if a code has more than one.
+- id: EV-1197
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/README.md#L31-L33
+  title: MEDS-DEV datasets/CDSL/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    hypotension not supported: no mean arterial pressure. 'CDSL records systolic and diastolic blood pressure but
+    no mean arterial pressure.'
+- id: EV-1198
+  type: code
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L643-L684
+  title: CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: 'vital_signs_04 block: six measurements, no sat_02_ing_obs.'
+- id: EV-1199
+  type: code
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L184-L195
+  title: CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: mechanical_ventilation block and comment.
+- id: EV-1200
+  type: code
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L100-L114
+  title: CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: icu_admission / icu_discharge blocks; no icu_days or icu_n_ing anywhere in the config.
+- id: EV-1201
+  type: docs
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L342-L343
+  title: CDSL_MEDS 0.4.0 README
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    'Unmapped columns. The present-on-admission flags in diagnosis_hosp_03 have no MEDS mapping and are not extracted.'
+- id: EV-1202
+  type: code
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L702-L709
+  title: CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: None of these columns occurs in the config; sources exclude IMAGES/**.
+- id: EV-1203
+  type: code
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L197-L308
+  title: CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    emergency_first_* and emergency_last_* blocks share the VITAL//... codes with vital_signs_04.
+- id: EV-1204
+  type: docs
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L208-L216
+  title: CDSL_MEDS 0.4.0 README
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    'Which ICD-10. The CDSL documentation says only ICD-10. The dictionary shipped with the release is the US ICD-10-CM
+    (FY2021), and Spain's CIE-10-ES is the Spanish edition ... Some diagnosis columns also hold ICD-O-3 morphology
+    codes (MMMM/B)'.
+- id: EV-1205
+  type: docs
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L110-L126
+  title: CDSL_MEDS 0.4.0 README
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    Events table: 'One event per populated diagnosis (12) and procedure (5) slot' / '(19), procedure (20) and neoplasm
+    (6) slot'. Events table.
+- id: EV-1206
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L31-L177
+  title: MEDS-DEV datasets/CDSL/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: creatinine, sodium, bicarbonate, hemoglobin, wbc, platelets predicate blocks.
+- id: EV-1207
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/README.md#L56-L57
+  title: MEDS-DEV datasets/CDSL/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    'Labs are LAB//<item> -- <name>//<unit> and are already in the tasks' units. Bicarbonate and total CO2 are reported
+    only in blood-gas panels'. 'Bicarbonate and total CO2 are reported only in blood-gas panels'.
+- id: EV-1208
+  type: docs
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L456-L469
+  title: CDSL_MEDS 0.4.0 README
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: 'Breaking changes 0.2.0: medication code rename.'
+- id: EV-1209
+  type: docs
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L102-L108
+  title: CDSL_MEDS 0.4.0 README
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: Input encoding section; 'Spanish values'.
+- id: EV-1210
+  type: pr
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/341
+  title: 'MEDS-DEV #341: Add the CDSL dataset'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-10-26'
+  accessed: '2026-12-09'
+  summary: >-
+    'Three CDSL files are Latin-1 encoded, and MEDS_extract-CDSL stages a UTF-8 view of the input'. Comment of 2026-11-03:
+    task table (292 samples, 30.1% positive for mortality/in_icu/first_24h). Task table.
+- id: EV-1211
+  type: code
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L686-L700
+  title: CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: CDSL-1.0.0-dicom-metadata imaging block (one event per row).
+- {id: EV-1212, type: release-notes, url: 'https://github.com/rvandewater/CDSL_MEDS/releases', title: CDSL_MEDS
+    GitHub releases (0.0.1 to 0.4.0), source: rvandewater/CDSL_MEDS, source_date: '2026-12-02', accessed: '2026-12-09',
+  summary: 'Releases: 0.2.0 (2026-11-21), 0.3.0 (2026-11-27), 0.4.0 (2026-12-02, latest).'}
+- id: EV-1213
+  type: docs
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L406-L434
+  title: CDSL_MEDS 0.4.0 README
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: Breaking changes 0.4.0 and 0.3.0.
+- id: EV-1214
+  type: docs
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L406-L503
+  title: CDSL_MEDS 0.4.0 README
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: Breaking changes section.
+- id: EV-1215
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L18-L29
+  title: MEDS-DEV datasets/CDSL/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: death and birth predicates with comments.
+- id: EV-1216
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/README.md#L49-L55
+  title: MEDS-DEV datasets/CDSL/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: Death and Age bullets.
+- id: EV-1217
+  type: docs
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L332-L333
+  title: CDSL_MEDS 0.4.0 README
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: '''A death discharge without a discharge_date gives neither event (none in CDSL 1.0.0).'''
+- id: EV-1218
+  type: docs
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/docs/MEDS_ETL_MAPPING.md#L6-L11
+  title: CDSL_MEDS 0.4.0 docs/MEDS_ETL_MAPPING.md
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: '''it is also retained as inpatient_stay_id where the source has an admission-level event''.'
+- id: EV-1219
+  type: code
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L27-L37
+  title: CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: No inpatient_stay_id column in any event block; raw_source_id_columns list.
+- id: EV-1220
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/README.md#L22-L33
+  title: MEDS-DEV datasets/CDSL/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: '''Two of the current tasks ...''.'
+- id: EV-1221
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/icu_transfer/in_hospital/first_24h.yaml#L16-L18
+  title: MEDS-DEV task icu_transfer/in_hospital/first_24h.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: supported_datasets includes CDSL.
+- id: EV-1222
+  type: code
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L64-L71
+  title: CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-08'
+  summary: hospital_admission block.
+- id: EV-1223
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L8-L11
+  title: MEDS-DEV datasets/CDSL/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: 'hospital_admission: code HOSPITAL_ADMISSION; ''recorded to the day (at midnight)''.'
+- id: EV-1224
+  type: code
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L73-L80
+  title: CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-08'
+  summary: hospital_discharge block. hospital_discharge code template.
+- id: EV-1225
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L12-L13
+  title: MEDS-DEV datasets/CDSL/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: 'hospital_discharge: regex ^HOSPITAL_DISCHARGE//.*'
+- id: EV-1226
+  type: code
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L100-L106
+  title: CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-08'
+  summary: icu_admission block.
+- id: EV-1227
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L14-L15
+  title: MEDS-DEV datasets/CDSL/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: 'icu_admission: code ICU_ADMISSION.'
+- id: EV-1228
+  type: code
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L108-L114
+  title: CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-08'
+  summary: icu_discharge block.
+- id: EV-1229
+  type: code
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L157-L182
+  title: CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-08'
+  summary: emergency_visit, emergency_department, emergency_diagnosis blocks.
+- id: EV-1230
+  type: code
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L116-L135
+  title: CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-08'
+  summary: birth and age_at_admission blocks.
+- id: EV-1231
+  type: code
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L370-L388
+  title: CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-08'
+  summary: procedure slots at discharge_date. procedure slot blocks.
+- id: EV-1232
+  type: code
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L310-L476
+  title: CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-08'
+  summary: diagnosis slot blocks.
+- id: EV-1233
+  type: code
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L310-L320
+  title: CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-08'
+  summary: joins patient_01.discharge_date.
+- id: EV-1234
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L31-L49
+  title: MEDS-DEV datasets/CDSL/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: creatinine_1, creatinine_2.
+- id: EV-1235
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L7-L177
+  title: MEDS-DEV datasets/CDSL/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: No potassium predicate in the file. No glucose predicate.
+- id: EV-1236
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L51-L83
+  title: MEDS-DEV datasets/CDSL/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: sodium_1..4.
+- id: EV-1237
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L119-L137
+  title: MEDS-DEV datasets/CDSL/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: hemoglobin_1, hemoglobin_2.
+- id: EV-1238
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L159-L177
+  title: MEDS-DEV datasets/CDSL/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: platelets_1, platelets_2.
+- id: EV-1239
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L139-L157
+  title: MEDS-DEV datasets/CDSL/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: wbc_1, wbc_2.
+- id: EV-1240
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L85-L117
+  title: MEDS-DEV datasets/CDSL/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: bicarbonate_1..4 and comment.
+- id: EV-1241
+  type: code
+  url: >-
+    https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L672-L677
+  title: CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml
+  source: rvandewater/CDSL_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-08'
+  summary: oxygen_saturation blocks.

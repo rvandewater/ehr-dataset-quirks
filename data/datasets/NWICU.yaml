@@ -1,0 +1,516 @@
+# Dataset profile. Schema: schema/dataset.schema.json. See AGENTS.md.
+id: NWICU
+name: Northwestern ICU (NWICU) database
+summary: >-
+  NWICU is a de-identified critical-care database of more than 25,000 adult patients with an ICU admission in the
+  Northwestern Medicine network (twelve hospitals around Chicago, Epic) during 2020-2022, published on PhysioNet
+  in the MIMIC-IV layout. Only 12 tables exist: there are no transfers, procedures_icd, DRG, microbiology, input
+  or output tables, no notes, and itemids are NWICU's own, without LOINC. Dates are shifted per patient without
+  preserving weekday or season, deaths outside a Northwestern admission are not collected, and follow-up after the
+  first event is short (99th percentile about 671 days). The MEDS ETL (NWICU_MEDS 1.2.0, pure MEDS-Extract config)
+  stamps billed diagnoses at discharge, puts the disposition (including EXPIRED) in the discharge code, times labs
+  at specimen collection and writes units into the code, so one lab item has several codes.
+proposed_tags: []
+identity:
+  host: PhysioNet
+  landing_page: https://physionet.org/content/nwicu-northwestern-icu/0.1.0/
+  access: >-
+    PhysioNet credentialed access; CITI 'Data or Specimens Only Research' training; PhysioNet Credentialed Health
+    Data Use Agreement 1.5.0
+  licence: PhysioNet Credentialed Health Data License 1.5.0
+  latest_version: 0.1.0
+  latest_version_date: '2024-11-19'
+  version_verified_from: https://physionet.org/content/nwicu-northwestern-icu/0.1.0/
+  doi: 10.13026/s84w-1829
+  population: >-
+    Adults (18 or older at earliest admission) admitted to an ICU and discharged in the cohort period, regardless
+    of COVID-19 status; patients marked as restricted excluded.
+  sites: >-
+    Northwestern Medicine / Northwestern Memorial HealthCare, a network of twelve hospitals in Chicago and the surrounding
+    area (hospital identifiers removed).
+  years: >-
+    2020-2022 per the abstract/methods ('discharged in the years 2020 and 2021' per the cohort definition)
+  sizes: >-
+    'over 25,000 patients' (landing page); build script expects 25,923 patients, 61,843 admissions, 28,612 ICU stays,
+    16,668,451 lab rows, 9,619,759 chart rows; MEDS build 1.2.0: 25,923 subjects, 51,018,616 measurements
+  sizes_source: >-
+    https://github.com/danamouk/mimic-code/blob/551b76633fd512bb316da53ca1c9dce6d0c536b7/nw/buildnw/postgres/validate.sql
+version_history:
+- {version: 0.1.0, date: '2024-11-19', changes: 'First and only public release: twelve tables (8 hosp, 4 icu) in
+    the MIMIC-IV structure.', source: 'https://physionet.org/content/nwicu-northwestern-icu/0.1.0/'}
+structure_time: >-
+  HIPAA Safe Harbor de-identification. subject_id, hadm_id and stay_id are independent random numbers. Each patient
+  has one random date shift in days; the page states that no provision was made for seasonal, weekend or holiday
+  analyses. Ages come from anchor_year/anchor_age (age at earliest admission; above 89 masked, 91 in the draft documentation).
+  Most tables carry clock-time timestamps (admissions, icustays, labevents charttime/storetime, chartevents, emar,
+  prescriptions, procedureevents); patients.dod is a date and diagnoses_icd has no time. ICU stays less than 24
+  h apart are merged.
+coding_systems: >-
+  Diagnoses: ICD-9-CM and ICD-10-CM, undotted, with icd_version (billing codes). Labs, chart items and ICU procedures:
+  NWICU-specific itemids (d_labitems 256 rows, d_items 344 rows) with no LOINC/SNOMED column; announced SSSOM mappings
+  are in an open mimic-code pull request. Prescriptions: free-text drug, route, NDC in several dashed formats with
+  in-house placeholder labelers, drug_type as therapeutic class. eMAR: free-text medication name and event_txt status.
+  Units as recorded in valueuom, with several spellings per item.
+etl:
+  repo: https://github.com/rvandewater/NWICU_MEDS
+  version_read: 1.2.0
+  commit_read: 00f55f94aceec746d1c30c5efce0e2c6c07953f7
+  release_date: '2026-11-21'
+  builds_on: >-
+    MEDS-Extract >=0.9.2,<0.10 (MESSY config) with suMEDS >=0.6.11,<0.7 post-stages; MEDS 0.4.1
+  tables_mapped: [hosp/admissions, hosp/patients, hosp/diagnoses_icd, hosp/labevents, hosp/emar, hosp/prescriptions,
+    icu/icustays, icu/chartevents, icu/procedureevents, hosp/d_icd_diagnoses (metadata), hosp/d_labitems (metadata),
+    icu/d_items (metadata)]
+  tables_not_mapped: []
+  notes: >-
+    All 12 released tables are read (the three dictionaries as code metadata). HEAD (00f55f9, 2026-12-04) differs
+    from the 1.2.0 tag only in README, the summary-stats script and the committed statistics. Design choices: diagnoses
+    at dischtime; HOSPITAL_ADMISSION code with admission type and location; HOSPITAL_DISCHARGE code with disposition;
+    demographics as events at admittime; MEDS_BIRTH at 1 January of anchor_year - anchor_age; MEDS_DEATH by a three-step
+    rule; labs and chart events both as LAB//{itemid}//{unit} at charttime; prescriptions as START/END pairs; eMAR
+    as MEDICATION//{name}//{status}. Several source columns are not carried (diagnosis seq_num, lab flag and reference
+    ranges, storetimes). An open PR (#23) will move lab results to storetime under LAB//RESULT//.
+  other_routes:
+  - name: WeavEHR
+    url: >-
+      https://github.com/aidh-ms/WeavEHR/tree/55a3f9c2c81cc3ae0de20a511068016a6125cf2a/configs/datasets/nwicu
+    note: >-
+      Third-party configuration that reads NWICU 0.1.0 into MEDS-style events with concept mappings; not used by
+      MEDS-DEV.
+meds_dev:
+  entry: NWICU
+  commit_read: ec074667122d11295a34cf8743fd713b45f00a81
+  etl_version_pinned: NWICU-MEDS==1.2.0 (requirements.txt)
+  tasks_listed: [abnormal_lab/blood_chemistry/hyponatremia/until_discharge_after_24h, abnormal_lab/cbc/anemia/until_discharge_after_24h,
+    abnormal_lab/cbc/leukocytosis/until_discharge_after_24h, abnormal_lab/cbc/thrombocytopenia/until_discharge_after_24h,
+    disease_progression/heart_failure_mortality_1095d, disease_progression/heart_failure_to_acute_kidney_failure_1y,
+    disease_progression/hypertension_to_atrial_fibrillation_1825d, disease_progression/hypertension_to_heart_failure_1825d,
+    disease_progression/stroke_mortality_1095d, icu_transfer/in_hospital/first_24h, icu_transfer/next_24h/first_24h,
+    length_of_stay/hospital/discharge_within_7d_after_48h, length_of_stay/hospital/shorter_than_48h_after_24h, length_of_stay/hospital/shorter_than_7d_after_24h,
+    length_of_stay/icu/discharge_in_2h_to_24h_hourly, length_of_stay/icu/shorter_than_3d_after_24h, mortality/decompensation/icu_hourly_24h,
+    mortality/fixed_horizon/1d_after_first_24h_of_icu, mortality/fixed_horizon/28d_after_first_24h_of_icu, mortality/fixed_horizon/2d_after_first_24h_of_icu,
+    mortality/fixed_horizon/365d_after_first_24h_of_icu, mortality/fixed_horizon/3d_after_first_24h_of_icu, mortality/fixed_horizon/7d_after_first_24h_of_icu,
+    mortality/fixed_horizon/90d_after_first_24h_of_icu, mortality/in_hospital/first_12h_of_icu, mortality/in_hospital/first_24h,
+    mortality/in_hospital/first_24h_of_icu, mortality/in_hospital/first_48h, mortality/in_hospital/first_48h_of_icu,
+    mortality/in_hospital/first_72h_of_icu, mortality/in_icu/first_24h_gap_2h, mortality/in_icu/first_24h_gap_4h,
+    mortality/in_icu/first_24h_gap_6h, mortality/in_icu/first_24h_gap_8h, mortality/next_24h/first_24h, mortality/post_discharge/32d,
+    new_diagnosis/after_admission/pulmonary_embolism_90d, new_diagnosis/after_discharge/acute_myocardial_infarction_1y,
+    new_diagnosis/after_discharge/essential_hypertension_1y, new_diagnosis/after_discharge_30d_blackout/acute_myocardial_infarction_365d,
+    new_diagnosis/after_discharge_30d_blackout/acute_pancreatitis_365d, new_diagnosis/after_discharge_30d_blackout/all_cause_mortality_365d,
+    new_diagnosis/after_discharge_30d_blackout/all_leukemia_1825d, new_diagnosis/after_discharge_30d_blackout/alzheimer_disease_1825d,
+    new_diagnosis/after_discharge_30d_blackout/aortic_stenosis_1825d, new_diagnosis/after_discharge_30d_blackout/asthma_1095d,
+    new_diagnosis/after_discharge_30d_blackout/atrial_fibrillation_1825d, new_diagnosis/after_discharge_30d_blackout/benign_prostatic_hyperplasia_1095d,
+    new_diagnosis/after_discharge_30d_blackout/chronic_ischemic_heart_disease_1825d, new_diagnosis/after_discharge_30d_blackout/chronic_kidney_disease_1095d,
+    new_diagnosis/after_discharge_30d_blackout/chronic_obstructive_pulmonary_disease_1825d, new_diagnosis/after_discharge_30d_blackout/cirrhosis_1825d,
+    new_diagnosis/after_discharge_30d_blackout/colorectal_cancer_1825d, new_diagnosis/after_discharge_30d_blackout/depression_365d,
+    new_diagnosis/after_discharge_30d_blackout/dyslipidemia_1095d, new_diagnosis/after_discharge_30d_blackout/epilepsy_365d,
+    new_diagnosis/after_discharge_30d_blackout/generalized_anxiety_disorder_365d, new_diagnosis/after_discharge_30d_blackout/gout_365d,
+    new_diagnosis/after_discharge_30d_blackout/heart_failure_1095d, new_diagnosis/after_discharge_30d_blackout/hip_fracture_365d,
+    new_diagnosis/after_discharge_30d_blackout/hypertension_1095d, new_diagnosis/after_discharge_30d_blackout/hypothyroidism_1095d,
+    new_diagnosis/after_discharge_30d_blackout/inflammatory_bowel_disease_1095d, new_diagnosis/after_discharge_30d_blackout/interstitial_lung_disease_1825d,
+    new_diagnosis/after_discharge_30d_blackout/intracranial_hemorrhage_365d, new_diagnosis/after_discharge_30d_blackout/iron_deficiency_anemia_365d,
+    new_diagnosis/after_discharge_30d_blackout/lung_cancer_2190d, new_diagnosis/after_discharge_30d_blackout/migraine_365d,
+    new_diagnosis/after_discharge_30d_blackout/osteoarthritis_1825d, new_diagnosis/after_discharge_30d_blackout/osteoporosis_1825d,
+    new_diagnosis/after_discharge_30d_blackout/peripheral_artery_disease_1825d, new_diagnosis/after_discharge_30d_blackout/peripheral_neuropathy_1095d,
+    new_diagnosis/after_discharge_30d_blackout/pneumonia_365d, new_diagnosis/after_discharge_30d_blackout/pyelonephritis_365d,
+    new_diagnosis/after_discharge_30d_blackout/sleep_apnea_1095d, new_diagnosis/after_discharge_30d_blackout/stroke_365d,
+    new_diagnosis/after_discharge_30d_blackout/type_2_diabetes_1095d, new_diagnosis/after_discharge_30d_blackout/venous_thromboembolism_365d,
+    new_diagnosis/sliding_monthly/end_stage_renal_disease, readmission/hospital/30d, readmission/hospital/30d_after_chronic_kidney_disease_stay,
+    readmission/hospital/30d_after_chronic_obstructive_pulmonary_disease_stay, readmission/hospital/30d_after_coronary_artery_disease_stay,
+    readmission/hospital/30d_after_heart_failure_stay, readmission/hospital_or_death/30d, readmission/icu/30d, readmission/icu/same_hospital_stay]
+  tasks_notes: >-
+    Support is recorded in each task YAML under metadata.supported_datasets; 87 of 252 task files list NWICU. PR
+    #419 unlisted 106 pairs with fewer than 10 positives or negatives in a split. predicates.yaml defines stay,
+    ED and ICU predicates, six lab concepts as or() over unit-specific codes (NULL-unit codes excluded), no potassium,
+    glucose, MAP or SpO2, and about 140 ICD-10-CM diagnosis-group regexes. The dataset README's 'Supported Tasks'
+    section is empty.
+citations:
+- key: moukheiber2024nwicu_physionet
+  role: dataset
+  required: true
+  text: >-
+    Moukheiber, D., Temps, W., Molgi, B., Li, Y., Lu, A., Nannapaneni, P., Chahin, A., Hao, S., Torres Fabregas,
+    F., Celi, L. A., Wong, A., Lloyd, M., Borrat Frigola, X., Lee, H., Schneider, D., Pollard, T., Luo, Y., Kho,
+    A., & Mark, R. (2024). Northwestern ICU (NWICU) database (version 0.1.0). PhysioNet. RRID:SCR_007345. https://doi.org/10.13026/s84w-1829
+  source: https://physionet.org/content/nwicu-northwestern-icu/0.1.0/
+  bibtex: |
+    @article{moukheiber2024nwicu_physionet,
+      author = {Moukheiber, Dana and Temps, William and Molgi, Bhadrappa and Li, Yikuan and Lu, Alice and Nannapaneni, Prasanth and Chahin, Abdulrahman and Hao, Sicheng and {Torres Fabregas}, Felipe and Celi, Leo Anthony and Wong, Adrian and Lloyd, Maxwell and {Borrat Frigola}, Xavier and Lee, Hyung-Chul and Schneider, Daniel and Pollard, Tom and Luo, Yuan and Kho, Abel and Mark, Roger},
+      title = {{Northwestern ICU (NWICU) database}},
+      journal = {{PhysioNet}},
+      year = {2024},
+      month = nov,
+      note = {Version 0.1.0},
+      doi = {10.13026/s84w-1829},
+      url = {https://doi.org/10.13026/s84w-1829}
+    }
+- key: vandewater2025nwicu_meds
+  role: etl
+  required: false
+  text: van de Water, R. P. (2025). NWICU_MEDS ETL. https://doi.org/10.5281/zenodo.14892134
+  source: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/README.md#L408-L420
+  bibtex: |
+    @software{vandewater2025nwicu_meds,
+      author = {van de Water, Robin Philippus},
+      doi = {10.5281/zenodo.14892134},
+      license = {MIT},
+      month = feb,
+      title = {{NWICU\_MEDS ETL}},
+      url = {https://github.com/rvandewater/NWICU_MEDS},
+      year = {2025}
+    }
+issue_log:
+- date: '2026-12-08'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 481
+  kind: pr
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481
+  title: Remove ICU-only databases (PICdb, SICdb, eICU) from the ICU-transfer tasks (#449)
+  takeaway: >-
+    NWICU stays on the ICU-transfer tasks; other datasets have 8-47.5% of stays with an ICU admission.
+  findings: [NWICU-S005]
+- date: '2026-12-08'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 477
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/477
+  title: 'Remove the phenotyping tasks: their inputs contain the label (#449)'
+  takeaway: NWICU heart-failure AUROC 0.916 without vs 0.999 with the stay's diagnosis codes.
+  findings: [NWICU-S003, NWICU-L001]
+- date: '2026-12-07'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 449
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/449
+  title: >-
+    Label leakage: 17 near-perfect AUROC results on phenotyping, ICU-transfer and decompensation tasks
+  takeaway: SHAP probe on NWICU shows the discharge-stamped ICD code dominating.
+  findings: [NWICU-S003, NWICU-L001]
+- date: '2026-12-06'
+  repo: rvandewater/NWICU_MEDS
+  number: 23
+  kind: pr
+  state: open
+  url: https://github.com/rvandewater/NWICU_MEDS/pull/23
+  title: Time laboratory results at storetime, the specimen's collection at charttime
+  takeaway: >-
+    Labs are at charttime in 1.2.0; full-table timing statistics; next release renames lab codes.
+  findings: [NWICU-T005, NWICU-E004, NWICU-M009, NWICU-M010, NWICU-Q001]
+- date: '2026-12-05'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 419
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419
+  title: Unlist datasets from tasks with fewer than 10 positives or negatives in a split
+  takeaway: 106 NWICU task pairs unlisted.
+  findings: [NWICU-S002]
+- date: '2026-11-21'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 387
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/387
+  title: 'Datasets: predicates, pins and build commands for the 2026-11 ETL releases'
+  takeaway: Pin moved to 1.2.0; all 48 predicate codes have events.
+  findings: [NWICU-E001, NWICU-S007]
+- date: '2026-11-20'
+  repo: rvandewater/NWICU_MEDS
+  number: 12
+  kind: pr
+  state: merged
+  url: https://github.com/rvandewater/NWICU_MEDS/pull/12
+  title: Give a subject with a dod no second death at an EXPIRED discharge
+  takeaway: Death rule and the 108 discharge-only deaths.
+  findings: [NWICU-M008, NWICU-E002, NWICU-E003]
+- date: '2026-10-30'
+  repo: mmcdermott/MEDS_extract
+  number: 312
+  kind: issue
+  state: open
+  url: https://github.com/mmcdermott/MEDS_extract/issues/312
+  title: 'Literal codes need per-event metadata: MEDS_DEATH has a different definition in each ETL'
+  takeaway: NWICU's MEDS_DEATH comes from two events with different meanings.
+  findings: [NWICU-E002]
+- date: '2026-10-30'
+  repo: rvandewater/NWICU_MEDS
+  number: 5
+  kind: pr
+  state: merged
+  url: https://github.com/rvandewater/NWICU_MEDS/pull/5
+  title: Describe every code family and add NDC and inferred LOINC parent codes
+  takeaway: Code-family sizes; LOINC links are inferred.
+  findings: [NWICU-C006, NWICU-C002]
+- date: '2026-08-21'
+  repo: rvandewater/NWICU_MEDS
+  number: 4
+  kind: pr
+  state: closed
+  url: https://github.com/rvandewater/NWICU_MEDS/pull/4
+  title: Emit medication orders from prescriptions
+  takeaway: No pharmacy table; drug_type is a therapeutic class.
+  findings: [NWICU-C007]
+- date: '2026-07-29'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 324
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/324
+  title: Register NWICU full-data ETL and predicates
+  takeaway: First MEDS-DEV registration; no demo.
+  findings: [NWICU-I002]
+- date: '2025-09-18'
+  repo: MIT-LCP/mimic-code
+  number: 1935
+  kind: pr
+  state: open
+  url: https://github.com/MIT-LCP/mimic-code/pull/1935
+  title: Adds NW build scripts.
+  takeaway: Released schema and expected row counts.
+  findings: [NWICU-M012, NWICU-M002]
+- date: '2025-08-31'
+  repo: MIT-LCP/mimic-code
+  number: 1930
+  kind: pr
+  state: open
+  url: https://github.com/MIT-LCP/mimic-code/pull/1930
+  title: Updates concept mappings for MIMIC-IV and NW datasets.
+  takeaway: Standard-vocabulary mappings for NWICU are not merged.
+  findings: [NWICU-C002]
+- date: '2023-09-22'
+  repo: MIT-LCP/mimic-website
+  number: 209
+  kind: pr
+  state: open
+  url: https://github.com/MIT-LCP/mimic-website/pull/209
+  title: Initial federated COVID-rich ICU database documentation.
+  takeaway: Only per-table documentation; unmerged draft.
+  findings: [NWICU-I003, NWICU-Q003]
+not_affected:
+- tag: leakage:outcome-in-static
+  statement: >-
+    admissions.hospital_expire_flag exists in the source but the ETL does not emit it, and the HOSPITAL_ADMISSION
+    code holds only admission type and location; no outcome field is placed at admission time.
+  supported_by: [EV-0955]
+- tag: leakage:split
+  statement: >-
+    subject_id identifies a patient consistently across tables and admissions, so subject-level splits keep a person's
+    stays together; the page states identifiers do not overlap across institutions. (Overlap of persons with other
+    datasets is not expected: single health system in Chicago.)
+  supported_by: [EV-0942]
+- tag: time:relative-time
+  statement: >-
+    Timestamps are absolute (date-shifted) datetimes, not offsets; the ETL parses them directly.
+  supported_by: [EV-0955]
+- tag: etl:version-drift
+  statement: >-
+    MEDS-DEV pins NWICU-MEDS 1.2.0, which is the latest release; HEAD's event configuration is identical to the
+    tag.
+  supported_by: [EV-0978]
+gaps:
+- what: >-
+    No data-descriptor paper or preprint for NWICU was found; statements about column semantics rely on the PhysioNet
+    page, an unmerged draft documentation PR (2023-2024, pre-release schema) and the ETL authors' reports.
+  tried: [WebSearch, PhysioNet page, mimic-website repository]
+- what: >-
+    The ETL repository has GitHub issues disabled, so only pull requests could be read (all 23 listed; #23, #12,
+    #5, #4, #3, #2 read).
+  tried: [gh issue list, gh pr list]
+- what: >-
+    How many diagnoses are ICD-9, how often deathtime differs from dischtime, the fraction of NULL-unit lab rows
+    and the exact calendar span are not publicly documented and were not measured (no data access in this review).
+  tried: [ETL README, PRs, committed summary statistics]
+- what: >-
+    Reason why NWICU is not listed on first_24h abnormal-lab and elevated-creatinine tasks although predicates exist
+    was not found in MEDS-DEV PRs read.
+  tried: ['MEDS-DEV PRs #324, #387, #419', task YAML comments]
+- what: >-
+    Unit strings and specimen mix for potassium, glucose and SpO2 items are known only from a third-party mapping
+    (itemids), not from MEDS-DEV or the ETL.
+  tried: [WeavEHR mappings, MEDS-DEV predicates.yaml]
+- what: ricu, YAIB-cohorts and BlendedICU clones contain no NWICU configuration.
+  tried: [grep of local clones]
+sources_read:
+- {url: 'https://physionet.org/content/nwicu-northwestern-icu/0.1.0/', type: landing-page, note: 'Northwestern ICU
+    (NWICU) database v0.1.0, PhysioNet project page'}
+- url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/src/NWICU_MEDS/messy.yaml#L47-L132
+  type: code
+  note: src/NWICU_MEDS/messy.yaml, admissions block
+- url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/src/NWICU_MEDS/messy.yaml#L134-L157
+  type: code
+  note: src/NWICU_MEDS/messy.yaml, diagnoses_icd block
+- url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/src/NWICU_MEDS/messy.yaml#L159-L170
+  type: code
+  note: src/NWICU_MEDS/messy.yaml, emar block
+- url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/src/NWICU_MEDS/messy.yaml#L172-L197
+  type: code
+  note: src/NWICU_MEDS/messy.yaml, labevents block
+- url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/src/NWICU_MEDS/messy.yaml#L199-L231
+  type: code
+  note: src/NWICU_MEDS/messy.yaml, patients block
+- url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/src/NWICU_MEDS/messy.yaml#L233-L276
+  type: code
+  note: src/NWICU_MEDS/messy.yaml, prescriptions block
+- url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/src/NWICU_MEDS/messy.yaml#L278-L298
+  type: code
+  note: src/NWICU_MEDS/messy.yaml, icustays block
+- url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/src/NWICU_MEDS/messy.yaml#L300-L318
+  type: code
+  note: src/NWICU_MEDS/messy.yaml, chartevents block
+- url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/src/NWICU_MEDS/messy.yaml#L320-L338
+  type: code
+  note: src/NWICU_MEDS/messy.yaml, procedureevents block
+- url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/README.md#L90-L108
+  type: docs
+  note: NWICU_MEDS README, section Deaths
+- url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/README.md#L78-L88
+  type: docs
+  note: NWICU_MEDS README, section Demographics
+- url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/README.md#L117-L167
+  type: docs
+  note: 'NWICU_MEDS README, section Code metadata: descriptions, parent codes and units'
+- url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/README.md#L256-L288
+  type: docs
+  note: NWICU_MEDS README, section Enriching code metadata with suMEDS
+- url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/README.md#L320-L387
+  type: docs
+  note: NWICU_MEDS README, section Breaking changes 1.2.0
+- url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/tests/regression/full_summary_stats.json
+  type: code
+  note: >-
+    tests/regression/full_summary_stats.json, committed aggregate summary statistics of the full NWICU 0.1.0 build
+- url: https://github.com/rvandewater/NWICU_MEDS/pull/23
+  type: pr
+  note: >-
+    PR #23 (open): Time laboratory results at storetime, the specimen's collection at charttime
+- {url: 'https://github.com/rvandewater/NWICU_MEDS/pull/12', type: pr, note: 'PR #12 (merged): Give a subject with
+    a dod no second death at an EXPIRED discharge'}
+- {url: 'https://github.com/rvandewater/NWICU_MEDS/pull/5', type: pr, note: 'PR #5 (merged): Describe every code
+    family and add NDC and inferred LOINC parent codes'}
+- {url: 'https://github.com/rvandewater/NWICU_MEDS/pull/4', type: pr, note: 'PR #4 (closed, subsumed by #3): Emit
+    medication orders from prescriptions'}
+- {url: 'https://github.com/rvandewater/NWICU_MEDS/releases', type: release-notes, note: NWICU_MEDS releases (0.0.7
+    ... 1.2.0)}
+- url: >-
+    https://github.com/MIT-LCP/mimic.mit.edu/blob/0f0db10a7f47b9b8426e612dcba009b64911fb02/content/en/docs/mimic-northwestern/modules/hosp/patients.md
+  type: docs
+  note: 'Draft MIMIC-NW documentation (unmerged mimic-website PR #209), patients table'
+- url: >-
+    https://github.com/MIT-LCP/mimic.mit.edu/blob/0f0db10a7f47b9b8426e612dcba009b64911fb02/content/en/docs/mimic-northwestern/modules/hosp/admissions.md
+  type: docs
+  note: 'Draft MIMIC-NW documentation (unmerged mimic-website PR #209), admissions table'
+- url: >-
+    https://github.com/MIT-LCP/mimic.mit.edu/blob/0f0db10a7f47b9b8426e612dcba009b64911fb02/content/en/docs/mimic-northwestern/modules/icu/icustays.md
+  type: docs
+  note: 'Draft MIMIC-NW documentation (unmerged mimic-website PR #209), icustays table'
+- url: >-
+    https://github.com/MIT-LCP/mimic.mit.edu/blob/0f0db10a7f47b9b8426e612dcba009b64911fb02/content/en/docs/mimic-northwestern/modules/hosp/labevents.md
+  type: docs
+  note: 'Draft MIMIC-NW documentation (unmerged mimic-website PR #209), labevents table'
+- url: >-
+    https://github.com/MIT-LCP/mimic.mit.edu/blob/0f0db10a7f47b9b8426e612dcba009b64911fb02/content/en/docs/mimic-northwestern/modules/icu/chartevents.md
+  type: docs
+  note: 'Draft MIMIC-NW documentation (unmerged mimic-website PR #209), chartevents table'
+- url: >-
+    https://github.com/MIT-LCP/mimic.mit.edu/blob/0f0db10a7f47b9b8426e612dcba009b64911fb02/content/en/docs/mimic-northwestern/modules/hosp/diagnoses_icd.md
+  type: docs
+  note: 'Draft MIMIC-NW documentation (unmerged mimic-website PR #209), diagnoses_icd table'
+- url: https://github.com/MIT-LCP/mimic-website/pull/209
+  type: pr
+  note: >-
+    mimic-website PR #209 (open since 2023): Initial federated COVID-rich ICU database documentation
+- url: >-
+    https://github.com/MIT-LCP/mimic-website/tree/81822278432bc33e101116427e05fa4f69265a01/docs/iv/modules
+  type: docs
+  note: mimic-website docs/iv/modules (MIMIC-IV hosp and icu table documentation)
+- url: >-
+    https://github.com/danamouk/mimic-code/blob/551b76633fd512bb316da53ca1c9dce6d0c536b7/nw/buildnw/postgres/create.sql
+  type: code
+  note: 'nw/buildnw/postgres/create.sql (NWICU PostgreSQL build script, mimic-code PR #1935, open)'
+- url: >-
+    https://github.com/danamouk/mimic-code/blob/551b76633fd512bb316da53ca1c9dce6d0c536b7/nw/buildnw/postgres/validate.sql
+  type: code
+  note: 'nw/buildnw/postgres/validate.sql (expected row counts, mimic-code PR #1935)'
+- {url: 'https://github.com/MIT-LCP/mimic-code/pull/1930', type: pr, note: 'mimic-code PR #1930 (open): Updates
+    concept mappings for MIMIC-IV and NW datasets'}
+- {url: 'https://github.com/MIT-LCP/mimic-code/pull/1935', type: pr, note: 'mimic-code PR #1935 (open): Adds NW
+    build scripts'}
+- url: >-
+    https://github.com/aidh-ms/WeavEHR/tree/55a3f9c2c81cc3ae0de20a511068016a6125cf2a/configs/datasets/nwicu/0.1.0/mappings
+  type: code
+  note: WeavEHR configs/datasets/nwicu/0.1.0/mappings (third-party concept mappings)
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/NWICU/predicates.yaml
+  type: code
+  note: MEDS-DEV datasets/NWICU/predicates.yaml
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/NWICU/README.md
+  type: docs
+  note: MEDS-DEV datasets/NWICU/README.md
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/NWICU/requirements.txt
+  type: code
+  note: MEDS-DEV datasets/NWICU/requirements.txt
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks
+  type: code
+  note: MEDS-DEV src/MEDS_DEV/tasks (metadata.supported_datasets of 252 task files)
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419
+  type: pr
+  note: >-
+    MEDS-DEV PR #419 (merged): Unlist datasets from tasks with fewer than 10 positives or negatives in a split
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/449
+  type: issue
+  note: >-
+    MEDS-DEV issue #449 (open): Label leakage: 17 near-perfect AUROC results on phenotyping, ICU-transfer and decompensation
+    tasks
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/477
+  type: pr
+  note: >-
+    MEDS-DEV PR #477 (merged): Remove the phenotyping tasks: their inputs contain the label (#449)
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481
+  type: pr
+  note: >-
+    MEDS-DEV PR #481 (open): Remove ICU-only databases (PICdb, SICdb, eICU) from the ICU-transfer tasks (#449)
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/387
+  type: pr
+  note: >-
+    MEDS-DEV PR #387 (merged): Datasets: predicates, pins and build commands for the 2026-11 ETL releases
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/324', type: pr, note: 'MEDS-DEV PR #324 (merged):
+    Register NWICU full-data ETL and predicates'}
+- url: https://github.com/mmcdermott/MEDS_extract/issues/312
+  type: issue
+  note: >-
+    MEDS_extract issue #312 (open): Literal codes need per-event metadata: MEDS_DEATH has a different definition
+    in each ETL
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/new_diagnosis/after_discharge_30d_blackout/heart_failure_1095d.yaml
+  type: code
+  note: MEDS-DEV task new_diagnosis/after_discharge_30d_blackout/heart_failure_1095d
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/post_discharge/32d.yaml
+  type: code
+  note: MEDS-DEV task mortality/post_discharge/32d
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/icu_transfer/in_hospital/first_24h.yaml
+  type: code
+  note: MEDS-DEV task icu_transfer/in_hospital/first_24h

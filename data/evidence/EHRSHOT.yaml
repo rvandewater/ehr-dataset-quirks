@@ -1,0 +1,315 @@
+# Evidence records (sources that were opened). Schema: schema/evidence.schema.json. IDs are stable and global.
+dataset: EHRSHOT
+evidence:
+- id: EV-0840
+  type: paper
+  url: https://arxiv.org/html/2307.02028v3
+  title: >-
+    Wornow et al., EHRSHOT: An EHR Benchmark for Few-Shot Evaluation of Foundation Models (arXiv 2307.02028v3)
+  source: arxiv.org
+  source_date: '2023-12-11'
+  accessed: '2026-12-09'
+  summary: >-
+    Appendix C.6 (cohort selection by task labels, negative subsampling) and the limitations section. Appendix C.5:
+    'jitter all dates within each patient timeline by the same random amount (to a random year between 2100 and
+    2200)'. Appendix C.5: 'we move billing codes recorded during a visit to the end of the visit'. Pretraining data
+    3.67M records; CLMBR-T-base trained on 2.57M patients. Appendix C.5: 'we move any event coded at midnight to
+    11:59pm of that day'. Appendix C.5: visit start set to the first event of the visit. Appendix C.5: events before
+    birth are moved. Appendix C.5: free text removed; top-100 categorical strings kept (about 65%). Section 3 and
+    Appendix C.5 (age bounds, minimum of 10 events). Appendix C.5 (duplicate removal, 'None' value removal). Appendix
+    C.3 states the day of admission. Limitations; coeliac positives. Appendix C.5. Cohort selection. Timestamps
+    are absolute (shifted) datetimes, not offsets from admission.
+- id: EV-0841
+  type: issue
+  url: https://github.com/som-shahlab/ehrshot-benchmark/issues/27
+  title: 'ehrshot-benchmark #27 (splits ratio)'
+  source: som-shahlab/ehrshot-benchmark
+  source_date: '2025-05-13'
+  accessed: '2026-12-09'
+  summary: >-
+    Maintainer: the patients were drawn from a hash-based split of the roughly 3.5M-patient Stanford database. Maintainer
+    explanation of the 33/33/33 ratio and the 70/15/15 source split; splits are in splits.csv. Person IDs are those
+    of the source database. Split ratio.
+- id: EV-0842
+  type: landing-page
+  url: https://redivis.com/datasets/53gc-8rhx41kgt
+  title: >-
+    EHRSHOT on Redivis (overview, methodology, usage, table list; read through the public Redivis API)
+  source: redivis.com
+  source_date: '2025-02-13'
+  accessed: '2026-12-09'
+  summary: >-
+    Redivis methodology: sourced from STARR-OMOP and fully de-identified. Table list with row counts: observation_period
+    3,415; person 6,731. Methodology: no notes or images; note table row count. death table: 680 rows. Redivis methodology
+    text: formats 'OMOP CDM v5.4'. File list (EHRSHOT_ASSETS, EHRSHOT_MEDS, EHRSHOT_OMOP_MEDS, EHRSHOT_OMOP_MEDS_Reader)
+    and person row count 6,731. Usage requirements. Source: STARR-OMOP. File descriptions on Redivis. death row
+    count.
+- id: EV-0843
+  type: code
+  url: >-
+    https://github.com/som-shahlab/femr/blob/a67aad87c44c4ec9581c65d079287b27ceb391fc/src/femr/transforms/stanford.py
+  title: FEMR transforms/stanford.py (STARR-OMOP transforms)
+  source: som-shahlab/femr
+  source_date: '2025-10-16'
+  accessed: '2026-12-09'
+  summary: >-
+    move_billing_codes docstring and the list of Clarity billing tables (pat_enc_dx, hsp_acct_dx_list, arpb_transactions).
+    move_to_day_end and _move_date_to_end. move_visit_start_to_first_event_start docstring. move_pre_birth. move_billing_codes.
+    Billing codes at visit start in the Stanford OMOP extract.
+- id: EV-0844
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md
+  title: MEDS-DEV datasets/EHRShot-OMOP/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    Changes from 0.6.0: the billing guard moves about half of the diagnoses on STARR; new-diagnosis positives rise
+    by a factor 1.1-1.7. Build command uses midnight_is_unknown_time=auto; 16.1% to 1.9% at 00:00:00, 15.6% at 23:59:59.
+    EHRShot-OMOP uses random 80/10/10 splits, not EHRSHOT's official ones. Difference table: unknown time 23:59
+    vs 23:59:59. Hospital-stay tasks: cohort sizes and readmission prevalence. Hospital-stay section: 0.6.0 vs 0.7.0
+    figures for Visit//IP. mortality/in_icu unlisted; date-only deaths at 23:59:59 after ICU discharge on the same
+    day. Difference table between the two entries. ICU section: 9.5% of subjects, median 44 h, 1.5% unit transfers.
+    Codes missing in the OMOP conversion. CDM 5.3; build command with OMOP_VERSION=5.3. Subjects are more than 99.8%
+    of EHRSHOT's patients; EHRSHOT has 0.7% fewer events. Task list, positive-rate table and validation table. Difference
+    table: splits. ICU share and positive rates. ICU section. mortality/in_icu unlisted. Date-only deaths. Readmission
+    validation figures. Billing guard. Timed vs date-only record types. Leak guards used. Positive-rate table. Effect
+    on STARR data. EHRSHOT built with 5.3. Changes from 0.6.0 on EHRSHOT. Entry-specific predicates. Timed vs date-only.
+- id: EV-0845
+  type: issue
+  url: https://github.com/rvandewater/OMOP_MEDS/issues/122
+  title: >-
+    OMOP_MEDS #122: Billing rows without a visit that copy a visit-linked billing row stay on their date
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-07'
+  accessed: '2026-12-09'
+  summary: >-
+    Counts for EHRSHOT v3.2 and INSPECT v1.2; the reporter had not run 0.7.0 on the data, so the effect is derived
+    from the code. Counts for INSPECT v1.2. Open issue with counts; effect derived from the code, not from a run.
+    Billing copies.
+- id: EV-0846
+  type: docs
+  url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/record-type.md
+  title: 'OMOP_MEDS docs: record type and billing leak guard (v0.7.0)'
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    The guard cannot fix rows without a visit_occurrence_id. Guard rules, defaults and examples. Limit of the guard.
+    Guard.
+- id: EV-0847
+  type: issue
+  url: https://github.com/rvandewater/OMOP_MEDS/issues/54
+  title: 'OMOP_MEDS #54: Midnight-filled datetimes are kept at 00:00:00 and leak same-day events'
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-11-28'
+  accessed: '2026-12-09'
+  summary: >-
+    Aggregate shares of midnight values per table for EHRSHOT and the comparison with FEMR and meds_etl. 13% of
+    the events of Stanford's MEDS release sit at 23:59. The issue's table labels EHRSHOT 'CDM 5.4'. meds_etl keeps
+    datetimes at 00:00:00; comparison with FEMR. Comparison of meds_etl, FEMR and OMOP_MEDS; INSPECT 18%. Midnight
+    shares. Problem statement with CDM quotations and shares on two STARR exports. Midnight.
+- id: EV-0848
+  type: docs
+  url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/times.md
+  title: 'OMOP_MEDS docs: times (v0.7.0)'
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    Which STARR record types are treated as date-only by the auto rule. Ends before starts are corrected since 0.7.0.
+    STARR date-only record types. STARR (EHRSHOT, INSPECT) date-only record types. STARR conventions. Option and
+    auto rule. Time zones are naive. Sources differ in time conventions.
+- id: EV-0849
+  type: code
+  url: >-
+    https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/labelers/ehrshot.py
+  title: ehrshot-benchmark labelers/ehrshot.py
+  source: som-shahlab/ehrshot-benchmark
+  source_date: '2025-06-06'
+  accessed: '2026-12-09'
+  summary: >-
+    Guo_30DayReadmissionLabeler (horizon 1 minute to 30 days; comment on same-day readmissions), InstantLabValueLabeler
+    subclasses. FirstDiagnosisTimeHorizonCodeLabeler.is_apply_censoring returns False. HypoglycemiaInstantLabValueLabeler
+    unit handling. Labelers raise on a missing unit. Lines 417-420 of labelers/ehrshot.py at the pinned commit.
+    Guo_30DayReadmissionLabeler uses the discharge day.
+- id: EV-0850
+  type: docs
+  url: >-
+    https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/README.md
+  title: ehrshot-benchmark README.md
+  source: som-shahlab/ehrshot-benchmark
+  source_date: '2025-06-06'
+  accessed: '2026-12-09'
+  summary: >-
+    Task table with prediction times. Task table: 11:59pm on the day of discharge. Note above the label-count tables.
+    Description of the three versions.
+- id: EV-0851
+  type: code
+  url: >-
+    https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/scripts/convert_to_meds.py
+  title: ehrshot-benchmark convert_to_meds.py
+  source: som-shahlab/ehrshot-benchmark
+  source_date: '2025-06-06'
+  accessed: '2026-12-09'
+  summary: >-
+    Event columns written by the conversion script. visit_id is not written to MEDS. codes.parquet rows written
+    with description ''. Official splits written to subject_splits.parquet. subject_id from patient_id.
+- id: EV-0852
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot/README.md
+  title: MEDS-DEV datasets/EHRShot/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    No discharge events; task mapping table says 'needs discharges'. About three quarters of Visit/IP are same-day
+    inpatient appointments. Predicate notes. Lab task reproduction figures. Code format and predicates built from
+    SNOMED descendants. Caveat on care-site IDs. Task mapping table and build notes. No discharge events. icu_discharge
+    undefined on EHRShot. No DRG mentioned.
+- id: EV-0853
+  type: code
+  url: >-
+    https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/labelers/omop.py
+  title: ehrshot-benchmark labelers/omop.py
+  source: som-shahlab/ehrshot-benchmark
+  source_date: '2025-06-06'
+  accessed: '2026-12-09'
+  summary: 'get_inpatient_admission_events: Visit/IP from visit_occurrence, start == end dropped.'
+- id: EV-0854
+  type: code
+  url: >-
+    https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/labelers/core.py
+  title: ehrshot-benchmark labelers/core.py
+  source: som-shahlab/ehrshot-benchmark
+  source_date: '2025-06-06'
+  accessed: '2026-12-09'
+  summary: >-
+    get_patient_start_end_times and the censoring default of TimeHorizonEventLabeler. End of timeline = last event.
+- id: EV-0855
+  type: docs
+  url: >-
+    https://github.com/som-shahlab/ehrshot-website/blob/8980032dde43264aa8dd1ec2cf60752a1c660a00/content/docs/intro/dataset.md
+  title: 'ehrshot-website docs: dataset'
+  source: som-shahlab/ehrshot-website
+  source_date: '2026-03-05'
+  accessed: '2026-12-09'
+  summary: '''does NOT contain clinical text or images''. Timeline statistics.'
+- id: EV-0856
+  type: issue
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/393
+  title: 'MEDS-DEV #393: Support tasks whose labels are supplied by the dataset'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-11-28'
+  accessed: '2026-12-09'
+  summary: >-
+    Why the CheXpert task cannot be an ACES task. Proposal. Why the INSPECT tasks are only approximate in ACES.
+- {id: EV-0857, type: issue, url: 'https://github.com/som-shahlab/ehrshot-benchmark/issues/26', title: 'ehrshot-benchmark
+    #26 (patients without labels)', source: som-shahlab/ehrshot-benchmark, source_date: '2025-05-01', accessed: '2026-12-09',
+  summary: Maintainer reply on the 437 unlabelled patients.}
+- {id: EV-0858, type: issue, url: 'https://github.com/som-shahlab/ehrshot-benchmark/issues/11', title: 'ehrshot-benchmark
+    #11 (visit_id)', source: som-shahlab/ehrshot-benchmark, source_date: '2024-06-21', accessed: '2026-12-09', summary: Maintainer
+    explanation; individual records quoted in the issue are not reproduced here.}
+- id: EV-0859
+  type: code
+  url: >-
+    https://github.com/som-shahlab/femr/blob/a67aad87c44c4ec9581c65d079287b27ceb391fc/src/femr/post_etl_pipelines/stanford.py
+  title: FEMR post_etl_pipelines/stanford.py
+  source: som-shahlab/femr
+  source_date: '2025-10-16'
+  accessed: '2026-12-09'
+  summary: >-
+    _remove_flowsheets in the list of Stanford transformations (FEMR at commit a67aad8). remove_nones and delta_encode
+    in the pipeline.
+- id: EV-0860
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot/predicates.yaml
+  title: MEDS-DEV datasets/EHRShot/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    Comment on the wbc predicate. Glucose predicate comments. birth and death predicates. icu_admission predicate
+    (list of CARE_SITE codes). hospital_admission predicate. icu_admission. ED_admission predicate. death predicate.
+    birth predicate. No surgery predicate. Diagnosis predicates. No creatinine predicate. potassium predicate. sodium
+    predicate. glucose predicate. hemoglobin predicate. platelets predicate. bicarbonate predicate. Blood-pressure
+    predicates. No spo2 predicate. Diagnosis predicates use standard SNOMED concepts with descendants, so ICD-9/ICD-10
+    mixing does not affect them.
+- {id: EV-0861, type: issue, url: 'https://github.com/som-shahlab/ehrshot-benchmark/issues/32', title: 'ehrshot-benchmark
+    #32 (codes.parquet descriptions)', source: som-shahlab/ehrshot-benchmark, source_date: '2026-01-14', accessed: '2026-12-09',
+  summary: Open issue on missing code descriptions.}
+- {id: EV-0862, type: issue, url: 'https://github.com/som-shahlab/ehrshot-benchmark/issues/35', title: 'ehrshot-benchmark
+    #35 (birth code)', source: som-shahlab/ehrshot-benchmark, source_date: '2026-06-03', accessed: '2026-12-09',
+  summary: 'Open issue: birth code mismatch with FEMR 0.2.3.'}
+- {id: EV-0863, type: issue, url: 'https://github.com/som-shahlab/ehrshot-benchmark/issues/20', title: 'ehrshot-benchmark
+    #20 (ICU events)', source: som-shahlab/ehrshot-benchmark, source_date: '2024-10-29', accessed: '2026-12-09',
+  summary: How the official code finds ICU events.}
+- id: EV-0864
+  type: docs
+  url: >-
+    https://github.com/som-shahlab/ehrshot-website/blob/8980032dde43264aa8dd1ec2cf60752a1c660a00/content/docs/intro/benchmark.md
+  title: 'ehrshot-website docs: benchmark'
+  source: som-shahlab/ehrshot-website
+  source_date: '2026-03-05'
+  accessed: '2026-12-09'
+  summary: Benchmark page states the day of admission. Label count table.
+- {id: EV-0865, type: landing-page, url: 'https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions', title: 'Redivis
+    API: EHRSHOT version list', source: redivis.com, source_date: null, accessed: '2026-12-09', summary: Version
+    list with creation dates.}
+- {id: EV-0866, type: issue, url: 'https://github.com/som-shahlab/ehrshot-benchmark/issues/2', title: 'ehrshot-benchmark
+    #2 (splits)', source: som-shahlab/ehrshot-benchmark, source_date: '2023-07-18', accessed: '2026-12-09', summary: Splits
+    released on Redivis in June 2024.}
+- {id: EV-0867, type: docs, url: 'https://shahlab.stanford.edu/doku.php?id=ehrshot_license', title: EHRSHOT Credentialed
+    Health Data License (Shah Lab wiki), source: shahlab.stanford.edu, source_date: null, accessed: '2026-12-09',
+  summary: 'Licence terms 3, 8 and 11.'}
+- {id: EV-0868, type: issue, url: 'https://github.com/som-shahlab/ehrshot-benchmark/issues/34', title: 'ehrshot-benchmark
+    #34 (raw numeric values)', source: som-shahlab/ehrshot-benchmark, source_date: '2026-05-20', accessed: '2026-12-09',
+  summary: Maintainer answer.}
+- id: EV-0869
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot/dataset.yaml
+  title: MEDS-DEV datasets/EHRShot/dataset.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: Dataset entry.
+- id: EV-0870
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/requirements.txt
+  title: MEDS-DEV datasets/EHRShot-OMOP/requirements.txt
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: OMOP_MEDS==0.7.0.
+- {id: EV-0871, type: issue, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/411', title: 'MEDS-DEV
+    #411: EHRShot README says three task categories; the paper defines four', source: Medical-Event-Data-Standard/MEDS-DEV,
+  source_date: '2026-12-04', accessed: '2026-12-09', summary: README wording.}
+- id: EV-0872
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/predicates.yaml
+  title: MEDS-DEV datasets/EHRShot-OMOP/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: hospital_admission predicate. hospital_discharge predicate.
+- {id: EV-0873, type: issue, url: 'https://github.com/rvandewater/OMOP_MEDS/issues/94', title: 'OMOP_MEDS #94: Tracking:
+    extract more from OMOP tables (survey results)', source: rvandewater/OMOP_MEDS, source_date: '2026-11-30', accessed: '2026-12-08',
+  summary: 'Fill rates from the survey. Survey and status. PR #96 status. Unconverted tables.'}
+- id: EV-0874
+  type: docs
+  url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/visits.md
+  title: 'OMOP_MEDS docs: visits (v0.7.0)'
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-08'
+  summary: >-
+    Observation periods are emitted as events. Visit events and warnings. Visits overlap. Concept 0. Care site.

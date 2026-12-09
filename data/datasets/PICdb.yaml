@@ -1,0 +1,416 @@
+id: PICdb
+name: Paediatric Intensive Care (PIC) database
+summary: 'A single-centre paediatric ICU database (Children''s Hospital of Zhejiang University School of Medicine,
+  2010-2018) with a MIMIC-III-like schema: 12,881 patients, 13,449 ICU-containing hospital admissions, about a quarter
+  neonatal. Dates are shifted 50-100 years per patient. Deaths are in-hospital only; diagnoses are untimed Chinese-extension
+  ICD-10 billing codes; lab times are specimen times; ICU vitals are sparse nurse charting with no MAP, and table
+  coverage varies from 7% to 99% of admissions because source systems were introduced at different times. Every
+  admission has an ICU stay, most ICU admissions are stamped before the hospital admission in the MEDS build, and
+  adult lab thresholds do not apply.'
+identity:
+  host: PhysioNet
+  landing_page: https://physionet.org/content/picdb/1.1.0/
+  access: PhysioNet credentialed (CITI Data or Specimens Only Research training + PhysioNet Credentialed Health
+    Data Use Agreement 1.5.0)
+  licence: PhysioNet Credentialed Health Data License 1.5.0
+  latest_version: 1.1.0
+  latest_version_date: '2020-11-12'
+  version_verified_from: https://physionet.org/content/picdb/1.1.0/
+  doi: 10.13026/32x9-wv38
+  population: Children aged 0-18 years (median under one year) admitted to one of five ICUs (general, paediatric,
+    surgical, cardiac, neonatal).
+  sites: The Children's Hospital, Zhejiang University School of Medicine, Hangzhou, China (single centre, 119 critical
+    care beds).
+  years: 2010-2018
+  sizes: 12,881 patients; 13,449 hospital admissions; 13,941 ICU stays; hospital mortality 7.2% (as reported for
+    v1.0 in the paper).
+  sizes_source: https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/
+version_history:
+- version: 1.1.0
+  date: '2020-11-12'
+  changes: SURGERY_INFO table added; DIAGNOSES_ICD gained primary/other diagnosis category; more SURGERY_VITAL_SIGNS
+    items; D_ICD_DIAGNOSES and D_ITEMS updated. Full tables under V1.1.0/.
+  source: https://physionet.org/content/picdb/1.1.0/
+- version: 1.0.0
+  date: '2019-12-01'
+  changes: 'First PhysioNet release (landing page text: released 26 November 2019); the version described by the
+    Scientific Data paper.'
+  source: https://physionet.org/content/picdb/1.1.0/
+structure_time: MIMIC-III-like relational schema keyed by SUBJECT_ID, HADM_ID and a generated ICUSTAY_ID (ICU admissions
+  within 24 h are one stay). **All dates shifted 50-100 years into the future by one offset per patient**; intervals,
+  time of day, weekday and season preserved. No age capping (all patients under 18); DOB is a shifted datetime.
+  DIAGNOSES_ICD has no time (billing at end of stay). LABEVENTS.CHARTTIME is specimen collection; CHARTEVENTS/OUTPUTEVENTS
+  also have STORETIME. INPUTEVENTS is one fluid total per morning. ED times duplicate admission/discharge times.
+  DEATHTIME exists only for in-hospital deaths and is almost always DISCHTIME.
+coding_systems: 'Diagnoses: Chinese 7-character extension of ICD-10 (ICD10_CODE_CN) plus ICD-O-3, with a dictionary
+  mapping to standard ICD-10 and English titles. Items: local character ITEMIDs (D_ITEMS, D_LABITEMS); LOINC for
+  part of the lab dictionary. Drugs, exams, symptoms and surgery names: English translations of Chinese terms, no
+  ATC/RxNorm. Labs in SI units. All Chinese originals are kept in *_CN columns (bilingual database).'
+etl:
+  repo: https://github.com/rvandewater/PICdb_MEDS
+  version_read: 0.3.0
+  commit_read: 969c85fec49eb1da31853ef5ca3dfaa4050b6814
+  release_date: '2026-11-27'
+  builds_on: MEDS-Extract >=0.9.2 (MESSY config only); suMEDS for code-metadata enrichment
+  tables_mapped:
+  - PATIENTS
+  - ADMISSIONS
+  - ICUSTAYS
+  - DIAGNOSES_ICD
+  - LABEVENTS
+  - CHARTEVENTS
+  - INPUTEVENTS
+  - OUTPUTEVENTS
+  - PRESCRIPTIONS
+  - MICROBIOLOGYEVENTS
+  - OR_EXAM_REPORTS
+  - EMR_SYMPTOMS
+  - SURGERY_INFO
+  - SURGERY_VITAL_SIGNS
+  tables_not_mapped:
+  - D_ITEMS, D_LABITEMS, D_ICD_DIAGNOSES (used for code metadata only)
+  - root-level v1.0.0 files and update_to_v1.1.0/ delta
+  notes: Pure-config ETL. GENDER// static; MEDS_BIRTH at DOB; MEDS_DEATH at earliest DEATHTIME else DOD; HOSPITAL_ADMISSION//<dept>,
+    INSURANCE//, ETHNICITY//, ADMISSION_DIAGNOSIS//ICD//10CN// at ADMITTIME; HOSPITAL_DISCHARGE//<dept> and DIAGNOSIS//ICD//10CN//
+    at DISCHTIME; ICU_ADMISSION//<unit> at INTIME, ICU_DISCHARGE//<unit> at OUTTIME; LAB//<itemid>//<unit>, CHART//<itemid>//<unit>,
+    OUTPUT//<itemid>//<unit>, FLUID_INPUT//<unit> at CHARTTIME; MEDICATION//START//<drug>//<unit> and MEDICATION//END//<drug>;
+    MICROBIOLOGY//SPECIMEN|ORGANISM|SUSCEPTIBILITY; EXAM//<type>//<item>; SYMPTOM//<name>//<+/->; SURGERY// and
+    ANESTHESIA// START/END; SURGERY_VITAL//<itemid>. HEAD 969c85f differs from tag 0.3.0 only in the summary-stats
+    script and baseline.
+  other_routes: []
+meds_dev:
+  entry: PICdb
+  commit_read: ec074667122d11295a34cf8743fd713b45f00a81
+  etl_version_pinned: PICdb-MEDS==0.2.0 (requirements.txt)
+  tasks_listed:
+  - icu_transfer/in_hospital/first_24h
+  - icu_transfer/next_24h/first_24h
+  - length_of_stay/hospital/discharge_within_7d_after_48h
+  - length_of_stay/hospital/shorter_than_48h_after_24h
+  - length_of_stay/hospital/shorter_than_7d_after_24h
+  - length_of_stay/icu/discharge_in_2h_to_24h_hourly
+  - length_of_stay/icu/shorter_than_3d_after_24h
+  - mortality/decompensation/icu_hourly_24h
+  - mortality/fixed_horizon/1d_after_first_24h_of_icu
+  - mortality/fixed_horizon/2d_after_first_24h_of_icu
+  - mortality/fixed_horizon/3d_after_first_24h_of_icu
+  - mortality/fixed_horizon/7d_after_first_24h_of_icu
+  - mortality/in_hospital/first_12h_of_icu
+  - mortality/in_hospital/first_24h
+  - mortality/in_hospital/first_24h_of_icu
+  - mortality/in_hospital/first_48h
+  - mortality/in_hospital/first_48h_of_icu
+  - mortality/in_hospital/first_72h_of_icu
+  - mortality/in_icu/first_24h
+  - mortality/in_icu/first_24h_gap_2h
+  - mortality/in_icu/first_24h_gap_4h
+  - mortality/in_icu/first_24h_gap_6h
+  - mortality/in_icu/first_24h_gap_8h
+  - mortality/next_24h/first_24h
+  - readmission/hospital/30d
+  - readmission/hospital_or_death/30d
+  - readmission/icu/30d
+  - readmission/icu/same_hospital_stay
+  tasks_notes: 'Support is recorded in each task file''s supported_datasets (28 files at ec07466); the dataset README
+    still names only mortality/in_icu/first_24h. predicates.yaml defines the four stay predicates and 23 diagnosis-group
+    regexes; no lab predicates (adult tasks do not apply). Eight pairs unlisted by PR #419; removed from long-horizon
+    mortality by the 2026-11 audit; PR #481 (open) removes it from ICU-transfer tasks.'
+citations:
+- key: li2020pic_physionet
+  role: dataset
+  required: true
+  text: Li, H., Zeng, X., & Yu, G. (2020). Paediatric Intensive Care database (version 1.1.0). PhysioNet. RRID:SCR_007345.
+    https://doi.org/10.13026/32x9-wv38
+  source: https://physionet.org/content/picdb/1.1.0/
+  bibtex: "@misc{li2020pic_physionet,\n  author = {Li, Haomin and Zeng, Xian and Yu, Gang},\n  title = {Paediatric\
+    \ Intensive Care database},\n  year = {2020},\n  publisher = {PhysioNet},\n  note = {Version 1.1.0},\n  doi\
+    \ = {10.13026/32x9-wv38},\n  url = {https://doi.org/10.13026/32x9-wv38}\n}\n"
+- key: zeng2020pic
+  role: paper
+  required: true
+  text: Zeng, X., Yu, G., Lu, Y. et al. PIC, a paediatric-specific intensive care database. Sci Data 7, 14 (2020).
+    https://doi.org/10.1038/s41597-020-0355-4
+  source: https://physionet.org/content/picdb/1.1.0/
+  bibtex: "@article{zeng2020pic,\n  author = {Zeng, Xian and Yu, Gang and Lu, Yang and Tan, Linhua and Wu, Xiujing\
+    \ and Shi, Shanshan and Duan, Huilong and Shu, Qiang and Li, Haomin},\n  title = {{PIC}, a paediatric-specific\
+    \ intensive care database},\n  journal = {Scientific Data},\n  volume = {7},\n  number = {1},\n  pages = {14},\n\
+    \  year = {2020},\n  doi = {10.1038/s41597-020-0355-4}\n}\n"
+- key: pollard2026physionet
+  role: platform
+  required: true
+  text: Pollard, T., Moody, B. E., Lehman, L., Gow, B., Fernandes, C., Xie, C., Johnson, A., Mark, R. G., & Heldt,
+    T. (2026). PhysioNet as a global platform for biomedical research. Nature Health. https://doi.org/10.1038/s44360-026-00096-z
+  source: https://physionet.org/content/picdb/1.1.0/
+  bibtex: "@article{pollard2026physionet,\n  author = {Pollard, Tom and Moody, Benjamin E. and Lehman, Li-wei H.\
+    \ and Gow, Brian J. and Fernandes, Chrystinne and Xie, Chen and Johnson, Alistair and Mark, Roger G. and Heldt,\
+    \ Thomas},\n  title = {{PhysioNet} as a global platform for biomedical research},\n  journal = {Nature Health},\n\
+    \  volume = {1},\n  number = {8},\n  pages = {792--795},\n  year = {2026},\n  doi = {10.1038/s44360-026-00096-z}\n\
+    }\n"
+- key: picdb_meds_etl
+  role: etl
+  required: false
+  text: 'PICdb_MEDS: PICdb MEDS Extraction ETL, release 0.3.0. https://github.com/rvandewater/PICdb_MEDS (Zenodo
+    concept DOI 10.5281/zenodo.23676598 per README badge).'
+  source: https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md
+  bibtex: "@software{picdb_meds_etl,\n  title = {PICdb MEDS Extraction ETL},\n  version = {0.3.0},\n  year = {2026},\n\
+    \  url = {https://github.com/rvandewater/PICdb_MEDS},\n  doi = {10.5281/zenodo.23676598}\n}\n"
+issue_log:
+- date: '2026-12-08'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 481
+  kind: pr
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481
+  title: Remove ICU-only databases (PICdb, SICdb, eICU) from the ICU-transfer tasks (#449)
+  takeaway: ICU-transfer tasks are meaningless on an ICU-only cohort; 99.4% of stays have an ICU admission.
+  findings:
+  - PICdb-S004
+  - PICdb-L007
+- date: '2026-12-08'
+  repo: rvandewater/PICdb_MEDS
+  number: 24
+  kind: issue
+  state: open
+  url: https://github.com/rvandewater/PICdb_MEDS/issues/24
+  title: ICU admissions stamped before the hospital admission (found in a MEDS-DEV audit)
+  takeaway: Most ICU admissions precede the hospital admission timestamp; cause unresolved.
+  findings:
+  - PICdb-L006
+- date: '2026-12-07'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 449
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/449
+  title: 'Label leakage: 17 near-perfect AUROC results on phenotyping, ICU-transfer and decompensation tasks'
+  takeaway: PICdb icu_transfer AUROC 0.999 flagged as leakage.
+  findings:
+  - PICdb-L006
+  - PICdb-S004
+- date: '2026-12-05'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 419
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419
+  title: Unlist datasets from tasks with fewer than 10 positives or negatives in a split
+  takeaway: Eight PICdb pairs unlisted for small cohorts.
+  findings:
+  - PICdb-S003
+- date: '2026-11-21'
+  repo: rvandewater/PICdb_MEDS
+  number: 22
+  kind: issue
+  state: open
+  url: https://github.com/rvandewater/PICdb_MEDS/issues/22
+  title: '5 codes without a description: MEDS_BIRTH/MEDS_DEATH, blank AB_ITEMID susceptibilities, one admission
+    diagnosis outside D_ICD_DIAGNOSES'
+  takeaway: Blank antibiotic ids yield meaningless susceptibility codes; a dictionary gap exists.
+  findings:
+  - PICdb-M007
+  - PICdb-Q002
+- date: '2026-11-21'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 387
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/387
+  title: 'Datasets: predicates, pins and build commands for the 2026-11 ETL releases'
+  takeaway: Pin moved 0.0.3 to 0.2.0; diagnosis code prefix renamed to ICD//10CN.
+  findings:
+  - PICdb-E001
+- date: '2026-10-26'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 339
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/339
+  title: Add the PICdb dataset
+  takeaway: Predicate rationale; deaths coincide with last ICU discharge; adult lab tasks extract 0 samples.
+  findings:
+  - PICdb-L004
+  - PICdb-S002
+  - PICdb-T003
+- date: '2026-10-21'
+  repo: rvandewater/PICdb_MEDS
+  number: 1
+  kind: issue
+  state: open
+  url: https://github.com/rvandewater/PICdb_MEDS/issues/1
+  title: Map PIC's extended ICD-10 codes to standard ICD-10 when equivalent (needs MEDS-Extract support)
+  takeaway: About 64% of diagnosis rows could use the standard ICD-10 code; not yet done.
+  findings:
+  - PICdb-C001
+- date: '2021-08-20'
+  repo: Healthink/PIC
+  number: 32
+  kind: issue
+  state: open
+  url: https://github.com/Healthink/PIC/issues/32
+  title: About the itemid in surgical vital signs table
+  takeaway: Surgery vital item ids missing from D_ITEMS (reported on v1.0).
+  findings:
+  - PICdb-Q002
+- date: '2020-11-06'
+  repo: Healthink/PIC
+  number: 26
+  kind: issue
+  state: open
+  url: https://github.com/Healthink/PIC/issues/26
+  title: Version 1.1.0 Updates - PostgreSQL build scripts and data issues
+  takeaway: Build scripts not updated for v1.1.0; composite specimen ids break foreign keys.
+  findings:
+  - PICdb-Q001
+  - PICdb-M007
+not_affected:
+- tag: time:age-capped
+  statement: 'No age top-coding: all patients are under 18, so the >89 rule was not needed and DOB is a full (shifted)
+    datetime.'
+  evidence_url: https://physionet.org/content/picdb/1.1.0/
+  evidence_title: PhysioNet landing page v1.1.0, De-identification
+  evidence_type: landing-page
+- tag: time:relative-time
+  statement: Timestamps are absolute (shifted) datetimes, not offsets.
+  evidence_url: https://physionet.org/content/picdb/1.1.0/
+  evidence_title: PhysioNet landing page v1.1.0, De-identification
+  evidence_type: landing-page
+- tag: leakage:outcome-in-static
+  statement: The MEDS build emits neither HOSPITAL_EXPIRE_FLAG nor EXPIRE_FLAG nor a discharge disposition; death
+    appears only as MEDS_DEATH.
+  evidence_url: https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L96-L184
+  evidence_title: PICdb_MEDS event_configs.yaml, PATIENTS and ADMISSIONS blocks
+  evidence_type: code
+- tag: leakage:split
+  statement: Patients have one SUBJECT_ID across admissions (random identifiers assigned per patient), so subject-level
+    splits keep a patient together; no overlap with other datasets is documented.
+  evidence_url: https://physionet.org/content/picdb/1.1.0/
+  evidence_title: PhysioNet landing page v1.1.0, De-identification
+  evidence_type: landing-page
+gaps:
+- what: Whether ICUSTAYS.INTIME precedes ADMISSIONS.ADMITTIME in the source or the offset arises in conversion is
+    unresolved (PICdb_MEDS#24 open, no reply).
+  tried:
+  - ETL issue 24
+  - ETL config
+  - PIC docs
+- what: The live documentation site pic-doc.nbscn.org was not fetched; its source (Healthink/PIC pic-doc, last commit
+    2020-05-21, describing v1.0) was read instead, so v1.1.0 column details (Diag_Category, SURGERY_INFO) come from
+    the landing page and ETL config.
+  tried:
+  - GitHub source of the docs
+  - pic.nbscn.org home page
+- what: Item ids for potassium, glucose and ICU SpO2 are not in any public predicate or config; task_support marks
+    them unknown.
+  tried:
+  - MEDS-DEV README and predicates
+  - ETL config
+- what: ricu, YAIB and BlendedICU were not checked for PIC support.
+  tried: []
+- what: 'MEDS-DEV PR #404 (task audit) was not read in full; the audit comments in the task files were used.'
+  tried:
+  - task YAML comments
+sources_read:
+- url: https://physionet.org/content/picdb/1.1.0/
+  type: landing-page
+  note: 'PhysioNet: Paediatric Intensive Care database v1.1.0'
+- url: https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml
+  type: code
+  note: PICdb_MEDS src/PICdb_MEDS/event_configs.yaml (MESSY spec, the whole ETL)
+- url: https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md
+  type: docs
+  note: PICdb_MEDS README
+- url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/
+  type: paper
+  note: Zeng et al. 2020, PIC, a paediatric-specific intensive care database, Scientific Data 7:14
+- url: https://github.com/rvandewater/PICdb_MEDS/issues/1
+  type: issue
+  note: 'PICdb_MEDS #1: Map PIC''s extended ICD-10 codes to standard ICD-10 when equivalent'
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md
+  type: docs
+  note: MEDS-DEV datasets/PICdb/README.md
+- url: https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/diagnoses_icd.vue
+  type: docs
+  note: 'PIC official documentation source (Healthink/PIC pic-doc): DIAGNOSES_ICD page'
+- url: https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/admissions.vue
+  type: docs
+  note: 'PIC official documentation source (Healthink/PIC pic-doc): ADMISSIONS page'
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/predicates.yaml
+  type: code
+  note: MEDS-DEV datasets/PICdb/predicates.yaml
+- url: https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/patients.vue
+  type: docs
+  note: 'PIC official documentation source (Healthink/PIC pic-doc): PATIENTS page'
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/post_discharge/32d.yaml
+  type: code
+  note: MEDS-DEV tasks/mortality/post_discharge/32d.yaml
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/fixed_horizon/28d_after_first_24h_of_icu.yaml
+  type: code
+  note: MEDS-DEV tasks/mortality/fixed_horizon/28d_after_first_24h_of_icu.yaml
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/339
+  type: pr
+  note: 'MEDS-DEV PR #339: Add the PICdb dataset'
+- url: https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/icustays.vue
+  type: docs
+  note: 'PIC official documentation source (Healthink/PIC pic-doc): ICUSTAYS page'
+- url: https://github.com/rvandewater/PICdb_MEDS/issues/24
+  type: issue
+  note: 'PICdb_MEDS #24: ICU admissions stamped before the hospital admission (found in a MEDS-DEV audit)'
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/449
+  type: issue
+  note: 'MEDS-DEV #449: Label leakage: 17 near-perfect AUROC results on phenotyping, ICU-transfer and decompensation
+    tasks'
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481
+  type: pr
+  note: 'MEDS-DEV PR #481: Remove ICU-only databases (PICdb, SICdb, eICU) from the ICU-transfer tasks (#449)'
+- url: https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/labevents.vue
+  type: docs
+  note: 'PIC official documentation source (Healthink/PIC pic-doc): LABEVENTS page'
+- url: https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/emr_symptoms.vue
+  type: docs
+  note: 'PIC official documentation source (Healthink/PIC pic-doc): EMR_SYMPTOMS page'
+- url: https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/times.vue
+  type: docs
+  note: 'PIC official documentation source (Healthink/PIC pic-doc): time columns and date shifting page'
+- url: https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/chartevents.vue
+  type: docs
+  note: 'PIC official documentation source (Healthink/PIC pic-doc): CHARTEVENTS page'
+- url: https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/prescriptions.vue
+  type: docs
+  note: 'PIC official documentation source (Healthink/PIC pic-doc): PRESCRIPTIONS page'
+- url: https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/or_exam_report.vue
+  type: docs
+  note: 'PIC official documentation source (Healthink/PIC pic-doc): OR_EXAM_REPORTS page'
+- url: https://github.com/rvandewater/PICdb_MEDS/issues/22
+  type: issue
+  note: 'PICdb_MEDS #22: 5 codes without a description: MEDS_BIRTH/MEDS_DEATH, blank AB_ITEMID susceptibilities,
+    one admission diagnosis outside D_ICD_DIAGNOSES'
+- url: https://github.com/Healthink/PIC/issues/26
+  type: issue
+  note: 'Healthink/PIC #26: Version 1.1.0 Updates - PostgreSQL build scripts and data issues'
+- url: https://github.com/Healthink/PIC/issues/32
+  type: issue
+  note: 'Healthink/PIC #32: About the itemid in surgical vital signs table'
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/387
+  type: pr
+  note: 'MEDS-DEV PR #387: Datasets: predicates, pins and build commands for the 2026-11 ETL releases'
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks
+  type: code
+  note: MEDS-DEV src/MEDS_DEV/tasks (supported_datasets lists of all task files)
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419
+  type: pr
+  note: 'MEDS-DEV PR #419: Unlist datasets from tasks with fewer than 10 positives or negatives in a split'
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/icu_transfer/in_hospital/first_24h.yaml
+  type: code
+  note: MEDS-DEV tasks/icu_transfer/in_hospital/first_24h.yaml
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/readmission/hospital/30d.yaml
+  type: code
+  note: MEDS-DEV tasks/readmission/hospital/30d.yaml
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/requirements.txt
+  type: code
+  note: MEDS-DEV datasets/PICdb/requirements.txt
+- url: http://pic.nbscn.org/
+  type: docs
+  note: PIC project website (home page)
+- url: https://github.com/rvandewater/PICdb_MEDS/releases
+  type: release-notes
+  note: PICdb_MEDS releases (0.0.1 to 0.3.0)

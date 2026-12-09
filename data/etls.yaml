@@ -1,0 +1,576 @@
+# MEDS ETLs and their releases (graph nodes of type ETL and ETLRelease). Release lists were read from the
+# GitHub releases API on 2026-12-08. A finding refers to a release as `<etl id>@<version>`. A pseudo-release
+# `<etl id>@HEAD` stands for the default branch at the commit named in the dataset profile (for ETLs without releases
+# or findings checked on unreleased code).
+date_checked: '2026-12-08'
+etls:
+- id: MIMIC_IV_MEDS
+  repo: Medical-Event-Data-Standard/MIMIC_IV_MEDS
+  url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS
+  default_branch: main
+  datasets:
+  - MIMIC-IV
+  releases:
+  - version: 0.5.1
+    date: '2026-12-08'
+    url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/releases/tag/0.5.1
+  - version: 0.5.0
+    date: '2026-11-27'
+    url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/releases/tag/0.5.0
+  - version: 0.4.0
+    date: '2026-11-21'
+    url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/releases/tag/0.4.0
+  - version: 0.3.0
+    date: '2026-11-12'
+    url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/releases/tag/0.3.0
+  - version: 0.2.1
+    date: '2026-11-10'
+    url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/releases/tag/0.2.1
+  - version: 0.2.0
+    date: '2026-08-07'
+    url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/releases/tag/0.2.0
+  - version: 0.1.3
+    date: '2026-08-07'
+    url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/releases/tag/0.1.3
+  - version: 0.1.1.1
+    date: '2026-08-07'
+    url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/releases/tag/0.1.1.1
+  - version: 0.1.0.1
+    date: '2026-08-07'
+    url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/releases/tag/0.1.0.1
+  - version: 0.0.4.1
+    date: '2026-08-07'
+    url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/releases/tag/0.0.4.1
+  - version: 0.0.3.1
+    date: '2026-08-07'
+    url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/releases/tag/0.0.3.1
+  - version: 0.0.2.1
+    date: '2026-08-07'
+    url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/releases/tag/0.0.2.1
+  - version: 0.0.1.1
+    date: '2026-08-07'
+    url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/releases/tag/0.0.1.1
+  - version: 0.1.2
+    date: '2026-04-24'
+    url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/releases/tag/0.1.2
+  - version: 0.1.1
+    date: '2026-04-22'
+    url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/releases/tag/0.1.1
+  - version: 0.1.0
+    date: '2026-04-09'
+    url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/releases/tag/0.1.0
+  - version: 0.0.7
+    date: '2025-11-05'
+    url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/releases/tag/0.0.7
+  - version: 0.0.6
+    date: '2025-05-13'
+    url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/releases/tag/0.0.6
+  - version: 0.0.5
+    date: '2025-04-23'
+    url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/releases/tag/0.0.5
+  - version: 0.0.4
+    date: '2025-03-26'
+    url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/releases/tag/0.0.4
+  - version: 0.0.3
+    date: '2025-02-02'
+    url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/releases/tag/0.0.3
+  - version: 0.0.2
+    date: '2024-12-14'
+    url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/releases/tag/0.0.2
+  - version: 0.0.1
+    date: '2024-12-13'
+    url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/releases/tag/0.0.1
+- id: MIMIC_III_MEDS
+  repo: rvandewater/MIMIC_III_MEDS
+  url: https://github.com/rvandewater/MIMIC_III_MEDS
+  default_branch: main
+  datasets:
+  - MIMIC-III
+  releases:
+  - version: 0.0.2
+    date: '2026-12-06'
+    url: https://github.com/rvandewater/MIMIC_III_MEDS/releases/tag/0.0.2
+  - version: 0.0.1
+    date: '2026-12-06'
+    url: https://github.com/rvandewater/MIMIC_III_MEDS/releases/tag/0.0.1
+- id: eICU_MEDS
+  repo: Medical-Event-Data-Standard/eICU_MEDS
+  url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS
+  default_branch: main
+  datasets:
+  - eICU
+  releases:
+  - version: 0.5.0
+    date: '2026-11-27'
+    url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/releases/tag/0.5.0
+  - version: 0.4.0
+    date: '2026-11-21'
+    url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/releases/tag/0.4.0
+  - version: 0.3.0
+    date: '2026-11-12'
+    url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/releases/tag/0.3.0
+  - version: 0.2.1
+    date: '2026-11-11'
+    url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/releases/tag/0.2.1
+  - version: 0.2.0
+    date: '2026-11-03'
+    url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/releases/tag/0.2.0
+  - version: 0.1.0
+    date: '2026-10-26'
+    url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/releases/tag/0.1.0
+  - version: 0.0.2
+    date: '2025-11-05'
+    url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/releases/tag/0.0.2
+  - version: 0.0.1
+    date: '2025-10-16'
+    url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/releases/tag/0.0.1
+- id: AUMCdb_MEDS
+  repo: prockenschaub/AUMCdb_MEDS
+  url: https://github.com/prockenschaub/AUMCdb_MEDS
+  default_branch: main
+  datasets:
+  - AUMCdb
+  releases:
+  - version: 0.4.0
+    date: '2026-11-27'
+    url: https://github.com/prockenschaub/AUMCdb_MEDS/releases/tag/0.4.0
+  - version: 0.3.0
+    date: '2026-11-21'
+    url: https://github.com/prockenschaub/AUMCdb_MEDS/releases/tag/0.3.0
+  - version: 0.2.0
+    date: '2026-11-12'
+    url: https://github.com/prockenschaub/AUMCdb_MEDS/releases/tag/0.2.0
+  - version: 0.1.1
+    date: '2026-11-10'
+    url: https://github.com/prockenschaub/AUMCdb_MEDS/releases/tag/0.1.1
+  - version: 0.1.0
+    date: '2026-10-22'
+    url: https://github.com/prockenschaub/AUMCdb_MEDS/releases/tag/0.1.0
+  - version: 0.0.3
+    date: '2025-11-05'
+    url: https://github.com/prockenschaub/AUMCdb_MEDS/releases/tag/0.0.3
+  - version: 0.0.2
+    date: '2025-04-11'
+    url: https://github.com/prockenschaub/AUMCdb_MEDS/releases/tag/0.0.2
+  - version: 0.0.1
+    date: '2025-03-06'
+    url: https://github.com/prockenschaub/AUMCdb_MEDS/releases/tag/0.0.1
+- id: HIRID_MEDS
+  repo: rvandewater/HIRID_MEDS
+  url: https://github.com/rvandewater/HIRID_MEDS
+  default_branch: main
+  datasets:
+  - HiRID
+  releases:
+  - version: 0.3.0
+    date: '2026-11-21'
+    url: https://github.com/rvandewater/HIRID_MEDS/releases/tag/0.3.0
+  - version: 0.2.0
+    date: '2026-11-12'
+    url: https://github.com/rvandewater/HIRID_MEDS/releases/tag/0.2.0
+  - version: 0.1.1
+    date: '2026-11-11'
+    url: https://github.com/rvandewater/HIRID_MEDS/releases/tag/0.1.1
+  - version: 0.1.0
+    date: '2026-10-28'
+    url: https://github.com/rvandewater/HIRID_MEDS/releases/tag/0.1.0
+  - version: 0.0.4
+    date: '2025-10-31'
+    url: https://github.com/rvandewater/HIRID_MEDS/releases/tag/0.0.4
+  - version: 0.0.3
+    date: '2025-10-16'
+    url: https://github.com/rvandewater/HIRID_MEDS/releases/tag/0.0.3
+  - version: 0.0.2
+    date: '2025-10-16'
+    url: https://github.com/rvandewater/HIRID_MEDS/releases/tag/0.0.2
+  - version: 0.0.1
+    date: '2025-10-16'
+    url: https://github.com/rvandewater/HIRID_MEDS/releases/tag/0.0.1
+- id: SICdb_MEDS
+  repo: rvandewater/SICdb_MEDS
+  url: https://github.com/rvandewater/SICdb_MEDS
+  default_branch: main
+  datasets:
+  - SICdb
+  releases:
+  - version: 0.4.0
+    date: '2026-11-27'
+    url: https://github.com/rvandewater/SICdb_MEDS/releases/tag/0.4.0
+  - version: 0.3.0
+    date: '2026-11-21'
+    url: https://github.com/rvandewater/SICdb_MEDS/releases/tag/0.3.0
+  - version: 0.2.0
+    date: '2026-11-12'
+    url: https://github.com/rvandewater/SICdb_MEDS/releases/tag/0.2.0
+  - version: 0.1.1
+    date: '2026-11-11'
+    url: https://github.com/rvandewater/SICdb_MEDS/releases/tag/0.1.1
+  - version: 0.1.0
+    date: '2026-11-02'
+    url: https://github.com/rvandewater/SICdb_MEDS/releases/tag/0.1.0
+  - version: 0.0.8
+    date: '2026-10-12'
+    url: https://github.com/rvandewater/SICdb_MEDS/releases/tag/0.0.8
+  - version: 0.0.7
+    date: '2025-10-31'
+    url: https://github.com/rvandewater/SICdb_MEDS/releases/tag/0.0.7
+  - version: 0.0.5
+    date: '2025-10-23'
+    url: https://github.com/rvandewater/SICdb_MEDS/releases/tag/0.0.5
+  - version: 0.0.4
+    date: '2025-09-24'
+    url: https://github.com/rvandewater/SICdb_MEDS/releases/tag/0.0.4
+  - version: 0.0.3
+    date: '2025-09-24'
+    url: https://github.com/rvandewater/SICdb_MEDS/releases/tag/0.0.3
+  - version: 0.0.2
+    date: '2025-02-19'
+    url: https://github.com/rvandewater/SICdb_MEDS/releases/tag/0.0.2
+  - version: 0.0.1
+    date: '2025-02-19'
+    url: https://github.com/rvandewater/SICdb_MEDS/releases/tag/0.0.1
+- id: NWICU_MEDS
+  repo: rvandewater/NWICU_MEDS
+  url: https://github.com/rvandewater/NWICU_MEDS
+  default_branch: main
+  datasets:
+  - NWICU
+  releases:
+  - version: 1.2.0
+    date: '2026-11-21'
+    url: https://github.com/rvandewater/NWICU_MEDS/releases/tag/1.2.0
+  - version: 1.1.0
+    date: '2026-11-12'
+    url: https://github.com/rvandewater/NWICU_MEDS/releases/tag/1.1.0
+  - version: 1.0.1
+    date: '2026-11-11'
+    url: https://github.com/rvandewater/NWICU_MEDS/releases/tag/1.0.1
+  - version: 0.0.13
+    date: '2026-07-24'
+    url: https://github.com/rvandewater/NWICU_MEDS/releases/tag/0.0.13
+  - version: 0.0.11
+    date: '2025-03-14'
+    url: https://github.com/rvandewater/NWICU_MEDS/releases/tag/0.0.11
+  - version: 0.0.10
+    date: '2025-02-19'
+    url: https://github.com/rvandewater/NWICU_MEDS/releases/tag/0.0.10
+  - version: 0.0.7
+    date: '2025-01-20'
+    url: https://github.com/rvandewater/NWICU_MEDS/releases/tag/0.0.7
+- id: INSPIRE_MEDS
+  repo: rvandewater/INSPIRE_MEDS
+  url: https://github.com/rvandewater/INSPIRE_MEDS
+  default_branch: main
+  datasets:
+  - INSPIRE
+  releases:
+  - version: 1.3.0
+    date: '2026-11-27'
+    url: https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/1.3.0
+  - version: 1.2.0
+    date: '2026-11-21'
+    url: https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/1.2.0
+  - version: 1.1.0
+    date: '2026-11-12'
+    url: https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/1.1.0
+  - version: 1.0.1
+    date: '2026-11-11'
+    url: https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/1.0.1
+  - version: v0.1.0
+    date: '2026-07-17'
+    url: https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/v0.1.0
+  - version: 0.0.13
+    date: '2025-10-31'
+    url: https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/0.0.13
+  - version: 0.0.12
+    date: '2025-10-22'
+    url: https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/0.0.12
+  - version: 0.0.11
+    date: '2025-04-03'
+    url: https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/0.0.11
+  - version: 0.0.5
+    date: '2025-04-03'
+    url: https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/0.0.5
+  - version: 0.0.10
+    date: '2025-02-19'
+    url: https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/0.0.10
+  - version: 0.0.4
+    date: '2025-01-22'
+    url: https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/0.0.4
+  - version: 0.0.3
+    date: '2025-01-20'
+    url: https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/0.0.3
+  - version: 0.0.1
+    date: '2025-01-20'
+    url: https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/0.0.1
+- id: MOVER_MEDS
+  repo: HowieRosier/MOVER_MEDS
+  url: https://github.com/HowieRosier/MOVER_MEDS
+  default_branch: main
+  datasets:
+  - MOVER
+  releases:
+  - version: 0.1.0
+    date: '2026-12-06'
+    url: https://github.com/HowieRosier/MOVER_MEDS/releases/tag/0.1.0
+- id: MC_MED_MEDS
+  repo: rvandewater/MC_MED_MEDS
+  url: https://github.com/rvandewater/MC_MED_MEDS
+  default_branch: main
+  datasets:
+  - MC-MED
+  releases:
+  - version: 0.4.0
+    date: '2026-11-27'
+    url: https://github.com/rvandewater/MC_MED_MEDS/releases/tag/0.4.0
+  - version: 0.3.0
+    date: '2026-11-21'
+    url: https://github.com/rvandewater/MC_MED_MEDS/releases/tag/0.3.0
+  - version: 0.2.0
+    date: '2026-11-12'
+    url: https://github.com/rvandewater/MC_MED_MEDS/releases/tag/0.2.0
+  - version: 0.1.1
+    date: '2026-11-11'
+    url: https://github.com/rvandewater/MC_MED_MEDS/releases/tag/0.1.1
+  - version: 0.1.0
+    date: '2026-11-05'
+    url: https://github.com/rvandewater/MC_MED_MEDS/releases/tag/0.1.0
+- id: CDSL_MEDS
+  repo: rvandewater/CDSL_MEDS
+  url: https://github.com/rvandewater/CDSL_MEDS
+  default_branch: main
+  datasets:
+  - CDSL
+  releases:
+  - version: 0.4.0
+    date: '2026-12-02'
+    url: https://github.com/rvandewater/CDSL_MEDS/releases/tag/0.4.0
+  - version: 0.3.0
+    date: '2026-11-27'
+    url: https://github.com/rvandewater/CDSL_MEDS/releases/tag/0.3.0
+  - version: 0.2.0
+    date: '2026-11-21'
+    url: https://github.com/rvandewater/CDSL_MEDS/releases/tag/0.2.0
+  - version: 0.1.0
+    date: '2026-11-12'
+    url: https://github.com/rvandewater/CDSL_MEDS/releases/tag/0.1.0
+  - version: 0.0.4
+    date: '2026-11-11'
+    url: https://github.com/rvandewater/CDSL_MEDS/releases/tag/0.0.4
+  - version: 0.0.3
+    date: '2026-10-26'
+    url: https://github.com/rvandewater/CDSL_MEDS/releases/tag/0.0.3
+  - version: 0.0.2
+    date: '2026-10-26'
+    url: https://github.com/rvandewater/CDSL_MEDS/releases/tag/0.0.2
+  - version: 0.0.1
+    date: '2026-10-26'
+    url: https://github.com/rvandewater/CDSL_MEDS/releases/tag/0.0.1
+- id: ALOTT_MEDS
+  repo: rvandewater/ALOTT_MEDS
+  url: https://github.com/rvandewater/ALOTT_MEDS
+  default_branch: main
+  datasets:
+  - ALOTT
+  releases:
+  - version: 0.2.0
+    date: '2026-11-21'
+    url: https://github.com/rvandewater/ALOTT_MEDS/releases/tag/0.2.0
+  - version: 0.1.0
+    date: '2026-11-12'
+    url: https://github.com/rvandewater/ALOTT_MEDS/releases/tag/0.1.0
+  - version: 0.0.3
+    date: '2026-11-11'
+    url: https://github.com/rvandewater/ALOTT_MEDS/releases/tag/0.0.3
+  - version: 0.0.2
+    date: '2026-10-27'
+    url: https://github.com/rvandewater/ALOTT_MEDS/releases/tag/0.0.2
+  - version: 0.0.1
+    date: '2026-10-27'
+    url: https://github.com/rvandewater/ALOTT_MEDS/releases/tag/0.0.1
+- id: PICdb_MEDS
+  repo: rvandewater/PICdb_MEDS
+  url: https://github.com/rvandewater/PICdb_MEDS
+  default_branch: main
+  datasets:
+  - PICdb
+  releases:
+  - version: 0.3.0
+    date: '2026-11-27'
+    url: https://github.com/rvandewater/PICdb_MEDS/releases/tag/0.3.0
+  - version: 0.2.0
+    date: '2026-11-21'
+    url: https://github.com/rvandewater/PICdb_MEDS/releases/tag/0.2.0
+  - version: 0.1.0
+    date: '2026-11-12'
+    url: https://github.com/rvandewater/PICdb_MEDS/releases/tag/0.1.0
+  - version: 0.0.5
+    date: '2026-11-11'
+    url: https://github.com/rvandewater/PICdb_MEDS/releases/tag/0.0.5
+  - version: 0.0.3
+    date: '2026-11-04'
+    url: https://github.com/rvandewater/PICdb_MEDS/releases/tag/0.0.3
+  - version: 0.0.2
+    date: '2026-10-26'
+    url: https://github.com/rvandewater/PICdb_MEDS/releases/tag/0.0.2
+  - version: 0.0.1
+    date: '2026-10-26'
+    url: https://github.com/rvandewater/PICdb_MEDS/releases/tag/0.0.1
+- id: Zigong_MEDS
+  repo: rvandewater/Zigong_MEDS
+  url: https://github.com/rvandewater/Zigong_MEDS
+  default_branch: main
+  datasets:
+  - Zigong
+  releases:
+  - version: 0.7.0
+    date: '2026-12-02'
+    url: https://github.com/rvandewater/Zigong_MEDS/releases/tag/0.7.0
+  - version: 0.6.0
+    date: '2026-11-27'
+    url: https://github.com/rvandewater/Zigong_MEDS/releases/tag/0.6.0
+  - version: 0.5.0
+    date: '2026-11-21'
+    url: https://github.com/rvandewater/Zigong_MEDS/releases/tag/0.5.0
+  - version: 0.4.0
+    date: '2026-11-12'
+    url: https://github.com/rvandewater/Zigong_MEDS/releases/tag/0.4.0
+  - version: 0.3.1
+    date: '2026-10-26'
+    url: https://github.com/rvandewater/Zigong_MEDS/releases/tag/0.3.1
+  - version: 0.3.0
+    date: '2026-10-26'
+    url: https://github.com/rvandewater/Zigong_MEDS/releases/tag/0.3.0
+- id: K_MIMIC_MEDS
+  repo: rvandewater/K_MIMIC_MEDS
+  url: https://github.com/rvandewater/K_MIMIC_MEDS
+  default_branch: main
+  datasets:
+  - K-MIMIC
+  releases: []
+- id: K-MIMIC-MEDS
+  repo: ji-ch01/K-MIMIC-MEDS
+  url: https://github.com/ji-ch01/K-MIMIC-MEDS
+  default_branch: main
+  datasets:
+  - K-MIMIC
+  releases: []
+- id: OMOP_MEDS
+  repo: rvandewater/OMOP_MEDS
+  url: https://github.com/rvandewater/OMOP_MEDS
+  default_branch: main
+  datasets:
+  - OMOP
+  - EHRSHOT
+  - INSPECT
+  - Synthetic-SNUH
+  - MedAlign
+  releases:
+  - version: v0.7.0
+    date: '2026-12-03'
+    url: https://github.com/rvandewater/OMOP_MEDS/releases/tag/v0.7.0
+  - version: v0.6.0
+    date: '2026-11-25'
+    url: https://github.com/rvandewater/OMOP_MEDS/releases/tag/v0.6.0
+  - version: v0.5.0
+    date: '2026-11-12'
+    url: https://github.com/rvandewater/OMOP_MEDS/releases/tag/v0.5.0
+  - version: v0.4.0
+    date: '2026-11-03'
+    url: https://github.com/rvandewater/OMOP_MEDS/releases/tag/v0.4.0
+  - version: v0.3.0
+    date: '2026-07-13'
+    url: https://github.com/rvandewater/OMOP_MEDS/releases/tag/v0.3.0
+  - version: 0.2.0
+    date: '2026-04-03'
+    url: https://github.com/rvandewater/OMOP_MEDS/releases/tag/0.2.0
+  - version: 0.1.0
+    date: '2025-10-09'
+    url: https://github.com/rvandewater/OMOP_MEDS/releases/tag/0.1.0
+  - version: 0.0.10
+    date: '2025-04-14'
+    url: https://github.com/rvandewater/OMOP_MEDS/releases/tag/0.0.10
+  - version: 0.0.9
+    date: '2025-04-09'
+    url: https://github.com/rvandewater/OMOP_MEDS/releases/tag/0.0.9
+  - version: 0.0.8
+    date: '2025-04-04'
+    url: https://github.com/rvandewater/OMOP_MEDS/releases/tag/0.0.8
+  - version: 0.0.7
+    date: '2025-04-04'
+    url: https://github.com/rvandewater/OMOP_MEDS/releases/tag/0.0.7
+  - version: 0.0.6
+    date: '2025-04-03'
+    url: https://github.com/rvandewater/OMOP_MEDS/releases/tag/0.0.6
+  - version: 0.0.5
+    date: '2025-04-03'
+    url: https://github.com/rvandewater/OMOP_MEDS/releases/tag/0.0.5
+  - version: 0.0.4
+    date: '2025-03-05'
+    url: https://github.com/rvandewater/OMOP_MEDS/releases/tag/0.0.4
+  - version: 0.0.3
+    date: '2025-03-05'
+    url: https://github.com/rvandewater/OMOP_MEDS/releases/tag/0.0.3
+  - version: 0.0.2
+    date: '2025-03-05'
+    url: https://github.com/rvandewater/OMOP_MEDS/releases/tag/0.0.2
+  - version: 0.0.1
+    date: '2025-03-03'
+    url: https://github.com/rvandewater/OMOP_MEDS/releases/tag/0.0.1
+- id: meds_etl
+  repo: Medical-Event-Data-Standard/meds_etl
+  url: https://github.com/Medical-Event-Data-Standard/meds_etl
+  default_branch: main
+  datasets:
+  - OMOP
+  - INSPECT
+  - MIMIC-IV
+  - EHRSHOT
+  - MedAlign
+  releases:
+  - version: 0.3.11
+    date: '2025-07-07'
+    url: https://github.com/Medical-Event-Data-Standard/meds_etl/releases/tag/0.3.11
+  - version: 0.3.9
+    date: '2025-03-28'
+    url: https://github.com/Medical-Event-Data-Standard/meds_etl/releases/tag/0.3.9
+  - version: 0.3.8
+    date: '2024-10-11'
+    url: https://github.com/Medical-Event-Data-Standard/meds_etl/releases/tag/0.3.8
+  - version: 0.3.7
+    date: '2024-10-11'
+    url: https://github.com/Medical-Event-Data-Standard/meds_etl/releases/tag/0.3.7
+  - version: 0.3.6
+    date: '2024-08-29'
+    url: https://github.com/Medical-Event-Data-Standard/meds_etl/releases/tag/0.3.6
+  - version: 0.3.5
+    date: '2024-08-27'
+    url: https://github.com/Medical-Event-Data-Standard/meds_etl/releases/tag/0.3.5
+  - version: 0.3.4
+    date: '2024-08-16'
+    url: https://github.com/Medical-Event-Data-Standard/meds_etl/releases/tag/0.3.4
+  - version: 0.3.3
+    date: '2024-08-16'
+    url: https://github.com/Medical-Event-Data-Standard/meds_etl/releases/tag/0.3.3
+  - version: 0.3.2
+    date: '2024-08-11'
+    url: https://github.com/Medical-Event-Data-Standard/meds_etl/releases/tag/0.3.2
+  - version: 0.3.1
+    date: '2024-08-11'
+    url: https://github.com/Medical-Event-Data-Standard/meds_etl/releases/tag/0.3.1
+  - version: 0.1.2
+    date: '2024-05-20'
+    url: https://github.com/Medical-Event-Data-Standard/meds_etl/releases/tag/0.1.2
+  - version: 0.1.1
+    date: '2024-04-02'
+    url: https://github.com/Medical-Event-Data-Standard/meds_etl/releases/tag/0.1.1
+  - version: 0.0.1
+    date: '2024-03-20'
+    url: https://github.com/Medical-Event-Data-Standard/meds_etl/releases/tag/0.0.1
+- id: ehrshot-benchmark
+  repo: som-shahlab/ehrshot-benchmark
+  url: https://github.com/som-shahlab/ehrshot-benchmark
+  default_branch: main
+  datasets:
+  - EHRSHOT
+  releases: []

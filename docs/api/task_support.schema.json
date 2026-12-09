@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Task support of one dataset",
+  "description": "For one dataset's MEDS build: the status of each capability that an ACES task may need. Each entry becomes a `provides` edge Dataset -> Capability; its `findings` become `limits` edges Finding -> Capability.",
+  "type": "object",
+  "required": ["dataset", "capabilities"],
+  "properties": {
+    "dataset": {"type": "string"},
+    "etl_release": {"type": ["string", "null"], "description": "ETL release the code patterns were read from."},
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["capability", "status", "supported_by"],
+        "properties": {
+          "capability": {"type": "string", "description": "ID from data/capabilities.yaml, or the name of a MEDS-DEV predicate."},
+          "status": {"enum": ["supported", "supported-with-caveat", "not-possible", "unknown"]},
+          "code_pattern": {"type": ["string", "null"], "description": "MEDS code(s) or regular expression, as given in the public ETL configuration or the MEDS-DEV predicates.yaml. Never derived from data."},
+          "caveats": {"type": ["string", "null"]},
+          "findings": {"type": ["array", "null"], "items": {"type": "string"}, "description": "Findings that limit this capability."},
+          "verification": {"enum": ["verified", "inferred", "unverified"]},
+          "supported_by": {"type": "array", "items": {"type": "string", "pattern": "^EV-[0-9]{4,}$"}, "description": "Evidence records."}
+        }
+      }
+    }
+  }
+}

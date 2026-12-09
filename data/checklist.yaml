@@ -1,0 +1,132 @@
+# The task-porting checklist (docs/porting-checklist.md). Each step links to capabilities (data/capabilities.yaml),
+# problems (data/tags.yaml) and general findings. `findings` may name findings of any dataset; general facts about
+# ACES and MEDS-DEV are findings of the pseudo-dataset MEDS-DEV.
+intro: |
+  A procedure for defining a new ACES task on a dataset, or porting an existing MEDS-DEV task to another dataset,
+  and for checking that the result means what it should. Each step lists the questions to ask, the capabilities
+  to look up on the dataset page (section "Defining tasks on this dataset"), and the problems to rule out.
+
+  The steps follow the parts of an ACES task configuration: predicates, trigger, windows and label. A task that
+  extracts without error is not thereby valid: most problems below produce a plausible cohort with a wrong label
+  or with the label visible in the input.
+
+  Where this site has no record for a dataset, the answer is unknown. Check the ETL configuration and, if you are
+  entitled to, the data.
+steps:
+  - id: anchor-events
+    title: Anchor events
+    text: |
+      The trigger and most window bounds are anchor events: admission, discharge, ICU admission and discharge,
+      emergency department arrival, surgery, death, birth.
+    questions:
+      - Does the event exist in this dataset's MEDS build at all? An ICU-only dataset has no hospital admission; a MEDS-DEV entry may alias the hospital predicates to ICU events, which changes the meaning of every "in-hospital" task.
+      - What is the exact code pattern in the ETL release you use, and does it match more than you intend (observation stays, transfers, cancelled stays)?
+      - Is the event's time real, date-only, or constructed (noon, midnight, end of year, an offset)?
+      - Is the unit the one the task assumes (one event per hospital stay, per ICU stay, per bed movement)?
+    capabilities: [hospital_admission, hospital_discharge, icu_admission, icu_discharge, ed_visit, surgery, birth, death]
+    problems: ["structure:stay-definition", "time:relative-time", "time:date-only", "meds-dev:predicates"]
+  - id: prediction-time
+    title: Prediction time
+    text: |
+      The prediction time is the `index_timestamp` of the task. Everything at or before it may be used as input.
+    questions:
+      - What shares a timestamp with the prediction time? Events with the same timestamp have no defined order, and an inclusive window end takes them all.
+      - If the prediction time is a discharge, which summary rows does the ETL stamp at discharge (billing diagnoses, DRG, procedures, disposition)?
+      - If the prediction time is an offset after admission (24 h), is the admission time real, and are measurements stamped at measurement time or at entry time?
+    capabilities: [time_of_day_resolution, absolute_time, hospital_discharge, label_leak_families]
+    problems: ["time:ties-ordering", "leakage:end-of-stay-timestamp", "time:charttime-vs-storetime", "time:placeholder-timestamps"]
+  - id: input-window
+    title: Input window
+    questions:
+      - Which code families inside the window were recorded after the fact (billing codes, DRG, discharge summaries, registry data)? Exclude them from the input or move the prediction time.
+      - Are there static (null-time) events that encode the outcome or the calendar period (death flags, disposition, length of stay, year groups)?
+      - Is history before the index stay present, and is it the same person's history?
+      - Do date-only events sit at the start of their day, ahead of events that preceded them?
+    capabilities: [label_leak_families, diagnosis_codes_timestamped, drg, discharge_disposition, longitudinal_history, subject_is_person]
+    problems: ["leakage:late-timestamped-codes", "leakage:outcome-in-static", "leakage:future-info-static", "leakage:deid-artefact", "time:date-only"]
+  - id: gap
+    title: Gap window
+    text: |
+      A gap between input and label removes events that are recorded late or that anticipate the outcome.
+    questions:
+      - Is the gap longer than the delay between an event and its recording (laboratory turnaround, retrospective charting, date-only placement)?
+      - Does the gap exclude subjects who die or are discharged inside it, and are those events timed well enough for the exclusion to work?
+    capabilities: [time_of_day_resolution, death, hospital_discharge, icu_discharge]
+    problems: ["time:charttime-vs-storetime", "time:date-only", "time:resolution"]
+  - id: label-window
+    title: Label window
+    questions:
+      - Is the label event recorded completely over the whole window? Deaths after discharge need an out-of-hospital source; readmissions need the same person, the same institution and a real interval.
+      - If the window ends at "discharge or death", which of the two comes first in this build when a patient dies in hospital, and can the death be stamped after the discharge?
+      - Does the label code family carry the time the fact became known (a diagnosis stamped at discharge cannot be "new after discharge")?
+      - For laboratory and vital-sign labels, do the predicates select every item of the concept, in the unit of the threshold?
+    capabilities: [death, in_hospital_death, post_discharge_death, readmission_linkage, diagnosis_codes_timestamped, hospital_discharge]
+    problems: ["leakage:death-source", "missing:death-followup", "leakage:label-in-codes", "quality:events-outside-stay", "time:relative-time"]
+  - id: censoring
+    title: Censoring and end of record
+    questions:
+      - What marks the end of a subject's data? In most hospital extracts nothing does, and absence of an event after discharge is not evidence of no event.
+      - Does the label window fit inside the observable period for every subject (follow-up limits, extraction date, admissions near the end of the period)?
+      - In relative-time datasets, are intervals between stays real or constructed?
+      - Are there events after the recorded death or after discharge that a "no events after" criterion would trip on?
+    capabilities: [end_of_record, post_discharge_death, readmission_linkage, absolute_time]
+    problems: ["missing:death-followup", "time:relative-time", "time:date-shifted", "quality:events-outside-stay", "missing:partial-cohort"]
+  - id: predicates
+    title: Predicates
+    text: |
+      Each dataset supplies the codes behind the abstract predicates. The MEDS-DEV `predicates.yaml` of the
+      dataset is a worked example; it is tied to the ETL version the entry pins.
+    questions:
+      - Do the codes exist in the ETL release you use? Code strings change between releases, and the benchmark may pin an older one.
+      - Does one concept have several item identifiers (source systems, specimen types, laboratory versus point of care), and does the predicate cover them?
+      - Is the unit part of the code string, a separate field, or missing? Are there rows with null or mixed units behind the same code?
+      - Does a threshold assume a unit the dataset does not use (mg/dL versus µmol/L)?
+      - Is the concept absent (no recorded mean arterial pressure, no coded diagnoses), so that the predicate is a proxy?
+    capabilities: [creatinine, potassium, sodium, glucose, hemoglobin, platelets, wbc, bicarbonate, map, spo2, diagnosis_codes, procedure_codes]
+    problems: ["coding:local-ids", "missing:units", "missing:mixed-units", "missing:concept-absent", "coding:icd-version-mix", "meds-dev:predicates", "etl:version-drift", "missing:censored-values"]
+  - id: leakage-check
+    title: Leakage check
+    text: |
+      After extraction, look for the label in the input.
+    questions:
+      - Does any code in the input window, or any static code, determine the label (disposition suffixes, death flags, destination units, the label's own code at the boundary)?
+      - Is `subject_id` a person? If it is a stay, a subject-level split puts the same person in training and held-out data.
+      - Does a simple model on code presence alone reach an implausible score? If so, find the codes it uses.
+      - For external validation, do the two datasets overlap in site and period?
+    capabilities: [label_leak_families, discharge_disposition, subject_is_person]
+    problems: ["leakage:label-in-codes", "leakage:outcome-in-static", "leakage:split", "leakage:late-timestamped-codes", "missing:informative"]
+  - id: prevalence
+    title: Prevalence and cohort size
+    questions:
+      - Is the prevalence clinically plausible, and close to published figures for the population? An extreme value usually means a predicate or timing problem rather than an unusual cohort.
+      - Are there enough positive and negative labels in every split? MEDS-DEV lists a task for a dataset only above a minimum count per split.
+      - Does the cohort size match the number of anchor events minus the stated exclusions?
+      - Did the cohort or prevalence change between ETL versions?
+    capabilities: [cohort_size_caveats]
+    problems: ["meds-dev:task-support", "missing:partial-cohort", "etl:version-drift", "quality:known-errors"]
+agent: |
+  Given an ACES task configuration and a target dataset, look up, in this order:
+
+  1. **The task.** If it is a MEDS-DEV task, read `api/tasks.json` → `tasks[<name>]`: `requires` (capabilities, with
+     `basis` `predicate` or `rule`), `windows`, `label`, and `portability[<MEDS-DEV entry>]` (`status`: `listed`,
+     `predicates-defined` or `missing-predicates`; `missing_predicates`; `blocked_capabilities`;
+     `caveat_capabilities`; `threats`: finding IDs). For a new task, list its predicates and treat each as a
+     required capability; add `post_discharge_death` if the label is a death in a fixed-length window,
+     `readmission_linkage` if the label is a later admission, `diagnosis_codes_timestamped` if the label or the
+     trigger is a diagnosis code.
+  2. **The dataset's capabilities.** Read `api/datasets/<id>.json` → `task_support.capabilities[]`: for each
+     required capability take `status` (`supported`, `supported-with-caveat`, `not-possible`, `unknown`),
+     `code_pattern`, `caveats`, `findings`, `supported_by`. No entry means unknown. `not-possible` means the
+     task cannot be valid on this dataset as defined.
+  3. **The predicates.** In the same file, `meds_dev.entries[<entry>].predicates` holds the MEDS-DEV definitions
+     for the ETL version in `requirements`. Compare with `task_support.etl_release`; if they differ, read the
+     findings tagged `etl:version-drift` for the dataset.
+  4. **The threats.** For every finding ID collected in steps 1 and 2, read `api/findings.json` (or
+     `findings/<ID>/`): `statement`, `mitigation`, `severity`, `verification`, `evidence[]`. Then read all findings
+     of the dataset tagged `leakage:*` with severity `high` or `medium`, whether or not they name the task.
+  5. **The problem matrix.** `api/matrix.json` → `matrix[<dataset>]` gives, per problem, `affected`,
+     `not-affected` or `not-assessed`. Treat `not-assessed` as unknown and say so.
+  6. **Report** per checklist step (anchor events, prediction time, input window, gap, label window, censoring,
+     predicates, leakage, prevalence): what is supported, what is not, which findings apply (by ID), what is
+     inferred rather than stated, and what is unknown. Do not claim a task is valid on the strength of this site
+     alone: findings are dated and versioned, and absence of a finding is not evidence of absence.

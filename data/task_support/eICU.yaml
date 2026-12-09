@@ -1,0 +1,387 @@
+# Task support: status of each capability an ACES task may need. Schema: schema/task_support.schema.json.
+dataset: eICU
+etl_release: 0.5.0
+capabilities:
+- capability: hospital_admission
+  status: supported-with-caveat
+  code_pattern: ^HOSPITAL_ADMISSION//.*
+  caveats: >-
+    Code is HOSPITAL_ADMISSION//<admit source>//<region>//<teaching status>//<bed category>, one per patient-table
+    row, so a hospital stay with several unit stays repeats the event at the same timestamp. The time is unit admission
+    plus hospitalAdmitOffset (minute resolution, pseudo-date). In 0.69% of unit stays the offset is positive, so
+    the first ICU admission precedes it. Data before ICU admission are sparse (pre-ICU labs only), so windows that
+    start here see little. MEDS-DEV pins ETL 0.4.0; the code strings named here are the same in 0.4.0 and 0.5.0.
+  findings: [eICU-T005, eICU-M010, eICU-S008, eICU-L013, eICU-L001]
+  verification: verified
+  supported_by: [EV-0246, EV-0392, EV-0267]
+- capability: hospital_discharge
+  status: supported-with-caveat
+  code_pattern: ^HOSPITAL_DISCHARGE//.*
+  caveats: >-
+    Code is HOSPITAL_DISCHARGE//<status>//<location>; the status (Alive, Expired or UNK) and destination (for example
+    Death) are in the code, so the event itself reveals in-hospital death. Every hospital discharge falls on the
+    pseudo-date 31 December. Repeated once per unit-stay row. It can share its timestamp with ICU_DISCHARGE and
+    MEDS_DEATH; the source sometimes records it before the ICU discharge. It is the end of the subject's record
+    apart from late-stamped events (planned medication stops).
+  findings: [eICU-L003, eICU-L001, eICU-T014, eICU-L015]
+  verification: verified
+  supported_by: [EV-0208, EV-0392]
+- capability: icu_admission
+  status: supported-with-caveat
+  code_pattern: ^ICU_ADMISSION//.*
+  caveats: >-
+    Code is ICU_ADMISSION//<unit admit source>//<unit stay type>, emitted for every patient-table row with no filter
+    on unit stay type. Step-down downgrades, transfers and bed corrections create new unit stays, often with zero
+    gap, so the regex also matches administrative transitions; filter on the unit-stay-type component (admit, readmit,
+    transfer, stepdown/other, pre-admit, readmit for undo) if real ICU admissions are needed. The unit type (MICU,
+    CCU and so on) is not in the code. This is the time origin of all source offsets and carries icustay_id.
+  findings: [eICU-T006, eICU-T007, eICU-M021, eICU-T005]
+  verification: verified
+  supported_by: [EV-0272, EV-0392, EV-0270]
+- capability: icu_discharge
+  status: supported-with-caveat
+  code_pattern: ^ICU_DISCHARGE//.*
+  caveats: >-
+    Code is ICU_DISCHARGE//<status>//<location>; ICU_DISCHARGE//Expired//Death marks an ICU death in the code itself.
+    With ETL 0.4.0 (the MEDS-DEV pin) MEDS_DEATH of an ICU death can fall after this event (stamped at hospital
+    discharge); since 0.5.0 it is at or before it for stays with one Expired unit stay. Zero-gap unit stays produce
+    a discharge immediately followed by an admission.
+  findings: [eICU-L003, eICU-L004, eICU-S004, eICU-T006]
+  verification: verified
+  supported_by: [EV-0209, EV-0392, EV-0211]
+- capability: ed_visit
+  status: not-possible
+  caveats: >-
+    eICU has no emergency department table and no ED arrival or departure times. The only trace is the admit-source
+    component of the admission codes (for example an 'Emergency Department' value of hospitalAdmitSource or unitAdmitSource),
+    which says where the patient came from but gives no ED time interval. MEDS-DEV deliberately defines no ED predicates
+    for eICU.
+  findings: [eICU-M010]
+  verification: verified
+  supported_by: [EV-0392, EV-0399]
+- capability: death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH
+  caveats: >-
+    MEDS_DEATH is emitted only when hospitalDischargeStatus is 'Expired', i.e. in-hospital deaths only (14,623 subjects
+    in the full 0.5.0 build). eICU has no death time: in 0.5.0 the event is at the earlier of the Expired ICU discharge
+    and the hospital discharge when the stay has exactly one Expired unit stay, otherwise at hospital discharge;
+    up to 0.4.0 always at hospital discharge. 222 source rows with unit status Expired but hospital status Alive
+    or blank, and 1,751 rows with blank hospital status, give no death. The event usually ties with a discharge
+    event at the same minute.
+  findings: [eICU-L004, eICU-L005, eICU-L006, eICU-S001, eICU-T014]
+  verification: verified
+  supported_by: [EV-0400, EV-0213, EV-0401]
+- capability: birth
+  status: supported-with-caveat
+  code_pattern: MEDS_BIRTH
+  caveats: >-
+    MEDS_BIRTH is a derived pseudo-date: hospital admission minus (age + 0.5) years, with age '> 89' set to 90.
+    It gives age at admission to within a year and caps at 90.5; it is not a birth date. 84 subjects with no recorded
+    age have no MEDS_BIRTH. Builds before 0.1.0 had several births per subject.
+  findings: [eICU-T003, eICU-E004]
+  verification: verified
+  supported_by: [EV-0402, EV-0262]
+- capability: surgery
+  status: not-possible
+  caveats: >-
+    No operating-room or anaesthesia times exist in eICU. Surgery is visible only indirectly: admission source 'Operating
+    Room' in the admission codes, APACHE admission diagnoses (ADMISSION_DIAGNOSIS//...|Operative|...) entered in
+    the first day, and treatment strings. None gives a surgery start or end. The APACHE tables that flag elective
+    surgery are not mapped.
+  findings: [eICU-M006, eICU-M022]
+  verification: inferred
+  supported_by: [EV-0403, EV-0404]
+- capability: in_hospital_death
+  status: supported
+  code_pattern: MEDS_DEATH | ^HOSPITAL_DISCHARGE//Expired//.* | ^ICU_DISCHARGE//Expired//.*
+  caveats: >-
+    Three consistent markers: MEDS_DEATH, HOSPITAL_DISCHARGE//Expired//..., and for ICU deaths ICU_DISCHARGE//Expired//....
+    On the full release the hospital status agrees with the location 'Death' on all 18,004 rows. For in-ICU death
+    use ETL 0.5.0 or the ICU_DISCHARGE//Expired code, because 0.4.0 stamps MEDS_DEATH at hospital discharge. 1,751
+    unit-stay rows have unknown hospital status and count as survivors. Care-limitation and end-of-life care-plan
+    codes precede many deaths.
+  findings: [eICU-L003, eICU-L004, eICU-L006, eICU-L010, eICU-S004]
+  verification: verified
+  supported_by: [EV-0401, EV-0208]
+- capability: post_discharge_death
+  status: not-possible
+  caveats: >-
+    eICU records no death after hospital discharge and has no linkage to a death registry. Follow-up ends at hospital
+    discharge for every subject. Any horizon that extends past discharge is censored; MEDS-DEV removed eICU from
+    28-, 90- and 365-day mortality but still lists 1- to 7-day horizons, where post-discharge deaths count as survival.
+  findings: [eICU-L005, eICU-S006]
+  verification: verified
+  supported_by: [EV-0215, EV-0218, EV-0405]
+- capability: readmission_linkage
+  status: not-possible
+  caveats: >-
+    The subject is one hospital stay, so a subject never has a second hospital admission. Stays of the same patient
+    are separate subjects (uniquepid is not emitted) and cannot be ordered in time even in the source. Only ICU
+    readmission within the same hospital stay can be defined (several ICU_ADMISSION events per subject), and it
+    is inflated by zero-gap step-down transitions.
+  findings: [eICU-T002, eICU-E001, eICU-S005, eICU-T006, eICU-L002]
+  verification: verified
+  supported_by: [EV-0245, EV-0406]
+- capability: longitudinal_history
+  status: not-possible
+  caveats: >-
+    No data before the index hospital stay: no outpatient history and no earlier admissions in the subject's record.
+    The only history is the PAST_HISTORY//<path> picklist entered during the stay (typically hours after admission)
+    and pre-ICU labs of the same hospitalisation. Look-back washout windows and 'new diagnosis' tasks cannot be
+    defined.
+  findings: [eICU-T002, eICU-T012, eICU-M010]
+  verification: verified
+  supported_by: [EV-0407, EV-0287]
+- capability: diagnosis_codes
+  status: supported-with-caveat
+  code_pattern: ^DIAGNOSIS//.*
+  caveats: >-
+    Codes are eICU's own hierarchical strings, DIAGNOSIS//<a|b|c>, not ICD codes. ICD-9-CM and ICD-10-CM codes are
+    attached as parent codes in metadata/codes.parquet (ICD9CM//, ICD10CM//) for 3,129 of 3,933 diagnosis codes;
+    about 16% of diagnosis rows have no ICD code. Events must be matched by path string, or by expanding ICD parents
+    to paths as MEDS-DEV does (enumerated lists per diagnosis group). These are clinician-entered ICU problems,
+    not billing codes, and a hospital without documentation has none. Admission diagnoses are a separate family,
+    ADMISSION_DIAGNOSIS//<APACHE path>.
+  findings: [eICU-C002, eICU-T011, eICU-S007, eICU-C001]
+  verification: verified
+  supported_by: [EV-0408, EV-0340, EV-0392]
+- capability: diagnosis_codes_timestamped
+  status: supported
+  code_pattern: ^DIAGNOSIS//.*
+  caveats: >-
+    Each diagnosis event is at diagnosisOffset, the minute the entry was made in the ICU system, so it reflects
+    when the diagnosis became known to the record (not onset, and not discharge coding). The same diagnosis is often
+    re-entered; resolution is not recorded. Diagnoses can be used as inputs up to the prediction time without the
+    discharge-coding leak of billing data, but a diagnosis-based label only sees what ICU staff documented.
+  findings: [eICU-T011, eICU-Q003]
+  verification: verified
+  supported_by: [EV-0284, EV-0285]
+- capability: procedure_codes
+  status: not-possible
+  code_pattern: ^TREATMENT//ENTERED//.*
+  caveats: >-
+    eICU has no ICD or CPT procedure codes. The closest is TREATMENT//ENTERED//<path>, a picklist of active treatments
+    re-documented over the stay at entry time; absence does not mean the treatment was not given. Ventilation episodes
+    (respiratoryCare) are not mapped.
+  findings: [eICU-M022, eICU-Q003, eICU-M007]
+  verification: verified
+  supported_by: [EV-0335, EV-0409]
+- capability: discharge_disposition
+  status: supported-with-caveat
+  code_pattern: ^HOSPITAL_DISCHARGE//[^/]*//.* | ^ICU_DISCHARGE//[^/]*//.*
+  caveats: >-
+    The disposition is the last component of the discharge codes: HOSPITAL_DISCHARGE//<status>//<location> and ICU_DISCHARGE//<status>//<location>
+    (locations such as Home, Skilled Nursing Facility, Death). The code reveals death directly ('Expired', 'Death');
+    there is no separate disposition event. Unknown values appear as UNK.
+  findings: [eICU-L003]
+  verification: verified
+  supported_by: [EV-0208, EV-0209]
+- capability: drg
+  status: not-possible
+  caveats: >-
+    eICU has no DRG or other billing data; no table in the documentation holds DRG codes and the ETL emits none.
+  findings: []
+  verification: inferred
+  supported_by: [EV-0374]
+- capability: subject_is_person
+  status: not-possible
+  caveats: >-
+    subject_id is the hospital stay (patienthealthsystemstayid). 139,367 patients become 166,355 subjects; 27.6%
+    of subjects belong to a patient with more than one stay, and the shipped random split separates them. The patient
+    id (uniquepid) is not in the output and is itself produced by record linkage.
+  findings: [eICU-E001, eICU-L002, eICU-I005]
+  verification: verified
+  supported_by: [EV-0206, EV-0205]
+- capability: absolute_time
+  status: not-possible
+  caveats: >-
+    Timestamps are constructed: hospital discharge is placed on 31 December of the discharge year (2014 or 2015)
+    at the recorded clock time, and everything else follows from minute offsets. Only differences within a subject
+    and the time of day are meaningful. The calendar date encodes time to discharge; birth pseudo-dates reach back
+    to the 1920s. No seasonality, no temporal split, no cross-subject ordering.
+  findings: [eICU-L001, eICU-T001]
+  verification: verified
+  supported_by: [EV-0204, EV-0202]
+- capability: time_of_day_resolution
+  status: supported-with-caveat
+  caveats: >-
+    All events have minute resolution; none is date-only or forced to midnight. The clock time comes from the real
+    discharge time of day. Caveats: a community analysis suggests clock times are UTC rather than local (unconfirmed);
+    null source times were stored as offset 0, so some medication stops and care-plan rows pile up at unit admission;
+    periodic vitals are 5-minute medians; static GENDER and RACE have no time.
+  findings: [eICU-T004, eICU-T010, eICU-T013, eICU-T001]
+  verification: verified
+  supported_by: [EV-0266, EV-0256, EV-0226]
+- capability: end_of_record
+  status: supported-with-caveat
+  code_pattern: ^HOSPITAL_DISCHARGE//.*
+  caveats: >-
+    A subject's record ends at hospital discharge (HOSPITAL_DISCHARGE//..., with MEDS_DEATH for deaths). Nothing
+    is observed afterwards, so every outcome is censored there. A few events are stamped later (planned medication
+    stop times: 14.9% of medication events on the demo; ORDER_CANCELLED at unit discharge or later), so 'last event'
+    is not a reliable end marker; use the discharge event.
+  findings: [eICU-L005, eICU-L015, eICU-E003]
+  verification: verified
+  supported_by: [EV-0251, EV-0208]
+- capability: creatinine
+  status: supported
+  code_pattern: LAB//RESULT//creatinine//mg/dL
+  caveats: >-
+    One code (serum/plasma). 'urinary creatinine' is a separate lab name and is not matched. MEDS-DEV: abnormally
+    high is above 1.3 mg/dL. Lab codes are LAB//RESULT//<labName>//<unit>, with the unit taken from labMeasureNameSystem
+    (blank becomes UNK); the ETL states each lab name has one system unit. The value-carrying RESULT event is at
+    the revised (last modification) offset, not the draw time; a value-less LAB//SPECIMEN_DRAWN//<labName>//<unit>
+    event marks the draw. Revised results add further RESULT events. Unit-free stem rows exist only in metadata.
+    MEDS-DEV pins ETL 0.4.0; the code strings named here are the same in 0.4.0 and 0.5.0.
+  findings: [eICU-L009, eICU-M014, eICU-S007, eICU-Q001]
+  verification: verified
+  supported_by: [EV-0392, EV-0410, EV-0411]
+- capability: potassium
+  status: supported-with-caveat
+  code_pattern: ^LAB//RESULT//potassium//.*
+  caveats: >-
+    Lab name 'potassium' exists, but MEDS-DEV defines no eICU potassium predicate (hyperkalemia tasks do not list
+    eICU), and the unit suffix of the code is not stated in public configuration; a regex on the lab name avoids
+    guessing it. Whether blood-gas potassium shares the name is not documented. Lab codes are LAB//RESULT//<labName>//<unit>,
+    with the unit taken from labMeasureNameSystem (blank becomes UNK); the ETL states each lab name has one system
+    unit. The value-carrying RESULT event is at the revised (last modification) offset, not the draw time; a value-less
+    LAB//SPECIMEN_DRAWN//<labName>//<unit> event marks the draw. Revised results add further RESULT events. Unit-free
+    stem rows exist only in metadata.
+  findings: [eICU-M014, eICU-L009, eICU-S007]
+  verification: inferred
+  supported_by: [EV-0411, EV-0410, EV-0392]
+- capability: sodium
+  status: supported
+  code_pattern: LAB//RESULT//sodium//mmol/L
+  caveats: >-
+    One code. 'urinary sodium' is a separate lab name. MEDS-DEV: hyponatremia is below 135 mmol/L. Lab codes are
+    LAB//RESULT//<labName>//<unit>, with the unit taken from labMeasureNameSystem (blank becomes UNK); the ETL states
+    each lab name has one system unit. The value-carrying RESULT event is at the revised (last modification) offset,
+    not the draw time; a value-less LAB//SPECIMEN_DRAWN//<labName>//<unit> event marks the draw. Revised results
+    add further RESULT events. Unit-free stem rows exist only in metadata. MEDS-DEV pins ETL 0.4.0; the code strings
+    named here are the same in 0.4.0 and 0.5.0.
+  findings: [eICU-L009, eICU-M014, eICU-S007]
+  verification: verified
+  supported_by: [EV-0392, EV-0410, EV-0411]
+- capability: glucose
+  status: supported-with-caveat
+  code_pattern: ^LAB//RESULT//glucose//.* | ^LAB//RESULT//bedside glucose//.*
+  caveats: >-
+    Two lab names: 'glucose' (laboratory, serum or plasma) and 'bedside glucose' (point-of-care, whole blood); 'glucose
+    - CSF' is a different specimen. MEDS-DEV defines no eICU glucose predicate (hypoglycemia tasks do not list eICU)
+    and the unit suffix is not stated in public configuration. Glucose may also be nurse-charted under NURSE_CHARTING
+    codes. Lab codes are LAB//RESULT//<labName>//<unit>, with the unit taken from labMeasureNameSystem (blank becomes
+    UNK); the ETL states each lab name has one system unit. The value-carrying RESULT event is at the revised (last
+    modification) offset, not the draw time; a value-less LAB//SPECIMEN_DRAWN//<labName>//<unit> event marks the
+    draw. Revised results add further RESULT events. Unit-free stem rows exist only in metadata.
+  findings: [eICU-M014, eICU-L009, eICU-C010]
+  verification: inferred
+  supported_by: [EV-0411, EV-0410, EV-0392]
+- capability: hemoglobin
+  status: supported
+  code_pattern: LAB//RESULT//Hgb//g/dL
+  caveats: >-
+    One code, lab name 'Hgb'. MEDS-DEV: anemia is below 13 g/dL. Lab codes are LAB//RESULT//<labName>//<unit>, with
+    the unit taken from labMeasureNameSystem (blank becomes UNK); the ETL states each lab name has one system unit.
+    The value-carrying RESULT event is at the revised (last modification) offset, not the draw time; a value-less
+    LAB//SPECIMEN_DRAWN//<labName>//<unit> event marks the draw. Revised results add further RESULT events. Unit-free
+    stem rows exist only in metadata. MEDS-DEV pins ETL 0.4.0; the code strings named here are the same in 0.4.0
+    and 0.5.0.
+  findings: [eICU-L009, eICU-M014, eICU-S007]
+  verification: verified
+  supported_by: [EV-0392, EV-0410, EV-0411]
+- capability: platelets
+  status: supported
+  code_pattern: LAB//RESULT//platelets x 1000//K/mcL
+  caveats: >-
+    One code, lab name 'platelets x 1000'. MEDS-DEV: thrombocytopenia is below 150 K/mcL. Lab codes are LAB//RESULT//<labName>//<unit>,
+    with the unit taken from labMeasureNameSystem (blank becomes UNK); the ETL states each lab name has one system
+    unit. The value-carrying RESULT event is at the revised (last modification) offset, not the draw time; a value-less
+    LAB//SPECIMEN_DRAWN//<labName>//<unit> event marks the draw. Revised results add further RESULT events. Unit-free
+    stem rows exist only in metadata. MEDS-DEV pins ETL 0.4.0; the code strings named here are the same in 0.4.0
+    and 0.5.0.
+  findings: [eICU-L009, eICU-M014, eICU-S007]
+  verification: verified
+  supported_by: [EV-0392, EV-0410, EV-0411]
+- capability: wbc
+  status: supported
+  code_pattern: LAB//RESULT//WBC x 1000//K/mcL
+  caveats: >-
+    One code, lab name 'WBC x 1000' (blood). Body-fluid, CSF and urine white cell counts have their own lab names
+    ("WBC's in ...") and are not matched. MEDS-DEV: leukocytosis is above 11 K/mcL. Lab codes are LAB//RESULT//<labName>//<unit>,
+    with the unit taken from labMeasureNameSystem (blank becomes UNK); the ETL states each lab name has one system
+    unit. The value-carrying RESULT event is at the revised (last modification) offset, not the draw time; a value-less
+    LAB//SPECIMEN_DRAWN//<labName>//<unit> event marks the draw. Revised results add further RESULT events. Unit-free
+    stem rows exist only in metadata. MEDS-DEV pins ETL 0.4.0; the code strings named here are the same in 0.4.0
+    and 0.5.0.
+  findings: [eICU-L009, eICU-M014, eICU-S007]
+  verification: verified
+  supported_by: [EV-0392, EV-0410, EV-0411]
+- capability: bicarbonate
+  status: supported-with-caveat
+  code_pattern: LAB//RESULT//bicarbonate//mmol/L | LAB//RESULT//HCO3//mmol/L
+  caveats: >-
+    Two lab names that MEDS-DEV combines with or(): 'bicarbonate' (chemistry) and 'HCO3' (blood gas), so the specimen
+    is mixed. 'Total CO2' (blood gas, calculated) is a third, related name whose unit is blank in the source (code
+    ends in //UNK) and is not included. MEDS-DEV: low is below 22 mmol/L; only metabolic_acidosis/first_24h lists
+    eICU. Lab codes are LAB//RESULT//<labName>//<unit>, with the unit taken from labMeasureNameSystem (blank becomes
+    UNK); the ETL states each lab name has one system unit. The value-carrying RESULT event is at the revised (last
+    modification) offset, not the draw time; a value-less LAB//SPECIMEN_DRAWN//<labName>//<unit> event marks the
+    draw. Revised results add further RESULT events. Unit-free stem rows exist only in metadata. MEDS-DEV pins ETL
+    0.4.0; the code strings named here are the same in 0.4.0 and 0.5.0.
+  findings: [eICU-M014, eICU-L009, eICU-S007]
+  verification: verified
+  supported_by: [EV-0392, EV-0410, EV-0411, EV-0309]
+- capability: map
+  status: supported-with-caveat
+  code_pattern: VITALS//APERIODIC//BP//NONINVASIVE_MEAN | VITALS//PERIODIC//BP//SYSTEMIC_MEAN
+  caveats: >-
+    MEDS-DEV ORs the non-invasive monitor mean (vitalAperiodic) and the invasive systemic mean (vitalPeriodic, 5-minute
+    medians, unvalidated, present for about a quarter of patients). Nurse-charted MAP (NURSE_CHARTING codes) is
+    not included. Neither code has a documented unit in the source (mmHg assumed); invasive values can contain artefacts,
+    and since ACES counts events one artefact below 65 makes a positive label. Vital events have no icustay_id.
+  findings: [eICU-M011, eICU-M016, eICU-T013, eICU-C010, eICU-M021]
+  verification: verified
+  supported_by: [EV-0362, EV-0412]
+- capability: spo2
+  status: supported-with-caveat
+  code_pattern: VITALS//PERIODIC//SAO2
+  caveats: >-
+    Pulse oximetry is VITALS//PERIODIC//SAO2 (the column is named saO2 but holds SpO2; 5-minute medians, unvalidated,
+    about 94% of patients). MEDS-DEV defines no eICU spo2 predicate, and the only hypoxemia task is postoperative
+    and does not list eICU. Arterial saturation from blood gases is the lab name 'O2 Sat (%)', a different measurement;
+    nurse-charted O2 saturation is under NURSE_CHARTING codes.
+  findings: [eICU-C009, eICU-T013, eICU-C010, eICU-M011]
+  verification: inferred
+  supported_by: [EV-0358, EV-0289, EV-0411]
+- capability: label_leak_families
+  status: supported-with-caveat
+  code_pattern: >-
+    ^HOSPITAL_DISCHARGE//.* | ^ICU_DISCHARGE//.* | MEDS_DEATH | CAREPLAN_EOL | ^CAREPLAN_GENERAL//Care Limitation//.*
+    | ^MEDICATION//ORDER_CANCELLED//.*
+  caveats: >-
+    Families to exclude from inputs or to keep after the prediction time: (1) discharge events, whose codes state
+    status and destination; do not place the prediction time at or after them without dropping them. (2) Care-plan
+    codes: CAREPLAN_EOL (also stamped earlier than it was saved) and CAREPLAN_GENERAL//Care Limitation//... are
+    near-labels for mortality. (3) Calendar date: 31 December minus the date is the remaining length of stay; use
+    no absolute-time features. (4) MEDICATION//START can precede its order entry; MEDICATION//ORDER_CANCELLED is
+    placed at unit discharge. (5) Site identity through HOSPITAL_ADMISSION code components and hospital_id. (6)
+    For measurement-defined labels (AKI, RRT, ventilation, GCS) the ETL lists the codes that are the label. Diagnoses
+    are entry-time problem-list items, not discharge billing codes, so they are not a late-code leak. There are
+    no DRG or billing summary rows. The APACHE tables (actual outcomes) are not in the MEDS output.
+  findings: [eICU-L001, eICU-L003, eICU-L007, eICU-L008, eICU-L010, eICU-L011, eICU-L013, eICU-E003]
+  verification: verified
+  supported_by: [EV-0413, EV-0414, EV-0166]
+- capability: cohort_size_caveats
+  status: supported-with-caveat
+  caveats: >-
+    All eICU task pairs checked in MEDS-DEV pass the listing rule (at least 10 positives and 10 negatives per split).
+    Known anomalies: icu_transfer/in_hospital/first_24h keeps 26,730 stays with prevalence 0.964 and AUROC 0.996,
+    the negatives being mostly an offset artefact (removal pending); readmission/icu/30d with 0.4.0 builds keeps
+    ICU deaths as guaranteed negatives (up to about 5.7% of 192,795 ICU discharges); in-ICU mortality on 0.4.0 builds
+    loses positives (35 instead of 56 on the demo). Subject counts are hospital stays, so prevalences are per stay.
+    A baseline model crashes on two in-ICU mortality gap tasks on the demo.
+  findings: [eICU-S002, eICU-S003, eICU-S004, eICU-S005, eICU-E001]
+  verification: verified
+  supported_by: [EV-0387, EV-0267, EV-0307, EV-0211, EV-0415]

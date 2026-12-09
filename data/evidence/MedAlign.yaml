@@ -1,0 +1,68 @@
+# Evidence records (sources that were opened). Schema: schema/evidence.schema.json. IDs are stable and global.
+dataset: MedAlign
+evidence:
+- id: EV-0906
+  type: docs
+  url: >-
+    https://github.com/som-shahlab/medalign/blob/4a88e4744ea31b1fdea8b191fdc9e4dc05cf624e/README.md
+  title: som-shahlab/medalign README.md
+  source: som-shahlab/medalign
+  source_date: '2025-05-16'
+  accessed: '2026-12-09'
+  summary: >-
+    Benchmark-only statement. 275 EHRs. Counts. Notes and note types. Headline counts. Access and API restriction.
+- id: EV-0907
+  type: landing-page
+  url: https://redivis.com/datasets/48nr-frxd97exb
+  title: MedAlign on Redivis (overview, usage, table list; read through the public Redivis API)
+  source: redivis.com
+  source_date: '2026-11-24'
+  accessed: '2026-12-09'
+  summary: >-
+    'only includes test set examples'. Source: STARR-OMOP; per-patient date jitter. De-identification summary. De-identification
+    summary (HIPS, Carrell 2013). Table row counts. Tables and file-index tables. Links in the dataset record. File
+    name. Licence and requirements. MEDS file table. De-identification summary lists only the 90+ rule. Row counts.
+    person rows. De-identification. Timestamps are absolute (jittered) datetimes.
+- id: EV-0908
+  type: paper
+  url: https://arxiv.org/abs/2308.14089v2
+  title: >-
+    Fleming et al., MedAlign: A Clinician-Generated Dataset for Instruction Following with Electronic Medical Records
+    (arXiv 2308.14089v2)
+  source: arxiv.org
+  source_date: '2023-12-24'
+  accessed: '2026-12-09'
+  summary: >-
+    Instruction-EHR matching procedure and the share of unmatched instructions. Time anchor definition. Source data.
+    De-identification. Counts. Appendix F statistics. XML format. Appendix F. Example instruction. Time anchor.
+    Matching procedure.
+- id: EV-0909
+  type: docs
+  url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/notes.md
+  title: 'OMOP_MEDS docs: notes (v0.7.0)'
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: 'Notes: text not emitted. Notes.'
+- {id: EV-0910, type: landing-page, url: 'https://redivis.com/api/v1/datasets/shahlab.medalign:48nr/versions', title: 'Redivis
+    API: MedAlign version list', source: redivis.com, source_date: null, accessed: '2026-12-09', summary: Version
+    list.}
+- id: EV-0911
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets
+  title: MEDS-DEV datasets folder (no MedAlign entry)
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: Dataset folder list. No MedAlign entry.
+- id: EV-0912
+  type: docs
+  url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/redivis.md
+  title: 'OMOP_MEDS docs: Redivis datasets (v0.7.0)'
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: Redivis conversion notes. Source-specific notes. Redivis datasets.

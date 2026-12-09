@@ -1,0 +1,288 @@
+# Task support: status of each capability an ACES task may need. Schema: schema/task_support.schema.json.
+dataset: ALOTT
+etl_release: 0.2.0
+capabilities:
+- capability: hospital_admission
+  status: supported
+  code_pattern: ^HOSPITAL_ADMISSION//.*
+  caveats: >-
+    HOSPITAL_ADMISSION//{Admission_Type}//{Admit_Source} at the admission time (date and time of day, shifted),
+    with the reason for visit as text_value and hadm_id = aCSN. Only admissions of patients in the telemetry cohort
+    of two specialty hospitals.
+  findings: [ALOTT-I003, ALOTT-L003]
+  verification: verified
+  supported_by: [EV-1266, EV-1293]
+- capability: hospital_discharge
+  status: supported-with-caveat
+  code_pattern: ^HOSPITAL_DISCHARGE//.*
+  caveats: >-
+    HOSPITAL_DISCHARGE//{Discharge_Destination} at the discharge time. All diagnoses of the stay share this timestamp,
+    and lab/order results of the discharge day are stamped at 23:59:59, i.e. after the discharge event. Deaths are
+    not distinguishable from discharges.
+  findings: [ALOTT-L002, ALOTT-T003, ALOTT-L001]
+  verification: verified
+  supported_by: [EV-1266, EV-1293]
+- capability: icu_admission
+  status: supported-with-caveat
+  code_pattern: ICU_ADMISSION
+  caveats: >-
+    Bare ICU_ADMISSION at the ICU stay start, no unit type. 47.5% of hospital stays have one. A MEDS-DEV audit found
+    many ICU stamps in the 24 h before the hospital admission and suspects date-only ICU times, so 'transfer to
+    ICU after admission' is unreliable.
+  findings: [ALOTT-T006, ALOTT-S004]
+  verification: verified
+  supported_by: [EV-1257, EV-1263, EV-0307]
+- capability: icu_discharge
+  status: supported-with-caveat
+  code_pattern: ICU_DISCHARGE
+  caveats: >-
+    Bare ICU_DISCHARGE at the ICU stay end; same timing doubts as ICU_ADMISSION. No death information, so ICU deaths
+    look like ICU discharges.
+  findings: [ALOTT-T006, ALOTT-L001]
+  verification: verified
+  supported_by: [EV-1257, EV-1263]
+- capability: ed_visit
+  status: not-possible
+  caveats: >-
+    No emergency-department table or event. The admit source inside the HOSPITAL_ADMISSION code may indicate an
+    ED origin, but there are no ED arrival or departure times.
+  findings: [ALOTT-L003]
+  verification: inferred
+  supported_by: [EV-1242, EV-1294]
+- capability: death
+  status: not-possible
+  caveats: >-
+    No death date or flag in the release; no MEDS_DEATH (0 subjects with a death in a full build).
+  findings: [ALOTT-L001]
+  verification: verified
+  supported_by: [EV-1246, EV-1295]
+- capability: birth
+  status: not-possible
+  caveats: No birth date and no age; no MEDS_BIRTH and no age event. Age filters exclude no one.
+  findings: [ALOTT-T002]
+  verification: verified
+  supported_by: [EV-1242, EV-1246]
+- capability: surgery
+  status: not-possible
+  caveats: >-
+    No procedure or operating-room table. Orders (ORDER//ORDERED//{type}//{PROC_ID}, day resolution, local Epic
+    ids) are the only possible signal and no public source says whether surgical cases are among them.
+  findings: [ALOTT-M006]
+  verification: inferred
+  supported_by: [EV-1242, EV-1274]
+- capability: in_hospital_death
+  status: not-possible
+  caveats: >-
+    Not recorded: no death event and, per MEDS-DEV, no discharge destination that marks a death.
+  findings: [ALOTT-L001]
+  verification: verified
+  supported_by: [EV-1296]
+- capability: post_discharge_death
+  status: not-possible
+  caveats: Not recorded; no linkage to a death registry.
+  findings: [ALOTT-L001]
+  verification: verified
+  supported_by: [EV-1297]
+- capability: readmission_linkage
+  status: supported-with-caveat
+  code_pattern: ^HOSPITAL_ADMISSION//.* after ^HOSPITAL_DISCHARGE//.*
+  caveats: >-
+    A patient's admissions share one subject_id (aMRN) and one date shift, so readmissions can be found, but only
+    admissions that were in the telemetry cohort of the two hospitals (2018-2020) are present, records are short
+    (median span 105 days) and death is an unobserved competing event.
+  findings: [ALOTT-T010, ALOTT-I003, ALOTT-S003]
+  verification: verified
+  supported_by: [EV-1242, EV-1246, EV-0038]
+- capability: longitudinal_history
+  status: supported-with-caveat
+  caveats: >-
+    Inpatient data only, for a collection window of about two years; no outpatient history, no problem list. Prior
+    admissions' discharge diagnoses are the only history. Median record span 105 days; ALOTT was unlisted from 97
+    mostly long-horizon tasks.
+  findings: [ALOTT-T010, ALOTT-S002]
+  verification: verified
+  supported_by: [EV-1246, EV-0387]
+- capability: diagnosis_codes
+  status: supported
+  code_pattern: ^DIAGNOSIS//ICD//10CM//.*
+  caveats: >-
+    ICD-10-CM only, primary and secondary per admission (diagnosis_rank column), dotted codes; 26 events carry IMO
+    placeholder values.
+  findings: [ALOTT-C001]
+  verification: verified
+  supported_by: [EV-1265, EV-1298, EV-1276]
+- capability: diagnosis_codes_timestamped
+  status: supported-with-caveat
+  code_pattern: ^DIAGNOSIS//ICD//10CM//.*
+  caveats: >-
+    Diagnoses have no time of their own; every one is stamped at the stay's discharge time (tie with HOSPITAL_DISCHARGE).
+    Usable as history for later admissions and at-discharge prediction, never as in-stay inputs or as onset times.
+  findings: [ALOTT-L002, ALOTT-S006]
+  verification: verified
+  supported_by: [EV-1299, EV-0167]
+- capability: procedure_codes
+  status: not-possible
+  caveats: No coded procedures (no CPT, ICD-10-PCS). Orders by local Epic PROC_ID only.
+  findings: [ALOTT-M006, ALOTT-C002]
+  verification: inferred
+  supported_by: [EV-1242, EV-1300]
+- capability: discharge_disposition
+  status: supported-with-caveat
+  code_pattern: ^HOSPITAL_DISCHARGE//.*
+  caveats: >-
+    The destination is the suffix of the HOSPITAL_DISCHARGE code, in the release's own category strings (not documented
+    publicly). No value marks death.
+  findings: [ALOTT-L003, ALOTT-L001]
+  verification: verified
+  supported_by: [EV-1266, EV-1296]
+- capability: drg
+  status: not-possible
+  caveats: No DRG or billing data in the release.
+  findings: [ALOTT-M006]
+  verification: inferred
+  supported_by: [EV-1242]
+- capability: subject_is_person
+  status: supported
+  caveats: >-
+    subject_id is aMRN, a masked medical record number assigned per patient; admissions are aCSN in hadm_id. No
+    evidence of duplicated persons was found, and none was looked for in the data.
+  findings: [ALOTT-T008]
+  verification: verified
+  supported_by: [EV-1242, EV-1259]
+- capability: absolute_time
+  status: supported-with-caveat
+  caveats: >-
+    Timestamps are calendar datetimes shifted per patient by a random -180..180 days. Year is approximately right,
+    season and weekday are not; cross-patient ordering is unreliable.
+  findings: [ALOTT-T001]
+  verification: verified
+  supported_by: [EV-1242]
+- capability: time_of_day_resolution
+  status: supported-with-caveat
+  caveats: >-
+    Time of day is real for admissions, discharges, flowsheets, bed moves and medication administrations. Labs,
+    orders and medication order start/end are date-only and placed at 23:59:59; ICU times are suspected to be date-only.
+    Static demographics and allergies have no time.
+  findings: [ALOTT-T003, ALOTT-T004, ALOTT-T006, ALOTT-T009]
+  verification: verified
+  supported_by: [EV-1247, EV-0307]
+- capability: end_of_record
+  status: unknown
+  caveats: >-
+    No censoring date and no death. A subject's record ends at their last charted event; with per-patient shifts
+    the collection end (November 2020) cannot be located on a patient's timeline, so follow-up after a discharge
+    is unknown.
+  findings: [ALOTT-T010, ALOTT-L001, ALOTT-T001]
+  verification: inferred
+  supported_by: [EV-1242, EV-1246]
+- capability: creatinine
+  status: supported-with-caveat
+  code_pattern: LAB//RESULT//<PROC_ID>//BKR CREATININE | LAB//RESULT//<PROC_ID>//CREATININE SERUM
+  caveats: >-
+    15 codes in 8 panels (BKR CREATININE, CREATININE SERUM); mg/dL assumed; point-of-care creatinine excluded. Result
+    DATE only (stamped 23:59:59); no unit in data or code (medians match US units per MEDS-DEV); the analyte is
+    spread over panel ids and two component spellings; codes seen in fewer than 20 subjects are not in the predicates.
+  findings: [ALOTT-C003, ALOTT-T003, ALOTT-M003]
+  verification: verified
+  supported_by: [EV-1301, EV-1264]
+- capability: potassium
+  status: unknown
+  caveats: >-
+    No MEDS-DEV predicate and no public list of component names; presumably LAB//RESULT//<PROC_ID>//<component>
+    in the chemistry panels, to be read from a build's codes.parquet.
+  findings: [ALOTT-C003]
+  verification: unverified
+  supported_by: [EV-1302]
+- capability: sodium
+  status: supported-with-caveat
+  code_pattern: LAB//RESULT//<PROC_ID>//BKR SODIUM | LAB//RESULT//<PROC_ID>//SODIUM
+  caveats: >-
+    14 codes in 7 panels (BKR SODIUM, SODIUM), serum only; mmol/L assumed. Result DATE only (stamped 23:59:59);
+    no unit in data or code (medians match US units per MEDS-DEV); the analyte is spread over panel ids and two
+    component spellings; codes seen in fewer than 20 subjects are not in the predicates.
+  findings: [ALOTT-C003, ALOTT-T003, ALOTT-M003]
+  verification: verified
+  supported_by: [EV-1303, EV-1264]
+- capability: glucose
+  status: unknown
+  caveats: No MEDS-DEV predicate and no public list of component names.
+  findings: [ALOTT-C003]
+  verification: unverified
+  supported_by: [EV-1302]
+- capability: hemoglobin
+  status: supported-with-caveat
+  code_pattern: LAB//RESULT//<PROC_ID>//HEMOGLOBIN | LAB//RESULT//<PROC_ID>//HEMOGLOBIN (HGB)
+  caveats: >-
+    8 codes in 5 panels (HEMOGLOBIN, HEMOGLOBIN (HGB)); g/dL assumed; population haemoglobin is low (median about
+    9 g/dL). Result DATE only (stamped 23:59:59); no unit in data or code (medians match US units per MEDS-DEV);
+    the analyte is spread over panel ids and two component spellings; codes seen in fewer than 20 subjects are not
+    in the predicates.
+  findings: [ALOTT-C003, ALOTT-S005, ALOTT-M003]
+  verification: verified
+  supported_by: [EV-1304, EV-1264]
+- capability: platelets
+  status: supported-with-caveat
+  code_pattern: LAB//RESULT//<PROC_ID>//BKR PLATELET COUNT | LAB//RESULT//<PROC_ID>//PLATELET COUNT
+  caveats: >-
+    8 codes in 6 panels (BKR PLATELET COUNT, PLATELET COUNT); K/uL assumed. Result DATE only (stamped 23:59:59);
+    no unit in data or code (medians match US units per MEDS-DEV); the analyte is spread over panel ids and two
+    component spellings; codes seen in fewer than 20 subjects are not in the predicates.
+  findings: [ALOTT-C003, ALOTT-M003]
+  verification: verified
+  supported_by: [EV-1305]
+- capability: wbc
+  status: supported-with-caveat
+  code_pattern: LAB//RESULT//<PROC_ID>//BKR WBC COUNT | LAB//RESULT//<PROC_ID>//WBC (WHITE BLOOD COUNT)
+  caveats: >-
+    4 codes in 3 panels (BKR WBC COUNT, WBC (WHITE BLOOD COUNT)); K/uL assumed. Result DATE only (stamped 23:59:59);
+    no unit in data or code (medians match US units per MEDS-DEV); the analyte is spread over panel ids and two
+    component spellings; codes seen in fewer than 20 subjects are not in the predicates.
+  findings: [ALOTT-C003, ALOTT-M003]
+  verification: verified
+  supported_by: [EV-1306]
+- capability: bicarbonate
+  status: supported-with-caveat
+  code_pattern: >-
+    LAB//RESULT//<PROC_ID>//CARBON DIOXIDE | ...//CARBON DIOXIDE (CO2) | ...//HCO3 | ...//BKR HCO3 ARTERIAL
+  caveats: >-
+    17 codes: chemistry total CO2 under two spellings (CARBON DIOXIDE, CARBON DIOXIDE (CO2)) plus blood-gas HCO3;
+    total CO2 is a proxy for bicarbonate. Result DATE only (stamped 23:59:59); no unit in data or code (medians
+    match US units per MEDS-DEV); the analyte is spread over panel ids and two component spellings; codes seen in
+    fewer than 20 subjects are not in the predicates.
+  findings: [ALOTT-C003, ALOTT-M003]
+  verification: verified
+  supported_by: [EV-1307, EV-1264]
+- capability: map
+  status: not-possible
+  caveats: >-
+    The EMR flowsheet has no blood pressure; pressures exist only in the telemetry, which the ETL does not extract.
+  findings: [ALOTT-M002, ALOTT-M001]
+  verification: verified
+  supported_by: [EV-1308, EV-1264]
+- capability: spo2
+  status: not-possible
+  caveats: >-
+    No charted SpO2 among the 13 numeric flowsheet items; blood oxygen exists only as unextracted telemetry.
+  findings: [ALOTT-M002, ALOTT-M001]
+  verification: inferred
+  supported_by: [EV-1268, EV-1242]
+- capability: label_leak_families
+  status: supported-with-caveat
+  code_pattern: ^DIAGNOSIS//ICD//10CM//.* ; ^HOSPITAL_DISCHARGE//.* ; ^LAB//RESULT//.* ; ^ALLERGY//.*
+  caveats: >-
+    Exclude or handle: ^DIAGNOSIS//ICD//10CM// (stamped at discharge, tied with the discharge event); ^HOSPITAL_DISCHARGE//
+    (destination in the code); same-day LAB//RESULT and ORDER//RESULT events (23:59:59, so 'future' within the day
+    is hidden but discharge-day results follow the discharge); static ALLERGY and demographic rows (may come from
+    later visits); FLOWSHEET risk scores when predicting deterioration.
+  findings: [ALOTT-L002, ALOTT-L003, ALOTT-T003, ALOTT-T009, ALOTT-L004]
+  verification: verified
+  supported_by: [EV-1299, EV-0167, EV-1247]
+- capability: cohort_size_caveats
+  status: supported-with-caveat
+  caveats: >-
+    18,472 subjects (train 14,778 / tuning 1,847 / held-out 1,847); over 15,000 admissions per the landing page.
+    Oncology and cardiology inpatients on monitored beds, 47.5% of stays with an ICU admission, no age, no deaths.
+    28 MEDS-DEV tasks listed, 97 unlisted for small label counts; first_24h lab cohorts 7,457 to 18,208 samples.
+  findings: [ALOTT-I003, ALOTT-S002, ALOTT-S005, ALOTT-E004]
+  verification: verified
+  supported_by: [EV-1246, EV-0387, EV-1264]

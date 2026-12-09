@@ -1,0 +1,540 @@
+# Dataset profile. Schema: schema/dataset.schema.json. See AGENTS.md.
+id: MC-MED
+name: Multimodal Clinical Monitoring in the Emergency Department (MC-MED), version 1.0.1
+summary: >-
+  MC-MED is a single-centre emergency-department dataset: 118,385 adult visits by 70,545 patients to monitored beds
+  of the Stanford Health Care ED between September 2020 and September 2022, with triage, orders, ED labs, radiology
+  impressions, minute-level monitor vitals, per-patient past medical history and home-medication lists, and waveforms
+  (not in the MEDS build). Data end at ED departure: admitted patients contribute only an admission order time,
+  a whole-day hospital length of stay and a discharge disposition, so the ETL reconstructs the discharge (and death)
+  time to about one day and there are no inpatient or ICU measurements. Deaths are in-hospital only (discharge disposition
+  'Expired'); there is no post-discharge follow-up. Dates are shifted per patient into 2150-2350 and age is perturbed
+  by up to 2 years independently at every visit. ED diagnoses are stamped at ED departure, and past-medical-history
+  and home-medication entries dated around a visit appear to depend on the patient returning later, both of which
+  leak into hospital-stay tasks. MEDS-DEV pins ETL 0.3.0 (events identical to 0.4.0); an unreleased 0.5.0 replaces
+  the per-visit AGE event with an estimated MEDS_BIRTH.
+identity:
+  host: PhysioNet
+  landing_page: https://physionet.org/content/mc-med/1.0.1/
+  access: >-
+    PhysioNet credentialed (credentialed account, CITI Data or Specimens Only Research training, PhysioNet Credentialed
+    Health Data Use Agreement 1.5.0); also offered on Nightingale Open Science per the paper
+  licence: PhysioNet Credentialed Health Data License 1.5.0
+  latest_version: 1.0.1
+  latest_version_date: '2025-09-25'
+  version_verified_from: https://physionet.org/content/mc-med/1.0.1/
+  doi: 10.13026/wvyw-g663
+  doi_latest: 10.13026/xgx1-7x47
+  population: Adult (18+) emergency department visits to monitored beds.
+  sites: >-
+    One site: Stanford Health Care adult emergency department (Epic EHR via the STARR warehouse; Philips IntelliVue
+    monitors).
+  years: September 2020 to September 2022 (dates shifted into 2150-2350)
+  sizes: >-
+    118,385 ED visits by 70,545 patients; ED disposition: 59.34% discharge, 24.90% inpatient, 13.42% observation,
+    2.34% ICU (2,766 visits). A full MEDS build (main) has 60,525,241 measurements, 56,444 codes and 810 subjects
+    with a death.
+  sizes_source: https://physionet.org/content/mc-med/1.0.1/
+version_history:
+- version: 1.0.1
+  date: '2025-09-25'
+  changes: >-
+    A small number of de-identified MRNs were re-generated to prevent overlap with extant original MRNs; no other
+    change stated.
+  source: https://physionet.org/content/mc-med/1.0.1/#release-notes
+- version: 1.0.0
+  date: '2025-03-03'
+  changes: >-
+    First PhysioNet version; its release notes call it a provisional submission for peer reviewers.
+  source: https://physionet.org/content/mc-med/1.0.0/
+structure_time: >-
+  Seven CSV tables: visits (one row per ED visit, keyed by MRN and CSN), orders, labs, rads and numerics (keyed
+  by CSN), and the per-patient lists pmh and meds (keyed by MRN). Every datetime of a patient is shifted by one
+  random offset in seconds to dates between 2150 and 2350, keeping the quarter of the first visit; intervals within
+  a patient are preserved. Age is a whole number of years perturbed by a value from {-2..2} drawn per visit and
+  clipped to 18-90; there is no birth date. Visit events have real clock times (arrival, rooming, disposition decision,
+  admission order, ED departure, order, first administration, result times); monitor vitals are one-minute means.
+  pmh.Noted_date and meds Entry/Start/End dates are date-only, with 2150-01-01 as the placeholder for a missing
+  Noted_date. There is no triage time, no hospital discharge time (only whole-day Hosp_LOS), no ICU times and no
+  death time.
+coding_systems: >-
+  ED primary diagnoses are given in parallel as ICD-10-CM and ICD-9-CM (up to four codes each, dotted) with a free-text
+  name; past medical history is ICD-10 (mostly) or ICD-9 without dots plus CCS categories. Labs are identified by
+  local Epic component names with unit strings (no LOINC); orders by local procedure identifiers; home medications
+  by a local Med_ID with NDC where available (NDC not used by the ETL). Chief complaints, radiology study names
+  and impressions are free text. Triage temperature is in Celsius and monitor/chart temperature in Fahrenheit. The
+  ETL writes UCUM units into codes.parquet and adds ICD titles and parents via suMEDS.
+etl:
+  repo: https://github.com/rvandewater/MC_MED_MEDS
+  version_read: 0.4.0
+  commit_read: 5434ebd9864931dab3bbead8139f056ec173f865
+  release_date: '2026-11-27'
+  builds_on: MEDS-Extract >= 0.9 (MESSY config, meds-extract-run) with suMEDS post-stages
+  also_read: >-
+    main at d1ebee115ead990bda33c4aad6d4e5e3bb243c95 (2026-12-04, pyproject version 0.5.0, unreleased); 0.3.0 event
+    config
+  tables_mapped: [visits, orders, labs, rads, numerics, pmh, meds]
+  tables_not_mapped: [waveforms (WFDB records), waveform_summary, split_random_*, split_chrono_*]
+  notes: >-
+    Config-only MESSY pipeline (one event_configs.yaml). subject_id = MRN; the visit's CSN is in hadm_id on visit-scoped
+    events. Static: GENDER, RACE, ETHNICITY. At arrival: ED_ARRIVAL//{means}, PAYOR, AGE (0.3.0/0.4.0), TRIAGE//...
+    (no triage time). Then ED_ROOMED, ED_DISPOSITION//{ED_dispo}, HOSPITAL_ADMISSION//{service} (admission order),
+    ED_DEPARTURE (value ED LOS), ED_DIAGNOSIS//ICD//... at departure, HOSPITAL_DISCHARGE//{DC_dispo} (value Hosp_LOS)
+    and MEDS_DEATH at Arrival + whole-day Hosp_LOS clamped to departure. ORDER//{type}//{id} at order time, MEDICATION_ADMINISTRATION//{id}
+    at first administration, LAB//{component}//{unit} and RADIOLOGY//{study} at result time, VITAL//{measure}//{Chart|Monitor},
+    PMH//ICD//... at Noted_date and HOME_MEDICATION//START|END//{Med_ID} at Entry/End date (both 00:00). MEDS-Extract
+    draws its own random subject split. Main (0.5.0, unreleased) replaces AGE with an estimated MEDS_BIRTH and moves
+    undated PMH entries to the first ED arrival.
+  other_routes: []
+meds_dev:
+  entry: MC-MED
+  commit_read: ec074667122d11295a34cf8743fd713b45f00a81
+  etl_version_pinned: MC-MED-MEDS==0.3.0 (requirements.txt)
+  tasks_listed: [length_of_stay/hospital/discharge_within_7d_after_48h, length_of_stay/hospital/shorter_than_48h_after_24h,
+    length_of_stay/hospital/shorter_than_7d_after_24h, mortality/fixed_horizon/7d_after_first_24h_of_icu, mortality/in_hospital/first_12h_of_icu,
+    mortality/in_hospital/first_24h, mortality/in_hospital/first_24h_of_icu, mortality/in_hospital/first_48h, mortality/in_hospital/first_48h_of_icu,
+    mortality/in_hospital/first_72h_of_icu, new_diagnosis/after_admission/pulmonary_embolism_90d, new_diagnosis/after_discharge/acute_myocardial_infarction_1y,
+    new_diagnosis/after_discharge/acute_myocardial_infarction_1y_with_2y_history, new_diagnosis/after_discharge_30d_blackout/all_cause_mortality_365d,
+    new_diagnosis/after_discharge_30d_blackout/atrial_fibrillation_1825d, new_diagnosis/after_discharge_30d_blackout/heart_failure_1095d,
+    new_diagnosis/after_discharge_30d_blackout/pneumonia_365d, new_diagnosis/after_discharge_30d_blackout/stroke_365d,
+    new_diagnosis/after_discharge_30d_blackout/venous_thromboembolism_365d, new_diagnosis/sliding_monthly/end_stage_renal_disease,
+    readmission/hospital/30d, readmission/hospital/30d_after_heart_failure_stay, readmission/hospital_or_death/30d]
+  tasks_notes: >-
+    Task support is recorded in each task YAML's metadata.supported_datasets; 23 tasks list MC-MED at ec07466 although
+    the dataset README still says none. 139 task files carry an 'Unlisted (fewer than 10 positives or negatives
+    in a split, ACES 0.8.2)' comment naming MC-MED (PR #419 unlisted 144), and audit comments remove it from post-discharge
+    and 28/90/365-day mortality. predicates.yaml defines hospital_admission, hospital_discharge, icu_admission (=
+    ED_DISPOSITION//ICU), creatinine, sodium, bicarbonate, hemoglobin, wbc, platelets, map and diagnosis groups
+    with PMH-based history variants; icu_discharge is deliberately undefined; no potassium, glucose or SpO2 predicate.
+citations:
+- key: kansal2025mcmed_physionet
+  role: dataset
+  required: true
+  text: >-
+    Kansal, A., Chen, E., Jin, T., Rajpurkar, P., & Kim, D. (2025). Multimodal Clinical Monitoring in the Emergency
+    Department (MC-MED) (version 1.0.1). PhysioNet. RRID:SCR_007345. https://doi.org/10.13026/wvyw-g663
+  source: https://physionet.org/content/mc-med/1.0.1/
+  bibtex: |
+    @misc{kansal2025mcmed_physionet,
+      author = {Kansal, Aman and Chen, Emma and Jin, Tom and Rajpurkar, Pranav and Kim, David},
+      title = {{Multimodal Clinical Monitoring in the Emergency Department (MC-MED)}},
+      howpublished = {PhysioNet},
+      year = {2025},
+      month = sep,
+      note = {Version 1.0.1},
+      doi = {10.13026/wvyw-g663},
+      url = {https://doi.org/10.13026/wvyw-g663}
+    }
+- key: kansal2025mcmed
+  role: paper
+  required: true
+  text: >-
+    Kansal, A., Chen, E., Jin, B.T. et al. MC-MED, multimodal clinical monitoring in the emergency department. Sci
+    Data 12, 1094 (2025). https://doi.org/10.1038/s41597-025-05419-5
+  source: https://physionet.org/content/mc-med/1.0.1/
+  bibtex: |
+    @article{kansal2025mcmed,
+      author = {Kansal, Aman and Chen, Emma and Jin, Boyang Tom and Rajpurkar, Pranav and Kim, David A.},
+      title = {{MC-MED, multimodal clinical monitoring in the emergency department}},
+      journal = {Scientific Data},
+      volume = {12},
+      pages = {1094},
+      year = {2025},
+      doi = {10.1038/s41597-025-05419-5},
+      url = {https://doi.org/10.1038/s41597-025-05419-5}
+    }
+- key: pollard2026physionet
+  role: platform
+  required: true
+  text: >-
+    Pollard, T., Moody, B. E., Lehman, L., Gow, B., Fernandes, C., Xie, C., Johnson, A., Mark, R. G., & Heldt, T.
+    (2026). PhysioNet as a global platform for biomedical research. Nature Health. https://doi.org/10.1038/s44360-026-00096-z
+  source: https://physionet.org/content/mc-med/1.0.1/
+  bibtex: |
+    @article{pollard2026physionet,
+      author = {Pollard, Tom and Moody, Benjamin E. and Lehman, Li-wei H. and Gow, Brian J. and Fernandes, Chrystinne and Xie, Chen and Johnson, Alistair and Mark, Roger G. and Heldt, Thomas},
+      title = {{PhysioNet} as a global platform for biomedical research},
+      journal = {Nature Health},
+      volume = {1},
+      number = {8},
+      pages = {792--795},
+      year = {2026},
+      month = aug,
+      doi = {10.1038/s44360-026-00096-z},
+      url = {https://doi.org/10.1038/s44360-026-00096-z}
+    }
+- key: vandewater2026mcmedmeds
+  role: etl
+  required: false
+  text: >-
+    van de Water, R. MC-MED-MEDS (software, MIT). https://github.com/rvandewater/MC_MED_MEDS (CITATION.cff; no DOI
+    given)
+  source: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/d1ebee115ead990bda33c4aad6d4e5e3bb243c95/CITATION.cff
+  bibtex: |
+    @software{vandewater2026mcmedmeds,
+      author = {van de Water, Robin},
+      title = {{MC-MED-MEDS}},
+      year = {2026},
+      url = {https://github.com/rvandewater/MC_MED_MEDS},
+      license = {MIT}
+    }
+issue_log:
+- date: '2026-12-08'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 484
+  kind: pr
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/484
+  title: Fail when a dataset was built by another ETL version than the pinned one
+  takeaway: MC-MED pin 0.3.0 vs audit build 0.5.0; ETL versions change cohorts and inputs.
+  findings: [MC-MED-E003]
+- date: '2026-12-08'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 477
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/477
+  title: 'Remove the phenotyping tasks: their inputs contain the label (#449)'
+  takeaway: 'Top leaking features on MC-MED: BNP lab, ED_DIAGNOSIS A41.9, PMH codes.'
+  findings: [MC-MED-L010, MC-MED-L001]
+- date: '2026-12-07'
+  repo: rvandewater/MC_MED_MEDS
+  number: 27
+  kind: issue
+  state: open
+  url: https://github.com/rvandewater/MC_MED_MEDS/issues/27
+  title: PMH and home-medication entries dated near a visit seem to depend on a later visit
+  takeaway: >-
+    Presence of near-visit PMH/home-medication entries signals a later visit (survival/return leak); no fix yet.
+  findings: [MC-MED-L005, MC-MED-T006]
+- date: '2026-12-07'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 449
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/449
+  title: >-
+    Label leakage: 17 near-perfect AUROC results on phenotyping, ICU-transfer and decompensation tasks
+  takeaway: MC-MED phenotyping AUROC 0.9985/0.9998 from diagnosis codes in inputs.
+  findings: [MC-MED-L010]
+- date: '2026-12-05'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 419
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419
+  title: Unlist datasets from tasks with fewer than 10 positives or negatives in a split
+  takeaway: MC-MED unlisted from 144 tasks.
+  findings: [MC-MED-S002]
+- date: '2026-12-03'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 406
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/406
+  title: Add seven FoMoH phenotype tasks
+  takeaway: >-
+    MC-MED listed although cohorts are too small for held-out evaluation; FoMoH predicates added.
+  findings: [MC-MED-S002]
+- date: '2026-12-02'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 404
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/404
+  title: 'Task audit 2026-11 (rounds 1-2): definition fixes only, no variant files'
+  takeaway: >-
+    PMH codes added to new-diagnosis history exclusion; MC-MED dropped from long-horizon mortality.
+  findings: [MC-MED-L009, MC-MED-S003]
+- date: '2026-11-30'
+  repo: rvandewater/MC_MED_MEDS
+  number: 26
+  kind: pr
+  state: merged
+  url: https://github.com/rvandewater/MC_MED_MEDS/pull/26
+  title: Replace per-visit AGE with one estimated MEDS_BIRTH per patient
+  takeaway: 'Unreleased 0.5.0: MEDS_BIRTH estimate; undated PMH moved to first ED arrival.'
+  findings: [MC-MED-T003, MC-MED-T007, MC-MED-E003]
+- date: '2026-11-30'
+  repo: rvandewater/MC_MED_MEDS
+  number: 25
+  kind: issue
+  state: closed
+  url: https://github.com/rvandewater/MC_MED_MEDS/issues/25
+  title: Emit an estimated MEDS_BIRTH instead of the per-visit AGE measurement
+  takeaway: Age offset is drawn per visit; 494 patients lack a Visit_no 1 row.
+  findings: [MC-MED-T002, MC-MED-M007]
+- date: '2026-11-21'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 387
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/387
+  title: 'Datasets: predicates, pins and build commands for the 2026-11 ETL releases'
+  takeaway: Pin moved 0.1.0 to 0.3.0; ICD predicate regexes renamed.
+  findings: [MC-MED-C003, MC-MED-E002]
+- date: '2026-11-21'
+  repo: rvandewater/MC_MED_MEDS
+  number: 23
+  kind: issue
+  state: open
+  url: https://github.com/rvandewater/MC_MED_MEDS/issues/23
+  title: >-
+    761 codes without a description: slot-coded chief complaints, and IMO placeholder / invalid ICD values
+  takeaway: 752 free-text chief complaints; 9 non-ICD diagnosis values (IMO placeholders).
+  findings: [MC-MED-C002, MC-MED-C006]
+- date: '2026-11-20'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 381
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/381
+  title: 'MC-MED: the visit''s CSN is in hadm_id; build with MC-MED-MEDS 0.3.0'
+  takeaway: csn renamed hadm_id; 64 admission and 35 discharge codes.
+  findings: [MC-MED-T008, MC-MED-E002]
+- date: '2026-11-05'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 367
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/367
+  title: Add the MC-MED dataset and its predicates
+  takeaway: Predicate choices and why first_24h lab tasks have fewer than 100 samples.
+  findings: [MC-MED-S004, MC-MED-M002, MC-MED-T009]
+- date: '2026-11-05'
+  repo: rvandewater/MC_MED_MEDS
+  number: 3
+  kind: pr
+  state: merged
+  url: https://github.com/rvandewater/MC_MED_MEDS/pull/3
+  title: Emit MEDS_DEATH for in-hospital deaths
+  takeaway: 810 deaths; 58 subjects with events after death.
+  findings: [MC-MED-L004, MC-MED-L007]
+- date: '2026-11-05'
+  repo: rvandewater/MC_MED_MEDS
+  number: 1
+  kind: pr
+  state: merged
+  url: https://github.com/rvandewater/MC_MED_MEDS/pull/1
+  title: Fix code mapping problems found by running the ETL on MC-MED with suMEDS
+  takeaway: Discharge clamp, slot-coded multi-value fields, UNK for empty strings.
+  findings: [MC-MED-T004, MC-MED-C006, MC-MED-M008]
+- date: '2026-04-22'
+  repo: dkimlab/MCMED
+  number: 6
+  kind: issue
+  state: open
+  url: https://github.com/dkimlab/MCMED/issues/6
+  title: 'Feature request: Add consciousness assessment data (e.g., GCS score) to the MCMED'
+  takeaway: No GCS/AVPU in the dataset.
+  findings: [MC-MED-M004]
+- date: '2025-03-05'
+  repo: dkimlab/MCMED
+  number: 2
+  kind: issue
+  state: open
+  url: https://github.com/dkimlab/MCMED/issues/2
+  title: ECG information missing
+  takeaway: ECG is single-lead (II), confirmed by the maintainers.
+  findings: [MC-MED-M001]
+not_affected:
+- tag: time:relative-time
+  statement: Times are absolute (shifted) ISO-8601 datetimes, not offsets from admission.
+  supported_by: [EV-1049]
+- tag: leakage:split
+  statement: >-
+    Both the authors' splits and the ETL's split are patient-level, so one patient's visits never straddle splits;
+    no evidence of one person under several MRNs was found.
+  supported_by: [EV-1092]
+- tag: leakage:outcome-in-static
+  statement: >-
+    In the MEDS build no outcome sits in static (null-time) rows: static codes are only GENDER, RACE and ETHNICITY;
+    dispositions and LOS are timed events and the next-visit columns are not extracted.
+  supported_by: [EV-1155]
+- tag: time:charttime-vs-storetime
+  statement: >-
+    Labs and radiology are placed at result time, not order time, so results are not visible before they were reported.
+  supported_by: [EV-1156]
+- tag: quality:source-system-change
+  statement: Two years from one Epic installation; no source-system change is documented.
+  supported_by: [EV-1053]
+gaps:
+- what: >-
+    The MC-MED data dictionary file and the dkimlab/MCMED example notebooks were not read (only the repository's
+    issues).
+  tried: [gh api issues]
+- what: >-
+    MC-BEC benchmark paper (NeurIPS 2023), which defines ED tasks on the precursor data, was not opened.
+  tried: []
+- what: >-
+    Whether deaths in the ED without admission carry a DC_dispo of Expired could not be confirmed from public sources.
+  tried: [ETL README, 'PR #3']
+- what: >-
+    Exact lab component names for potassium and glucose are not in any public source; they must be read from a build's
+    codes.parquet.
+  tried: [MEDS-DEV predicates.yaml, ETL README]
+- what: >-
+    Why some patients' lowest Visit_no is above 1 and how pmh.csv/meds.csv were exported (as-of which date) is not
+    documented; the ETL issue #27 is unanswered.
+  tried: [paper, landing page, ETL issues]
+- what: >-
+    A 0.5.0 ETL release is referenced by the default-branch README and MEDS-DEV PR #484 but is not tagged or on
+    PyPI; the patterns here are from 0.4.0.
+  tried: [gh release list, git ls-remote --tags, PyPI JSON]
+sources_read:
+- {url: 'https://physionet.org/content/mc-med/1.0.1/', type: landing-page, note: 'PhysioNet: Multimodal Clinical
+    Monitoring in the Emergency Department (MC-MED) v1.0.1'}
+- {url: 'https://physionet.org/content/mc-med/1.0.0/', type: landing-page, note: 'PhysioNet: Multimodal Clinical
+    Monitoring in the Emergency Department (MC-MED) v1.0.0'}
+- url: https://www.nature.com/articles/s41597-025-05419-5
+  type: paper
+  note: >-
+    Kansal et al., MC-MED, multimodal clinical monitoring in the emergency department. Sci Data 12, 1094 (2025)
+- url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml
+  type: code
+  note: MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+- url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/d1ebee115ead990bda33c4aad6d4e5e3bb243c95/src/MC_MED_MEDS/configs/event_configs.yaml
+  type: code
+  note: >-
+    MC_MED_MEDS main (d1ebee1) src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
+- url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/README.md
+  type: docs
+  note: MC_MED_MEDS 0.4.0 README
+- url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/d1ebee115ead990bda33c4aad6d4e5e3bb243c95/README.md
+  type: docs
+  note: MC_MED_MEDS main (d1ebee1) README
+- url: >-
+    https://github.com/rvandewater/MC_MED_MEDS/blob/d1ebee115ead990bda33c4aad6d4e5e3bb243c95/tests/regression/full_summary_stats.json
+  type: code
+  note: >-
+    MC_MED_MEDS main tests/regression/full_summary_stats.json (committed aggregate summary statistics of a full
+    build)
+- {url: 'https://github.com/rvandewater/MC_MED_MEDS/releases', type: release-notes, note: MC_MED_MEDS GitHub releases
+    (0.1.0 to 0.4.0)}
+- {url: 'https://pypi.org/project/MC-MED-MEDS/', type: release-notes, note: 'PyPI: MC-MED-MEDS release history'}
+- url: https://github.com/rvandewater/MC_MED_MEDS/issues/23
+  type: issue
+  note: >-
+    MC_MED_MEDS #23: 761 codes without a description: slot-coded chief complaints, and IMO placeholder / invalid
+    ICD values
+- {url: 'https://github.com/rvandewater/MC_MED_MEDS/issues/25', type: issue, note: 'MC_MED_MEDS #25: Emit an estimated
+    MEDS_BIRTH instead of the per-visit AGE measurement'}
+- url: https://github.com/rvandewater/MC_MED_MEDS/issues/27
+  type: issue
+  note: >-
+    MC_MED_MEDS #27: PMH and home-medication entries dated near a visit seem to depend on a later visit
+- url: https://github.com/rvandewater/MC_MED_MEDS/pull/1
+  type: pr
+  note: >-
+    MC_MED_MEDS PR #1: Fix code mapping problems found by running the ETL on MC-MED with suMEDS
+- {url: 'https://github.com/rvandewater/MC_MED_MEDS/pull/3', type: pr, note: 'MC_MED_MEDS PR #3: Emit MEDS_DEATH
+    for in-hospital deaths'}
+- url: https://github.com/rvandewater/MC_MED_MEDS/pull/21
+  type: pr
+  note: >-
+    MC_MED_MEDS PR #21: Combined: ICD editions, interval tokens, lab unit strip, cleanup intermediates, single-unit
+    stems
+- {url: 'https://github.com/rvandewater/MC_MED_MEDS/pull/24', type: pr, note: 'MC_MED_MEDS PR #24: Describe chief-complaint
+    codes with their complaint text'}
+- {url: 'https://github.com/rvandewater/MC_MED_MEDS/pull/26', type: pr, note: 'MC_MED_MEDS PR #26: Replace per-visit
+    AGE with one estimated MEDS_BIRTH per patient'}
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MC-MED/README.md
+  type: docs
+  note: MEDS-DEV datasets/MC-MED/README.md
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MC-MED/predicates.yaml
+  type: code
+  note: MEDS-DEV datasets/MC-MED/predicates.yaml
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MC-MED/requirements.txt
+  type: code
+  note: MEDS-DEV datasets/MC-MED/requirements.txt
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MC-MED/dataset.yaml
+  type: code
+  note: MEDS-DEV datasets/MC-MED/dataset.yaml
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks
+  type: code
+  note: >-
+    MEDS-DEV src/MEDS_DEV/tasks (supported_datasets lists and 'Unlisted'/'Audit' comments in the task YAMLs)
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/post_discharge/32d.yaml
+  type: code
+  note: MEDS-DEV task mortality/post_discharge/32d.yaml
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/fixed_horizon/28d_after_first_24h_of_icu.yaml
+  type: code
+  note: MEDS-DEV task mortality/fixed_horizon/28d_after_first_24h_of_icu.yaml
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/fixed_horizon/7d_after_first_24h_of_icu.yaml
+  type: code
+  note: MEDS-DEV task mortality/fixed_horizon/7d_after_first_24h_of_icu.yaml
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/new_diagnosis/after_discharge_30d_blackout/all_cause_mortality_365d.yaml
+  type: code
+  note: MEDS-DEV task new_diagnosis/after_discharge_30d_blackout/all_cause_mortality_365d.yaml
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/readmission/icu/same_hospital_stay.yaml
+  type: code
+  note: MEDS-DEV task readmission/icu/same_hospital_stay.yaml
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/readmission/hospital/30d.yaml
+  type: code
+  note: MEDS-DEV task readmission/hospital/30d.yaml
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/new_diagnosis/after_discharge/essential_hypertension_1y.yaml
+  type: code
+  note: MEDS-DEV task new_diagnosis/after_discharge/essential_hypertension_1y.yaml
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/in_hospital/first_24h.yaml
+  type: code
+  note: MEDS-DEV task mortality/in_hospital/first_24h.yaml
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/367', type: pr, note: 'MEDS-DEV #367: Add
+    the MC-MED dataset and its predicates'}
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/381', type: pr, note: 'MEDS-DEV #381: MC-MED:
+    the visit''s CSN is in hadm_id; build with MC-MED-MEDS 0.3.0'}
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/387', type: pr, note: 'MEDS-DEV #387: Datasets:
+    predicates, pins and build commands for the 2026-11 ETL releases'}
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/404', type: pr, note: 'MEDS-DEV #404: Task
+    audit 2026-11 (rounds 1-2): definition fixes only, no variant files'}
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/406
+  type: pr
+  note: >-
+    MEDS-DEV #406: Add seven FoMoH phenotype tasks (new diagnosis within 1 year after discharge, at-risk patients)
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419
+  type: pr
+  note: >-
+    MEDS-DEV #419: Unlist datasets from tasks with fewer than 10 positives or negatives in a split
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/477', type: pr, note: 'MEDS-DEV #477: Remove
+    the phenotyping tasks: their inputs contain the label (#449)'}
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/484', type: pr, note: 'MEDS-DEV #484: Fail
+    when a dataset was built by another ETL version than the pinned one'}
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/449
+  type: issue
+  note: >-
+    MEDS-DEV #449: Label leakage: 17 near-perfect AUROC results on phenotyping, ICU-transfer and decompensation
+    tasks
+- url: https://github.com/dkimlab/MCMED/issues/6
+  type: issue
+  note: >-
+    dkimlab/MCMED #6: Feature request: Add consciousness assessment data (e.g., GCS score) to the MCMED
+- {url: 'https://github.com/dkimlab/MCMED/issues/2', type: issue, note: 'dkimlab/MCMED #2: ECG information missing'}
+- {url: 'https://github.com/dkimlab/MCMED/issues/3', type: issue, note: 'dkimlab/MCMED #3: remote access to dataset
+    for users with agreement'}
+- url: https://github.com/rvandewater/alignEHR/issues/55
+  type: issue
+  note: >-
+    alignEHR #55: Stay ids: HiRID, INSPIRE and AUMCdb write none, and the others name them five ways
+- url: https://github.com/rvandewater/MC_MED_MEDS/issues/
+  type: issue
+  note: >-
+    All 3 issues and 24 PRs of MC_MED_MEDS listed; issues 23, 25, 27 and PRs 1, 3, 26 read in full
+- {url: 'https://github.com/dkimlab/MCMED/issues', type: issue, note: 'All 6 issues of the dataset repository listed;
+    2, 3, 6 read'}

@@ -1,0 +1,445 @@
+# Evidence records (sources that were opened). Schema: schema/evidence.schema.json. IDs are stable and global.
+dataset: NWICU
+evidence:
+- id: EV-0942
+  type: landing-page
+  url: https://physionet.org/content/nwicu-northwestern-icu/0.1.0/
+  title: Northwestern ICU (NWICU) database v0.1.0, PhysioNet project page
+  source: physionet.org
+  source_date: '2024-11-19'
+  accessed: '2026-12-09'
+  summary: >-
+    Project page: abstract, methods, data description, release notes, access terms, version list. Methods: 'Out-of-hospital
+    mortality: At present there is no provision available to collect information on deaths occurring outside an
+    NM hospital admission.' 'Each patient's admission includes at least one ICU stay but it may include multiple
+    stays.' De-identification: 'Each individual patient is assigned a random date shift value representing a number
+    of days... No provision was made to allow analyses of effects based on dates such as seasonal variation, weekends,
+    or holidays.' 'When the time gap between two ICU stays is less than 24 hours, these stays are consolidated into
+    a single entry.' event_txt tracks whether an order was 'carried out as scheduled, or ... delayed, modified,
+    or canceled'. subject_id identifies a patient consistently across tables and admissions, so subject-level splits
+    keep a person's stays together; the page states identifiers do not overlap across institutions. (Overlap of
+    persons with other datasets is not expected: single health system in Chicago.)
+- id: EV-0943
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/NWICU/README.md
+  title: MEDS-DEV datasets/NWICU/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    Built with NWICU-MEDS 1.2.0; full-data pipeline only because NWICU has no public demo; access terms.
+- id: EV-0944
+  type: pr
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/324
+  title: 'MEDS-DEV PR #324 (merged): Register NWICU full-data ETL and predicates'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-07-29'
+  accessed: '2026-12-09'
+  summary: >-
+    First registration (NWICU-MEDS 0.0.13) with lifecycle predicates and creatinine, sodium, bicarbonate/total CO2,
+    hemoglobin, WBC and platelet predicates; no demo build.
+- id: EV-0945
+  type: pr
+  url: https://github.com/MIT-LCP/mimic-website/pull/209
+  title: >-
+    mimic-website PR #209 (open since 2023): Initial federated COVID-rich ICU database documentation
+  source: MIT-LCP/mimic-website
+  source_date: '2023-09-22'
+  accessed: '2026-12-09'
+  summary: >-
+    Per-table NWICU ('MIMIC-Fed' / 'MIMIC-NW') documentation proposed for mimic.mit.edu; still unmerged, last updated
+    2024-06-10.
+- id: EV-0946
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic-website/tree/81822278432bc33e101116427e05fa4f69265a01/docs/iv/modules
+  title: mimic-website docs/iv/modules (MIMIC-IV hosp and icu table documentation)
+  source: MIT-LCP/mimic-website
+  source_date: '2026-07-25'
+  accessed: '2026-12-09'
+  summary: >-
+    The MIMIC documentation repository read on 2026-12-09 contains MIMIC-IV, MIMIC-III and other sections but no
+    NWICU / MIMIC-NW pages. MIMIC-IV documents 22 hosp tables and 9 icu tables (transfers, services, microbiologyevents,
+    procedures_icd, drgcodes, hcpcsevents, pharmacy, poe, omr, inputevents, outputevents, ingredientevents, datetimeevents
+    ...); the site has no NWICU pages.
+- id: EV-0947
+  type: code
+  url: >-
+    https://github.com/danamouk/mimic-code/blob/551b76633fd512bb316da53ca1c9dce6d0c536b7/nw/buildnw/postgres/create.sql
+  title: 'nw/buildnw/postgres/create.sql (NWICU PostgreSQL build script, mimic-code PR #1935, open)'
+  source: danamouk/mimic-code
+  source_date: '2025-09-18'
+  accessed: '2026-12-09'
+  summary: >-
+    The build script creates exactly these 12 tables. Schema of the 12 released tables: patients.dod is DATE; admissions
+    has hospital_expire_flag and no ethnicity column; diagnoses_icd has seq_num; labevents has storetime, flag,
+    ref ranges, comments; emar has no drug code column. patients.dod is declared DATE.
+- id: EV-0948
+  type: code
+  url: >-
+    https://github.com/aidh-ms/WeavEHR/tree/55a3f9c2c81cc3ae0de20a511068016a6125cf2a/configs/datasets/nwicu/0.1.0/mappings
+  title: WeavEHR configs/datasets/nwicu/0.1.0/mappings (third-party concept mappings)
+  source: aidh-ms/WeavEHR
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    A third-party concept mapping that includes 'only concepts with corresponding NWICU source data' has no urine
+    output, GCS or vasopressor-rate concept. 56 concepts mapped to NWICU itemids, e.g. potassium 100011, glucose
+    100001/100045/100062, creatinine 100002, SpO2 chart item 320277, systolic BP 320050/320179; no mean arterial
+    pressure, GCS or urine output mapping ('Only concepts with corresponding NWICU source data are included').
+- id: EV-0949
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/NWICU/predicates.yaml
+  title: MEDS-DEV datasets/NWICU/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    Lines 199-201: 'NWICU does not define a mean arterial pressure item in d_items. Its available BP concepts are
+    systolic/diastolic measurements, which are not interchangeable with the MAP predicate used by the hypotension
+    task.' Stay and ED predicates; lab predicates for creatinine (100002), sodium (100010), bicarbonate (100013),
+    hemoglobin (100007), WBC (100016), platelets (100014) listing every unit spelling; NULL-unit codes excluded;
+    comment that d_items has no mean arterial pressure item; ICD-10-CM-only diagnosis regexes. Lines 17-20: 'Only
+    exact codes with known, compatible units are included. Codes with a NULL unit are intentionally excluded...'
+    Lines 7-10.
+- id: EV-0950
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic.mit.edu/blob/0f0db10a7f47b9b8426e612dcba009b64911fb02/content/en/docs/mimic-northwestern/modules/icu/chartevents.md
+  title: 'Draft MIMIC-NW documentation (unmerged mimic-website PR #209), chartevents table'
+  source: MIT-LCP/mimic.mit.edu
+  source_date: '2024-06-10'
+  accessed: '2026-12-09'
+  summary: >-
+    chartevents holds numeric vital signs (respiratory, routine, general, hemodynamic categories).
+- id: EV-0951
+  type: code
+  url: >-
+    https://github.com/danamouk/mimic-code/blob/551b76633fd512bb316da53ca1c9dce6d0c536b7/nw/buildnw/postgres/validate.sql
+  title: 'nw/buildnw/postgres/validate.sql (expected row counts, mimic-code PR #1935)'
+  source: danamouk/mimic-code
+  source_date: '2025-09-18'
+  accessed: '2026-12-09'
+  summary: >-
+    d_items has 344 expected rows; chartevents 9,619,759. Expected rows: patients 25,923; admissions 61,843; icustays
+    28,612; diagnoses_icd 371,807; d_labitems 256; labevents 16,668,451; prescriptions 1,852,983; emar 19,196,614;
+    d_items 344; chartevents 9,619,759; procedureevents 1,017,891.
+- id: EV-0952
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic.mit.edu/blob/0f0db10a7f47b9b8426e612dcba009b64911fb02/content/en/docs/mimic-northwestern/modules/hosp/patients.md
+  title: 'Draft MIMIC-NW documentation (unmerged mimic-website PR #209), patients table'
+  source: MIT-LCP/mimic.mit.edu
+  source_date: '2024-06-10'
+  accessed: '2026-12-09'
+  summary: >-
+    anchor_age over 89 is set to 91; dod is censored one year after the latest discharge; in the Northwestern database
+    dod is the date of death as recorded in the NMHC medical record system (no state registry).
+- id: EV-0953
+  type: docs
+  url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/README.md#L90-L108
+  title: NWICU_MEDS README, section Deaths
+  source: rvandewater/NWICU_MEDS
+  source_date: '2026-12-04'
+  accessed: '2026-12-09'
+  summary: >-
+    One MEDS_DEATH per subject: earliest admissions.deathtime, else patients.dod, else dischtime of a discharge
+    to EXPIRED...; 108 subjects in NWICU 0.1.0 have their in-hospital death only as the discharge location; hospital_expire_flag
+    is set only on rows without a deathtime and misses 'EXPIRED - HOSPICE'; 5,213 subjects with a death, none with
+    two.
+- id: EV-0954
+  type: pr
+  url: https://github.com/rvandewater/NWICU_MEDS/pull/12
+  title: 'PR #12 (merged): Give a subject with a dod no second death at an EXPIRED discharge'
+  source: rvandewater/NWICU_MEDS
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    death_untimed fires only without deathtime and without dod; kept for the 108 subjects whose death is only the
+    discharge location; full build had 5,213 subjects with a death and none with two.
+- id: EV-0955
+  type: code
+  url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/src/NWICU_MEDS/messy.yaml#L47-L132
+  title: src/NWICU_MEDS/messy.yaml, admissions block
+  source: rvandewater/NWICU_MEDS
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    Lines 123-132: death_untimed emits MEDS_DEATH at dischtime when discharge_location matches /^EXPIRED/ and both
+    deathtime and dod are null; comment notes 3,343 subjects already have a timed death. admissions emit ED_REGISTRATION
+    (edregtime), ED_OUT (edouttime), HOSPITAL_ADMISSION//{admission_type}//{admission_location} (admittime), INSURANCE/LANGUAGE/MARITAL_STATUS/RACE
+    (admittime), HOSPITAL_DISCHARGE//{discharge_location} (dischtime) and death_untimed (MEDS_DEATH at dischtime).
+    Lines 114-122: code HOSPITAL_DISCHARGE//{discharge_location ?? 'UNK'} at dischtime. Lines 69-78: HOSPITAL_ADMISSION
+    code built from admission_type and admission_location. admissions.hospital_expire_flag exists in the source
+    but the ETL does not emit it, and the HOSPITAL_ADMISSION code holds only admission type and location; no outcome
+    field is placed at admission time. Timestamps are absolute (date-shifted) datetimes, not offsets; the ETL parses
+    them directly.
+- id: EV-0956
+  type: pr
+  url: https://github.com/rvandewater/NWICU_MEDS/pull/23
+  title: >-
+    PR #23 (open): Time laboratory results at storetime, the specimen's collection at charttime
+  source: rvandewater/NWICU_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-09'
+  summary: >-
+    1.2.0 times every labevents row at charttime. Measured on NWICU 0.1.0 labevents (16,668,451 rows): storetime
+    never empty; charttime empty in 604 rows (dropped by 1.2.0); storetime - charttime quartiles 0, 0, 33 min; equal
+    in 56.1% of rows; storetime earlier in 286; priority empty in every row; 26,067 identical lab rows merged by
+    MEDS-Extract. Will be released as 1.3.0 with LAB//RESULT//... codes. Maintainer comment: chart events keep LAB//{itemid}//{unit};
+    'a bare LAB// now means a chart event, which reads oddly... better as a follow-up, like MIMIC-IV-MEDS's move
+    to ICU_CHART'.
+- id: EV-0957
+  type: code
+  url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/src/NWICU_MEDS/messy.yaml#L172-L197
+  title: src/NWICU_MEDS/messy.yaml, labevents block
+  source: rvandewater/NWICU_MEDS
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    labevents emit LAB//{itemid}//{valueuom stripped or UNK} at charttime with valuenum, value and priority.
+- id: EV-0958
+  type: code
+  url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/src/NWICU_MEDS/messy.yaml#L134-L157
+  title: src/NWICU_MEDS/messy.yaml, diagnoses_icd block
+  source: rvandewater/NWICU_MEDS
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    diagnoses_icd joins admissions.dischtime on hadm_id and emits DIAGNOSIS//ICD//{9CM|10CM}//{icd_code} at dischtime.
+- id: EV-0959
+  type: code
+  url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/src/NWICU_MEDS/messy.yaml#L320-L338
+  title: src/NWICU_MEDS/messy.yaml, procedureevents block
+  source: rvandewater/NWICU_MEDS
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    procedureevents emit PROCEDURE//START//{itemid} at starttime and PROCEDURE//END//{itemid} at endtime.
+- id: EV-0960
+  type: code
+  url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/src/NWICU_MEDS/messy.yaml#L233-L276
+  title: src/NWICU_MEDS/messy.yaml, prescriptions block
+  source: rvandewater/NWICU_MEDS
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    prescriptions emit MEDICATION//START//{drug}//{route}//{dose unit} at starttime and MEDICATION//END//{drug}//{route}
+    at stoptime; NDC normalised to 11 digits, labelers 00000 and 99991 treated as in-house placeholders. Lines 236-245:
+    NDC normalisation of 13- and 12-character dashed forms; 'Labelers 00000 and 99991 are NWICU's in-house placeholders,
+    not FDA products.'
+- id: EV-0961
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic.mit.edu/blob/0f0db10a7f47b9b8426e612dcba009b64911fb02/content/en/docs/mimic-northwestern/modules/icu/icustays.md
+  title: 'Draft MIMIC-NW documentation (unmerged mimic-website PR #209), icustays table'
+  source: MIT-LCP/mimic.mit.edu
+  source_date: '2024-06-10'
+  accessed: '2026-12-09'
+  summary: >-
+    'Each hospital admission hadm_id must have at least one ICU admission stay_id but may include more than one.'
+    ICU stays less than 24 hours apart are merged; says each hadm_id must have at least one ICU stay; care units
+    include ICU OVERFLOW, BOARDERS, INPATIENT, ORTHOPEDICS, RADIOLOGY, IMCU, MTU, CTU next to MICU/SICU/CCU.
+- id: EV-0962
+  type: code
+  url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/tests/regression/full_summary_stats.json
+  title: >-
+    tests/regression/full_summary_stats.json, committed aggregate summary statistics of the full NWICU 0.1.0 build
+  source: rvandewater/NWICU_MEDS
+  source_date: '2026-11-21'
+  accessed: '2026-12-09'
+  summary: >-
+    Aggregates only: 25,923 subjects, 17,014,114 events, 51,018,616 measurements, 27,461 codes, 5,213 subjects with
+    a death; per-subject follow-up days p50 32.0, p75 184.7, p95 533.5, p99 670.6; age p99 90.0.
+- id: EV-0963
+  type: code
+  url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/src/NWICU_MEDS/messy.yaml#L199-L231
+  title: src/NWICU_MEDS/messy.yaml, patients block
+  source: rvandewater/NWICU_MEDS
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    Lines 203-220: year_of_birth = anchor_year - anchor_age; MEDS_BIRTH time parsed with format %Y. Lines 204 and
+    223-225: dod_final = deathtime ?? dod; time: coalesce(dod_final as '%Y-%m-%d %H:%M:%S', dod_final as '%Y-%m-%d').
+    patients: GENDER static; MEDS_BIRTH at January 1 of anchor_year - anchor_age; MEDS_DEATH at earliest admissions.deathtime,
+    else patients.dod.
+- id: EV-0964
+  type: code
+  url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/src/NWICU_MEDS/messy.yaml#L278-L298
+  title: src/NWICU_MEDS/messy.yaml, icustays block
+  source: rvandewater/NWICU_MEDS
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    icustays emit ICU_ADMISSION//{first_careunit} at intime and ICU_DISCHARGE//{last_careunit} at outtime.
+- id: EV-0965
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic.mit.edu/blob/0f0db10a7f47b9b8426e612dcba009b64911fb02/content/en/docs/mimic-northwestern/modules/hosp/labevents.md
+  title: 'Draft MIMIC-NW documentation (unmerged mimic-website PR #209), labevents table'
+  source: MIT-LCP/mimic.mit.edu
+  source_date: '2024-06-10'
+  accessed: '2026-12-09'
+  summary: >-
+    charttime is usually the specimen time and 'usually significantly earlier than the time at which the measurement
+    is available'; storetime is when the result was available.
+- id: EV-0966
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic.mit.edu/blob/0f0db10a7f47b9b8426e612dcba009b64911fb02/content/en/docs/mimic-northwestern/modules/hosp/admissions.md
+  title: 'Draft MIMIC-NW documentation (unmerged mimic-website PR #209), admissions table'
+  source: MIT-LCP/mimic.mit.edu
+  source_date: '2024-06-10'
+  accessed: '2026-12-09'
+  summary: >-
+    deathtime only for in-hospital deaths, 'almost always the same as the patient's dischtime. However, there may
+    be some discrepancies'; 24 admission locations (hospital departments, including 'Intensive Care'); 33 discharge
+    locations including 'Expired' and 'Expired - Hospice', some suppressed under 'Other Facility'; lists an ethnicity
+    column; edregtime/edouttime descriptions are swapped.
+- id: EV-0967
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic.mit.edu/blob/0f0db10a7f47b9b8426e612dcba009b64911fb02/content/en/docs/mimic-northwestern/modules/hosp/diagnoses_icd.md
+  title: 'Draft MIMIC-NW documentation (unmerged mimic-website PR #209), diagnoses_icd table'
+  source: MIT-LCP/mimic.mit.edu
+  source_date: '2024-06-10'
+  accessed: '2026-12-09'
+  summary: >-
+    'Diagnoses are billed on hospital discharge, and are determined by trained persons who read signed clinical
+    notes'; ICD-9 and ICD-10 distinguished by icd_version.
+- id: EV-0968
+  type: docs
+  url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/README.md#L78-L88
+  title: NWICU_MEDS README, section Demographics
+  source: rvandewater/NWICU_MEDS
+  source_date: '2026-12-04'
+  accessed: '2026-12-09'
+  summary: >-
+    insurance, language, marital_status and race are emitted as their own events co-timed with the admission; nulls
+    are not coalesced to UNK, so a missing demographic produces no event.
+- id: EV-0969
+  type: docs
+  url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/README.md#L117-L167
+  title: 'NWICU_MEDS README, section Code metadata: descriptions, parent codes and units'
+  source: rvandewater/NWICU_MEDS
+  source_date: '2026-12-04'
+  accessed: '2026-12-09'
+  summary: >-
+    Units are the last code segment; 477 groups of codes differing only in unit (142 lab items, 335 drug/route pairs);
+    13 chart codes without a unit; MIMIC-IV crosswalks are keyed on MIMIC itemids that never match NWICU's; NWICU
+    ships no LOINC codes in its dictionaries; emar has no drug code column.
+- id: EV-0970
+  type: pr
+  url: https://github.com/MIT-LCP/mimic-code/pull/1930
+  title: 'mimic-code PR #1930 (open): Updates concept mappings for MIMIC-IV and NW datasets'
+  source: MIT-LCP/mimic-code
+  source_date: '2025-08-31'
+  accessed: '2026-12-09'
+  summary: >-
+    SSSOM concept maps for NWICU labevents/chartevents/prescriptions/procedureevents to LOINC, RxNorm, SNOMED and
+    OMOP are proposed here and not merged as of 2026-11-30.
+- id: EV-0971
+  type: docs
+  url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/README.md#L256-L288
+  title: NWICU_MEDS README, section Enriching code metadata with suMEDS
+  source: rvandewater/NWICU_MEDS
+  source_date: '2026-12-04'
+  accessed: '2026-12-09'
+  summary: >-
+    LOINC parents for 45 lab and 5 chart itemids are inferred via WeavEHR concept -> MIMIC-IV item -> mimic-code
+    LOINC; each link inherits the MIMIC-IV item's specimen and method.
+- id: EV-0972
+  type: code
+  url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/src/NWICU_MEDS/messy.yaml#L300-L318
+  title: src/NWICU_MEDS/messy.yaml, chartevents block
+  source: rvandewater/NWICU_MEDS
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: chartevents emit LAB//{itemid}//{unit} at charttime (same LAB prefix as labevents).
+- id: EV-0973
+  type: code
+  url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/src/NWICU_MEDS/messy.yaml#L159-L170
+  title: src/NWICU_MEDS/messy.yaml, emar block
+  source: rvandewater/NWICU_MEDS
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: emar emits MEDICATION//{medication}//{event_txt} at emar.charttime.
+- id: EV-0974
+  type: pr
+  url: https://github.com/rvandewater/NWICU_MEDS/pull/5
+  title: 'PR #5 (merged): Describe every code family and add NDC and inferred LOINC parent codes'
+  source: rvandewater/NWICU_MEDS
+  source_date: '2026-10-30'
+  accessed: '2026-12-09'
+  summary: >-
+    Code-family counts on a full build: MEDICATION 18,167 codes (eMAR 9,932, START 4,497, STOP 3,738), DIAGNOSIS
+    8,086, LAB (labevents and chartevents) 542, PROCEDURE 449; 148 of 542 LAB codes gain an inferred LOINC parent.
+- id: EV-0975
+  type: pr
+  url: https://github.com/rvandewater/NWICU_MEDS/pull/4
+  title: 'PR #4 (closed, subsumed by #3): Emit medication orders from prescriptions'
+  source: rvandewater/NWICU_MEDS
+  source_date: '2026-08-21'
+  accessed: '2026-12-09'
+  summary: >-
+    NWICU ships prescriptions but not pharmacy; prescriptions has the full MIMIC-IV schema (21 columns, 1,852,983
+    rows); drug_type holds a therapeutic class rather than MIMIC's MAIN/BASE/ADDITIVE.
+- id: EV-0976
+  type: docs
+  url: >-
+    https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/README.md#L320-L387
+  title: NWICU_MEDS README, section Breaking changes 1.2.0
+  source: rvandewater/NWICU_MEDS
+  source_date: '2026-12-04'
+  accessed: '2026-12-09'
+  summary: >-
+    1.2.0 (2026-11-20): ICD codes renamed to DIAGNOSIS//ICD//9CM|10CM//, MEDICATION//STOP -> //END, units stripped
+    and blank -> UNK, VOCAB//CODE parents, dod guard for death_untimed.
+- id: EV-0977
+  type: release-notes
+  url: https://github.com/rvandewater/NWICU_MEDS/releases
+  title: NWICU_MEDS releases (0.0.7 ... 1.2.0)
+  source: rvandewater/NWICU_MEDS
+  source_date: '2026-11-21'
+  accessed: '2026-12-09'
+  summary: >-
+    Tags: 0.0.7 (2025-01-20), 0.0.10, 0.0.11, 0.0.13 (2026-07-24), 1.0.1 (2026-11-11), 1.1.0 (2026-11-12), 1.2.0
+    (2026-11-21, latest).
+- id: EV-0978
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/NWICU/requirements.txt
+  title: MEDS-DEV datasets/NWICU/requirements.txt
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    NWICU-MEDS==1.2.0 MEDS-DEV pins NWICU-MEDS 1.2.0, which is the latest release; HEAD's event configuration is
+    identical to the tag.
+- id: EV-0979
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/new_diagnosis/after_discharge_30d_blackout/heart_failure_1095d.yaml
+  title: MEDS-DEV task new_diagnosis/after_discharge_30d_blackout/heart_failure_1095d
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    Trigger hospital_discharge; target window is a fixed 1,065 days after a 30-day gap; no predicate requires the
+    subject's record to extend to the window end.

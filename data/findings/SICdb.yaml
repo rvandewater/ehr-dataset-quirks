@@ -1,0 +1,1447 @@
+# Findings of one dataset. Schema: schema/finding.schema.json. Evidence records: data/evidence/. See AGENTS.md.
+dataset: SICdb
+findings:
+- id: SICdb-I001
+  title: >-
+    Latest release is SICdb 1.0.8 (PhysioNet, published 2024-09-10); only 1.0.5, 1.0.6 and 1.0.8 are on PhysioNet
+  statement: >-
+    The PhysioNet landing page shows version 1.0.8, published Sept. 10, 2024, with version DOI 10.13026/8m72-6j83
+    (latest-version DOI 10.13026/ezs8-6v88). Its version list holds only 1.0.5 (Feb. 14, 2023), 1.0.6 (June 12,
+    2023) and 1.0.8. 1.0.8 adds LOINC columns to d_references and nothing else, so the content changes relative
+    to 1.0.6 are those listed for 1.0.7.
+  scope: dataset
+  dataset_version: 1.0.8
+  tags: ['identity:version-change']
+  severity: info
+  supported_by: [EV-0757, EV-0758]
+  related:
+  - {id: SICdb-I002, relation: related_to}
+  - {id: SICdb-C002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-I002
+  title: >-
+    Version 1.0.7 was never a separate PhysioNet release; the 1.0.8 page still describes itself as 1.0.7
+  statement: >-
+    The release notes and the SICdb wiki describe a version 1.0.7 (April 2024), but PhysioNet lists no 1.0.7 and
+    the URL /content/sicdb/1.0.7/ returns 404; its changes reached PhysioNet users only with 1.0.8. The 1.0.8 landing
+    page's Data Description and Usage Notes still say 'The dataset, version 1.0.7' and 'To access SICdb (1.0.7)'.
+    The wiki dates 1.0.8 to 07/2024 while PhysioNet published it on 2024-09-10; the maintainer said in August 2024
+    that 1.0.7/1.0.8 had been 'in review since some months on PhysioNet'.
+  scope: dataset
+  dataset_version: 1.0.8
+  tags: ['identity:version-change', 'quality:documentation-drift']
+  severity: low
+  supported_by: [EV-0757, EV-0759, EV-0760, EV-0761]
+  related:
+  - {id: SICdb-I001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-I003
+  title: >-
+    1.0.7 removed 36 invalid cases and recalculated offsets, so counts differ from the papers (27,386 vs 27,350
+    admissions)
+  statement: >-
+    The describing papers and ricu are based on 1.0.6 (27,386 admissions, 21,583 patients). Version 1.0.7 removed
+    36 invalid cases (medication started but patient never truly admitted), recalculated cases.OffsetAfterFirstAdmission
+    (which 'occasionally led to invalid values') and changed how a case is closed. The ETL authors count 27,350
+    cases and 21,566 patients in 1.0.8. Cohorts and between-stay intervals built on 1.0.6 are therefore not identical
+    to those on 1.0.8.
+  scope: dataset
+  dataset_version: 1.0.8
+  tables: [cases]
+  tags: ['identity:version-change', 'quality:known-errors']
+  severity: medium
+  affects_tasks: [readmission]
+  supported_by: [EV-0758, EV-0762, EV-0763, EV-0764, EV-0765, EV-0766]
+  related:
+  - {id: SICdb-T009, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-I004
+  title: >-
+    OffsetOfDeath changed meaning in 1.0.5: from in-hospital mortality to 1-year all-cause mortality
+  statement: >-
+    Version 1.0.5 'merged additional mortality data and changed OffsetOfDeath from in-hospital-mortality to general
+    1-year-mortality'. The wiki Main Page and Introduction still describe OffsetOfDeath as 'in-hospital mortality',
+    which contradicts the cases field documentation, the Mortality page and the PhysioNet page. Analyses or documentation
+    written against versions before 1.0.5 use a different death definition.
+  scope: dataset
+  dataset_version: 1.0.8
+  tables: [cases]
+  tags: ['identity:version-change', 'leakage:death-source', 'quality:documentation-drift']
+  severity: medium
+  affects_tasks: [mortality]
+  supported_by: [EV-0759, EV-0757]
+  contradicted_by: [EV-0767]
+  related:
+  - {id: SICdb-L002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-I005
+  title: >-
+    Single centre, adults only, 41 of 58 ICU/IMC beds: surgical patients over-represented, internal-medicine ICU
+    absent
+  statement: >-
+    SICdb covers four intensive and intermediate care units of the Department of Anesthesiology and Intensive Care
+    Medicine at University Hospital Salzburg, 2013-2021. Only 41 of the hospital's 58 ICU/IMC beds are included;
+    a further ICU for non-surgical cardiac and internal-medicine patients uses an incompatible record system and
+    is absent, so perioperative cases are over-represented and mortality is low (in-hospital 7.9% in 1.0.6). Patients
+    under 18 are excluded. Cases with less than 10 minutes of stay, missing mandatory admission data, no monitor
+    signals, no medication data or a hospital-number mismatch are excluded.
+  scope: dataset
+  dataset_version: 1.0.8
+  tables: [cases]
+  tags: ['missing:partial-cohort']
+  severity: medium
+  supported_by: [EV-0757, EV-0764, EV-0768]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-I006
+  title: >-
+    Access needs PhysioNet credentialing plus per-study approval by the SICdb contributors; two citations are requested
+  statement: >-
+    Files are under the PhysioNet Contributor Review Health Data License 1.5.0: a credentialed account, CITI 'Data
+    or Specimens Only Research' training, the Contributor Review DUA 1.5.0 and a request to the authors with a specific
+    research question for each study. The landing page asks users to cite the PhysioNet dataset record, the Scientific
+    Data paper and the PhysioNet platform paper; the 2023 Intensive Care Medicine letter states that citing it is
+    mandatory. There is no public demo subset, so MEDS-DEV cannot run SICdb in CI.
+  scope: dataset
+  dataset_version: 1.0.8
+  tags: ['identity:access']
+  severity: info
+  supported_by: [EV-0757, EV-0769, EV-0770]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-T001
+  title: >-
+    SICdb has no dates: every time is an offset in seconds from the case's PDMS admission; only AdmissionYear is
+    kept
+  statement: >-
+    All date and time information was removed during de-identification. Each table stores an integer Offset, 'time
+    in seconds from admission' to the MetaVision PDMS for that case; cases.AdmissionYear is the only calendar information.
+    Day of week, season, time of day and the real order of different patients' stays cannot be recovered, and the
+    day-night cycle cannot be analysed.
+  scope: dataset
+  dataset_version: 1.0.8
+  tables: [cases, laboratory, medication, data_float_h, data_range, unitlog]
+  tags: ['time:relative-time']
+  severity: medium
+  supported_by: [EV-0764, EV-0757, EV-0771]
+  related:
+  - {id: SICdb-T002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-T002
+  title: >-
+    ETL timestamps are constructed: every subject's first admission is placed at 2017-07-02 00:00 and all else is
+    offset from it
+  statement: >-
+    SICdb-MEDS turns offsets into absolute timestamps with a fixed origin, 2017-07-02 (midpoint of the 2013-2021
+    window): case admission = origin + cases.OffsetAfterFirstAdmission seconds, event time = case admission + the
+    row's Offset. All subjects' calendars are superimposed, so only time differences within one subject carry meaning;
+    the clock time and calendar date of any event are artefacts (every first admission is at midnight). Events span
+    2015-2025 on this timeline, and MEDS_BIRTH years are artefacts of the origin.
+  scope: etl
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [cases]
+  tags: ['time:date-shifted', 'time:relative-time', 'time:placeholder-timestamps', 'etl:design-choice']
+  severity: medium
+  mitigation: >-
+    Never use calendar features (year, month, weekday, hour of day) of the MEDS time column; use ADMISSION_YEAR//<yyyy>
+    for the real year and within-subject time differences only.
+  supported_by: [EV-0765, EV-0770, EV-0772]
+  related:
+  - {id: SICdb-T001, relation: related_to}
+  - {id: SICdb-T003, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-T003
+  title: The real admission year survives as an ADMISSION_YEAR//<yyyy> event at each case admission
+  statement: >-
+    Because the shared origin discards the real year, the ETL emits cases.AdmissionYear as a code ADMISSION_YEAR//<yyyy>
+    at the case admission. It is the only way to do temporal splits or drift analysis on the MEDS build, and it
+    is an input feature like any other code unless excluded. The maintainer states that the admission year also
+    determines the mortality follow-up length (see SICdb-L002).
+  scope: etl
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [cases]
+  tags: ['etl:design-choice', 'time:date-shifted']
+  severity: low
+  supported_by: [EV-0773]
+  related:
+  - {id: SICdb-T002, relation: related_to}
+  - {id: SICdb-L002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-T004
+  title: >-
+    A case starts at PDMS admission, which can be a preceding surgery; ICUOffset marks arrival on the ICU/IMC ward
+  statement: >-
+    A CaseID corresponds to one admission in the MetaVision PDMS 'encompassing pre-surgery, surgery, and intensive
+    care data'. Offset 0 is the PDMS admission, not ICU arrival; cases.ICUOffset (added in 1.0.6) gives the seconds
+    to 'the first transfer to an intensive or intermediate care ward', and cases.TimeOfStay runs from PDMS admission
+    to case close. For cardiac-surgery cases the ETL comments give a median ICUOffset of +5.0 h. The ETL emits ADMISSION//<urgency>
+    at offset 0 and ICU_ADMISSION at ICUOffset, so intra-operative vitals, drugs and labs precede ICU_ADMISSION.
+    Other ICU datasets start at ICU arrival, so 'first 24 h' windows are not comparable unless anchored on ICU_ADMISSION.
+  scope: dataset
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [cases]
+  tags: ['structure:stay-definition', 'time:relative-time']
+  severity: medium
+  affects_tasks: [mortality/in_icu, mortality/in_hospital, abnormal_lab, length_of_stay/icu]
+  supported_by: [EV-0764, EV-0774, EV-0765, EV-0775]
+  related:
+  - {id: SICdb-S002, relation: related_to}
+  - {id: SICdb-T005, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-T005
+  title: >-
+    ICU_ADMISSION does not separate intensive from intermediate care; care level per stay is not encoded
+  statement: >-
+    The cohort includes all patients admitted to the intensive or intermediate care units. Two of the wards (INIC,
+    INID) are lower-level units without invasive ventilation, CRRT or ECMO, patients move between the cooperating
+    units, and the documentation states that cases.HospitalUnit 'gives no information about the level of intensive
+    care a patient received'. ICUOffset, and so the ETL's ICU_ADMISSION, is the first transfer to either kind of
+    ward. Separating ICU from IMC stays would need unitlog, which the documentation calls difficult to interpret
+    and the ETL does not extract.
+  scope: dataset
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [cases, unitlog]
+  tags: ['structure:stay-definition', 'missing:concept-absent']
+  severity: medium
+  affects_tasks: [mortality/in_icu, icu_transfer, readmission/icu]
+  supported_by: [EV-0768, EV-0776, EV-0777]
+  related:
+  - {id: SICdb-M006, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-T006
+  title: >-
+    MEDS subject is the patient (PatientID), not the stay: 21,566 subjects over 27,350 cases, up to 12 cases each
+  statement: >-
+    cases.PatientID identifies the person across readmissions and CaseID one ICU admission. The ETL uses PatientID
+    as subject_id and writes CaseID to the extension column icustay_id (named CaseID before 0.3.0). The full 1.0.8
+    build has 21,566 subjects; later cases are placed at their true distance from the first one via OffsetAfterFirstAdmission.
+    Subject-level MEDS splits therefore keep all cases of a patient in one split.
+  scope: etl
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [cases]
+  tags: ['structure:stay-definition', 'leakage:split']
+  severity: info
+  supported_by: [EV-0765, EV-0774, EV-0778, EV-0772]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-T007
+  title: >-
+    Hospital discharge is known only as a day count; the ETL places it at case admission + N days + 12 hours
+  statement: >-
+    cases.HospitalDischargeDay (added in 1.0.7) is 'the day of hospital discharge after admission' and is 'only
+    available in days'. The ETL emits HOSPITAL_DISCHARGE//<HospitalDischargeType> and HOSPITAL_STAY_DAYS at case
+    admission + HospitalDischargeDay*86400 + 43200 seconds. MEDS-DEV describes this as 'placed at noon', but since
+    the clock time of the admission is itself unknown the event is simply centred in a 24-hour interval, with an
+    error of up to about half a day. Cases without HospitalDischargeDay (109 per the ETL comments) have no HOSPITAL_DISCHARGE
+    event. The ETL reports that hospital discharge follows the case close by a median of 6.5 days.
+  scope: etl
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [cases]
+  tags: ['time:date-only', 'etl:design-choice']
+  severity: medium
+  affects_tasks: [mortality/in_hospital, length_of_stay/hospital, readmission/hospital, readmission/hospital_or_death,
+    mortality/post_discharge, new_diagnosis/after_discharge_30d_blackout]
+  mitigation: >-
+    Treat hospital-discharge-anchored windows as accurate to about +-12 hours; do not use hour-level horizons around
+    HOSPITAL_DISCHARGE, and check the order of MEDS_DEATH and HOSPITAL_DISCHARGE on the discharge day.
+  supported_by: [EV-0774, EV-0779, EV-0780, EV-0781]
+  related:
+  - {id: SICdb-L006, relation: related_to}
+  - {id: SICdb-S002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-T008
+  title: >-
+    Age is binned to 5 years and capped at 90; the ETL derives an approximate MEDS_BIRTH from the first case only
+  statement: >-
+    cases.AgeOnAdmission is 'rounded to +-5y, over 90 set to 90', and patients under 18 are excluded. The ETL emits
+    one MEDS_BIRTH per subject at first admission minus (age + 0.5) years, from the case with OffsetAfterFirstAdmission
+    == 0; ages recorded on later cases are ignored. Three patients have no such case and get no MEDS_BIRTH. Derived
+    ages are only accurate to a 5-year bin and all ages of 90 and above collapse.
+  scope: etl
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [cases]
+  tags: ['time:age-capped', 'missing:censored-values']
+  severity: low
+  supported_by: [EV-0774, EV-0757, EV-0779, EV-0782, EV-0772]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-T009
+  title: >-
+    Between-stay intervals come from OffsetAfterFirstAdmission, which was wrong in some 1.0.6 cases and fixed in
+    1.0.7
+  statement: >-
+    OffsetAfterFirstAdmission is the offset in seconds of a case from the patient's first admission; it is 0 on
+    the first case. Some values were invalid up to 1.0.6 and the field was recalculated in 1.0.7. On 1.0.8 the ETL
+    authors report that a zero offset marks exactly one case for 21,563 of 21,566 patients and that derived years
+    agree with AdmissionYear for 99.97% of non-first cases. Three patients have no zero-offset case because their
+    first admission is not in the release.
+  scope: dataset
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [cases]
+  tags: ['structure:stay-definition', 'quality:known-errors']
+  severity: low
+  affects_tasks: [readmission]
+  supported_by: [EV-0774, EV-0758, EV-0765]
+  related:
+  - {id: SICdb-I003, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-T010
+  title: >-
+    TimeOfStay is the PDMS case close, not a clean ICU discharge: reopened cases, capping rules and zero-length
+    ICU stays
+  statement: >-
+    TimeOfStay ends 'when the case is closed'. When a patient is readmitted within the same hospital stay a new
+    case is usually created, but 'in rare cases the preceding case is reopened', so TimeOfStay then includes time
+    on a normal ward. Up to 1.0.6 the stay could be over-estimated when a medication was never stopped; from 1.0.7
+    a case is closed when no vital signals are available any more. The maintainer reports 45 cases where TimeOfStay
+    equals ICUOffset (patients planned for IMC who never arrived) and recommends a minimum ICU time, e.g. 6 hours;
+    the ETL reports ICUOffset <= TimeOfStay on 99.8% of cases. The ETL emits DISCHARGE//<state> at TimeOfStay.
+  scope: dataset
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [cases]
+  tags: ['structure:stay-definition', 'quality:known-errors']
+  severity: medium
+  affects_tasks: [length_of_stay/icu, mortality/in_icu, readmission/icu]
+  mitigation: >-
+    Require a minimum ICU duration (the maintainer suggests 6 hours) and ICU_ADMISSION before DISCHARGE.
+  supported_by: [EV-0783, EV-0784, EV-0785, EV-0779]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-T011
+  title: >-
+    Lab results reach outside the case: pre-admission labs, results after case close, and repeats across a patient's
+    cases
+  statement: >-
+    The laboratory table 'contains all available lab data, in many cases including the pre-admission labs'. On 1.0.8
+    the ETL authors measure 2.3% of lab offsets as negative and 11% after the case close, because results of the
+    same patient's neighbouring stays are returned with each case. The same result is repeated on several cases
+    of a patient: keeping CaseID on lab events produced 1,138,706 duplicate rows. The ETL therefore emits LAB events
+    without icustay_id and lets identical rows collapse, so a lab cannot be attributed to a stay by id, and labs
+    appear before ADMISSION and after DISCHARGE.
+  scope: etl
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [laboratory]
+  tags: ['quality:events-outside-stay', 'missing:linkage', 'etl:design-choice']
+  severity: medium
+  affects_tasks: [abnormal_lab]
+  mitigation: >-
+    Attribute labs to stays by time window between ADMISSION/ICU_ADMISSION and DISCHARGE, not by icustay_id.
+  supported_by: [EV-0786, EV-0787, EV-0788]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-T012
+  title: >-
+    Medication times are entered manually (+-5 to 15 minutes) and every bolus is given a 60-second duration
+  statement: >-
+    The observed units use no infusion-pump telemetry, so medication offsets are documented times with an expected
+    inaccuracy of +-5 minutes in anaesthesia and resuscitation settings and +-15 minutes in intensive care. MetaVision
+    does not distinguish single from continuous doses, so a single dose is stored with a 60-second administration
+    time and IsSingleDose = 1; each rate change of a continuous drug ends the entry and starts a new one.
+  scope: dataset
+  dataset_version: 1.0.8
+  tables: [medication]
+  tags: ['time:resolution', 'coding:value-conventions']
+  severity: low
+  supported_by: [EV-0789]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-T013
+  title: >-
+    Many events share the case-admission and case-close timestamps, so their order within those instants is arbitrary
+  statement: >-
+    The ETL stamps ADMISSION, ADMISSION_YEAR, REFERRING_UNIT, SURGICAL_ADMISSION_TYPE, SURGICAL_SITE, SEPSIS_ON_ADMISSION,
+    WEIGHT, HEIGHT and the baseline CASE_ATTR codes at the case admission; DISCHARGE, DISCHARGE_UNIT, HOSPITAL_UNIT,
+    DIAGNOSIS, DIAGNOSIS_SECONDARY_TEXT, CRRT_HOURS and the derived CASE_ATTR codes at the case close; HOSPITAL_DISCHARGE
+    and HOSPITAL_STAY_DAYS together; and (from 0.4.0) SURVIVAL_OBSERVATION_WINDOW with MEDS_DEATH. When ICUOffset
+    is 0, ICU_ADMISSION ties with ADMISSION. ACES windows with inclusive ends at a discharge trigger include all
+    codes stamped at that instant.
+  scope: etl
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [cases, data_ref]
+  tags: ['time:ties-ordering', 'etl:design-choice']
+  severity: low
+  supported_by: [EV-0790, EV-0791, EV-0792, EV-0793]
+  related:
+  - {id: SICdb-L007, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-08'
+- id: SICdb-L001
+  title: >-
+    SURVIVAL_OBSERVATION_WINDOW at admission reveals death within a year in ETL <= 0.3.0, the version MEDS-DEV pins
+  statement: >-
+    cases.EstimatedSurvivalObservationTime is filled only on cases that carry an OffsetOfDeath (5,088 of 27,350
+    cases in 1.0.8), so the mere presence of the code SURVIVAL_OBSERVATION_WINDOW//<id> says the patient dies within
+    the follow-up window. Up to SICdb-MEDS 0.3.0 the code was stamped at the case admission, before the prediction
+    time of every task; a MEDS-DEV audit found SURVIVAL_OBSERVATION_WINDOW//3077 ('1 Year') among the top SHAP features
+    of the abnormal-lab tasks. 0.4.0 moves it to the time of MEDS_DEATH. MEDS-DEV still pins 0.3.0 and has no mechanism
+    to exclude a code from model inputs.
+  scope: etl
+  dataset_version: 1.0.8
+  etl_version: 0.3.0 and earlier (0.1.0-0.3.0 config); fixed in 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.1.0, SICdb_MEDS@0.3.0, SICdb_MEDS@0.4.0]
+  mitigated_by: [SICdb_MEDS@0.4.0]
+  tables: [cases]
+  tags: ['leakage:outcome-in-static', 'leakage:label-in-codes', 'etl:known-bug']
+  severity: high
+  affects_tasks: [mortality, abnormal_lab, length_of_stay, readmission, icu_transfer, disease_progression, new_diagnosis/after_discharge_30d_blackout]
+  mitigation: >-
+    Build with SICdb-MEDS >= 0.4.0, or drop all SURVIVAL_OBSERVATION_WINDOW//* codes from model inputs when using
+    a 0.1.0-0.3.0 build.
+  supported_by: [EV-0794, EV-0795, EV-0796, EV-0778, EV-0797]
+  related:
+  - {id: SICdb-L002, relation: related_to}
+  - {id: SICdb-S001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-L002
+  title: >-
+    Death is 1-year mortality from each admission (PDMS, ORBIS and Statistics Austria); later deaths are absent,
+    not censored
+  statement: >-
+    cases.OffsetOfDeath is the time in seconds from admission to death, including subsequent hospital stays and
+    out-of-hospital deaths, built from in-hospital records (MetaVision, ORBIS) and Statistics Austria data as of
+    2022-01-01. It is null when the patient died more than one year after that admission or did not die. For some
+    patients the observation time is only 6 months; the maintainer says all admissions before 2021 have one year
+    and that follow-up is at least 180 days. The ETL emits one MEDS_DEATH per subject; a death more than a year
+    after every admission of the subject is simply missing, and nothing in the data marks the end of follow-up for
+    survivors.
+  scope: dataset
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [cases]
+  tags: ['leakage:death-source', 'missing:death-followup']
+  severity: high
+  affects_tasks: [mortality/fixed_horizon, mortality/post_discharge, disease_progression, new_diagnosis/after_discharge_30d_blackout/all_cause_mortality_365d,
+    readmission/hospital_or_death]
+  mitigation: >-
+    Keep mortality horizons within 180 days of the case admission (or 365 days for admissions with ADMISSION_YEAR
+    before 2021) and measure them from the admission, not from discharge.
+  supported_by: [EV-0798, EV-0764, EV-0785, EV-0799, EV-0772]
+  related:
+  - {id: SICdb-L003, relation: related_to}
+  - {id: SICdb-L004, relation: related_to}
+  - {id: SICdb-I004, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-L003
+  title: >-
+    MEDS-DEV lists SICdb for mortality horizons that exceed the 1-year-from-admission death follow-up
+  statement: >-
+    Death is recorded only within one year (for some patients six months) of an admission, yet SICdb is in supported_datasets
+    of mortality/fixed_horizon/365d_after_first_24h_of_icu (window ends 366 days after ICU admission), new_diagnosis/after_discharge_30d_blackout/all_cause_mortality_365d
+    (365 days after hospital discharge) and disease_progression mortality tasks with 730- to 1825-day horizons.
+    In these tasks a death after the follow-up limit is labelled negative, so the label is partly wrong by construction.
+    The 2026-11 audit removed other datasets from fixed-horizon tasks for recording deaths 'for 0 days' after discharge
+    but kept SICdb.
+  scope: meds-dev
+  dataset_version: 1.0.8
+  etl_version: MEDS-DEV commit ec07466 (pins SICdb-MEDS 0.3.0)
+  observed_in: [SICdb_MEDS@0.3.0]
+  tags: ['missing:death-followup', 'meds-dev:task-support', 'leakage:death-source']
+  severity: high
+  affects_tasks: [mortality/fixed_horizon/365d_after_first_24h_of_icu, new_diagnosis/after_discharge_30d_blackout/all_cause_mortality_365d,
+    disease_progression/acute_myeloid_leukemia_mortality_730d, disease_progression/aortic_stenosis_mortality_1095d,
+    disease_progression/kidney_cancer_mortality_1095d, disease_progression/ovarian_cancer_mortality_1095d, disease_progression/prostate_cancer_mortality_1825d]
+  mitigation: >-
+    Do not use SICdb for horizons beyond roughly 180 days after the case admission without censoring.
+  supported_by: [EV-0800, EV-0801, EV-0798]
+  related:
+  - {id: SICdb-L002, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-08'
+- id: SICdb-L004
+  title: Out-of-hospital deaths of non-Austrian residents are under-ascertained
+  statement: >-
+    Long-term mortality comes from the Austrian statistics office, so deaths of patients living abroad (the hospital
+    is close to Germany) are often not reported. In 1.0.6 one-year mortality was 19.4% among the 25,466 admissions
+    with an Austrian address and 8.0% among the 1,200 with a non-Austrian address; the authors attribute part of
+    the gap to loss to follow-up. Residence is not in the released data, so the affected patients cannot be identified
+    or excluded.
+  scope: dataset
+  dataset_version: 1.0.6 (as reported in the paper)
+  tables: [cases]
+  tags: ['missing:death-followup', 'missing:informative']
+  severity: medium
+  affects_tasks: [mortality/fixed_horizon, mortality/post_discharge]
+  supported_by: [EV-0764, EV-0798]
+  related:
+  - {id: SICdb-L002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-L005
+  title: >-
+    Death times are imprecise: in-hospital deaths may be documented hours late, out-of-hospital deaths only to the
+    day
+  statement: >-
+    The maintainer states that the official in-hospital time of death may be documented at release from the ward,
+    up to 4 hours after the actual death, and that out-of-hospital deaths come from official data with day resolution
+    (up to 23 h 59 min error) while the stay is timed in seconds. In the MEDS-DEV full-release check, of 1,246 deaths
+    within +-24 h of the ICU discharge 997 were recorded before the case close (median 45 minutes earlier); the
+    remaining deaths fall after DISCHARGE, so tasks whose target ends at the first of ICU discharge or death label
+    them negative.
+  scope: dataset
+  dataset_version: 1.0.8
+  etl_version: 0.1.0 (the build checked in MEDS-DEV#363)
+  observed_in: [SICdb_MEDS@0.1.0]
+  tables: [cases]
+  tags: ['leakage:death-source', 'time:resolution']
+  severity: medium
+  affects_tasks: [mortality/in_icu, mortality/in_hospital, mortality/next_24h, mortality/decompensation]
+  mitigation: >-
+    For in-ICU or in-hospital mortality, also count a MEDS_DEATH shortly after the discharge event, or use the survival
+    state carried by DISCHARGE//<state> / HOSPITAL_DISCHARGE//<type> as the label source.
+  supported_by: [EV-0785, EV-0802]
+  related:
+  - {id: SICdb-L006, relation: related_to}
+  - {id: SICdb-Q001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-L006
+  title: >-
+    DISCHARGE//<state> and HOSPITAL_DISCHARGE//<type> codes carry ICU and hospital survival status
+  statement: >-
+    cases.DischargeState 'indicates survival on icu' and cases.HospitalDischargeType 'indicates survival'. The ETL
+    puts both reference ids into the codes DISCHARGE//<DischargeState> (at case close) and HOSPITAL_DISCHARGE//<HospitalDischargeType>
+    (on the hospital discharge day), so the code strings identify deaths in the ICU and in hospital. Any input window
+    that includes the discharge instant (inclusive end at an icu_discharge or hospital_discharge trigger) exposes
+    the outcome through the code, independently of MEDS_DEATH.
+  scope: etl
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [cases]
+  tags: ['leakage:label-in-codes', 'leakage:end-of-stay-timestamp']
+  severity: medium
+  affects_tasks: [mortality/post_discharge, readmission, new_diagnosis/after_discharge_30d_blackout]
+  mitigation: >-
+    For tasks predicted at discharge, exclude discharges whose DISCHARGE//* or HOSPITAL_DISCHARGE//* code is the
+    death state (look the ids up in metadata/codes.parquet), not only those with a MEDS_DEATH before the trigger.
+  supported_by: [EV-0774, EV-0791]
+  related:
+  - {id: SICdb-Q001, relation: related_to}
+  - {id: SICdb-L005, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-L007
+  title: >-
+    Whole-stay summaries (CRRT hours, KDIGO AKI stage, interventions, hospital stay length) sit on the case row
+  statement: >-
+    cases.HoursOfCRRT, HospitalStayDays, HospitalUnit ('last unit using this case'), DischargeUnit and the data_ref
+    fields derived from the stay (interventions performed, SARS-CoV-2 pneumonia, KDIGO_AKI_168 stage) have no timestamp
+    of their own. Joined naively at admission they leak the course of the stay. The ETL stamps CRRT_HOURS, DISCHARGE_UNIT,
+    HOSPITAL_UNIT and the 'derived' CASE_ATTR codes at the case close and HOSPITAL_STAY_DAYS at the hospital discharge;
+    only the eight Precondition/Premedication fields and NYHA class are dated to admission.
+  scope: etl
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [cases, data_ref]
+  tags: ['leakage:end-of-stay-timestamp', 'leakage:outcome-in-static', 'etl:design-choice']
+  severity: low
+  mitigation: >-
+    If prediction time is the ICU discharge, exclude CRRT_HOURS and CASE_ATTR derived codes when they encode the
+    label (for example AKI stage).
+  supported_by: [EV-0780, EV-0793, EV-0758]
+  related:
+  - {id: SICdb-T013, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-L008
+  title: >-
+    ICD10Main has no timestamp; the ETL stamps it at case close, while the paper says codes were assigned within
+    two days
+  statement: >-
+    The only coded diagnosis, cases.ICD10Main (from the ORBIS hospital system), carries no time. The ETL emits DIAGNOSIS//ICD//10GM//<code>
+    and the free-text DIAGNOSIS_SECONDARY_TEXT at the case close, reasoning that the main diagnosis 'is only settled
+    administratively at discharge'. The data descriptor instead states that 'all ICD10 codes have been encoded within
+    the first two days after admission', and a dataset user describes the field as the primary discharge diagnosis.
+    Either way the code is unavailable to models predicting during the stay, and for stays shorter than two days
+    the true coding time may be later than the case close. ETL versions up to 0.0.8 emitted the diagnosis untimed
+    (static).
+  scope: etl
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [cases]
+  tags: ['leakage:late-timestamped-codes', 'leakage:end-of-stay-timestamp', 'etl:design-choice']
+  severity: medium
+  affects_tasks: [new_diagnosis/after_discharge_30d_blackout, disease_progression]
+  supported_by: [EV-0792, EV-0803, EV-0804]
+  contradicted_by: [EV-0764]
+  related:
+  - {id: SICdb-M002, relation: related_to}
+  - {id: SICdb-C004, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-L009
+  title: >-
+    Hourly VITAL values are stamped at the start of the hour they summarise in ETL <= 0.4.0 (up to 59 minutes of
+    future)
+  statement: >-
+    A data_float_h row aggregates the minute values of the hour that starts at its Offset (minute i is at Offset
+    + i*60 in SICdb's own unpack script). SICdb-MEDS up to and including 0.4.0 stamps VITAL//<DataID> at Offset,
+    so a prediction made inside that hour sees the mean (or sum) of minutes that have not happened yet, and an input
+    window ending at trigger + 24 h includes the hour that starts there. The fix (Offset + 3600) is merged on main
+    but not released. MEDS-DEV's map predicates (VITAL//703, VITAL//706) are affected.
+  scope: etl
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [data_float_h]
+  tags: ['leakage:end-of-stay-timestamp', 'etl:known-bug', 'missing:sampling-aggregation']
+  severity: medium
+  affects_tasks: [abnormal_lab/vital/hypotension/first_24h, mortality, length_of_stay]
+  mitigation: Shift VITAL//* times by +1 hour when using a build of 0.4.0 or earlier.
+  supported_by: [EV-0805, EV-0806, EV-0807, EV-0808, EV-0778]
+  related:
+  - {id: SICdb-M004, relation: related_to}
+  - {id: SICdb-E002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-L010
+  title: >-
+    The administered amount sits on the medication START event in ETL <= 0.4.0, revealing how long an infusion will
+    run
+  statement: >-
+    medication.Amount is the 'full amount given regardless of time' of an entry; for a continuous entry it equals
+    rate times duration and is known only when the entry ends. SICdb-MEDS up to 0.4.0 puts Amount on MEDICATION_ADMINISTRATION//START//<DrugID>
+    (MEDICATION//<DrugID> before 0.3.0) next to MEDICATION_RATE at the same time, which together give the minutes
+    until the next rate change, pause or stop for the 2,314,248 continuous rows. On main (unreleased) the amount
+    moves to the END event. On every version a START is emitted only if Amount > 0.
+  scope: etl
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [medication]
+  tags: ['leakage:end-of-stay-timestamp', 'etl:known-bug', 'coding:value-conventions']
+  severity: low
+  supported_by: [EV-0809, EV-0810, EV-0811]
+  related:
+  - {id: SICdb-C008, relation: related_to}
+  - {id: SICdb-E002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-L011
+  title: >-
+    SAPS3 has no timestamp; the ETL stamps it at ICU admission although the score uses the first hour of ICU data
+  statement: >-
+    cases.saps3 is a per-case SAPS III score without a time. The ETL emits SAPS3 at ICU_ADMISSION with the comment
+    that it 'is scored on the first hour of ICU care', so the value can contain up to about an hour of information
+    after its timestamp; two cases score 0, which the ETL treats as missing. The documentation does not say when
+    the score was computed or entered.
+  scope: etl
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [cases]
+  tags: ['leakage:outcome-in-static', 'time:charttime-vs-storetime']
+  severity: low
+  affects_tasks: [mortality]
+  supported_by: [EV-0780, EV-0774]
+  verification: inferred
+  date_checked: '2026-12-08'
+- id: SICdb-M001
+  title: No microbiology, no clinical notes, no imaging and no waveforms; all free text was removed
+  statement: >-
+    The release consists of cases, laboratory, medication, data_float_h, data_ref, data_range, unitlog and the d_references
+    dictionary. There is no microbiology or culture table, no notes or reports ('All free-text fields have been
+    removed'), no imaging, and signal data is at most one value per minute. ricu defines no SICdb source for its
+    microbiology sampling concept (samp), so Sepsis-3 suspicion of infection cannot be built from cultures.
+  scope: dataset
+  dataset_version: 1.0.8
+  tags: ['missing:modality']
+  severity: medium
+  supported_by: [EV-0812, EV-0764, EV-0771, EV-0161]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-M002
+  title: >-
+    Only one ICD-10 main diagnosis per case is released; secondary diagnoses are available on request only
+  statement: >-
+    cases.ICD10Main/ICD10MainText hold the single primary diagnosis of the case (a valid ICD-10 primary code was
+    a prerequisite for inclusion). Secondary diagnoses are not in the release, so comorbidity indices and diagnosis-defined
+    cohorts are badly under-ascertained: a user found only about 70 cirrhosis cases, and an earlier MEDS-DEV check
+    found at most 81 subjects per diagnosis code. An open request for full diagnosis codes (June 2025) has no maintainer
+    answer. The ETL additionally emits cases.DiagnosisT2, a free-text secondary diagnosis, as text_value of DIAGNOSIS_SECONDARY_TEXT.
+  scope: dataset
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [cases]
+  tags: ['missing:concept-absent', 'missing:table']
+  severity: high
+  affects_tasks: [new_diagnosis/after_discharge_30d_blackout, disease_progression]
+  supported_by: [EV-0764, EV-0771, EV-0803, EV-0804, EV-0792]
+  related:
+  - {id: SICdb-S006, relation: related_to}
+  - {id: SICdb-L008, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-M003
+  title: >-
+    No procedure codes, DRG, billing or emergency-department data; surgery is described only by a few case fields
+  statement: >-
+    There are no coded procedures, DRGs or ED records. Surgery information is limited to case-level reference fields
+    (SurgicalSite, surgical admission type), data_ref intervention flags, and, for the cardiac-surgery cases (8.6%
+    per the ETL), begin/end offsets with bypass and cross-clamp times. data_range gives start/end times for 15 kinds
+    of invasive devices (lines, drains, catheters, airways, feeding tubes). cases.InterventionsText and HeartSurgeryAdditionalData
+    are documented but the ETL config does not read them.
+  scope: dataset
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [cases, data_range, data_ref]
+  tags: ['missing:table', 'missing:concept-absent']
+  severity: medium
+  supported_by: [EV-0774, EV-0813, EV-0814]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-M004
+  title: >-
+    The MEDS build contains hourly aggregates only; the once-per-minute signal stays packed in data_float_h.rawdata
+  statement: >-
+    data_float_h has one row per case, signal and hour with Val (the hourly aggregate), cnt (number of minute values
+    aggregated) and rawdata (60 little-endian IEEE-754 floats, all-zero bytes meaning no value). The ETL emits VITAL//<DataID>
+    with Val as numeric_value and cnt as the extension column n_samples and does not decode rawdata; minute-level
+    extraction is an open issue. Thresholds on VITAL codes therefore apply to hourly means (for example an hour
+    whose mean MAP is below 65 mmHg), not to single readings, and short excursions are averaged away.
+  scope: etl
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [data_float_h]
+  tags: ['missing:sampling-aggregation', 'missing:etl-dropped']
+  severity: medium
+  affects_tasks: [abnormal_lab/vital/hypotension/first_24h]
+  supported_by: [EV-0815, EV-0816, EV-0806, EV-0817, EV-0770]
+  related:
+  - {id: SICdb-C009, relation: related_to}
+  - {id: SICdb-L009, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-M005
+  title: >-
+    unitlog (ward transfers) is not extracted: orphan CaseIDs, unmapped units and implausible offsets
+  statement: >-
+    The documentation warns that MetaVision creates multiple unitlog entries and that the table 'is difficult to
+    interpret'; LogState is a raw unencoded value. On 1.0.8 the ETL authors found that 18.1% of its 139,968 rows
+    carry a CaseID absent from cases, 23.1% a HospitalUnit that is not a d_references key, only 61.5% of joined
+    rows have an offset inside the stay, and LogState is constant 0. The ETL therefore emits no transfer events;
+    ward information is limited to REFERRING_UNIT, DISCHARGE_UNIT and HOSPITAL_UNIT from cases.
+  scope: etl
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [unitlog]
+  tags: ['missing:etl-dropped', 'missing:linkage', 'quality:known-errors']
+  severity: medium
+  affects_tasks: [icu_transfer, readmission/icu/same_hospital_stay]
+  supported_by: [EV-0776, EV-0777]
+  related:
+  - {id: SICdb-T005, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-M006
+  title: >-
+    GCS was absent up to 1.0.6 and is not reliable in 1.0.7/1.0.8; ventilation and several scores lack harmonised
+    mappings
+  statement: >-
+    A user found no Glasgow Coma Scale in 1.0.6. The maintainer answered that GCS is included in 1.0.7/1.0.8 but
+    'won't help you in a scientific way because it is not mandatory on our icu and therefore not valid enough',
+    and that a low GCS is sometimes given to deeply sedated patients. ricu (built for 1.0.6) maps 66 of its 121
+    concepts for SICdb and has no SICdb source for GCS components, mechanical ventilation, CRP, insulin, death or
+    microbiology sampling, so GCS-, ventilation- and culture-dependent scores are incomplete there. 1.0.7 added
+    SOFA, RASS and NRS-11 as hourly items.
+  scope: dataset
+  dataset_version: 1.0.8
+  tables: [data_float_h]
+  tags: ['missing:concept-absent', 'missing:informative']
+  severity: medium
+  supported_by: [EV-0760, EV-0161, EV-0758]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-M007
+  title: data_ref rows with unknown CaseIDs and a placeholder field are dropped by the ETL
+  statement: >-
+    data_ref holds nominal per-case fields (comorbidities, premedication, interventions, NYHA class, KDIGO AKI stage).
+    On 1.0.8 the ETL authors report that 8,686 of about 381,000 rows (2.3%) carry a CaseID that is not in cases
+    and drop out of the join, and that FieldID 3096 (HeartSurgeryType) points on all 27,350 rows at a reference
+    whose value is the UI placeholder 'Add a new one'; it is excluded. Only the 11 RefIDs in use are decoded; any
+    other value would drop its row. Medication rows with Amount 0 (0.23%) emit no events.
+  scope: etl
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [data_ref, medication]
+  tags: ['missing:etl-dropped', 'quality:known-errors']
+  severity: low
+  supported_by: [EV-0793, EV-0810]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-M008
+  title: Respiratory rate and non-invasive blood pressure have lower coverage than other vitals
+  statement: >-
+    In the comparison with MIMIC-IV, respiratory rate and non-invasive blood pressure were less available than in
+    MIMIC-IV during the first ICU day; non-invasive pressure was present for under 30% of stays and falls off quickly,
+    while invasive pressure, heart rate and SpO2 were more complete. A ricu user reports that the ricu respiratory-rate
+    item (DataID 719) covers 71.8% of sampled stays in the first 24 hours and that an ECG-impedance item (2274)
+    covers 95.4% of the stays where 719 is missing.
+  scope: dataset
+  dataset_version: 1.0.6 (paper) and 1.0.8 (ricu issue)
+  tables: [data_float_h]
+  tags: ['missing:concept-absent', 'missing:informative']
+  severity: low
+  supported_by: [EV-0771, EV-0818]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-M009
+  title: >-
+    SICdb records ICU/IMC care only: no ward data, and a hospital readmission without ICU admission is invisible
+  statement: >-
+    Every case is an admission to the participating intensive or intermediate care units; the only information after
+    the case close is the hospital discharge day and type, later labs returned with neighbouring cases, and death
+    within a year. A later hospital admission that does not involve these units leaves no trace. Tasks that need
+    pre-ICU ward time (ICU transfer) or hospital-wide readmission are therefore structurally limited; a MEDS-DEV
+    audit found the in-hospital ICU-transfer cohort on SICdb to be 42 samples, all positive.
+  scope: dataset
+  dataset_version: 1.0.8
+  tags: ['missing:partial-cohort', 'missing:linkage']
+  severity: high
+  affects_tasks: [icu_transfer, readmission/hospital, readmission/hospital_or_death]
+  supported_by: [EV-0771, EV-0520, EV-0819]
+  related:
+  - {id: SICdb-S004, relation: related_to}
+  - {id: SICdb-S007, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-C001
+  title: >-
+    Everything is coded with local d_references ids; labels are partly German and live only in metadata/codes.parquet
+  statement: >-
+    All nominal fields and all item identifiers (labs, drugs, signals, devices, units, discharge states) are integers
+    that reference d_references.ReferenceGlobalID. Since the 0.1.0 rebuild the ETL keeps the raw id in the code
+    (LAB//<LaboratoryID>//<specimen>, VITAL//<DataID>, MEDICATION_ADMINISTRATION//START//<DrugID>, DEVICE//START//<DataID>,
+    DISCHARGE//<id>, CASE_ATTR//<FieldID>//<value>) and writes the name, unit and category to metadata/codes.parquet;
+    releases up to 0.0.8 used readable names in the code (e.g. VITAL//SPO2//%). Diagnosis texts are German, and
+    some reference values are German (e.g. the referring unit 'Notaufnahme').
+  scope: etl
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  introduced_by: [SICdb_MEDS@0.1.0]
+  tables: [d_references]
+  tags: ['coding:local-ids', 'coding:free-text', 'etl:design-choice']
+  severity: medium
+  mitigation: >-
+    Join metadata/codes.parquet (description, unit, category, parent_codes) before interpreting any code.
+  supported_by: [EV-0820, EV-0788, EV-0792, EV-0774]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-C002
+  title: >-
+    LOINC exists only for labs and only since 1.0.8; 10 'LOINC' values are local ids, and signals have none
+  statement: >-
+    1.0.8 added d_references.LOINC_code/LOINC_short/LOINC_long for laboratory items; earlier versions had no standard
+    vocabulary at all. On 1.0.8 the ETL authors count 403 of 427 lab analytes with a LOINC_code, of which 10 are
+    Salzburg-local identifiers (e.g. ZL-315, V00055, #NOCDAEXPORT#); the 393 well-formed ones map to 371 distinct
+    LOINC codes and are written as LOINC//<code> parents. None of the 73 SignalFloat items has a LOINC, so the ETL
+    itself assigns LOINC parents to 12 vital DataIDs plus WEIGHT and HEIGHT, taking the ids from WeavEHR and ricu.
+  scope: dataset
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [d_references, laboratory, data_float_h]
+  tags: ['coding:standard-vocab', 'coding:local-ids']
+  severity: medium
+  supported_by: [EV-0758, EV-0771, EV-0787, EV-0806]
+  related:
+  - {id: SICdb-Q003, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-C003
+  title: >-
+    Drugs have local DrugIDs only (no ATC or RxNorm); names were unified by an algorithm that can fail for compound
+    products
+  statement: >-
+    medication.DrugID references d_references; there is no ATC, RxNorm or other standard drug vocabulary. Because
+    Austrian drug naming is liberal, several proprietary products exist per substance, and the SICdb team unified
+    them with an algorithm that 'may' fail, e.g. for compound antihypertensives. On 1.0.8 the ETL authors count
+    710 DrugIDs split by d_references into Drug (561), Fluid (137), Food (9) and FoodKcal (3); the ETL exposes this
+    split as the metadata column category.
+  scope: dataset
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [medication, d_references]
+  tags: ['coding:standard-vocab', 'coding:local-ids']
+  severity: medium
+  supported_by: [EV-0789, EV-0810]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-C004
+  title: >-
+    Diagnoses are dotted ICD-10 codes that the ETL labels ICD-10-GM; a few values are non-canonical
+  statement: >-
+    SICdb documents ICD10Main only as 'ICD10 main code'. The ETL emits DIAGNOSIS//ICD//10GM//<code> (DIAGNOSIS//ICD10GM//<code>
+    before 0.3.0) and treats the codes as the German modification, because values arrive dotted and include '.x'
+    extension forms. Of 2,168 distinct values on 1.0.8, 15 are not canonical (extension codes such as C19.x1 and
+    a few typos) and get no ICD10GM parent, and 16 codes carry two German wordings because the classification was
+    re-worded over 2013-2021. Cross-dataset code lists written for ICD-10-CM need checking against these codes;
+    there are no Z85 personal-history codes.
+  scope: etl
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [cases]
+  tags: ['coding:icd-version-mix', 'coding:free-text']
+  severity: medium
+  affects_tasks: [new_diagnosis/after_discharge_30d_blackout, disease_progression]
+  supported_by: [EV-0792, EV-0774, EV-0778, EV-0520]
+  related:
+  - {id: SICdb-M002, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-08'
+- id: SICdb-C005
+  title: >-
+    Lab units come from d_references: 'g/L' on cell counts means 10^9/L, and some labs and vitals have no unit
+  statement: >-
+    An open ETL issue reports three unit problems that originate in d_references.ReferenceUnit as released: 20 LAB
+    codes (385,865 values), among them leukocytes, platelets and differential counts, carry 'g/L' where the values
+    are number concentrations in 10^9/L (giga per litre, case lost in the release); 26 LAB codes carry the placeholder
+    'None' and one a null unit (pH, oxygen saturation, INR, eGFR, urine specific gravity stored x1000, and others);
+    and 17 VITAL codes (6.7M values) have neither unit nor LOINC parent. The ETL passes ReferenceUnit through unchanged,
+    with one unit per code.
+  scope: dataset
+  dataset_version: 1.0.8
+  etl_version: 0.3.0 (build examined in the issue)
+  observed_in: [SICdb_MEDS@0.3.0]
+  tables: [d_references, laboratory, data_float_h]
+  tags: ['missing:units', 'missing:mixed-units', 'quality:known-errors']
+  severity: medium
+  affects_tasks: [abnormal_lab/cbc/leukocytosis, abnormal_lab/cbc/thrombocytopenia]
+  mitigation: >-
+    Treat 'g/L' on number-concentration analytes as 10^9/L; take units of unit-less labs from their LOINC parent.
+  supported_by: [EV-0821, EV-0822]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-C006
+  title: >-
+    Arterial blood-gas results are flagged by LaboratoryType; the ETL splits each lab code into ARTERIAL and UNSPEC
+  statement: >-
+    laboratory.LaboratoryType marks 'special laboratory types, i.e. arterial blood gas'. On 1.0.8 it takes one non-null
+    value (2296, Arterial; 10.8M of 17.9M rows); 28 of 427 analytes occur both with and without it. The ETL encodes
+    this as LAB//<LaboratoryID>//ARTERIAL versus LAB//<LaboratoryID>//UNSPEC (455 codes). UNSPEC is not 'venous':
+    it covers central-lab samples and blood-gas runs not flagged arterial, and urine analytes are separate LaboratoryIDs.
+    The paper reports that 75.8% of lab values in 1.0.6 come from blood-gas analysis.
+  scope: etl
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [laboratory]
+  tags: ['coding:value-conventions', 'etl:design-choice']
+  severity: medium
+  affects_tasks: [abnormal_lab]
+  supported_by: [EV-0787, EV-0786, EV-0764]
+  related:
+  - {id: SICdb-S005, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-C007
+  title: Weight is stored in grams and binned to 5 kg, height binned to 5 cm; 0 marks missing
+  statement: >-
+    cases.WeightOnAdmission is documented as 'Rounded to +-5kg' but holds grams (median 75,000 per the ETL authors);
+    ricu divides by 1000 as well. HeightOnAdmission is rounded to 5 cm. On 1.0.8, 33 cases carry 0 for both, a missing-value
+    placeholder. The ETL emits WEIGHT in kg and HEIGHT in cm at the case admission and no event for zeros. Implausible
+    height/weight entries (flipped values, missing zeroes) were corrected manually in 207 cases in 1.0.6 and further
+    ones in earlier versions.
+  scope: dataset
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [cases]
+  tags: ['coding:value-conventions', 'missing:censored-values', 'quality:known-errors']
+  severity: low
+  supported_by: [EV-0774, EV-0779, EV-0780, EV-0161, EV-0764]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-C008
+  title: >-
+    Medication Amount is per entry and AmountPerMinute a per-minute rate in the same unit; the rate unit was mislabelled
+    until after 0.4.0
+  statement: >-
+    medication.Amount is the 'full amount given regardless of time' and AmountPerMinute the 'dosage per minute',
+    both in the unit d_references gives for the drug. For a bolus AmountPerMinute merely restates Amount over the
+    nominal 60 seconds. The ETL emits MEDICATION_RATE//<DrugID> only for continuous entries (IsSingleDose == 0),
+    but up to 0.4.0 its unit in codes.parquet is the bare amount unit (e.g. mL instead of mL/min); main (unreleased)
+    appends '/min'. ricu converts SICdb vasopressor rates with AmountPerMinute * 10^6 / weight.
+  scope: etl
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [medication]
+  tags: ['coding:value-conventions', 'missing:mixed-units', 'etl:known-bug']
+  severity: medium
+  supported_by: [EV-0789, EV-0823, EV-0810, EV-0824]
+  related:
+  - {id: SICdb-L010, relation: related_to}
+  - {id: SICdb-E002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-C009
+  title: >-
+    data_float_h.Val is a mean for most signals but a sum for quantitative ones, with no per-item flag
+  statement: >-
+    MetaVision does not distinguish qualitative signals (e.g. blood pressure) from quantitative ones (e.g. drainage
+    volume); SICdb decided this programmatically and stored 'the sum instead of average' for the latter. Nothing
+    in data_float_h or d_references documents which DataIDs are sums. The ETL authors verified on 1.0.8 that per-hour
+    drug-dose items equal the amount delivered in the hour and that urine output (DataID 725) has a median of 50
+    per hour. The table also contains ventilator settings and, since 1.0.7, scores (SOFA, RASS, NRS) as items with
+    a single value per hour.
+  scope: dataset
+  dataset_version: 1.0.8
+  etl_version: main after 0.4.0 (commit e1c27c6, unreleased)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [data_float_h]
+  tags: ['coding:value-conventions', 'missing:sampling-aggregation']
+  severity: medium
+  supported_by: [EV-0815, EV-0807]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-C010
+  title: >-
+    AdmissionFormHasSepsis is the admitting physician's impression from the SAPS3 form, not a Sepsis-3 label
+  statement: >-
+    cases.AdmissionFormHasSepsis is a mandatory admission-form field. The maintainer confirms it reflects the 'admitting
+    physician's clinical impression, it is a SAPS3 field' and 'may have observer bias'. The ETL emits it as SEPSIS_ON_ADMISSION//<id>
+    at the case admission. It must not be used as a criteria-based sepsis label.
+  scope: dataset
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [cases]
+  tags: ['coding:value-conventions']
+  severity: low
+  supported_by: [EV-0785, EV-0790]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-Q001
+  title: >-
+    Death fields contradict each other in a few dozen cases (dead at discharge without OffsetOfDeath, and the reverse)
+  statement: >-
+    A user of 1.0.6 found 34 cases with an in-hospital outcome of death and 36 with an ICU outcome of death but
+    an empty OffsetOfDeath, and 12 cases with OffsetOfDeath and ICU death but hospital discharge recorded as survival.
+    The maintainer attributed these most likely to human error; the issue is still open and no release note mentions
+    a correction. In the MEDS build such cases have a death-state discharge code without MEDS_DEATH, or the reverse,
+    so labels based on MEDS_DEATH alone and labels based on discharge codes disagree.
+  scope: dataset
+  dataset_version: 1.0.6 (reported; no fix documented for 1.0.8)
+  tables: [cases]
+  tags: ['quality:known-errors', 'leakage:death-source']
+  severity: medium
+  affects_tasks: [mortality/in_icu, mortality/in_hospital]
+  supported_by: [EV-0785]
+  related:
+  - {id: SICdb-L006, relation: related_to}
+  - {id: SICdb-L005, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-Q002
+  title: >-
+    The official field documentation is wrong or stale in several places (death offset, surgery offsets, laboratory
+    columns)
+  statement: >-
+    Measured against the 1.0.8 files by the ETL authors: OffsetOfDeath is relative to each case's own admission,
+    not 'from primary admission' as the cases page says (per-case values of a patient differ, and case offset plus
+    death offset agree to the second for all 713 multi-case deaths); HeartSurgeryBeginOffset/EndOffset are relative
+    to the case admission, not 'from ICU admission'; laboratory.csv has no PatientID column although the documentation
+    lists one (and names the item column DrugID instead of LaboratoryID); data_range.Data is entirely null. The
+    wiki also lists a treatment table that is not among the released files.
+  scope: dataset
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [cases, laboratory, data_range]
+  tags: ['quality:documentation-drift', 'quality:known-errors']
+  severity: medium
+  mitigation: >-
+    Trust the CSV headers and the ETL's measured semantics over the wiki/PDF field descriptions.
+  supported_by: [EV-0788, EV-0787, EV-0774, EV-0786, EV-0825]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-Q003
+  title: >-
+    Some laboratory LOINC assignments in d_references are wrong (leukocyte differentials, a 'body temperature' lab)
+  statement: >-
+    An open ETL issue reports that four lab items carry LOINC codes for differentials per 100 leukocytes (737-7,
+    714-6, 744-3, 707-0) while their values look like absolute counts. The ETL config withholds the LOINC parent
+    8310-5 (body temperature) from the one lab analyte that carries it, because its values (median 55.6 on 1.0.8)
+    cannot be a body temperature. 22 LOINC codes are each shared by two SICdb analytes. LOINC-based cross-dataset
+    predicates therefore need a plausibility check per item.
+  scope: dataset
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [d_references, laboratory]
+  tags: ['quality:known-errors', 'coding:standard-vocab']
+  severity: low
+  supported_by: [EV-0821, EV-0787]
+  related:
+  - {id: SICdb-C002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-Q004
+  title: >-
+    Heart-rate items are easy to confuse: 708 is the SpO2-derived rate, 707 the ECG rate (mis-mapped before 1.0.6)
+  statement: >-
+    Release 1.0.6 fixed 'the invalid mapping of the ecg heart rate signal' (DataID 707) and renamed the heart-rate
+    signals. An open ricu issue (ricu 0.6.3, SICdb 1.0.8) reports that d_references names 708 HeartRateSPO2, 707
+    HeartRateECG and 724 HeartRateABP, and that ricu's hr concept (708) shows a 24-hour maximum above 180/min in
+    20.2% of sampled stays versus 0.1% for 707, while 707 has hourly values of exactly 0 in 9.3% of stays. The MEDS
+    ETL attaches the generic heart-rate LOINC parent (8867-4) to VITAL//708 only, following WeavEHR and ricu.
+  scope: dataset
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [data_float_h, d_references]
+  tags: ['quality:known-errors', 'coding:local-ids']
+  severity: medium
+  mitigation: >-
+    Choose the heart-rate DataID deliberately (707 ECG, 708 pulse oximetry, 724 arterial line) and filter zeros
+    and implausible maxima.
+  supported_by: [EV-0758, EV-0759, EV-0818, EV-0806]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-Q005
+  title: >-
+    SICdb is deliberately not cleaned: implausible values remain, and several fields are generated by rules or models
+  statement: >-
+    The authors state that SICdb is a real-world dataset that 'may contain implausible values' and that they chose
+    not to preprocess most data; only sex, height and weight were corrected manually. Some published fields were
+    'computed using machine learning methods, rules and manual edits', with an expected validity above 95%. Derived
+    fields include KDIGO_AKI_168, for which the changelog itself advises caution with urine-output-based KDIGO in
+    automated data.
+  scope: dataset
+  dataset_version: 1.0.8
+  tags: ['quality:known-errors']
+  severity: low
+  supported_by: [EV-0757, EV-0764, EV-0826, EV-0759]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-E001
+  title: >-
+    SICdb-MEDS 0.4.0 is a single MESSY config: it maps six tables, skips unitlog and rawdata, and keeps ids in codes
+  statement: >-
+    The latest release (0.4.0, 2026-11-27) targets SICdb 1.0.8 and is a pure-config MEDS-Extract (>= 0.9.2) pipeline
+    run as `meds-extract-run spec=SICdb`, with suMEDS post-stages that normalise units to UCUM and add LOINC names.
+    It maps cases, laboratory, medication, data_ref, data_range and the hourly values of data_float_h (d_references
+    feeds code metadata) and extracts neither unitlog nor the minute-level rawdata. The full build has 21,566 subjects,
+    68,584,759 measurements and 4,547 codes.
+  scope: etl
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [cases, laboratory, medication, data_ref, data_range, data_float_h, unitlog]
+  tags: ['etl:design-choice', 'missing:etl-dropped']
+  severity: info
+  supported_by: [EV-0827, EV-0828, EV-0788, EV-0829]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-E002
+  title: The default branch has three unreleased output changes while still reporting version 0.4.0
+  statement: >-
+    After the 0.4.0 tag, main merged three changes that alter the output: the administered amount moves from the
+    medication START to the END event, MEDICATION_RATE units gain '/min', and VITAL values move from the start to
+    the end of their hour. pyproject.toml on main still says version 0.4.0, and the committed full-build fingerprint
+    from main records dataset_version '1.0.8:0.4.0'. A build from a git checkout is therefore indistinguishable
+    by version string from a PyPI 0.4.0 build, although event times and values differ; the version check proposed
+    for MEDS-DEV compares exactly this string.
+  scope: etl
+  dataset_version: 1.0.8
+  etl_version: main after 0.4.0 (commit e1c27c6, unreleased)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [medication, data_float_h]
+  tags: ['etl:version-drift']
+  severity: medium
+  supported_by: [EV-0778, EV-0829, EV-0772, EV-0031]
+  related:
+  - {id: SICdb-L009, relation: related_to}
+  - {id: SICdb-L010, relation: related_to}
+  - {id: SICdb-C008, relation: related_to}
+  - {id: SICdb-S001, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-08'
+- id: SICdb-E003
+  title: Released cohorts built before the August 2026 hotfix have every subject's sex inverted
+  statement: >-
+    d_references defines Sex 735 = male and 736 = female, but the old pre_MEDS.py mapped them the other way round,
+    so builds from releases 0.0.1-0.0.7 label all 21,566 subjects with the wrong sex and describe SICdb as 62% female
+    when it is 62% male. The mapping was fixed on main on 2026-08-10; pre_MEDS.py at tag 0.0.8 has the correct mapping
+    and the config-based releases from 0.1.0 carry it in messy.yaml. Any result that took sex from an older SICdb
+    MEDS cohort is swapped.
+  scope: etl
+  dataset_version: 1.0.8
+  etl_version: 0.0.1-0.0.7 (bug); fixed from 0.0.8
+  observed_in: [SICdb_MEDS@0.0.1, SICdb_MEDS@0.0.7, SICdb_MEDS@0.0.8]
+  tables: [cases]
+  tags: ['etl:known-bug', 'quality:known-errors']
+  severity: high
+  supported_by: [EV-0830, EV-0831, EV-0832, EV-0833, EV-0161]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-E004
+  title: >-
+    ETL code names changed twice: the 0.1.0 rebuild replaced the whole scheme, and 0.3.0 renamed ICD, interval and
+    stay-id codes
+  statement: >-
+    Releases up to 0.0.8 used a Python pre-MEDS step with readable codes (e.g. VITAL//SPO2//%, LAB//LOINC//2823-3//mmol/L,
+    bare ADMISSION and DISCHARGE), untimed diagnoses and only one DISCHARGE per subject. 0.1.0 (2026-11-02) rebuilt
+    everything as a MESSY config with id-based codes and per-case events. 0.3.0 (2026-11-20) renamed DIAGNOSIS//ICD10GM//
+    to DIAGNOSIS//ICD//10GM//, MEDICATION//<id> and MEDICATION_END//<id> to MEDICATION_ADMINISTRATION//START|END//<id>,
+    DEVICE//<id>//START|END to DEVICE//START|END//<id>, HEART_SURGERY_BEGIN/END to HEART_SURGERY//START|END, parents
+    to VOCAB//CODE, and the column CaseID to icustay_id. Predicates and feature lists are not portable across these
+    versions.
+  scope: etl
+  dataset_version: 1.0.8
+  etl_version: 0.0.8, 0.1.0, 0.3.0
+  observed_in: [SICdb_MEDS@0.0.8, SICdb_MEDS@0.1.0, SICdb_MEDS@0.3.0]
+  introduced_by: [SICdb_MEDS@0.3.0]
+  tags: ['etl:version-drift']
+  severity: medium
+  supported_by: [EV-0778, EV-0804, EV-0802, EV-0834, EV-0828]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-E005
+  title: >-
+    One MEDS_DEATH per subject is obtained by collapsing identical per-case death rows; deaths are case-relative
+    offsets
+  statement: >-
+    OffsetOfDeath is stored on every case of a patient within a year of the death, relative to that case's admission.
+    The ETL emits MEDS_DEATH from every such case without icustay_id; because all cases of a patient resolve to
+    the same instant (zero spread across the 713 multi-case deaths on 1.0.8), MEDS-Extract's row de-duplication
+    leaves one death per subject. Restricting to the first case would have lost 518 of 4,142 deaths, since a death
+    more than a year after the first admission but within a year of a later one is recorded only on the later case.
+  scope: etl
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [cases]
+  tags: ['leakage:death-source', 'etl:design-choice']
+  severity: info
+  supported_by: [EV-0799, EV-0765]
+  related:
+  - {id: SICdb-L002, relation: related_to}
+  - {id: SICdb-Q002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-S001
+  title: >-
+    MEDS-DEV pins SICdb-MEDS 0.3.0 while 0.4.0 is released; the pinned build has the admission-time survival-window
+    leak
+  statement: >-
+    src/MEDS_DEV/datasets/SICdb/requirements.txt pins SICdb-MEDS==0.3.0 and the predicates are written for 0.3.0
+    codes. The codes are unchanged in 0.4.0, but 0.3.0 stamps SURVIVAL_OBSERVATION_WINDOW at admission (SICdb-L001).
+    The December 2026 leakage audit ran on a 0.4.0 build, so audited results and builds from the pin differ, and
+    nothing in MEDS-DEV currently checks which ETL version a dataset directory was built with (a check is proposed
+    in an open PR).
+  scope: meds-dev
+  dataset_version: 1.0.8
+  etl_version: MEDS-DEV commit ec07466 (pins SICdb-MEDS 0.3.0)
+  observed_in: [SICdb_MEDS@0.3.0]
+  tags: ['etl:version-drift', 'meds-dev:predicates']
+  severity: high
+  affects_tasks: [mortality, abnormal_lab, length_of_stay, readmission]
+  supported_by: [EV-0797, EV-0781, EV-0031, EV-0778]
+  related:
+  - {id: SICdb-L001, relation: related_to}
+  - {id: SICdb-E002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-S002
+  title: >-
+    MEDS-DEV's hospital_admission is the PDMS case start and hospital_discharge a day-resolution event; ICU predicates
+    are separate
+  statement: >-
+    SICdb records no hospital admission time. MEDS-DEV defines hospital_admission as ^ADMISSION//.* (the case start,
+    which may be a preceding surgery but is not the hospital admission), hospital_discharge as ^HOSPITAL_DISCHARGE//.*
+    (day resolution), icu_admission as ICU_ADMISSION and icu_discharge as ^DISCHARGE//.* (case close). 'First 24
+    h of hospital admission' tasks therefore start at PDMS admission, usually hours before ICU arrival, and time
+    before the case (HospitalStayDays 'including pre icu') is not represented. On the full 0.1.0 build, admission
+    <= ICU admission held on 100% of cases, ICU admission <= ICU discharge on 99.8% and ICU discharge <= hospital
+    discharge on 99.5%.
+  scope: meds-dev
+  dataset_version: 1.0.8
+  etl_version: MEDS-DEV commit ec07466 (pins SICdb-MEDS 0.3.0)
+  observed_in: [SICdb_MEDS@0.3.0]
+  tags: ['meds-dev:predicates', 'structure:stay-definition']
+  severity: medium
+  affects_tasks: [mortality/in_hospital, length_of_stay/hospital, readmission/hospital, abnormal_lab, icu_transfer]
+  supported_by: [EV-0781, EV-0802, EV-0774]
+  related:
+  - {id: SICdb-T004, relation: related_to}
+  - {id: SICdb-T007, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-S003
+  title: >-
+    64 MEDS-DEV task files list SICdb, but the dataset README still names only the original eight
+  statement: >-
+    At MEDS-DEV commit ec07466, 64 of 252 task files have SICdb in supported_datasets (abnormal_lab, disease_progression,
+    icu_transfer/next_24h, length_of_stay, mortality, new_diagnosis and readmission families). The SICdb README's
+    'Supported Tasks' section lists eight tasks ('Every current task'), the state at the time the dataset was added.
+    SICdb has no demo build, so none of these pairs is exercised by the integration tests. Tasks are listed only
+    with at least 10 positive and 10 negative labels per split under ACES 0.8.2.
+  scope: meds-dev
+  dataset_version: 1.0.8
+  etl_version: MEDS-DEV commit ec07466 (pins SICdb-MEDS 0.3.0)
+  observed_in: [SICdb_MEDS@0.3.0]
+  tags: ['meds-dev:task-support']
+  severity: low
+  supported_by: [EV-0608, EV-0770, EV-0835]
+  verification: inferred
+  date_checked: '2026-12-08'
+- id: SICdb-S004
+  title: >-
+    ICU-transfer tasks do not make sense on SICdb: dropped from in_hospital/first_24h, still listed for next_24h/first_24h
+  statement: >-
+    Every SICdb case is an ICU/IMC admission, so there is no ward population from which a transfer could be predicted.
+    The 2026-11 audit removed SICdb from icu_transfer/in_hospital/first_24h because its cohort had 42 samples, all
+    positive. SICdb is still in supported_datasets of icu_transfer/next_24h/first_24h; an open PR (2026-12-08) proposes
+    removing it there too, on the population argument.
+  scope: meds-dev
+  dataset_version: 1.0.8
+  etl_version: MEDS-DEV commit ec07466 (pins SICdb-MEDS 0.3.0)
+  observed_in: [SICdb_MEDS@0.3.0]
+  tags: ['meds-dev:task-support', 'missing:partial-cohort']
+  severity: medium
+  affects_tasks: [icu_transfer/in_hospital/first_24h, icu_transfer/next_24h/first_24h]
+  supported_by: [EV-0819, EV-0405, EV-0307, EV-0835]
+  related:
+  - {id: SICdb-M009, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-S005
+  title: >-
+    Lab predicates are item-id lists chosen via LOINC; bicarbonate is blood-gas only; no potassium, glucose or SpO2
+    predicate
+  statement: >-
+    MEDS-DEV's SICdb lab predicates list LAB//<LaboratoryID>//<specimen> codes whose LOINC parent measures the analyte
+    in blood, serum or plasma with a unit matching the task threshold: creatinine 367, 368; sodium 469 and 686 (arterial
+    and unspecified; urine sodium 470 excluded); bicarbonate 666 (both specimens), 456, 667 (blood gas only, as
+    SICdb has no serum bicarbonate); haemoglobin 289 and 658; leukocytes 301 (neutrophil percentage 230 excluded);
+    platelets 314, 315; MAP VITAL//703 and 706. There are no predicates for potassium, glucose or SpO2. An earlier
+    predicate set for ETL 0.0.8 gave 0% creatinine prevalence, 0 hypotension samples and counted neutrophil percentage
+    as WBC before it was corrected.
+  scope: meds-dev
+  dataset_version: 1.0.8
+  etl_version: MEDS-DEV commit ec07466 (pins SICdb-MEDS 0.3.0)
+  observed_in: [SICdb_MEDS@0.3.0]
+  tags: ['meds-dev:predicates', 'coding:local-ids']
+  severity: medium
+  affects_tasks: [abnormal_lab]
+  supported_by: [EV-0822, EV-0802, EV-0804]
+  related:
+  - {id: SICdb-C006, relation: related_to}
+  - {id: SICdb-C005, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: SICdb-S006
+  title: Diagnosis-based MEDS-DEV tasks on SICdb rest on one primary diagnosis per ICU case
+  statement: >-
+    MEDS-DEV defines 41 diagnosis-group predicates for SICdb as regexes on DIAGNOSIS//ICD//10GM//<code> and lists
+    SICdb for 13 diagnosis-based new_diagnosis tasks and 7 disease_progression tasks. Because only the main diagnosis
+    of each ICU case exists, 'first diagnosis' means first ICU case whose primary diagnosis is that disease, 'no
+    history' means no earlier ICU case with it as primary diagnosis, and a 'new diagnosis after discharge' requires
+    an ICU readmission with that primary diagnosis. History predicates based on Z85 codes match nothing. Prevalences
+    and labels are not comparable with hospital-wide datasets.
+  scope: meds-dev
+  dataset_version: 1.0.8
+  etl_version: MEDS-DEV commit ec07466 (pins SICdb-MEDS 0.3.0)
+  observed_in: [SICdb_MEDS@0.3.0]
+  tags: ['meds-dev:predicates', 'missing:concept-absent', 'meds-dev:task-support']
+  severity: high
+  affects_tasks: [new_diagnosis/after_discharge_30d_blackout, disease_progression]
+  supported_by: [EV-0836, EV-0393, EV-0520, EV-0771, EV-0837]
+  related:
+  - {id: SICdb-M002, relation: related_to}
+  - {id: SICdb-L003, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-08'
+- id: SICdb-S007
+  title: >-
+    Readmission tasks on SICdb can only see ICU re-admissions, and each case carries its own hospital-discharge
+    event
+  statement: >-
+    With hospital_admission mapped to the case start, a 'hospital readmission within 30 days' is in fact a new ICU/IMC
+    case within 30 days of the previous case's hospital discharge day; readmissions that do not reach the participating
+    units are labelled negative. A second ICU case during the same hospital stay starts before the first case's
+    HOSPITAL_DISCHARGE event and has a HOSPITAL_DISCHARGE of its own, computed from its own admission offset, so
+    one real hospital discharge can appear as two events a few hours apart. Death within a year is available as
+    a competing event. The audit reports 2,034 samples for readmission/icu/30d on SICdb after adding a 12-hour gap.
+  scope: meds-dev
+  dataset_version: 1.0.8
+  etl_version: MEDS-DEV commit ec07466 (pins SICdb-MEDS 0.3.0)
+  observed_in: [SICdb_MEDS@0.3.0]
+  tags: ['meds-dev:predicates', 'structure:stay-definition', 'missing:partial-cohort']
+  severity: medium
+  affects_tasks: [readmission/hospital/30d, readmission/hospital_or_death/30d, readmission/icu/30d, readmission/icu/same_hospital_stay]
+  supported_by: [EV-0038, EV-0781, EV-0779, EV-0520]
+  related:
+  - {id: SICdb-M009, relation: related_to}
+  - {id: SICdb-T007, relation: related_to}
+  - {id: SICdb-T010, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-08'
+- id: SICdb-S008
+  title: >-
+    Publicly reported cohort sizes for the first eight tasks: anemia and hypotension cohorts are small
+  statement: >-
+    On the full 1.0.8 build with SICdb-MEDS 0.1.0, MEDS-DEV reported: mortality/in_icu/first_24h 9,528 samples (6.4%
+    positive); elevated creatinine 10,654 (4.4%); hyponatremia 10,284 (16.9%); metabolic acidosis 3,980 (8.9%);
+    anemia 1,268 (33.5%); leukocytosis 5,560 (15.5%); thrombocytopenia 9,478 (14.8%); hypotension 3,274 (22.0%).
+    Anemia and hypotension are small because those tasks exclude stays already abnormal in the first 24 hours and
+    the median SICdb haemoglobin is 9.4 g/dL. The numbers predate the later task-definition audits and the unreleased
+    VITAL timing change.
+  scope: meds-dev
+  dataset_version: 1.0.8
+  etl_version: MEDS-DEV#363 (SICdb-MEDS 0.1.0)
+  observed_in: [SICdb_MEDS@0.1.0]
+  tags: ['meds-dev:task-support']
+  severity: info
+  affects_tasks: [abnormal_lab, mortality/in_icu/first_24h]
+  supported_by: [EV-0802, EV-0805]
+  verification: verified
+  date_checked: '2026-12-08'

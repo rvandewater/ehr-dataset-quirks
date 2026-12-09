@@ -1,0 +1,289 @@
+# Task support: status of each capability an ACES task may need. Schema: schema/task_support.schema.json.
+dataset: MOVER
+etl_release: 0.1.0
+capabilities:
+- capability: hospital_admission
+  status: supported-with-caveat
+  code_pattern: HOSPITAL_ADMISSION
+  caveats: >-
+    Literal HOSPITAL_ADMISSION at HOSP_ADMSN_TIME, only for stays that have a discharge time and only for stays
+    containing a surgery. No stay id (stay = patient + admission time). 3,419 surgeries outside patient_information
+    have no admission event.
+  findings: [MOVER-M001, MOVER-T008, MOVER-M005]
+  verification: verified
+  supported_by: [EV-1026, EV-1025, EV-1029]
+- capability: hospital_discharge
+  status: supported-with-caveat
+  code_pattern: ^HOSPITAL_DISCHARGE//.*
+  caveats: >-
+    HOSPITAL_DISCHARGE//{disposition} at HOSP_DISCH_TIME with LOS (days) as numeric_value. Visit diagnoses, complication
+    records, the ICU flag and MEDS_DEATH share this timestamp. Fewer than 20 stays have two discharge versions.
+  findings: [MOVER-T003, MOVER-T004, MOVER-L004]
+  verification: verified
+  supported_by: [EV-1026, EV-1025, EV-1029]
+- capability: icu_admission
+  status: not-possible
+  caveats: >-
+    MOVER records ICU care only as a per-surgery flag without times; the ETL emits ICU_ADMISSION_FLAG//Yes|No at
+    the hospital discharge. MEDS-DEV leaves icu_admission undefined.
+  findings: [MOVER-M003]
+  verification: verified
+  supported_by: [EV-1028, EV-1029, EV-1026]
+- capability: icu_discharge
+  status: not-possible
+  caveats: No ICU times in the release.
+  findings: [MOVER-M003]
+  verification: verified
+  supported_by: [EV-1028, EV-1029]
+- capability: ed_visit
+  status: not-possible
+  caveats: >-
+    No emergency-department encounter table or event; some flowsheet templates are charted in the emergency department,
+    but there is no ED arrival or departure.
+  findings: []
+  verification: inferred
+  supported_by: [EV-1038, EV-1029]
+- capability: death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH
+  caveats: >-
+    MEDS_DEATH only for in-hospital deaths (disposition Expired or Coroner), at the discharge time; 431 events of
+    430 subjects. No death after discharge is recorded. The paper's 1,023 counts surgery rows.
+  findings: [MOVER-M002, MOVER-Q003, MOVER-T004]
+  verification: verified
+  supported_by: [EV-1026, EV-1025, EV-1027]
+- capability: birth
+  status: supported-with-caveat
+  code_pattern: MEDS_BIRTH
+  caveats: >-
+    MEDS_BIRTH = first admission minus (age in whole years + 0.5); ages capped at 90; all 39,683 subjects have one.
+  findings: [MOVER-T002]
+  verification: verified
+  supported_by: [EV-1026, EV-1025, EV-1027]
+- capability: surgery
+  status: supported-with-caveat
+  code_pattern: OR_IN ; OR_OUT ; ^PRIMARY_PROCEDURE//.* ; ANESTHESIA//START ; ANESTHESIA//END
+  caveats: >-
+    OR_IN / OR_OUT (operating-room entry and exit) with operation_id, ANESTHESIA//START / ANESTHESIA//END, and one
+    PRIMARY_PROCEDURE//{name} per surgery. About a tenth of surgeries have no OR times: their PRIMARY_PROCEDURE
+    sits at anesthesia start or at the end of the surgery date / discharge. 3,419 surgeries known from other tables
+    have no surgery events at all.
+  findings: [MOVER-M006, MOVER-T009, MOVER-M005]
+  verification: verified
+  supported_by: [EV-1032, EV-1025, EV-1029]
+- capability: in_hospital_death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH ; ^HOSPITAL_DISCHARGE//(Expired|Coroner)$
+  caveats: >-
+    MEDS_DEATH at the discharge time equals HOSPITAL_DISCHARGE//Expired or //Coroner. Well defined per stay, but
+    the time is the discharge time, and ties with the discharge code require an exclusive window end.
+  findings: [MOVER-M002, MOVER-T004, MOVER-L003]
+  verification: verified
+  supported_by: [EV-1026, EV-1025, EV-1024]
+- capability: post_discharge_death
+  status: not-possible
+  caveats: >-
+    No death registry linkage; a death after discharge is recorded only if it ends a later surgical stay.
+  findings: [MOVER-M002]
+  verification: verified
+  supported_by: [EV-1025, EV-1024]
+- capability: readmission_linkage
+  status: supported-with-caveat
+  caveats: >-
+    The hashed MRN links a patient's stays (after repairing ids in scientific notation), and intervals within a
+    patient are preserved. Only stays with a surgery exist, so readmission means surgical readmission; unrecorded
+    surgical episodes (3,419 surgeries) have no admission events.
+  findings: [MOVER-M001, MOVER-Q001, MOVER-M005]
+  verification: verified
+  supported_by: [EV-1028, EV-1025, EV-1024, EV-1044]
+- capability: longitudinal_history
+  status: supported-with-caveat
+  caveats: >-
+    Flowsheets, labs and medications extend before and after stays (flowsheet pre-op rows reach years back), but
+    median first-to-last span is 31 days, diagnoses exist only at surgical stays, and the full diagnosis history
+    is untimed (opt-in spec only).
+  findings: [MOVER-M011, MOVER-M009, MOVER-Q006]
+  verification: verified
+  supported_by: [EV-1036, EV-1035, EV-1019]
+- capability: diagnosis_codes
+  status: supported-with-caveat
+  code_pattern: ^DIAGNOSIS//ICD//9CM//.*
+  caveats: >-
+    DIAGNOSIS//ICD//9CM//{dotted code} from patient_visit (80,885 events, 32,299 subjects) and DIAGNOSIS//NAME//{name}
+    for rows without a code. No ICD-10 in the default build. Opt-in spec adds BILLING//ICD10CM// and DIAGNOSIS_HISTORY//.
+  findings: [MOVER-C001, MOVER-M009, MOVER-M007]
+  verification: verified
+  supported_by: [EV-1033, EV-1027, EV-1035]
+- capability: diagnosis_codes_timestamped
+  status: not-possible
+  caveats: >-
+    Diagnoses have no time in MOVER. Visit diagnoses are placed at the discharge of the surgery's stay; billing
+    and history codes (opt-in) at the subject's last event.
+  findings: [MOVER-T003, MOVER-L001]
+  verification: verified
+  supported_by: [EV-1033, EV-1025, EV-1035]
+- capability: procedure_codes
+  status: supported-with-caveat
+  code_pattern: ^PRIMARY_PROCEDURE//.*
+  caveats: >-
+    No coded procedures in the default build: PRIMARY_PROCEDURE//{free-text name} at the surgery's time and PROCEDURE_EVENT//{name}
+    from the anesthesia record. ICD-10-PCS and CPT/HCPCS exist only as untimed BILLING// codes in the opt-in spec.
+  findings: [MOVER-C004, MOVER-L001]
+  verification: verified
+  supported_by: [EV-1032, EV-1038, EV-1035]
+- capability: discharge_disposition
+  status: supported
+  code_pattern: ^HOSPITAL_DISCHARGE//.*
+  caveats: >-
+    Disposition is the suffix of the discharge code (e.g. Expired, Coroner, Home Routine, Skilled Nursing Facility,
+    Hospice Facility), stripped of whitespace, UNK if missing.
+  findings: [MOVER-L004]
+  verification: verified
+  supported_by: [EV-1026, EV-1025]
+- capability: drg
+  status: not-possible
+  caveats: >-
+    No DRG in the tables the ETL reads or in the documented billing code sets (ICD-10-CM, ICD-10-PCS, CPT/HCPCS).
+  findings: []
+  verification: inferred
+  supported_by: [EV-1035, EV-1019]
+- capability: subject_is_person
+  status: supported
+  caveats: >-
+    subject_id is a patient (rank of the hashed MRN) across stays and surgeries in the EPIC dataset. (In the unconverted
+    SIS dataset an id is a surgery.)
+  findings: [MOVER-Q001, MOVER-I004]
+  verification: verified
+  supported_by: [EV-1028, EV-1025]
+- capability: absolute_time
+  status: not-possible
+  caveats: >-
+    Dates are shifted per patient by an undisclosed random number of days; only within-patient intervals are real.
+  findings: [MOVER-T001]
+  verification: verified
+  supported_by: [EV-1020, EV-1025]
+- capability: time_of_day_resolution
+  status: supported-with-caveat
+  caveats: >-
+    Minute resolution for stay, OR, anesthesia, LDA and procedure-event times, seconds for labs, medication actions
+    and flowsheets (whether the shift preserves weekday is not documented). Date-only: medication order dates and
+    SURGERY_DATE (placed at 23:59:59), LDA times at exactly 00:00. No time at all: diagnoses, complications, ICU
+    flag.
+  findings: [MOVER-T006, MOVER-T003, MOVER-Q007, MOVER-T001]
+  verification: verified
+  supported_by: [EV-1025, EV-1030, EV-1040]
+- capability: end_of_record
+  status: supported-with-caveat
+  caveats: >-
+    No explicit end marker and no death follow-up. The last event is usually a lab, medication or flowsheet row;
+    times after the archive date (2024-01-20, in shifted time) are nulled. After the last discharge absence of events
+    is uninformative.
+  findings: [MOVER-M011, MOVER-T007, MOVER-M002]
+  verification: inferred
+  supported_by: [EV-1025, EV-1036, EV-1035]
+- capability: creatinine
+  status: supported-with-caveat
+  code_pattern: LAB//2160-0//mg/dL ; LAB//38483-4//MG/DL
+  caveats: >-
+    Two LOINC codes with differently spelled units; timed at specimen collection (no result time). Threshold > 1.3
+    mg/dL in MEDS-DEV.
+  findings: [MOVER-C002, MOVER-T005, MOVER-S006]
+  verification: verified
+  supported_by: [EV-1029, EV-1039, EV-1025]
+- capability: potassium
+  status: supported-with-caveat
+  code_pattern: LAB//2823-3//mmol/L ; LAB//6298-4//MMOL/L
+  caveats: Serum/plasma and whole-blood codes; timed at collection.
+  findings: [MOVER-C002, MOVER-T005, MOVER-S006]
+  verification: verified
+  supported_by: [EV-1029, EV-1039, EV-1025]
+- capability: sodium
+  status: supported-with-caveat
+  code_pattern: LAB//2951-2//mmol/L ; LAB//2947-0//MMOL/L
+  caveats: Serum/plasma and blood (blood gas, point of care) codes; timed at collection.
+  findings: [MOVER-C002, MOVER-T005, MOVER-S006]
+  verification: verified
+  supported_by: [EV-1029, EV-1039, EV-1025]
+- capability: glucose
+  status: supported-with-caveat
+  code_pattern: LAB//2345-7//mg/dL ; LAB//2345-7//MG/DL ; LAB//2339-0//MG/DL
+  caveats: >-
+    Serum/plasma glucose under two unit spellings plus blood glucose; point-of-care glucose also exists in the flowsheets
+    under MEASUREMENT// codes (not in the predicate).
+  findings: [MOVER-C002, MOVER-T005, MOVER-S006]
+  verification: verified
+  supported_by: [EV-1029, EV-1039, EV-1025, EV-1019]
+- capability: hemoglobin
+  status: supported-with-caveat
+  code_pattern: LAB//30350-3//G/DL ; LAB//718-7//G/DL
+  caveats: Venous-blood hemoglobin (CBC) and blood hemoglobin; timed at collection.
+  findings: [MOVER-C002, MOVER-T005, MOVER-S006]
+  verification: verified
+  supported_by: [EV-1029, EV-1039, EV-1025]
+- capability: platelets
+  status: supported-with-caveat
+  code_pattern: LAB//26515-7//THOUS/MCL
+  caveats: Single code; unit THOUS/MCL equals K/uL.
+  findings: [MOVER-C002, MOVER-T005, MOVER-S006]
+  verification: verified
+  supported_by: [EV-1029, EV-1039, EV-1025]
+- capability: wbc
+  status: supported-with-caveat
+  code_pattern: LAB//33256-9//THOUS/MCL
+  caveats: >-
+    Single code: leukocyte count corrected for nucleated red cells; unit THOUS/MCL equals K/uL.
+  findings: [MOVER-C002, MOVER-T005, MOVER-S006]
+  verification: verified
+  supported_by: [EV-1029, EV-1039, EV-1025]
+- capability: bicarbonate
+  status: supported-with-caveat
+  code_pattern: LAB//2028-9//mmol/L ; LAB//1959-6//MMOL/L ; LAB//1960-4//mmol/L
+  caveats: >-
+    Chemistry total CO2 (2028-9) and blood-gas bicarbonate (1959-6, 1960-4). Used in MEDS-DEV only by ICU tasks,
+    which MOVER cannot support.
+  findings: [MOVER-C002, MOVER-T005, MOVER-S006]
+  verification: verified
+  supported_by: [EV-1029, EV-1039, EV-1025]
+- capability: map
+  status: supported-with-caveat
+  code_pattern: >-
+    ^MEASUREMENT//[^/]+//(MAP \(mmHg\)|NIBP - MAP|MAP-ART A-line|Arterial Line MAP \(ART\))//(UNK|mmHg)$
+  caveats: >-
+    Flowsheet MAP from cuff and arterial line under every template (anesthesia machine minute data and ward charting).
+    Values below 20 mmHg are zeroing/flush artefacts and are excluded by the predicate. Only in the default spec
+    (not MOVER_EMR_only); 937 subjects have no flowsheet data.
+  findings: [MOVER-C005, MOVER-Q005, MOVER-S004]
+  verification: verified
+  supported_by: [EV-1029, EV-1036, EV-1024]
+- capability: spo2
+  status: supported-with-caveat
+  code_pattern: ^MEASUREMENT//[^/]+//SpO2//%$
+  caveats: >-
+    Pulse oximetry under every flowsheet template; 0 is a placeholder and is excluded; minute-level in the OR, intermittent
+    on wards.
+  findings: [MOVER-C005, MOVER-Q005, MOVER-S004]
+  verification: verified
+  supported_by: [EV-1029, EV-1036]
+- capability: label_leak_families
+  status: supported-with-caveat
+  code_pattern: >-
+    ^HOSPITAL_DISCHARGE//.* ; ^POSTOP_COMPLICATION//.* ; ^ICU_ADMISSION_FLAG//.* ; ^DIAGNOSIS//.* ; ^BILLING//.*
+    ; ^DIAGNOSIS_HISTORY//.* ; ASA//6
+  caveats: >-
+    At the stay's discharge timestamp: ^HOSPITAL_DISCHARGE// (disposition and LOS), MEDS_DEATH, ^POSTOP_COMPLICATION//,
+    ^ICU_ADMISSION_FLAG//, ^DIAGNOSIS//. In the opt-in spec: ^BILLING// and ^DIAGNOSIS_HISTORY// at the subject's
+    last event (whole-record codes). At surgery time: ASA//6 implies death. In raw data only (removed by the ETL):
+    flowsheet 'Complication/Disposition' items and ORDER_STATUS_NM.
+  findings: [MOVER-T003, MOVER-T004, MOVER-L001, MOVER-L002, MOVER-L003, MOVER-L004]
+  verification: verified
+  supported_by: [EV-1025, EV-1035, EV-1036, EV-1026]
+- capability: cohort_size_caveats
+  status: supported-with-caveat
+  caveats: >-
+    39,683 subjects, 52,388 stays, 64,357 surgeries, 430 subjects with an in-hospital death; in-hospital mortality
+    after first surgery 0.70% of 47,600; complications 2.6%; readmission 4.9%. New-diagnosis tasks have 0.04-0.7%
+    positives, several with fewer than 20 positives overall. 47 disease_progression and 35 new_diagnosis tasks are
+    unlisted for fewer than 10 positives.
+  findings: [MOVER-S002, MOVER-S005]
+  verification: verified
+  supported_by: [EV-1024, EV-1025, EV-1027]

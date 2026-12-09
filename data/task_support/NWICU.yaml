@@ -1,0 +1,303 @@
+# Task support: status of each capability an ACES task may need. Schema: schema/task_support.schema.json.
+dataset: NWICU
+etl_release: 1.2.0
+capabilities:
+- capability: hospital_admission
+  status: supported
+  code_pattern: ^HOSPITAL_ADMISSION//.*
+  caveats: >-
+    HOSPITAL_ADMISSION//{admission_type}//{admission_location} at admissions.admittime (shifted clock time, to the
+    second). The suffix names a hospital department and can be an intensive care unit. INSURANCE//, LANGUAGE//,
+    MARITAL_STATUS// and RACE// events share the timestamp. More than half of the admissions have no ICU stay.
+  findings: [NWICU-L003, NWICU-M012, NWICU-L004]
+  verification: verified
+  supported_by: [EV-0955, EV-0949]
+- capability: hospital_discharge
+  status: supported-with-caveat
+  code_pattern: ^HOSPITAL_DISCHARGE//.*
+  caveats: >-
+    HOSPITAL_DISCHARGE//{discharge_location} at admissions.dischtime. The code reveals death (EXPIRED, EXPIRED -
+    HOSPICE) and destination; all billed diagnoses of the stay and, for 108 subjects, MEDS_DEATH share the timestamp.
+    dischtime may be null in the schema (no event then).
+  findings: [NWICU-L002, NWICU-L001, NWICU-T007]
+  verification: verified
+  supported_by: [EV-0955, EV-0949, EV-0966]
+- capability: icu_admission
+  status: supported-with-caveat
+  code_pattern: ^ICU_ADMISSION//.*
+  caveats: >-
+    ICU_ADMISSION//{first_careunit} at icustays.intime. Stays less than 24 h apart are merged, and care units include
+    overflow, boarder, step-down and non-ICU unit names.
+  findings: [NWICU-T003, NWICU-T004]
+  verification: verified
+  supported_by: [EV-0964, EV-0949, EV-0961]
+- capability: icu_discharge
+  status: supported-with-caveat
+  code_pattern: ^ICU_DISCHARGE//.*
+  caveats: >-
+    ICU_DISCHARGE//{last_careunit} at icustays.outtime; same merging and unit caveats as ICU admission, so a 'discharge'
+    is the end of a merged episode.
+  findings: [NWICU-T003, NWICU-T004]
+  verification: verified
+  supported_by: [EV-0964, EV-0949]
+- capability: ed_visit
+  status: supported-with-caveat
+  code_pattern: ED_REGISTRATION ; ED_OUT
+  caveats: >-
+    ED_REGISTRATION at admissions.edregtime and ED_OUT at edouttime, only for admissions that have them; no other
+    ED content (no triage, ED vitals or ED-only visits). MEDS-DEV predicates are named ED_registration and ED_discharge.
+  findings: [NWICU-S008]
+  verification: verified
+  supported_by: [EV-0955, EV-0949]
+- capability: death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH
+  caveats: >-
+    MEDS_DEATH, at most one per subject on release 0.1.0: earliest admissions.deathtime (clock time), else patients.dod
+    (date only, 00:00:00), else dischtime of a discharge to EXPIRED. Covers deaths recorded in the Northwestern
+    record only.
+  findings: [NWICU-E002, NWICU-T006, NWICU-M007, NWICU-M008]
+  verification: verified
+  supported_by: [EV-0963, EV-0955, EV-0953]
+- capability: birth
+  status: supported-with-caveat
+  code_pattern: MEDS_BIRTH
+  caveats: >-
+    MEDS_BIRTH at 1 January of anchor_year - anchor_age: an approximate, date-shifted birth year, with ages above
+    89 masked.
+  findings: [NWICU-T002]
+  verification: verified
+  supported_by: [EV-0963, EV-0952]
+- capability: surgery
+  status: not-possible
+  caveats: >-
+    No operating-room or anaesthesia table. procedureevents holds ICU bedside procedures (PROCEDURE//START//{itemid},
+    PROCEDURE//END//{itemid}), not surgeries, and there are no ICD procedure codes.
+  findings: [NWICU-M002]
+  verification: inferred
+  supported_by: [EV-0959, EV-0942]
+- capability: in_hospital_death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH ; ^HOSPITAL_DISCHARGE//EXPIRED.*
+  caveats: >-
+    Identifiable by MEDS_DEATH inside the stay or by ^HOSPITAL_DISCHARGE//EXPIRED. Use both: 108 subjects have only
+    the disposition (the ETL adds MEDS_DEATH at dischtime for them), deathtime may differ slightly from dischtime,
+    and hospital_expire_flag (not in MEDS) is unreliable.
+  findings: [NWICU-M008, NWICU-T007, NWICU-L002]
+  verification: verified
+  supported_by: [EV-0953, EV-0955, EV-0966]
+- capability: post_discharge_death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH
+  caveats: >-
+    Only deaths recorded in the Northwestern medical record: the landing page states that deaths outside an NM hospital
+    admission are not collected, and the draft documentation says dod is censored one year after the last discharge.
+    dod-only deaths are at midnight. MEDS-DEV nevertheless lists post-discharge and fixed-horizon mortality tasks;
+    treat labels as a lower bound.
+  findings: [NWICU-M007, NWICU-T006, NWICU-S004]
+  verification: verified
+  supported_by: [EV-0942, EV-0952, EV-0963, EV-0608]
+- capability: readmission_linkage
+  status: supported-with-caveat
+  caveats: >-
+    subject_id is stable across admissions (61,843 admissions for 25,923 patients) and per-patient date shifting
+    keeps intervals, so readmissions within the Northwestern network are linkable. Admissions elsewhere are invisible,
+    the cohort is conditioned on an ICU stay, hospital identifiers are removed, and follow-up is short (p99 about
+    671 days).
+  findings: [NWICU-M012, NWICU-S005, NWICU-S004]
+  verification: verified
+  supported_by: [EV-0942, EV-0951, EV-0962]
+- capability: longitudinal_history
+  status: supported-with-caveat
+  caveats: >-
+    Only inpatient admissions (and their labs, medications, diagnoses) of ICU-cohort patients; no outpatient data.
+    History before the first recorded admission is absent, and the whole record spans about two to three years.
+  findings: [NWICU-M012, NWICU-I004]
+  verification: inferred
+  supported_by: [EV-0942, EV-0951, EV-0962]
+- capability: diagnosis_codes
+  status: supported
+  code_pattern: ^DIAGNOSIS//ICD//(9CM|10CM)//.*
+  caveats: >-
+    DIAGNOSIS//ICD//10CM//{undotted code} and DIAGNOSIS//ICD//9CM//{undotted code} (ETL >= 1.2.0; earlier releases
+    used ICD//10// and ICD//9//). Billed codes; diagnosis rank (seq_num) is dropped. MEDS-DEV group predicates match
+    ICD-10-CM only.
+  findings: [NWICU-C005, NWICU-M011, NWICU-E001]
+  verification: verified
+  supported_by: [EV-0958, EV-0949, EV-0976]
+- capability: diagnosis_codes_timestamped
+  status: not-possible
+  caveats: >-
+    Diagnoses have no time of their own: all codes of an admission are stamped at its dischtime, tied with HOSPITAL_DISCHARGE.
+    They say nothing about when a condition became known during the stay.
+  findings: [NWICU-L001, NWICU-S003]
+  verification: verified
+  supported_by: [EV-0958, EV-0967, EV-0167]
+- capability: procedure_codes
+  status: supported-with-caveat
+  code_pattern: ^PROCEDURE//(START|END)//.*
+  caveats: >-
+    Only ICU procedureevents with local itemids (PROCEDURE//START//{itemid} at starttime, PROCEDURE//END//{itemid}
+    at endtime; 449 codes on a full build). No ICD/CPT/HCPCS procedure codes exist in the release.
+  findings: [NWICU-M002, NWICU-C001]
+  verification: verified
+  supported_by: [EV-0959, EV-0974, EV-0942]
+- capability: discharge_disposition
+  status: supported-with-caveat
+  code_pattern: ^HOSPITAL_DISCHARGE//.*
+  caveats: >-
+    Encoded as the suffix of HOSPITAL_DISCHARGE//{discharge_location} (33 raw values per the draft documentation,
+    some suppressed under 'Other Facility'). The code itself reveals death (Expired, Expired - Hospice) and hospice
+    discharge.
+  findings: [NWICU-L002]
+  verification: verified
+  supported_by: [EV-0955, EV-0966]
+- capability: drg
+  status: not-possible
+  caveats: No drgcodes table in NWICU 0.1.0.
+  findings: [NWICU-M002]
+  verification: verified
+  supported_by: [EV-0942, EV-0947]
+- capability: subject_is_person
+  status: supported
+  caveats: >-
+    subject_id is a patient identifier consistent across all tables and admissions (a cryptographic random number);
+    identifiers do not overlap with MIMIC-IV's.
+  findings: []
+  verification: verified
+  supported_by: [EV-0942]
+- capability: absolute_time
+  status: supported-with-caveat
+  caveats: >-
+    Absolute timestamps shifted by a random per-patient number of days; weekday, season and year are not preserved.
+    Intervals within a subject are real.
+  findings: [NWICU-T001]
+  verification: verified
+  supported_by: [EV-0942]
+- capability: time_of_day_resolution
+  status: supported-with-caveat
+  caveats: >-
+    Admission, discharge, ICU, lab, chart, eMAR and prescription times are clock times. Date-only or constructed:
+    MEDS_BIRTH (1 January), MEDS_DEATH from patients.dod (00:00:00), and all diagnoses (stamped at dischtime). Whether
+    time of day survives the shift is not stated explicitly; the shift is described as a number of days.
+  findings: [NWICU-T006, NWICU-T002, NWICU-L001]
+  verification: inferred
+  supported_by: [EV-0963, EV-0958, EV-0942, EV-0947]
+- capability: end_of_record
+  status: supported-with-caveat
+  caveats: >-
+    Nothing marks the end of observation. A subject's last event is typically their last discharge, death, or a
+    later prescription END; there is no censoring date, and out-of-hospital deaths are not collected. Fixed windows
+    after the last discharge are unobserved, not negative.
+  findings: [NWICU-M007, NWICU-S004]
+  verification: inferred
+  supported_by: [EV-0942, EV-0962, EV-0979]
+- capability: creatinine
+  status: supported-with-caveat
+  code_pattern: LAB//100002//mg/dL
+  caveats: >-
+    Lab item 100002, one code with unit mg/dL in MEDS-DEV (threshold > 1.3 mg/dL). Timed at specimen collection
+    in 1.2.0; codes will be renamed LAB//RESULT//... in the next release. NULL-unit rows excluded. Specimen (serum
+    vs other) is not in the code; d_labitems.fluid is not carried. No elevated-creatinine task lists NWICU.
+  findings: [NWICU-T005, NWICU-E004, NWICU-S007, NWICU-C003]
+  verification: verified
+  supported_by: [EV-0949, EV-0957, EV-0948, EV-0956]
+- capability: potassium
+  status: unknown
+  code_pattern: ^LAB//100011//.* (third-party mapping, unverified)
+  caveats: >-
+    No MEDS-DEV predicate. A third-party mapping gives lab item 100011 (codes would be LAB//100011//{unit}); unit
+    spellings and specimen mix have not been publicly documented, so check codes.parquet before use.
+  findings: [NWICU-S006, NWICU-C003]
+  verification: inferred
+  supported_by: [EV-0949, EV-0948]
+- capability: sodium
+  status: supported-with-caveat
+  code_pattern: LAB//100010//(mEq/L|mmol/L|mmoles/L)
+  caveats: >-
+    Lab item 100010 under three unit spellings (mEq/L, mmol/L, mmoles/L); MEDS-DEV ORs the three codes with threshold
+    < 135. Timed at specimen collection in 1.2.0; NULL-unit rows excluded.
+  findings: [NWICU-C003, NWICU-T005, NWICU-S007, NWICU-E004]
+  verification: verified
+  supported_by: [EV-0949, EV-0957, EV-0948]
+- capability: glucose
+  status: unknown
+  code_pattern: ^LAB//(100001|100045|100062)//.* (third-party mapping, unverified)
+  caveats: >-
+    No MEDS-DEV predicate. A third-party mapping lists lab items 100001, 100045 and 100062 (probably different specimens
+    or methods); no bedside glucose chart item is documented.
+  findings: [NWICU-S006]
+  verification: inferred
+  supported_by: [EV-0949, EV-0948]
+- capability: hemoglobin
+  status: supported-with-caveat
+  code_pattern: LAB//100007//(g/dL|gm/dL)
+  caveats: >-
+    Lab item 100007 as g/dL and gm/dL; MEDS-DEV ORs both with threshold < 13 g/dL. Same timing and NULL-unit caveats
+    as other labs.
+  findings: [NWICU-C003, NWICU-T005, NWICU-S007]
+  verification: verified
+  supported_by: [EV-0949, EV-0957, EV-0948]
+- capability: platelets
+  status: supported-with-caveat
+  code_pattern: LAB//100014//{10ˆ3/µL|K/UL|K/µL|k/cu mm|k/mcL|x10E3/uL}
+  caveats: >-
+    Lab item 100014 under six spellings of 10^3/uL (10ˆ3/µL, K/UL, K/µL, k/cu mm, k/mcL, x10E3/uL); note the non-ASCII
+    characters in two code strings. Threshold < 150.
+  findings: [NWICU-C003, NWICU-T005, NWICU-S007]
+  verification: verified
+  supported_by: [EV-0949, EV-0957, EV-0948]
+- capability: wbc
+  status: supported-with-caveat
+  code_pattern: LAB//100016//{10ˆ3/µL|K/UL|K/µL|k/cu mm|k/mcL|x10E3/uL}
+  caveats: Lab item 100016 under the same six unit spellings as platelets; threshold > 11.
+  findings: [NWICU-C003, NWICU-T005, NWICU-S007]
+  verification: verified
+  supported_by: [EV-0949, EV-0957, EV-0948]
+- capability: bicarbonate
+  status: supported-with-caveat
+  code_pattern: LAB//100013//(mEq/L|mmol/L|mmoles/L)
+  caveats: >-
+    Lab item 100013 (total CO2 / bicarbonate) as mEq/L, mmol/L and mmoles/L; threshold < 22. It is the chemistry-panel
+    total CO2, not blood-gas bicarbonate. No metabolic-acidosis task lists NWICU.
+  findings: [NWICU-C003, NWICU-T005, NWICU-S007]
+  verification: verified
+  supported_by: [EV-0949, EV-0957, EV-0948]
+- capability: map
+  status: not-possible
+  caveats: >-
+    d_items has no mean arterial pressure item; only systolic and diastolic pressure are charted (third-party mapping:
+    chart items 320050/320179 systolic). MEDS-DEV defines no MAP predicate.
+  findings: [NWICU-M005, NWICU-S006]
+  verification: verified
+  supported_by: [EV-0949, EV-0948]
+- capability: spo2
+  status: unknown
+  code_pattern: ^LAB//320277//.* (third-party mapping, unverified)
+  caveats: >-
+    SpO2 is charted (the landing page names 'oxygen saturation in arterial blood by pulse oximetry'; third-party
+    mapping: chart item 320277, emitted as LAB//320277//{unit}), but MEDS-DEV defines no predicate and the unit
+    segment is not publicly documented.
+  findings: [NWICU-S006, NWICU-C004]
+  verification: inferred
+  supported_by: [EV-0942, EV-0948, EV-0949, EV-0972]
+- capability: label_leak_families
+  status: supported-with-caveat
+  code_pattern: ^DIAGNOSIS//ICD//.* ; ^HOSPITAL_DISCHARGE//.* ; ^HOSPITAL_ADMISSION//.*
+  caveats: >-
+    Exclude from inputs or place the prediction time before them: (1) ^DIAGNOSIS//ICD// (all billed codes of a stay
+    sit at its dischtime); (2) ^HOSPITAL_DISCHARGE// (disposition reveals death and hospice); (3) MEDS_DEATH itself
+    and the tie at dischtime; (4) ^HOSPITAL_ADMISSION// suffix for ICU-transfer tasks (department of admission);
+    (5) lab results in the hours before a prediction time, which are timed at collection, not availability.
+  findings: [NWICU-L001, NWICU-L002, NWICU-L003, NWICU-T005, NWICU-T007]
+  verification: verified
+  supported_by: [EV-0958, EV-0955, EV-0167, EV-0956]
+- capability: cohort_size_caveats
+  status: supported-with-caveat
+  caveats: >-
+    25,923 subjects, 61,843 admissions, 28,612 ICU stays; 5,213 subjects with a death in the MEDS build. 106 (task,
+    dataset) pairs were unlisted for fewer than 10 positives or negatives in a split (no counts published). Long-horizon
+    tasks remain listed although follow-up is short, and phenotyping tasks were removed for leakage.
+  findings: [NWICU-S002, NWICU-S004, NWICU-S003]
+  verification: verified
+  supported_by: [EV-0951, EV-0962, EV-0387, EV-0167]

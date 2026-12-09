@@ -1,0 +1,421 @@
+{
+ "generated_from": "data/",
+ "last_checked": "2026-12-09",
+ "site": "https://example.org/ehr-dataset-quirks/",
+ "datasets": [
+  {
+   "id": "MIMIC-IV",
+   "title": "MIMIC-IV",
+   "name": "MIMIC-IV (hosp + icu; ED and Note extensions where the ETL touches them; includes the open demo)",
+   "group": "icu-hospital",
+   "host": "PhysioNet",
+   "latest_version": "3.1",
+   "etl_repo": "Medical-Event-Data-Standard/MIMIC_IV_MEDS",
+   "etl_latest_release": "0.5.1",
+   "meds_dev_entries": [
+    "MIMIC-IV"
+   ],
+   "n_findings": 72,
+   "n_high": 8,
+   "iri": "https://example.org/ehr-dataset-quirks/datasets/MIMIC-IV/",
+   "page": "datasets/MIMIC-IV/",
+   "json": "api/datasets/MIMIC-IV.json"
+  },
+  {
+   "id": "MIMIC-III",
+   "title": "MIMIC-III",
+   "name": "MIMIC-III (full) and its CareVue subset",
+   "group": "icu",
+   "host": "PhysioNet",
+   "latest_version": "1.4 (mimiciii 1.4; mimic3-carevue 1.4)",
+   "etl_repo": "rvandewater/MIMIC_III_MEDS",
+   "etl_latest_release": "0.0.2",
+   "meds_dev_entries": [
+    "MIMIC-III-CareVue"
+   ],
+   "n_findings": 71,
+   "n_high": 13,
+   "iri": "https://example.org/ehr-dataset-quirks/datasets/MIMIC-III/",
+   "page": "datasets/MIMIC-III/",
+   "json": "api/datasets/MIMIC-III.json"
+  },
+  {
+   "id": "eICU",
+   "title": "eICU-CRD",
+   "name": "eICU Collaborative Research Database (includes the open demo)",
+   "group": "icu",
+   "host": "PhysioNet",
+   "latest_version": "2.0 (demo 2.0.1)",
+   "etl_repo": "Medical-Event-Data-Standard/eICU_MEDS",
+   "etl_latest_release": "0.5.0",
+   "meds_dev_entries": [
+    "eICU"
+   ],
+   "n_findings": 83,
+   "n_high": 18,
+   "iri": "https://example.org/ehr-dataset-quirks/datasets/eICU/",
+   "page": "datasets/eICU/",
+   "json": "api/datasets/eICU.json"
+  },
+  {
+   "id": "AUMCdb",
+   "title": "AmsterdamUMCdb",
+   "name": "AmsterdamUMCdb",
+   "group": "icu",
+   "host": "DANS Data Station Life Sciences (via Amsterdam Medical Data Science)",
+   "latest_version": "1.0.2",
+   "etl_repo": "prockenschaub/AUMCdb_MEDS",
+   "etl_latest_release": "0.4.0",
+   "meds_dev_entries": [
+    "AUMCdb"
+   ],
+   "n_findings": 75,
+   "n_high": 16,
+   "iri": "https://example.org/ehr-dataset-quirks/datasets/AUMCdb/",
+   "page": "datasets/AUMCdb/",
+   "json": "api/datasets/AUMCdb.json"
+  },
+  {
+   "id": "HiRID",
+   "title": "HiRID",
+   "name": "HiRID",
+   "group": "icu",
+   "host": "PhysioNet",
+   "latest_version": "1.1.1",
+   "etl_repo": "rvandewater/HIRID_MEDS",
+   "etl_latest_release": "0.3.0",
+   "meds_dev_entries": [
+    "HIRID"
+   ],
+   "n_findings": 69,
+   "n_high": 9,
+   "iri": "https://example.org/ehr-dataset-quirks/datasets/HiRID/",
+   "page": "datasets/HiRID/",
+   "json": "api/datasets/HiRID.json"
+  },
+  {
+   "id": "SICdb",
+   "title": "SICdb",
+   "name": "Salzburg Intensive Care database (SICdb)",
+   "group": "icu",
+   "host": "PhysioNet",
+   "latest_version": "1.0.8",
+   "etl_repo": "rvandewater/SICdb_MEDS",
+   "etl_latest_release": "0.4.0",
+   "meds_dev_entries": [
+    "SICdb"
+   ],
+   "n_findings": 67,
+   "n_high": 8,
+   "iri": "https://example.org/ehr-dataset-quirks/datasets/SICdb/",
+   "page": "datasets/SICdb/",
+   "json": "api/datasets/SICdb.json"
+  },
+  {
+   "id": "NWICU",
+   "title": "NWICU",
+   "name": "Northwestern ICU (NWICU) database",
+   "group": "icu",
+   "host": "PhysioNet",
+   "latest_version": "0.1.0",
+   "etl_repo": "rvandewater/NWICU_MEDS",
+   "etl_latest_release": "1.2.0",
+   "meds_dev_entries": [
+    "NWICU"
+   ],
+   "n_findings": 52,
+   "n_high": 11,
+   "iri": "https://example.org/ehr-dataset-quirks/datasets/NWICU/",
+   "page": "datasets/NWICU/",
+   "json": "api/datasets/NWICU.json"
+  },
+  {
+   "id": "INSPIRE",
+   "title": "INSPIRE",
+   "name": "INSPIRE (perioperative, Seoul National University Hospital)",
+   "group": "perioperative",
+   "host": "PhysioNet",
+   "latest_version": "1.4.2",
+   "etl_repo": "rvandewater/INSPIRE_MEDS",
+   "etl_latest_release": "1.3.0",
+   "meds_dev_entries": [
+    "INSPIRE"
+   ],
+   "n_findings": 48,
+   "n_high": 12,
+   "iri": "https://example.org/ehr-dataset-quirks/datasets/INSPIRE/",
+   "page": "datasets/INSPIRE/",
+   "json": "api/datasets/INSPIRE.json"
+  },
+  {
+   "id": "MOVER",
+   "title": "MOVER",
+   "name": "MOVER (UC Irvine perioperative; EPIC EMR release)",
+   "group": "perioperative",
+   "host": "UC Irvine (mover.ics.uci.edu)",
+   "latest_version": "unversioned (DOI 10.24432/C5VS5G)",
+   "etl_repo": "HowieRosier/MOVER_MEDS",
+   "etl_latest_release": "0.1.0",
+   "meds_dev_entries": [
+    "MOVER"
+   ],
+   "n_findings": 52,
+   "n_high": 7,
+   "iri": "https://example.org/ehr-dataset-quirks/datasets/MOVER/",
+   "page": "datasets/MOVER/",
+   "json": "api/datasets/MOVER.json"
+  },
+  {
+   "id": "MC-MED",
+   "title": "MC-MED",
+   "name": "MC-MED (Stanford emergency department)",
+   "group": "emergency",
+   "host": "PhysioNet",
+   "latest_version": "1.0.1",
+   "etl_repo": "rvandewater/MC_MED_MEDS",
+   "etl_latest_release": "0.4.0",
+   "meds_dev_entries": [
+    "MC-MED"
+   ],
+   "n_findings": 50,
+   "n_high": 8,
+   "iri": "https://example.org/ehr-dataset-quirks/datasets/MC-MED/",
+   "page": "datasets/MC-MED/",
+   "json": "api/datasets/MC-MED.json"
+  },
+  {
+   "id": "CDSL",
+   "title": "CDSL",
+   "name": "COVID Data for Shared Learning (CDSL, HM Hospitales)",
+   "group": "hospital",
+   "host": "PhysioNet",
+   "latest_version": "1.0.0",
+   "etl_repo": "rvandewater/CDSL_MEDS",
+   "etl_latest_release": "0.4.0",
+   "meds_dev_entries": [
+    "CDSL"
+   ],
+   "n_findings": 43,
+   "n_high": 12,
+   "iri": "https://example.org/ehr-dataset-quirks/datasets/CDSL/",
+   "page": "datasets/CDSL/",
+   "json": "api/datasets/CDSL.json"
+  },
+  {
+   "id": "ALOTT",
+   "title": "ALOTT",
+   "name": "ALOTT (Ohio State telemetry + EMR)",
+   "group": "hospital",
+   "host": "PhysioNet",
+   "latest_version": "1.0.0",
+   "etl_repo": "rvandewater/ALOTT_MEDS",
+   "etl_latest_release": "0.2.0",
+   "meds_dev_entries": [
+    "ALOTT"
+   ],
+   "n_findings": 37,
+   "n_high": 9,
+   "iri": "https://example.org/ehr-dataset-quirks/datasets/ALOTT/",
+   "page": "datasets/ALOTT/",
+   "json": "api/datasets/ALOTT.json"
+  },
+  {
+   "id": "PICdb",
+   "title": "PIC",
+   "name": "Paediatric Intensive Care (PIC) database",
+   "group": "icu",
+   "host": "PhysioNet",
+   "latest_version": "1.1.0",
+   "etl_repo": "rvandewater/PICdb_MEDS",
+   "etl_latest_release": "0.3.0",
+   "meds_dev_entries": [
+    "PICdb"
+   ],
+   "n_findings": 0,
+   "n_high": 0,
+   "iri": "https://example.org/ehr-dataset-quirks/datasets/PICdb/",
+   "page": "datasets/PICdb/",
+   "json": "api/datasets/PICdb.json"
+  },
+  {
+   "id": "Zigong",
+   "title": "Zigong",
+   "name": "Zigong Fourth People's Hospital ICU infection database",
+   "group": "icu",
+   "host": "PhysioNet",
+   "latest_version": "1.1",
+   "etl_repo": "rvandewater/Zigong_MEDS",
+   "etl_latest_release": "0.7.0",
+   "meds_dev_entries": [
+    "Zigong"
+   ],
+   "n_findings": 0,
+   "n_high": 0,
+   "iri": "https://example.org/ehr-dataset-quirks/datasets/Zigong/",
+   "page": "datasets/Zigong/",
+   "json": "api/datasets/Zigong.json"
+  },
+  {
+   "id": "EHRSHOT",
+   "title": "EHRSHOT",
+   "name": "EHRSHOT (Stanford; native MEDS release and OMOP release)",
+   "group": "longitudinal",
+   "host": "Redivis (Stanford)",
+   "latest_version": "v3.2 (OMOP tables, per MEDS-DEV); MEDS release EHRSHOT_MEDS.zip",
+   "etl_repo": "none for the native MEDS release (som-shahlab/ehrshot-benchmark); rvandewater/OMOP_MEDS for the OMOP release",
+   "etl_latest_release": "OMOP_MEDS v0.7.0",
+   "meds_dev_entries": [
+    "EHRShot",
+    "EHRShot-OMOP"
+   ],
+   "n_findings": 44,
+   "n_high": 8,
+   "iri": "https://example.org/ehr-dataset-quirks/datasets/EHRSHOT/",
+   "page": "datasets/EHRSHOT/",
+   "json": "api/datasets/EHRSHOT.json"
+  },
+  {
+   "id": "INSPECT",
+   "title": "INSPECT",
+   "name": "INSPECT (Stanford CTPA cohort; STARR-OMOP tables)",
+   "group": "longitudinal",
+   "host": "Redivis / Stanford AIMI",
+   "latest_version": "v1.2 (per MEDS-DEV)",
+   "etl_repo": "Medical-Event-Data-Standard/meds_etl (meds_etl_omop); rvandewater/OMOP_MEDS",
+   "etl_latest_release": "meds_etl 0.3.11; OMOP_MEDS v0.7.0",
+   "meds_dev_entries": [
+    "INSPECT",
+    "INSPECT-OMOP"
+   ],
+   "n_findings": 28,
+   "n_high": 7,
+   "iri": "https://example.org/ehr-dataset-quirks/datasets/INSPECT/",
+   "page": "datasets/INSPECT/",
+   "json": "api/datasets/INSPECT.json"
+  },
+  {
+   "id": "MedAlign",
+   "title": "MedAlign",
+   "name": "MedAlign (Stanford; OMOP-format EHRs of 275 patients)",
+   "group": "longitudinal",
+   "host": "Redivis (Stanford)",
+   "latest_version": "to-be-verified",
+   "etl_repo": "no dedicated ETL; OMOP route (meds_etl_omop / OMOP_MEDS) — MEDS route to be confirmed in research",
+   "etl_latest_release": null,
+   "meds_dev_entries": [],
+   "n_findings": 20,
+   "n_high": 3,
+   "iri": "https://example.org/ehr-dataset-quirks/datasets/MedAlign/",
+   "page": "datasets/MedAlign/",
+   "json": "api/datasets/MedAlign.json"
+  },
+  {
+   "id": "Synthetic-SNUH",
+   "title": "Synthetic-SNUH",
+   "name": "Synthetic-SNUH (synthetic OMOP CDM 5.4, Seoul National University Hospital)",
+   "group": "synthetic",
+   "host": "KHDP (Korean Health Data Platform)",
+   "latest_version": "4.0.0",
+   "etl_repo": "rvandewater/OMOP_MEDS",
+   "etl_latest_release": "v0.7.0",
+   "meds_dev_entries": [
+    "Synthetic-SNUH"
+   ],
+   "n_findings": 0,
+   "n_high": 0,
+   "iri": "https://example.org/ehr-dataset-quirks/datasets/Synthetic-SNUH/",
+   "page": "datasets/Synthetic-SNUH/",
+   "json": "api/datasets/Synthetic-SNUH.json"
+  },
+  {
+   "id": "K-MIMIC",
+   "title": "Synthetic K-MIMIC",
+   "name": "Synthetic K-MIMIC (SYN-ICU)",
+   "group": "synthetic",
+   "host": "KHDP (Korean Health Data Platform)",
+   "latest_version": "to-be-verified",
+   "etl_repo": "rvandewater/K_MIMIC_MEDS (no release yet); ji-ch01/K-MIMIC-MEDS (earlier ETL)",
+   "etl_latest_release": null,
+   "meds_dev_entries": [],
+   "n_findings": 0,
+   "n_high": 0,
+   "iri": "https://example.org/ehr-dataset-quirks/datasets/K-MIMIC/",
+   "page": "datasets/K-MIMIC/",
+   "json": "api/datasets/K-MIMIC.json"
+  },
+  {
+   "id": "OMOP",
+   "title": "OMOP route (generic)",
+   "name": "Generic OMOP CDM route (not a dataset; quirks of OMOP-to-MEDS conversion, incl. STARR-OMOP and All of Us notes)",
+   "group": "route",
+   "host": "n/a",
+   "latest_version": "OMOP CDM 5.3 / 5.4 (5.5 in OMOP_MEDS)",
+   "etl_repo": "Medical-Event-Data-Standard/meds_etl (meds_etl_omop); rvandewater/OMOP_MEDS",
+   "etl_latest_release": "meds_etl 0.3.11; OMOP_MEDS v0.7.0",
+   "meds_dev_entries": [],
+   "n_findings": 36,
+   "n_high": 8,
+   "iri": "https://example.org/ehr-dataset-quirks/datasets/OMOP/",
+   "page": "datasets/OMOP/",
+   "json": "api/datasets/OMOP.json"
+  },
+  {
+   "id": "MEDS-DEV",
+   "title": "MEDS-DEV and ACES (general)",
+   "name": "MEDS-DEV benchmark and ACES task extraction: findings that apply to every dataset (not a dataset)",
+   "group": "benchmark",
+   "host": "GitHub",
+   "latest_version": "MEDS-DEV commit ec07466 (2026-12-08)",
+   "etl_repo": "n/a",
+   "etl_latest_release": null,
+   "meds_dev_entries": [],
+   "n_findings": 0,
+   "n_high": 0,
+   "iri": "https://example.org/ehr-dataset-quirks/datasets/MEDS-DEV/",
+   "page": "datasets/MEDS-DEV/",
+   "json": "api/datasets/MEDS-DEV.json"
+  }
+ ],
+ "excluded": [
+  {
+   "name": "MIMIC-IV demo (physionet mimic-iv-demo 2.2; mimic-iv-demo-meds 0.0.1)",
+   "reason": "Covered on the MIMIC-IV page (same ETL, open subset), not a separate dataset."
+  },
+  {
+   "name": "eICU-CRD demo 2.0.1, MIMIC-III demo 1.4",
+   "reason": "Covered on the parent dataset pages."
+  },
+  {
+   "name": "MIMIC-IV-ED, MIMIC-IV-Note",
+   "reason": "Covered on the MIMIC-IV page to the extent the MEDS ETL touches them; no separate MEDS ETL found."
+  },
+  {
+   "name": "All of Us",
+   "reason": "No dedicated public MEDS ETL found; mentioned on the generic OMOP route page only."
+  },
+  {
+   "name": "FHIR (rvandewater/FHIR_MEDS)",
+   "reason": "Format converter, not tied to a public dataset."
+  },
+  {
+   "name": "WeavEHR (aidh-ms), EHR2Trace (Yangxinyee), EHR2MEDS (FGA-DIKU), wf845/OmniMed-Twin, VectorInstitute/odyssey",
+   "reason": "Generic tooling / model code; not a dataset-specific public ETL. WeavEHR's dataset configs may be used as evidence."
+  },
+  {
+   "name": "egillax/MIMIC_IV_MEDS, nyuad-cai/MIMIC_IV_MEDS_EHRRAGP, HowieRosier/MIMIC_IV_MEDS, ihopeit/mimic-iv-demo-ehr-to-meds-etl",
+   "reason": "Forks or variants of the MIMIC-IV ETL; canonical repo is used."
+  },
+  {
+   "name": "rvandewater/MS_ICU_MEDS, rvandewater/nwicu, rvandewater/omop-meds-cdmphi",
+   "reason": "Private repositories / non-public site data; out of scope (public or credentialed datasets only)."
+  },
+  {
+   "name": "mmcdermott/MEDS_TAB_MIMIC_IV, MEDS_TAB_EICU, rvandewater/MEDS_TAB_AUMC",
+   "reason": "Model-run repos, not ETLs."
+  },
+  {
+   "name": "ricu / YAIB, BlendedICU, mimic-code, eicu-code, AmsterdamUMCdb repo",
+   "reason": "Not MEDS ETLs; used as evidence sources about the datasets."
+  }
+ ]
+}

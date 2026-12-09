@@ -1,0 +1,1193 @@
+# Dataset profile. Schema: schema/dataset.schema.json. See AGENTS.md.
+id: eICU
+name: eICU Collaborative Research Database (eICU-CRD)
+summary: >-
+  Multi-centre US critical care database from the Philips eICU tele-ICU programme: 200,859 unit stays of 139,367
+  patients in 335 units at 208 hospitals, discharged in 2014 and 2015. All times are minute offsets from unit admission;
+  there are no dates. What is recorded depends on each hospital's interfaces. The MEDS ETL (eICU_MEDS) makes the
+  hospital stay the subject and builds pseudo-dates.
+identity:
+  host: PhysioNet
+  landing_page: https://physionet.org/content/eicu-crd/
+  access: >-
+    Credentialed PhysioNet user, CITI 'Data or Specimens Only Research' training, signed data use agreement (PhysioNet
+    Credentialed Health Data Use Agreement 1.5.0). The demo is open access.
+  licence: >-
+    PhysioNet Credentialed Health Data License 1.5.0 (demo: Open Data Commons Open Database License v1.0)
+  latest_version: '2.0'
+  latest_version_date: '2019-04-15'
+  version_verified_from: >-
+    https://physionet.org/content/eicu-crd/ (page fetched 2026-12-08: 'Published April 15, 2019 - Version 2.0';
+    the versions list shows 2.0 only)
+  doi: 10.13026/C2WM1R (version 2.0); 10.13026/0pzc-dm64 (latest version)
+  population: >-
+    Adult patients admitted to critical care units monitored by the Philips eICU programme in the United States;
+    stratified sample of index stays by hospital plus subsequent stays; stays only in step-down or low-acuity units
+    removed. Median age 65; very few children.
+  sites: 208 hospitals, 335 units (continental United States); hospital identities removed
+  years: Hospital discharges in 2014 and 2015
+  sizes: >-
+    unit stays: 200859; hospital stays: 166355; patients: 139367; hospitals: 208; units: 335; tables: 31; meds subjects
+    etl 0 5 0: 166355; meds events etl 0 5 0: 205598084; meds measurements etl 0 5 0: 1119852873; demo unit stays:
+    over 2,500 (20 hospitals); 2,174 MEDS subjects
+  sizes_source: >-
+    Pollard et al. 2018 (unit stays, patients, hospitals, units); eICU_MEDS README and docs/data_leakage.md (hospital
+    stays, table count); eICU_MEDS tests/regression/full_summary_stats.json (MEDS counts); PhysioNet demo page.
+version_history:
+- version: '2.0'
+  date: '2019-04-15'
+  changes: >-
+    Only version on the current PhysioNet site. According to the documentation's release notes v2.0 was first released
+    on 2018-05-17 (PhysioNetWorks): ten tables added (customLab, intakeOutput, microLab, note, nurseAssessment,
+    nurseCare, nurseCharting, physicalExam, respiratoryCare, respiratoryCharting); time, time24 and year columns
+    removed except in patient; medication drugname and dosage nullable, frequency added; hospitals without admissions
+    removed.
+  source: >-
+    https://physionet.org/content/eicu-crd/ ; https://github.com/MIT-LCP/eicu-code/blob/34cece8c70771a3fab48da84d4c47f0e133ca021/website/content/about/releasenotes.md
+- version: '1.2'
+  date: '2017-08-16'
+  changes: medication table added.
+  source: >-
+    https://github.com/MIT-LCP/eicu-code/blob/34cece8c70771a3fab48da84d4c47f0e133ca021/website/content/about/releasenotes.md
+- version: '1.1'
+  date: '2017-05-04'
+  changes: hospital table updated; admissiondrug, allergy and infusionDrug added.
+  source: >-
+    https://github.com/MIT-LCP/eicu-code/blob/34cece8c70771a3fab48da84d4c47f0e133ca021/website/content/about/releasenotes.md
+- version: '1.0'
+  date: '2017-03-04'
+  changes: First full release with 17 tables.
+  source: >-
+    https://github.com/MIT-LCP/eicu-code/blob/34cece8c70771a3fab48da84d4c47f0e133ca021/website/content/about/releasenotes.md
+- version: '0.1'
+  date: '2016-12-20'
+  changes: Initial limited release.
+  source: >-
+    https://github.com/MIT-LCP/eicu-code/blob/34cece8c70771a3fab48da84d4c47f0e133ca021/website/content/about/releasenotes.md
+- version: demo 2.0.1
+  date: '2021-05-06'
+  changes: >-
+    Open demo: SQLite version added; spacing removed in admissionDx, allergy and customLab. Demo 2.0 was published
+    2019-07-15.
+  source: https://physionet.org/content/eicu-crd-demo/2.0.1/
+structure_time: >-
+  31 tables keyed by patientUnitStayID (one row of patient = one unit stay). Identifier hierarchy: hospitalid; uniquepid
+  (patient, by record linkage); patienthealthsystemstayid (hospital stay); patientunitstayid (unit stay). Every
+  event time is an integer offset in minutes from unit admission; negative values are before unit admission. The
+  patient table has hospitalDischargeYear and 24-hour clock times but no dates; hospital stays of one patient cannot
+  be ordered within a year. Many tables have two offsets (time the value refers to, and time it was entered). vitalPeriodic
+  holds 5-minute medians. Ages above 89 are '> 89'. Deaths are known only through unit and hospital discharge status.
+coding_systems: >-
+  No code dictionary. Labs: about 158 harmonised eICU lab names (no LOINC). Diagnoses: custom hierarchical eICU
+  strings with a mapped cell of ICD-9-CM and ICD-10-CM codes. Admission diagnosis: APACHE IV ontology paths. Medications:
+  free-text drug names plus proprietary HICL sequence numbers and GTC codes (First Databank; no public list). Infusions:
+  picklist drug names with the rate unit in parentheses. Treatments, nursing and respiratory charting, intake/output,
+  physical exam: picklist path strings. No procedure codes, no DRG.
+etl:
+  repo: https://github.com/Medical-Event-Data-Standard/eICU_MEDS
+  version_read: 0.5.0
+  commit_read: >-
+    afebcb67053993336c4d26f22533443215f136ea (main, 2026-12-04; tag 0.5.0 is 1aebe3d39e765326d6b20c64b889d37652af35a4;
+    the two later commits touch only CI, tests and summary-statistic baselines)
+  release_date: '2026-11-27'
+  builds_on: >-
+    MEDS-Extract (meds-extract >=0.9.2,<0.10) with a MESSY event configuration; suMEDS (>=0.6.11,<0.7) post-stages
+    for code metadata; MEDS 0.4.1
+  tables_mapped: [patient, hospital, admissionDx, allergy, carePlanEOL, carePlanGeneral, carePlanGoal, carePlanInfectiousDisease,
+    diagnosis, infusionDrug, intakeOutput, lab, medication, nurseAssessment, nurseCare, nurseCharting, pastHistory,
+    physicalExam, respiratoryCharting, treatment, vitalAperiodic, vitalPeriodic]
+  tables_not_mapped: [admissionDrug, apacheApsVar, apachePatientResult, apachePredVar, carePlanCareProvider, customLab,
+    microLab, note, respiratoryCare]
+  notes: >-
+    subject_id is patienthealthsystemstayid (hospital stay). Timestamps are pseudo-dates anchored at 31 December
+    of the hospital discharge year. Charted tables are timed at entry offsets. Releases: 0.0.1 (2025-10-16), 0.0.2
+    (2025-11-05), 0.1.0 (2026-10-26), 0.2.0 (2026-11-03), 0.2.1 (2026-11-11), 0.3.0 (2026-11-12), 0.4.0 (GitHub
+    release 2026-11-21; README says 2026-11-20), 0.5.0 (2026-11-27). 0.5.0 changed MEDS_DEATH timing and cancelled-order
+    codes; 0.4.0 changed hadm_id, medication code names, blank lab units and ICD parents. Software DOI 10.5281/zenodo.17535692.
+  other_routes: >-
+    ricu (R; eICU and eICU demo as sources, concept dictionary with 89 of 121 concepts available for eICU), YAIB
+    / YAIB-cohorts (cohorts built on ricu), BlendedICU (harmonisation with MIMIC, AmsterdamUMCdb, HiRID). The earlier
+    MEDS_transforms eICU example is no longer on that repository's main branch.
+meds_dev:
+  entry: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/eICU
+  commit_read: ec074667122d11295a34cf8743fd713b45f00a81 (main, 2026-12-08)
+  etl_version_pinned: eICU-MEDS==0.4.0 (latest ETL release is 0.5.0)
+  tasks_listed: 37
+  tasks_notes: >-
+    37 of 252 task files list eICU: abnormal_lab (elevated creatinine, hyponatremia, anemia, leukocytosis, thrombocytopenia
+    in two variants each; metabolic acidosis and hypotension first_24h), icu_transfer (2), length_of_stay/hospital
+    (3), length_of_stay/icu (2), mortality/decompensation/icu_hourly_24h, mortality/fixed_horizon 1d/2d/3d/7d, mortality/in_hospital
+    (6), mortality/in_icu gap tasks (4), mortality/next_24h/first_24h, readmission/icu/30d and same_hospital_stay.
+    Removed by audit: fixed-horizon 28d, 90d, 365d. An open pull request removes eICU from both icu_transfer tasks.
+    The count was computed from the supported_datasets lists at the commit read.
+citations:
+- key: pollard2018eicu
+  role: paper
+  required: true
+  text: >-
+    Pollard TJ, Johnson AEW, Raffa JD, Celi LA, Mark RG, Badawi O. The eICU Collaborative Research Database, a freely
+    available multi-center database for critical care research. Scientific Data 5, 180178 (2018). https://doi.org/10.1038/sdata.2018.178
+  source: >-
+    https://physionet.org/content/eicu-crd/ (section on citing; paper read at https://europepmc.org/article/PMC/PMC6132188);
+    BibTeX from MEDS-DEV src/MEDS_DEV/datasets/eICU/refs.bib
+  bibtex: |-
+    @article{pollard2018eicu,
+      title = {The {{eICU Collaborative Research Database}}, a Freely Available Multi-Center Database for Critical Care Research},
+      author = {Pollard, Tom J. and Johnson, Alistair E. W. and Raffa, Jesse D. and Celi, Leo A. and Mark, Roger G. and Badawi, Omar},
+      year = {2018},
+      month = sep,
+      journal = {Scientific Data},
+      volume = {5},
+      number = {1},
+      pages = {180178},
+      issn = {2052-4463},
+      doi = {10.1038/sdata.2018.178}
+    }
+- key: PhysioNet-eicu-crd-2.0
+  role: dataset
+  required: true
+  text: >-
+    Pollard, T., Johnson, A., Raffa, J., Celi, L. A., Badawi, O., & Mark, R. (2019). eICU Collaborative Research
+    Database (version 2.0). PhysioNet. RRID:SCR_007345. https://doi.org/10.13026/C2WM1R
+  source: >-
+    https://physionet.org/content/eicu-crd/ (BibTeX assembled from the citation fields shown on the page)
+  bibtex: |-
+    @article{PhysioNet-eicu-crd-2.0,
+      author = {Pollard, Tom and Johnson, Alistair and Raffa, Jesse and Celi, Leo Anthony and Badawi, Omar and Mark, Roger},
+      title = {{eICU Collaborative Research Database}},
+      journal = {{PhysioNet}},
+      year = {2019},
+      month = apr,
+      note = {Version 2.0},
+      doi = {10.13026/C2WM1R},
+      url = {https://doi.org/10.13026/C2WM1R}
+    }
+- key: pollard_physionet_2026
+  role: platform
+  required: true
+  text: >-
+    Pollard, T., Moody, B. E., Lehman, L., Gow, B., Fernandes, C., Xie, C., Johnson, A., Mark, R. G., & Heldt, T.
+    (2026). PhysioNet as a global platform for biomedical research. Nature Health 1(8), 792-795. https://doi.org/10.1038/s44360-026-00096-z
+  source: >-
+    https://physionet.org/content/eicu-crd/ (standard PhysioNet citation shown on the page; the article itself was
+    not opened)
+  bibtex: null
+- key: PhysioNet-eicu-crd-demo-2.0.1
+  role: dataset
+  required: false
+  text: >-
+    Johnson, A., Pollard, T., Badawi, O., & Raffa, J. (2021). eICU Collaborative Research Database Demo (version
+    2.0.1). PhysioNet. https://doi.org/10.13026/4mxk-na84
+  source: https://physionet.org/content/eicu-crd-demo/2.0.1/
+  bibtex: null
+- key: eicu_meds_software
+  role: etl
+  required: false
+  text: >-
+    McDermott, Zhu, van de Water. eICU_MEDS: eICU MEDS Extraction ETL (software, MIT licence). Zenodo. https://doi.org/10.5281/zenodo.17535692
+  source: >-
+    https://github.com/Medical-Event-Data-Standard/eICU_MEDS/blob/afebcb67053993336c4d26f22533443215f136ea/CITATION.cff
+  bibtex: null
+issue_log:
+- date: '2026-12-08'
+  repo: Medical-Event-Data-Standard/eICU_MEDS
+  number: 61
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/61
+  title: ICU admissions stamped before the hospital admission (found in a MEDS-DEV audit)
+  takeaway: >-
+    Positive hospitalAdmitOffset in 0.69% of unit stays puts ICU admission before hospital admission; source quirk;
+    breaks the MEDS-DEV ICU-transfer task on eICU.
+  findings: [eICU-T005, eICU-S003, eICU-M010]
+- date: '2026-12-08'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 484
+  kind: pr
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/484
+  title: Fail when a dataset was built by another ETL version than the pinned one
+  takeaway: Proposal to fail when a dataset build's ETL version differs from the MEDS-DEV pin.
+  findings: [eICU-S001]
+- date: '2026-12-08'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 481
+  kind: pr
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481
+  title: Remove ICU-only databases (PICdb, SICdb, eICU) from the ICU-transfer tasks (#449)
+  takeaway: >-
+    Removes eICU (and other ICU-only databases) from the ICU-transfer tasks; not merged at the commit read.
+  findings: [eICU-S003, eICU-M010]
+- date: '2026-12-08'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 477
+  kind: pr
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/477
+  title: 'Remove the phenotyping tasks: their inputs contain the label (#449)'
+  takeaway: Phenotyping tasks removed for all datasets because inputs contained the label.
+  findings: [eICU-S002]
+- date: '2026-12-07'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 449
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/449
+  title: >-
+    Label leakage: 17 near-perfect AUROC results on phenotyping, ICU-transfer and decompensation tasks (exact datasets
+    listed)
+  takeaway: 'Label-leakage report: eICU ICU-transfer task at AUROC 0.996.'
+  findings: [eICU-S003]
+- date: '2026-12-05'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 419
+  kind: pr
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419
+  title: Unlist datasets from tasks with fewer than 10 positives or negatives in a split
+  takeaway: >-
+    Rule: a dataset is unlisted from a task with fewer than 10 positives or negatives in a split; eICU pairs checked
+    pass.
+  findings: [eICU-S002]
+- date: '2026-12-02'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 404
+  kind: pr
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/404
+  title: 'Task audit 2026-11 (rounds 1-2): definition fixes only, no variant files'
+  takeaway: >-
+    Task audit: eICU dropped from 28/90/365-day fixed-horizon mortality (no post-discharge deaths).
+  findings: [eICU-L005, eICU-S002, eICU-S006]
+- date: '2026-12-02'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 401
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/401
+  title: 'genhpf: preprocessing assertion (start_index < end_index) on the eICU first_24h_gap tasks'
+  takeaway: A baseline model's preprocessing crashes on two eICU in-ICU mortality tasks (demo).
+  findings: []
+- date: '2026-12-02'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 398
+  kind: pr
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/398
+  title: 'Task audit 2026-11 (rounds 1-2): definition fixes, follow-up and death-censored variants'
+  takeaway: Task audit with follow-up and death-censored task variants (open).
+  findings: [eICU-S006]
+- date: '2026-11-27'
+  repo: Medical-Event-Data-Standard/eICU_MEDS
+  number: 60
+  kind: pr
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/pull/60
+  title: Time MEDS_DEATH at the earlier of the Expired ICU discharge and the hospital discharge
+  takeaway: '0.5.0: MEDS_DEATH at the earlier of the Expired ICU discharge and the hospital discharge.'
+  findings: [eICU-L004]
+- date: '2026-11-21'
+  repo: Medical-Event-Data-Standard/eICU_MEDS
+  number: 59
+  kind: pr
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/pull/59
+  title: Units for the charted and physical-exam labels that state them without parentheses
+  takeaway: Units for vitals and other numeric codes written only where documented.
+  findings: [eICU-M011]
+- date: '2026-11-21'
+  repo: Medical-Event-Data-Standard/eICU_MEDS
+  number: 58
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/58
+  title: >-
+    Vital-sign codes have no unit: the eICU-CRD docs state none for 580 M+ numeric events (evidence and options)
+  takeaway: >-
+    92% of numeric events (0.4.0) had no unit; CVP mixed scales; ST and cardiacInput undocumented.
+  findings: [eICU-M011, eICU-M012, eICU-M014]
+- date: '2026-11-21'
+  repo: Medical-Event-Data-Standard/eICU_MEDS
+  number: 57
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/57
+  title: 'VITALS//PERIODIC//TEMPERATURE: unit Cel, but 2.6% of demo values are in a Fahrenheit range'
+  takeaway: Temperature column documented as Celsius holds Fahrenheit values (2.6% of demo values).
+  findings: [eICU-M013]
+- date: '2026-11-21'
+  repo: Medical-Event-Data-Standard/eICU_MEDS
+  number: 56
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/56
+  title: Vital-sign codes have no LOINC parent (8.3M of 11.4M demo events)
+  takeaway: Vital-sign codes have no LOINC parent (72% of demo events).
+  findings: [eICU-C008]
+- date: '2026-11-21'
+  repo: Medical-Event-Data-Standard/eICU_MEDS
+  number: 55
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/55
+  title: Vitals, lab, medication and 8 other tables' events have no icustay_id (9.4M demo events)
+  takeaway: Most events have no icustay_id (17.5% of demo events carry one).
+  findings: [eICU-M021]
+- date: '2026-11-21'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 387
+  kind: pr
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/387
+  title: 'Datasets: predicates, pins and build commands for the 2026-11 ETL releases'
+  takeaway: eICU pin moved from 0.1.0 to 0.4.0; predicate codes verified against a full build.
+  findings: [eICU-S001, eICU-S007]
+- date: '2026-11-02'
+  repo: Medical-Event-Data-Standard/eICU_MEDS
+  number: 36
+  kind: pr
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/pull/36
+  title: Document data and time leakage across the pipeline
+  takeaway: Adds docs/data_leakage.md, the ETL's table-by-table leakage review.
+  findings: [eICU-T008, eICU-L001, eICU-L002]
+- date: '2026-10-30'
+  repo: Medical-Event-Data-Standard/eICU_MEDS
+  number: 26
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/26
+  title: 'INFUSION_DRUG: every infusion shares one code, the drug name is only in text_value'
+  takeaway: All infusions share the code INFUSION_DRUG; proposal to put the drug name in the code.
+  findings: [eICU-C003]
+- date: '2026-10-30'
+  repo: mmcdermott/MEDS_extract
+  number: 312
+  kind: issue
+  state: open
+  url: https://github.com/mmcdermott/MEDS_extract/issues/312
+  title: >-
+    Literal codes need per-event metadata: MEDS_DEATH has a different definition in each ETL, and sometimes two
+    within one
+  takeaway: MEDS_DEATH has a different definition in each ETL; for eICU it is in-hospital death only.
+  findings: [eICU-L005, eICU-L006]
+- date: '2026-10-26'
+  repo: Medical-Event-Data-Standard/eICU_MEDS
+  number: 23
+  kind: issue
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/23
+  title: >-
+    MEDS_DEATH timing: for ICU deaths, the hospital-discharge timestamp can fall after the ICU discharge
+  takeaway: >-
+    MEDS_DEATH stamped at hospital discharge fell after ICU discharge for ICU deaths; effect on in-ICU mortality
+    and ICU readmission tasks; fixed in 0.5.0.
+  findings: [eICU-L004, eICU-S004, eICU-L003]
+- date: '2026-10-26'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 336
+  kind: pr
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/336
+  title: Bump eICU ETL to 0.1.0 (MESSY config) and fix eICU lab predicates
+  takeaway: >-
+    eICU pin 0.0.2 to 0.1.0; lab predicates rewritten; notes on lab timing and the hospital-admission trigger.
+  findings: [eICU-L009, eICU-S008, eICU-E004]
+- date: '2026-10-22'
+  repo: Medical-Event-Data-Standard/eICU_MEDS
+  number: 20
+  kind: pr
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/pull/20
+  title: Emit cancelled medication orders under their own code
+  takeaway: '0.5.0: cancelled orders get ORDER_CANCELLED; every order gets an ORDER event.'
+  findings: [eICU-E003]
+- date: '2026-10-21'
+  repo: Medical-Event-Data-Standard/eICU_MEDS
+  number: 18
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/18
+  title: >-
+    Extract additional eICU tables (nurseCharting, respiratoryCharting, intakeOutput, pastHistory, microLab, ...)
+  takeaway: Tracking issue for tables not yet extracted.
+  findings: [eICU-E002, eICU-M007]
+- date: '2026-10-21'
+  repo: Medical-Event-Data-Standard/eICU_MEDS
+  number: 17
+  kind: issue
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/17
+  title: Subjects with multiple unit stays may get multiple MEDS_BIRTH events
+  takeaway: 'Birth derivation: one MEDS_BIRTH per subject; 84 subjects without age have none.'
+  findings: [eICU-T003]
+- date: '2026-08-08'
+  repo: Medical-Event-Data-Standard/eICU_MEDS
+  number: 13
+  kind: issue
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/13
+  title: >-
+    Subjects get one MEDS_BIRTH per unit stay, not per subject (27,413 subjects affected at full scale)
+  takeaway: 27,413 subjects had several MEDS_BIRTH events before the fix.
+  findings: [eICU-E004]
+- date: '2026-07-31'
+  repo: Medical-Event-Data-Standard/eICU_MEDS
+  number: 11
+  kind: issue
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/11
+  title: >-
+    MEDS_DEATH: validate the 'Expired' interpretation and decide on 222 unit-death records that hospital status
+    contradicts
+  takeaway: 'Death rule: hospitalDischargeStatus only; 222 contradictory rows.'
+  findings: [eICU-L006]
+- date: '2026-07-31'
+  repo: Medical-Event-Data-Standard/eICU_MEDS
+  number: 10
+  kind: issue
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/10
+  title: >-
+    medication: cancelled drug orders are emitted as administered (drugOrderCancelled is ignored)
+  takeaway: 'Cancelled medication orders (2.8% of rows): stop offset 0 on 47% of them.'
+  findings: [eICU-E003, eICU-T010]
+- date: '2026-07-31'
+  repo: Medical-Event-Data-Standard/eICU_MEDS
+  number: 9
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/9
+  title: Investigate emitting diagnosisstring / treatmentstring hierarchies as ancestor codes
+  takeaway: >-
+    Diagnosis strings: hierarchy, ICD-9 then ICD-10 codes in one cell, 431,959 rows without ICD code.
+  findings: [eICU-C002]
+- date: '2026-07-31'
+  repo: Medical-Event-Data-Standard/eICU_MEDS
+  number: 8
+  kind: pr
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/pull/8
+  title: Migrate to MEDS-Extract 0.7, and fix four data-correctness defects
+  takeaway: >-
+    Migration to MEDS-Extract 0.7 with four data-correctness fixes (empty vitals, births, weights).
+  findings: [eICU-E004]
+- date: '2026-07-15'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 318
+  kind: pr
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/318
+  title: Register eICU demo pipeline and predicates
+  takeaway: eICU demo pipeline registered in MEDS-DEV.
+  findings: []
+- date: '2025-04-17'
+  repo: MIT-LCP/eicu-code
+  number: 256
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/256
+  title: The stayID covered by nurseCare is particularly few
+  takeaway: nurseCare covers 13,052 unit stays; coverage by table depends on site interfaces.
+  findings: [eICU-M017, eICU-M001, eICU-M004]
+- date: '2025-02-21'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 133
+  kind: issue
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/133
+  title: '[Dataset] Adds dataset eICU'
+  takeaway: Request to add eICU; a 2025 comment mentions a next eICU data release in preparation.
+  findings: [eICU-I001]
+- date: '2024-11-02'
+  repo: MIT-LCP/eicu-code
+  number: 251
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/251
+  title: 'Medication table: drugstartoffset greater than drugstopoffset'
+  takeaway: >-
+    Medication start offsets at or after stop offsets in many orders (user report, unanswered).
+  findings: [eICU-T010]
+- date: '2024-05-28'
+  repo: MIT-LCP/eicu-code
+  number: 247
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/247
+  title: >-
+    `lab` table - understanding the difference between 'labmeasurenameinterface' and 'labmeasurenamesystem'
+  takeaway: CRP units inconsistent; system vs interface unit columns unexplained (open).
+  findings: [eICU-M015, eICU-M014]
+- date: '2024-04-15'
+  repo: MIT-LCP/eicu-code
+  number: 244
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/244
+  title: Interpreting intakeOutputOffset
+  takeaway: intakeOutputOffset is documentation time; interval varies by unit.
+  findings: [eICU-M020]
+- date: '2024-02-26'
+  repo: MIT-LCP/eicu-code
+  number: 241
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/241
+  title: Difference between pastHistory and diagnosis
+  takeaway: pastHistory offsets are entry times, not diagnosis times.
+  findings: [eICU-T012]
+- date: '2024-02-21'
+  repo: MIT-LCP/eicu-code
+  number: 240
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/240
+  title: No data on glycosylated hemoglobin (Hba1c) were available in the database.
+  takeaway: HbA1c nearly absent from lab.
+  findings: [eICU-M022]
+- date: '2024-02-14'
+  repo: MIT-LCP/eicu-code
+  number: 239
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/239
+  title: Issue with Misclassification of diagnosisstrings?
+  takeaway: Diagnosis strings are custom; ICD codes were generated by mapping.
+  findings: [eICU-C002]
+- date: '2023-09-22'
+  repo: MIT-LCP/eicu-code
+  number: 231
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/231
+  title: Mechanical ventilation start and end times
+  takeaway: respiratoryCharting content varies by hospital.
+  findings: [eICU-M007, eICU-C006]
+- date: '2023-08-22'
+  repo: MIT-LCP/eicu-code
+  number: 230
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/230
+  title: Finding start and end time for infused drugs from the eICU infusionDrug table
+  takeaway: infusionDrug has one offset per row; start and end must be inferred.
+  findings: [eICU-C004]
+- date: '2023-06-02'
+  repo: MIT-LCP/eicu-code
+  number: 227
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/227
+  title: Differing Lab Results for rows with same patientunitstayid, labresultoffset, and labname
+  takeaway: Several rows for one lab draw after revisions.
+  findings: [eICU-Q001]
+- date: '2023-05-28'
+  repo: MIT-LCP/eicu-code
+  number: 224
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/224
+  title: Meaning of negative offset in lab table.
+  takeaway: Negative offsets mean before unit admission.
+  findings: [eICU-T009]
+- date: '2022-11-29'
+  repo: MIT-LCP/eicu-code
+  number: 212
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/212
+  title: C-Reactive Protein value distribution is abnormal
+  takeaway: CRP value distribution implausible for the nominal unit.
+  findings: [eICU-M015]
+- date: '2022-04-25'
+  repo: MIT-LCP/eicu-code
+  number: 197
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/197
+  title: Ethnicity of patients
+  takeaway: How ethnicity was recorded is unknown.
+  findings: [eICU-C011]
+- date: '2022-04-02'
+  repo: MIT-LCP/eicu-code
+  number: 196
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/196
+  title: SaO2 in vitalPeriodic
+  takeaway: vitalPeriodic.saO2 is SpO2.
+  findings: [eICU-C009]
+- date: '2022-02-14'
+  repo: MIT-LCP/eicu-code
+  number: 190
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/190
+  title: patient table
+  takeaway: apachePatientResult actual* fields suggested as a more consistent mortality source.
+  findings: [eICU-L006, eICU-L011]
+- date: '2022-02-03'
+  repo: MIT-LCP/eicu-code
+  number: 188
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/188
+  title: Unitdischargestatus vs hospitaldischargestatus
+  takeaway: 'Unit status Expired with hospital status Alive: data errors.'
+  findings: [eICU-L006]
+- date: '2021-12-21'
+  repo: MIT-LCP/eicu-code
+  number: 187
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/187
+  title: Interpretation of HICL (hierarchical ingredient code list?)
+  takeaway: HICL codes do not translate to RxNorm (unanswered).
+  findings: [eICU-M018]
+- date: '2021-07-05'
+  repo: MIT-LCP/eicu-code
+  number: 176
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/176
+  title: Unknown ICD9 Codes
+  takeaway: icd9code column holds ICD-9 and ICD-10 codes.
+  findings: [eICU-C002]
+- date: '2021-04-09'
+  repo: MIT-LCP/eicu-code
+  number: 171
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/171
+  title: Duplicates in Treatment table
+  takeaway: Treatments are re-documented repeatedly from an active list.
+  findings: [eICU-Q003]
+- date: '2021-03-14'
+  repo: MIT-LCP/eicu-code
+  number: 169
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/169
+  title: hospitaladmitoffset bigger than 0
+  takeaway: hospitalAdmitOffset > 0 in about 0.6% of stays (open).
+  findings: [eICU-T005]
+- date: '2021-02-26'
+  repo: MIT-LCP/eicu-code
+  number: 166
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/166
+  title: ICD procedure codes
+  takeaway: No ICD procedure codes in eICU.
+  findings: [eICU-M022]
+- date: '2021-02-01'
+  repo: MIT-LCP/eicu-code
+  number: 162
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/162
+  title: Medication table - 'drugHiclSeqno' variable
+  takeaway: No public HICL list; drug name or HICL can be null.
+  findings: [eICU-M018]
+- date: '2020-11-22'
+  repo: MIT-LCP/eicu-code
+  number: 155
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/eicu-code/issues/155
+  title: What are the upper values for AST,ALT, and ALP?
+  takeaway: No lab reference ranges.
+  findings: [eICU-Q002]
+- date: '2020-11-14'
+  repo: MIT-LCP/eicu-code
+  number: 152
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/152
+  title: Specify measurement units in documentation
+  takeaway: Request to document measurement units (open).
+  findings: [eICU-M011]
+- date: '2020-10-23'
+  repo: MIT-LCP/eicu-code
+  number: 149
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/149
+  title: Readmission Times in eICU
+  takeaway: Zero-minute ICU readmissions from step-down downgrades (83% of readmissions within 48 h).
+  findings: [eICU-T006, eICU-S005]
+- date: '2020-08-26'
+  repo: MIT-LCP/eicu-code
+  number: 145
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/145
+  title: Get the order of hospital admission
+  takeaway: Hospital stays of a patient cannot be ordered (open).
+  findings: [eICU-T002]
+- date: '2020-08-13'
+  repo: MIT-LCP/eicu-code
+  number: 144
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/144
+  title: Temperature units in NurseCharting
+  takeaway: nurseCharting temperature unit labels unreliable.
+  findings: [eICU-M013]
+- date: '2020-07-09'
+  repo: MIT-LCP/eicu-code
+  number: 140
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/eicu-code/issues/140
+  title: Identifying newborns in the data set?
+  takeaway: Dataset not suitable for newborns.
+  findings: [eICU-T003]
+- date: '2020-06-19'
+  repo: MIT-LCP/eicu-code
+  number: 137
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/eicu-code/issues/137
+  title: How are entries in vitalPeriodic summarized?
+  takeaway: vitalPeriodic 5-minute medians; collection varies by hospital.
+  findings: [eICU-T013]
+- date: '2020-06-19'
+  repo: MIT-LCP/eicu-code
+  number: 136
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/eicu-code/issues/136
+  title: vitals
+  takeaway: Monitor vitals vs nurse-validated vitals.
+  findings: [eICU-T013]
+- date: '2020-05-20'
+  repo: MIT-LCP/eicu-code
+  number: 127
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/eicu-code/issues/127
+  title: average or median age for those patients over 89
+  takeaway: True ages above 89 are not available.
+  findings: [eICU-T003]
+- date: '2020-04-27'
+  repo: MIT-LCP/eicu-code
+  number: 124
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/eicu-code/issues/124
+  title: How to see note texts
+  takeaway: Notes are not public.
+  findings: [eICU-M003]
+- date: '2020-04-17'
+  repo: MIT-LCP/eicu-code
+  number: 122
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/eicu-code/issues/122
+  title: Neutrophils labtest is missing
+  takeaway: Neutrophils and other differentials stored under '-polys' style names.
+  findings: [eICU-M022]
+- date: '2020-04-13'
+  repo: MIT-LCP/eicu-code
+  number: 121
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/eicu-code/issues/121
+  title: How to get the exact death date of each patient?
+  takeaway: 30-day mortality is censored at hospital discharge.
+  findings: [eICU-L005, eICU-S006]
+- date: '2020-03-27'
+  repo: MIT-LCP/eicu-code
+  number: 118
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/eicu-code/issues/118
+  title: Negative values in diagnosisoffset column of diagnosis table
+  takeaway: Negative diagnosis offsets.
+  findings: [eICU-T009]
+- date: '2020-03-11'
+  repo: MIT-LCP/eicu-code
+  number: 115
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/eicu-code/issues/115
+  title: At what time is the APACHE mortality and LOS prediction made?
+  takeaway: APACHE day spans 8-32 hours after ICU admission.
+  findings: [eICU-L011]
+- date: '2020-03-05'
+  repo: MIT-LCP/eicu-code
+  number: 114
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/eicu-code/issues/114
+  title: False/True activeupondischarge
+  takeaway: activeUponDischarge semantics; diagnoses re-entered.
+  findings: [eICU-Q003]
+- date: '2020-01-23'
+  repo: MIT-LCP/eicu-code
+  number: 110
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/eicu-code/issues/110
+  title: Discrepancy between hospital and ICU Length of stay
+  takeaway: 'Administrative dates: unit stay longer than hospital stay.'
+  findings: [eICU-T014]
+- date: '2020-01-18'
+  repo: MIT-LCP/eicu-code
+  number: 108
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/108
+  title: seems some urine output data are missing
+  takeaway: Data after unit discharge (step-down documentation).
+  findings: [eICU-L015]
+- date: '2019-12-13'
+  repo: MIT-LCP/eicu-code
+  number: 105
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/eicu-code/issues/105
+  title: Is there out of hospital mortality? What are the comorbidities in apachepredvar?
+  takeaway: Only in-hospital mortality is collected.
+  findings: [eICU-L005]
+- date: '2019-11-23'
+  repo: MIT-LCP/eicu-code
+  number: 97
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/eicu-code/issues/97
+  title: Is it kind of strange about the data of discharge in eICU?
+  takeaway: Tele-ICU hospitals are a non-random sample; administrative unit stays of a few minutes.
+  findings: [eICU-M009, eICU-T006]
+- date: '2019-10-29'
+  repo: MIT-LCP/eicu-code
+  number: 91
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/eicu-code/issues/91
+  title: Local time for measurements and events
+  takeaway: >-
+    Time of day derivable; community analysis suggests clock times are UTC; months and weekdays removed.
+  findings: [eICU-T004, eICU-T001]
+- date: '2019-10-29'
+  repo: MIT-LCP/eicu-code
+  number: 90
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/eicu-code/issues/90
+  title: Excluding patients with DNR/DNI/Comfort Measures Only
+  takeaway: Care Limitation values and counts in carePlanGeneral.
+  findings: [eICU-L010]
+- date: '2019-09-25'
+  repo: MIT-LCP/eicu-code
+  number: 84
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/eicu-code/issues/84
+  title: Data Loss in eICU v2.0
+  takeaway: v2.0 drug names may be null; use HICL as well.
+  findings: [eICU-M018, eICU-I002]
+- date: '2019-08-09'
+  repo: MIT-LCP/eicu-code
+  number: 79
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/eicu-code/issues/79
+  title: how to define patients first access to the icu stay?
+  takeaway: 'No ordering of stays: consequence of de-identification.'
+  findings: [eICU-T002]
+- date: '2019-04-27'
+  repo: MIT-LCP/eicu-code
+  number: 73
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/eicu-code/issues/73
+  title: microlabs incomplete?
+  takeaway: Microbiology is not really available.
+  findings: [eICU-M002]
+- date: '2019-03-16'
+  repo: MIT-LCP/eicu-code
+  number: 70
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/eicu-code/issues/70
+  title: weight issues in the patient table
+  takeaway: Weight errors; no cleaning by the maintainers.
+  findings: [eICU-Q002]
+- date: '2019-02-16'
+  repo: MIT-LCP/eicu-code
+  number: 67
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/eicu-code/issues/67
+  title: Offsets Question
+  takeaway: Labs before hospital admission (ED is outpatient).
+  findings: [eICU-T009]
+- date: '2019-01-16'
+  repo: MIT-LCP/eicu-code
+  number: 66
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/eicu-code/issues/66
+  title: about follow-up data
+  takeaway: No out-of-hospital mortality.
+  findings: [eICU-L005]
+- date: '2018-10-12'
+  repo: MIT-LCP/eicu-code
+  number: 58
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/eicu-code/issues/58
+  title: Medication table
+  takeaway: Orders can be entered after the drug start.
+  findings: [eICU-L008]
+- date: '2018-10-08'
+  repo: MIT-LCP/eicu-code
+  number: 56
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/eicu-code/issues/56
+  title: MIMIC-3 / eICU patient overlap?
+  takeaway: No patient overlap with MIMIC.
+  findings: []
+- date: '2018-08-21'
+  repo: MIT-LCP/eicu-code
+  number: 49
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/49
+  title: Null date/times in table populated with offset of "0"
+  takeaway: Null date/times stored as offset 0; table of affected rows (open).
+  findings: [eICU-T010, eICU-L007]
+- date: '2018-08-21'
+  repo: MIT-LCP/eicu-code
+  number: 48
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/48
+  title: Ventilation in respiratorycare
+  takeaway: ventEndOffset 0 means null; start after end.
+  findings: [eICU-T010, eICU-M007]
+- date: '2018-08-17'
+  repo: MIT-LCP/eicu-code
+  number: 47
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/eicu-code/issues/47
+  title: Column "hospitalAdmitYear" in PATIENT table seems to be missing
+  takeaway: Only hospitalDischargeYear is available as a year.
+  findings: [eICU-T001]
+- date: '2018-07-25'
+  repo: MIT-LCP/eicu-code
+  number: 44
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/44
+  title: Ambiguous FiO2 values in respiratorycharting table
+  takeaway: FiO2 charted as fraction or percent, with typos.
+  findings: [eICU-C006]
+- date: '2018-05-17'
+  repo: MIT-LCP/eicu-code
+  number: 36
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/eicu-code/issues/36
+  title: New releases of eICU-CRD will be announced here
+  takeaway: Release announcements; v2.0 on 2018-05-17.
+  findings: [eICU-I001]
+- date: '2018-02-26'
+  repo: MIT-LCP/eicu-code
+  number: 29
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/eicu-code/issues/29
+  title: lab results vs revised lab results
+  takeaway: Lab offset is draw time; revised offset is last modification.
+  findings: [eICU-L009]
+- date: '2017-10-13'
+  repo: MIT-LCP/eicu-code
+  number: 16
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/eicu-code/issues/16
+  title: get data with patients' all 1st patientunitstayid (icustay_id)
+  takeaway: unitVisitNumber can start above 1.
+  findings: [eICU-T007]
+- date: '2017-06-06'
+  repo: MIT-LCP/eicu-code
+  number: 13
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/eicu-code/issues/13
+  title: labresults with the same labresultoffset
+  takeaway: Two values for one lab at one draw time after revision.
+  findings: [eICU-Q001]
+not_affected:
+- tag: leakage:late-timestamped-codes
+  statement: >-
+    Diagnoses are a problem list entered by clinicians during the ICU stay and stamped at entry time, not billing
+    codes assigned after discharge and back-dated to admission.
+  supported_by: [EV-0284]
+- tag: time:date-shifted
+  statement: >-
+    eICU does not shift dates: it has no dates at all, only minute offsets and the discharge year. The absolute
+    timestamps in the MEDS output are constructed by the ETL.
+  supported_by: [EV-0254]
+- tag: time:date-only
+  statement: >-
+    Offsets are in minutes and the ETL keeps the real time of day; no event family is date-only or stamped at midnight
+    by construction.
+  supported_by: [EV-0266]
+- tag: leakage:split
+  statement: >-
+    No patient overlap with MIMIC: the MIMIC source hospital does not take part in the eICU programme, so eICU is
+    an independent external validation set. (Within eICU, patients do span subjects; see eICU-L002.)
+  supported_by: [EV-0223]
+- tag: etl:known-bug
+  statement: >-
+    Multiple MEDS_BIRTH events per subject and empty vital-sign events are fixed since ETL 0.1.0; current builds
+    have at most one birth per subject.
+  supported_by: [EV-0379]
+- tag: leakage:outcome-in-static
+  statement: >-
+    In the MEDS output only GENDER and RACE are static; discharge status and location are events at discharge time,
+    and rows with a null time are dropped rather than made static.
+  supported_by: [EV-0243]
+gaps:
+- what: Per-table row counts and file sizes of the full release from PhysioNet itself.
+  tried: >-
+    The PhysioNet files listing needs credentialed access; counts are taken from the paper and from the ETL README
+    instead.
+- what: >-
+    All full-release counts quoted from the ETL (README, data_leakage.md, issues, summary statistics) are as reported
+    by the ETL maintainers.
+  tried: >-
+    Not independently verifiable under the no-data constraint; marked by source in each finding.
+- what: Whether clock times are UTC or local.
+  tried: >-
+    Only a community analysis in MIT-LCP/eicu-code issue 91; no maintainer confirmation found; the cited publication
+    (doi 10.1186/s13054-020-02861-2) was not opened.
+- what: Which ETL version produced published MEDS-DEV eICU results.
+  tried: >-
+    MEDS-DEV pins 0.4.0, but eICU_MEDS issue 61 mentions a 0.5.0 build as 'the build MEDS-DEV uses'; no results
+    table read.
+- {what: The paper on nature.com., tried: Read through the Europe PMC full text (PMC6132188) instead of the publisher
+    page.}
+- what: Complete reading of the eICU issue tracker.
+  tried: >-
+    About 95 of roughly 260 issues and pull requests of MIT-LCP/eicu-code were opened (selected by title); several
+    long threads were read truncated; notebooks and SQL concepts in the repository were not read.
+- what: MIT-LCP/eicu-website repository.
+  tried: >-
+    Cloned; it is deprecated (last commit 2018), so the documentation was read from MIT-LCP/eicu-code website/content
+    instead. The rendered site eicu-crd.mit.edu was not fetched.
+- {what: The earlier MEDS_transforms eICU example., tried: No longer on the main branch; only its closed issues
+    were seen.}
+- what: ricu, YAIB-cohorts and BlendedICU handling of eICU.
+  tried: >-
+    Only the eICU-specific configuration and callback files were read, not the full packages or their papers.
+- {what: Announced next eICU release., tried: Only a 2025-03 comment in MEDS-DEV issue 133; nothing on PhysioNet.}
+- what: >-
+    Exact MEDS codes (with unit suffix) for labs without a MEDS-DEV predicate (potassium, glucose) and unit strings
+    per lab.
+  tried: >-
+    Lab codes are built from data values (labName and labMeasureNameSystem); only lab names in the ETL's lab_descriptions.csv
+    were read, so the unit suffix is not stated for those labs.
+- {what: The PhysioNet platform citation (Nature Health 2026)., tried: Taken from the PhysioNet page; the article
+    was not opened and no BibTeX is given.}
+sources_read:
+- {url: 'https://physionet.org/content/eicu-crd/', type: landing-page, note: 'Version, dates, DOIs, access, licence,
+    citation, abstract.'}
+- {url: 'https://physionet.org/content/eicu-crd-demo/', type: landing-page, note: 'Demo version 2.0.1, licence,
+    release notes.'}
+- {url: 'https://europepmc.org/article/PMC/PMC6132188', type: paper, note: 'Pollard et al. 2018, full text: cohort,
+    sample selection, Tables 1, 5, 7 and 8.'}
+- url: >-
+    https://github.com/MIT-LCP/eicu-code/blob/34cece8c70771a3fab48da84d4c47f0e133ca021/website/content/about/releasenotes.md
+  type: release-notes
+  note: eICU release notes v0.1 to v2.0.
+- url: >-
+    https://github.com/MIT-LCP/eicu-code/blob/34cece8c70771a3fab48da84d4c47f0e133ca021/website/content/about/eicu.md
+  type: docs
+  note: Overview of identifiers, offsets and interfaces.
+- url: >-
+    https://github.com/MIT-LCP/eicu-code/tree/34cece8c70771a3fab48da84d4c47f0e133ca021/website/content/eicutables
+  type: docs
+  note: >-
+    Table documentation pages (patient, hospital, diagnosis, admissiondx, pastHistory, lab, medication, infusionDrug,
+    vitalPeriodic, vitalAperiodic, microLab, note, treatment, allergy, intakeOutput, APACHE tables, care plan, physicalExam,
+    respiratoryCare, nurseCharting).
+- {url: 'https://github.com/MIT-LCP/eicu-code/issues', type: issue, note: About 95 issues opened through the REST
+    API; see issue_log.}
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/eICU_MEDS/blob/afebcb67053993336c4d26f22533443215f136ea/README.md
+  type: docs
+  note: eICU_MEDS README at main afebcb6 (0.5.0 plus CI-only commits).
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/eICU_MEDS/blob/afebcb67053993336c4d26f22533443215f136ea/src/eICU_MEDS/configs/event_configs.yaml
+  type: code
+  note: 'Event configuration: every emitted code and timestamp.'
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/eICU_MEDS/blob/afebcb67053993336c4d26f22533443215f136ea/docs/data_leakage.md
+  type: docs
+  note: ETL leakage review (partly stale against 0.5.0).
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/eICU_MEDS/blob/afebcb67053993336c4d26f22533443215f136ea/tests/regression/full_summary_stats.json
+  type: code
+  note: Committed aggregate summary statistics of the full 0.5.0 build.
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/eICU_MEDS/blob/afebcb67053993336c4d26f22533443215f136ea/src/eICU_MEDS/metadata/lab_descriptions.csv
+  type: code
+  note: Lab-name description table (metadata, not data).
+- {url: 'https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues', type: issue, note: All 61 issues and
+    pull requests listed; the ones in issue_log read in full.}
+- {url: 'https://github.com/Medical-Event-Data-Standard/eICU_MEDS/releases', type: release-notes, note: Release
+    list and dates 0.0.1 to 0.5.0.}
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/eICU
+  type: code
+  note: 'MEDS-DEV entry: README, dataset.yaml, requirements.txt, predicates.yaml, refs.bib.'
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks
+  type: code
+  note: supported_datasets of all task files (37 list eICU).
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues', type: issue, note: Issues and pull requests
+    mentioning eICU (see issue_log).}
+- {url: 'https://github.com/mmcdermott/MEDS_extract/issues/312', type: issue, note: MEDS_DEATH definitions per ETL.}
+- url: https://github.com/justin13601/ACES/issues/75
+  type: issue
+  note: >-
+    Only ACES issue mentioning eICU (ricu/YAIB predicates); no eICU-specific task problem found there.
+- url: >-
+    https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/concept-dict.json
+  type: code
+  note: ricu concept dictionary (eICU items, unit conversions).
+- url: >-
+    https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/data-sources.json
+  type: code
+  note: ricu eICU source configuration (ids, unit column).
+- url: >-
+    https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/R/callback-itm.R
+  type: code
+  note: eICU callbacks (age, infusion units).
+- url: >-
+    https://github.com/rvandewater/YAIB-cohorts/blob/74ac699f5d4117613f9c48bdc4e0852099c42e19/ricu-extensions/configs/outcomes/concept-dict.json
+  type: code
+  note: YAIB outcome definitions for eICU (death in ICU / hospital).
+- url: >-
+    https://github.com/USM-CHU-FGuyon/BlendedICU/blob/5d3a68f381634a9581636ddcf36238cb153c02d5/eicu_preprocessing/eicupreparator.py
+  type: code
+  note: BlendedICU eICU preparation (infusion and dosage unit parsing).
+- url: >-
+    https://github.com/USM-CHU-FGuyon/BlendedICU/blob/5d3a68f381634a9581636ddcf36238cb153c02d5/eicu_preprocessing/flat_and_labels.py
+  type: code
+  note: BlendedICU eICU labels and age handling.
+proposed_tags:
+- tag: time:zero-offset-placeholder
+  reason: >-
+    Null date/times stored as offset 0 by the source ETL, so events pile up at unit admission (eICU-T010); not covered
+    by time:midnight-timestamps.

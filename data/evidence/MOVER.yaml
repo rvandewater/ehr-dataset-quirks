@@ -1,0 +1,407 @@
+# Evidence records (sources that were opened). Schema: schema/evidence.schema.json. IDs are stable and global.
+dataset: MOVER
+evidence:
+- id: EV-1014
+  type: landing-page
+  url: https://web.archive.org/web/20240710050600/https://mover.ics.uci.edu/download.html
+  title: >-
+    MOVER download page with the 'UCI-OR Data UCI Agreement' (Internet Archive capture of 2024-07-10)
+  source: web.archive.org
+  source_date: '2024-07-10'
+  accessed: '2026-12-09'
+  summary: >-
+    Seven terms: no re-identification, no redistribution, report identifying information, ethical scientific research
+    only, contribute code if results are openly disseminated; de-identification validated by an approved third-party
+    group; credentials sent by email after review.
+- id: EV-1015
+  type: landing-page
+  url: https://web.archive.org/web/20261202111341/https://mover.ics.uci.edu/index.html
+  title: MOVER home page, mover.ics.uci.edu (Internet Archive capture of 2026-12-02)
+  source: web.archive.org
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    58,799 unique patients, 83,468 surgeries; freely available to researchers who sign a data usage agreement; citation
+    request (Samad et al. 2023); warning about known errors, in particular the gains of some waveforms, with corrected
+    files pending.
+- id: EV-1016
+  type: landing-page
+  url: https://doi.org/10.24432/C5VS5G
+  title: MOVER entry in the UCI Machine Learning Repository (doi:10.24432/C5VS5G)
+  source: doi.org
+  source_date: '2023-09-08'
+  accessed: '2026-12-09'
+  summary: >-
+    Linked on 2023-09-08; 83,468 instances (surgeries); points to mover.ics.uci.edu; dataset available to researchers
+    who sign a data usage agreement.
+- id: EV-1017
+  type: docs
+  url: >-
+    https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L128-L167
+  title: MOVER_MEDS README, section Dataset access
+  source: HowieRosier/MOVER_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-09'
+  summary: >-
+    Access through the UCI agreement; two archives (EPIC_EMR.tar.gz and Epic_flowsheets_cleaned.tar.gz) with MD5s;
+    nine CSV tables of which seven are read; 'MOVER has no release numbers', archive labelled EPIC_EMR-2024-01-20
+    after the date of its newest file.
+- id: EV-1018
+  type: code
+  url: >-
+    https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L84-L113
+  title: src/MOVER_MEDS/event_configs.yaml, sources block
+  source: HowieRosier/MOVER_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-09'
+  summary: >-
+    dataset_version 'EPIC_EMR-2024-01-20'; both archives pinned by SHA-256 on mover-download.ics.uci.edu (HTTP Basic
+    credentials).
+- id: EV-1019
+  type: issue
+  url: https://github.com/HowieRosier/MOVER_MEDS/issues/1
+  title: >-
+    MOVER_MEDS issue #1 (open): Convert more of the MOVER release: EPIC measurements, billing codes, SIS; waveforms
+    outside MEDS
+  source: HowieRosier/MOVER_MEDS
+  source_date: '2026-12-04'
+  accessed: '2026-12-09'
+  summary: >-
+    File list of the download server (EPIC and SIS EMR, measurements, waveform archives and their _v2 replacements
+    of April 2024); patient_coding has no LOG_ID although the documentation lists one; Epic_flowsheets_cleaned is
+    the raw measurements with 8 of 27 columns and nothing cleaned; SIS findings; waveforms undocumented (format,
+    sampling rate, case key).
+- id: EV-1020
+  type: paper
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10582520/
+  title: >-
+    Samad et al. MOVER: a public-access operating room database. JAMIA Open 2023;6(4):ooad084 (PMC full text)
+  source: pmc.ncbi.nlm.nih.gov
+  source_date: '2023-10-17'
+  accessed: '2026-12-09'
+  summary: >-
+    SIS 2015-2017: 19,114 patients/surgeries; EPIC 2017-2022: 39,685 patients, 64,354 surgeries; identifiers one-way
+    hashed; ages capped at 90; dates shifted by a random number of days per patient; SIS has one identifier per
+    surgery, not linked to patients, and no outcomes; EPIC Table: ICU 45.3% (29,131), mortality 1.6% (1,023); waveforms
+    saved by OR and time and matched to cases by start/end time. EPIC outcome table: mortality 1.6% (1,023).
+- id: EV-1021
+  type: docs
+  url: https://web.archive.org/web/20240723214138/https://mover.ics.uci.edu/documentation.html
+  title: MOVER documentation page (Internet Archive capture of 2024-07-23)
+  source: web.archive.org
+  source_date: '2024-07-23'
+  accessed: '2026-12-09'
+  summary: >-
+    EPIC dataset tables (10; years 2017-2022) and SIS dataset tables (9; years 2015-2017) with one-line descriptions;
+    post-op complications described as including 'when the complication was observed'; measurements described as
+    including 'complications, and disposition'.
+- id: EV-1022
+  type: docs
+  url: >-
+    https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L587-L597
+  title: MOVER_MEDS README, section What is not included
+  source: HowieRosier/MOVER_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-09'
+  summary: >-
+    SIS, waveforms, raw measurement archive; columns left out on purpose (ORDER_STATUS_NM leaks the order's final
+    state; free text; lab Abnormal Flag).
+- id: EV-1023
+  type: pr
+  url: https://github.com/HowieRosier/MOVER_MEDS/pull/6
+  title: >-
+    MOVER_MEDS PR #6 (open, on hold): Add MOVER_SIS: a separate MEDS dataset for MOVER's SIS EMR (2015-2017)
+  source: HowieRosier/MOVER_MEDS
+  source_date: '2026-12-04'
+  accessed: '2026-12-09'
+  summary: >-
+    SIS: 19,114 PIDs each a surgery; no death, LOS, ICU, complications or ASA; ages not capped (62 at 100 or over,
+    436 under 18); patient_ventilator stops at exactly 1,048,575 rows and covers 29% of surgeries; units undocumented;
+    on hold because SIS has no link to EPIC.
+- id: EV-1024
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/README.md
+  title: MEDS-DEV datasets/MOVER/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-06'
+  accessed: '2026-12-09'
+  summary: >-
+    Access terms; table of the 84 listed tasks with rounded sample counts and positive shares; what the labels mean
+    on MOVER; why 86 extractable tasks and 94 others are not listed; perioperative task definitions; pin MOVER-MEDS==0.1.0.
+- id: EV-1025
+  type: docs
+  url: >-
+    https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714
+  title: MOVER_MEDS README, section Modelling choices and caveats
+  source: HowieRosier/MOVER_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-09'
+  summary: >-
+    Subjects, stays (52,388; patient + admission time), surgeries (64,357), 6,402 surgeries without OR entry time
+    and their fallback times, patient class, births from ages capped at 90, in-hospital-only deaths (431 events;
+    paper's 1,023 counts rows), end-of-day placement of dates, untimed records at stay discharge with dropped-row
+    counts, labs at specimen collection, per-patient date shift, times after the release date treated as missing,
+    tables/columns not extracted. Times are calendar-like timestamps shifted per patient, not offsets from an anchor.
+- id: EV-1026
+  type: code
+  url: >-
+    https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L241-L290
+  title: >-
+    src/MOVER_MEDS/event_configs.yaml, birth, hospital_admission, hospital_discharge, death and icu_flag blocks
+  source: HowieRosier/MOVER_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-09'
+  summary: >-
+    MEDS_BIRTH at derived time; HOSPITAL_ADMISSION; HOSPITAL_DISCHARGE//{disposition} with LOS as numeric_value;
+    MEDS_DEATH if DISCH_DISP is Expired or Coroner, at the stay discharge; ICU_ADMISSION_FLAG//{flag} at the stay
+    discharge.
+- id: EV-1027
+  type: code
+  url: >-
+    https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/tests/regression/full_summary_stats.json
+  title: >-
+    tests/regression/full_summary_stats.json, committed aggregate statistics of the full build (EPIC_EMR-2024-01-20:0.1.0)
+  source: HowieRosier/MOVER_MEDS
+  source_date: '2026-12-07'
+  accessed: '2026-12-09'
+  summary: >-
+    39,683 subjects, all with a birth, 430 with a death; 21,984,784 distinct subject-times; 283,425,646 measurements;
+    62,955 codes; ICD-9-CM diagnoses 80,885 events of 32,299 subjects; LOINC labs 10,421,598 events of 33,249 subjects;
+    splits 31,746/3,968/3,969.
+- id: EV-1028
+  type: docs
+  url: >-
+    https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L278-L301
+  title: MOVER_MEDS README, section Identifiers
+  source: HowieRosier/MOVER_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-09'
+  summary: >-
+    subject_id = rank of the repaired hashed MRN; operation_id = LOG_ID on surgery and complication events only
+    (667,505 events); labs, medications, LDAs and procedure events are repeated under the surgeries of a stay (29,079,344
+    lab rows give 10,421,598 events); no hadm_id; no ICU-stay id, ICU only as a flag. subject_id is a patient across
+    stays and surgeries in the EPIC dataset (after id repair in 0.1.0), so subject-level splits keep a person's
+    stays together.
+- id: EV-1029
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/predicates.yaml
+  title: MEDS-DEV datasets/MOVER/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-06'
+  accessed: '2026-12-09'
+  summary: >-
+    hospital_admission HOSPITAL_ADMISSION; hospital_discharge ^HOSPITAL_DISCHARGE//.*; surgery_start OR_IN; surgery_end
+    OR_OUT; surgery ^PRIMARY_PROCEDURE//.*; postoperative_complication regex on 'AN Post-op Complications' categories;
+    LOINC lab predicates; map and spo2 regexes over all flowsheet templates (MAP >= 20, SpO2 > 0); ICD-9-CM diagnosis
+    groups; icu_admission/icu_discharge deliberately undefined.
+- id: EV-1030
+  type: docs
+  url: >-
+    https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L716-L782
+  title: MOVER_MEDS README, section Data notes
+  source: HowieRosier/MOVER_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-09'
+  summary: >-
+    Ids rewritten in scientific notation (37 MRN and 69 LOG_ID spellings) and their repair; 3,419 LOG_IDs of 1,972
+    patients absent from patient_information; LOS check; height in feet/inches and weight in ounces; 3,839 placeholder
+    removal times in 2057/2058; medication order ends years ahead; OR out before OR in; two time layouts.
+- id: EV-1031
+  type: issue
+  url: https://github.com/HowieRosier/MOVER_MEDS/issues/3
+  title: >-
+    MOVER_MEDS issue #3 (closed): 10% of surgeries have no IN_OR_DTTM, so their procedure, ASA, height and weight
+    are dropped
+  source: HowieRosier/MOVER_MEDS
+  source_date: '2026-12-04'
+  accessed: '2026-12-09'
+  summary: >-
+    6,558 of 65,728 patient_information rows (6,402 LOG_IDs) have no IN_OR_DTTM; all have SURGERY_DATE (always 00:00)
+    and an admission time; most have medication records.
+- id: EV-1032
+  type: code
+  url: >-
+    https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L292-L416
+  title: src/MOVER_MEDS/event_configs.yaml, surgery blocks (OR_IN ... WEIGHT)
+  source: HowieRosier/MOVER_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-09'
+  summary: >-
+    OR_IN/OR_OUT only where recorded; PRIMARY_PROCEDURE//, PATIENT_CLASS//, ASA//, HEIGHT, WEIGHT at the surgery's
+    time with fallbacks; ANESTHESIA_TYPE//; ANESTHESIA//START and //END.
+- id: EV-1033
+  type: code
+  url: >-
+    https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L599-L649
+  title: src/MOVER_MEDS/event_configs.yaml, patient_visit block
+  source: HowieRosier/MOVER_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-09'
+  summary: >-
+    DIAGNOSIS//ICD//9CM//{diagnosis_code} or DIAGNOSIS//NAME//{dx_name}, no time in the source: placed at the discharge
+    of the surgery's stay.
+- id: EV-1034
+  type: code
+  url: >-
+    https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L650-L700
+  title: src/MOVER_MEDS/event_configs.yaml, patient_post_op_complications block
+  source: HowieRosier/MOVER_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-09'
+  summary: >-
+    POSTOP_COMPLICATION//{Element_abbr}//{value} and POSTOP_COMPLICATION//Other (free text in text_value), no time
+    in the source: placed at the discharge of the surgery's stay.
+- id: EV-1035
+  type: docs
+  url: >-
+    https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L397-L479
+  title: MOVER_MEDS README, section Billing codes and diagnosis history (opt-in)
+  source: HowieRosier/MOVER_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-09'
+  summary: >-
+    patient_coding and patient_history have no time and no stay; the opt-in spec MOVER_with_billing places them
+    at each subject's last event; 1,499,905 events; 39% of patient_coding rows are exact repeats; a quarter of history
+    rows have no code.
+- id: EV-1036
+  type: docs
+  url: >-
+    https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L481-L585
+  title: MOVER_MEDS README, section Flowsheet measurements
+  source: HowieRosier/MOVER_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-09'
+  summary: >-
+    1,440,918,933 rows, 20% distinct after de-duplication; 553 of 1,004 items kept (outcome items, free text, computed
+    summaries and rare items dropped); blood pressures split; negative parts dropped (472,530); values as recorded
+    (HR 0, FiO2 101); units unrecorded for temperature (F), weight (oz); same measurement under several templates;
+    98.1% of events inside a stay; follow-up median 4.4 -> 31.0 days. Flowsheet values are converted as recorded
+    (anesthesia-machine data about once a minute) with no aggregation or value binning by the ETL.
+- id: EV-1037
+  type: pr
+  url: https://github.com/HowieRosier/MOVER_MEDS/pull/10
+  title: >-
+    MOVER_MEDS PR #10 (merged): real-data fixes, flowsheet measurements in the default spec, opt-in billing
+  source: HowieRosier/MOVER_MEDS
+  source_date: '2026-12-05'
+  accessed: '2026-12-09'
+  summary: >-
+    Before/after counts: subjects 39,685 -> 39,683; events 26.3M -> 283.4M; surgery-level events after their stay's
+    discharge 8,878 -> 21; ANESTHESIA_TYPE events 57,046 -> 64,357.
+- id: EV-1038
+  type: docs
+  url: >-
+    https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L234-L276
+  title: MOVER_MEDS README, section Events (code/time table)
+  source: HowieRosier/MOVER_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-09'
+  summary: >-
+    Code, time and value of each event block; stay events emitted per surgery row and merged; 283,425,646 events
+    of 39,683 subjects; largest EMR families LAB (10,421,598) and MEDICATION_ADMINISTRATION (9,638,193). The only
+    static (untimed) event in the default build is SEX//{sex} (39,683 static rows); ICU flag, disposition and complications
+    are timed at the stay's discharge, not static.
+- id: EV-1039
+  type: code
+  url: >-
+    https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L418-L458
+  title: src/MOVER_MEDS/event_configs.yaml, patient_labs block
+  source: HowieRosier/MOVER_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-09'
+  summary: >-
+    LAB//{Lab Code}//{Measurement Units} at Collection Datetime; LOINC parent for LOINC-shaped codes; numeric_value
+    parsed, text kept otherwise.
+- id: EV-1040
+  type: code
+  url: >-
+    https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L460-L533
+  title: src/MOVER_MEDS/event_configs.yaml, patient_medications block
+  source: HowieRosier/MOVER_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-09'
+  summary: >-
+    MEDICATION_ADMINISTRATION//{MEDICATION_ID}//{action}//{route}//{dose unit} at MED_ACTION_TIME with dose; MEDICATION//START
+    and //END at 23:59:59 of date-only order dates.
+- id: EV-1041
+  type: docs
+  url: >-
+    https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L303-L324
+  title: MOVER_MEDS README, section Code metadata
+  source: HowieRosier/MOVER_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-09'
+  summary: >-
+    93,742 codes in codes.parquet, 62,955 occurring; 1,533 lab codes all LOINC-shaped; 3,960 medication ids; units
+    as recorded.
+- id: EV-1042
+  type: docs
+  url: >-
+    https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L902-L935
+  title: MOVER_MEDS README, Breaking changes 0.1.0
+  source: HowieRosier/MOVER_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-09'
+  summary: >-
+    0.1.0 is the first release; development builds stamped 0.1.0 to 0.5.0; flowsheets added to the default spec;
+    medication administration codes gained the route; surgeries without OR time get events; ids repaired (2 fewer
+    subjects, renumbering).
+- id: EV-1043
+  type: code
+  url: >-
+    https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L710-L757
+  title: src/MOVER_MEDS/event_configs.yaml, flowsheets block
+  source: HowieRosier/MOVER_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-09'
+  summary: >-
+    MEASUREMENT//{FLO_NAME}//{FLO_DISPLAY_NAME}//{UNITS} (and SYSTOLIC/DIASTOLIC parts and category codes) at RECORDED_TIME.
+- id: EV-1044
+  type: issue
+  url: https://github.com/HowieRosier/MOVER_MEDS/issues/4
+  title: >-
+    MOVER_MEDS issue #4 (closed): Spreadsheet-mangled IDs (scientific notation) split 2 patients and drop 16.7k
+    rows; the MOVER crosswalk doesn't fix it
+  source: HowieRosier/MOVER_MEDS
+  source_date: '2026-12-04'
+  accessed: '2026-12-09'
+  summary: >-
+    Hex ids that look like numbers were rewritten as d.ddE+dd in several tables; before the fix 2 patients were
+    split and 16,714 rows of 24 cohort patients dropped; EPIC_MRN_PAT_ID.csv is damaged the same way.
+- {id: EV-1045, type: release-notes, url: 'https://github.com/HowieRosier/MOVER_MEDS/releases/tag/0.1.0', title: MOVER_MEDS
+    release 0.1.0, source: HowieRosier/MOVER_MEDS, source_date: '2026-12-06', accessed: '2026-12-09', summary: 'First
+    and only release, published 2026-12-06.'}
+- id: EV-1046
+  type: pr
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/416
+  title: 'MEDS-DEV PR #416 (merged): Add the MOVER dataset and perioperative tasks'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-06'
+  accessed: '2026-12-09'
+  summary: >-
+    Adds datasets/MOVER and six perioperative tasks; counts on a full build; open questions on new_diagnosis tasks
+    and single-reading vital labels.
+- id: EV-1047
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/postoperative_complication/in_hospital/after_first_surgery.yaml
+  title: MEDS-DEV task postoperative_complication/in_hospital/after_first_surgery
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-06'
+  accessed: '2026-12-09'
+  summary: >-
+    Prediction at the OR exit of the first surgery of a stay; label: a postoperative_complication event before the
+    hospital discharge.
+- id: EV-1048
+  type: issue
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/431
+  title: >-
+    MEDS-DEV issue #431 (open): Severe variant of the intraoperative hypotension task (MAP < 55 mmHg)
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-06'
+  accessed: '2026-12-09'
+  summary: >-
+    Any MAP < 65 in the OR: 62% of surgeries; at least 3 readings: 43%; any MAP < 55: 26%; ACES cannot require a
+    duration.

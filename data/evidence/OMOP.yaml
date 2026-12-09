@@ -1,0 +1,172 @@
+# Evidence records (sources that were opened). Schema: schema/evidence.schema.json. IDs are stable and global.
+dataset: OMOP
+evidence:
+- id: EV-0913
+  type: code
+  url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/src/OMOP_MEDS/configs/pre_MEDS/common.yaml#L17-L23
+  title: 'OMOP_MEDS configs/pre_MEDS/common.yaml: known_at_visit_end (v0.7.0)'
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: known_at_visit_end list.
+- id: EV-0914
+  type: docs
+  url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md
+  title: 'OMOP_MEDS docs: time handling (v0.7.0)'
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: Rules per event kind. Rule table. Duplicates merged. Rules.
+- id: EV-0915
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py#L119-L142
+  title: 'meds_etl omop.py: cast_to_datetime'
+  source: Medical-Event-Data-Standard/meds_etl
+  source_date: '2026-11-28'
+  accessed: '2026-12-09'
+  summary: meds_etl moves only date-only values.
+- id: EV-0916
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py#L285-L309
+  title: 'meds_etl omop.py: metadata columns (visit_id, unit, end)'
+  source: Medical-Event-Data-Standard/meds_etl
+  source_date: '2026-11-28'
+  accessed: '2026-12-09'
+  summary: Metadata columns. unit coalesce.
+- {id: EV-0917, type: issue, url: 'https://github.com/Medical-Event-Data-Standard/meds_etl/issues/28', title: 'meds_etl
+    #28: end times in properties leak future information', source: Medical-Event-Data-Standard/meds_etl, source_date: '2024-05-11',
+  accessed: '2026-12-09', summary: Issue on leaking end times.}
+- id: EV-0918
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py#L672-L729
+  title: 'meds_etl omop.py: table definitions'
+  source: Medical-Event-Data-Standard/meds_etl
+  source_date: '2026-11-28'
+  accessed: '2026-12-09'
+  summary: >-
+    discharged_to event. person table definition. visit_detail definition. note table. 5.3/5.4 column names.
+- id: EV-0919
+  type: code
+  url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/src/OMOP_MEDS/configs/event_configs.yaml
+  title: OMOP_MEDS event_configs.yaml (v0.7.0)
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    visit_occurrence events (L158-183). Era events (L284-325). death events (L100-107). Event time expressions.
+    person events (L83-95). visit_detail events (L342-371). observation_period (L185-191). note events (L327-336).
+    Optional tables (L379-409). measurement (L133-146). measurement. visit_occurrence text_value. event_configs.yaml.
+- {id: EV-0920, type: issue, url: 'https://github.com/rvandewater/OMOP_MEDS/issues/91', title: 'OMOP_MEDS #91: Era
+    start events carry occurrence counts only known at era end', source: rvandewater/OMOP_MEDS, source_date: '2026-11-30',
+  accessed: '2026-12-09', summary: Issue.}
+- id: EV-0921
+  type: code
+  url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/src/OMOP_MEDS/pre_meds_utils.py#L420-L495
+  title: OMOP_MEDS pre_meds_utils.get_patient_link (v0.7.0)
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: 'Doctest: date-only death at 23:59:59. Semi-join on visit_occurrence. get_patient_link.'
+- id: EV-0922
+  type: docs
+  url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/splits.md
+  title: 'OMOP_MEDS docs: splits (v0.7.0)'
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: Split options.
+- {id: EV-0923, type: issue, url: 'https://github.com/Medical-Event-Data-Standard/meds_etl/issues/61', title: 'meds_etl
+    #61: null times with +00:00 format', source: Medical-Event-Data-Standard/meds_etl, source_date: '2025-05-07',
+  accessed: '2026-12-09', summary: Null times.}
+- {id: EV-0924, type: issue, url: 'https://github.com/Medical-Event-Data-Standard/meds_etl/issues/58', title: 'meds_etl
+    #58: supertype error on datetime columns (All of Us export)', source: Medical-Event-Data-Standard/meds_etl,
+  source_date: '2025-04-07', accessed: '2026-12-09', summary: All of Us error.}
+- id: EV-0925
+  type: docs
+  url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/meds-etl-omop.md
+  title: 'OMOP_MEDS docs: comparison with meds_etl_omop (v0.7.0)'
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: Comparison.
+- id: EV-0926
+  type: docs
+  url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/concepts.md
+  title: 'OMOP_MEDS docs: concepts (v0.7.0)'
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: UNK and fallback rules. Standard by default; prefer_source. Concept choice.
+- {id: EV-0927, type: issue, url: 'https://github.com/rvandewater/OMOP_MEDS/issues/116', title: 'OMOP_MEDS #116:
+    nlp_features is broken when enabled', source: rvandewater/OMOP_MEDS, source_date: '2026-12-02', accessed: '2026-12-09',
+  summary: nlp_features broken. nlp_features.}
+- id: EV-0928
+  type: docs
+  url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/values.md
+  title: 'OMOP_MEDS docs: values (v0.7.0)'
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: Current handling. Operators and ranges.
+- id: EV-0929
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py#L206-L233
+  title: 'meds_etl omop.py: code selection (source concept preferred)'
+  source: Medical-Event-Data-Standard/meds_etl
+  source_date: '2026-11-28'
+  accessed: '2026-12-09'
+  summary: Source concept preferred.
+- {id: EV-0930, type: issue, url: 'https://github.com/Medical-Event-Data-Standard/meds_etl/issues/32', title: 'meds_etl
+    #32: source/non-standard codes are intentional', source: Medical-Event-Data-Standard/meds_etl, source_date: '2024-06-19',
+  accessed: '2026-12-09', summary: Intentional.}
+- {id: EV-0931, type: issue, url: 'https://github.com/Medical-Event-Data-Standard/meds_etl/issues/35', title: 'meds_etl
+    #35: unit from unit_concept_id when unit_source_value is null', source: Medical-Event-Data-Standard/meds_etl,
+  source_date: '2024-09-25', accessed: '2026-12-09', summary: Issue.}
+- {id: EV-0932, type: issue, url: 'https://github.com/rvandewater/OMOP_MEDS/issues/67', title: 'OMOP_MEDS #67: Gender
+    code built from gender_source_concept_id: GENDER//0', source: rvandewater/OMOP_MEDS, source_date: '2026-11-29',
+  accessed: '2026-12-09', summary: Issue.}
+- id: EV-0933
+  type: docs
+  url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/omop-versions.md
+  title: 'OMOP_MEDS docs: OMOP versions (v0.7.0)'
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: Version handling.
+- {id: EV-0934, type: pr, url: 'https://github.com/Medical-Event-Data-Standard/meds_etl/pull/17', title: 'meds_etl
+    #17: Fix critical bug that lost data (PR)', source: Medical-Event-Data-Standard/meds_etl, source_date: '2024-04-04',
+  accessed: '2026-12-09', summary: PR title and fix.}
+- {id: EV-0935, type: issue, url: 'https://github.com/Medical-Event-Data-Standard/meds/issues/17', title: 'meds
+    #17: All of Us OMOP export (extra person columns, partial tables)', source: Medical-Event-Data-Standard/meds,
+  source_date: '2024-03-21', accessed: '2026-12-09', summary: All of Us export.}
+- {id: EV-0936, type: issue, url: 'https://github.com/Medical-Event-Data-Standard/meds_etl/issues/18', title: 'meds_etl
+    #18: All of Us workbench error', source: Medical-Event-Data-Standard/meds_etl, source_date: '2024-04-08', accessed: '2026-12-09',
+  summary: Workbench error.}
+- {id: EV-0937, type: issue, url: 'https://github.com/rvandewater/OMOP_MEDS/issues/6', title: 'OMOP_MEDS #6: Make
+    config for All of Us', source: rvandewater/OMOP_MEDS, source_date: '2025-04-04', accessed: '2026-12-09', summary: Config
+    for All of Us; dtype inference.}
+- {id: EV-0938, type: issue, url: 'https://github.com/Medical-Event-Data-Standard/meds_etl/issues/60', title: 'meds_etl
+    #60: upgrade to MEDS 0.4', source: Medical-Event-Data-Standard/meds_etl, source_date: '2025-05-01', accessed: '2026-12-09',
+  summary: Open issue.}
+- {id: EV-0939, type: issue, url: 'https://github.com/Medical-Event-Data-Standard/meds_etl/issues/51', title: 'meds_etl
+    #51: proposal to deprecate in favour of OMOP_MEDS', source: Medical-Event-Data-Standard/meds_etl, source_date: '2025-01-07',
+  accessed: '2026-12-09', summary: Deprecation proposal.}
+- {id: EV-0940, type: issue, url: 'https://github.com/rvandewater/OMOP_MEDS/issues/117', title: 'OMOP_MEDS #117:
+    Follow-ups from the 0.7.0 release review', source: rvandewater/OMOP_MEDS, source_date: '2026-12-02', accessed: '2026-12-09',
+  summary: Follow-ups.}
+- {id: EV-0941, type: issue, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/132', title: 'MEDS-DEV
+    #132: Separate OMOP dataset into Columbia and Stanford datasets', source: Medical-Event-Data-Standard/MEDS-DEV,
+  source_date: '2025-02-21', accessed: '2026-12-09', summary: Discussion and removal.}

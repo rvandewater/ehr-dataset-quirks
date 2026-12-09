@@ -1,0 +1,2534 @@
+# Findings for the cross-cutting pseudo-dataset MEDS-DEV (benchmark, ACES semantics, MEDS tooling).
+dataset: MEDS-DEV
+findings:
+- id: MEDS-DEV-I001
+  title: 'MEDS-DEV at commit ec07466: 252 task files, 19 dataset folders, ACES 0.8.2 and meds 0.4.1 pinned'
+  statement: >-
+    This entry describes MEDS-DEV at commit ec07466 (8 December 2026, after release 0.2.0 of 9 November 2026). The
+    repository holds 252 ACES task files under src/MEDS_DEV/tasks and 19 dataset folders, each with a predicates.yaml
+    and a requirements.txt that pins one ETL release. It pins meds==0.4.1, es-aces==0.8.2 and meds-eval==0.1.1,
+    supports only binary classification, and reports AUROC as its primary metric. Task definitions, predicate files
+    and listings changed almost daily in November and December 2026, so any statement about MEDS-DEV needs the commit
+    it was read at.
+  scope: meds-dev
+  dataset_version: MEDS-DEV ec07466
+  etl_version: MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1
+  tags:
+  - identity:version-change
+  severity: info
+  related:
+  - MEDS-DEV-S006
+  - MEDS-DEV-S013
+  evidence:
+  - &id024
+    url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/pyproject.toml#L35
+    type: code
+    title: MEDS-DEV pyproject.toml, dependencies
+    source_date: '2026-12-08'
+    note: dependencies = ["meds==0.4.1", "es-aces==0.8.2", "hydra-core", "meds-eval==0.1.1", ...]
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/README.md#L146-L147
+    type: docs
+    title: MEDS-DEV README, Extracting a task
+    source_date: '2026-12-08'
+    note: '''MEDS-DEV currently only supports binary classification tasks.'''
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/README.md#L309-L310
+    type: docs
+    title: MEDS-DEV README, Evaluating predictions
+    source_date: '2026-12-08'
+    note: '''the AUROC, which is the primary metric for MEDS-DEV at this time.'''
+  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/releases
+    type: release-notes
+    title: MEDS-DEV releases
+    source_date: '2026-11-09'
+    note: Latest release 0.2.0 (2026-11-09); 0.1.0 on 2026-11-02; 0.0.14 on 2025-03-13.
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-T001
+  title: >-
+    ACES merges all rows of a subject at one timestamp into a single event, so order within a timestamp does not
+    exist
+  statement: >-
+    ACES evaluates plain predicates row by row, then groups the rows by (subject_id, timestamp) and sums each predicate.
+    From then on an 'event' is one unique timestamp of a subject. A discharge, a death, a diagnosis code and a lab
+    result that share a timestamp are one event, and no window can separate them: they are all inside or all outside.
+    Where an ETL stamps several things at the same instant (midnight for date-only fields, the discharge time for
+    billing codes), a task cannot place the prediction time between them.
+  scope: meds-dev
+  dataset_version: ACES 0.8.2
+  etl_version: ACES 0.8.2 (commit 0634ed5)
+  tables:
+  - ACES predicates dataframe
+  tags:
+  - time:ties-ordering
+  - leakage:end-of-stay-timestamp
+  severity: high
+  mitigation: >-
+    Check which codes the ETL stamps at the trigger timestamp before choosing a prediction time; move the prediction
+    time (for example one minute earlier) when they would leak.
+  related:
+  - MEDS-DEV-T002
+  - MEDS-DEV-T003
+  - MEDS-DEV-T004
+  evidence:
+  - &id002
+    url: >-
+      https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/predicates.py#L453-L459
+    type: code
+    title: ACES src/aces/predicates.py, generate_plain_predicates_from_meds (aggregation step)
+    source_date: '2026-11-20'
+    note: >-
+      After the plain predicates are evaluated row by row, rows are grouped by (subject_id, timestamp) and each
+      predicate column is summed: one row per subject and timestamp.
+  - url: >-
+      https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/docs/source/algorithm.md#L128
+    type: docs
+    title: ACES documentation, Algorithm Design
+    source_date: '2026-11-20'
+    note: '''An "event" in our dataset is a unique timestamp that occurs for a given subject.'''
+  - url: >-
+      https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/query.py#L232-L237
+    type: code
+    title: ACES src/aces/query.py, query()
+    source_date: '2026-11-20'
+    note: query() raises 'The (subject_id, timestamp) columns must be unique.' if they are not.
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-T002
+  title: MEDS only requires sorting by time; the order of rows with equal timestamps depends on the ETL tool
+  statement: >-
+    The MEDS standard requires a subject's rows to be contiguous and sorted by time and says nothing about rows
+    with equal times (a proposal to encode sorting rules in the schema is open). The converters differ: MEDS-Extract
+    concatenates the per-table event files in configuration order and sorts stably by subject and time, so ties
+    follow the order of the event configuration, not of the source rows; meds_etl sorts by subject, time and code,
+    so ties are in alphabetical code order. Sequence models that read rows in file order therefore see a tool-dependent
+    order within a timestamp, which carries no clinical meaning and can differ between two builds of one dataset.
+  scope: etl
+  dataset_version: MEDS 0.4.1
+  etl_version: >-
+    meds 0.4.1 (commit 9300f35); MEDS-Extract 0.9.2 (commit 1ba1191); meds_etl commit 319ed76 (latest release 0.3.11)
+  tables:
+  - MEDS data shards
+  - merge_to_MEDS_cohort
+  tags:
+  - time:ties-ordering
+  - etl:design-choice
+  severity: medium
+  mitigation: Treat rows that share a timestamp as an unordered set.
+  related:
+  - MEDS-DEV-T001
+  evidence:
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/meds/blob/9300f35f0ee06cb60edd67d2c21f9e2dfa46d90b/README.md#L506-L510
+    type: docs
+    title: MEDS README, Organization on Disk
+    source_date: '2026-11-13'
+    note: >-
+      'Subject Contiguity: Data for a single subject must not be split across multiple parquet files. Sorted Order:
+      Data for a single subject must be contiguous within its file and sorted by time.' Nothing is said about rows
+      with equal times.
+  - url: https://github.com/Medical-Event-Data-Standard/meds/issues/94
+    type: issue
+    title: 'meds #94: [Proposal] Should we indicate sorting restrictions in the DataSchema class?'
+    source_date: '2025-05-06'
+    note: Open proposal; the sorting rule is not part of the schema object.
+  - url: https://github.com/mmcdermott/MEDS_extract/issues/105
+    type: issue
+    title: 'MEDS_extract #105: Same-time events are ordered by columns rather than rows'
+    source_date: '2026-06-11'
+    note: >-
+      Open. Two source rows at one timestamp come out as foo1, foo2, bar1, bar2 (grouped by event block of the config),
+      not row by row.
+  - &id025
+    url: >-
+      https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/src/MEDS_extract/merge_to_MEDS_cohort/merge_to_MEDS_cohort.py#L330-L354
+    type: code
+    title: MEDS_extract merge_to_MEDS_cohort.py, merge_subdirs_and_sort
+    source_date: '2026-11-20'
+    note: >-
+      Per-table event files are concatenated in config order, de-duplicated with unique(maintain_order=True) and
+      sorted by ['subject_id', 'time'] only (stable sort).
+  - &id026
+    url: >-
+      https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/unsorted.py#L237
+    type: code
+    title: meds_etl src/meds_etl/unsorted.py, sort_polars
+    source_date: '2026-11-28'
+    note: Events are sorted by (subject_id, time, code), so rows at one timestamp are in code order.
+  verification: inferred
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-T003
+  title: >-
+    prediction_time is inclusive: a prediction at a discharge timestamp may use everything stamped at that timestamp
+  statement: >-
+    The MEDS label schema defines prediction_time as the inclusive endpoint of the usable data: 'Data up to and
+    including this time can be used'. MEDS-DEV tasks that predict at a discharge set the input window to end at
+    the trigger with end_inclusive: true and take that end as prediction_time. A model may therefore read every
+    row stamped at the discharge timestamp: the discharge code itself (which on many datasets contains the disposition),
+    and any diagnosis, DRG or summary rows the ETL places at discharge. Readmission, post-discharge mortality and
+    new-diagnosis-after-discharge tasks all work this way, so what an ETL stamps at discharge decides what these
+    tasks measure.
+  scope: meds-dev
+  dataset_version: MEDS-DEV ec07466
+  etl_version: MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1
+  tables:
+  - LabelSchema
+  - readmission/hospital/30d.yaml
+  tags:
+  - leakage:end-of-stay-timestamp
+  - leakage:late-timestamped-codes
+  - time:ties-ordering
+  severity: high
+  affects_tasks:
+  - readmission
+  - mortality/post_discharge
+  - new_diagnosis/after_discharge
+  - new_diagnosis/after_discharge_30d_blackout
+  mitigation: >-
+    For each dataset, list the code families stamped at the discharge timestamp and decide whether they are legitimate
+    inputs for a discharge-time prediction.
+  related:
+  - MEDS-DEV-T001
+  - MEDS-DEV-L004
+  - MIMIC-IV-L006
+  - MIMIC-IV-S006
+  evidence:
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/meds/blob/9300f35f0ee06cb60edd67d2c21f9e2dfa46d90b/README.md#L413-L424
+    type: docs
+    title: MEDS README, The LabelSchema schema
+    source_date: '2026-11-13'
+    note: >-
+      'prediction_time: Data up to and including this time can be used to predict the given label' and it 'signifies
+      the inclusive endpoint of the data that can be used'; it may not match an observed event time, so as-of joins
+      are needed.
+  - &id001
+    url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/readmission/hospital/30d.yaml#L36-L51
+    type: code
+    title: MEDS-DEV task readmission/hospital/30d.yaml, trigger and windows
+    source_date: '2026-12-08'
+    note: >-
+      trigger: hospital_discharge; input ends at the trigger with end_inclusive: true and index_timestamp: end,
+      has death: (None, 0); target starts at input.end with start_inclusive: false and runs 30d, label hospital_admission.
+  - &id006
+    url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/477
+    type: pr
+    title: 'MEDS-DEV PR #477: Remove the phenotyping tasks: their inputs contain the label (#449)'
+    source_date: '2026-12-08'
+    note: >-
+      Merged 2026-12-08. The label lies before the prediction time; 'A task definition can't exclude codes from
+      a model's inputs, so every model sees the label.' Removing diagnosis codes was not enough: past-history codes
+      and discharge dispositions still carried the label.
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-T004
+  title: >-
+    Events at exactly the prediction timestamp count as input, never as outcome, in the standard window pattern
+  statement: >-
+    MEDS-DEV tasks close the input window inclusively at the prediction time and open the target window exclusively
+    at the same point (start_inclusive: false). Because ACES treats a timestamp as one event, anything stamped at
+    exactly the prediction time is input and can never be a label. For discharge-time tasks this means: an admission
+    recorded at the same timestamp as the discharge (a transfer written as discharge plus admission) is not a readmission;
+    a death stamped at the discharge timestamp removes the sample through the input constraint death: (None, 0);
+    a death stamped later the same day stays in the cohort and counts as a post-discharge death.
+  scope: meds-dev
+  dataset_version: MEDS-DEV ec07466
+  etl_version: MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1
+  tables:
+  - readmission/hospital/30d.yaml
+  tags:
+  - time:ties-ordering
+  - leakage:death-source
+  severity: medium
+  affects_tasks:
+  - readmission
+  - mortality/post_discharge
+  - mortality/fixed_horizon
+  related:
+  - MEDS-DEV-T001
+  - MEDS-DEV-L001
+  - MEDS-DEV-L002
+  evidence:
+  - *id001
+  - url: >-
+      https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/docs/source/configuration.md#L208-L220
+    type: docs
+    title: ACES documentation, Configuration Language Specification, start_inclusive and end_inclusive
+    source_date: '2026-11-20'
+    note: >-
+      The two flags decide whether events at the window's start and end are counted, and which events can serve
+      as the next or previous predicate event of an event-bound window.
+  - *id002
+  verification: inferred
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-T005
+  title: >-
+    Static (null-time) rows are dropped by ACES unless used as patient_demographics, but every model sample can
+    read them
+  statement: >-
+    In MEDS a null time marks a static measurement. ACES removes all null-timestamp rows before it evaluates windows,
+    so static rows never count in _ANY_EVENT or in any window; the only way to use them is the patient_demographics
+    block, which keeps or drops whole subjects. A task definition therefore cannot see or restrict static rows per
+    sample, while the MEDS data handed to a model contains them for every prediction time. A static row that an
+    ETL derives from the whole record (a death flag, a last known value, a per-stay outcome) is visible to every
+    sample of that subject and no ACES window can exclude it. At this commit seven MEDS-DEV task files use patient_demographics
+    (the sex-restricted tasks).
+  scope: meds-dev
+  dataset_version: ACES 0.8.2
+  etl_version: ACES 0.8.2 (commit 0634ed5)
+  tables:
+  - DataSchema
+  - patient_demographics
+  tags:
+  - leakage:outcome-in-static
+  - leakage:future-info-static
+  severity: high
+  mitigation: >-
+    Read the ETL's static event definitions and confirm that every null-time code is known before the first prediction
+    time.
+  related:
+  - MEDS-DEV-T001
+  evidence:
+  - &id008
+    url: >-
+      https://github.com/Medical-Event-Data-Standard/meds/blob/9300f35f0ee06cb60edd67d2c21f9e2dfa46d90b/README.md#L96-L102
+    type: docs
+    title: MEDS README, The DataSchema schema
+    source_date: '2026-11-13'
+    note: >-
+      time is pa.timestamp('us'), nullable 'for static measurements'; subject_id is 'The ID of the subject (typically
+      the patient)'; numeric_value is pa.float32().
+  - url: >-
+      https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/query.py#L243-L249
+    type: code
+    title: ACES src/aces/query.py, query()
+    source_date: '2026-11-20'
+    note: >-
+      With patient_demographics the subjects are filtered by their null-timestamp rows; otherwise 'No static variable
+      criteria specified, removing all rows with null timestamps'.
+  - url: >-
+      https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/README.md#L318-L320
+    type: docs
+    title: 'ACES README, FAQ: Static Data'
+    source_date: '2026-11-20'
+    note: >-
+      'In MEDS, static variables are simply stored in rows with null timestamps' and are used through the patient_demographics
+      heading.
+  - url: https://github.com/justin13601/ACES/issues/168
+    type: issue
+    title: 'ACES #168: _ANY_EVENT should not include DOB events'
+    source_date: '2025-02-23'
+    note: '''Static observations are already not included.'''
+  verification: inferred
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-T006
+  title: ACES 0.8.0 and 0.8.1 dropped MEDS_BIRTH rows, so age filters kept children; fixed in 0.8.2
+  statement: >-
+    ACES 0.8.0 removed MEDS_BIRTH rows before predicates were evaluated, to keep them out of _ANY_EVENT. A predicate
+    on MEDS_BIRTH then matched nothing, so the usual child exclusion (no birth in the 18 years before the trigger)
+    kept children, and _RECORD_START moved from the birth date to the first real event. ACES 0.8.2 restored the
+    rows: MEDS_BIRTH matches again and _RECORD_START is the birth date, while _ANY_EVENT still does not count birth
+    rows (before 0.8.0 it did, inflating event-count gates by one). MEDS-DEV pinned 0.8.1 for a short time in November
+    2026 before 0.8.2; cohorts of age-filtered tasks extracted with 0.8.0 or 0.8.1 must be re-extracted.
+  scope: meds-dev
+  dataset_version: ACES 0.8.2
+  etl_version: ACES 0.8.2 (commit 0634ed5)
+  tables:
+  - ACES predicates dataframe
+  tags:
+  - etl:known-bug
+  - etl:version-drift
+  severity: medium
+  affects_tasks:
+  - abnormal_lab/blood_chemistry/elevated_creatinine/first_24h
+  - abnormal_lab/blood_chemistry/hyponatremia/first_24h
+  - abnormal_lab/blood_chemistry/metabolic_acidosis/first_24h
+  - abnormal_lab/cbc/anemia/first_24h
+  - abnormal_lab/cbc/leukocytosis/first_24h
+  - abnormal_lab/cbc/thrombocytopenia/first_24h
+  - abnormal_lab/vital/hypotension/first_24h
+  - new_diagnosis/sliding_monthly
+  etl_introduced_in: 0.8.0
+  etl_fixed_in: 0.8.2
+  related:
+  - MEDS-DEV-T007
+  - MEDS-DEV-S013
+  evidence:
+  - &id003
+    url: https://github.com/justin13601/ACES/releases/tag/0.8.0
+    type: release-notes
+    title: ACES release 0.8.0
+    source_date: '2026-11-18'
+    note: >-
+      Behaviour changes: chronological temporal window bounds (#209), MEDS_BIRTH rows dropped before predicates
+      are evaluated (#207), _RECORD_START moved to the first event other than MEDS_BIRTH; new descendants_of codes,
+      trigger every/until, regex/any in other_cols, pruning of unmatched events.
+  - &id023
+    url: https://github.com/justin13601/ACES/releases/tag/0.8.2
+    type: release-notes
+    title: ACES release 0.8.2
+    source_date: '2026-11-20'
+    note: >-
+      'In 0.8.0 and 0.8.1, MEDS_BIRTH rows were dropped completely ... That silently broke the usual ways to exclude
+      children.' Restored in 0.8.2; _ANY_EVENT still does not count birth rows. 'If you ran age-filtered MEDS tasks
+      with 0.8.0 or 0.8.1, re-extract them with 0.8.2.'
+  - url: >-
+      https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/README.md#L264-L274
+    type: docs
+    title: ACES README, Special Predicates
+    source_date: '2026-11-20'
+    note: >-
+      _ANY_EVENT, _RECORD_START and _RECORD_END; for MEDS data MEDS_BIRTH rows do not count toward _ANY_EVENT, _RECORD_START
+      is the birth timestamp, and code: MEDS_BIRTH matches them.
+  - &id016
+    url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/375
+    type: pr
+    title: 'MEDS-DEV PR #375: Add 215 literature-cited tasks and diagnosis-group predicates; pin ACES 0.8.2'
+    source_date: '2026-11-20'
+    note: >-
+      Merged 2026-11-23. Describes how supported_datasets was decided, the diagnosis-group regexes, the ACES pin
+      and the limits of the 100-patient MIMIC-IV demo.
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-T007
+  title: >-
+    The child exclusion of the first-24h lab tasks is a 'no birth event in the last 6570 days' window and needs
+    a birth event
+  statement: >-
+    The seven abnormal_lab/*/first_24h tasks exclude children with a window from 6570 days before the admission
+    to the admission that must contain no birth event, where birth is the regex 'MEDS_BIRTH.*'. On a dataset that
+    has no MEDS_BIRTH events, or whose birth date is unknown or shifted, the window finds nothing and every subject
+    passes, children included. A dataset must then redefine birth in its predicates file; CDSL, for example, maps
+    it to an age-at-admission code below 18. Nothing warns when the filter is inactive.
+  scope: meds-dev
+  dataset_version: MEDS-DEV ec07466
+  etl_version: MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1
+  tables:
+  - abnormal_lab first_24h task files
+  tags:
+  - meds-dev:predicates
+  - time:age-capped
+  severity: medium
+  affects_tasks:
+  - abnormal_lab/blood_chemistry/elevated_creatinine/first_24h
+  - abnormal_lab/blood_chemistry/hyponatremia/first_24h
+  - abnormal_lab/blood_chemistry/metabolic_acidosis/first_24h
+  - abnormal_lab/cbc/anemia/first_24h
+  - abnormal_lab/cbc/leukocytosis/first_24h
+  - abnormal_lab/cbc/thrombocytopenia/first_24h
+  - abnormal_lab/vital/hypotension/first_24h
+  related:
+  - MEDS-DEV-T006
+  - CDSL-E003
+  - MIMIC-III-S007
+  evidence:
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/abnormal_lab/blood_chemistry/elevated_creatinine/first_24h.yaml#L26-L70
+    type: code
+    title: MEDS-DEV task abnormal_lab/blood_chemistry/elevated_creatinine/first_24h.yaml
+    source_date: '2026-12-08'
+    note: >-
+      birth: {regex: 'MEDS_BIRTH.*'}; window no_children: start 'end - 6570d', end trigger, has birth: (None, 0).
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L22-L29
+    type: code
+    title: MEDS-DEV datasets/CDSL/predicates.yaml, birth predicate
+    source_date: '2026-12-08'
+    note: >-
+      Comment: 'No MEDS_BIRTH: CDSL records the age in whole years at admission ... so birth matches an age below
+      18 at that admission'.
+  verification: inferred
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-T008
+  title: 'Before ACES 0.8.0, index_timestamp: end on a backward-defined window returned the window start'
+  statement: >-
+    For a window defined backwards from its end (start: end - 24h, end: trigger), ACES before 0.8.0 named the bounds
+    by anchor role, and index_timestamp: end returned the window's start. Every prediction time was shifted earlier
+    by the window length, without an error. ACES 0.8.0 made temporal window bounds chronological. Label files produced
+    with earlier versions from such configs have wrong prediction times.
+  scope: meds-dev
+  dataset_version: ACES 0.8.2
+  etl_version: ACES 0.8.2 (commit 0634ed5)
+  tables:
+  - WindowConfig
+  tags:
+  - etl:known-bug
+  - etl:version-drift
+  severity: medium
+  etl_fixed_in: 0.8.0
+  related:
+  - MEDS-DEV-S013
+  evidence:
+  - url: https://github.com/justin13601/ACES/issues/196
+    type: issue
+    title: 'ACES #196: Index timestamp being set as start of window when defined as end in config'
+    source_date: '2026-02-13'
+    note: >-
+      Closed 2026-11-18. Config with 'start: end - 24h, end: trigger, index_timestamp: end' yielded prediction times
+      at the start of the input window.
+  - *id003
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-T009
+  title: Repeated triggers (every/until) run to the end of the record when no 'until' event follows
+  statement: >-
+    Since ACES 0.8.0 a trigger can be a grid: each trigger event starts prediction times every 'every' interval,
+    up to but excluding the next 'until' or trigger event, or up to and including the end of the record if neither
+    follows. An 'until' event at the same timestamp as the trigger does not stop the series. MEDS-DEV uses this
+    for mortality/decompensation/icu_hourly_24h (hourly from ICU admission until ICU discharge), length_of_stay/icu/discharge_in_2h_to_24h_hourly
+    and new_diagnosis/sliding_monthly (every 30 days from _RECORD_START, which is the birth date when the record
+    has one). The decompensation task puts no death constraint on its input window, so where an ICU discharge is
+    missing or stamped after the death, hourly rows continue past the death.
+  scope: meds-dev
+  dataset_version: ACES 0.8.2
+  etl_version: ACES 0.8.2 (commit 0634ed5)
+  tables:
+  - EventConfig (trigger)
+  tags:
+  - time:ties-ordering
+  - quality:events-outside-stay
+  severity: medium
+  affects_tasks:
+  - mortality/decompensation/icu_hourly_24h
+  - length_of_stay/icu/discharge_in_2h_to_24h_hourly
+  - new_diagnosis/sliding_monthly
+  related:
+  - eICU-S004
+  - CDSL-L003
+  evidence:
+  - url: >-
+      https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/docs/source/configuration.md#L135-L151
+    type: docs
+    title: ACES documentation, Configuration Language Specification, Events (repeated triggers)
+    source_date: '2026-11-20'
+    note: >-
+      'running up to (but excluding) the next until or predicate event, whichever comes first, or up to (and including)
+      the end of the subject's record if neither follows. An until event at the same time as the predicate event
+      does not end its series'.
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/decompensation/icu_hourly_24h.yaml#L28-L50
+    type: code
+    title: MEDS-DEV task mortality/decompensation/icu_hourly_24h.yaml
+    source_date: '2026-12-08'
+    note: >-
+      trigger {predicate: icu_admission, every: 1h, until: icu_discharge}; input window has no 'has' constraints;
+      target is the next 24h with label death.
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/new_diagnosis/sliding_monthly/end_stage_renal_disease.yaml#L31-L45
+    type: code
+    title: MEDS-DEV task new_diagnosis/sliding_monthly/end_stage_renal_disease.yaml
+    source_date: '2026-12-08'
+    note: >-
+      trigger {predicate: _RECORD_START, every: 30d}; input requires _ANY_EVENT: (1, None) and death: (None, 0).
+  verification: inferred
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-T010
+  title: 'Window lengths are fixed durations: a year is 365 days and a month 30 days in MEDS-DEV tasks'
+  statement: >-
+    ACES parses window offsets with pytimeparse into a fixed timedelta, so offsets are exact durations, not calendar
+    steps. MEDS-DEV task files therefore write horizons in days (365d, 730d, 1095d, 1825d; 30d steps for the 'monthly'
+    sliding task; 6570d for 18 years), and an early pull request fixed criteria because 'Year must be expressed
+    in terms of days'. A '1 year' window ignores leap days, and an '18 years' age filter is about four days short
+    of 18 calendar years.
+  scope: meds-dev
+  dataset_version: ACES 0.8.2
+  etl_version: ACES 0.8.2 (commit 0634ed5)
+  tables:
+  - WindowConfig
+  tags:
+  - time:resolution
+  severity: low
+  evidence:
+  - url: >-
+      https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/utils.py#L14-L46
+    type: code
+    title: ACES src/aces/utils.py, parse_timedelta
+    source_date: '2026-11-20'
+    note: return timedelta(seconds=parse(time_str)) using the pytimeparse parser.
+  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/19
+    type: pr
+    title: 'MEDS-DEV PR #19: Fix criteria offsets'
+    source_date: '2024-10-01'
+    note: '''Year must be expressed in terms of days, so 1Y = 365D''.'
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/abnormal_lab/blood_chemistry/elevated_creatinine/first_24h.yaml#L64-L65
+    type: code
+    title: MEDS-DEV task elevated_creatinine/first_24h.yaml, no_children window
+    source_date: '2026-12-08'
+    note: '''start: end - 6570d # 18 years = 365 * 18 days''.'
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-T011
+  title: Zero-length windows are silently ignored or crash in ACES (open bug)
+  statement: >-
+    A temporal window of size zero (end: start + 0d) is merged away when ACES builds its window tree: constraints
+    on it are ignored and a row is extracted anyway, and a zero-length label window fails with a ColumnNotFoundError.
+    The report was made against es-aces 0.7.3 and is still open, with a fix proposed in an open pull request. A
+    task that wants to test 'what is stamped at exactly this instant' cannot rely on a zero-length window.
+  scope: meds-dev
+  dataset_version: ACES 0.8.2
+  etl_version: ACES 0.8.2 (commit 0634ed5)
+  tables:
+  - WindowConfig
+  tags:
+  - etl:known-bug
+  - time:ties-ordering
+  severity: low
+  evidence:
+  - url: https://github.com/justin13601/ACES/issues/212
+    type: issue
+    title: >-
+      ACES #212: Zero-length temporal windows: criteria are ignored, and a zero-length label window crashes
+    source_date: '2026-09-16'
+    note: Open; reproduced with es-aces 0.7.3.
+  - url: https://github.com/justin13601/ACES/pull/242
+    type: pr
+    title: 'ACES PR #242: Keep zero-length temporal windows as their own tree node'
+    source_date: '2026-11-26'
+    note: Open at the time of reading (listed as open in the pull request list).
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-L001
+  title: In-hospital mortality tasks miss deaths stamped after the discharge that ends the stay
+  statement: >-
+    The in-hospital mortality tasks end their target window at the first discharge_or_death event after the prediction
+    time and label it with death. If the ETL stamps the death later than the discharge of the same stay (a date-only
+    death placed at the end of the day, or a death time from another source), the window closes at the discharge
+    and the stay is labelled a survival. This is documented for MIMIC-IV (4 of 15 demo deaths; roughly 3-4% more
+    positives on the full data when the DIED discharge is used) and for OMOP conversions that place date-only deaths
+    at 23:59:59. A death at exactly the discharge timestamp is counted. The same structure is used by the in-ICU
+    mortality and readmission/icu/same_hospital_stay tasks.
+  scope: meds-dev
+  dataset_version: MEDS-DEV ec07466
+  etl_version: MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1
+  tables:
+  - mortality/in_hospital task files
+  tags:
+  - leakage:death-source
+  - time:date-only
+  - time:ties-ordering
+  severity: high
+  affects_tasks:
+  - mortality/in_hospital
+  - mortality/in_icu
+  - icu_transfer/in_hospital/first_24h
+  - readmission/icu/same_hospital_stay
+  mitigation: >-
+    Compare the death timestamp with the stay-ending discharge on the dataset; if deaths can follow the discharge,
+    label on a dataset-level 'died at discharge' predicate or use the proposed 24h-after-discharge variant for date-only
+    deaths.
+  related:
+  - MEDS-DEV-T004
+  - MEDS-DEV-L002
+  - MIMIC-IV-L007
+  - eICU-S004
+  evidence:
+  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/429
+    type: issue
+    title: 'MEDS-DEV #429: In-hospital mortality on MIMIC-IV misses deaths stamped after the DIED discharge'
+    source_date: '2026-12-06'
+    note: >-
+      Open. MEDS_DEATH can be stamped after the HOSPITAL_DISCHARGE//DIED event; the target window closes at the
+      discharge and the death falls outside. On the public demo 4 of 15 deaths; on the full data about 3-4% more
+      positives when labelling on the DIED discharge (aggregate counts).
+  - &id005
+    url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/475
+    type: pr
+    title: >-
+      MEDS-DEV PR #475: Add in-hospital mortality tasks that count deaths up to 24h after discharge (for date-only
+      deaths)
+    source_date: '2026-12-08'
+    note: >-
+      Open. Date-only deaths placed at 23:59:59 fall after the discharge and are labelled survival; on INSPECT-OMOP
+      67% of deaths within 32 days after a discharge are on the discharge date. Table of 8 hand-made cases run with
+      ACES 0.8.2, e.g. discharge and death at the same timestamp gives label 1.
+  - &id004
+    url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/in_hospital/first_24h.yaml#L27-L56
+    type: code
+    title: MEDS-DEV task mortality/in_hospital/first_24h.yaml, predicates and windows
+    source_date: '2026-12-08'
+    note: >-
+      death is regex 'MEDS_DEATH.*'; discharge_or_death = or(hospital_discharge, death); the target window is 'start
+      -> discharge_or_death', end_inclusive: true, label: death.
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-L002
+  title: '''death'' defaults to MEDS_DEATH, but datasets may override it and its meaning differs by dataset'
+  statement: >-
+    237 of the 252 task files define death as the regex 'MEDS_DEATH.*' inside the task. MEDS lets MEDS_DEATH be
+    used alone or as a prefix and does not say where the death time must come from. ACES gives the dataset's predicates
+    file priority over the task file, so a dataset can replace death: CDSL sets it to its 'HOSPITAL_DISCHARGE//Death'
+    code because it has no MEDS_DEATH, and the native EHRShot entry also defines its own. Across datasets 'death'
+    can thus be an in-unit death, an in-hospital death stamped at a day-resolution discharge, or a registry death
+    up to a year after discharge, and mortality results are not comparable without checking the source.
+  scope: meds-dev
+  dataset_version: MEDS-DEV ec07466
+  etl_version: MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1
+  tables:
+  - predicates.yaml
+  - task predicates block
+  tags:
+  - leakage:death-source
+  - meds-dev:predicates
+  severity: high
+  affects_tasks:
+  - mortality
+  - readmission/hospital_or_death/30d
+  - disease_progression
+  related:
+  - MEDS-DEV-L001
+  - MEDS-DEV-M004
+  - MIMIC-IV-S005
+  - CDSL-E003
+  evidence:
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/meds/blob/9300f35f0ee06cb60edd67d2c21f9e2dfa46d90b/README.md#L221-L224
+    type: docs
+    title: MEDS README, Canonical Codes
+    source_date: '2026-11-13'
+    note: MEDS_BIRTH and MEDS_DEATH 'May be used either alone or as a prefix (e.g., MEDS_DEATH//*)'.
+  - &id014
+    url: >-
+      https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/config.py#L1385-L1387
+    type: code
+    title: ACES src/aces/config.py, TaskExtractorConfig.load
+    source_date: '2026-11-20'
+    note: >-
+      final_predicates = {**predicates, **overriding_predicates}: entries of the separate predicates file replace
+      same-named entries of the task file.
+  - *id004
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L18-L21
+    type: code
+    title: MEDS-DEV datasets/CDSL/predicates.yaml, death predicate
+    source_date: '2026-12-08'
+    note: >-
+      'No MEDS_DEATH: death is only a discharge destination, so it is timed at the (midnight) hospital discharge.'
+      death: code: HOSPITAL_DISCHARGE//Death.
+  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/164
+    type: pr
+    title: 'MEDS-DEV PR #164: Standardize birth and death predicates to MEDS defaults'
+    source_date: '2025-03-05'
+    note: 'Merged 2025-03-05; closes #74 (birth predicates should default to MEDS_BIRTH).'
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-L003
+  title: >-
+    With date-only deaths, post-discharge mortality counts in-hospital deaths and the dead stay in discharge cohorts
+  statement: >-
+    Discharge-time tasks exclude a discharge only if a death is stamped at or before it. Where deaths have a date
+    but no time and the converter places them at the end of the day, a patient who died in hospital has a death
+    after the discharge: the discharge stays in the cohort, mortality/post_discharge labels it a post-discharge
+    death, and readmission tasks keep a dead patient as a guaranteed negative. On INSPECT-OMOP 67% of the deaths
+    within 32 days after a discharge fall on the discharge date. Some dataset entries (INSPECT-OMOP, Synthetic-SNUH)
+    therefore do not list tasks whose label depends on ordering a date-only death against a stay boundary on the
+    same day.
+  scope: meds-dev
+  dataset_version: MEDS-DEV ec07466
+  etl_version: MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1
+  tables:
+  - mortality/post_discharge/32d.yaml
+  - readmission task files
+  tags:
+  - leakage:death-source
+  - time:date-only
+  - time:placeholder-timestamps
+  severity: high
+  affects_tasks:
+  - mortality/post_discharge
+  - readmission
+  - mortality/in_hospital
+  related:
+  - MEDS-DEV-L001
+  - MEDS-DEV-T004
+  - MEDS-DEV-E004
+  evidence:
+  - *id005
+  - *id001
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md#L93-L96
+    type: docs
+    title: MEDS-DEV datasets/INSPECT-OMOP/README.md, Supported Tasks
+    source_date: '2026-12-08'
+    note: >-
+      A task is listed when 'its label doesn't depend on ordering a date-only death against a hospital or ICU stay
+      boundary on the same day'.
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L26-L29
+    type: docs
+    title: MEDS-DEV datasets/Synthetic-SNUH/README.md, Supported Tasks
+    source_date: '2026-12-08'
+    note: Listed when 'its label doesn't depend on ordering a death against a discharge on the same day'.
+  verification: inferred
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-L004
+  title: >-
+    The phenotyping tasks were removed on 8 December 2026 because their label lay before the prediction time
+  statement: >-
+    Three tasks (phenotyping/hospital_stay/heart_failure, phenotyping/hospital_stay/septicemia, phenotyping/icu_stay/acute_kidney_failure)
+    predicted at discharge a diagnosis recorded during the stay that had just ended. Their descriptions asked that
+    the stay's diagnosis codes be removed from the inputs, but an ACES task cannot restrict model inputs, so models
+    read the label: 14 results had AUROC of 0.998 or more. An audit found that removing the diagnosis codes still
+    left other channels (past-history codes, discharge dispositions, diagnoses stamped at hospital discharge). The
+    tasks were deleted and their results withdrawn. Any new task whose label window precedes the prediction time
+    has the same problem.
+  scope: meds-dev
+  dataset_version: MEDS-DEV ec07466
+  etl_version: MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1
+  tables:
+  - tasks/phenotyping (removed)
+  tags:
+  - leakage:label-in-codes
+  - leakage:late-timestamped-codes
+  - meds-dev:task-support
+  severity: high
+  related:
+  - MEDS-DEV-T003
+  - MEDS-DEV-L005
+  - MIMIC-IV-S006
+  - NWICU-S003
+  - MC-MED-L010
+  - ALOTT-S006
+  - INSPIRE-L004
+  evidence:
+  - &id007
+    url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/449
+    type: issue
+    title: >-
+      MEDS-DEV #449: Label leakage: 17 near-perfect AUROC results on phenotyping, ICU-transfer and decompensation
+      tasks
+    source_date: '2026-12-07'
+    note: Open. Seventeen accepted results with AUROC >= 0.99 traced to task definitions, not model skill.
+  - *id006
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-L005
+  title: ICU-transfer tasks on ICU-only databases measure a timestamp artefact (AUROC up to 0.999)
+  statement: >-
+    icu_transfer/in_hospital/first_24h reached AUROC 0.999 on PICdb and 0.996 on eICU. In these databases 99.4%
+    and 99.8% of hospital stays contain an ICU admission; after excluding stays with an ICU admission in the first
+    24 hours the cohort is almost all positive, and the few negatives are mostly ICU stays stamped just before the
+    hospital admission, which the task's windows miss. Retraining without any ICU marker still gave 0.995 and 0.992.
+    A pull request that removes PICdb, SICdb and eICU from both ICU-transfer tasks is open, so at commit ec07466
+    PICdb and eICU are still listed for in_hospital/first_24h and all three for next_24h/first_24h.
+  scope: meds-dev
+  dataset_version: MEDS-DEV ec07466
+  etl_version: MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1
+  tables:
+  - icu_transfer task files
+  tags:
+  - leakage:cohort-selection
+  - missing:partial-cohort
+  - meds-dev:task-support
+  severity: high
+  affects_tasks:
+  - icu_transfer/in_hospital/first_24h
+  - icu_transfer/next_24h/first_24h
+  related:
+  - MEDS-DEV-L004
+  - MEDS-DEV-S005
+  - eICU-S003
+  - SICdb-S004
+  - NWICU-S005
+  - MIMIC-III-S004
+  - ALOTT-S004
+  - CDSL-S004
+  evidence:
+  - *id007
+  - &id019
+    url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481
+    type: pr
+    title: 'MEDS-DEV PR #481: Remove ICU-only databases (PICdb, SICdb, eICU) from the ICU-transfer tasks (#449)'
+    source_date: '2026-12-08'
+    note: >-
+      Open. On ICU-only databases nearly every hospital stay has an ICU admission; the few negatives are mostly
+      ICU stays stamped just before the hospital admission; retraining without ICU markers still gave AUROC 0.995
+      and 0.992.
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/icu_transfer/in_hospital/first_24h.yaml#L14-L25
+    type: code
+    title: MEDS-DEV task icu_transfer/in_hospital/first_24h.yaml, supported_datasets
+    source_date: '2026-12-08'
+    note: >-
+      Lists ALOTT, CDSL, INSPECT-OMOP, INSPIRE, MIMIC-III-CareVue, MIMIC-IV, NWICU, PICdb, eICU; comment 'Audit
+      2026-11: SICdb removed: its cohort has 42 samples, all positive'.
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-L006
+  title: >-
+    Deaths at or before the prediction time were a shortcut in new-diagnosis and progression tasks until the 2026-11
+    audit
+  statement: >-
+    Until the November 2026 audit, 59 new-diagnosis and disease-progression tasks kept patients who had died at
+    or before the prediction time; such patients can never have the outcome, and the death code in the input identified
+    them. On MIMIC-IV progression tasks, removing death codes from the inputs cost up to 0.069 AUROC. The merged
+    fix adds death: (None, 0) to the input window. Deaths inside the target window still count as outcome-free negatives;
+    variants that exclude them are only proposed.
+  scope: meds-dev
+  dataset_version: MEDS-DEV ec07466
+  etl_version: MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1
+  tables:
+  - new_diagnosis and disease_progression task files
+  tags:
+  - leakage:label-in-codes
+  - leakage:death-source
+  - missing:informative
+  severity: medium
+  affects_tasks:
+  - new_diagnosis
+  - disease_progression
+  etl_fixed_in: 'MEDS-DEV PR #404 (2026-12-02)'
+  related:
+  - MEDS-DEV-M003
+  evidence:
+  - &id012
+    url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/404
+    type: pr
+    title: 'MEDS-DEV PR #404: Task audit 2026-11 (rounds 1-2): definition fixes only, no variant files'
+    source_date: '2026-12-02'
+    note: >-
+      Merged 2026-12-02. Sex-specific outcomes restricted by patient_demographics; <disease>_history exclusion predicates;
+      deaths at or before the prediction time excluded; datasets without death follow-up dropped from fixed-horizon
+      and post-discharge mortality; SICdb dropped from in-hospital ICU transfer.
+  - &id011
+    url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/398
+    type: pr
+    title: >-
+      MEDS-DEV PR #398: Task audit 2026-11 (rounds 1-2): definition fixes, follow-up and death-censored variants
+    source_date: '2026-12-02'
+    note: >-
+      Open. Proposes <task>_followed.yaml (a record after the target window is required) and <task>_death_censored.yaml
+      variants; 'requiring follow-up drops every patient who died'.
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-L007
+  title: Splits are per subject, so they protect against leakage only when a subject is a person
+  statement: >-
+    MEDS supports only per-subject splits, and MEDS-DEV applies the listing rule and evaluation per split. The standard
+    calls subject_id the ID of the subject, 'typically the patient'. Where a source has no patient identifier across
+    stays, the ETL's subject is a stay or a hospital encounter (a MEDS-DEV maintainer notes that eICU 'is at the
+    hospital-stay level, not patient level'), and one person can be in train and held_out. Readmission and long-horizon
+    tasks also lose their meaning on such subjects, because a later stay belongs to another subject_id.
+  scope: meds-dev
+  dataset_version: MEDS 0.4.1
+  etl_version: meds 0.4.1 (commit 9300f35)
+  tables:
+  - SubjectSplitSchema
+  tags:
+  - leakage:split
+  - structure:stay-definition
+  severity: high
+  affects_tasks:
+  - readmission
+  mitigation: State what a subject is for each dataset before interpreting split-based results.
+  related:
+  - MEDS-DEV-E003
+  - eICU-S005
+  evidence:
+  - *id008
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/meds/blob/9300f35f0ee06cb60edd67d2c21f9e2dfa46d90b/README.md#L355-L362
+    type: docs
+    title: MEDS README, The SubjectSplitSchema schema
+    source_date: '2026-11-13'
+    note: The schema 'defines how subjects were partitioned into groups' with columns subject_id and split.
+  - url: https://github.com/Medical-Event-Data-Standard/meds/issues/74
+    type: issue
+    title: 'meds #74: [Proposal] Additional split types'
+    source_date: '2025-03-15'
+    note: Open. 'Right now, MEDS only supports per-subject splits.'
+  - &id018
+    url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/60
+    type: issue
+    title: 'MEDS-DEV #60: We need a codified way to indicate what datasets are suitable for what tasks'
+    source_date: '2025-01-23'
+    note: >-
+      Closed 2025-03-08 with the proposal 'For now, just indicate via a list which datasets are suitable for what
+      tasks'. Notes that eICU 'is at the hospital-stay level, not patient level'.
+  verification: inferred
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-M001
+  title: >-
+    Record-end censoring is not modelled: a fixed-horizon window that runs past the end of the record gives a negative
+    label
+  statement: >-
+    ACES 0.8.2 has no notion of censoring. A fixed-length target window (for example 30 days after discharge) is
+    realised even when the subject's record ends inside it, and the absence of the outcome event is a negative label.
+    A subject followed for five days and one followed for the whole horizon get the same label. MEDS-DEV states
+    this in its task descriptions ('A record that ends before the 30 days are over is labelled negative'). Results
+    on single-centre or ICU-only data, where follow-up ends at discharge or at the data cut-off, therefore mix 'no
+    event' with 'not observed'. A censoring option was proposed for ACES and closed without merge.
+  scope: meds-dev
+  dataset_version: ACES 0.8.2
+  etl_version: ACES 0.8.2 (commit 0634ed5)
+  tables:
+  - WindowConfig (fixed-length target windows)
+  tags:
+  - missing:death-followup
+  - missing:informative
+  - meds-dev:task-support
+  severity: high
+  affects_tasks:
+  - readmission
+  - mortality/fixed_horizon
+  - mortality/post_discharge
+  - new_diagnosis
+  - disease_progression
+  mitigation: >-
+    Report each dataset's follow-up (end-of-record definition, death source) next to results; restrict horizons
+    to what the dataset observes.
+  related:
+  - MEDS-DEV-M002
+  - MEDS-DEV-M003
+  - MEDS-DEV-M004
+  - INSPECT-L004
+  evidence:
+  - &id009
+    url: https://github.com/justin13601/ACES/issues/215
+    type: issue
+    title: >-
+      ACES #215: Handle incomplete follow-up (right-censoring) for binary labels in fixed-length target windows
+    source_date: '2026-10-25'
+    note: >-
+      Open. 'A fixed-length target window gives label = 0 when the subject's record ends before the window closes.'
+      The _ANY_EVENT follow-up workaround also drops true positives whose record ends inside the window.
+  - url: https://github.com/justin13601/ACES/pull/219
+    type: pr
+    title: 'ACES PR #219: Add censoring option for label windows with incomplete follow-up'
+    source_date: '2026-10-25'
+    note: Closed without merge on 2026-10-27; ACES 0.8.2 has no censoring option.
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/readmission/README.md
+    type: docs
+    title: MEDS-DEV tasks/readmission/README.md
+    source_date: '2026-12-08'
+    note: >-
+      'None of these tasks separates planned from unplanned readmissions, and a record that ends before the target
+      window is over is labelled negative.'
+  - *id001
+  - &id010
+    url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/9
+    type: issue
+    title: 'MEDS-DEV #9: How should we handle censoring / loss-of-follow-up for readmission risk prediction?'
+    source_date: '2024-08-14'
+    note: >-
+      Lays out three options (require data after the window; label known outcomes only; include everyone) and notes
+      that the preferred mixed rule cannot be written in ACES. Closed 2025-03-13 when the task was removed.
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-M002
+  title: >-
+    Requiring a record after the target window removes censored negatives but also true positives and all deaths
+  statement: >-
+    The only way to require follow-up in ACES is a further window after the horizon with _ANY_EVENT: (1, None).
+    It drops subjects whose record ends inside the window whatever their label, so a subject readmitted on day 5
+    whose record ends there is lost, and so is everyone who dies in the window. The rule actually wanted (keep if
+    positive, or if followed to the end of the window) is an OR across windows, which ACES cannot express. MEDS-DEV
+    chose this 'only patients with data after the window' design for its first readmission task in 2024 and later
+    removed the task; at commit ec07466 only new_diagnosis/sliding_monthly uses a follow-up window, and '_followed'
+    variants are in an open pull request, which notes that for death outcomes the variant is impossible.
+  scope: meds-dev
+  dataset_version: ACES 0.8.2
+  etl_version: ACES 0.8.2 (commit 0634ed5)
+  tables:
+  - WindowConfig
+  tags:
+  - leakage:cohort-selection
+  - missing:death-followup
+  severity: medium
+  affects_tasks:
+  - new_diagnosis/sliding_monthly
+  related:
+  - MEDS-DEV-M001
+  evidence:
+  - *id009
+  - *id010
+  - *id011
+  - url: https://github.com/justin13601/ACES/issues/167
+    type: issue
+    title: 'ACES #167: ACES should support "or" constraints over windows, not just "and" constraints'
+    source_date: '2025-02-21'
+    note: Open.
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/new_diagnosis/sliding_monthly/end_stage_renal_disease.yaml#L59-L65
+    type: code
+    title: MEDS-DEV task new_diagnosis/sliding_monthly/end_stage_renal_disease.yaml, followup window
+    source_date: '2026-12-08'
+    note: 'followup: start target.end, end null, has _ANY_EVENT: (1, None).'
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-M003
+  title: >-
+    A death inside the target window counts as 'no outcome' for readmission, diagnosis and progression tasks
+  statement: >-
+    In tasks whose outcome is not death, a patient who dies during the target window without the outcome is labelled
+    negative: death is a competing risk that the binary label hides. For readmission this produces a non-monotonic
+    target (the sickest patients score low), as the original design discussion pointed out. MEDS-DEV keeps this
+    definition; '_death_censored' variants that exclude such patients are proposed, and an audit measured a median
+    AUROC change of +0.001 over 46 pairs when the original models were scored on the censored cohort. readmission/hospital_or_death/30d
+    is the composite alternative.
+  scope: meds-dev
+  dataset_version: MEDS-DEV ec07466
+  etl_version: MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1
+  tables:
+  - readmission, new_diagnosis and disease_progression task files
+  tags:
+  - missing:informative
+  - leakage:death-source
+  severity: medium
+  affects_tasks:
+  - readmission
+  - new_diagnosis
+  - disease_progression
+  related:
+  - MEDS-DEV-M001
+  - MEDS-DEV-L006
+  evidence:
+  - *id010
+  - *id011
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/readmission/hospital_or_death/30d.yaml#L23-L46
+    type: code
+    title: MEDS-DEV task readmission/hospital_or_death/30d.yaml
+    source_date: '2026-12-08'
+    note: 'outcome: or(death, hospital_admission) as the label of the 30d window.'
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-M004
+  title: >-
+    Tasks that need follow-up the dataset lacks can still be listed: only zero-day death follow-up was audited
+  statement: >-
+    MEDS-DEV's own READMEs say that fixed-horizon and post-discharge mortality labels 'are only meaningful on datasets
+    that record deaths after discharge'. The November 2026 audit removed datasets from a task only when the dataset
+    'records deaths after discharge for 0 days, shorter than the horizon'; for example CDSL, HIRID, MC-MED, PICdb
+    and eICU were removed from the 28-day task. Listings are not otherwise checked against the length of follow-up:
+    horizons longer than a dataset's death linkage, multi-year new-diagnosis windows on short records, and short
+    horizons (1 to 7 days) on datasets without post-discharge deaths can remain listed, with unobserved outcomes
+    counted as negatives.
+  scope: meds-dev
+  dataset_version: MEDS-DEV ec07466
+  etl_version: MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1
+  tables:
+  - supported_datasets
+  tags:
+  - meds-dev:task-support
+  - missing:death-followup
+  severity: high
+  affects_tasks:
+  - mortality/fixed_horizon
+  - mortality/post_discharge
+  - new_diagnosis
+  - disease_progression
+  - readmission
+  related:
+  - MEDS-DEV-M001
+  - MEDS-DEV-S002
+  - HiRID-S003
+  - eICU-S006
+  - SICdb-L003
+  - MC-MED-S003
+  - NWICU-S004
+  - MOVER-S002
+  - ALOTT-S003
+  evidence:
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/fixed_horizon/README.md
+    type: docs
+    title: MEDS-DEV tasks/mortality/fixed_horizon/README.md
+    source_date: '2026-12-08'
+    note: >-
+      'The longer windows extend beyond the stay, so their labels are only meaningful on datasets that record deaths
+      after discharge.'
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/fixed_horizon/28d_after_first_24h_of_icu.yaml#L13-L34
+    type: code
+    title: MEDS-DEV task mortality/fixed_horizon/28d_after_first_24h_of_icu.yaml
+    source_date: '2026-12-08'
+    note: >-
+      Comments 'Audit 2026-11: CDSL removed: the dataset records deaths after discharge for 0 days, shorter than
+      the 28.0-day horizon' (also HIRID, MC-MED, PICdb, eICU).
+  - *id012
+  verification: inferred
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-M005
+  title: >-
+    Stays with no closing event are dropped from event-bound tasks, and before ACES 0.8.1 they produced null rows
+  statement: >-
+    A window that ends at an event (end: start -> discharge_or_death) has no realisation when that event never occurs,
+    for example a stay still open at the end of the record or a stay whose discharge is dated before the admission.
+    Since ACES 0.8.1 such triggers give no sample. In every earlier release they gave a row in which everything
+    except subject_id was null, which downstream tools rejected. In-hospital and in-ICU tasks therefore silently
+    exclude stays that the source never closes, which on some datasets are the censored or transferred patients.
+  scope: meds-dev
+  dataset_version: ACES 0.8.2
+  etl_version: ACES 0.8.2 (commit 0634ed5)
+  tables:
+  - WindowConfig (event-bound windows)
+  tags:
+  - etl:known-bug
+  - missing:informative
+  severity: medium
+  affects_tasks:
+  - mortality/in_hospital
+  - mortality/in_icu
+  - icu_transfer/in_hospital/first_24h
+  - readmission/icu/same_hospital_stay
+  etl_fixed_in: 0.8.1
+  related:
+  - MEDS-DEV-S013
+  evidence:
+  - url: https://github.com/justin13601/ACES/issues/232
+    type: issue
+    title: >-
+      ACES #232: A window ending at an event that never comes returns an all-null row (only subject_id set)
+    source_date: '2026-11-18'
+    note: >-
+      Closed 2026-11-19. 'We first saw it in ICU-mortality cohorts on two real MEDS datasets'; reproduced with ACES
+      0.8.0.
+  - &id022
+    url: https://github.com/justin13601/ACES/releases/tag/0.8.1
+    type: release-notes
+    title: ACES release 0.8.1
+    source_date: '2026-11-19'
+    note: >-
+      Event-bound windows that never close are dropped instead of returning a null row; boundary events exactly
+      1 microsecond apart are ordered correctly. 'Both bugs were present in every earlier release.'
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-C001
+  title: 'Derived predicates are evaluated per timestamp after aggregation: and() can join different rows'
+  statement: >-
+    ACES evaluates and()/or() on the per-timestamp sums, not on source rows. and(A, B) is true when A and B match
+    different rows that share a timestamp, and a derived predicate counts at most once per timestamp while a plain
+    predicate counts every matching row. A code and its value threshold must therefore be in one plain predicate;
+    splitting them into 'is creatinine' and 'value above 1.3' and joining with and() marks a normal creatinine as
+    abnormal whenever any other value at that timestamp exceeds the threshold. The published documentation does
+    not state this order of operations (a documentation fix is an open pull request).
+  scope: meds-dev
+  dataset_version: ACES 0.8.2
+  etl_version: ACES 0.8.2 (commit 0634ed5)
+  tables:
+  - DerivedPredicateConfig
+  tags:
+  - meds-dev:predicates
+  - time:ties-ordering
+  - quality:documentation-drift
+  severity: high
+  affects_tasks:
+  - abnormal_lab
+  mitigation: Put code and value range in the same plain predicate, one per code, and combine those with or().
+  related:
+  - MEDS-DEV-T001
+  - MEDS-DEV-C002
+  evidence:
+  - url: >-
+      https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/config.py#L329-L332
+    type: code
+    title: ACES src/aces/config.py, DerivedPredicateConfig.eval_expr
+    source_date: '2026-11-20'
+    note: >-
+      and() is all_horizontal(col > 0) and or() is any_horizontal(col > 0) over the aggregated predicate columns,
+      so a derived predicate is 0 or 1 per (subject, timestamp).
+  - &id013
+    url: https://github.com/justin13601/ACES/issues/193
+    type: issue
+    title: 'ACES #193: Addressing issues with abnormal labs from MEDS-DEV'
+    source_date: '2025-10-02'
+    note: >-
+      Open. 'plain predicates are evaluated per-row, then rows are aggregated by (subject_id, timestamp) via sum,
+      and only then are derived predicates evaluated on the aggregated columns.'
+  - url: https://github.com/justin13601/ACES/issues/191
+    type: issue
+    title: >-
+      ACES #191: Documentation needed to state when (subject_id,timestamp) aggregation of predicate_df happens
+    source_date: '2025-10-02'
+    note: >-
+      Open. The documentation does not say that derived predicates are evaluated after the per-timestamp aggregation.
+  - url: https://github.com/justin13601/ACES/pull/224
+    type: pr
+    title: 'ACES PR #224: Document derived predicate nesting and per-timestamp evaluation'
+    source_date: '2026-10-25'
+    note: >-
+      Open. States the two consequences: and(A, B) holds across different rows at one timestamp; derived predicates
+      count at most once per timestamp.
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-C002
+  title: 'Range-only predicates (code: null) do not work: the 2025 abnormal-lab tasks gave all-negative labels'
+  statement: >-
+    In March 2025 the abnormal-lab tasks were refactored so that datasets gave only a code and the task gave a code-less
+    value range, joined by and(). ACES does not support predicates with code: null: the null criterion made every
+    row false, and even without that the per-timestamp evaluation would be wrong. On full MIMIC-IV the default creatinine
+    config gave a cohort with no positive rows, and results submitted on these tasks in May 2025 were flagged for
+    permitting 100% accuracy. The task files were reverted in October 2025 to the earlier form in which each dataset
+    repeats code and threshold. The ACES issues remain open.
+  scope: meds-dev
+  dataset_version: ACES 0.8.2
+  etl_version: ACES 0.8.2 (commit 0634ed5)
+  tables:
+  - PlainPredicateConfig
+  tags:
+  - etl:known-bug
+  - meds-dev:predicates
+  severity: high
+  affects_tasks:
+  - abnormal_lab
+  related:
+  - MEDS-DEV-C001
+  - MEDS-DEV-C004
+  evidence:
+  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/237
+    type: issue
+    title: 'MEDS-DEV #237: Abnormal Lab Tasks permit 100% accuracy'
+    source_date: '2025-05-30'
+    note: >-
+      Open. With range-only predicates (code: null) combined through and(), the creatinine cohort had no positive
+      rows; a contributor explains that after per-timestamp aggregation and(has_lab_X, above_threshold) is true
+      when any lab at that timestamp is above the threshold.
+  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/254
+    type: pr
+    title: 'MEDS-DEV PR #254: Reverting to old abnormal labs ACES configs and corresponding MIMIC-IV predicates'
+    source_date: '2025-10-14'
+    note: >-
+      Merged. 'The current implementation of ACES neither support null code predicates nor range only predicates,
+      resulting in the current abnormal labs ACES configs to produce incorrect cohorts'.
+  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/171
+    type: pr
+    title: 'MEDS-DEV PR #171: Refactor abnormal lab predicates by separating code and its range part'
+    source_date: '2025-03-08'
+    note: Merged 2025; the refactor that introduced the range-only predicates.
+  - url: https://github.com/justin13601/ACES/issues/192
+    type: issue
+    title: 'ACES #192: Null predicate codes are not currently correctly handled'
+    source_date: '2025-10-02'
+    note: Open.
+  - *id013
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-C003
+  title: Regex predicates are unanchored searches; plain strings must match the whole code
+  statement: >-
+    ACES matches a plain code string with equality and a {regex: ...} with polars str.contains, which searches anywhere
+    in the code. The task-level defaults 'MEDS_DEATH.*' and 'MEDS_BIRTH.*' are therefore substring searches, and
+    a dataset regex without a leading ^ matches any code that contains the pattern (an ICD root inside a longer
+    code, a family name inside another family). Conversely an exact string such as HOSPITAL_ADMISSION does not match
+    HOSPITAL_ADMISSION//EMERGENCY. MEDS-DEV's convention is code: {regex: "^PATTERN//.*"}. Mismatches give empty
+    or inflated cohorts without an error.
+  scope: meds-dev
+  dataset_version: ACES 0.8.2
+  etl_version: ACES 0.8.2 (commit 0634ed5)
+  tables:
+  - PlainPredicateConfig
+  tags:
+  - meds-dev:predicates
+  - coding:value-conventions
+  severity: medium
+  mitigation: >-
+    Anchor dataset regexes with ^ and check the list of matched codes against the dataset's code metadata.
+  related:
+  - MEDS-DEV-C005
+  - MEDS-DEV-S006
+  evidence:
+  - url: >-
+      https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/config.py#L139-L165
+    type: code
+    title: ACES src/aces/config.py, PlainPredicateConfig._match_expr
+    source_date: '2026-11-20'
+    note: >-
+      A plain string is compared with ==; {regex: ...} uses pl.col(column).str.contains(regex); {any: [...]} uses
+      is_in.
+  - *id004
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/CLAUDE.md#L239-L243
+    type: docs
+    title: MEDS-DEV CLAUDE.md, YAML Config Conventions
+    source_date: '2026-12-08'
+    note: '''Dataset predicates: use code: { regex: "^PATTERN//.*" } syntax''.'
+  - &id015
+    url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/317
+    type: pr
+    title: 'MEDS-DEV PR #317: Validate dataset predicate code coverage against demo data'
+    source_date: '2026-07-15'
+    note: >-
+      Merged 2026-07-30. Integration test evaluates every unique plain code matcher on the demo build; warns per
+      uncovered matcher and fails only above 10% uncovered; value thresholds and other_cols are excluded.
+  verification: inferred
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-C004
+  title: >-
+    Lab thresholds live in each dataset's predicates, in that dataset's units; the task file's numbers are guidance
+    only
+  statement: >-
+    The abnormal-lab task files state a threshold (for example creatinine above 1.3 mg/dL) next to a ??? code, but
+    the dataset's predicates file overrides the whole predicate, including the value range. The threshold that is
+    applied is therefore the one each dataset contributor wrote, converted by hand to the dataset's unit (AUMCdb
+    uses 115 µmol/l for creatinine). ACES has no unit concept and no unit conversion; a code whose rows mix units,
+    or a threshold left in the task's unit, gives a wrong label without any error. Maintainers describe the duplication
+    as a stopgap, and a per-unit predicate design is discussed but not implemented.
+  scope: meds-dev
+  dataset_version: MEDS-DEV ec07466
+  etl_version: MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1
+  tables:
+  - predicates.yaml
+  - abnormal_lab task files
+  tags:
+  - meds-dev:predicates
+  - missing:mixed-units
+  - missing:units
+  severity: high
+  affects_tasks:
+  - abnormal_lab
+  mitigation: >-
+    For every lab predicate record the unit of the code and the converted threshold, and check the value distribution
+    of the code against the threshold.
+  related:
+  - MEDS-DEV-C002
+  - MEDS-DEV-E005
+  - AUMCdb-S005
+  - INSPIRE-S004
+  - NWICU-S007
+  - EHRSHOT-C003
+  evidence:
+  - *id014
+  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/265
+    type: issue
+    title: 'MEDS-DEV #265: Unit conversion with the existing tasks'
+    source_date: '2025-10-23'
+    note: >-
+      Open. 'several datasets report mmol/L instead of g/dL'; maintainer: thresholds are in both files because fixing
+      them in the task alone 'isn't well supported, so datasets have to define the value range too'.
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/AUMCdb/predicates.yaml#L12-L17
+    type: code
+    title: MEDS-DEV datasets/AUMCdb/predicates.yaml, creatinine
+    source_date: '2026-12-08'
+    note: '''Creatinine is in µmol/l ... so the 1.3 mg/dL threshold is converted to 115 µmol/l.'''
+  - &id021
+    url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/abnormal_lab/README.md
+    type: docs
+    title: MEDS-DEV tasks/abnormal_lab/README.md
+    source_date: '2026-12-08'
+    note: >-
+      'Each dataset sets the thresholds in its lab_<condition>_<severity> predicates ... in its own units.' 'ACES
+      labels count events, so a single reading below the threshold makes a positive; the tasks cannot require a
+      minimum duration.'
+  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/75
+    type: issue
+    title: >-
+      MEDS-DEV #75: Abnormal lab predicates should use a revised specification format for codes vs. value ranges
+    source_date: '2025-01-28'
+    note: >-
+      Closed 2025-03-11. The pattern 'does not have unit-specifying names for predicates possibly enabling range-unit
+      confusion in dataset owners'.
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-C005
+  title: >-
+    Lab predicates are exact code strings that embed item and unit, so an ETL rename silently empties them
+  statement: >-
+    Most lab and vital predicates name exact MEDS codes such as LAB//RESULT//50912//mg/dL, in which the item identifier
+    and the unit spelling are part of the string. When the MIMIC-IV ETL added a RESULT component, the hospital-lab
+    predicates matched zero events on a fresh build while the task still ran: one task had an empty or degenerate
+    cohort and five others silently lost the hospital-lab half of an or(). The mismatch sat on the main branch from
+    the pin change until it was fixed in July 2026. Rows of the same item recorded with another unit spelling, or
+    with a missing unit, are likewise outside the predicate.
+  scope: meds-dev
+  dataset_version: MEDS-DEV ec07466
+  etl_version: MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1
+  tables:
+  - predicates.yaml
+  tags:
+  - meds-dev:predicates
+  - etl:version-drift
+  - missing:units
+  severity: high
+  affects_tasks:
+  - abnormal_lab
+  mitigation: After every ETL upgrade, count the events each predicate matches on a build of the pinned release.
+  related:
+  - MEDS-DEV-S006
+  - MEDS-DEV-S008
+  - MIMIC-IV-S004
+  - eICU-S007
+  - MIMIC-III-S003
+  evidence:
+  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/315
+    type: issue
+    title: >-
+      MEDS-DEV #315: MIMIC-IV predicates.yaml lab codes are LAB//<itemid>//<unit>, but the pinned ETL now emits
+      LAB//RESULT//<itemid>//<unit>
+    source_date: '2026-07-13'
+    note: >-
+      Closed 2026-10-30. After an ETL code rename the lab predicates matched zero events; one task had an empty
+      or degenerate cohort and others silently lost the hospital-lab part of an or().
+  - *id015
+  - &id020
+    url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/387
+    type: pr
+    title: 'MEDS-DEV PR #387: Datasets: predicates, pins and build commands for the 2026-11 ETL releases'
+    source_date: '2026-11-21'
+    note: >-
+      Merged 2026-11-23. Pins moved for 12 datasets; the ETL renames broke 100 to 141 diagnosis-group regexes per
+      dataset in a parallel PR until the prefixes were rewritten.
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-C006
+  title: >-
+    Value thresholds compare the float32 numeric_value; rows without a numeric value can never be abnormal
+  statement: >-
+    ACES applies value_min and value_max to the MEDS numeric_value column, which the standard defines as 32-bit
+    float. A result stored only as text (a comparator such as '<0.1', a qualitative result) has a null numeric_value:
+    it can match a code-only predicate, and so trigger a sample or satisfy 'a measurement exists', but never the
+    abnormal predicate, so it is labelled normal. Thresholds are also compared after rounding to float32, which
+    matters for inclusive bounds at values that are not exactly representable. Inclusivity is set per predicate
+    (value_min_inclusive, value_max_inclusive).
+  scope: meds-dev
+  dataset_version: ACES 0.8.2
+  etl_version: ACES 0.8.2 (commit 0634ed5)
+  tables:
+  - PlainPredicateConfig
+  - DataSchema.numeric_value
+  tags:
+  - coding:value-conventions
+  - missing:censored-values
+  severity: medium
+  affects_tasks:
+  - abnormal_lab
+  related:
+  - MEDS-DEV-C004
+  evidence:
+  - url: >-
+      https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/config.py#L117-L128
+    type: code
+    title: ACES src/aces/config.py, MEDS_eval_expr
+    source_date: '2026-11-20'
+    note: >-
+      Criteria are pl.col('numeric_value') >= / > value_min and <= / < value_max, combined with the code match by
+      all_horizontal.
+  - *id008
+  - url: >-
+      https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/docs/source/configuration.md#L63-L91
+    type: docs
+    title: ACES documentation, PlainPredicateConfig fields
+    source_date: '2026-11-20'
+    note: >-
+      value_min/value_max 'will be compared against MEDS' numeric_value field'; inclusivity set by value_min_inclusive
+      and value_max_inclusive.
+  verification: inferred
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-C007
+  title: Before February 2025, ACES ignored value ranges on regex and 'any' code predicates
+  statement: >-
+    With ACES 0.6.1 a predicate that combined a regex code with value_min returned true for every row matching the
+    code: 'the values are not checked for regexes'. The fix ('Values are now checked in other code matching modes')
+    was merged on 17 February 2025. Labels of value-based tasks extracted with older ACES versions from regex or
+    list predicates are all positive wherever the code occurs.
+  scope: meds-dev
+  dataset_version: ACES 0.8.2
+  etl_version: ACES 0.8.2 (commit 0634ed5)
+  tables:
+  - PlainPredicateConfig
+  tags:
+  - etl:known-bug
+  severity: low
+  affects_tasks:
+  - abnormal_lab
+  related:
+  - MEDS-DEV-S013
+  evidence:
+  - url: https://github.com/justin13601/ACES/issues/156
+    type: issue
+    title: 'ACES #156: ACES: Incorrect label extraction with value_min predicate'
+    source_date: '2024-12-18'
+    note: >-
+      Closed 2025-02-17. Reported on ACES 0.6.1 with a synthetic example: four True labels where two were expected.
+  - url: https://github.com/justin13601/ACES/pull/165
+    type: pr
+    title: 'ACES PR #165: Values are now checked in other code matching modes'
+    source_date: '2025-02-17'
+    note: Merged (listed as merged in the pull request list).
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-C008
+  title: >-
+    Diagnosis-group predicates are ICD-prefix regexes with a mechanical ICD-9 crosswalk, checked at 90% recall and
+    80% precision
+  statement: >-
+    The 137 diagnosis groups added in November 2026 are regexes of the dataset's diagnosis prefix followed by ICD
+    roots. A regex was kept if it found at least 90% of the codes that the dataset's code metadata links to those
+    roots, with at least 80% precision. ICD-9 roots come from a crosswalk (an ICD-9 code joins a group if at least
+    half of its targets lie under the group's ICD-10 roots), which the authors call 'a mechanical crosswalk, not
+    a clinical review'. For MIMIC-IV a group was written only if the open demo contains one of its codes, so 41
+    groups that exist in the full data are missing. eICU has nine groups as explicit lists of text paths; AUMCdb,
+    HIRID and Zigong have none.
+  scope: meds-dev
+  dataset_version: MEDS-DEV ec07466
+  etl_version: MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1
+  tables:
+  - predicates.yaml (diagnosis groups)
+  tags:
+  - meds-dev:predicates
+  - coding:icd-version-mix
+  - coding:standard-vocab
+  severity: medium
+  affects_tasks:
+  - new_diagnosis
+  - disease_progression
+  - readmission/hospital
+  related:
+  - MEDS-DEV-S008
+  - MIMIC-III-S005
+  - INSPIRE-S005
+  - eICU-S007
+  evidence:
+  - *id016
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-S001
+  title: >-
+    Listing rule: a dataset is unlisted from a task when any split has fewer than 10 positive or 10 negative labels
+  statement: >-
+    Since 7 December 2026 a (task, dataset) pair is removed from the task's supported_datasets when any of the splits
+    train, tuning or held_out has fewer than 10 positive or fewer than 10 negative labels; a missing split counts
+    as empty. Cohorts were extracted with ACES 0.8.2 on the full datasets. 191 task files carry an 'Unlisted (fewer
+    than 10 positives or negatives in a split, ACES 0.8.2)' comment, and 12 tasks with no dataset left were deleted.
+    The pull request gives no label counts, only which pairs fall below the threshold, so a reader cannot tell how
+    close a listed pair is to the cut-off.
+  scope: meds-dev
+  dataset_version: MEDS-DEV ec07466
+  etl_version: MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1
+  tables:
+  - supported_datasets
+  tags:
+  - meds-dev:task-support
+  severity: medium
+  related:
+  - MEDS-DEV-S002
+  - MEDS-DEV-S003
+  - ALOTT-S002
+  - MC-MED-S002
+  - NWICU-S002
+  - INSPIRE-S002
+  - CDSL-S002
+  evidence:
+  - &id017
+    url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419
+    type: pr
+    title: 'MEDS-DEV PR #419: Unlist datasets from tasks with fewer than 10 positives or negatives in a split'
+    source_date: '2026-12-05'
+    note: >-
+      Merged 2026-12-07. 'a pair is unlisted when any split (train, tuning, held_out) of its cohort has fewer than
+      10 positive or fewer than 10 negative labels. A missing split counts as empty.' Cohorts extracted with ACES
+      0.8.2 on the full datasets; no label counts are published.
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/icu_transfer/next_24h/first_24h.yaml#L11-L21
+    type: code
+    title: MEDS-DEV task icu_transfer/next_24h/first_24h.yaml, supported_datasets
+    source_date: '2026-12-08'
+    note: 'Example comment: ''# Unlisted (fewer than 10 positives or negatives in a split, ACES 0.8.2): CDSL''.'
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-S002
+  title: >-
+    The listing rule was not applied uniformly: cut-offs of 10 or 11, per split or overall, and some datasets never
+    counted
+  statement: >-
+    The 10-per-split count covered ALOTT, CDSL, HIRID, INSPIRE, MC-MED, MIMIC-IV, NWICU, PICdb, Zigong and eICU.
+    Datasets added afterwards (MOVER, MIMIC-III-CareVue) were not counted by that pull request and applied a rule
+    themselves; AUMCdb, SICdb, EHRShot, INSPECT and the OMOP entries are not in its list. Dataset READMEs state
+    different rules: MIMIC-III-CareVue 10 positive and 10 negative in every split; Synthetic-SNUH 10 and 10 in the
+    whole extraction; INSPECT-OMOP and EHRShot-OMOP 11 and 11. Before this, the rule used when 215 tasks were added
+    was a non-empty cohort with at least one positive on up to 12 shards. 'Listed' therefore guarantees different
+    minimum cohort sizes on different datasets.
+  scope: meds-dev
+  dataset_version: MEDS-DEV ec07466
+  etl_version: MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1
+  tables:
+  - supported_datasets
+  - dataset READMEs
+  tags:
+  - meds-dev:task-support
+  - quality:documentation-drift
+  severity: medium
+  related:
+  - MEDS-DEV-S001
+  - MIMIC-III-S008
+  - AUMCdb-S002
+  evidence:
+  - *id017
+  - *id016
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MIMIC-III-CareVue/README.md#L43-L44
+    type: docs
+    title: MEDS-DEV datasets/MIMIC-III-CareVue/README.md, Supported Tasks
+    source_date: '2026-12-08'
+    note: >-
+      'A task is listed when every split of its cohort ... has at least 10 positive and 10 negative labels'.
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L26-L29
+    type: docs
+    title: MEDS-DEV datasets/Synthetic-SNUH/README.md, Supported Tasks
+    source_date: '2026-12-08'
+    note: >-
+      'its ACES 0.8.2 extraction has at least 10 positive and 10 negative samples ... The cut-off of 10 is, for
+      now, the one used for the datasets being added.'
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md#L93-L96
+    type: docs
+    title: MEDS-DEV datasets/INSPECT-OMOP/README.md, Supported Tasks
+    source_date: '2026-12-08'
+    note: '''its ACES 0.8.2 extraction has at least 11 positive and 11 negative samples''.'
+  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/415
+    type: pr
+    title: 'MEDS-DEV PR #415: Synthetic-SNUH: list tasks at a cut-off of 10 positives and negatives'
+    source_date: '2026-12-04'
+    note: Merged. Cut-off lowered from 11 and 11 to 10 and 10 for this dataset.
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-S003
+  title: >-
+    supported_datasets is hand-maintained metadata: it is validated only for dataset names and drifts from the READMEs
+  statement: >-
+    Which datasets a task supports is a list in the task file's metadata block, introduced in 2025 as a stopgap
+    ('For now, just indicate via a list'). ACES ignores the metadata block; MEDS-DEV checks only that each name
+    is a registered dataset, and uses the list to choose test combinations and to filter aggregated results. Nothing
+    ties the list to a cohort count, an ETL version or a dataset README, so dataset READMEs often name far fewer
+    or different tasks than the task files list (recorded in the per-dataset findings). The task files, not the
+    READMEs, are the authority.
+  scope: meds-dev
+  dataset_version: MEDS-DEV ec07466
+  etl_version: MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1
+  tables:
+  - supported_datasets
+  tags:
+  - meds-dev:task-support
+  - quality:documentation-drift
+  severity: medium
+  related:
+  - MEDS-DEV-S001
+  - MIMIC-IV-S002
+  - AUMCdb-S001
+  - HiRID-S004
+  - SICdb-S003
+  - ALOTT-S001
+  - CDSL-S001
+  - MC-MED-S001
+  - INSPECT-S001
+  evidence:
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/__init__.py#L54-L70
+    type: code
+    title: MEDS-DEV src/MEDS_DEV/tasks/__init__.py, TaskMetadata
+    source_date: '2026-12-08'
+    note: >-
+      supported_datasets is an optional list of strings; the only check is that each name is a registered dataset.
+  - *id018
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/README.md#L174-L180
+    type: docs
+    title: MEDS-DEV README, Extracting a task
+    source_date: '2026-12-08'
+    note: >-
+      'it is guaranteeably true that not all tasks will be appropriate for or supported on all datasets ... We're
+      still figuring out the best way to operationalize this formally'.
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/CLAUDE.md#L196-L199
+    type: docs
+    title: MEDS-DEV CLAUDE.md, Test Fixtures
+    source_date: '2026-12-08'
+    note: >-
+      'pytest_generate_tests dynamically parametrizes based on which tasks support which datasets (via the supported_datasets
+      field in task metadata).'
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-S004
+  title: Predicates are ??? placeholders filled per dataset; aliases and one-member or() are rejected by ACES
+  statement: >-
+    Task files leave dataset-specific predicates as ??? and each dataset's predicates.yaml supplies them. ACES parses
+    only the predicates a task references, and fails if a referenced predicate is still the string ??? or undefined,
+    so a dataset supports a task only if it defines every predicate the task uses. A derived predicate must start
+    with and( or or( and have at least two inputs: an alias such as {expr: creatinine_1} is rejected, which is why
+    task defaults are written like or(x, x). Datasets whose predicates are not registered must pass dataset_predicates_path;
+    the README notes there is otherwise no good way to use local predicate files.
+  scope: meds-dev
+  dataset_version: MEDS-DEV ec07466
+  etl_version: MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1
+  tables:
+  - predicates.yaml
+  - task predicates block
+  tags:
+  - meds-dev:predicates
+  severity: low
+  related:
+  - MEDS-DEV-L002
+  - MEDS-DEV-S006
+  evidence:
+  - url: >-
+      https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/config.py#L1444-L1455
+    type: code
+    title: ACES src/aces/config.py, TaskExtractorConfig.load
+    source_date: '2026-11-20'
+    note: >-
+      A predicate given as a plain string raises 'Predicate ... is not defined correctly in the configuration file'.
+  - url: >-
+      https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/config.py#L296-L314
+    type: code
+    title: ACES src/aces/config.py, DerivedPredicateConfig.__post_init__
+    source_date: '2026-11-20'
+    note: Raises unless the expression starts with 'and(' or 'or(' and has at least two input predicates.
+  - *id016
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/new_diagnosis/sliding_monthly/end_stage_renal_disease.yaml#L22-L27
+    type: code
+    title: MEDS-DEV task new_diagnosis/sliding_monthly/end_stage_renal_disease.yaml, predicates
+    source_date: '2026-12-08'
+    note: >-
+      'Defaults to the disease's own codes (or() needs two members)': expr: or(end_stage_renal_disease, end_stage_renal_disease).
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/README.md#L161-L168
+    type: docs
+    title: MEDS-DEV README, Extracting a task (warning)
+    source_date: '2026-12-08'
+    note: >-
+      'Right now, we don't have a good way to point to predicates files on disk that are used for datasets not yet
+      configured for MEDS-DEV.'
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-S005
+  title: >-
+    Hospital predicates are aliased to ICU events in ICU-only datasets, so 'hospital' tasks become ICU tasks
+  statement: >-
+    Datasets that record no hospital admission or discharge define hospital_admission and hospital_discharge as
+    their ICU admission and discharge codes (HIRID and AUMCdb do so in their predicates files) so that hospital-level
+    tasks can run. On such datasets in-hospital mortality is in-ICU mortality, hospital readmission is ICU readmission,
+    hospital length of stay is ICU length of stay, and ICU transfer is undefined. The task name and the leaderboard
+    do not show the substitution. Maintainers had earlier judged general hospital readmission unsuitable even for
+    MIMIC-IV because its cohort is selected through the ED or ICU.
+  scope: meds-dev
+  dataset_version: MEDS-DEV ec07466
+  etl_version: MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1
+  tables:
+  - predicates.yaml
+  tags:
+  - meds-dev:predicates
+  - structure:stay-definition
+  - missing:partial-cohort
+  severity: high
+  affects_tasks:
+  - mortality/in_hospital
+  - readmission/hospital
+  - length_of_stay/hospital
+  - icu_transfer
+  - abnormal_lab
+  related:
+  - MEDS-DEV-L005
+  - HiRID-S002
+  - AUMCdb-L005
+  - AUMCdb-S003
+  - SICdb-S002
+  - eICU-S008
+  evidence:
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/HIRID/predicates.yaml#L7-L17
+    type: code
+    title: MEDS-DEV datasets/HIRID/predicates.yaml
+    source_date: '2026-12-08'
+    note: >-
+      'HiRID records no hospital admission or discharge, so the hospital-level tasks are anchored on the ICU stay,
+      as for SICdb.' hospital_admission: code: ICU_ADMISSION.
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/AUMCdb/predicates.yaml#L2-L10
+    type: code
+    title: MEDS-DEV datasets/AUMCdb/predicates.yaml
+    source_date: '2026-12-08'
+    note: hospital_admission and hospital_discharge use the same regexes as icu_admission and icu_discharge.
+  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/28
+    type: issue
+    title: 'MEDS-DEV #28: Task mortality/in_icu/first_24h includes hospital_discharge'
+    source_date: '2024-10-25'
+    note: >-
+      Closed 2024-11-14. The task was incompatible with AUMCdb, which 'does not define hospital_discharge'.
+  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/153
+    type: issue
+    title: >-
+      MEDS-DEV #153: readmission/general_hospital/30d is actually not suitable for MIMIC-IV, as MIMIC is not general
+      hospital data
+    source_date: '2025-03-04'
+    note: Closed 2025-03-13; the task was removed.
+  - *id019
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-S006
+  title: >-
+    Predicate files are written for one pinned ETL release, but nothing checks which release built the data
+  statement: >-
+    Each dataset's predicates.yaml matches the codes of the ETL release pinned in its requirements.txt. meds-dev-task
+    and meds-dev-model accept any dataset directory, a finished build is not rebuilt, and result files do not record
+    the ETL version. ETL releases rename codes, move events in time and add codes, so a build from another release
+    can change cohorts, labels or inputs silently. At commit ec07466 the pins trail the latest releases on most
+    datasets, and the December 2026 leakage audit itself ran on newer builds than the pins for nine datasets (for
+    example MIMIC-IV 0.5.0 against pin 0.4.0). A version check is an open pull request.
+  scope: meds-dev
+  dataset_version: MEDS-DEV ec07466
+  etl_version: MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1
+  tables:
+  - requirements.txt
+  - predicates.yaml
+  tags:
+  - etl:version-drift
+  - meds-dev:predicates
+  severity: high
+  mitigation: >-
+    Read metadata/dataset.json of the build (dataset_version is '<source release>:<ETL version>') and compare it
+    with the pin before extracting tasks.
+  related:
+  - MEDS-DEV-C005
+  - MIMIC-IV-S001
+  - eICU-S001
+  - CDSL-E001
+  - SICdb-S001
+  - INSPIRE-E001
+  - AUMCdb-S007
+  - MC-MED-E001
+  evidence:
+  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/484
+    type: pr
+    title: 'MEDS-DEV PR #484: Fail when a dataset was built by another ETL version than the pinned one'
+    source_date: '2026-12-08'
+    note: >-
+      Open. 'Nothing checks that the dataset a task is extracted from, or a model is run on, was built by that version';
+      table of nine datasets whose audit build was newer than the pin; result.json does not record the ETL version.
+  - *id020
+  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/206
+    type: issue
+    title: 'MEDS-DEV #206: MEDS-DEV Results should track dataset metadata (e.g., versions)'
+    source_date: '2025-03-26'
+    note: Open.
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MIMIC-IV/requirements.txt
+    type: code
+    title: MEDS-DEV datasets/MIMIC-IV/requirements.txt
+    source_date: '2026-12-08'
+    note: MIMIC-IV-MEDS==0.4.0
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-S007
+  title: 'Results on a removed or changed task are not comparable: task names carry no version'
+  statement: >-
+    A MEDS-DEV task is identified only by its path. Definitions changed in place during the November 2026 audit
+    (152 files in one merge: new exclusions, sex restrictions, history predicates), the pinned ACES version changed
+    three times in a month, and tasks were renamed or removed. Three accepted results still reference readmission/general_hospital/30d,
+    removed in March 2025, and the aggregator now drops results whose task, model or dataset pairing is no longer
+    registered. A cohort-statistics mechanism keyed by a digest of the task file is proposed but not merged. Two
+    results with the same task name may come from different cohorts.
+  scope: meds-dev
+  dataset_version: MEDS-DEV ec07466
+  etl_version: MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1
+  tables:
+  - task files
+  - results
+  tags:
+  - etl:version-drift
+  - meds-dev:task-support
+  severity: medium
+  related:
+  - MEDS-DEV-S006
+  - MEDS-DEV-S013
+  evidence:
+  - *id012
+  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/412
+    type: issue
+    title: 'MEDS-DEV #412: Accepted results still use the removed task readmission/general_hospital/30d'
+    source_date: '2026-12-04'
+    note: Open.
+  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/474
+    type: pr
+    title: 'MEDS-DEV PR #474: Cohort stats: hosted files, freshness check, and cohort checks for results'
+    source_date: '2026-12-08'
+    note: >-
+      Open draft. 'In the last 12 months on dev, 30 commits modified task files, 877 file modifications in all'.
+  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/35
+    type: issue
+    title: >-
+      MEDS-DEV #35: We should track hashes or signatures of given datasets, task label dataframes, and model artifacts
+      with experimental results
+    source_date: '2025-01-15'
+    note: Open.
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-S008
+  title: Demo-data testing covers 3 of 19 datasets and cannot validate rare tasks or thresholds
+  statement: >-
+    Only MIMIC-IV, eICU and MIMIC-III-CareVue define a build_demo command; the other 16 dataset entries are never
+    built in continuous integration, so their predicates are checked only by whoever has the data. The MIMIC-IV
+    demo has 100 patients: 56 of the 165 tasks added for MIMIC-IV in November 2026 gave an empty or single-class
+    cohort on it, and model tests are skipped or fail on them. The predicate-coverage test checks code matchers
+    only (not value thresholds or other columns), warns for each unmatched matcher and fails only above 10%. To
+    keep that test within its limit, MIMIC-IV diagnosis groups were written only if the demo contains one of their
+    codes.
+  scope: meds-dev
+  dataset_version: MEDS-DEV ec07466
+  etl_version: MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1
+  tables:
+  - dataset.yaml
+  - tests
+  tags:
+  - meds-dev:task-support
+  - meds-dev:predicates
+  - identity:access
+  severity: medium
+  related:
+  - MEDS-DEV-C005
+  - MEDS-DEV-C008
+  - NWICU-I002
+  - HiRID-S001
+  evidence:
+  - *id016
+  - *id015
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MIMIC-IV/dataset.yaml
+    type: code
+    title: MEDS-DEV datasets/*/dataset.yaml (build_demo present in MIMIC-IV, eICU, MIMIC-III-CareVue only)
+    source_date: '2026-12-08'
+    note: A search for build_demo over the 19 dataset.yaml files finds it in these three.
+  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/400
+    type: issue
+    title: 'MEDS-DEV #400: meds_tab/lr: training fails on demo tasks with only one label class'
+    source_date: '2026-12-02'
+    note: Open. Nine rare-diagnosis tasks have no positive labels in the demo's train split.
+  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/312
+    type: pr
+    title: 'MEDS-DEV PR #312: Make build_demo optional, skip demo-less datasets in tests'
+    source_date: '2026-05-13'
+    note: Merged (listed as merged in the pull request list).
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-S009
+  title: >-
+    Labels are 'at least one matching event in the window': one abnormal reading is a positive, and LOS tasks are
+    inverted
+  statement: >-
+    ACES returns the count of the label predicate in the label window and the MEDS output casts it to boolean, so
+    the label is 'count greater than zero'. MEDS-DEV supports binary tasks only. A single reading below a threshold
+    makes a positive and a minimum duration cannot be required (61.7% of first surgeries are 'hypotensive' on one
+    dataset, per its findings). Length-of-stay tasks ask whether a discharge occurs in a window, so the positive
+    class is the shorter stay, and a patient who dies in the window is a negative unless the dataset records a discharge
+    at death.
+  scope: meds-dev
+  dataset_version: MEDS-DEV ec07466
+  etl_version: MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1
+  tables:
+  - LabelSchema.boolean_value
+  tags:
+  - coding:value-conventions
+  - meds-dev:task-support
+  severity: medium
+  affects_tasks:
+  - abnormal_lab
+  - length_of_stay
+  related:
+  - MOVER-S004
+  evidence:
+  - url: >-
+      https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/query.py#L293-L302
+    type: code
+    title: ACES src/aces/query.py, label extraction
+    source_date: '2026-11-20'
+    note: The label is the label predicate's field of the label window's summary (a count).
+  - url: >-
+      https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/run.py#L26-L32
+    type: code
+    title: ACES src/aces/run.py, MEDS_LABEL_OPTIONAL_TYPES
+    source_date: '2026-11-20'
+    note: boolean_value is cast to pl.Boolean; the docstring example maps [1, 0, 100] to [true, false, true].
+  - *id021
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/length_of_stay/README.md
+    type: docs
+    title: MEDS-DEV tasks/length_of_stay/README.md
+    source_date: '2026-12-08'
+    note: >-
+      'ACES labels the occurrence of an event, so each task asks whether the stay ends within a window; the positive
+      class is the shorter stay.'
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/length_of_stay/hospital/discharge_within_7d_after_48h.yaml#L3-L4
+    type: code
+    title: MEDS-DEV task length_of_stay/hospital/discharge_within_7d_after_48h.yaml, description
+    source_date: '2026-12-08'
+    note: >-
+      'A patient who dies in the window is a negative unless the dataset records a discharge event at death.'
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-S010
+  title: The tasks README names the label column boolean_label; ACES writes boolean_value
+  statement: >-
+    src/MEDS_DEV/tasks/README.md says the label appears 'in the boolean_label column'. The MEDS label schema, ACES
+    and meds-eval all use boolean_value. Code written from the README looks for a column that does not exist.
+  scope: meds-dev
+  dataset_version: MEDS-DEV ec07466
+  etl_version: MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1
+  tables:
+  - LabelSchema
+  tags:
+  - quality:documentation-drift
+  severity: low
+  evidence:
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/README.md#L12-L15
+    type: docs
+    title: MEDS-DEV tasks/README.md
+    source_date: '2026-12-08'
+    note: >-
+      'the output files will be in the meds label schema, with the label for the task appearing in the boolean_label
+      column.'
+  contradicted_by:
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/meds/blob/9300f35f0ee06cb60edd67d2c21f9e2dfa46d90b/src/meds/schema.py#L96-L101
+    type: code
+    title: meds src/meds/schema.py, LabelSchema
+    source_date: '2026-11-13'
+    note: 'Columns: subject_id, prediction_time, boolean_value, integer_value, float_value, categorical_value.'
+  - url: >-
+      https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/run.py#L147-L153
+    type: code
+    title: ACES src/aces/run.py, main
+    source_date: '2026-11-20'
+    note: The 'label' column is renamed to LabelSchema.boolean_value_name.
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-S011
+  title: >-
+    Every valid trigger is a sample: subjects contribute unequal numbers of rows and ACES cannot pick one per subject
+  statement: >-
+    ACES emits one row for every trigger event that satisfies the windows. A subject with many admissions, lab results
+    or hourly grid points contributes many correlated samples (every glucose result is a prediction time in the
+    next-result tasks; every ICU hour in the decompensation task). Selecting the first, last or a random eligible
+    prediction time per subject cannot be written in a task file; a proposal is open, and a 'first trigger' prior
+    window means 'first trigger if eligible', not 'first eligible trigger'. Published MEDS-DEV results therefore
+    report AUROC over samples and over subjects, and the two can differ.
+  scope: meds-dev
+  dataset_version: ACES 0.8.2
+  etl_version: ACES 0.8.2 (commit 0634ed5)
+  tables:
+  - EventConfig (trigger)
+  tags:
+  - meds-dev:task-support
+  - structure:stay-definition
+  severity: medium
+  affects_tasks:
+  - abnormal_lab
+  - mortality/decompensation/icu_hourly_24h
+  - new_diagnosis/sliding_monthly
+  related:
+  - MEDS-DEV-T009
+  evidence:
+  - url: https://github.com/justin13601/ACES/issues/216
+    type: issue
+    title: 'ACES #216: Select one prediction time per subject (first / last / random eligible)'
+    source_date: '2026-10-25'
+    note: Open. 'ACES emits every trigger that passes the window constraints'.
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/abnormal_lab/README.md
+    type: docs
+    title: MEDS-DEV tasks/abnormal_lab/README.md
+    source_date: '2026-12-08'
+    note: >-
+      'Every result of a lab with a numeric value, anywhere in the record, is a prediction time, and the prediction
+      is made one minute before the result is recorded.'
+  - *id007
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-S012
+  title: Benchmark tasks with dataset-supplied labels or 'unknown' outcomes can only be approximated in ACES
+  statement: >-
+    Every MEDS-DEV task must be an ACES file whose labels derive from events in the MEDS data. Tasks whose labels
+    come from images or report text (EHRSHOT CheXpert, INSPECT pulmonary embolism) cannot be registered, and tasks
+    whose prediction time comes from a cohort file, or whose source drops patients with follow-up shorter than the
+    horizon, are only approximated: ACES window constraints combine with AND only, so 'unknown outcome' cannot be
+    expressed and such cases become negatives. A MEDS-DEV result on a task named after a benchmark is not a result
+    on that benchmark's official labels. A proposal to support dataset-supplied labels is open.
+  scope: meds-dev
+  dataset_version: MEDS-DEV ec07466
+  etl_version: MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1
+  tables:
+  - task files
+  tags:
+  - meds-dev:task-support
+  - missing:death-followup
+  severity: medium
+  affects_tasks:
+  - mortality/fixed_horizon
+  - readmission/after_ctpa
+  - new_diagnosis/after_ctpa
+  related:
+  - MEDS-DEV-M001
+  - INSPECT-L004
+  - INSPECT-S002
+  - EHRSHOT-S005
+  evidence:
+  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/393
+    type: issue
+    title: >-
+      MEDS-DEV #393: Support tasks whose labels are supplied by the dataset (e.g. EHRSHOT CheXpert, INSPECT PE)
+    source_date: '2026-11-28'
+    note: >-
+      Open. 'The paper's censoring (unknown outcome when follow-up is shorter than the horizon) can't be expressed,
+      because ACES window constraints only combine with AND'.
+  - url: https://github.com/justin13601/ACES/issues/167
+    type: issue
+    title: 'ACES #167: ACES should support "or" constraints over windows, not just "and" constraints'
+    source_date: '2025-02-21'
+    note: Open.
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-S013
+  title: >-
+    The same task file can give different cohorts under different ACES versions, and a file cannot state its version
+  statement: >-
+    ACES releases in 2026 changed results for unchanged configs: 0.7.3 mutated window offsets so that repeated queries
+    on one config object disagreed (fixed in 0.7.4); 0.8.0 changed index_timestamp on backward windows and dropped
+    MEDS_BIRTH rows (restored in 0.8.2); 0.8.1 dropped never-closing windows and fixed 1-microsecond boundary ties.
+    ACES discards the description and metadata keys and rejects other top-level keys, so a task file cannot declare
+    the version it was validated on (a proposal is open). MEDS-DEV moved its pin from 0.7.3 to 0.8.2 between 26
+    October and 20 November 2026; labels must be re-extracted, not reused, across that change.
+  scope: meds-dev
+  dataset_version: ACES 0.8.2
+  etl_version: ACES 0.8.2 (commit 0634ed5)
+  tables:
+  - TaskExtractorConfig
+  tags:
+  - etl:version-drift
+  - etl:known-bug
+  severity: medium
+  etl_fixed_in: 0.8.2
+  related:
+  - MEDS-DEV-T006
+  - MEDS-DEV-T008
+  - MEDS-DEV-M005
+  - MEDS-DEV-S007
+  evidence:
+  - url: https://github.com/justin13601/ACES/issues/238
+    type: issue
+    title: 'ACES #238: Let task configs declare the ACES versions they are written for (aces_version)'
+    source_date: '2026-11-19'
+    note: >-
+      Open. 'A config validated on one version can therefore silently give a different cohort on another, and nothing
+      tells the user.'
+  - url: https://github.com/justin13601/ACES/issues/211
+    type: issue
+    title: 'ACES #211: query mutates the window tree''s bound offsets, so repeated queries on one config disagree'
+    source_date: '2026-09-16'
+    note: Closed 2026-11-23; a comment reports the drift on 0.7.3 and none on 0.7.4 and 0.8.2.
+  - *id003
+  - *id022
+  - *id023
+  - url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/337
+    type: pr
+    title: 'MEDS-DEV PR #337: Upgrade to meds 0.4.1 and es-aces 0.7.3'
+    source_date: '2026-10-26'
+    note: Merged (listed as merged in the pull request list).
+  - *id024
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-S014
+  title: >-
+    The 2026-11 audit restricted sex-specific outcomes and redefined 'new' diagnoses; earlier results differ
+  statement: >-
+    Before 2 December 2026, eight tasks on sex-specific outcomes (prostate, breast, endometrial and ovarian disease,
+    among others) ran on both sexes, and models mostly learned sex: AUROC fell by a median of 0.127 once the cohort
+    was restricted through patient_demographics. 86 'new diagnosis' tasks now exclude prior disease through a <disease>_history
+    predicate that defaults to the disease's own codes; a dataset that records history elsewhere must map it (MC-MED
+    maps past-medical-history codes). A dataset without a sex code as a static row, or with history in free text,
+    cannot apply these fixes.
+  scope: meds-dev
+  dataset_version: MEDS-DEV ec07466
+  etl_version: MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1
+  tables:
+  - new_diagnosis and disease_progression task files
+  tags:
+  - meds-dev:predicates
+  - leakage:cohort-selection
+  severity: medium
+  affects_tasks:
+  - new_diagnosis
+  - disease_progression
+  related:
+  - MEDS-DEV-T005
+  - MC-MED-L009
+  evidence:
+  - *id012
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/new_diagnosis/sliding_monthly/end_stage_renal_disease.yaml#L24-L27
+    type: code
+    title: MEDS-DEV task new_diagnosis/sliding_monthly/end_stage_renal_disease.yaml
+    source_date: '2026-12-08'
+    note: >-
+      'Audit 2026-11: new means no earlier record of the disease ... a dataset that records history elsewhere maps
+      it there (MC-MED: past-medical-history codes).'
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-E001
+  title: MEDS-Extract removes byte-identical event rows, so repeated identical measurements become one event
+  statement: >-
+    MEDS-Extract de-duplicates by default (unique_by: '*' in merge_to_MEDS_cohort): two source rows that give the
+    same subject, time, code and values in every extracted column collapse into one event. A table that records
+    the same value twice at one timestamp yields one event, which lowers the counts ACES sees. What counts as identical
+    depends on the extracted columns: release 0.7 added a source_block provenance column, after which otherwise
+    identical events from two source tables were no longer merged (reported on a MIMIC-IV plus MIMIC-IV-ED pipeline).
+    Event counts can thus differ between ETL versions built on different MEDS-Extract releases.
+  scope: etl
+  dataset_version: MEDS-Extract 0.9.2
+  etl_version: MEDS-Extract 0.9.2 (commit 1ba1191)
+  tables:
+  - merge_to_MEDS_cohort
+  tags:
+  - etl:design-choice
+  - etl:version-drift
+  severity: low
+  related:
+  - MEDS-DEV-T002
+  evidence:
+  - url: >-
+      https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/README.md#L265-L272
+    type: docs
+    title: MEDS_extract README, note 'Extraction de-duplicates'
+    source_date: '2026-11-20'
+    note: >-
+      'a table that records the same value twice at the same timestamp with no distinguishing column extracted yields
+      one event, not two.'
+  - *id025
+  - url: https://github.com/mmcdermott/MEDS_extract/issues/299
+    type: issue
+    title: 'MEDS_extract #299: source_block changes default deduplication behavior in merge_to_MEDS_cohort'
+    source_date: '2026-08-08'
+    note: >-
+      Open. After migrating from 0.4.1 to 0.7.0, identical events from different source blocks were both retained.
+  - url: https://github.com/mmcdermott/MEDS_extract/issues/324
+    type: issue
+    title: 'MEDS_extract #324: _self metadata silently duplicates events when merge runs a non-default unique_by'
+    source_date: '2026-11-16'
+    note: Open.
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-E002
+  title: MEDS-Extract drops rows whose code has a null component or whose time cannot be parsed leniently
+  statement: >-
+    In MEDS-Extract 0.7 and later a code built from several columns is null when any component is null, and the
+    row is dropped unless the configuration coalesces the component (for example a missing unit to 'UNK'). Timestamp
+    formats are strict by default (extraction aborts on a mismatch); with the lenient form an unparsable time becomes
+    null and the row is dropped, since a non-static event may not have a null time. Both drops are logged as warnings,
+    not written to the data. Whether lab results without a unit exist in a MEDS build is therefore a per-ETL configuration
+    choice.
+  scope: etl
+  dataset_version: MEDS-Extract 0.9.2
+  etl_version: MEDS-Extract 0.9.2 (commit 1ba1191)
+  tables:
+  - convert_to_MEDS_events
+  tags:
+  - missing:etl-dropped
+  - missing:units
+  - etl:design-choice
+  severity: medium
+  etl_introduced_in: 0.7.0
+  related:
+  - MEDS-DEV-C005
+  - MEDS-DEV-E005
+  evidence:
+  - url: >-
+      https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/README.md#L802-L809
+    type: docs
+    title: MEDS_extract README, Null components in composite codes
+    source_date: '2026-11-20'
+    note: >-
+      'if any interpolated component is null, the whole code becomes null and that row is dropped' unless coalesced;
+      each event logs a WARNING with the counts.
+  - url: >-
+      https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/README.md#L889-L895
+    type: docs
+    title: MEDS_extract README, Strict vs. lenient timestamp parsing
+    source_date: '2026-11-20'
+    note: >-
+      Strict by default; with the '?' prefix 'an unparsable value becomes a null timestamp' and 'that row is dropped'.
+  - url: >-
+      https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/README.md#L30-L38
+    type: docs
+    title: MEDS_extract README, migration warning
+    source_date: '2026-11-20'
+    note: '0.7.0: ''null components in composite codes now drop rows unless you coalesce them''.'
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-E003
+  title: MEDS-Extract's default split is a random 80/10/10 draw of subject IDs with seed 1
+  statement: >-
+    Unless an ETL passes external splits, MEDS-Extract shuffles the subject IDs with seed 1 and assigns 80% to train,
+    10% to tuning and 10% to held_out. The split ignores time, site and any official split of the source benchmark,
+    and it is a function of the whole subject list, so adding or removing subjects in a new source or ETL version
+    reassigns everyone. Held-out sets from two builds are not the same patients. Overlapping external splits are
+    accepted without error and duplicate a subject's events across shards (open bug).
+  scope: etl
+  dataset_version: MEDS-Extract 0.9.2
+  etl_version: MEDS-Extract 0.9.2 (commit 1ba1191)
+  tables:
+  - split_and_shard_subjects
+  - subject_splits.parquet
+  tags:
+  - leakage:split
+  - etl:design-choice
+  severity: medium
+  related:
+  - MEDS-DEV-L007
+  - EHRSHOT-S003
+  evidence:
+  - url: >-
+      https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/src/MEDS_extract/split_and_shard_subjects/split_and_shard_subjects.py#L19-L24
+    type: code
+    title: MEDS_extract split_and_shard_subjects.py, shard_subjects signature
+    source_date: '2026-11-20'
+    note: 'seed: int = 1.'
+  - url: >-
+      https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/src/MEDS_extract/split_and_shard_subjects/split_and_shard_subjects.py#L121-L122
+    type: code
+    title: MEDS_extract split_and_shard_subjects.py, default split fractions
+    source_date: '2026-11-20'
+    note: 'split_fracs_dict = {''train'': 0.8, ''tuning'': 0.1, ''held_out'': 0.1} when none is given.'
+  - url: https://github.com/mmcdermott/MEDS_extract/issues/223
+    type: issue
+    title: >-
+      MEDS_extract #223: Overlapping external splits violate MEDS's one-shard-per-subject invariant and write duplicate
+      rows to subject_splits.parquet
+    source_date: '2026-08-05'
+    note: Open.
+  - url: https://github.com/mmcdermott/MEDS_transforms/issues/404
+    type: issue
+    title: 'MEDS_transforms #404: Make reshard_to_split''s shard assignment a pure function of the subject'
+    source_date: '2026-09-01'
+    note: >-
+      Open. The assignment uses rng.permutation over the cohort, so it 'is a function of the whole cohort rather
+      than of the subject'.
+  verification: inferred
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-E004
+  title: meds_etl's OMOP converter places date-only times at 23:59:59 and writes no subject splits
+  statement: >-
+    In meds_etl's OMOP converter every event time is parsed with an end-of-day rule: a value that has only a date
+    becomes 23:59:59 of that day. Date-only conditions, procedures, deaths and visit ends therefore sit at the last
+    second of the day, after the timed events of that day, and tie with each other; rows are then sorted by subject,
+    time and code. A discharge recorded with a time earlier that day precedes a date-only death of the same day.
+    The converter's source contains no code that writes subject_splits.parquet, so splits must come from elsewhere.
+  scope: etl
+  dataset_version: meds_etl 0.3.11 (commit 319ed76)
+  etl_version: meds_etl commit 319ed76 (latest release 0.3.11)
+  tables:
+  - omop.py
+  tags:
+  - time:date-only
+  - time:placeholder-timestamps
+  - time:ties-ordering
+  - etl:design-choice
+  severity: medium
+  affects_tasks:
+  - mortality/in_hospital
+  - mortality/post_discharge
+  - readmission
+  related:
+  - MEDS-DEV-L003
+  - MEDS-DEV-T002
+  - OMOP-S002
+  evidence:
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py#L119-L138
+    type: code
+    title: meds_etl src/meds_etl/omop.py, cast_to_datetime
+    source_date: '2026-11-28'
+    note: >-
+      'if only the date is available, then use that date with a timestamp of 23:59:59' (offset_by('1d').offset_by('-1s')).
+  - url: >-
+      https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py#L188-L196
+    type: code
+    title: meds_etl src/meds_etl/omop.py, event time options
+    source_date: '2026-11-28'
+    note: All candidate time columns are cast with move_to_end_of_day=True.
+  - *id026
+  verification: inferred
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-E005
+  title: >-
+    MEDS has no field for units: they sit in the code string, a row column or code metadata, depending on the ETL
+  statement: >-
+    MEDS 0.4.1 defines no unit field. ETLs record the unit of numeric_value in the code string (for example LAB//50912//mg/dL),
+    in a row-level column under varying names, or in an extra column of codes.parquet. A November 2026 proposal
+    reports that across 14 MEDS datasets the share of numeric events whose unit can be found anywhere ranges from
+    1% to 99%. ACES can filter on a unit only when it is in the code or named through other_cols, so whether a threshold
+    predicate is unit-safe depends on the ETL's choice.
+  scope: etl
+  dataset_version: MEDS 0.4.1
+  etl_version: meds 0.4.1 (commit 9300f35)
+  tables:
+  - DataSchema
+  - CodeMetadataSchema
+  tags:
+  - missing:units
+  - coding:value-conventions
+  severity: medium
+  affects_tasks:
+  - abnormal_lab
+  related:
+  - MEDS-DEV-C004
+  - MEDS-DEV-E002
+  - EHRSHOT-C003
+  evidence:
+  - url: https://github.com/Medical-Event-Data-Standard/meds/issues/112
+    type: issue
+    title: 'meds #112: [Proposal] Recommended unit column in code metadata (codes.parquet): one String per code'
+    source_date: '2026-11-17'
+    note: >-
+      Open. 'MEDS has no field for the unit of a code's numeric_value'; 'the share of numeric events whose unit
+      can be found anywhere ranges from 1% to 99%'.
+  - url: >-
+      https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/docs/source/configuration.md#L81-L84
+    type: docs
+    title: ACES documentation, other_cols
+    source_date: '2026-11-20'
+    note: other_cols places constraints on other columns and, for MEDS data, accepts regex or any.
+  verification: verified
+  date_checked: '2026-12-09'
+- id: MEDS-DEV-E006
+  title: The end of a subject's record is just its last event; MEDS has no end-of-observation marker
+  statement: >-
+    MEDS defines no start-of-record or end-of-record code; a 2025 proposal to add one was closed with the decision
+    to leave it to downstream developers. ACES's _RECORD_END is the subject's last timestamp. A task cannot tell
+    'no more data because the patient was no longer observed' from 'observed, nothing happened', nor a data cut-off
+    from a death or discharge, unless the ETL emits its own marker.
+  scope: meds-dev
+  dataset_version: MEDS 0.4.1
+  etl_version: meds 0.4.1 (commit 9300f35); ACES 0.8.2 (commit 0634ed5)
+  tables:
+  - DataSchema
+  tags:
+  - missing:death-followup
+  - missing:informative
+  severity: medium
+  related:
+  - MEDS-DEV-M001
+  - MEDS-DEV-M002
+  evidence:
+  - url: https://github.com/Medical-Event-Data-Standard/meds/issues/56
+    type: issue
+    title: >-
+      meds #56: [Proposal] We should add to the MEDS standard some mechanism (e.g., a default code) for the start
+      of record and end of record
+    source_date: '2025-01-28'
+    note: Closed 2025-03-16. Maintainer favoured 'relying on downstream model developers to do this'.
+  - url: >-
+      https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/predicates.py#L1035-L1042
+    type: code
+    title: ACES src/aces/predicates.py, _RECORD_END
+    source_date: '2026-11-20'
+    note: _RECORD_END is 1 where timestamp equals the subject's maximum timestamp.
+  verification: verified
+  date_checked: '2026-12-09'

@@ -1,0 +1,1573 @@
+# Findings of one dataset. Schema: schema/finding.schema.json. Evidence records: data/evidence/. See AGENTS.md.
+dataset: MIMIC-IV
+findings:
+- id: MIMIC-IV-I001
+  title: >-
+    Latest release is v3.1 (11 Oct 2024); it only repairs v3.0 (lab itemids, two orphan subject_ids)
+  statement: >-
+    MIMIC-IV v3.1 was published on PhysioNet on 11 October 2024 (version DOI 10.13026/kpb9-mt58). It is a bug-fix
+    release over v3.0: lab itemids in d_labitems and labevents that had changed unintentionally between v2.2 and
+    v3.0 were restored, and two subject_ids present in data tables but absent from patients were removed. Only d_labitems,
+    diagnoses_icd, drgcodes, labevents, microbiologyevents, omr, transfers and icustays changed.
+  scope: dataset
+  dataset_version: '3.1'
+  tables: [d_labitems, labevents, patients]
+  tags: ['identity:version-change']
+  severity: info
+  supported_by: [EV-0001]
+  related:
+  - {id: MIMIC-IV-I002, relation: related_to}
+  - {id: MIMIC-IV-I008, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-I002
+  title: >-
+    v3.0 (July 2024) added 2020-2022 stays and grew the cohort from 299,712 to 364,627 patients
+  statement: >-
+    MIMIC-IV v3.0 (23 July 2024) added stays between 2020 and 2022: patients went from 299,712 to 364,627, admissions
+    from 431,231 to 546,028 and ICU stays from 73,181 to 94,458. It also extended out-of-hospital mortality to one
+    year after hospital or ED discharge and recoded admissions.language and admissions.insurance. Cohorts and results
+    from v2.2 and v3.x are therefore not comparable, and v3.x includes the COVID-19 period.
+  scope: dataset
+  dataset_version: '3.1'
+  tables: [patients, admissions, icustays]
+  tags: ['identity:version-change', 'quality:source-system-change']
+  severity: medium
+  supported_by: [EV-0001, EV-0002]
+  related:
+  - {id: MIMIC-IV-I001, relation: related_to}
+  - {id: MIMIC-IV-T002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-I003
+  title: The official documentation site still describes v2.2; its changelog stops there
+  statement: >-
+    The mimic.mit.edu documentation source states 'The latest version of MIMIC-IV is v2.2', its changelog has no
+    v3.0 or v3.1 entry, and several pages are older still (the 'What's new' page says MIMIC-IV covers 2008-2019
+    and that date of death is no longer available outside the hospital; table row counts are those of v2.2). For
+    v3.x facts the PhysioNet release notes are the authority, and documentation statements must be checked against
+    them.
+  scope: dataset
+  dataset_version: '3.1'
+  tags: ['identity:version-change']
+  severity: low
+  supported_by: [EV-0003, EV-0004, EV-0002]
+  contradicted_by: [EV-0001]
+  related:
+  - {id: MIMIC-IV-M009, relation: related_to}
+  - {id: MIMIC-IV-M014, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-I004
+  title: A held-out set of patients was removed in v2.1 and is kept internally as a test set
+  statement: >-
+    MIMIC-IV v2.1 (November 2022) removed 15,748 subject_ids (23,093 admissions, 3,762 ICU stays) that the maintainers
+    retain internally as a test set, and v2.2 changed which subject_ids are held out. Builds from v2.0 or earlier
+    contain patients that later releases exclude.
+  scope: dataset
+  dataset_version: '3.1'
+  tables: [patients]
+  tags: ['identity:version-change', 'leakage:split']
+  severity: low
+  supported_by: [EV-0001]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-I005
+  title: >-
+    v2.0 restructured the database: core module removed, neonates removed, state death records and omr added
+  statement: >-
+    MIMIC-IV v2.0 (June 2022) moved admissions, patients and transfers from the removed core module into hosp, removed
+    neonates (to be released separately), populated patients.dod with out-of-hospital deaths from state records,
+    added the omr and ingredientevents tables, removed the loinc_code column from d_labitems and changed how patients
+    with several medical record numbers are merged (about 1% of stays affected). Code and papers written for v1.0
+    (paths, cohort, mortality definition) do not carry over unchanged.
+  scope: dataset
+  dataset_version: '3.1'
+  tables: [patients, admissions, transfers, omr, d_labitems]
+  tags: ['identity:version-change']
+  severity: low
+  supported_by: [EV-0001]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-I006
+  title: The describing paper covers v2.2 (2008-2019), not the current release
+  statement: >-
+    The Scientific Data paper describes MIMIC-IV v2.2: admissions between 2008 and 2019, 431,231 hospital admissions
+    of 180,733 patients and 73,181 ICU stays of 50,920 patients. Counts, the year range and statements such as 'codes
+    valid at any point during 2008-2019' do not describe v3.1 (2008-2022; 546,028 admissions of 223,452 patients;
+    94,458 ICU stays of 65,366 patients; 364,627 patients including 141,175 seen only in the ED).
+  scope: dataset
+  dataset_version: '3.1'
+  tags: ['identity:version-change']
+  severity: info
+  supported_by: [EV-0005, EV-0001]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-I007
+  title: >-
+    The open demo is 100 patients of v2.2; the pre-built MEDS demo on PhysioNet was made with ETL 0.0.6
+  statement: >-
+    The MIMIC-IV Clinical Database Demo v2.2 (open access, ODbL 1.0) contains the first 100 subject_ids with anchor_year_group
+    2011-2013 or 2014-2016, so it has no 2008-2010 or 2017-2022 patients. The PhysioNet project 'MIMIC-IV demo data
+    in the MEDS' v0.0.1 (September 2025) is a build of that demo with MIMIC-IV-MEDS 0.0.6 and MEDS 0.3.3: it predates
+    the split of lab events into collection and result, the ICU_CHART prefix, the ICD edition codes and the discharge
+    timing of procedures and HCPCS codes, so its codes and event times differ from what ETL 0.5.1 builds from the
+    same demo.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tags: ['identity:version-change', 'etl:version-drift', 'missing:partial-cohort']
+  severity: medium
+  mitigation: >-
+    Rebuild the demo with the ETL version you benchmark with (meds-extract-run spec=MIMIC-IV dataset_key=demo) instead
+    of using the pre-built PhysioNet copy.
+  supported_by: [EV-0006, EV-0007, EV-0008]
+  related:
+  - {id: MIMIC-IV-E001, relation: related_to}
+  - {id: MIMIC-IV-E002, relation: related_to}
+  - {id: MIMIC-IV-L015, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-I008
+  title: >-
+    v3.0 shipped with unintentionally changed lab itemids; anything built on v3.0 has a different lab vocabulary
+  statement: >-
+    Between v2.2 and v3.0 the itemid values of a subset of laboratory measurements in d_labitems and labevents changed
+    by mistake; v3.1 restored them to the v2.2 values. Lab code lists, predicates and models built on v3.0 do not
+    match v2.2 or v3.1 for those items.
+  scope: dataset
+  dataset_version: '3.1'
+  tables: [d_labitems, labevents]
+  tags: ['identity:version-change', 'coding:local-ids']
+  severity: medium
+  mitigation: Use v3.1, never v3.0.
+  supported_by: [EV-0001]
+  related:
+  - {id: MIMIC-IV-I001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-T001
+  title: >-
+    Dates are shifted per patient into 2100-2200; intervals are kept, calendar time and cross-patient alignment
+    are lost
+  statement: >-
+    Every subject_id has one random date shift (an offset in days) into the future, so intervals within a patient
+    are exact but two patients in the same shifted year were not necessarily in hospital in the same real year.
+    Unlike MIMIC-III, the shift does not preserve season or day of the week; only an approximate real period is
+    released through anchor_year_group. In the ETL 0.5.0 build of v3.1 event years run from the 2110s to 2214 for
+    clinical data. Temporal (calendar) splits, seasonality features and cross-patient concurrency (bed occupancy)
+    cannot be derived from timestamps.
+  scope: dataset
+  dataset_version: '3.1'
+  tags: ['time:date-shifted']
+  severity: medium
+  supported_by: [EV-0001, EV-0009, EV-0010, EV-0011]
+  related:
+  - {id: MIMIC-IV-T002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-T002
+  title: >-
+    anchor_year_group is a 3-year window tied to the patient's first encounter, not to each stay
+  statement: >-
+    patients.anchor_year is one shifted year per patient and anchor_year_group (2008-2010, 2011-2013, 2014-2016,
+    2017-2019, 2020-2022) is the real 3-year window that year falls in. According to the maintainers it reflects
+    the earliest encounter with the hospital, which can be an encounter not in MIMIC-IV. The real period of a stay
+    must be computed as anchor_year_group plus (year of the stay minus anchor_year), and is only known to within
+    3 years; filtering patients by anchor_year_group does not select stays of that period.
+  scope: dataset
+  dataset_version: '3.1'
+  tables: [patients]
+  tags: ['time:date-shifted', 'leakage:future-info-static']
+  severity: medium
+  supported_by: [EV-0012, EV-0002, EV-0001]
+  related:
+  - {id: MIMIC-IV-T001, relation: related_to}
+  - {id: MIMIC-IV-M013, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-T003
+  title: >-
+    Ages over 89 are recorded as 91; the ETL derives a year-precision birth date from anchor_year minus anchor_age
+  statement: >-
+    If a patient was older than 89 in the anchor year, anchor_age is set to 91 whatever the real age. MIMIC-IV has
+    no date of birth; the ETL emits MEDS_BIRTH on 1 January of (anchor_year - anchor_age). Ages computed from MEDS_BIRTH
+    are therefore off by up to a year for everyone and are capped for the very old (in the full build the 99th percentile
+    of age is 90.0). Patients under 18 at their first visit are excluded from the dataset and neonates were removed
+    in v2.0.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tables: [patients]
+  tags: ['time:age-capped']
+  severity: low
+  supported_by: [EV-0013, EV-0014, EV-0015, EV-0005, EV-0011]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-T004
+  title: >-
+    Columns ending in 'date' have day resolution and charted times are often rounded to the hour
+  statement: >-
+    Columns with the suffix 'time' are resolved to the minute and those with the suffix 'date' to the day (omr.chartdate,
+    procedures_icd.chartdate, hcpcsevents.chartdate, patients.dod, microbiology chartdate when charttime is null);
+    a date shown with 00:00:00 means the time is unknown, not midnight. The documentation also notes that charttime
+    follows the paper-chart convention of hourly blocks, so a measurement made at 04:23 is in many cases charted
+    at 04:00.
+  scope: dataset
+  dataset_version: '3.1'
+  tables: [omr, procedures_icd, hcpcsevents, patients, microbiologyevents, chartevents]
+  tags: ['time:date-only', 'time:placeholder-timestamps', 'time:resolution']
+  severity: medium
+  supported_by: [EV-0016]
+  related:
+  - {id: MIMIC-IV-L010, relation: related_to}
+  - {id: MIMIC-IV-L011, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-T005
+  title: >-
+    Many events share the admission and discharge timestamps, so their order within the timestamp is arbitrary
+  statement: >-
+    The ETL puts HOSPITAL_ADMISSION, INSURANCE, LANGUAGE, MARITAL_STATUS and RACE at admittime, and HOSPITAL_DISCHARGE,
+    every DIAGNOSIS//ICD, DRG, PROCEDURE//ICD and HCPCS code of the stay at dischtime. A window that ends inclusively
+    at the discharge event therefore contains the whole billing record of the stay, and a window that ends exclusively
+    contains none of it; there is no ordering between the discharge event and the codes.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tags: ['time:ties-ordering', 'leakage:end-of-stay-timestamp', 'etl:design-choice']
+  severity: medium
+  affects_tasks: [new_diagnosis, readmission, disease_progression]
+  supported_by: [EV-0017, EV-0018, EV-0019]
+  related:
+  - {id: MIMIC-IV-L002, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-L001
+  title: >-
+    Diagnosis, procedure, DRG and HCPCS codes are billing records made after the stay and carry no assignment time
+  statement: >-
+    diagnoses_icd has no time column: diagnoses are billed on hospital discharge by trained coders who read the
+    signed notes. drgcodes has no time column either. procedures_icd and hcpcsevents have only a chartdate (a bare
+    date, the date of the procedure or billed service, not of code assignment). Used as features at any time before
+    the end of the stay, these codes leak the stay's final coded summary; seq_num is only an approximate ranking
+    (sepsis, for example, must be billed second).
+  scope: dataset
+  dataset_version: '3.1'
+  tables: [diagnoses_icd, procedures_icd, drgcodes, hcpcsevents]
+  tags: ['leakage:late-timestamped-codes', 'time:date-only']
+  severity: high
+  affects_tasks: [new_diagnosis, disease_progression, mortality, length_of_stay, readmission]
+  mitigation: Treat all four tables as known only at (or after) hospital discharge.
+  supported_by: [EV-0020, EV-0021, EV-0022, EV-0005, EV-0023]
+  related:
+  - {id: MIMIC-IV-L002, relation: related_to}
+  - {id: MIMIC-IV-L003, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-L002
+  title: >-
+    The ETL stamps all billing codes (ICD diagnoses, ICD procedures, DRG, HCPCS) at the hospital discharge time
+  statement: >-
+    ETL 0.5.1 joins admissions.dischtime onto diagnoses_icd, drgcodes, procedures_icd and hcpcsevents and uses it
+    as the event time, on the reasoning that an event's time should be the earliest moment the information could
+    be known. In-stay prediction is therefore safe from these codes, but (a) any task that predicts at discharge
+    with an inclusive window sees the stay's full coded record, and (b) the codes still appear earlier than their
+    true assignment if coding finishes after discharge. The HCPCS service date is kept in a chartdate extension
+    column.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  mitigated_by: [MIMIC_IV_MEDS@0.5.0]
+  tables: [diagnoses_icd, procedures_icd, drgcodes, hcpcsevents]
+  tags: ['leakage:end-of-stay-timestamp', 'etl:design-choice']
+  severity: medium
+  affects_tasks: [new_diagnosis, disease_progression, readmission, mortality/post_discharge/32d]
+  supported_by: [EV-0024, EV-0025, EV-0026, EV-0027, EV-0028]
+  related:
+  - {id: MIMIC-IV-L001, relation: related_to}
+  - {id: MIMIC-IV-L003, relation: related_to}
+  - {id: MIMIC-IV-T005, relation: related_to}
+  - {id: MIMIC-IV-S006, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-L003
+  title: >-
+    MEDS-DEV still pins ETL 0.4.0, which places HCPCS codes at midnight of the service date (often before admission)
+  statement: >-
+    MEDS-DEV builds MIMIC-IV with MIMIC-IV-MEDS 0.4.0. In that release hcpcsevents is timed at chartdate parsed
+    as midnight; on the public demo 58 of the 61 HCPCS rows were timed before their admission's own admittime. A
+    model given the first 24 hours of a stay can therefore see billing codes for services of the admission day (for
+    example ICU care or mechanical ventilation billing). ETL 0.5.0 moved these events to discharge.
+  scope: meds-dev
+  dataset_version: '3.1'
+  etl_version: 0.4.0 (MEDS-DEV pin; MEDS-DEV commit ec07466)
+  observed_in: [MIMIC_IV_MEDS@0.4.0]
+  mitigated_by: [MIMIC_IV_MEDS@0.5.0]
+  tables: [hcpcsevents]
+  tags: ['leakage:late-timestamped-codes', 'time:placeholder-timestamps', 'etl:version-drift']
+  severity: high
+  affects_tasks: [mortality/in_hospital, mortality/in_icu, icu_transfer, length_of_stay, abnormal_lab]
+  mitigation: >-
+    Build with MIMIC-IV-MEDS >= 0.5.0, or drop ^HCPCS// codes from model inputs on 0.4.0 builds.
+  supported_by: [EV-0029, EV-0030, EV-0005, EV-0031]
+  related:
+  - {id: MIMIC-IV-L002, relation: related_to}
+  - {id: MIMIC-IV-S001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-L004
+  title: DRG events carry APR-DRG severity and risk-of-mortality subclasses as extension columns
+  statement: >-
+    drgcodes contains, for APR-DRG rows, drg_severity and drg_mortality: grouper-computed severity-of-illness and
+    risk-of-mortality subclasses derived from the stay's coded diagnoses. The ETL emits DRG//<type>//<code> at discharge
+    with the DRG title in text_value and keeps both subclasses as extension columns on the event. They summarise
+    the whole stay and are outcome-related model output, so they must not reach a model for any prediction time
+    at or before discharge.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tables: [drgcodes]
+  tags: ['leakage:end-of-stay-timestamp', 'leakage:outcome-in-static', 'etl:design-choice']
+  severity: medium
+  affects_tasks: [mortality/post_discharge/32d, readmission]
+  supported_by: [EV-0032, EV-0033, EV-0022]
+  related:
+  - {id: MIMIC-IV-L002, relation: related_to}
+  - {id: MIMIC-IV-C004, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-L005
+  title: >-
+    The admissions row holds the stay's outcome (deathtime, discharge_location, hospital_expire_flag) next to admission
+    data
+  statement: >-
+    One row of admissions holds admittime and admission attributes together with dischtime, deathtime, discharge_location
+    (which includes DIED and HOSPICE) and hospital_expire_flag. Anyone who joins admissions as static per-stay features
+    leaks the outcome. The ETL does not do this: it emits the discharge disposition only at dischtime, death as
+    a separate MEDS_DEATH event, and does not emit hospital_expire_flag at all.
+  scope: dataset
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tables: [admissions]
+  tags: ['leakage:outcome-in-static']
+  severity: medium
+  supported_by: [EV-0034, EV-0035]
+  related:
+  - {id: MIMIC-IV-L006, relation: related_to}
+  - {id: MIMIC-IV-L007, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-L006
+  title: >-
+    The discharge code contains the disposition (HOSPITAL_DISCHARGE//DIED, //HOSPICE), visible to tasks that predict
+    at discharge
+  statement: >-
+    The ETL codes hospital discharge as HOSPITAL_DISCHARGE//<discharge_location> at dischtime. MEDS-DEV tasks that
+    trigger on hospital discharge end their input window inclusively at that event, so the model sees the disposition.
+    DIED and HOSPICE nearly determine post-discharge mortality and the absence of readmission; discharges to another
+    acute hospital or a facility are likewise informative. The tasks exclude a discharge only if a MEDS_DEATH event
+    lies at or before it, and MEDS_DEATH can follow a DIED discharge by hours (see MIMIC-IV-L007), so DIED discharges
+    can remain in the cohorts.
+  scope: meds-dev
+  dataset_version: '3.1'
+  etl_version: 0.4.0 (MEDS-DEV pin; MEDS-DEV commit ec07466)
+  observed_in: [MIMIC_IV_MEDS@0.4.0]
+  tables: [admissions]
+  tags: ['leakage:label-in-codes', 'etl:design-choice']
+  severity: high
+  affects_tasks: [mortality/post_discharge/32d, readmission/hospital, readmission/hospital_or_death/30d, new_diagnosis/after_discharge]
+  mitigation: >-
+    Exclude index discharges whose code is HOSPITAL_DISCHARGE//DIED and consider masking the disposition component
+    for discharge-time tasks.
+  supported_by: [EV-0036, EV-0037, EV-0038, EV-0039, EV-0040]
+  related:
+  - {id: MIMIC-IV-L005, relation: related_to}
+  - {id: MIMIC-IV-L007, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-L007
+  title: >-
+    MEDS_DEATH can fall after the HOSPITAL_DISCHARGE//DIED event, so in-hospital mortality tasks miss deaths
+  statement: >-
+    MEDS-DEV in-hospital mortality tasks label death inside a window that ends at the first of hospital discharge
+    or MEDS_DEATH. In MIMIC-IV MEDS the death event can be timestamped after the DIED discharge of the same stay;
+    the window then closes at the discharge and the stay is labelled as survived. An open MEDS-DEV issue reports
+    4 of 15 DIED discharges affected on the public demo and roughly 3-4% more positives on the full data when labelling
+    on the DIED discharge. The issue attributes this to end-of-day stamping, but the ETL places MEDS_DEATH at the
+    earliest admissions.deathtime, else at midnight of dod; the lag therefore comes from deathtime values later
+    than dischtime, which the MIMIC documentation describes as discrepancies between the two administratively entered
+    times.
+  scope: meds-dev
+  dataset_version: '3.1'
+  etl_version: 0.4.0 (MEDS-DEV pin; MEDS-DEV commit ec07466)
+  observed_in: [MIMIC_IV_MEDS@0.4.0]
+  tables: [admissions, patients]
+  tags: ['leakage:death-source', 'meds-dev:predicates', 'quality:known-errors']
+  severity: high
+  affects_tasks: [mortality/in_hospital, mortality/in_icu, mortality/decompensation/icu_hourly_24h, mortality/next_24h/first_24h]
+  mitigation: >-
+    Label on or(MEDS_DEATH, HOSPITAL_DISCHARGE//DIED), or allow a tolerance after discharge; check both codes when
+    building cohorts.
+  supported_by: [EV-0040, EV-0041, EV-0042, EV-0043, EV-0044]
+  related:
+  - {id: MIMIC-IV-L006, relation: related_to}
+  - {id: MIMIC-IV-L009, relation: related_to}
+  - {id: MIMIC-IV-L010, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-L008
+  title: >-
+    Date of death comes from hospital records and the Massachusetts death registry, censored one year after the
+    last discharge
+  statement: >-
+    patients.dod combines hospital records (which take precedence) with a probabilistic linkage to the Massachusetts
+    State Registry of Vital Records. Deaths more than one year after the patient's last hospital discharge (since
+    v3.0: hospital or ED discharge) are removed during de-identification, so follow-up is exactly one year after
+    the last discharge. A dod can be more than a year after an earlier admission, but mortality horizons beyond
+    one year are structurally incomplete: patients who die later appear alive. MEDS-DEV lists MIMIC-IV for death-outcome
+    tasks with 730, 1095 and 1825 day horizons.
+  scope: dataset
+  dataset_version: '3.1'
+  tables: [patients]
+  tags: ['leakage:death-source', 'missing:death-followup']
+  severity: high
+  affects_tasks: [disease_progression, mortality/fixed_horizon/365d_after_first_24h_of_icu, new_diagnosis/after_discharge_30d_blackout/all_cause_mortality_365d,
+    mortality/post_discharge/32d]
+  mitigation: >-
+    Restrict death outcomes to horizons of at most one year after the patient's last discharge, or treat later periods
+    as censored.
+  supported_by: [EV-0001, EV-0045, EV-0046]
+  related:
+  - {id: MIMIC-IV-L009, relation: related_to}
+  - {id: MIMIC-IV-L010, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-L009
+  title: >-
+    A missing date of death does not prove survival: linkage is probabilistic and limited to one state registry
+  statement: >-
+    Out-of-hospital deaths were found by matching name, social security number and date of birth to the Massachusetts
+    registry with a custom rule-based algorithm that aimed for high sensitivity; 65,805 of 150,832 candidate individuals
+    were linked. Deaths outside Massachusetts or of patients who could not be matched are missing, and a few linked
+    dates are wrong (dates of death before a later ICU admission have been reported and confirmed by a maintainer
+    as linkage errors). In the ETL 0.5.0 build, 38,301 of 364,627 subjects have a MEDS_DEATH event.
+  scope: dataset
+  dataset_version: '3.1'
+  tables: [patients]
+  tags: ['leakage:death-source', 'missing:death-followup', 'missing:linkage', 'quality:known-errors']
+  severity: medium
+  affects_tasks: [mortality/post_discharge/32d, mortality/fixed_horizon, disease_progression]
+  supported_by: [EV-0005, EV-0047, EV-0011]
+  related:
+  - {id: MIMIC-IV-L008, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-L010
+  title: >-
+    Out-of-hospital deaths have a date only; the ETL places them at midnight, before any other event of that day
+  statement: >-
+    patients.dod is a date. The ETL uses the in-hospital deathtime when one exists and otherwise parses dod to 00:00
+    of the day of death. A death without a deathtime therefore precedes every other event recorded on that day (an
+    ED visit, labs, a discharge), and time-to-death is biased early by up to a day. Admissions flagged hospital_expire_flag
+    = 1 without a deathtime exist (13 in v2.0); for them death lands at midnight, before the discharge. The MIMIC
+    maintainers recommend placing date-only events at the end of the day; the ETL has not made that change (issue
+    open).
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tables: [patients, admissions]
+  tags: ['time:date-only', 'time:placeholder-timestamps', 'leakage:death-source', 'etl:known-bug']
+  severity: medium
+  affects_tasks: [mortality, readmission/hospital_or_death/30d]
+  supported_by: [EV-0048, EV-0015, EV-0049, EV-0050, EV-0023]
+  related:
+  - {id: MIMIC-IV-L007, relation: related_to}
+  - {id: MIMIC-IV-L011, relation: related_to}
+  - {id: MIMIC-IV-T004, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-L011
+  title: >-
+    omr values and date-only pharmacy times are also placed at midnight, ahead of the day's real events
+  statement: >-
+    omr has only a chartdate, and hosp/pharmacy start and stop times are sometimes dates without a time. The ETL
+    parses both to 00:00. A weight, BMI or blood pressure recorded during a clinic visit or a hospital day therefore
+    appears before everything else that happened that day, including the admission itself, which is a small look-ahead
+    for prediction times early in that day. Several omr readings of one day share one timestamp (4.6% of blood-pressure
+    subject-days have more than one reading); seq_num is kept on the blood-pressure events to pair systolic and
+    diastolic values.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tables: [omr, pharmacy]
+  tags: ['time:date-only', 'time:placeholder-timestamps', 'time:ties-ordering']
+  severity: low
+  affects_tasks: [mortality/in_hospital, length_of_stay, abnormal_lab]
+  supported_by: [EV-0015, EV-0051, EV-0052]
+  related:
+  - {id: MIMIC-IV-L010, relation: related_to}
+  - {id: MIMIC-IV-T004, relation: related_to}
+  - {id: MIMIC-IV-C008, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-L012
+  title: >-
+    MEDS_DEATH uses the earliest deathtime of any admission, and organ-donor accounts create admissions after death
+  statement: >-
+    Organ donor accounts are sometimes created for patients who died in hospital: separate admissions with very
+    short or negative length of stay, often carrying the same deathtime as the earlier admission, and some without
+    deathtime or expire flag. A user report counts 110 patients 're-admitted' one minute after dying. The ETL takes
+    the minimum deathtime over a subject's admissions for MEDS_DEATH, so such subjects have hospital admission,
+    transfer and other events after their death event. Readmission tasks exclude index discharges only when a death
+    event lies at or before the discharge, so with the timing lag of MIMIC-IV-L007 a donor admission can be counted
+    as a readmission.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tables: [admissions, transfers]
+  tags: ['structure:stay-definition', 'quality:known-errors', 'leakage:death-source']
+  severity: medium
+  affects_tasks: [readmission/hospital, readmission/hospital_or_death/30d, readmission/icu]
+  mitigation: Drop events after MEDS_DEATH and exclude admissions that start at or after the death time.
+  supported_by: [EV-0053, EV-0054, EV-0055, EV-0056]
+  related:
+  - {id: MIMIC-IV-L007, relation: related_to}
+  - {id: MIMIC-IV-Q002, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-L013
+  title: >-
+    The ICD-9 to ICD-10 switch (October 2015) makes the code edition a proxy for calendar period
+  statement: >-
+    Diagnoses and procedures are coded in ICD-9-CM / ICD-9 procedure codes and, later, ICD-10-CM / ICD-10-PCS, distinguished
+    by icd_version; the ETL writes the edition into the code (DIAGNOSIS//ICD//9CM//..., //10CM//..., PROCEDURE//ICD//10PCS//...).
+    A patient's code edition reveals whether a stay was before or after the switch, which de-identified dates hide,
+    and outcome definitions that list only one edition silently miss the other era: the FoMoH ischemic-stroke outcome
+    list is ICD-10 only, so strokes coded in ICD-9 would count as negatives. Codes are stored without the decimal
+    point.
+  scope: dataset
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tables: [diagnoses_icd, procedures_icd, d_icd_diagnoses, d_icd_procedures]
+  tags: ['coding:icd-version-mix', 'leakage:deid-artefact']
+  severity: medium
+  affects_tasks: [new_diagnosis, disease_progression, readmission/hospital]
+  mitigation: Define every diagnosis predicate in both editions and check per-edition prevalence.
+  supported_by: [EV-0057, EV-0058, EV-0059, EV-0060]
+  related:
+  - {id: MIMIC-IV-T002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-L014
+  title: >-
+    Lab results are available at storetime, not charttime; the ETL splits each lab row into a collection and a result
+    event
+  statement: >-
+    In labevents, charttime is usually the specimen collection time and 'usually significantly earlier' than storetime,
+    when the result became available. Since release 0.1.0 the ETL emits LAB//SPECIMEN_COLLECTED//<itemid>//<priority>
+    at charttime without a value and LAB//RESULT//<itemid>//<unit> at storetime with the value. Releases up to 0.0.7,
+    including the pre-built MEDS demo on PhysioNet (0.0.6), attached the value to charttime and leaked results before
+    they were known. Predicates must use LAB//RESULT for values; ^LAB// alone also matches the value-free collection
+    events.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  mitigated_by: [MIMIC_IV_MEDS@0.1.0]
+  tables: [labevents]
+  tags: ['time:charttime-vs-storetime', 'etl:design-choice']
+  severity: medium
+  affects_tasks: [abnormal_lab]
+  supported_by: [EV-0061, EV-0062, EV-0063, EV-0064]
+  related:
+  - {id: MIMIC-IV-I007, relation: related_to}
+  - {id: MIMIC-IV-L015, relation: related_to}
+  - {id: MIMIC-IV-E006, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-L015
+  title: >-
+    ICU chart, output and eMAR events are timed at charttime although they were entered or validated later
+  statement: >-
+    In the icu module charttime is the time a measurement was relevant and storetime the time it was entered or
+    validated by bedside staff, 'often by hours' later; a user analysis found charttime later than storetime in
+    over 8% of chartevents rows. The ETL times ICU_CHART and SUBJECT_FLUID_OUTPUT events and eMAR administrations
+    at charttime, and infusions and ICU procedures at starttime and endtime, never at storetime. Values can therefore
+    appear on the timeline before they existed in the record. The deprecated meds_etl route made the opposite choice
+    and timed ICU events at storetime.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tables: [chartevents, outputevents, emar, inputevents, procedureevents]
+  tags: ['time:charttime-vs-storetime', 'etl:design-choice']
+  severity: low
+  supported_by: [EV-0065, EV-0066, EV-0067, EV-0063, EV-0068]
+  related:
+  - {id: MIMIC-IV-L014, relation: related_to}
+  - {id: MIMIC-IV-E008, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-L016
+  title: >-
+    MIMIC-IV overlaps MIMIC-III for 2008-2012 and patient identifiers cannot be linked between them
+  statement: >-
+    MIMIC-III (2001-2012) and MIMIC-IV (2008 onward) share patients from 2008 to 2012, and earlier CareVue-era MIMIC-III
+    patients can return in the MIMIC-IV period. All identifiers were regenerated, so the same person has unrelated
+    subject_ids in the two databases and overlap cannot be detected. Training on one and testing on the other, or
+    pooling them, leaks patients. The maintainers published the MIMIC-III Clinical Database CareVue subset, which
+    contains only MIMIC-III patients who are not in MIMIC-IV; MEDS-DEV registers that subset as its MIMIC-III dataset.
+  scope: dataset
+  dataset_version: '3.1'
+  tables: [patients]
+  tags: ['leakage:split']
+  severity: high
+  mitigation: Never combine full MIMIC-III with MIMIC-IV; use the MIMIC-III CareVue subset.
+  supported_by: [EV-0005, EV-0069, EV-0070, EV-0071]
+  related:
+  - {id: MIMIC-IV-L017, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-L017
+  title: The ETL splits by subject (80/10/10); a subject_id is a merged medical record number
+  statement: >-
+    MEDS-Extract assigns whole subjects to train, tuning and held_out; the committed statistics of the full build
+    show 291,702 / 36,463 / 36,462 subjects with no subject outside a split. Because every admission and ICU stay
+    of a patient shares the subject_id, stay-level leakage across splits does not arise as long as the ETL's split
+    is used. The source merges medical record numbers that belong to the same person, and the merge logic changed
+    in v2.0, so the unit is the hospital's best identification of a person.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tables: [patients]
+  tags: ['leakage:split']
+  severity: info
+  supported_by: [EV-0011, EV-0005, EV-0001]
+  related:
+  - {id: MIMIC-IV-L016, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-M001
+  title: >-
+    Bedside vital signs and other charted data exist only for ICU stays; ward patients have labs and medications
+    but no vitals
+  statement: >-
+    The icu module (chartevents, inputevents, outputevents, procedureevents, datetimeevents) comes from the MetaVision
+    ICU system and covers patients only while they are in an ICU. The hosp module (labs, microbiology, orders, eMAR,
+    billing) covers the whole hospital stay and some outpatient contacts. Only 94,458 ICU stays exist for 546,028
+    admissions, so most admissions have no heart rate, blood pressure, respiratory or neurological charting at all;
+    omr provides sparse, mostly outpatient blood pressure, weight and height. Tasks that start at hospital admission
+    see vitals only when and while the patient is in the ICU, which makes the presence of ICU_CHART events itself
+    a severity signal.
+  scope: dataset
+  dataset_version: '3.1'
+  tables: [chartevents, inputevents, outputevents, procedureevents, labevents, omr]
+  tags: ['missing:partial-cohort', 'missing:modality', 'missing:informative']
+  severity: high
+  affects_tasks: [mortality/in_hospital, icu_transfer, length_of_stay/hospital, abnormal_lab/vital/hypotension,
+    readmission/hospital]
+  supported_by: [EV-0072, EV-0005, EV-0001, EV-0073]
+  related:
+  - {id: MIMIC-IV-M002, relation: related_to}
+  - {id: MIMIC-IV-S004, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-M002
+  title: >-
+    The cohort is adults who were ever in the BIDMC emergency department or an ICU, not a general hospital population
+  statement: >-
+    MIMIC-IV includes patients admitted to the emergency department or an intensive care unit of one tertiary academic
+    centre (Beth Israel Deaconess Medical Center, Boston) between 2008 and 2022, at least 18 years old at their
+    first visit; neonates were removed in v2.0. For those patients all their hospitalisations are included, also
+    ones without ED or ICU contact, but patients who were only ever admitted electively to a ward are absent. Hospital-wide
+    tasks therefore run on a selected population, and some data come from affiliated outpatient clinics.
+  scope: dataset
+  dataset_version: '3.1'
+  tables: [patients, admissions]
+  tags: ['missing:partial-cohort']
+  severity: medium
+  affects_tasks: [abnormal_lab, readmission/hospital, length_of_stay/hospital]
+  supported_by: [EV-0001, EV-0005, EV-0074]
+  related:
+  - {id: MIMIC-IV-M001, relation: related_to}
+  - {id: MIMIC-IV-M003, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-M003
+  title: >-
+    141,175 of 364,627 patients were seen only in the emergency department and have almost empty timelines in MEDS
+  statement: >-
+    Patients can be in MIMIC-IV through an ED visit without any hospital admission: 223,452 of 364,627 patients
+    have at least one admission and the other 141,175 were only seen in the ED. The hosp and icu modules hold little
+    about them (a transfers row for the ED stay, possibly labs, a date of death), and the ETL does not read MIMIC-IV-ED.
+    In the full ETL build the 5th percentile of events per subject is 3 and the median 48. These subjects count
+    toward subject totals and splits but contribute almost nothing, and they cannot trigger admission-based tasks.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tables: [patients, transfers]
+  tags: ['missing:partial-cohort', 'missing:etl-dropped']
+  severity: medium
+  supported_by: [EV-0001, EV-0075, EV-0011]
+  related:
+  - {id: MIMIC-IV-M002, relation: related_to}
+  - {id: MIMIC-IV-M004, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-M004
+  title: >-
+    MIMIC-IV-ED is a separate project covering 2011-2019 only, and the released ETL does not map it
+  statement: >-
+    Emergency department observations (triage, vital signs, ED diagnoses, medication reconciliation, Pyxis dispensing)
+    are in MIMIC-IV-ED v2.2, a separate credentialed PhysioNet project of about 425,000 ED stays between 2011 and
+    2019. It was released alongside MIMIC-IV v2.2 and has no data for 2008-2010 or 2020-2022, so hospital rows with
+    edregtime can lack an ED record. ETL 0.5.1 contains only the MIMIC-IV spec; an opt-in MIMIC-IV-ED spec exists
+    in unmerged pull requests. The presence of ED detail would itself mark the calendar period.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tables: [edstays, triage, vitalsign, admissions]
+  tags: ['missing:modality', 'missing:etl-dropped', 'missing:linkage']
+  severity: medium
+  supported_by: [EV-0076, EV-0077, EV-0075, EV-0078, EV-0079]
+  related:
+  - {id: MIMIC-IV-M003, relation: related_to}
+  - {id: MIMIC-IV-M005, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-M005
+  title: Clinical notes are a separate project (MIMIC-IV-Note 2.2) and are not in the MEDS output
+  statement: >-
+    Free-text discharge summaries (331,794) and radiology reports (2,321,355) are published separately as MIMIC-IV-Note
+    v2.2, released with MIMIC-IV v2.2; the ETL does not read them, so the MEDS dataset has no text modality. Because
+    the note release predates v3.0, coverage of 2020-2022 admissions is very low (an ETL scoping analysis of a note-derived
+    dataset found about 7% of 2020-2022 admissions covered against 61-68% before). The Social History and Discharge
+    Instructions sections were removed from discharge summaries during de-identification.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tags: ['missing:modality', 'missing:etl-dropped']
+  severity: medium
+  supported_by: [EV-0080, EV-0005, EV-0073]
+  related:
+  - {id: MIMIC-IV-M004, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-M006
+  title: Microbiology is in the source but the ETL does not extract it
+  statement: >-
+    hosp/microbiologyevents (specimens, organisms, antibiotic sensitivities) has no block in the ETL spec, so cultures
+    and resistance results are absent from MEDS and infection or sepsis definitions that need culture sampling cannot
+    be built. The table itself needs care: negative cultures are mostly NULL organism rows (one itemid uses the
+    text NEGATIVE), charttime can be null with only a chartdate, and storetime is the time of the last update only,
+    so interim results are not captured. The deprecated meds_etl route does map the table.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tables: [microbiologyevents]
+  tags: ['missing:etl-dropped', 'missing:modality']
+  severity: medium
+  supported_by: [EV-0081, EV-0082, EV-0005, EV-0083]
+  related:
+  - {id: MIMIC-IV-M007, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-M007
+  title: >-
+    Other source tables the ETL does not turn into events: services, poe, emar_detail, datetimeevents, ingredientevents
+  statement: >-
+    Besides microbiology, ETL 0.5.1 has no events from hosp/services (the clinical service a patient is under, with
+    timestamps), hosp/poe and poe_detail (provider orders), hosp/emar_detail (dose given), hosp/prescriptions (read
+    only to join the NDC), icu/datetimeevents, icu/ingredientevents, or the provider and caregiver identifier tables.
+    Surgical versus medical admission, order entry and nutrition or fluid-ingredient information are therefore not
+    available in MEDS.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tables: [services, poe, poe_detail, emar_detail, prescriptions, datetimeevents, ingredientevents, provider, caregiver]
+  tags: ['missing:etl-dropped']
+  severity: medium
+  supported_by: [EV-0081, EV-0001, EV-0073]
+  related:
+  - {id: MIMIC-IV-M006, relation: related_to}
+  - {id: MIMIC-IV-M008, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-M008
+  title: Medication events have no dose; several other source columns are dropped
+  statement: >-
+    eMAR events (MEDICATION//<name>//<event_txt>//<ndc>) and pharmacy order events (MEDICATION//START and //END)
+    carry no numeric dose: emar_detail (dose due and given) is not read and prescriptions.dose_val_rx is not carried;
+    only route, frequency and doses_per_24_hrs ride along as extension columns on order starts. Also not carried:
+    diagnoses_icd.seq_num (so the primary diagnosis cannot be identified), labevents flag, reference ranges and
+    comments, chartevents warning, procedureevents value and location, transfers outtime, admissions.hospital_expire_flag
+    and patients.anchor_year_group.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tables: [emar, emar_detail, pharmacy, prescriptions, diagnoses_icd, labevents]
+  tags: ['missing:etl-dropped', 'etl:design-choice']
+  severity: medium
+  supported_by: [EV-0084, EV-0085, EV-0086, EV-0087]
+  related:
+  - {id: MIMIC-IV-M007, relation: related_to}
+  - {id: MIMIC-IV-M013, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-M009
+  title: >-
+    eMAR (medication administration) exists only after the system's roll-out; sources disagree on when that was
+  statement: >-
+    Barcode-scanned medication administrations (emar, emar_detail) exist only from the deployment of the eMAR system,
+    so earlier admissions have prescriptions and pharmacy orders but no administration records. The table documentation
+    says the system was implemented during 2011-2013; the paper says it was deployed between 2014 and 2016 and that
+    all hospitalisations from 2016 onward should have eMAR records. Absence of eMAR events marks the era, not the
+    absence of medication; users also report administrations (for example anaesthesia drugs) that appear only in
+    inputevents.
+  scope: dataset
+  dataset_version: '3.1'
+  tables: [emar, emar_detail, prescriptions, pharmacy]
+  tags: ['quality:source-system-change', 'missing:partial-cohort', 'missing:informative']
+  severity: medium
+  supported_by: [EV-0005, EV-0088]
+  contradicted_by: [EV-0089]
+  related:
+  - {id: MIMIC-IV-M010, relation: related_to}
+  - {id: MIMIC-IV-C006, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-M010
+  title: >-
+    Reported: most 2020-2022 ICU stays have no inputevents, ingredientevents or procedureevents rows
+  statement: >-
+    An open, unanswered report on v3.1 finds that the share of ICU stays with no rows in all three of inputevents,
+    ingredientevents and procedureevents rises from 0.29% for stays inferred to be in 2019 or earlier to 58% in
+    the 2020-2022 anchor group and 100% for stays that must be in 2022, while chartevents, outputevents and emar
+    continue. If confirmed, infusion-based concepts (vasopressors, fluids, ventilation from procedureevents, SOFA)
+    are structurally missing for recent stays, and their absence would be read as 'no treatment'. The maintainers
+    have not confirmed the cause.
+  scope: dataset
+  dataset_version: '3.1'
+  tables: [inputevents, ingredientevents, procedureevents]
+  tags: ['missing:table', 'quality:source-system-change', 'missing:informative']
+  severity: medium
+  mitigation: >-
+    Check per-stay presence of infusion events before interpreting their absence, especially for stays after 2019.
+  supported_by: [EV-0090]
+  related:
+  - {id: MIMIC-IV-M009, relation: related_to}
+  - {id: MIMIC-IV-M011, relation: related_to}
+  verification: unverified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-M011
+  title: >-
+    ICU procedure documentation is optional, so absence of a procedure event is not evidence that it was not done
+  statement: >-
+    procedureevents is not a required documentation field during routine care: invasive ventilation tends to be
+    documented, non-invasive ventilation less consistently. The ETL emits PROCEDURE//START//<itemid> and PROCEDURE//END//<itemid>;
+    a missing event cannot be read as a negative. Instantaneous procedures have an end one second after the start.
+  scope: dataset
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tables: [procedureevents]
+  tags: ['missing:informative', 'missing:concept-absent']
+  severity: low
+  supported_by: [EV-0091, EV-0092]
+  related:
+  - {id: MIMIC-IV-M010, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-M012
+  title: Labs outside an admission have no hadm_id, and about 2% of in-stay labs lack it too
+  statement: >-
+    labevents includes outpatient and emergency department measurements; hadm_id is assigned from the transfers
+    table and is null when the patient was not hospitalised at that time, for example labs drawn in the ED hours
+    before admission. As of v2.1 only 98% of lab rows that fall between admittime and dischtime carry an hadm_id
+    (96% for microbiology). The ETL copies hadm_id as found, so selecting a stay's labs by hadm_id misses pre-admission
+    ED labs; selection by time is safer.
+  scope: dataset
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tables: [labevents, microbiologyevents]
+  tags: ['missing:linkage']
+  severity: medium
+  affects_tasks: [abnormal_lab]
+  supported_by: [EV-0093, EV-0094, EV-0062]
+  related:
+  - {id: MIMIC-IV-M001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-M013
+  title: >-
+    The ETL does not emit anchor_year_group, so the real time period cannot be recovered from the MEDS data
+  statement: >-
+    The only clue to real calendar time in MIMIC-IV is patients.anchor_year_group together with anchor_year. The
+    ETL uses anchor_year only to compute the birth year and emits neither column. In MEDS it is therefore impossible
+    to stratify by period (pre- or post-ICD-10, eMAR roll-out, 2020-2022), build temporal splits or adjust for practice
+    drift without going back to the raw patients table.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tables: [patients]
+  tags: ['missing:etl-dropped', 'time:date-shifted']
+  severity: medium
+  supported_by: [EV-0095, EV-0001]
+  related:
+  - {id: MIMIC-IV-T002, relation: related_to}
+  - {id: MIMIC-IV-L013, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-M014
+  title: >-
+    icustays is derived from transfers; stays without a heart rate are dropped and non-consecutive ICU episodes
+    are separate
+  statement: >-
+    There is no ICU encounter identifier in the source: stay_id is generated from the transfers table by keeping
+    ICU wards and merging consecutive ICU transfers. ICU stays without any heart-rate measurement are excluded (about
+    5% according to the table documentation). A return to the ICU after a ward stay or a planned procedure gets
+    a new stay_id, and the maintainers did not try to tell planned returns from unplanned readmissions. Documentation
+    pages differ on whether stays within 24 hours share a stay_id. ICU readmission and ICU length-of-stay labels
+    inherit these conventions.
+  scope: dataset
+  dataset_version: '3.1'
+  tables: [icustays, transfers]
+  tags: ['structure:stay-definition', 'missing:partial-cohort']
+  severity: medium
+  affects_tasks: [readmission/icu, length_of_stay/icu, mortality/in_icu, icu_transfer]
+  supported_by: [EV-0096, EV-0001]
+  contradicted_by: [EV-0097]
+  related:
+  - {id: MIMIC-IV-M015, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-M015
+  title: >-
+    The ETL emits both ICU stay events and transfer events, and their care units do not always agree
+  statement: >-
+    ICU_ADMISSION//<first_careunit> and ICU_DISCHARGE//<last_careunit> come from icu/icustays, and TRANSFER_TO//<eventtype>//
+    <careunit> from hosp/transfers (ED stays, admit, transfer, discharge rows). An ICU admission therefore usually
+    has a co-timed TRANSFER_TO event into an ICU care unit, but the ETL maintainers found the recorded care unit
+    differs between the two 'nontrivially often' even when times agree. ICU-transfer or ICU-admission predicates
+    built on one source can be contradicted by features from the other; transfers and ICU outtime are administrative
+    and can continue after death.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tables: [icustays, transfers]
+  tags: ['structure:stay-definition', 'etl:design-choice']
+  severity: low
+  affects_tasks: [icu_transfer, mortality/in_icu, readmission/icu]
+  supported_by: [EV-0098, EV-0099, EV-0100]
+  related:
+  - {id: MIMIC-IV-M014, relation: related_to}
+  - {id: MIMIC-IV-L012, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-C001
+  title: >-
+    Chart, lab and output items use local itemids; standard vocabularies come only from mimic-code maps with partial
+    coverage
+  statement: >-
+    Measurements are identified by local itemids (d_items for the icu module, all above 220000; d_labitems for labs).
+    The loinc_code column was removed from d_labitems in v2.0 and mappings to LOINC, SNOMED and RxNorm are maintained
+    in the mimic-code repository. The ETL attaches them as parent_codes: in the full build 80% of observed codes
+    have a parent, covering 59% of measurements; the chart-item map is thin (about 12% of the itemids charted in
+    the demo). Cross-dataset feature alignment by standard code is therefore incomplete, especially for ICU charting.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tables: [d_items, d_labitems, chartevents, labevents]
+  tags: ['coding:local-ids', 'coding:standard-vocab']
+  severity: medium
+  supported_by: [EV-0101, EV-0102, EV-0011]
+  related:
+  - {id: MIMIC-IV-C002, relation: related_to}
+  - {id: MIMIC-IV-E005, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-C002
+  title: >-
+    Units are part of the code; rows without a unit get //UNK and one item can be split across several unit codes
+  statement: >-
+    The ETL codes labs, chart items and outputs as <PREFIX>//<itemid>//<valueuom>, with the unit stripped of whitespace
+    and UNK when valueuom is null or blank; infusions end in rateuom or amountuom. Events have no unit column: a
+    code's unit is only in metadata/codes.parquet (unit as UCUM, unit_source_value as recorded). An item recorded
+    with and without a unit, or in two units, becomes separate codes linked only through a unit-free stem in parent_codes.
+    Missing units are common in the source (a user tabulation of v2.2 labevents shows about 18 million rows with
+    NULL valueuom), and the ETL reports that 77% of numeric events have a code with a unit. A predicate on one exact
+    code string silently drops the item's other unit variants.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  introduced_by: [MIMIC_IV_MEDS@0.4.0]
+  tables: [labevents, chartevents, outputevents, inputevents]
+  tags: ['missing:units', 'missing:mixed-units', 'etl:design-choice']
+  severity: medium
+  affects_tasks: [abnormal_lab]
+  mitigation: >-
+    Select measurements by the unit-free stem (parent code) or by regex on the itemid, then check units in codes.parquet.
+  supported_by: [EV-0103, EV-0104, EV-0105, EV-0106, EV-0107]
+  related:
+  - {id: MIMIC-IV-C003, relation: related_to}
+  - {id: MIMIC-IV-S004, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-C003
+  title: >-
+    Some lab itemids are recorded in more than one unit, or with a unit that is sometimes missing
+  statement: >-
+    valueuom is not constant per itemid. Reported examples in labevents: MCHC (51249) appears as both g/dL and %,
+    and C-reactive protein (50889) with mg/L or no unit; the mimic-code lab map itself lists '%|g/dL' for 51249.
+    Unit spelling and capitalisation also vary between tables. Values must be checked per unit before pooling.
+  scope: dataset
+  dataset_version: '3.1'
+  tables: [labevents, chartevents]
+  tags: ['missing:mixed-units', 'quality:known-errors']
+  severity: medium
+  affects_tasks: [abnormal_lab]
+  supported_by: [EV-0108, EV-0109, EV-0106]
+  related:
+  - {id: MIMIC-IV-C002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-C004
+  title: >-
+    drg_type HCFA means MS-DRG; the yearly grouper version is not released and titles vary in spelling
+  statement: >-
+    drgcodes holds two ontologies per admission where billed: HCFA, which for the MIMIC-IV period is MS-DRG, and
+    APR (the paper calls the second family AP-DRG, the ETL APR-DRG). Each hospitalisation uses the DRG version of
+    its year, which is not released because it would reveal the year, so the same code number can mean different
+    things over time. The description column differs in spelling for the same code (87.8% of HCFA code pairs have
+    more than one description). The ETL codes DRG//<type>//<code>, moves the title to text_value and adds MS-DRG//nnn
+    or APR-DRG//nnn parents.
+  scope: dataset
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  introduced_by: [MIMIC_IV_MEDS@0.2.0]
+  tables: [drgcodes]
+  tags: ['coding:standard-vocab', 'coding:free-text']
+  severity: low
+  supported_by: [EV-0110, EV-0111, EV-0005]
+  related:
+  - {id: MIMIC-IV-L004, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-C005
+  title: >-
+    HCPCS events are keyed on the short description, which for CPT codes is only the section name
+  statement: >-
+    MIMIC-IV does not distribute CPT descriptions for licensing reasons; for CPT codes d_hcpcs.short_description
+    holds only the CPT section (for example 'Cardiovascular system'). The ETL builds the event code from the description,
+    HCPCS//<short description>, and keeps the actual five-character code only as possibly_cpt_code metadata. Distinct
+    CPT codes of one section therefore collapse into one MEDS code and the billed service is not identifiable from
+    the event.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tables: [hcpcsevents, d_hcpcs]
+  tags: ['coding:free-text', 'etl:design-choice', 'missing:etl-dropped']
+  severity: medium
+  supported_by: [EV-0112, EV-0113, EV-0114]
+  related:
+  - {id: MIMIC-IV-L002, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-C006
+  title: >-
+    Medication codes are free-text drug names plus NDC; eMAR codes include non-administration events such as 'Not
+    Given'
+  statement: >-
+    eMAR events are coded MEDICATION//<medication>//<event_txt>//<ndc> and pharmacy orders MEDICATION//START|END//<medication>//
+    <ndc>. The drug is the hospital's display name, the NDC comes from the MAIN row of the linked prescription (UNK
+    when absent) and is the only vocabulary parent; MIMIC ships no RxNorm. event_txt is part of the code and takes
+    values such as Administered, Applied, Confirmed, Delayed and Not Given, so a MEDICATION// prefix match counts
+    doses that were not given. The medication vocabulary is large and sparse (the full build has 148,492 codes in
+    total, half of them seen at most 4 times), which hampers cross-dataset alignment.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tables: [emar, pharmacy, prescriptions]
+  tags: ['coding:free-text', 'coding:value-conventions', 'coding:standard-vocab']
+  severity: medium
+  supported_by: [EV-0115, EV-0116, EV-0011, EV-0117]
+  related:
+  - {id: MIMIC-IV-M008, relation: related_to}
+  - {id: MIMIC-IV-M009, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-C007
+  title: >-
+    Infusion starts carry the rate and infusion ends the amount; amounts are derived and boluses last one minute
+  statement: >-
+    MetaVision records only rates with start and end times: amounts in inputevents are derived from the rate, any
+    rate change ends the row and starts a new one, and a bolus is listed as ending one minute after it started with
+    no rate. The ETL emits INFUSION//START//<itemid>//<rateuom> valued by the rate and INFUSION//END//<itemid>//<amountuom>
+    valued by the amount; a start without a rate (a bolus) is //UNK. Summing START values is meaningless, total
+    intake is the sum of END values, and one continuous infusion appears as many start/end pairs. Each infusion
+    row also emits a SUBJECT_WEIGHT_AT_INFUSION event, so the same weight is repeated many times.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  introduced_by: [MIMIC_IV_MEDS@0.4.0]
+  tables: [inputevents]
+  tags: ['coding:value-conventions', 'etl:design-choice']
+  severity: low
+  supported_by: [EV-0118, EV-0119, EV-0120]
+  related:
+  - {id: MIMIC-IV-C002, relation: related_to}
+  - {id: MIMIC-IV-Q003, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-C008
+  title: >-
+    omr holds only blood pressure, weight, height, BMI and eGFR, with unit-less variants and string values
+  statement: >-
+    The omr table (added in v2.0) records five kinds of measurement, from inpatient and outpatient visits, dated
+    to the day. result_value is text: blood pressure is 'systolic/diastolic', eGFR is mostly a censored string such
+    as '>60'. The result names 'Weight', 'Height' and 'BMI' without a unit are rare variants that users find distributed
+    like the pounds / inches / kg/m2 variants. The ETL (since the omr change of PR #76) puts plain numbers in numeric_value,
+    splits blood pressure into <name>//SYSTOLIC and <name>//DIASTOLIC events and leaves other strings in text_value,
+    so omr codes and values are not comparable with earlier builds. Weight is in pounds and height in inches, unlike
+    ICU charting.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tables: [omr]
+  tags: ['coding:value-conventions', 'missing:censored-values', 'time:date-only', 'missing:units']
+  severity: low
+  supported_by: [EV-0121, EV-0122, EV-0123, EV-0124]
+  related:
+  - {id: MIMIC-IV-L011, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-Q001
+  title: 'The data are not cleaned: implausible values and keystroke errors are present'
+  statement: >-
+    The maintainers deliberately performed no data cleaning. Reported examples in v3.1 include heart rates of zero
+    or below in 0.04% of rows and single values in the millions, respiratory rates and SpO2 in the millions, negative
+    SpO2, temperatures of -73 and 130,050 degrees Celsius after conversion, and a height of 825,070 inches. The
+    ETL passes values through unchanged, so means and standard deviations are dominated by outliers unless values
+    are range-filtered (the full build's overall numeric standard deviation is 16,528 around a mean of 83).
+  scope: dataset
+  dataset_version: '3.1'
+  tables: [chartevents, labevents]
+  tags: ['quality:known-errors']
+  severity: medium
+  affects_tasks: [abnormal_lab]
+  mitigation: Apply plausibility ranges per item before using numeric values or thresholds.
+  supported_by: [EV-0001, EV-0125, EV-0120, EV-0011]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-Q002
+  title: >-
+    Administrative times are inconsistent: discharge before admission, deaths after discharge, ED times that disagree
+  statement: >-
+    Admission, discharge and death times are entered administratively and contain errors: 142 admissions with a
+    discharge time at or before the admission time were reported for one release, deathtime can differ from dischtime
+    by many hours in either direction, ICU outtime can be later than hospital dischtime, and admissions.edouttime
+    does not match the MIMIC-IV-ED stay end (the maintainers could not determine which is correct). Length-of-stay
+    labels and windows bounded by these events inherit the errors.
+  scope: dataset
+  dataset_version: '3.1'
+  tables: [admissions, icustays, transfers]
+  tags: ['quality:known-errors', 'structure:stay-definition']
+  severity: medium
+  affects_tasks: [length_of_stay, mortality/in_hospital, readmission]
+  supported_by: [EV-0044, EV-0126, EV-0127, EV-0043]
+  related:
+  - {id: MIMIC-IV-L007, relation: related_to}
+  - {id: MIMIC-IV-L012, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-Q003
+  title: >-
+    Lab values are copied into the ICU chart and heights are charted twice, so the same measurement appears under
+    several codes
+  statement: >-
+    The hospital system pushes laboratory results into MetaVision, so many labs appear in both labevents and chartevents;
+    where they disagree labevents is the ground truth. The ETL emits both, as LAB//RESULT//... (at storetime) and
+    ICU_CHART//... (at charttime), which duplicates measurements, and the chart copy can be timed differently from
+    the lab result. Heights are charted under two itemids (inches and centimetres) for almost every measurement.
+    Counting-based features and 'first measurement' logic are affected; the MEDS-DEV lab predicates deliberately
+    OR both sources.
+  scope: dataset
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tables: [chartevents, labevents]
+  tags: ['quality:known-errors', 'coding:local-ids']
+  severity: low
+  affects_tasks: [abnormal_lab]
+  supported_by: [EV-0128, EV-0005, EV-0120, EV-0129]
+  related:
+  - {id: MIMIC-IV-L014, relation: related_to}
+  - {id: MIMIC-IV-L015, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-Q004
+  title: >-
+    A few hundred admissions have exactly duplicated diagnosis codes; the ETL's de-duplication collapses them
+  statement: >-
+    321 hospital admissions were reported to contain the same ICD code more than once (confirmed by a maintainer
+    as present in the raw data, under 0.1%). Because the ETL does not carry seq_num, such rows become identical
+    events and the merge stage's de-duplication over all columns keeps one. The same mechanism silently merges any
+    two source rows that map to identical MEDS rows, for example equal same-day omr weights.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tables: [diagnoses_icd, omr]
+  tags: ['quality:known-errors', 'etl:design-choice']
+  severity: low
+  supported_by: [EV-0130, EV-0051]
+  related:
+  - {id: MIMIC-IV-M008, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-M016
+  title: >-
+    Charted ICU values are nurse-validated entries, typically hourly, not the monitor's raw signal
+  statement: >-
+    chartevents is bedside documentation: each value has a charttime and a storetime at which bedside staff validated
+    it, and charting follows hourly blocks. High-frequency monitor data are not in MIMIC-IV (waveforms are a separate
+    project), so vital-sign resolution is roughly hourly with denser charting during interventions, and sampling
+    frequency itself reflects clinical concern.
+  scope: dataset
+  dataset_version: '3.1'
+  tables: [chartevents]
+  tags: ['missing:sampling-aggregation', 'time:resolution', 'missing:informative']
+  severity: low
+  supported_by: [EV-0005, EV-0131]
+  related:
+  - {id: MIMIC-IV-T004, relation: related_to}
+  - {id: MIMIC-IV-M001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-E001
+  title: >-
+    ETL 0.5.0 and 0.5.1 differ from the MEDS-DEV pin 0.4.0 in HCPCS timing, demo NDC codes and three vocabulary
+    parents
+  statement: >-
+    Between 0.4.0 and 0.5.1 the event configuration changed in three ways (all in 0.5.0, 27 November 2026): HCPCS
+    events moved from midnight of chartdate to hospital discharge with a new chartdate column; NDCs keep leading
+    zeros when the source column is read as a number (changes 2,054 of 10,286 codes on the public demo, none on
+    the full release); and three spreadsheet- mangled LOINC/SNOMED parents were fixed by pinning the mimic-code
+    maps to a commit. 0.5.1 (8 December 2026) changes only CI and the committed summary-statistics baselines.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  mitigated_by: [MIMIC_IV_MEDS@0.5.0]
+  tags: ['etl:version-drift']
+  severity: medium
+  supported_by: [EV-0132, EV-0133, EV-0134, EV-0135, EV-0136]
+  related:
+  - {id: MIMIC-IV-L003, relation: related_to}
+  - {id: MIMIC-IV-S001, relation: related_to}
+  - {id: MIMIC-IV-E002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-E002
+  title: >-
+    Release 0.4.0 renamed most code families, so builds before and after it do not share a vocabulary
+  statement: >-
+    ETL 0.4.0 (20 November 2026) changed code strings without changing events: chartevents LAB//<itemid>//<unit>
+    became ICU_CHART//..., ICD codes gained the edition (ICD//9CM, 10CM, 10PCS), MEDICATION//STOP became MEDICATION//END,
+    INFUSION_START and INFUSION_END became INFUSION//START|END//<itemid>//<unit>, units in codes are stripped with
+    blanks as UNK, the event unit column was removed and vocabulary parents are spelled VOCAB//CODE. Earlier releases
+    added LAB//RESULT and LAB//SPECIMEN_COLLECTED (0.1.0), demographics as events and DRG titles out of the code
+    (0.2.0) and numeric omr values. Predicates, tokenizers and trained models are tied to the release that built
+    the data; dataset.json records it as '<MIMIC release>:<ETL version>'.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  introduced_by: [MIMIC_IV_MEDS@0.4.0]
+  tags: ['etl:version-drift', 'etl:design-choice']
+  severity: medium
+  supported_by: [EV-0137, EV-0138, EV-0139, EV-0140]
+  related:
+  - {id: MIMIC-IV-E001, relation: related_to}
+  - {id: MIMIC-IV-I007, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-E003
+  title: >-
+    Seven early ETL releases install a broken pipeline unless their replacement release is used
+  statement: >-
+    Releases 0.0.1-0.0.4 and 0.1.0-0.1.2 declared loose upstream pins and now resolve to MEDS-Extract or MEDS-Transforms
+    versions their configuration does not run on. Working siblings with capped pins were published (0.0.1.1, 0.0.2.1,
+    0.0.3.1, 0.0.4.1, 0.1.0.1, 0.1.1.1 and 0.1.3 for 0.1.2), but an exact pin on the original version still installs
+    the broken one. Reproducing a cohort built with an old ETL version needs the sibling release.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tags: ['etl:known-bug', 'etl:version-drift']
+  severity: low
+  supported_by: [EV-0141, EV-0142]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-E004
+  title: >-
+    Demo builds are labelled with dataset_name MIMIC-IV; only dataset_version tells demo from full data
+  statement: >-
+    The same spec builds the credentialed release and the open demo. dataset.json of a demo build has dataset_name
+    'MIMIC-IV' and dataset_version '2.2:<ETL version>' (full builds: '3.1:<ETL version>'); releases before 0.2.0
+    stamped '3.1' even on a demo build. Tools that key on the dataset name can mistake a 100-patient demo for the
+    full dataset.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tags: ['etl:known-bug']
+  severity: low
+  supported_by: [EV-0143, EV-0144, EV-0145]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-E005
+  title: >-
+    173 lab codes have no description because 56 lab itemids are missing from the mimic-code LOINC map
+  statement: >-
+    Lab descriptions and LOINC parents come only from mimic-code's d_labitems_to_loinc.csv, which lacks 56 itemids
+    (all 53xxx) that occur in v3.1 labevents although d_labitems describes them. In the full 0.4.0 build 173 of
+    150,331 codes (557,952 of 884 million events) have no description or parent. On the demo this affects itemid
+    53153 (HIV Screen).
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tables: [labevents, d_labitems]
+  tags: ['etl:known-bug', 'coding:standard-vocab']
+  severity: low
+  supported_by: [EV-0146, EV-0147]
+  related:
+  - {id: MIMIC-IV-C001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-E006
+  title: A lab row with no storetime yields no result event
+  statement: >-
+    LAB//RESULT events are timed at labevents.storetime, and in MEDS-Extract a row whose time is null yields no
+    event. Any lab row without a storetime therefore contributes only its value-free LAB//SPECIMEN_COLLECTED event
+    and its result is lost. The ETL documentation states that charttime is never null but says nothing about storetime;
+    the size of the effect is not publicly documented. The deprecated meds_etl route fell back to charttime instead.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tables: [labevents]
+  tags: ['missing:etl-dropped', 'time:charttime-vs-storetime']
+  severity: low
+  affects_tasks: [abnormal_lab]
+  supported_by: [EV-0148, EV-0149, EV-0150, EV-0151]
+  related:
+  - {id: MIMIC-IV-L014, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-E007
+  title: >-
+    External ontology enrichment can fail silently, leaving code metadata that differs between builds
+  statement: >-
+    The last ETL stage (suMEDS) adds ICD ancestors, OMOP gender parents and parent names to codes.parquet using
+    ontology packs fetched from GitHub. If it fails, for instance on a machine without internet access, the run
+    still exits successfully and writes codes.parquet without those links; dataset.json records sumeds_enrichment.enriched
+    false. Event data are identical, but tools that rely on parent codes see different metadata.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tags: ['etl:design-choice']
+  severity: low
+  mitigation: >-
+    Check sumeds_enrichment.enriched in metadata/dataset.json, or run with stage_cfg.strict=true.
+  supported_by: [EV-0152]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-E008
+  title: >-
+    The deprecated meds_etl_mimic route produces a different dataset: v2.2 only, other codes, other timing rules
+  statement: >-
+    meds_etl's meds_etl_mimic supports only MIMIC-IV 2.2 and is marked as superseded. It uses different codes (MIMIC_IV_ITEM/,
+    MIMIC_IV_LABITEM/, ICD9CM/, NDC/), times ICU events at storetime, maps microbiology, services, datetimeevents,
+    ingredientevents and prescriptions (with dose) but not emar or pharmacy, places procedures_icd and HCPCS codes
+    at the chartdate midnight (not discharge), ignores icustays, and takes death from dod only. Results from the
+    two routes are not comparable, and the procedure and HCPCS timing in this route leaks billing codes into the
+    stay.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: meds_etl commit 319ed76 (meds_etl_mimic)
+  observed_in: [MIMIC_IV_MEDS@HEAD]
+  tags: ['etl:version-drift', 'etl:design-choice', 'leakage:late-timestamped-codes']
+  severity: medium
+  supported_by: [EV-0153, EV-0154, EV-0155]
+  related:
+  - {id: MIMIC-IV-L015, relation: related_to}
+  - {id: MIMIC-IV-M006, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-S001
+  title: MEDS-DEV pins MIMIC-IV-MEDS 0.4.0 while results and audits already use 0.5.0 builds
+  statement: >-
+    The MEDS-DEV entry for MIMIC-IV builds v3.1 with MIMIC-IV-MEDS==0.4.0; the latest release is 0.5.1. Nothing
+    in MEDS-DEV checks that the dataset a task or model runs on was built with the pinned version: an open pull
+    request that adds such a check lists MIMIC-IV as pinned at 0.4.0 while a recent audit ran on a 0.5.0 build,
+    and task documentation cites 0.5.0 builds. Because 0.5.0 moved HCPCS events, results on 0.4.0 and 0.5.x builds
+    have different inputs.
+  scope: meds-dev
+  dataset_version: '3.1'
+  etl_version: 0.4.0 (MEDS-DEV pin; MEDS-DEV commit ec07466)
+  observed_in: [MIMIC_IV_MEDS@0.4.0]
+  tags: ['etl:version-drift', 'meds-dev:task-support']
+  severity: medium
+  supported_by: [EV-0029, EV-0031, EV-0156]
+  related:
+  - {id: MIMIC-IV-L003, relation: related_to}
+  - {id: MIMIC-IV-E001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-S002
+  title: 168 of 252 MEDS-DEV task files list MIMIC-IV, but the dataset README names only eight
+  statement: >-
+    Task support is recorded in each task file's metadata.supported_datasets; a dataset is unlisted for a task when
+    a split has fewer than 10 positives or negatives with ACES 0.8.2. At commit ec07466, 168 of 252 task files list
+    MIMIC-IV: 61 new_diagnosis/after_discharge_30d_blackout, 44 disease_progression, 20 mortality, 13 other new_diagnosis,
+    12 abnormal_lab, 8 readmission, 5 length_of_stay and 2 icu_transfer tasks, plus mortality/post_discharge/32d.
+    The dataset README's 'Every current task' list still names only eight first-24h tasks. Tasks not listed for
+    MIMIC-IV include all surgery- and CTPA-based tasks, the next_result lab tasks and the hyperkalemia, hypoglycemia
+    and hypoxemia tasks.
+  scope: meds-dev
+  dataset_version: '3.1'
+  etl_version: 0.4.0 (MEDS-DEV pin; MEDS-DEV commit ec07466)
+  observed_in: [MIMIC_IV_MEDS@0.4.0]
+  tags: ['meds-dev:task-support']
+  severity: info
+  supported_by: [EV-0157, EV-0158, EV-0159]
+  verification: inferred
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-S003
+  title: >-
+    The MEDS-DEV hemoglobin and WBC predicates use rarely used lab itemids instead of the main hematology items
+  statement: >-
+    The MIMIC-IV predicates define hemoglobin as hospital lab 50811 (hemoglobin from the blood-gas panel) or ICU
+    chart item 220228, and WBC as lab 51300 or chart item 220546. The mimic-code lab map lists both 50811 and 51222
+    as 'Hemoglobin' with row counts of 117,417 against 3,338,828, and 51300 'WBC Count' with 27,336 rows against
+    3,321,183 for 51301 'White Blood Cells' (annotated as a duplicate of 51300); ricu uses 51222 and 51301. The
+    anemia and leukocytosis tasks therefore rest mostly on the ICU chart copies and a small fraction of hospital
+    lab results, and largely ignore ward measurements. Not raised in a MEDS-DEV issue at the time of reading.
+  scope: meds-dev
+  dataset_version: '3.1'
+  etl_version: 0.4.0 (MEDS-DEV pin; MEDS-DEV commit ec07466)
+  observed_in: [MIMIC_IV_MEDS@0.4.0]
+  tables: [labevents, chartevents]
+  tags: ['meds-dev:predicates', 'coding:local-ids']
+  severity: high
+  affects_tasks: [abnormal_lab/cbc/anemia, abnormal_lab/cbc/leukocytosis]
+  mitigation: >-
+    Add LAB//RESULT//51222//g/dL and LAB//RESULT//51301//K/uL to the predicates and re-extract the cohorts.
+  supported_by: [EV-0160, EV-0109, EV-0161]
+  related:
+  - {id: MIMIC-IV-S004, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-S004
+  title: >-
+    MEDS-DEV lab predicates match one exact item-and-unit code, and mean arterial pressure exists only in ICU charting
+  statement: >-
+    Each MIMIC-IV lab predicate is an exact code such as LAB//RESULT//50912//mg/dL, so results of the same item
+    recorded without a unit (//UNK) or in another unit are not matched. Creatinine has no ICU chart item in the
+    predicates, and the MAP predicate uses only ICU chart items (220052, 220181, 225312), so the hypotension task
+    can only see patients while in the ICU although its trigger is hospital admission. Thresholds are applied without
+    unit conversion. Hospital admission and discharge predicates match by prefix, so every admission type (including
+    observation stays) triggers.
+  scope: meds-dev
+  dataset_version: '3.1'
+  etl_version: 0.4.0 (MEDS-DEV pin; MEDS-DEV commit ec07466)
+  observed_in: [MIMIC_IV_MEDS@0.4.0]
+  tables: [labevents, chartevents, admissions]
+  tags: ['meds-dev:predicates', 'missing:units', 'missing:partial-cohort']
+  severity: medium
+  affects_tasks: [abnormal_lab, abnormal_lab/vital/hypotension/first_24h]
+  supported_by: [EV-0162, EV-0163, EV-0164]
+  related:
+  - {id: MIMIC-IV-S003, relation: related_to}
+  - {id: MIMIC-IV-C002, relation: related_to}
+  - {id: MIMIC-IV-M001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-S005
+  title: >-
+    MEDS_DEATH means different things across datasets; on MIMIC-IV it includes out-of-hospital deaths up to a year
+  statement: >-
+    MEDS-DEV mortality tasks match MEDS_DEATH on every dataset. On MIMIC-IV the code is the in-hospital deathtime
+    or else the state-linked date of death up to one year after the last discharge; on eICU it is a hospital discharge
+    with status Expired, and other ICU datasets differ again. Post-discharge and fixed-horizon mortality on MIMIC-IV
+    therefore includes deaths that datasets without follow-up cannot record, so prevalence and difficulty are not
+    comparable across datasets; MEDS-DEV removed datasets with no post-discharge death recording from mortality/post_discharge/32d
+    but lists MIMIC-IV.
+  scope: meds-dev
+  dataset_version: '3.1'
+  etl_version: 0.4.0 (MEDS-DEV pin; MEDS-DEV commit ec07466)
+  observed_in: [MIMIC_IV_MEDS@0.4.0]
+  tags: ['leakage:death-source', 'meds-dev:task-support']
+  severity: medium
+  affects_tasks: [mortality/post_discharge/32d, mortality/fixed_horizon, readmission/hospital_or_death/30d]
+  supported_by: [EV-0165, EV-0037, EV-0042]
+  related:
+  - {id: MIMIC-IV-L008, relation: related_to}
+  - {id: MIMIC-IV-L007, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: MIMIC-IV-S006
+  title: >-
+    MEDS-DEV removed its phenotyping tasks after MIMIC-IV scored AUROC 1.0: the stay's diagnoses sit at the discharge
+    trigger
+  statement: >-
+    Three phenotyping tasks predicted, at discharge, a diagnosis recorded during the stay. Because the ETL stamps
+    the stay's ICD codes at the discharge time, the label code was inside the default input window; accepted results
+    on MIMIC-IV reached AUROC 1.0000 for heart failure, septicemia and acute kidney failure. The tasks were removed.
+    The remaining diagnosis-outcome tasks exclude the index stay's own codes by ending windows one second before
+    the trigger or by a blackout, and an audit note says death codes had been a shortcut on MIMIC-IV progression
+    tasks before a death exclusion was added.
+  scope: meds-dev
+  dataset_version: '3.1'
+  etl_version: 0.4.0 (MEDS-DEV pin; MEDS-DEV commit ec07466)
+  observed_in: [MIMIC_IV_MEDS@0.4.0]
+  tags: ['leakage:label-in-codes', 'leakage:end-of-stay-timestamp', 'meds-dev:task-support']
+  severity: medium
+  affects_tasks: [new_diagnosis, disease_progression]
+  supported_by: [EV-0166, EV-0167, EV-0168]
+  related:
+  - {id: MIMIC-IV-L002, relation: related_to}
+  - {id: MIMIC-IV-T005, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'

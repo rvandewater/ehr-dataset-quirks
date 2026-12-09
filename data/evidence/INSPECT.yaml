@@ -1,0 +1,210 @@
+# Evidence records (sources that were opened). Schema: schema/evidence.schema.json. IDs are stable and global.
+dataset: INSPECT
+evidence:
+- id: EV-0875
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT/README.md
+  title: MEDS-DEV datasets/INSPECT/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    CTPA trigger section. PE diagnosis task: none; note table has no text. Censoring and prevalence comparison.
+    No subject_splits.parquet. No discharge events. Readmission rates by definition. PH predicate and prevalences.
+    README count. Task mapping. Visit codes. MEDS_BIRTH/MEDS_DEATH present. Readmission rates. CPT4/71275. discharged_to
+    absent. No DRG mentioned. Censoring. Task notes.
+- {id: EV-0876, type: issue, url: 'https://github.com/som-shahlab/INSPECT_public/issues/13', title: 'INSPECT_public
+    #13: EHR codes for CT', source: som-shahlab/INSPECT_public, source_date: '2025-05-31', accessed: '2026-12-09',
+  summary: 'Maintainer: acquisition date cannot be released; ordering datetime is the prediction time.'}
+- id: EV-0877
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md
+  title: MEDS-DEV datasets/INSPECT-OMOP/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    CPT 71275 section and the resulting prevalences. 17.6% to 1.9% at 00:00:00; 17.1% at 23:59:59. Random 80/10/10
+    splits. Unlisted tasks and the death/discharge figures. Hospital stay figures. ICU section. prefer_source=true;
+    predicates adapted. README counts and listing rule. Changes from 0.6.0. Date-only deaths. Unlisted tasks. Billing
+    guard. Cohort figures. Effect on INSPECT. Duplicates dropped. GENDER//0 for fewer than 11 persons. Changes on
+    INSPECT. Listing rule. INSPECT example.
+- id: EV-0878
+  type: paper
+  url: https://arxiv.org/abs/2311.10798v1
+  title: >-
+    Huang et al., INSPECT: A Multimodal Dataset for Pulmonary Embolism Diagnosis and Prognosis (arXiv 2311.10798v1)
+  source: arxiv.org
+  source_date: '2023-11-17'
+  accessed: '2026-12-09'
+  summary: >-
+    Label definition, prediction-time shift and limitations (NLP labels, impressions only). Censored patients excluded.
+    De-identification: random time shifts per patient, dates in 2100-2200. Split definition. Mortality source. Limitations:
+    only impressions released. Cohort exclusions. Cohort flow and limitations (single site). 19,402 patients, 23,248
+    studies. 23,248 studies of 19,402 patients. De-identification. Timestamps are absolute (shifted) datetimes.
+- id: EV-0879
+  type: code
+  url: >-
+    https://github.com/som-shahlab/INSPECT_public/blob/01f58306a08453619afac6ab7ca5e158be697d07/ehr/2_generate_labels_and_features.py
+  title: INSPECT_public ehr/2_generate_labels_and_features.py
+  source: som-shahlab/INSPECT_public
+  source_date: '2025-05-20'
+  accessed: '2026-12-09'
+  summary: >-
+    Labels read from the cohort file; 'Censored' skipped. Commented-out SourceCodeLabeler (around L284).
+- id: EV-0880
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py
+  title: meds_etl src/meds_etl/omop.py
+  source: Medical-Event-Data-Standard/meds_etl
+  source_date: '2026-11-28'
+  accessed: '2026-12-09'
+  summary: >-
+    cast_to_datetime (L119-142), metadata columns incl. 'end' (L285-309). Visit event and discharged_to event definition
+    (L672-729). Source concept preferred (L206-233). Tables converted. note table: note_text as text value (L672-729).
+    person events. No splits written. Null codes dropped (L311). Code metadata (L485-499).
+- {id: EV-0881, type: issue, url: 'https://github.com/som-shahlab/INSPECT_public/issues/10', title: 'INSPECT_public
+    #10: The code is not compatible with redivis dataset', source: som-shahlab/INSPECT_public, source_date: '2025-03-18',
+  accessed: '2026-12-09', summary: study_mapping file links impression_id and person_id. Code incompatible with
+    Redivis data.}
+- {id: EV-0882, type: issue, url: 'https://github.com/som-shahlab/INSPECT_public/issues/6', title: 'INSPECT_public
+    #6: Missing inspect_cohort.csv', source: som-shahlab/INSPECT_public, source_date: '2025-02-04', accessed: '2026-12-09',
+  summary: inspect_cohort.csv missing.}
+- {id: EV-0883, type: issue, url: 'https://github.com/som-shahlab/INSPECT_public/issues/3', title: 'INSPECT_public
+    #3: inconsistent ids for images and reports', source: som-shahlab/INSPECT_public, source_date: '2024-02-17',
+  accessed: '2026-12-09', summary: Early ID inconsistency.}
+- {id: EV-0884, type: issue, url: 'https://github.com/som-shahlab/INSPECT_public/issues/7', title: 'INSPECT_public
+    #7: Request for training, validation and test split', source: som-shahlab/INSPECT_public, source_date: '2025-02-06',
+  accessed: '2026-12-09', summary: Splits file published on AIMI.}
+- id: EV-0885
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT/predicates.yaml
+  title: MEDS-DEV datasets/INSPECT/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    hospital_admission and visit_ip_admission predicates. icu_admission predicate and excluded concept. Comments
+    on the lab predicates. hospital_admission. icu_admission. Visit regex. Diagnosis regexes. creatinine. Lab predicates.
+    sodium. hemoglobin. platelets. wbc. bicarbonate. map.
+- id: EV-0886
+  type: landing-page
+  url: https://redivis.com/datasets/dzc6-9jyt6gapt
+  title: INSPECT EHR on Redivis (overview, usage, table list; read through the public Redivis API)
+  source: redivis.com
+  source_date: '2026-08-20'
+  accessed: '2026-12-09'
+  summary: >-
+    'All clinical note text is redacted'; note table 9,743,272 rows. De-identification summary. person table 19,390
+    rows. Usage requirements; MEDS and Linkage file tables. death rows. Overview.
+- {id: EV-0887, type: issue, url: 'https://github.com/som-shahlab/INSPECT_public/issues/19', title: 'INSPECT_public
+    #19: 12_month_PH: commented SourceCodeLabeler vs PH results in paper', source: som-shahlab/INSPECT_public, source_date: '2026-05-20',
+  accessed: '2026-12-09', summary: Open question on the discrepancy.}
+- id: EV-0888
+  type: code
+  url: >-
+    https://github.com/som-shahlab/INSPECT_public/blob/01f58306a08453619afac6ab7ca5e158be697d07/cohort/2.%20Define%20Cohort.py
+  title: INSPECT_public cohort/2. Define Cohort.py
+  source: som-shahlab/INSPECT_public
+  source_date: '2025-05-20'
+  accessed: '2026-12-09'
+  summary: CTPA selection by procedure_source_value strings; linkage of studies within +/-10 days.
+- {id: EV-0889, type: issue, url: 'https://github.com/som-shahlab/INSPECT_public/issues/12', title: 'INSPECT_public
+    #12: some scans seem non-contrast or inconsistent', source: som-shahlab/INSPECT_public, source_date: '2025-05-22',
+  accessed: '2026-12-09', summary: Maintainer reply.}
+- id: EV-0890
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/predicates.yaml
+  title: MEDS-DEV datasets/INSPECT-OMOP/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: Predicate patterns. hospital_discharge. icu_discharge.
+- {id: EV-0891, type: issue, url: 'https://github.com/rvandewater/OMOP_MEDS/issues/50', title: 'OMOP_MEDS #50: Categorical
+    results are dropped from measurement and observation', source: rvandewater/OMOP_MEDS, source_date: '2026-11-28',
+  accessed: '2026-12-09', summary: Counts on INSPECT. Issue with counts.}
+- {id: EV-0892, type: issue, url: 'https://github.com/rvandewater/OMOP_MEDS/issues/48', title: 'OMOP_MEDS #48: Event
+    codes built from concept_id collide with real codes', source: rvandewater/OMOP_MEDS, source_date: '2026-11-28',
+  accessed: '2026-12-09', summary: Counts and collisions on INSPECT. Issue with counts.}
+- id: EV-0893
+  type: docs
+  url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/upgrading.md
+  title: 'OMOP_MEDS docs: upgrading (v0.7.0)'
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-02'
+  accessed: '2026-12-09'
+  summary: >-
+    0.7.0 changes. 0.7.0: guard on by default (PRs #98, #104). 0.7.0 change. 0.6.x vs 0.7.0. 0.7.0 breaking change.
+    0.6.x unit. Upgrade notes.
+- id: EV-0894
+  type: landing-page
+  url: >-
+    https://aimi.stanford.edu/datasets/inspect-Multimodal-Dataset-for-Pulmonary-Embolism-Diagnosis-and-Prognosis
+  title: 'Stanford AIMI: INSPECT dataset page'
+  source: aimi.stanford.edu
+  source_date: null
+  accessed: '2026-12-09'
+  summary: 19,438 patients; partial first release. Page gives 10.71718/aqrb-et67.
+- {id: EV-0895, type: landing-page, url: 'https://api.datacite.org/dois/10.71718/aqrb-et67', title: 'DataCite record
+    for 10.71718/aqrb-et67 (registered as LERA: Lower Extremity Radiographs)', source: api.datacite.org, source_date: null,
+  accessed: '2026-12-09', summary: Title registered for the DOI.}
+- {id: EV-0896, type: landing-page, url: 'https://api.datacite.org/dois/10.71718/tme3-kj32', title: 'DataCite record
+    for 10.71718/tme3-kj32 (INSPECT, Stanford AIMI, 2023)', source: api.datacite.org, source_date: null, accessed: '2026-12-09',
+  summary: INSPECT record.}
+- {id: EV-0897, type: landing-page, url: 'https://api.datacite.org/dois/10.57761/ak51-d519', title: 'DataCite record
+    for 10.57761/ak51-d519 (INSPECT EHR, Redivis, 2025)', source: api.datacite.org, source_date: null, accessed: '2026-12-09',
+  summary: INSPECT EHR record.}
+- {id: EV-0898, type: issue, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/410', title: 'MEDS-DEV
+    #410: INSPECT dataset cites the DOI of a different dataset (LERA)', source: Medical-Event-Data-Standard/MEDS-DEV,
+  source_date: '2026-12-04', accessed: '2026-12-09', summary: Open MEDS-DEV issue.}
+- id: EV-0899
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT/dataset.yaml
+  title: MEDS-DEV datasets/INSPECT/dataset.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: dataset.yaml links the same DOI.
+- id: EV-0900
+  type: docs
+  url: >-
+    https://github.com/som-shahlab/inspect-website/blob/3cb6449aa5a5a75c342a74dc87b7db1ba05527e3/content/docs
+  title: inspect-website repository, docs pages
+  source: som-shahlab/inspect-website
+  source_date: '2024-06-13'
+  accessed: '2026-12-09'
+  summary: Docs pages.
+- {id: EV-0901, type: issue, url: 'https://github.com/som-shahlab/INSPECT_public/issues/20', title: 'INSPECT_public
+    #20: Data dictionary', source: som-shahlab/INSPECT_public, source_date: '2026-05-21', accessed: '2026-12-09',
+  summary: Data dictionary request.}
+- id: EV-0902
+  type: docs
+  url: >-
+    https://github.com/som-shahlab/INSPECT_public/blob/01f58306a08453619afac6ab7ca5e158be697d07/README.md
+  title: INSPECT_public README.md
+  source: som-shahlab/INSPECT_public
+  source_date: '2025-05-20'
+  accessed: '2026-12-09'
+  summary: FEMR 0.0.20.
+- {id: EV-0903, type: landing-page, url: 'https://redivis.com/api/v1/datasets/shahlab.inspect_ehr:dzc6/versions',
+  title: 'Redivis API: INSPECT EHR version list', source: redivis.com, source_date: null, accessed: '2026-12-09',
+  summary: Version list.}
+- {id: EV-0904, type: issue, url: 'https://github.com/som-shahlab/INSPECT_public/issues/17', title: 'INSPECT_public
+    #17: What is meds_omop_inspect and meds_reader_omop_inspect', source: som-shahlab/INSPECT_public, source_date: '2026-01-16',
+  accessed: '2026-12-09', summary: Folder names in the download.}
+- id: EV-0905
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/readmission/after_ctpa/30d.yaml
+  title: MEDS-DEV tasks/readmission/after_ctpa/30d.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: Task definition and links to the official labelers.

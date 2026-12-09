@@ -1,0 +1,1346 @@
+# Findings of one dataset. Schema: schema/finding.schema.json. Evidence records: data/evidence/. See AGENTS.md.
+dataset: HiRID
+findings:
+- id: HiRID-I001
+  title: >-
+    Latest release is 1.1.1 (18 Feb 2021); three versions exist and the dataset has not changed since
+  statement: >-
+    PhysioNet lists three versions: 1.0 (31 May 2020, DOI 10.13026/hz5m-md48), 1.1 (4 Feb 2021, DOI 10.13026/mn2d-nq25)
+    and 1.1.1 (18 Feb 2021, DOI 10.13026/nkwc-js72; 'latest' DOI 10.13026/323r-nk04). No newer version is listed
+    as of the check date, so every current tool (ricu, HiRID-ICU-Benchmark, the MEDS ETL) targets 1.1.1.
+  scope: dataset
+  dataset_version: 1.1.1
+  tags: ['identity:version-change']
+  severity: info
+  supported_by: [EV-0527, EV-0528, EV-0529, EV-0530]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-I002
+  title: >-
+    Release notes only describe changes from 1.0; what 1.1.1 changed relative to 1.1 is not documented
+  statement: >-
+    The 1.1 and the 1.1.1 landing pages carry the same release notes ('Changes from version 1.0'): the discharge_status
+    column (alive/dead/unknown) was added to the general table, and the unit of troponin (variable ids 24000538,
+    24000806) was corrected so that all measurements are in ng/l. Nothing states what differs between 1.1 and 1.1.1,
+    and the documentation site says discharge_status is 'Available from version 1.1.1'. Work done on 1.0 has no
+    mortality label and partly wrong troponin units.
+  scope: dataset
+  dataset_version: 1.1.1
+  tables: [general_table, observation_tables]
+  tags: ['identity:version-change', 'quality:documentation-drift']
+  severity: low
+  supported_by: [EV-0531, EV-0529, EV-0532, EV-0533, EV-0534]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-I003
+  title: >-
+    Access needs PhysioNet credentialing, CITI training, a DUA and a per-project review by the contributors
+  statement: >-
+    HiRID is under the PhysioNet Contributor Review Health Data License 1.5.0: besides credentialing, CITI 'Data
+    or Specimens Only Research' training and the DUA, each user must submit a request with a specific research question
+    that the dataset contributors review. Users have publicly reported requests pending for weeks to months. There
+    is no public demo subset, so nothing about the data can be tested without access.
+  scope: dataset
+  dataset_version: 1.1.1
+  tags: ['identity:access']
+  severity: info
+  supported_by: [EV-0527, EV-0535, EV-0536, EV-0537]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-I004
+  title: The number of variables is stated as 681, 685, 710 and 712 in different official places
+  statement: >-
+    The PhysioNet abstract and the structure page say 681 variables, the PhysioNet data description says 685, the
+    documentation home page and the HiRID-ICU-Benchmark paper say 712 (the paper's appendix says 710, as does Hyland
+    et al.), and the released reference file has 712 rows (147 Observation, 565 Pharma) per the ETL's profiling
+    and ricu. The live variable spreadsheet has 714 rows (149 Observation, 565 Pharma). Counts of 'variables' are
+    therefore reference-table rows, not distinct clinical concepts.
+  scope: dataset
+  dataset_version: 1.1.1
+  tables: [hirid_variable_reference]
+  tags: ['quality:documentation-drift', 'coding:local-ids']
+  severity: low
+  supported_by: [EV-0527, EV-0538, EV-0532, EV-0539, EV-0540, EV-0541, EV-0533]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-I005
+  title: >-
+    The public release (33,905 admissions) is smaller than the cohort of the describing paper (36,098)
+  statement: >-
+    Hyland et al. describe a source database of 54,225 ICU admissions with 4,959 variables, reduced by exclusion
+    criteria to 36,098 admissions and 710 variables. The PhysioNet release holds 33,905 admissions (general_table
+    rows) and about 150 observation variables plus 565 drug ids. The landing page does not explain the difference
+    of about 2,200 admissions, so cohort numbers from the paper cannot be reproduced exactly from the public data.
+  scope: dataset
+  dataset_version: 1.1.1
+  tables: [general_table]
+  tags: ['missing:partial-cohort']
+  severity: low
+  supported_by: [EV-0542, EV-0527, EV-0540, EV-0539]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-I006
+  title: >-
+    Single-centre adult mixed ICU in Bern, 2008-2016; the study cohort excluded several patient groups
+  statement: >-
+    All stays are from one unit, the Department of Intensive Care Medicine of Bern University Hospital (60 beds,
+    more than 6,500 admissions a year), January 2008 to June 2016. The describing paper excluded admissions before
+    2008 (unstable variable identifiers), patients younger than 16 or older than 100, patients on full mechanical
+    circulatory support, patients without data for determining circulatory failure and patients who declined data
+    use. In the release the age values run from 20 to 90 in 5-year bins. Whether every paper exclusion applies to
+    the public files is not stated on the landing page.
+  scope: dataset
+  dataset_version: 1.1.1
+  tables: [general_table]
+  tags: ['missing:partial-cohort']
+  severity: low
+  supported_by: [EV-0527, EV-0542, EV-0543]
+  verification: inferred
+  date_checked: '2026-12-08'
+- id: HiRID-T001
+  title: >-
+    Dates are shifted by a random offset into 2100-2200; time of day, weekday and season are kept
+  statement: >-
+    Every admission is shifted by a random offset so that the admission date lies between 2100 and 2200; the documentation
+    says seasonality, time of day and day of week were preserved. The real year is lost, so calendar trends, temporal
+    (by-year) splits and cross-dataset period matching are impossible; the benchmark authors used a random split
+    for this reason. The MEDS ETL emits the shifted timestamps as supplied.
+  scope: dataset
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [general_table, observation_tables, pharma_records]
+  tags: ['time:date-shifted']
+  severity: medium
+  mitigation: >-
+    Use only within-stay relative time; do not build year-based splits or compare calendar periods.
+  supported_by: [EV-0527, EV-0532, EV-0539, EV-0544]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-T002
+  title: >-
+    Units were rewritten to the latest unit in use so that the admission period cannot be inferred
+  statement: >-
+    As part of de-identification, measurements and medications whose unit changed over time were converted to the
+    latest unit. Unit changes and similar practice shifts between 2008 and 2016 are therefore not visible, and together
+    with the date shift there is no way to place a stay in the collection period or to study drift.
+  scope: dataset
+  dataset_version: 1.1.1
+  tables: [observation_tables, pharma_records]
+  tags: ['quality:source-system-change', 'time:date-shifted']
+  severity: low
+  supported_by: [EV-0527, EV-0542]
+  related:
+  - {id: HiRID-T001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-T003
+  title: Each patientid is one ICU admission; readmissions of the same person cannot be linked
+  statement: >-
+    HiRID generates a new 'Patient ID' for every ICU (re-)admission and states that multiple admissions of one patient
+    cannot be identified. The MEDS subject_id is this patientid, so a MEDS subject is an ICU stay, not a person:
+    there is no prior history, no readmission label and no count of earlier stays. Readmission, post-discharge and
+    longitudinal tasks cannot be defined.
+  scope: dataset
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [general_table]
+  tags: ['structure:stay-definition', 'missing:linkage']
+  severity: high
+  affects_tasks: [readmission, mortality/post_discharge, new_diagnosis, disease_progression]
+  supported_by: [EV-0527, EV-0545, EV-0544, EV-0546, EV-0541]
+  related:
+  - {id: HiRID-L001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-L001
+  title: >-
+    Train, tuning and held-out splits are by ICU stay, so one person's stays can fall in different splits
+  statement: >-
+    Because readmissions carry unrelated ids, any split by patientid (the MEDS subject split, the benchmark's random
+    70/15/15 split) can put two stays of the same person into training and test data. The size of the overlap cannot
+    be measured from the release. The 0.3.0 build assigns 27,124 / 3,390 / 3,391 stays to train / tuning / held_out.
+  scope: dataset
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [general_table]
+  tags: ['leakage:split', 'missing:linkage']
+  severity: medium
+  mitigation: Report that splits are stay-level; no person-level split is possible.
+  supported_by: [EV-0527, EV-0547, EV-0539]
+  related:
+  - {id: HiRID-T003, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-08'
+- id: HiRID-T004
+  title: Age is given in 5-year bins with everyone above 89 set to 90
+  statement: >-
+    general_table.age is the age at admission, binned to 5 years; ages above 89 are set to 90. The release has 15
+    distinct values from 20 to 90. k-anonymisation was additionally applied to age, weight, height and sex; the
+    documentation does not say which records were altered by it.
+  scope: dataset
+  dataset_version: 1.1.1
+  tables: [general_table]
+  tags: ['time:age-capped', 'missing:censored-values']
+  severity: low
+  supported_by: [EV-0527, EV-0532, EV-0543, EV-0539]
+  related:
+  - {id: HiRID-E003, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-T005
+  title: >-
+    The general table has no ICU discharge time, no length of stay and no hospital admission or discharge
+  statement: >-
+    general_table has five columns: patientid, admissiontime, sex, age and discharge_status. There is no discharge
+    time, no length of stay, no hospital admission or discharge time and no discharge destination. The end of a
+    stay has to be inferred from the last recorded measurement, which every tool does differently: ricu and the
+    MEDS ETL use the last row of the observation table, the HiRID benchmark the first and last heart-rate measurement,
+    BlendedICU the last row of the imputed stage.
+  scope: dataset
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [general_table]
+  tags: ['structure:stay-definition', 'missing:concept-absent']
+  severity: high
+  affects_tasks: [length_of_stay, mortality/in_hospital, mortality/in_icu, mortality/decompensation]
+  supported_by: [EV-0532, EV-0548, EV-0539, EV-0549, EV-0550, EV-0545]
+  related:
+  - {id: HiRID-E001, relation: related_to}
+  - {id: HiRID-S002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-T006
+  title: >-
+    Bedside monitoring is stored about every 2 minutes; how values were sampled is not documented
+  statement: >-
+    Most bedside monitor parameters are recorded every 2 minutes, lab values every few hours at best. HiRID stays
+    are therefore very dense (the 0.3.0 MEDS build has a median of about 8,600 measurements per subject-day). The
+    sources read do not say whether a stored value is an instantaneous reading or an aggregate of the interval;
+    the observation status flag 16 is documented only as 'compressed' and is set on 520.6M of the 777M observation
+    rows.
+  scope: dataset
+  dataset_version: 1.1.1
+  tables: [observation_tables]
+  tags: ['time:resolution', 'missing:sampling-aggregation']
+  severity: info
+  supported_by: [EV-0527, EV-0539, EV-0532, EV-0551, EV-0547]
+  verification: inferred
+  date_checked: '2026-12-08'
+- id: HiRID-T007
+  title: >-
+    Observations carry a measurement time (datetime) and an entry time (entertime); the ETL uses datetime only
+  statement: >-
+    observation_tables has datetime ('time point the observation was made') and entertime ('time point the entry
+    was made into the data base'); pharma_records has givenat and enteredentryat. The MEDS ETL times events at datetime
+    and givenat and drops the entry times. Lab results therefore sit at the sample time, before the result could
+    have been known, and manually documented values sit at the time they refer to rather than when they were typed
+    in. Models with short input windows see such values slightly early.
+  scope: etl
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [observation_tables, pharma_records]
+  tags: ['time:charttime-vs-storetime', 'missing:etl-dropped', 'etl:design-choice']
+  severity: medium
+  affects_tasks: [abnormal_lab, mortality, length_of_stay]
+  mitigation: >-
+    For strict real-time evaluation rebuild with entertime, or add a gap after the input window.
+  supported_by: [EV-0532, EV-0552, EV-0553, EV-0551, EV-0542]
+  related:
+  - {id: HiRID-Q001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-T008
+  title: >-
+    About 9,300 stays have observations before admissiontime; cumulative variables can start at noon
+  statement: >-
+    The ETL's full-run check found 9,345 subjects whose first observation precedes general_table.admissiontime,
+    all within 60 minutes. The benchmark code estimates the true admission as the earlier of admissiontime and the
+    first heart-rate measurement. The benchmark paper adds that the first record of the cumulative fluid variables
+    is stamped at noon by default, 'which could be much earlier than the admission time'. In MEDS these events precede
+    ICU_ADMISSION, so windows that start at the admission event miss them.
+  scope: dataset
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [general_table, observation_tables]
+  tags: ['structure:stay-definition', 'quality:events-outside-stay']
+  severity: low
+  supported_by: [EV-0546, EV-0554]
+  contradicted_by: [EV-0539]
+  related:
+  - {id: HiRID-C008, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-T009
+  title: >-
+    The merged and imputed stages are derived products with 18 meta-variables; the ETL does not read them
+  statement: >-
+    Besides the raw stage, the release ships a merged stage (18 meta-variables from the circulatory-failure paper
+    on the original sparse time grid) and an imputed stage (the same variables on a 5-minute grid, filled with imputed
+    values, time as seconds since admission). Some patients are missing from these stages. The documentation recommends
+    the raw data for regular projects, and HIRID_MEDS reads only the raw_stage parquet files and the reference tables.
+  scope: dataset
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [merged_stage, imputed_stage]
+  tags: ['missing:sampling-aggregation', 'time:relative-time', 'etl:design-choice']
+  severity: info
+  supported_by: [EV-0527, EV-0532, EV-0530, EV-0549]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-T010
+  title: >-
+    Stays are short: median about one day, so 24-48 hour task windows keep under a third of the cohort
+  statement: >-
+    The benchmark paper reports a median ICU length of stay of 0.95 days (range up to 28 days) and the MEDS build's
+    summary statistics a median per-subject follow-up of 1.0 day (75th percentile 2.2 days). MEDS-DEV tasks that
+    need a 48-hour stay kept 9,150 of 33,905 stays for in-ICU mortality when the dataset was added.
+  scope: dataset
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tags: ['structure:stay-definition', 'meds-dev:task-support']
+  severity: medium
+  affects_tasks: [mortality, length_of_stay, abnormal_lab]
+  supported_by: [EV-0539, EV-0547, EV-0555]
+  related:
+  - {id: HiRID-S006, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-L002
+  title: >-
+    Mortality is one flag: alive or dead at ICU discharge; no time of death and nothing after the ICU
+  statement: >-
+    The only outcome is general_table.discharge_status, 'ICU (not hospital) discharge: alive, dead or unknown'.
+    There is no time or date of death, no hospital mortality and no follow-up after ICU discharge. A patient who
+    leaves the ICU alive and dies on the ward counts as alive. In-hospital, 28-day or any fixed-horizon mortality
+    cannot be derived, and HiRID 'mortality' is not comparable with hospital mortality in MIMIC or eICU.
+  scope: dataset
+  dataset_version: 1.1.1
+  tables: [general_table]
+  tags: ['leakage:death-source', 'missing:death-followup']
+  severity: high
+  affects_tasks: [mortality/in_hospital, mortality/fixed_horizon, mortality/post_discharge]
+  supported_by: [EV-0532, EV-0531, EV-0539, EV-0556, EV-0557]
+  related:
+  - {id: HiRID-L003, relation: related_to}
+  - {id: HiRID-E001, relation: related_to}
+  - {id: HiRID-S002, relation: related_to}
+  - {id: HiRID-S003, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-L003
+  title: >-
+    239 stays have no discharge status; the ETL, ricu and the benchmark all count them as survivors
+  statement: >-
+    discharge_status is 'alive' for 31,604 stays, 'dead' for 2,062 and missing for 239 (0.7%). HIRID_MEDS emits
+    MEDS_DEATH only when the status is not 'alive' and treats a null as not dead, so these 239 stays are negatives
+    in every mortality task; ricu and the HiRID benchmark do the same, while BlendedICU drops them. Compared with
+    2,062 deaths, 239 unknowns are enough to move mortality estimates.
+  scope: etl
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [general_table]
+  tags: ['leakage:death-source', 'missing:informative', 'etl:design-choice']
+  severity: medium
+  affects_tasks: [mortality]
+  mitigation: >-
+    Exclude subjects without a known discharge status (not identifiable from the MEDS output alone).
+  supported_by: [EV-0543, EV-0545, EV-0558, EV-0539, EV-0559, EV-0560, EV-0556]
+  related:
+  - {id: HiRID-L002, relation: related_to}
+  - {id: HiRID-E001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-E001
+  title: >-
+    ICU_DISCHARGE and MEDS_DEATH are constructed: both sit at the stay's last observation timestamp
+  statement: >-
+    HiRID has no discharge or death time, so HIRID_MEDS places ICU_DISCHARGE at the latest observation_tables.datetime
+    of the stay and MEDS_DEATH at the same timestamp when discharge_status is not 'alive'. Both are end-of-record
+    markers, not recorded clinical times: the last observation may be a late lab or a mistyped timestamp, and monitoring
+    can stop before the patient leaves. Death and discharge always tie, pharma records are not considered (2 stays
+    have a medication after their discharge), and one stay without observations has no discharge event (33,904 discharges
+    for 33,905 admissions).
+  scope: etl
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [general_table, observation_tables]
+  tags: ['leakage:end-of-stay-timestamp', 'leakage:death-source', 'etl:design-choice', 'time:ties-ordering']
+  severity: high
+  affects_tasks: [mortality/in_icu, mortality/in_hospital, mortality/decompensation, mortality/next_24h, mortality/fixed_horizon,
+    length_of_stay]
+  mitigation: >-
+    Treat both codes as censoring markers; never use them or the absence of later data as input features.
+  supported_by: [EV-0545, EV-0543, EV-0546, EV-0558, EV-0165]
+  related:
+  - {id: HiRID-T005, relation: related_to}
+  - {id: HiRID-L002, relation: related_to}
+  - {id: HiRID-L003, relation: related_to}
+  - {id: HiRID-Q001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-L004
+  title: >-
+    discharge_status is an outcome stored in the static patient table; do not load it as a static feature
+  statement: >-
+    general_table is the only patient-level table and holds the outcome next to sex and age. Pipelines that join
+    the whole general table as static features (for example a generic 'static.parquet') leak ICU mortality. HIRID_MEDS
+    does not emit the column as a static or admission-time event; it only becomes MEDS_DEATH at the end of the stay.
+  scope: dataset
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [general_table]
+  tags: ['leakage:outcome-in-static']
+  severity: medium
+  affects_tasks: [mortality]
+  supported_by: [EV-0532, EV-0539, EV-0545]
+  related:
+  - {id: HiRID-L002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-Q001
+  title: >-
+    Measurement timestamps can be mistyped; the source export had such artefacts in 8% of admissions
+  statement: >-
+    Hyland et al. report that the sample time can contain manual input errors 'such as an incorrect month or even
+    year', which disrupted the series or produced unreasonably long stays in 3,530 (8%) of admissions of their export;
+    they corrected gaps longer than a day. The landing page says raw data was changed only where needed for de-identification,
+    so such errors may remain in the release (not confirmed). Since HIRID_MEDS defines the end of stay as the maximum
+    datetime, one wrong late timestamp would move ICU_DISCHARGE and MEDS_DEATH.
+  scope: dataset
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [observation_tables]
+  tags: ['quality:known-errors', 'time:charttime-vs-storetime']
+  severity: medium
+  affects_tasks: [length_of_stay]
+  supported_by: [EV-0542, EV-0527, EV-0545, EV-0539]
+  related:
+  - {id: HiRID-E001, relation: related_to}
+  - {id: HiRID-T007, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-08'
+- id: HiRID-M001
+  title: >-
+    No diagnoses, ICD codes or comorbidities; the admission reason exists only as an APACHE group code
+  statement: >-
+    HiRID has no diagnosis table, no ICD or other coded diagnoses and no comorbidity information. The only diagnostic
+    information is the APACHE II or APACHE IV admission group, stored as observation variables (ids 9990002 and
+    9990004) for most stays and decoded with a separate mapping sheet. Diagnosis-based cohorts, comorbidity scores
+    and new-diagnosis tasks cannot be built.
+  scope: dataset
+  dataset_version: 1.1.1
+  tables: [observation_tables]
+  tags: ['missing:modality', 'missing:concept-absent', 'coding:standard-vocab']
+  severity: high
+  affects_tasks: [new_diagnosis, disease_progression]
+  supported_by: [EV-0561, EV-0533, EV-0562, EV-0563, EV-0471]
+  related:
+  - {id: HiRID-C010, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-M002
+  title: 'No microbiology, notes, procedures, imaging or waveforms: three raw tables only'
+  statement: >-
+    The raw release consists of the general table, the observation table and the pharma table, plus reference tables.
+    Free text was removed, and there are no culture or microbiology results, no procedure or surgery table, no imaging
+    and no waveforms. Infection has to be approximated from antibiotics alone, as YAIB does for sepsis (suspected
+    infection from antibiotics only), and ricu defines no body-fluid sampling concept for HiRID.
+  scope: dataset
+  dataset_version: 1.1.1
+  tables: [observation_tables, pharma_records, general_table]
+  tags: ['missing:modality']
+  severity: medium
+  affects_tasks: [postoperative_complication]
+  supported_by: [EV-0527, EV-0161, EV-0564, EV-0533]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-M003
+  title: No admission type, origin, unit type, ethnicity or discharge destination
+  statement: >-
+    Apart from sex and binned age, no demographic or administrative field is released. ricu has no admission-type
+    concept for HiRID, and BlendedICU fills origin and unit type with missing values and maps the discharge location
+    of survivors to 'unknown'. Surgical versus medical status can only be approximated from the APACHE group.
+  scope: dataset
+  dataset_version: 1.1.1
+  tables: [general_table]
+  tags: ['missing:concept-absent']
+  severity: low
+  affects_tasks: [icu_transfer]
+  supported_by: [EV-0532, EV-0565, EV-0560, EV-0539]
+  related:
+  - {id: HiRID-M001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-M004
+  title: Weight and height are observation variables, binned to 5 and sometimes interchanged
+  statement: >-
+    Body weight (variable 10000400, kg) and height (10000450, cm) are not in the general table; they are rows of
+    the observation table and become ordinary timed OBSERVATION events in MEDS. Both are binned to 5 units by the
+    de-identification. They were entered manually and were sometimes swapped in the source; the original pipeline
+    swapped them back when the BMI was implausible, the benchmark pipeline only removes out-of-range values.
+  scope: dataset
+  dataset_version: 1.1.1
+  tables: [observation_tables]
+  tags: ['missing:censored-values', 'quality:known-errors', 'coding:value-conventions']
+  severity: low
+  supported_by: [EV-0527, EV-0533, EV-0542, EV-0566, EV-0550]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-M005
+  title: Only arterial blood-gas bicarbonate exists; there is no serum bicarbonate or total CO2
+  statement: >-
+    The variable reference has a single bicarbonate variable, 'Bicarbonate [Moles/volume] in Arterial blood' (20004200),
+    a blood-gas value. MEDS-DEV's bicarbonate predicate uses it for the metabolic acidosis task, which on other
+    datasets is a chemistry-panel value; patients without arterial sampling have no bicarbonate at all. ricu defines
+    no total CO2 item for HiRID.
+  scope: dataset
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [observation_tables]
+  tags: ['missing:concept-absent', 'meds-dev:predicates']
+  severity: medium
+  affects_tasks: [abnormal_lab/blood_chemistry/metabolic_acidosis/first_24h]
+  supported_by: [EV-0533, EV-0567, EV-0161]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-M006
+  title: >-
+    Several routine labs are not among the released variables (no hematocrit, red cell count, prothrombin time)
+  statement: >-
+    The observation variable list has about 120 distinct names. It includes hemoglobin, MCH, MCHC, MCV, leukocytes
+    and platelets but no hematocrit, red blood cell count, RDW, basophils, eosinophils or HbA1c, and coagulation
+    is given as INR, aPTT, fibrinogen and factor activities rather than prothrombin time in seconds. ricu accordingly
+    has no HiRID item for hct, rbc, rdw, basos, eos, hba1c, pt or tri. Cross-dataset feature sets built on a full
+    blood count need to allow for these gaps.
+  scope: dataset
+  dataset_version: 1.1.1
+  tables: [hirid_variable_reference, observation_tables]
+  tags: ['missing:concept-absent']
+  severity: low
+  supported_by: [EV-0533, EV-0161, EV-0565]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-M007
+  title: >-
+    Body temperature is reported missing for about 40% of stays (user report, not confirmed by maintainers)
+  statement: >-
+    A user of the HiRID sample-code repository reported that 42% of patients have no body temperature measurement
+    (variable ids 400, 410, 7100), 39% even among stays longer than 24 hours, against under 3% in MIMIC or AUMCdb.
+    The issue has no maintainer answer, and the number was not re-checked here.
+  scope: dataset
+  dataset_version: 1.1.1
+  tables: [observation_tables]
+  tags: ['missing:concept-absent', 'missing:informative']
+  severity: low
+  supported_by: [EV-0568]
+  verification: unverified
+  date_checked: '2026-12-08'
+- id: HiRID-M008
+  title: >-
+    The ETL keeps givendose and doseunit of pharma records and drops route, infusion id and record status
+  statement: >-
+    pharma_records has givendose, cumulativedose, fluidamount_calc, cumulfluidamount_calc, doseunit, route, infusionid,
+    typeid, subtypeid and recordstatus. HIRID_MEDS emits one MEDICATION event per row at givenat with givendose
+    as numeric value and the dose unit in the code and text_value; everything else is dropped. Infusions can therefore
+    not be reassembled (no infusion id, no start or stop flag), routes are lost, and the 1.30M rows with a dose
+    of zero are ordinary events.
+  scope: etl
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [pharma_records]
+  tags: ['missing:etl-dropped', 'etl:design-choice', 'coding:value-conventions']
+  severity: medium
+  supported_by: [EV-0532, EV-0553, EV-0551, EV-0544]
+  related:
+  - {id: HiRID-C011, relation: related_to}
+  - {id: HiRID-M009, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-M009
+  title: Invalidated and 'not administered' pharma records are kept by the ETL
+  statement: >-
+    The benchmark pipeline discards pharma rows with recordstatus 522, 526, 546 or 782 (all contain the documented
+    bit 2 = invalidated) and treats 780 and 544 as one-off administrations, 524 as infusion start and 776 as infusion
+    stop. HIRID_MEDS applies no status filter. The invalid combinations are rare (each of the unlisted status values
+    has fewer than 20 rows), but status 544, which includes the bit 'notified, not administered', has about 30,000
+    rows that appear as given medications.
+  scope: etl
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [pharma_records]
+  tags: ['missing:etl-dropped', 'quality:known-errors']
+  severity: low
+  supported_by: [EV-0569, EV-0570, EV-0532, EV-0551, EV-0553]
+  related:
+  - {id: HiRID-M008, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-08'
+- id: HiRID-M010
+  title: >-
+    Observation status flags (invalidated, not measured, above or below a limit) are dropped by the ETL
+  statement: >-
+    observation_tables.status is a bit field: 1 out of range, 2 invalidated, 4 first of connection, 8 caused by
+    event, 16 compressed, 32 notified but not measured, 64 'is bigger than', 128 'is smaller than'. HIRID_MEDS ignores
+    it, so values that are really censored (about 10,000 rows with status 72 and 2,800 with 136) look exact, and
+    about 42,000 rows flagged 'notified, not measured' (status 40) are ordinary observations. The lab field type
+    (C correction, F final, P preliminary) is ignored as well, so corrected and original results can both be present.
+  scope: etl
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [observation_tables]
+  tags: ['missing:etl-dropped', 'missing:censored-values', 'etl:design-choice']
+  severity: medium
+  affects_tasks: [abnormal_lab]
+  supported_by: [EV-0532, EV-0551, EV-0552, EV-0571]
+  related:
+  - {id: HiRID-M009, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-M011
+  title: >-
+    Categorical and ordinal observations stay numeric codes; the ordinal lookup table is not used
+  statement: >-
+    Ventilator mode, airway code, heart rhythm, RASS, GCS components and similar variables are stored as numeric
+    codes whose meaning is in ordinal_vars_ref.csv (72 rows). HIRID_MEDS does not read that table, so these events
+    have a numeric_value that is a category label, not a quantity; only 33,643 observation events carry a text value.
+    Models that standardise all numeric values treat these codes as magnitudes.
+  scope: etl
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [observation_tables, ordinal_vars_ref]
+  tags: ['coding:value-conventions', 'missing:etl-dropped']
+  severity: low
+  supported_by: [EV-0532, EV-0541, EV-0552, EV-0546, EV-0572]
+  related:
+  - {id: HiRID-C006, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-08'
+- id: HiRID-M012
+  title: fluidamount_calc is documented as unreliable for drugs
+  statement: >-
+    The calculated fluid volume of a pharma record (fluidamount_calc, in millilitres, and its cumulative sum per
+    infusion) 'is not reliable in some of the cases when drugs (not fluids) are given'. Fluid-intake totals built
+    from the pharma table inherit this. The MEDS ETL does not map these columns, so fluid volumes of drug infusions
+    are absent from the MEDS output.
+  scope: dataset
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [pharma_records]
+  tags: ['quality:known-errors', 'missing:etl-dropped']
+  severity: low
+  supported_by: [EV-0532, EV-0553]
+  related:
+  - {id: HiRID-M008, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-M013
+  title: >-
+    Only about 150 observation variables and 565 drug ids were released out of roughly 5,000 in the source
+  statement: >-
+    The source patient data management system held 4,959 variables; the release contains the 710 or so selected
+    for the original study. Clinical content outside that selection (for example many nursing observations and detailed
+    device data) is simply not in HiRID, which is why some concepts available in other ICU datasets have no HiRID
+    counterpart.
+  scope: dataset
+  dataset_version: 1.1.1
+  tables: [hirid_variable_reference]
+  tags: ['missing:partial-cohort', 'missing:concept-absent']
+  severity: info
+  supported_by: [EV-0542, EV-0540, EV-0533]
+  related:
+  - {id: HiRID-I004, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-C001
+  title: >-
+    Variables are local ids; lab names follow LOINC long names but no LOINC, ATC or RxNorm codes are shipped
+  statement: >-
+    Observations are keyed by variableid and drugs by pharmaid, looked up in hirid_variable_reference.csv (Source
+    Table, ID, Variable Name, Unit, Additional information). Most lab variables are named with the LOINC long common
+    name, but no standard codes are released. HIRID_MEDS builds codes from the name and unit and, through suMEDS,
+    adds LOINC parents to 67 of the 123 observation codes (82 variable ids with an exact name match); medication
+    codes get no vocabulary parent.
+  scope: dataset
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [hirid_variable_reference]
+  tags: ['coding:local-ids', 'coding:standard-vocab']
+  severity: medium
+  supported_by: [EV-0527, EV-0533, EV-0573, EV-0574, EV-0575]
+  related:
+  - {id: HiRID-C002, relation: related_to}
+  - {id: HiRID-C003, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-C002
+  title: 'An id is unique only within its source table: id 300 is both respiratory rate and a drug'
+  statement: >-
+    hirid_variable_reference.ID is unique within a Source Table (Observation or Pharma), not across the file. In
+    the public variable sheet id 300 is the observation 'Respiratory rate' and also a Pharma product. Joining the
+    reference on ID alone duplicates or mislabels rows, which is exactly the bug of HIRID_MEDS 0.0.1 to 0.0.4; since
+    0.1.0 the join is on (ID, Source Table).
+  scope: dataset
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  mitigated_by: [HIRID_MEDS@0.1.0]
+  tables: [hirid_variable_reference]
+  tags: ['coding:local-ids', 'quality:known-errors']
+  severity: medium
+  supported_by: [EV-0533, EV-0576, EV-0552]
+  related:
+  - {id: HiRID-E005, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-C003
+  title: >-
+    Five observation ids and two pharma ids used in the data have no entry in the variable reference
+  statement: >-
+    In HiRID 1.1.1, 5 variableids (192,082 rows) and 2 pharmaids (10,074 rows) occur in the raw tables without a
+    reference row under their own source table; 4 and 2 of them are listed only under the other table. HIRID_MEDS
+    keeps them with the raw id in the code (OBSERVATION//<variableid>//UNK, MEDICATION//<pharmaid>//<doseunit>),
+    so their meaning is unknown. Whether to borrow the other table's name is an open design question.
+  scope: etl
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [hirid_variable_reference, observation_tables, pharma_records]
+  tags: ['coding:local-ids', 'missing:linkage']
+  severity: low
+  supported_by: [EV-0576, EV-0577, EV-0552]
+  related:
+  - {id: HiRID-C002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-C004
+  title: >-
+    Variable ids that share a name and unit are merged into one MEDS code, and coinciding readings are dropped
+  statement: >-
+    HIRID_MEDS codes observations as OBSERVATION//{Variable Name}//{Unit}. 45 variableids share a name and unit
+    with another id (16 shared pairs, 330M of 777M raw rows), so 148 ids become 123 codes; the same happens for
+    a few drugs (533 pharmaids, 525 codes before the unit suffix). Sources are no longer distinguishable (for example
+    the three respiratory-rate ids, the two SpO2 probes, four potassium and five sodium ids), and because MEDS-Extract
+    removes events identical in every column, 15.1M observation readings (1.95%) that coincide in time and value
+    across ids disappear. The issue is open.
+  scope: etl
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [observation_tables, hirid_variable_reference]
+  tags: ['etl:design-choice', 'coding:local-ids', 'missing:etl-dropped']
+  severity: medium
+  mitigation: >-
+    Use the raw variableid if the measurement source matters; the MEDS output cannot separate merged ids.
+  supported_by: [EV-0578, EV-0579, EV-0533, EV-0580]
+  related:
+  - {id: HiRID-C005, relation: related_to}
+  - {id: HiRID-C012, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-C005
+  title: >-
+    Cumulative fluid input and output share one MEDS code ('Fluid balance'), which makes both unusable
+  statement: >-
+    The reference names both the cumulative fluid input (variable 30005010, 'IN/c') and the cumulative fluid output
+    (30005110, 'OUT/c') 'Fluid balance' with unit 'cummulative'. HIRID_MEDS therefore writes both series to the
+    code OBSERVATION//Fluid balance//cummulative: 24.0M input rows and 1.48M output rows are mixed, and neither
+    series can be recovered from the MEDS output. ricu derives its urine concept from the output variable, so a
+    ricu-style urine or fluid feature cannot be reproduced from the 0.3.0 MEDS build.
+  scope: etl
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [observation_tables]
+  tags: ['etl:known-bug', 'etl:design-choice', 'coding:local-ids']
+  severity: high
+  supported_by: [EV-0578, EV-0533, EV-0161]
+  related:
+  - {id: HiRID-C004, relation: related_to}
+  - {id: HiRID-C008, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-C006
+  title: The unit lives in the reference table, per variable, and is part of the MEDS code string
+  statement: >-
+    HiRID rows have no unit column for observations: the unit is one value per variableid in the reference (ricu
+    models this with a dedicated item class). HIRID_MEDS appends it to the code (OBSERVATION//<name>//<unit>, stripped
+    of whitespace) and writes it to codes.parquet, normalised to UCUM in the unit column with the original spelling
+    in unit_source_value. Spellings differ between variables, for example 'g/l' and 'g/L' for the two hemoglobin
+    variables, 'G/l' for cell counts and 'Sek' for seconds, so code strings must be copied exactly.
+  scope: etl
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [hirid_variable_reference, observation_tables]
+  tags: ['coding:value-conventions', 'missing:mixed-units']
+  severity: low
+  supported_by: [EV-0581, EV-0552, EV-0533, EV-0567, EV-0582]
+  related:
+  - {id: HiRID-C007, relation: related_to}
+  - {id: HiRID-C009, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-C007
+  title: Lab values are in SI units (creatinine in umol/l, glucose in mmol/l, hemoglobin in g/l)
+  statement: >-
+    HiRID reports labs in the units of a Swiss laboratory: creatinine in umol/l, glucose, sodium, potassium, lactate
+    and bicarbonate in mmol/l, hemoglobin in g/l, cell counts in G/l, bilirubin in umol/l. Thresholds and features
+    defined in US conventional units must be converted; MEDS-DEV converts the creatinine threshold to 114.92 umol/l
+    and the hemoglobin threshold to 130 g/l, and ricu multiplies creatinine by 0.011312 and glucose by 18.016.
+  scope: dataset
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [observation_tables]
+  tags: ['coding:value-conventions', 'missing:mixed-units']
+  severity: medium
+  affects_tasks: [abnormal_lab]
+  supported_by: [EV-0533, EV-0567, EV-0161]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-C008
+  title: >-
+    Fluid totals are cumulative counters that reset at noon; the documents disagree on a 12 or 24 hour cycle
+  statement: >-
+    Four observation variables (fluid in, fluid out, crystalloids, colloids) are running totals with unit 'cummulative'.
+    The variable sheet says they are cumulative over 24 hours and reset at 12:00; the benchmark paper says they
+    are recorded 'as cumulative every 12 hours starting from noon'. Their first record can be stamped at the reset
+    time before the admission. Both ricu and the benchmark difference the series and handle resets before use; the
+    MEDS output keeps the raw counters, whose volume unit (presumably millilitres) is not stated anywhere public.
+  scope: dataset
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [observation_tables]
+  tags: ['coding:value-conventions', 'missing:units']
+  severity: medium
+  supported_by: [EV-0533, EV-0539, EV-0583, EV-0554, EV-0572]
+  related:
+  - {id: HiRID-C005, relation: related_to}
+  - {id: HiRID-T008, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-C009
+  title: >-
+    Eleven observation codes carry a descriptor (cummulative, Categorical, Ordinal Score) where a unit belongs
+  statement: >-
+    For the cumulative fluid variables, the categorical variables and the ordinal scores, the reference's Unit column
+    holds a data-type descriptor. HIRID_MEDS copies it into the code and into the unit metadata, so 11 codes with
+    81.1M numeric values have 'units' such as 'cummulative' or 'Ordinal Score'. Tools that harmonise by unit will
+    misread them. The issue is open.
+  scope: etl
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [hirid_variable_reference]
+  tags: ['missing:units', 'etl:known-bug', 'coding:value-conventions']
+  severity: low
+  supported_by: [EV-0572, EV-0533]
+  related:
+  - {id: HiRID-C006, relation: related_to}
+  - {id: HiRID-M011, relation: related_to}
+  - {id: HiRID-C010, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-C010
+  title: Variables without a unit end in //UNK, which here means 'no unit', not 'unknown unit'
+  statement: >-
+    Six reference rows used in the data have no unit (pH values, INR, APACHE II and IV group). HIRID_MEDS writes
+    'UNK' as the last code component for them and for the five ids without a reference entry, so 11 observation
+    codes end in //UNK. The APACHE group events hold the admission-group code as numeric_value, a category, not
+    a quantity.
+  scope: etl
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [hirid_variable_reference, observation_tables]
+  tags: ['missing:units', 'coding:value-conventions', 'etl:design-choice']
+  severity: low
+  supported_by: [EV-0579, EV-0546, EV-0584, EV-0572, EV-0585]
+  related:
+  - {id: HiRID-M001, relation: related_to}
+  - {id: HiRID-C003, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-C011
+  title: >-
+    A medication value is the dose given in that record; infusion rates must be derived per infusion
+  statement: >-
+    givendose is the amount given at or up to givenat in the record's doseunit; cumulativedose is the running total
+    of the infusion. Rates are not stored: ricu sums givendose per infusionid and interval and divides by the interval
+    length, converting mg to micrograms and dividing by weight for vasoactive drugs. The MEDS events (numeric_value
+    = givendose, no infusion id) cannot be turned into rates or exposure durations reliably.
+  scope: dataset
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [pharma_records]
+  tags: ['coding:value-conventions']
+  severity: medium
+  supported_by: [EV-0532, EV-0586, EV-0587, EV-0553]
+  related:
+  - {id: HiRID-M008, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-C012
+  title: >-
+    Drug names are local product names; 565 pharma ids map to about 554 names with no unit in the reference
+  statement: >-
+    Pharma variables are named after products and preparations (strength and form are often in the name) and blood
+    products and fluids are pharma ids too. The reference Unit is empty for all 565 Pharma rows; the unit is the
+    doseunit column of each record, never null and constant per pharmaid. Several ids share a name (for example
+    two ids each for packed cells, plasma and platelets); one name occurs with three dose units and so yields three
+    MEDS codes. Grouping by ingredient needs an external mapping such as ricu's id lists or BlendedICU's medication
+    file.
+  scope: dataset
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [pharma_records, hirid_variable_reference]
+  tags: ['coding:local-ids', 'coding:standard-vocab', 'coding:free-text']
+  severity: medium
+  supported_by: [EV-0533, EV-0588, EV-0574, EV-0161, EV-0589]
+  related:
+  - {id: HiRID-C004, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-C013
+  title: Peripheral SpO2 has two variable ids; arterial saturation is a separate lab variable
+  statement: >-
+    Pulse-oximetry saturation is recorded under ids 4000 and 8280 (both 'Peripheral oxygen saturation', %), which
+    HIRID_MEDS merges into one code, and blood-gas saturation under 20000800 ('Oxygen saturation in Arterial blood').
+    ricu's o2sat concept pools all three. MEDS-DEV has no spo2 predicate for HIRID.
+  scope: dataset
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [observation_tables]
+  tags: ['coding:local-ids', 'meds-dev:predicates']
+  severity: low
+  supported_by: [EV-0533, EV-0506, EV-0161, EV-0590]
+  related:
+  - {id: HiRID-C004, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-C014
+  title: Blood-gas samples default to 'arterial', so some venous samples are labelled arterial
+  statement: >-
+    The sample type of a blood gas was chosen manually with arterial as default, so venous samples were sometimes
+    stored as arterial. The original study relabelled them by comparing saturations; the benchmark does not, noting
+    that fewer than 400 of more than 3 million arterial saturation values are affected. The raw release and the
+    MEDS output keep the labels as recorded.
+  scope: dataset
+  dataset_version: 1.1.1
+  tables: [observation_tables]
+  tags: ['quality:known-errors']
+  severity: low
+  supported_by: [EV-0542, EV-0566]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-C015
+  title: Only the three GCS components are recorded; there is no total score
+  statement: >-
+    The Glasgow Coma Scale is present as eye, verbal and motor subscores (variables 10000300, 10000100, 10000200);
+    a total must be summed by the user, and ricu defines no total-GCS item for HiRID. In MEDS the three components
+    are separate codes with unit 'Ordinal Score'.
+  scope: dataset
+  dataset_version: 1.1.1
+  tables: [observation_tables]
+  tags: ['missing:concept-absent', 'coding:value-conventions']
+  severity: low
+  supported_by: [EV-0533, EV-0161]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-C016
+  title: >-
+    Urine output exists as an irregular hourly rate and inside the cumulative fluid-out counter
+  statement: >-
+    Variable 10020000 'Hourly urine volume' is a rate in ml/h since the previous urine measurement at irregular
+    intervals, not an hourly sample. The cumulative 'Fluid Out' counter (30005110) contains urine but also drains
+    and calculated evaporation; ricu nevertheless uses it as its urine concept. Urine-based definitions (AKI, oliguria)
+    therefore differ depending on which variable is used.
+  scope: dataset
+  dataset_version: 1.1.1
+  tables: [observation_tables]
+  tags: ['coding:value-conventions']
+  severity: medium
+  supported_by: [EV-0533, EV-0161, EV-0539]
+  related:
+  - {id: HiRID-C005, relation: related_to}
+  - {id: HiRID-C008, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-C017
+  title: >-
+    Some reference names are misleading (arterial lactate labelled as mass/volume but given in mmol/l)
+  statement: >-
+    The LOINC-style names do not always fit the data: variable 24000524 is named 'Lactate [Mass/volume] in Arterial
+    blood' with unit mmol/l (a molar concentration), and the MCHC variable is named '... in Cord blood'. Name-based
+    LOINC matching, as used for the MEDS code metadata, inherits such slips.
+  scope: dataset
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [hirid_variable_reference]
+  tags: ['quality:known-errors', 'coding:standard-vocab']
+  severity: low
+  supported_by: [EV-0533, EV-0573]
+  related:
+  - {id: HiRID-C001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-Q002
+  title: The raw tables contain exact duplicate rows (3.1M observations); the ETL removes them
+  statement: >-
+    776,921,131 raw observation rows contain 3,147,756 exact duplicates (0.41%) and the 16,270,399 pharma rows 18,483
+    (0.11%). MEDS-Extract drops events that are identical in every output column, so the 0.3.0 build has 758,651,401
+    observation and 16,251,885 medication events; 507 pairs that differ only in a null versus present string value
+    are merged as well. Same-time records with different values remain; the original study averaged or deleted those.
+  scope: etl
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [observation_tables, pharma_records]
+  tags: ['quality:known-errors', 'etl:design-choice']
+  severity: low
+  supported_by: [EV-0579, EV-0542, EV-0591]
+  related:
+  - {id: HiRID-C004, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-Q003
+  title: >-
+    No range filtering in the MEDS build: implausible values are kept, including extreme magnitudes
+  statement: >-
+    The original study and the benchmark delete values outside variable-specific ranges (published in the benchmark's
+    varref.tsv). HIRID_MEDS applies no filter. The committed summary statistics of the 0.3.0 build show a mean of
+    4.3e25 and a standard deviation of 6.3e28 over all numeric values, so at least some values are absurdly large,
+    and 28.7M values are negative. Normalisation statistics computed on the raw MEDS values are not robust.
+  scope: etl
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [observation_tables]
+  tags: ['quality:known-errors', 'etl:design-choice']
+  severity: medium
+  mitigation: Clip or filter with the ranges in the benchmark's varref.tsv before computing statistics.
+  supported_by: [EV-0542, EV-0592, EV-0547, EV-0552]
+  verification: inferred
+  date_checked: '2026-12-08'
+- id: HiRID-E002
+  title: HIRID_MEDS 0.3.0 is one MEDS-Extract config that maps the raw stage only
+  statement: >-
+    The latest release (0.3.0, published 2026-11-21, requires MEDS-Extract 0.9.2 or later and suMEDS) contains no
+    ETL code: one MESSY file maps general_table.csv, hirid_variable_reference.csv and the two raw_stage parquet
+    tables. It emits ICU_ADMISSION, ICU_DISCHARGE, MEDS_BIRTH, MEDS_DEATH, SEX//{sex} (static), OBSERVATION//...
+    and MEDICATION//... . The CSV copies, the merged and imputed stages, ordinal_vars_ref.csv and the preprocessed
+    variable reference are not read. A full build has 775.0M measurements, 33,905 subjects and 656 codes with events.
+  scope: etl
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [general_table, observation_tables, pharma_records, hirid_variable_reference]
+  tags: ['etl:design-choice']
+  severity: info
+  supported_by: [EV-0593, EV-0530, EV-0594, EV-0595, EV-0547]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-E003
+  title: >-
+    MEDS_BIRTH is a pseudo date: admission time minus the binned age, off by up to about five years
+  statement: >-
+    HIRID_MEDS sets MEDS_BIRTH to admissiontime minus age years. Because age is a 5-year bin (90 for everyone above
+    89), the birth date and any age computed from it are approximate, and the birth keeps the clock time of the
+    admission. Pseudo births fall between roughly 2010 and 2180, so the earliest events of the dataset are in years
+    that look like real calendar years.
+  scope: etl
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [general_table]
+  tags: ['time:age-capped', 'etl:design-choice']
+  severity: low
+  supported_by: [EV-0545, EV-0544, EV-0547]
+  related:
+  - {id: HiRID-T004, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-E004
+  title: 0.3.0 renamed the stay codes from HOSPITAL_ADMISSION/DISCHARGE to ICU_ADMISSION/DISCHARGE
+  statement: >-
+    Up to 0.2.0 the start and end of the stay were coded HOSPITAL_ADMISSION and HOSPITAL_DISCHARGE although they
+    are the ICU admission and the last observation. Release 0.3.0 renamed them to ICU_ADMISSION and ICU_DISCHARGE;
+    events, times and counts are unchanged. Task definitions and extracts made for older releases do not match the
+    new codes, and MEDS-DEV moved its predicates and pin together.
+  scope: etl
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  introduced_by: [HIRID_MEDS@0.3.0]
+  tables: [general_table]
+  tags: ['etl:version-drift', 'structure:stay-definition']
+  severity: medium
+  affects_tasks: [mortality, length_of_stay]
+  supported_by: [EV-0582, EV-0596, EV-0597]
+  related:
+  - {id: HiRID-S001, relation: related_to}
+  - {id: HiRID-S002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-E005
+  title: Extracts from HIRID_MEDS 0.0.1-0.0.4 contain duplicated, mislabelled and missing events
+  statement: >-
+    Releases 0.0.1 to 0.0.4 inner-joined the variable reference on ID alone. On HiRID 1.1.1 this gave 23.95M observation
+    rows (3.1%) a second, drug-named event, mislabelled about 123,000 rows and dropped 79,105. Models trained on
+    such extracts saw a spurious feature that co-occurs perfectly with a high-volume vital sign. Medication events
+    also had no unit, and most observations had an empty string as text value. Fixed in 0.1.0; old extracts must
+    be rebuilt.
+  scope: etl
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  mitigated_by: [HIRID_MEDS@0.1.0]
+  tables: [hirid_variable_reference, observation_tables, pharma_records]
+  tags: ['etl:known-bug', 'etl:version-drift']
+  severity: high
+  supported_by: [EV-0598, EV-0599, EV-0600, EV-0601]
+  related:
+  - {id: HiRID-C002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-E006
+  title: 0.3.0 changed every medication code (dose unit appended) and normalised observation units
+  statement: >-
+    From 0.3.0 every medication code ends in its dose unit (MEDICATION//{name}//{doseunit}; before, only names recorded
+    in several units had the suffix), observation units in codes are stripped of whitespace with blank units written
+    as UNK, codes.parquet gains unit-free 'stem' rows without events (637) and its unit column is in UCUM. Vocabularies,
+    tokenisers and feature lists built on 0.1.0 to 0.2.0 do not line up with 0.3.0.
+  scope: etl
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  introduced_by: [HIRID_MEDS@0.3.0]
+  tables: [pharma_records, observation_tables]
+  tags: ['etl:version-drift']
+  severity: medium
+  supported_by: [EV-0582, EV-0602, EV-0547]
+  related:
+  - {id: HiRID-E004, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-E007
+  title: A full build runs out of memory unless polars' streaming engine is enabled
+  statement: >-
+    With polars' default in-memory engine the subject-sharding stage is killed on a 24 GB machine, because the variable-reference
+    join is materialised over all 777M observation rows. With POLARS_ENGINE_AFFINITY=streaming a full run takes
+    about 13 minutes and peaks near 9.5 GB. The MEDS-DEV build command sets the variable; the upstream fix is still
+    open.
+  scope: etl
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [observation_tables]
+  tags: ['etl:known-bug']
+  severity: low
+  supported_by: [EV-0603, EV-0604, EV-0605]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-E008
+  title: Medication events put the dose unit in text_value; observation text values are rare
+  statement: >-
+    For MEDICATION events text_value is the dose unit string, not a textual result, and the same unit is the last
+    code component. For observations text_value is the raw stringvalue only when it is non-empty (33,643 events);
+    the raw column is an empty string on about 98% of numeric rows. Pipelines that treat text_value as categorical
+    content will pick up units as tokens.
+  scope: etl
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [pharma_records, observation_tables]
+  tags: ['coding:value-conventions', 'etl:design-choice']
+  severity: low
+  supported_by: [EV-0553, EV-0552, EV-0588, EV-0546]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-E009
+  title: Sex is the only static event; age, weight, height and APACHE group are not static in MEDS
+  statement: >-
+    HIRID_MEDS emits SEX//{M|F} with a null time (UNK if missing; no nulls occur in 1.1.1). Age is available only
+    through MEDS_BIRTH, and weight, height and the APACHE admission group are timed OBSERVATION events wherever
+    they were charted, possibly after the prediction time. Baseline tables built from static MEDS rows alone contain
+    sex only.
+  scope: etl
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [general_table, observation_tables]
+  tags: ['etl:design-choice', 'coding:value-conventions']
+  severity: low
+  supported_by: [EV-0545, EV-0584, EV-0547, EV-0539]
+  related:
+  - {id: HiRID-M004, relation: related_to}
+  - {id: HiRID-M001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-S001
+  title: MEDS-DEV entry HIRID pins HIRID-MEDS 0.3.0, the latest release, and has no demo build
+  statement: >-
+    MEDS-DEV registers the dataset as HIRID, built with HIRID-MEDS==0.3.0 through 'meds-extract-run spec=HIRID'
+    with the streaming engine. The pin equals the latest ETL release (a December 2026 check lists HiRID among the
+    three datasets whose pin is current). Because HiRID has no public demo there is only a build_full command, and
+    the MEDS-DEV integration tests never run a HIRID task; predicates were checked once against a full build (22
+    code entries found, 0 missing).
+  scope: meds-dev
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tags: ['meds-dev:task-support', 'etl:version-drift']
+  severity: info
+  supported_by: [EV-0606, EV-0605, EV-0537, EV-0393, EV-0031]
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-S002
+  title: >-
+    MEDS-DEV aliases hospital admission and discharge to the ICU events, so 'hospital' tasks are ICU tasks
+  statement: >-
+    predicates.yaml defines hospital_admission and icu_admission both as ICU_ADMISSION, and hospital_discharge and
+    icu_discharge both as ICU_DISCHARGE (the last observation). The tasks under mortality/in_hospital and length_of_stay/hospital
+    that list HIRID are therefore in-ICU mortality and ICU length of stay under another name. Results must not be
+    compared with true hospital-level results on MIMIC-IV or eICU.
+  scope: meds-dev
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tags: ['meds-dev:predicates', 'structure:stay-definition', 'leakage:death-source']
+  severity: high
+  affects_tasks: [mortality/in_hospital, length_of_stay/hospital]
+  supported_by: [EV-0590, EV-0537, EV-0041, EV-0607]
+  related:
+  - {id: HiRID-T005, relation: related_to}
+  - {id: HiRID-L002, relation: related_to}
+  - {id: HiRID-E001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-S003
+  title: >-
+    Fixed-horizon mortality at 1 to 7 days still lists HIRID although deaths after ICU discharge are unknown
+  statement: >-
+    The fixed-horizon tasks label death within N days of the prediction time and treat a record that ends earlier
+    as negative. HiRID records death only at ICU discharge, so a patient discharged alive from the ICU inside the
+    horizon is always a negative, whatever happened afterwards. The November 2026 audit removed HIRID from the 28,
+    90 and 365 day horizons for this reason, but the 1, 2, 3 and 7 day tasks still list it; with a median stay of
+    about one day most records end before even those horizons.
+  scope: meds-dev
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tags: ['meds-dev:task-support', 'leakage:death-source', 'missing:death-followup']
+  severity: high
+  affects_tasks: [mortality/fixed_horizon/1d_after_first_24h_of_icu, mortality/fixed_horizon/2d_after_first_24h_of_icu,
+    mortality/fixed_horizon/3d_after_first_24h_of_icu, mortality/fixed_horizon/7d_after_first_24h_of_icu]
+  supported_by: [EV-0391, EV-0557, EV-0405, EV-0608, EV-0539]
+  related:
+  - {id: HiRID-L002, relation: related_to}
+  - {id: HiRID-T010, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-08'
+- id: HiRID-S004
+  title: 34 task files list HIRID while the dataset README still names eight
+  statement: >-
+    At the commit read, 34 of 252 task files list HIRID in supported_datasets: 12 abnormal-lab tasks, 5 length-of-stay
+    tasks and 17 mortality tasks (in-ICU, 'in-hospital', decompensation, next-24h and fixed horizon up to 7 days).
+    The dataset README's 'Supported Tasks' section lists only the eight tasks that existed when the dataset was
+    added. No readmission, post-discharge, diagnosis, ICU-transfer or surgery task lists HIRID.
+  scope: meds-dev
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tags: ['meds-dev:task-support', 'quality:documentation-drift']
+  severity: low
+  supported_by: [EV-0608, EV-0537, EV-0609]
+  related:
+  - {id: HiRID-S003, relation: related_to}
+  - {id: HiRID-S002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-S005
+  title: >-
+    No potassium, glucose or SpO2 predicates, so hyperkalemia, hypoglycemia and hypoxemia tasks skip HIRID
+  statement: >-
+    predicates.yaml defines creatinine, sodium, bicarbonate, hemoglobin, wbc, platelets and map, but not potassium,
+    glucose or spo2, although the variable reference has blood potassium (4 ids), glucose (3 ids) and peripheral
+    SpO2 (2 ids). The next-result hyperkalemia and hypoglycemia tasks and the hypoxemia task therefore cannot be
+    extracted with the registered predicates and do not list HIRID.
+  scope: meds-dev
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tags: ['meds-dev:predicates', 'meds-dev:task-support']
+  severity: low
+  affects_tasks: [abnormal_lab/blood_chemistry/hyperkalemia, abnormal_lab/blood_chemistry/hypoglycemia, abnormal_lab/vital/hypoxemia]
+  supported_by: [EV-0567, EV-0610, EV-0533]
+  verification: inferred
+  date_checked: '2026-12-08'
+- id: HiRID-S006
+  title: First-24h lab tasks keep small, unusual cohorts on HIRID (anemia 847 stays, 51% positive)
+  statement: >-
+    When HIRID was added, the eight first-24h tasks were extracted on the full release: in-ICU mortality 9,150 stays
+    (9.7% positive), creatinine 5,427 (6.5%), hyponatremia 5,624 (9.2%), metabolic acidosis 3,728 (6.2%), anemia
+    847 (50.9%), leukocytosis 4,266 (21.1%), thrombocytopenia 4,690 (15.0%), hypotension 1,271 (38.2%). The anemia
+    and hypotension cohorts are small because these tasks exclude stays already abnormal in the first 24 hours:
+    the median hemoglobin is about 98 g/l, and with invasive pressure every two minutes a single reading below 65
+    mmHg is almost universal. A later check found every HIRID pair above the 10-positives and 10-negatives per split
+    rule.
+  scope: meds-dev
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tags: ['meds-dev:task-support', 'meds-dev:predicates']
+  severity: medium
+  affects_tasks: [abnormal_lab/cbc/anemia/first_24h, abnormal_lab/vital/hypotension/first_24h, abnormal_lab]
+  supported_by: [EV-0555, EV-0611, EV-0537, EV-0387]
+  related:
+  - {id: HiRID-T010, relation: related_to}
+  - {id: HiRID-S007, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-08'
+- id: HiRID-S007
+  title: A single MEDS-DEV lab predicate can cover several source variables, or miss parallel ones
+  statement: >-
+    Because codes are built from names, the sodium predicate (one code) covers five variableids, and hemoglobin
+    needs two codes ('in Blood' in g/l and 'in Arterial blood' in g/L). Creatinine, platelets and leukocytes are
+    single ids. The predicates take 'in Blood' analytes and exclude urine creatinine, urine sodium and neutrophil
+    percentages; whether the several potassium or sodium ids are laboratory or blood-gas analysers is not documented
+    in the public reference.
+  scope: meds-dev
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tags: ['meds-dev:predicates', 'coding:local-ids']
+  severity: low
+  affects_tasks: [abnormal_lab]
+  supported_by: [EV-0567, EV-0533, EV-0161]
+  related:
+  - {id: HiRID-C004, relation: related_to}
+  - {id: HiRID-C006, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-08'

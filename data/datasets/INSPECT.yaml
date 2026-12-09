@@ -1,0 +1,297 @@
+# Dataset profile. Schema: schema/dataset.schema.json. See AGENTS.md.
+id: INSPECT
+name: INSPECT (EHR part)
+summary: >-
+  Multimodal pulmonary-embolism dataset from Stanford: CTPA images and report impressions (Stanford AIMI) linked
+  to the full STARR-OMOP record of about 19,400 adult patients (Redivis). The benchmark's prediction time, the CT
+  study, is not in the EHR release; PE labels come from an NLP model; deaths are date-only.
+identity:
+  host: Redivis (EHR); Stanford AIMI (images, impressions, cohort and mapping files)
+  landing_page: https://redivis.com/datasets/dzc6-9jyt6gapt
+  access: >-
+    INSPECT Data Set License 1.0, CITI training, verified institutional email (Redivis); separate AIMI agreement
+    for images
+  licence: INSPECT Data Set License 1.0 (non-commercial research)
+  latest_version: v1.2
+  latest_version_date: '2025-04-18'
+  version_verified_from: https://redivis.com/api/v1/datasets/shahlab.inspect_ehr:dzc6/versions
+  doi: 10.57761/ak51-d519 (Redivis EHR); 10.71718/tme3-kj32 (AIMI dataset)
+  population: Adults (18 to 89) with a CTPA study, random sample of studies 2000-2021
+  sites: Stanford Medicine (Stanford Health Care, Stanford Children's)
+  years: 2000-2021 (source period per paper; released dates are shifted)
+  sizes: >-
+    patients paper: 19402; ctpa studies: 23248; omop person rows: 19390; omop death rows: 3148; omop measurement
+    rows: 161127516; omop visit occurrence rows: 4256308
+  sizes_source: Paper (patients, studies); Redivis table overview (row counts)
+version_history:
+- {version: v1.0, date: '2024-06-19', changes: No public notes (creation date from the Redivis API), source: 'https://redivis.com/api/v1/datasets/shahlab.inspect_ehr:dzc6/versions'}
+- {version: v1.1, date: '2025-01-22', changes: No public notes (creation date from the Redivis API), source: 'https://redivis.com/api/v1/datasets/shahlab.inspect_ehr:dzc6/versions'}
+- {version: v1.2, date: '2025-04-18', changes: No public notes (creation date from the Redivis API), source: 'https://redivis.com/api/v1/datasets/shahlab.inspect_ehr:dzc6/versions'}
+structure_time: >-
+  Person-level OMOP record with overlapping visits and visit_detail segments; dates shifted per patient; unknown
+  times stored as midnight in the source; CT study times only in the AIMI mapping file.
+coding_systems: >-
+  ICD10CM, ICD9CM, CPT4, LOINC, RxNorm, SNOMED, Visit, Stanford-local STANFORD_* vocabularies.
+etl:
+  repo: https://github.com/Medical-Event-Data-Standard/meds_etl
+  version_read: 0.3.9.dev11+gba0eec1 as stated by MEDS-DEV; code read at main
+  commit_read: 319ed765ff2b9b9dddd43bfc5693501cb1d738bb
+  release_date: null
+  builds_on: MEDS 0.3.3
+  tables_mapped: [person, visit_occurrence, visit_detail, condition_occurrence, procedure_occurrence, drug_exposure,
+    measurement, observation, death, note, device_exposure]
+  tables_not_mapped: [observation_period, condition_era, drug_era, payer_plan_period, provider/care_site/location]
+  notes: >-
+    Stanford's MEDS release is not built by MEDS-DEV. Rows with concept 0 and no fallback are dropped; no splits
+    file; visit end only as an 'end' column.
+  other_routes:
+  - {name: OMOP_MEDS 0.7.0 (MEDS-DEV INSPECT-OMOP), url: 'https://github.com/rvandewater/OMOP_MEDS', note: 'prefer_source=true,
+      midnight_is_unknown_time=auto, billing guard on'}
+  - {name: FEMR 0.0.20 (original benchmark code), url: 'https://github.com/som-shahlab/INSPECT_public', note: Needs
+      a FEMR extract; newer tutorial at som-shahlab/tte-pretraining}
+meds_dev:
+  entry: [INSPECT, INSPECT-OMOP]
+  commit_read: ec074667122d11295a34cf8743fd713b45f00a81
+  etl_version_pinned: 'INSPECT: Stanford''s meds_etl release (not built); INSPECT-OMOP: OMOP_MEDS 0.7.0'
+  tasks_listed: {INSPECT: 68, INSPECT-OMOP: 176}
+  tasks_notes: Counted from supported_datasets; READMEs say 69 and 179.
+citations:
+- key: huang2023inspect
+  role: paper
+  required: true
+  text: >-
+    Huang S-C, Huo Z, Steinberg E, et al. INSPECT: A Multimodal Dataset for Pulmonary Embolism Diagnosis and Prognosis.
+    arXiv:2311.10798 (2023).
+  source: https://arxiv.org/abs/2311.10798v1
+  bibtex: null
+- key: inspect_aimi
+  role: dataset
+  required: false
+  text: >-
+    INSPECT: A Multimodal Dataset for Pulmonary Embolism Diagnosis and Prognosis. Stanford AIMI, 2023. doi:10.71718/tme3-kj32
+  source: https://api.datacite.org/dois/10.71718/tme3-kj32
+  bibtex: null
+- {key: inspect_ehr_redivis, role: dataset, required: false, text: 'Shah Lab. INSPECT EHR. Redivis, 2025. doi:10.57761/ak51-d519',
+  source: 'https://api.datacite.org/dois/10.57761/ak51-d519', bibtex: null}
+issue_log:
+- date: '2025-02-04'
+  repo: som-shahlab/INSPECT_public
+  number: 6
+  kind: issue
+  state: open
+  url: https://github.com/som-shahlab/INSPECT_public/issues/6
+  title: Missing inspect_cohort.csv
+  takeaway: Cohort file was missing; metadata published on AIMI in 2025.
+  findings: [INSPECT-L006]
+- date: '2025-02-06'
+  repo: som-shahlab/INSPECT_public
+  number: 7
+  kind: issue
+  state: open
+  url: https://github.com/som-shahlab/INSPECT_public/issues/7
+  title: Request for training, validation and test split
+  takeaway: Official splits file published on AIMI.
+  findings: [INSPECT-L007]
+- date: '2025-03-18'
+  repo: som-shahlab/INSPECT_public
+  number: 10
+  kind: issue
+  state: closed
+  url: https://github.com/som-shahlab/INSPECT_public/issues/10
+  title: The code is not compatible with redivis dataset
+  takeaway: >-
+    Benchmark code does not run on the Redivis data; mapping file links impressions and persons.
+  findings: [INSPECT-L006, INSPECT-Q003]
+- date: '2025-05-22'
+  repo: som-shahlab/INSPECT_public
+  number: 12
+  kind: issue
+  state: closed
+  url: https://github.com/som-shahlab/INSPECT_public/issues/12
+  title: some scans seem non-contrast or inconsistent
+  takeaway: About two thirds of study descriptions mention contrast.
+  findings: [INSPECT-M006]
+- date: '2025-05-31'
+  repo: som-shahlab/INSPECT_public
+  number: 13
+  kind: issue
+  state: open
+  url: https://github.com/som-shahlab/INSPECT_public/issues/13
+  title: EHR codes for CT
+  takeaway: CT acquisition date cannot be released.
+  findings: [INSPECT-L001]
+- date: '2026-01-16'
+  repo: som-shahlab/INSPECT_public
+  number: 17
+  kind: issue
+  state: closed
+  url: https://github.com/som-shahlab/INSPECT_public/issues/17
+  title: What is meds_omop_inspect and meds_reader_omop_inspect
+  takeaway: Redivis download holds MEDS folders.
+  findings: [INSPECT-I001]
+- date: '2026-05-20'
+  repo: som-shahlab/INSPECT_public
+  number: 19
+  kind: issue
+  state: open
+  url: https://github.com/som-shahlab/INSPECT_public/issues/19
+  title: '12_month_PH: commented SourceCodeLabeler vs PH results in paper'
+  takeaway: PH labels in public code differ from the paper's method.
+  findings: [INSPECT-M002]
+- date: '2026-05-21'
+  repo: som-shahlab/INSPECT_public
+  number: 20
+  kind: issue
+  state: open
+  url: https://github.com/som-shahlab/INSPECT_public/issues/20
+  title: Data dictionary
+  takeaway: No data dictionary.
+  findings: [INSPECT-Q003]
+- date: '2026-12-04'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 410
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/410
+  title: INSPECT dataset cites the DOI of a different dataset (LERA)
+  takeaway: Wrong DOI in MEDS-DEV and on the AIMI page.
+  findings: [INSPECT-Q002]
+- date: '2026-12-08'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 475
+  kind: pr
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/475
+  title: In-hospital mortality tasks counting deaths up to 24h after discharge
+  takeaway: Workaround for date-only deaths.
+  findings: [INSPECT-T001]
+- date: '2026-12-07'
+  repo: rvandewater/OMOP_MEDS
+  number: 122
+  kind: issue
+  state: open
+  url: https://github.com/rvandewater/OMOP_MEDS/issues/122
+  title: Billing rows without a visit stay on their date
+  takeaway: 190,929 rows in INSPECT v1.2.
+  findings: [INSPECT-E001]
+not_affected:
+- tag: time:relative-time
+  statement: Timestamps are absolute (shifted) datetimes.
+  supported_by: [EV-0878]
+gaps:
+- {what: Redivis release notes for v1.0-v1.2, tried: Redivis public API; none exposed}
+- {what: Contents and exact ETL version of the MEDS folders on Redivis, tried: 'Only MEDS-DEV''s statement (meds_etl
+    0.3.9.dev11) and issue #17; files not opened by design'}
+- {what: Whether deaths include out-of-hospital deaths, tried: Paper wording only ('in-hospital mortality events
+    provided by STARR-OMOP')}
+- {what: Official BibTeX entry (NeurIPS 2023 Datasets and Benchmarks), tried: Only arXiv v1 read; citation text
+    assembled from the paper and DataCite author list}
+- {what: Overlap of INSPECT patients with EHRSHOT and MedAlign, tried: Papers and Redivis pages; not stated}
+- {what: 'INSPECT_public issues #11, #14, #16, #21, #22, #23', tried: 'Listed, bodies not read'}
+- {what: AIMI licence text for the image part, tried: AIMI page read; licence text not opened}
+sources_read:
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT/README.md
+  type: docs
+  note: MEDS-DEV datasets/INSPECT/README.md
+- {url: 'https://github.com/som-shahlab/INSPECT_public/issues/13', type: issue, note: 'INSPECT_public #13: EHR codes
+    for CT'}
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/393', type: issue, note: 'MEDS-DEV #393:
+    Support tasks whose labels are supplied by the dataset'}
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md
+  type: docs
+  note: MEDS-DEV datasets/INSPECT-OMOP/README.md
+- url: https://arxiv.org/abs/2311.10798v1
+  type: paper
+  note: >-
+    Huang et al., INSPECT: A Multimodal Dataset for Pulmonary Embolism Diagnosis and Prognosis (arXiv 2311.10798v1)
+- url: >-
+    https://github.com/som-shahlab/INSPECT_public/blob/01f58306a08453619afac6ab7ca5e158be697d07/ehr/2_generate_labels_and_features.py
+  type: code
+  note: INSPECT_public ehr/2_generate_labels_and_features.py
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py
+  type: code
+  note: meds_etl src/meds_etl/omop.py
+- {url: 'https://github.com/rvandewater/OMOP_MEDS/issues/54', type: issue, note: 'OMOP_MEDS #54: Midnight-filled
+    datetimes are kept at 00:00:00 and leak same-day events'}
+- {url: 'https://github.com/som-shahlab/INSPECT_public/issues/10', type: issue, note: 'INSPECT_public #10: The code
+    is not compatible with redivis dataset'}
+- {url: 'https://github.com/som-shahlab/INSPECT_public/issues/6', type: issue, note: 'INSPECT_public #6: Missing
+    inspect_cohort.csv'}
+- {url: 'https://github.com/som-shahlab/INSPECT_public/issues/3', type: issue, note: 'INSPECT_public #3: inconsistent
+    ids for images and reports'}
+- {url: 'https://github.com/som-shahlab/INSPECT_public/issues/7', type: issue, note: 'INSPECT_public #7: Request
+    for training, validation and test split'}
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/475', type: pr, note: 'MEDS-DEV #475: in-hospital
+    mortality tasks counting deaths up to 24h after discharge'}
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT/predicates.yaml
+  type: code
+  note: MEDS-DEV datasets/INSPECT/predicates.yaml
+- {url: 'https://redivis.com/datasets/dzc6-9jyt6gapt', type: landing-page, note: 'INSPECT EHR on Redivis (overview,
+    usage, table list; read through the public Redivis API)'}
+- {url: 'https://github.com/som-shahlab/INSPECT_public/issues/19', type: issue, note: 'INSPECT_public #19: 12_month_PH:
+    commented SourceCodeLabeler vs PH results in paper'}
+- url: >-
+    https://github.com/som-shahlab/INSPECT_public/blob/01f58306a08453619afac6ab7ca5e158be697d07/cohort/2.%20Define%20Cohort.py
+  type: code
+  note: INSPECT_public cohort/2. Define Cohort.py
+- {url: 'https://github.com/som-shahlab/INSPECT_public/issues/12', type: issue, note: 'INSPECT_public #12: some
+    scans seem non-contrast or inconsistent'}
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/predicates.yaml
+  type: code
+  note: MEDS-DEV datasets/INSPECT-OMOP/predicates.yaml
+- {url: 'https://github.com/rvandewater/OMOP_MEDS/issues/50', type: issue, note: 'OMOP_MEDS #50: Categorical results
+    are dropped from measurement and observation'}
+- {url: 'https://github.com/rvandewater/OMOP_MEDS/issues/48', type: issue, note: 'OMOP_MEDS #48: Event codes built
+    from concept_id collide with real codes'}
+- url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/upgrading.md
+  type: docs
+  note: 'OMOP_MEDS docs: upgrading (v0.7.0)'
+- url: >-
+    https://aimi.stanford.edu/datasets/inspect-Multimodal-Dataset-for-Pulmonary-Embolism-Diagnosis-and-Prognosis
+  type: landing-page
+  note: 'Stanford AIMI: INSPECT dataset page'
+- {url: 'https://api.datacite.org/dois/10.71718/aqrb-et67', type: landing-page, note: 'DataCite record for 10.71718/aqrb-et67
+    (registered as LERA: Lower Extremity Radiographs)'}
+- {url: 'https://api.datacite.org/dois/10.71718/tme3-kj32', type: landing-page, note: 'DataCite record for 10.71718/tme3-kj32
+    (INSPECT, Stanford AIMI, 2023)'}
+- {url: 'https://api.datacite.org/dois/10.57761/ak51-d519', type: landing-page, note: 'DataCite record for 10.57761/ak51-d519
+    (INSPECT EHR, Redivis, 2025)'}
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/410', type: issue, note: 'MEDS-DEV #410:
+    INSPECT dataset cites the DOI of a different dataset (LERA)'}
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT/dataset.yaml
+  type: code
+  note: MEDS-DEV datasets/INSPECT/dataset.yaml
+- url: >-
+    https://github.com/som-shahlab/inspect-website/blob/3cb6449aa5a5a75c342a74dc87b7db1ba05527e3/content/docs
+  type: docs
+  note: inspect-website repository, docs pages
+- {url: 'https://github.com/som-shahlab/INSPECT_public/issues/20', type: issue, note: 'INSPECT_public #20: Data
+    dictionary'}
+- url: >-
+    https://github.com/som-shahlab/INSPECT_public/blob/01f58306a08453619afac6ab7ca5e158be697d07/README.md
+  type: docs
+  note: INSPECT_public README.md
+- {url: 'https://redivis.com/api/v1/datasets/shahlab.inspect_ehr:dzc6/versions', type: landing-page, note: 'Redivis
+    API: INSPECT EHR version list'}
+- {url: 'https://github.com/som-shahlab/INSPECT_public/issues/17', type: issue, note: 'INSPECT_public #17: What
+    is meds_omop_inspect and meds_reader_omop_inspect'}
+- url: https://github.com/rvandewater/OMOP_MEDS/issues/122
+  type: issue
+  note: >-
+    OMOP_MEDS #122: Billing rows without a visit that copy a visit-linked billing row stay on their date
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/readmission/after_ctpa/30d.yaml
+  type: code
+  note: MEDS-DEV tasks/readmission/after_ctpa/30d.yaml
+- url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/times.md
+  type: docs
+  note: 'OMOP_MEDS docs: times (v0.7.0)'
+- {url: 'https://som-shahlab.github.io/inspect-website/', type: landing-page, note: INSPECT project website}

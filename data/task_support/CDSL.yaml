@@ -1,0 +1,303 @@
+# Task support: status of each capability an ACES task may need. Schema: schema/task_support.schema.json.
+dataset: CDSL
+etl_release: 0.4.0
+capabilities:
+- capability: hospital_admission
+  status: supported-with-caveat
+  code_pattern: HOSPITAL_ADMISSION
+  caveats: >-
+    Literal HOSPITAL_ADMISSION, one per subject, date-only at 00:00. The ED visit, ED vitals and ED labs of the
+    same day carry clock times and so follow it; 'first 24 h' is the admission calendar day. In 0.4.0 the subject's
+    first event is MEDS_BIRTH, not the admission.
+  findings: [CDSL-T002, CDSL-T006]
+  verification: verified
+  supported_by: [EV-1222, EV-1223]
+- capability: hospital_discharge
+  status: supported-with-caveat
+  code_pattern: ^HOSPITAL_DISCHARGE//.*
+  caveats: >-
+    HOSPITAL_DISCHARGE//{destin_discharge} (UNKNOWN when missing), date-only at 00:00, so discharge-day events follow
+    it. Tied with all coded diagnoses, procedures, neoplasms and (0.3.0+) MECHANICAL_VENTILATION, INPATIENT_DIAGNOSIS
+    and MEDS_DEATH. Length of stay is in whole days.
+  findings: [CDSL-T002, CDSL-L005, CDSL-L006]
+  verification: verified
+  supported_by: [EV-1224, EV-1225]
+- capability: icu_admission
+  status: supported-with-caveat
+  code_pattern: ICU_ADMISSION
+  caveats: >-
+    ICU_ADMISSION from patient_01.icu_date_in, with a time of day. One per subject even when the patient had several
+    ICU admissions (icu_n_ing not extracted); 8.0% of stays. No unit type.
+  findings: [CDSL-M006]
+  verification: verified
+  supported_by: [EV-1226, EV-1227, EV-0307]
+- capability: icu_discharge
+  status: supported-with-caveat
+  code_pattern: ICU_DISCHARGE
+  caveats: >-
+    ICU_DISCHARGE from icu_date_out, with a time of day. For patients who die in the ICU it comes hours after the
+    midnight death stamp. One pair per subject.
+  findings: [CDSL-M006, CDSL-L002]
+  verification: verified
+  supported_by: [EV-1228, EV-1168]
+- capability: ed_visit
+  status: supported-with-caveat
+  code_pattern: EMERGENCY_DEPARTMENT_VISIT
+  caveats: >-
+    EMERGENCY_DEPARTMENT_VISIT (plus EMERGENCY_DEPARTMENT//{department} and EMERGENCY_DIAGNOSIS//{diagnosis}) at
+    the ED date and time, only for the ED visit that led to this admission. No ED departure time; first and last
+    ED vitals only. It follows the midnight HOSPITAL_ADMISSION of the same day.
+  findings: [CDSL-M008, CDSL-T002]
+  verification: verified
+  supported_by: [EV-1229, EV-1157]
+- capability: death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH (0.3.0+) | HOSPITAL_DISCHARGE//Death
+  caveats: >-
+    In-hospital deaths only (550), at 00:00 of the discharge date. 0.2.0 (MEDS-DEV pin): only HOSPITAL_DISCHARGE//Death;
+    0.3.0+: also MEDS_DEATH at the same time (do not count both).
+  findings: [CDSL-L001, CDSL-L002, CDSL-L006]
+  verification: verified
+  supported_by: [EV-1178, EV-1191, EV-1163]
+- capability: birth
+  status: supported-with-caveat
+  code_pattern: MEDS_BIRTH (0.4.0+) | AGE_AT_ADMISSION
+  caveats: >-
+    No birth date. 0.4.0: MEDS_BIRTH pseudo-date = admission minus whole-year age (up to a year off; age apparently
+    top-coded at 90). 0.2.0: no MEDS_BIRTH; MEDS-DEV uses AGE_AT_ADMISSION < 18 as its 'birth' predicate. AGE_AT_ADMISSION
+    (numeric) exists in all versions.
+  findings: [CDSL-T005, CDSL-E003]
+  verification: verified
+  supported_by: [EV-1230, EV-1174]
+- capability: surgery
+  status: not-possible
+  code_pattern: ^PROCEDURE//ICD//10PCS//.*
+  caveats: >-
+    No operating-room data. ICD-10-PCS procedure codes exist but are untimed (stamped at hospital discharge), so
+    surgery cannot be placed in time.
+  findings: [CDSL-L005]
+  verification: verified
+  supported_by: [EV-1231, EV-1157]
+- capability: in_hospital_death
+  status: supported-with-caveat
+  code_pattern: HOSPITAL_DISCHARGE//Death
+  caveats: >-
+    Discharge destination Death, 550 of 4,479 stays; day resolution at midnight, before the ICU discharge and the
+    last day's events.
+  findings: [CDSL-L001, CDSL-L002]
+  verification: verified
+  supported_by: [EV-1177, EV-1168]
+- capability: post_discharge_death
+  status: not-possible
+  caveats: >-
+    No follow-up after discharge; a subject without a death has no recorded in-hospital death rather than known
+    survival.
+  findings: [CDSL-L001, CDSL-S005]
+  verification: verified
+  supported_by: [EV-1177, EV-1179]
+- capability: readmission_linkage
+  status: not-possible
+  caveats: >-
+    One admission per subject; patient_id is the admission id. Previous admissions exist only as unextracted columns
+    and later admissions are not linked.
+  findings: [CDSL-M001, CDSL-I003]
+  verification: verified
+  supported_by: [EV-1162, EV-1157]
+- capability: longitudinal_history
+  status: not-possible
+  caveats: >-
+    A single hospital stay (median 7.4 days of clinical events); no prior history, no outpatient data.
+  findings: [CDSL-M001]
+  verification: verified
+  supported_by: [EV-1163, EV-1162]
+- capability: diagnosis_codes
+  status: supported-with-caveat
+  code_pattern: ^DIAGNOSIS//ICD//10CM//.*
+  caveats: >-
+    ICD-10-CM-style codes (CIE-10-ES), dotted, from ED (12 slots) and inpatient (19 slots) tables under one prefix;
+    no COVID-19 code; some ICD-O morphology codes in diagnosis slots; no rank; POA flags dropped. Separate INPATIENT_DIAGNOSIS//{text}
+    and EMERGENCY_DIAGNOSIS//{text} free-text categories.
+  findings: [CDSL-C001, CDSL-C002]
+  verification: verified
+  supported_by: [EV-1232, EV-1204]
+- capability: diagnosis_codes_timestamped
+  status: not-possible
+  caveats: >-
+    Diagnoses have no time. 0.2.0+ stamps all of them (ED and inpatient) at the hospital discharge; earlier builds
+    used 1970-01-01. With one stay per subject they are never usable as history.
+  findings: [CDSL-L005, CDSL-M001]
+  verification: verified
+  supported_by: [EV-1233, EV-1186]
+- capability: procedure_codes
+  status: supported-with-caveat
+  code_pattern: ^PROCEDURE//ICD//10PCS//.*
+  caveats: >-
+    ICD-10-PCS (Spanish edition) codes from ED (5 slots) and inpatient (20 slots) tables, untimed, stamped at hospital
+    discharge. Usable as stay-level labels only.
+  findings: [CDSL-L005, CDSL-C002]
+  verification: verified
+  supported_by: [EV-1231, EV-1205]
+- capability: discharge_disposition
+  status: supported-with-caveat
+  code_pattern: ^HOSPITAL_DISCHARGE//.*
+  caveats: >-
+    Suffix of the HOSPITAL_DISCHARGE code (Death, UNKNOWN, others; the full category list is not public). destin_emerg
+    (ED disposition) is not extracted.
+  findings: [CDSL-L006, CDSL-M007]
+  verification: verified
+  supported_by: [EV-1224, EV-1157]
+- capability: drg
+  status: not-possible
+  caveats: No DRG or billing information in the release.
+  findings: []
+  verification: inferred
+  supported_by: [EV-1157]
+- capability: subject_is_person
+  status: unknown
+  caveats: >-
+    subject_id = patient_id = one hospitalisation episode. Whether a person with two COVID-19 admissions appears
+    as two subjects is not documented; if so, they are unlinked and may straddle splits.
+  findings: [CDSL-I003]
+  verification: unverified
+  supported_by: [EV-1161, EV-1157]
+- capability: absolute_time
+  status: not-possible
+  caveats: >-
+    Dates are shifted per patient_id into roughly 2100-2194; year and pandemic wave are lost and subjects are not
+    comparable in calendar time. Time of day and weekday are preserved.
+  findings: [CDSL-T001]
+  verification: verified
+  supported_by: [EV-1157, EV-1163]
+- capability: time_of_day_resolution
+  status: supported-with-caveat
+  caveats: >-
+    Real time of day: ED visit, ED vitals, ward vitals, ICU admission/discharge, imaging, emergency lab requests.
+    Date-only at 00:00: hospital admission, discharge, death, all medication starts/ends; coded diagnoses/procedures
+    inherit the midnight discharge. Inpatient lab times are not provided by the source.
+  findings: [CDSL-T002, CDSL-T003, CDSL-T004, CDSL-L002]
+  verification: verified
+  supported_by: [EV-1165, EV-1168, EV-1157]
+- capability: end_of_record
+  status: supported-with-caveat
+  code_pattern: ^HOSPITAL_DISCHARGE//.*
+  caveats: >-
+    The record ends at hospital discharge (one stay, no follow-up); discharge is date-only, so discharge-day events
+    trail it. Nothing is known after discharge.
+  findings: [CDSL-L001, CDSL-T002, CDSL-M001]
+  verification: verified
+  supported_by: [EV-1177]
+- capability: creatinine
+  status: supported-with-caveat
+  code_pattern: LAB//CREA -- Creatinine//mg/dL | LAB//POCCREA -- POC Creatinine//mg/dL
+  caveats: >-
+    Serum and point-of-care creatinine, mg/dL (two codes). Stamped at the lab REQUEST date (clock time only for
+    emergency requests); unit is part of the code; local item names.
+  findings: [CDSL-C003, CDSL-T004]
+  verification: verified
+  supported_by: [EV-1234]
+- capability: potassium
+  status: unknown
+  caveats: >-
+    No MEDS-DEV predicate; the item name is not in any public source (expected form LAB//<abbrev> -- <name>//mmol/L).
+  findings: [CDSL-C003]
+  verification: unverified
+  supported_by: [EV-1235]
+- capability: sodium
+  status: supported-with-caveat
+  code_pattern: >-
+    LAB//NA -- Sodium//mmol/L | LAB//NA+P -- NA+//mmol/L | LAB//NA+P -- Ions in Gases//mmol/L | LAB//POCNA -- POC
+    Sodium//mmol/L
+  caveats: >-
+    Four codes: serum, two blood-gas items and POC, mmol/L; urine sodium excluded. Stamped at the lab REQUEST date
+    (clock time only for emergency requests); unit is part of the code; local item names.
+  findings: [CDSL-C003, CDSL-T004]
+  verification: verified
+  supported_by: [EV-1236]
+- capability: glucose
+  status: unknown
+  code_pattern: VITAL//BLOOD_GLUCOSE
+  caveats: >-
+    No MEDS-DEV lab predicate and no public item name for lab glucose. VITAL//BLOOD_GLUCOSE exists but is 0 (not
+    measured) in all but 100 values; no unit documented.
+  findings: [CDSL-M002, CDSL-C003]
+  verification: unverified
+  supported_by: [EV-1194, EV-1235]
+- capability: hemoglobin
+  status: supported-with-caveat
+  code_pattern: LAB//HGB -- Hemoglobin//g/dL | LAB//HGB -- Hemoglobin (Blood Count)//g/dL
+  caveats: >-
+    Two CBC haemoglobin codes, g/dL. Stamped at the lab REQUEST date (clock time only for emergency requests); unit
+    is part of the code; local item names.
+  findings: [CDSL-C003, CDSL-T004]
+  verification: verified
+  supported_by: [EV-1237]
+- capability: platelets
+  status: supported-with-caveat
+  code_pattern: LAB//PLT -- Platelet Count//x10e3/µL | LAB//PLT -- Platelet Count (Blood Count)//x10e3/µL
+  caveats: >-
+    Two platelet-count codes, x10e3/µL (non-ASCII unit string in the code). Stamped at the lab REQUEST date (clock
+    time only for emergency requests); unit is part of the code; local item names.
+  findings: [CDSL-C003, CDSL-T004]
+  verification: verified
+  supported_by: [EV-1238]
+- capability: wbc
+  status: supported-with-caveat
+  code_pattern: >-
+    LAB//WBC -- White Blood Cells (Leukocytes)//x10e3/µL | LAB//WBC -- White Blood Cells (Blood Count)//x10e3/µL
+  caveats: >-
+    Two WBC codes, x10e3/µL. Stamped at the lab REQUEST date (clock time only for emergency requests); unit is part
+    of the code; local item names.
+  findings: [CDSL-C003, CDSL-T004]
+  verification: verified
+  supported_by: [EV-1239]
+- capability: bicarbonate
+  status: supported-with-caveat
+  code_pattern: >-
+    LAB//HCO3 -- Bicarbonate//mmol/L | LAB//HCO3 -- Bicarbonate (Venous)//mmol/L | LAB//HCO3 -- Venous Blood Gas//mmol/L
+    | LAB//HCO3 -- Arterial Blood Gas//mmol/L
+  caveats: >-
+    Blood-gas HCO3 only (four codes, mmol/L); no chemistry bicarbonate or total CO2, so it is measured in a selected,
+    sicker subgroup. Stamped at the lab REQUEST date (clock time only for emergency requests); unit is part of the
+    code; local item names.
+  findings: [CDSL-C003, CDSL-T004]
+  verification: verified
+  supported_by: [EV-1240, EV-1207]
+- capability: map
+  status: not-possible
+  caveats: >-
+    No mean arterial pressure. VITAL//SYSTOLIC_BLOOD_PRESSURE and VITAL//DIASTOLIC_BLOOD_PRESSURE exist (no unit
+    documented, 71% zeros meaning not measured); a MAP could only be derived from paired rows by the user.
+  findings: [CDSL-M004, CDSL-M002]
+  verification: verified
+  supported_by: [EV-1197, EV-1194]
+- capability: spo2
+  status: supported-with-caveat
+  code_pattern: VITAL//OXYGEN_SATURATION
+  caveats: >-
+    VITAL//OXYGEN_SATURATION from ward vitals and first/last ED vitals; no unit documented (values fit %); about
+    half the values are 0 = not measured; oxygen support is only in an unextracted Spanish free-text column.
+  findings: [CDSL-M002, CDSL-M003, CDSL-M004]
+  verification: verified
+  supported_by: [EV-1241, EV-1194]
+- capability: label_leak_families
+  status: supported-with-caveat
+  code_pattern: >-
+    MECHANICAL_VENTILATION ; ^INPATIENT_DIAGNOSIS//.* ; ^(DIAGNOSIS|PROCEDURE|NEOPLASM)//.* ; ^MEDICATION//(START|END)//.*
+    ; ^HOSPITAL_DISCHARGE//.*
+  caveats: >-
+    Exclude or re-time: MECHANICAL_VENTILATION and ^INPATIENT_DIAGNOSIS// (at admission in 0.2.0 builds); ^(DIAGNOSIS|PROCEDURE|NEOPLASM)//
+    (at discharge; 1970 before 0.2.0); ^HOSPITAL_DISCHARGE// (destination incl. Death); ^MEDICATION//(START|END)//
+    (00:00 of their date; END codes mark imminent death); the START numeric value (course-average dose); LAB events
+    (request time).
+  findings: [CDSL-L004, CDSL-L005, CDSL-L006, CDSL-T003, CDSL-L007, CDSL-T004]
+  verification: verified
+  supported_by: [EV-1183, EV-1168, EV-1186, EV-1184]
+- capability: cohort_size_caveats
+  status: supported-with-caveat
+  caveats: >-
+    4,479 subjects = stays (train 3,583 / tuning 448 / held-out 448); 550 deaths; 8.0% with ICU admission (about
+    290 ICU samples, 30% ICU mortality in the original extraction). 23 MEDS-DEV tasks listed, 15 unlisted for small
+    label counts. COVID-19-only, single private hospital group, first pandemic year.
+  findings: [CDSL-S002, CDSL-E004, CDSL-I004]
+  verification: verified
+  supported_by: [EV-1163, EV-0387, EV-1210]

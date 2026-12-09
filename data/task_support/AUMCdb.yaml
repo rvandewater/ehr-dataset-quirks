@@ -1,0 +1,327 @@
+# Task support: status of each capability an ACES task may need. Schema: schema/task_support.schema.json.
+dataset: AUMCdb
+etl_release: 0.4.0
+capabilities:
+- capability: hospital_admission
+  status: not-possible
+  code_pattern: ^ICU_ADMISSION//.* (MEDS-DEV alias; this is the ICU admission)
+  caveats: >-
+    The release documents only ICU and medium-care admissions; there is no hospital admission time. MEDS-DEV's AUMCdb
+    predicates define hospital_admission as the ICU admission regex, so any task triggered on it is an ICU-admission
+    task.
+  findings: [AUMCdb-L005, AUMCdb-T011, AUMCdb-M007]
+  verification: verified
+  supported_by: [EV-0460, EV-0454]
+- capability: hospital_discharge
+  status: not-possible
+  code_pattern: ^ICU_DISCHARGE//.* (MEDS-DEV alias; this is the ICU discharge)
+  caveats: >-
+    No hospital discharge time or disposition exists. MEDS-DEV aliases hospital_discharge to the ICU discharge regex;
+    windows that end at 'hospital discharge' end at ICU/MCU discharge, and deaths on the ward afterwards lie outside
+    them.
+  findings: [AUMCdb-L005, AUMCdb-S003]
+  verification: verified
+  supported_by: [EV-0460, EV-0454]
+- capability: icu_admission
+  status: supported
+  code_pattern: ^ICU_ADMISSION//.*
+  caveats: >-
+    ICU_ADMISSION//{location}//{urgency}//{origin}//{specialty} at admittedat, one per admissionid (ICU or medium
+    care; location IC, MC, IC&MC or MC&IC). The first admission of every patient is at exactly 2003-01-01 or 2010-01-01
+    00:00 (constructed time). Weight and height events share the timestamp. The location component describes the
+    whole stay, including a later IC/MC transfer, so the code itself carries future information. Medium-care stays
+    are under-recorded before 2010.
+  findings: [AUMCdb-L006, AUMCdb-T002, AUMCdb-T009, AUMCdb-T011]
+  verification: verified
+  supported_by: [EV-0440, EV-0460]
+- capability: icu_discharge
+  status: supported-with-caveat
+  code_pattern: ^ICU_DISCHARGE//.*
+  caveats: >-
+    ICU_DISCHARGE//{destination} at dischargedat. destination is 'Overleden' for a death during the admission and
+    otherwise an undocumented department number, so the code reveals in-unit death at the discharge timestamp. MEDS_DEATH
+    is a separate event at a time from another source and can lie before or after this event.
+  findings: [AUMCdb-L002, AUMCdb-L001, AUMCdb-L007]
+  verification: verified
+  supported_by: [EV-0440, EV-0432]
+- capability: ed_visit
+  status: not-possible
+  caveats: >-
+    No emergency department events. admissions.origin (a component of the ICU_ADMISSION code, Dutch text) can say
+    the patient came from the emergency department, without any time.
+  findings: [AUMCdb-M007]
+  verification: verified
+  supported_by: [EV-0440, EV-0439]
+- capability: death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH
+  caveats: >-
+    MEDS_DEATH at admissions.dateofdeath of the patient's first admission row, as recorded. The source is partly
+    date-only hospital systems: the time can precede the first admission (269 rows reported), fall inside the data,
+    or lie after ICU_DISCHARGE//Overleden. Deaths outside the hospital are incomplete. 6,241 of 20,109 subjects
+    have a death event in the full 0.4.0 build.
+  findings: [AUMCdb-L001, AUMCdb-L003, AUMCdb-L004, AUMCdb-E005]
+  verification: verified
+  supported_by: [EV-0455, EV-0452, EV-0437]
+- capability: birth
+  status: supported-with-caveat
+  code_pattern: MEDS_BIRTH
+  caveats: >-
+    MEDS_BIRTH is imputed from the age band at first admission (band midpoint minus half a year before the pseudo-origin;
+    80+ becomes 79.5 years). Only 12 distinct birth instants exist. Use it only to derive the age band.
+  findings: [AUMCdb-T003]
+  verification: verified
+  supported_by: [EV-0436, EV-0438]
+- capability: surgery
+  status: not-possible
+  caveats: >-
+    No operating-room or anaesthesia records. Surgical admissions can only be inferred from APACHE/NICE reason-for-admission
+    list items (MEASURE codes with Dutch text), the specialty component of the ICU_ADMISSION code, or origin values
+    naming the operating room; none gives a surgery start or end time.
+  findings: [AUMCdb-M007, AUMCdb-M001]
+  verification: inferred
+  supported_by: [EV-0465, EV-0439]
+- capability: in_hospital_death
+  status: supported-with-caveat
+  code_pattern: ICU_DISCHARGE//Overleden (in-unit death); MEDS_DEATH (time from another source)
+  caveats: >-
+    Only death in the ICU/MCU can be identified, most reliably by the discharge code ICU_DISCHARGE//Overleden. Using
+    'MEDS_DEATH before the discharge event' (the MEDS-DEV task pattern) misses in-unit deaths whose dateofdeath
+    is stamped after dischargedat; ricu accepts death within 72 h of discharge, YAIB requires destination Overleden
+    and death within 24 h. Death on the ward after ICU discharge cannot be separated from death at home.
+  findings: [AUMCdb-L001, AUMCdb-L002, AUMCdb-L005]
+  verification: inferred
+  supported_by: [EV-0454, EV-0457, EV-0458, EV-0456]
+- capability: post_discharge_death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH
+  caveats: >-
+    dateofdeath includes deaths after discharge, but only those that became known to the hospital (billing care
+    paths, usually closed within a year; missed appointments); no registry linkage, no per-patient follow-up end.
+    Maintainers consider 28/30-day mortality possibly acceptable and advise against longer horizons for benchmarking.
+    Missing deaths are silent negatives.
+  findings: [AUMCdb-L003, AUMCdb-L004]
+  verification: verified
+  supported_by: [EV-0461, EV-0462, EV-0424]
+- capability: readmission_linkage
+  status: supported-with-caveat
+  code_pattern: ^ICU_ADMISSION//.* (later admissions of the same subject_id; icustay_id column)
+  caveats: >-
+    Several ICU/MCU admissions per patient are linked by patientid and their offsets are all relative to the first
+    admission, so between-stay intervals are exact. There is no hospital-stay id: a later admission may be in the
+    same or another hospitalisation. Readmissions to other hospitals are invisible, IC/MC transfers may be folded
+    into one admission, and the 2003-2009 and 2010-2016 groups cannot be chained beyond what the offsets give.
+  findings: [AUMCdb-T011, AUMCdb-S003, AUMCdb-T009]
+  verification: verified
+  supported_by: [EV-0432, EV-0434]
+- capability: longitudinal_history
+  status: supported-with-caveat
+  caveats: >-
+    The only data before the first ICU admission are laboratory results (negative offsets, up to years earlier).
+    No outpatient, ward, diagnosis or medication history, and no comorbidities.
+  findings: [AUMCdb-T006, AUMCdb-M002, AUMCdb-M007]
+  verification: verified
+  supported_by: [EV-0443, EV-0472]
+- capability: diagnosis_codes
+  status: not-possible
+  caveats: >-
+    No ICD, SNOMED or DRG diagnoses. The reason for admission exists as APACHE II/IV, NICE and local diagnosis-group
+    list items, emitted as MEASURE//{item}//{islabresult}//{value} codes with Dutch text; one primary (sometimes
+    a secondary) diagnosis per admission. MEDS-DEV defines no diagnosis predicates for AUMCdb.
+  findings: [AUMCdb-M001, AUMCdb-M002]
+  verification: verified
+  supported_by: [EV-0469, EV-0471, EV-0442]
+- capability: diagnosis_codes_timestamped
+  status: unknown
+  caveats: >-
+    The admission-diagnosis list items are stamped at their measuredat (form time). The maintainers' SQL prefers
+    the most recent entry, so forms are entered more than once; whether the first entry is at admission or later
+    is not documented, and registeredat is not in the MEDS output.
+  findings: [AUMCdb-L009, AUMCdb-T005]
+  verification: inferred
+  supported_by: [EV-0465, EV-0442]
+- capability: procedure_codes
+  status: supported-with-caveat
+  code_pattern: ^PROCEDURE//.*  and  ^PROCESS//(START|END)//.*
+  caveats: >-
+    No coded procedures (no CPT, OPCS or ICD-PCS). PROCEDURE//{ordercategoryname}//{item} are orders and nursing
+    tasks (culture draws, chest X-ray orders, routine care) stamped at registeredat; PROCESS//START|END//{item}
+    are intervals for lines, drains, ventilation and renal replacement. All names are Dutch local items.
+  findings: [AUMCdb-E009, AUMCdb-M015, AUMCdb-M003, AUMCdb-C001]
+  verification: verified
+  supported_by: [EV-0494, EV-0518]
+- capability: discharge_disposition
+  status: supported-with-caveat
+  code_pattern: ^ICU_DISCHARGE//.*
+  caveats: >-
+    Encoded in the ICU discharge code. Only 'Overleden' (died in the unit) is interpretable; other destinations
+    are department numbers without a public key. The discharge code therefore reveals death.
+  findings: [AUMCdb-L002, AUMCdb-L007]
+  verification: verified
+  supported_by: [EV-0440, EV-0464]
+- capability: drg
+  status: not-possible
+  caveats: No DRG or billing data in the release.
+  findings: [AUMCdb-M001]
+  verification: verified
+  supported_by: [EV-0425]
+- capability: subject_is_person
+  status: supported
+  caveats: >-
+    subject_id is patientid (a person within this database); each ICU/MCU admission is identified by the icustay_id
+    column (admissionid), present since ETL 0.3.0 on every event except birth, gender and death. Splits are by subject.
+  findings: [AUMCdb-T011]
+  verification: verified
+  supported_by: [EV-0450, EV-0437]
+- capability: absolute_time
+  status: not-possible
+  caveats: >-
+    Timestamps are constructed: 1 January 2003 or 2010 (the first year of the admission year group) plus the millisecond
+    offset from the patient's first ICU admission. Only differences within a patient are meaningful; calendar year,
+    season and date are artefacts.
+  findings: [AUMCdb-T001, AUMCdb-T002, AUMCdb-E004]
+  verification: verified
+  supported_by: [EV-0435, EV-0432]
+- capability: time_of_day_resolution
+  status: not-possible
+  caveats: >-
+    Offsets have millisecond resolution relative to the first admission, but the clock time of that admission is
+    not released, so time of day and weekday are unknown (every first admission is at 00:00 in MEDS). dateofdeath
+    is partly date-only in the source. Validated device values cluster on whole hours of the real clock, which is
+    not recoverable.
+  findings: [AUMCdb-T001, AUMCdb-T002, AUMCdb-L001, AUMCdb-T012]
+  verification: verified
+  supported_by: [EV-0432, EV-0452, EV-0446]
+- capability: end_of_record
+  status: supported-with-caveat
+  caveats: >-
+    A subject's data end with the last ICU_DISCHARGE (or later events tied to an admission) and, if known, MEDS_DEATH.
+    Nothing is recorded after ICU discharge except a possible later admission or death, and there is no censoring
+    date: absence of death means 'not known to the hospital', and absence of readmission means none at this department.
+  findings: [AUMCdb-L003, AUMCdb-M007]
+  verification: inferred
+  supported_by: [EV-0462, EV-0419]
+- capability: creatinine
+  status: supported-with-caveat
+  code_pattern: MEASURE//Kreatinine (bloed)//µmol/l
+  caveats: >-
+    Unit is in the code; values in µmol/l (MEDS-DEV threshold 115 µmol/l for 1.3 mg/dL). The manual item 'Kreatinine'
+    is labelled µmol (really µmol/l) and gives the separate code MEASURE//Kreatinine//µmol; 'KREAT enzym. (bloed)'
+    is a third, tiny item. Research items (A_/MCA_/RA_Serum_Kreatinine) should not be used. Values before ICU admission
+    exist. Builds before ETL 0.1.0 had a corrupted µ.
+  findings: [AUMCdb-M013, AUMCdb-C002, AUMCdb-C003, AUMCdb-C004, AUMCdb-L008]
+  verification: verified
+  supported_by: [EV-0460, EV-0447, EV-0525]
+- capability: potassium
+  status: supported-with-caveat
+  code_pattern: MEASURE//Kalium (bloed)//mmol/l
+  caveats: >-
+    mmol/l. The MEDS-DEV predicate covers only the chemistry-lab item; the blood-gas item 'K (onv.ISE) (bloed)'
+    has more than twice as many values, plus 'Kalium Astrup' and manual 'Kalium'. Arterial/venous not distinguished
+    in the code.
+  findings: [AUMCdb-C003, AUMCdb-S004, AUMCdb-M016]
+  verification: verified
+  supported_by: [EV-0460, EV-0447]
+- capability: sodium
+  status: supported-with-caveat
+  code_pattern: MEASURE//Natrium (bloed)//mmol/l
+  caveats: >-
+    mmol/l (equal to mEq/L). The MEDS-DEV predicate covers only 'Natrium (bloed)'; 'Na (onv.ISE) (bloed)' from the
+    blood-gas analyser has about 2.3 times as many values and is not included, nor 'Natrium Astrup' and manual 'Natrium'.
+  findings: [AUMCdb-C003, AUMCdb-S004]
+  verification: verified
+  supported_by: [EV-0460, EV-0504]
+- capability: glucose
+  status: supported-with-caveat
+  code_pattern: MEASURE//Glucose (bloed)//mmol/l
+  caveats: >-
+    mmol/l. The MEDS-DEV abnormally_low_glucose predicate uses 70.2 (a mg/dL number) on this mmol/l code and must
+    not be reused as is; about 3.9 mmol/l is the equivalent. Other items: 'Glucose Astrup', manual 'Glucose Bloed'.
+    Lab and point-of-care values are mixed under 'Glucose (bloed)' as far as the public documentation shows.
+  findings: [AUMCdb-S005, AUMCdb-C003, AUMCdb-C004]
+  verification: inferred
+  supported_by: [EV-0460, EV-0447]
+- capability: hemoglobin
+  status: supported-with-caveat
+  code_pattern: >-
+    MEASURE//Hb (bloed)//mmol/l | MEASURE//Hemoglobine//mmol/l | MEASURE//Hb(v.Bgs) (bloed)//mmol/l
+  caveats: >-
+    mmol/l (multiply by 1.611 for g/dL; MEDS-DEV uses < 8 mmol/l for 13 g/dL, with a misleading 'g/dL' comment).
+    MEDS-DEV defines three predicates but ORs only the first two; the blood-gas item Hb(v.Bgs) (bloed) has more
+    values than both together. Further items: 'CtHB Astrup', 'Hb poct (bloed)'.
+  findings: [AUMCdb-S004, AUMCdb-C003, AUMCdb-C004]
+  verification: verified
+  supported_by: [EV-0460, EV-0447, EV-0161]
+- capability: platelets
+  status: supported
+  code_pattern: MEASURE//Thrombo's (bloed)//10^9/l | MEASURE//Thrombocyten//10^9/l
+  caveats: >-
+    10^9/l (equal to K/uL). MEDS-DEV ORs the lab item and the manual item, which together hold almost all values;
+    small extra items (citrate blood, CD61) are not included.
+  findings: [AUMCdb-C003]
+  verification: verified
+  supported_by: [EV-0460, EV-0447]
+- capability: wbc
+  status: supported
+  code_pattern: MEASURE//Leuco's (bloed)//10^9/l | MEASURE//Leucocyten//10^9/l
+  caveats: 10^9/l (equal to K/uL). MEDS-DEV ORs the lab item and the manual item; threshold > 11.
+  findings: [AUMCdb-C003]
+  verification: verified
+  supported_by: [EV-0460, EV-0447]
+- capability: bicarbonate
+  status: supported-with-caveat
+  code_pattern: MEASURE//Act.HCO3 (bloed)//mmol/l | MEASURE//HCO3//mmol/l
+  caveats: >-
+    mmol/l, from blood-gas analysis (arterial and venous samples not distinguished in the code; the specimen is
+    a separate free-text item). The MEDS-DEV predicates are commented out ('not supported yet, only negative labels'),
+    so no bicarbonate task runs on AUMCdb. The dictionary has no LOINC mapping for these two items.
+  findings: [AUMCdb-S006, AUMCdb-M016, AUMCdb-C003]
+  verification: verified
+  supported_by: [EV-0460, EV-0447, EV-0496]
+- capability: map
+  status: supported-with-caveat
+  code_pattern: MEASURE//ABP gemiddeld//mmHg | MEASURE//Niet invasieve bloeddruk gemiddeld//mmHg
+  caveats: >-
+    mmHg. Invasive mean ABP is device data: one value per minute for later patients, about hourly validated values
+    for earlier ones (2.1 M of 33.4 M values are validated), so 'any MAP < 65' is far more likely to fire for minute-level
+    patients. 'ABP gemiddeld II' (second line) is not in the predicate. Artefacts (flushes, zeroing) are not removed
+    in unvalidated data.
+  findings: [AUMCdb-T008, AUMCdb-C008]
+  verification: verified
+  supported_by: [EV-0460, EV-0447, EV-0446]
+- capability: spo2
+  status: supported-with-caveat
+  code_pattern: >-
+    MEASURE//Saturatie (Monitor)//% (ETL 0.4.0); MEASURE//Saturatie (Monitor)//None (ETL 0.3.0, the MEDS-DEV pin)
+  caveats: >-
+    Pulse oximetry in percent. The source unit is the placeholder 'None', so the code string differs between the
+    pinned ETL 0.3.0 (//None) and 0.4.0 (//%). Same minute versus hourly sampling issue as MAP. The blood-gas saturation
+    'O2-Saturatie (bloed)' is a different item on a fraction scale. MEDS-DEV defines no SpO2 predicate for AUMCdb.
+  findings: [AUMCdb-M012, AUMCdb-E002, AUMCdb-T008, AUMCdb-C005]
+  verification: verified
+  supported_by: [EV-0488, EV-0447, EV-0161]
+- capability: label_leak_families
+  status: supported-with-caveat
+  code_pattern: >-
+    ^ICU_DISCHARGE//Overleden$ ; ^ICU_ADMISSION//(IC&MC|MC&IC)//.* ; ^MEASURE//.*(APACHE|NICE).* ; ^MEASURE//Beleid//.*
+  caveats: >-
+    Exclude or mask: (1) ICU_DISCHARGE//Overleden at discharge-triggered prediction times (reveals death when MEDS_DEATH
+    is stamped later); (2) the location component of ICU_ADMISSION (IC&MC / MC&IC describe the whole stay); (3)
+    APACHE/NICE registry and admission-diagnosis list items for windows shorter than 24 h (form time undocumented,
+    24-hour summaries); (4) lab values within minutes of the prediction time (stamped at sample time); (5) code-status
+    items ('Beleid' I/II/III) if the task should not see treatment limitations; (6) density of device data, which
+    encodes the admission period. There are no billing, DRG or discharge-summary rows.
+  findings: [AUMCdb-L001, AUMCdb-L002, AUMCdb-L006, AUMCdb-L008, AUMCdb-L009, AUMCdb-L010, AUMCdb-T008]
+  verification: inferred
+  supported_by: [EV-0440, EV-0465, EV-0468, EV-0452]
+- capability: cohort_size_caveats
+  status: unknown
+  caveats: >-
+    No AUMCdb cohort sizes or prevalences are published by MEDS-DEV. The 35 listings were not re-run in the 2026-11
+    audit and AUMCdb was not among the datasets checked for the rule of at least 10 positives and 10 negatives per
+    split. Publicly known base rates: 23,106 admissions, 2,288 deaths at unit discharge (9.9%; 12.05% ICU, 1.53%
+    medium care), 4,730 deaths within a year of discharge, median stay 1.08 days, so tasks requiring a stay longer
+    than 24-72 h keep a minority of admissions.
+  findings: [AUMCdb-S002, AUMCdb-S001]
+  verification: verified
+  supported_by: [EV-0520, EV-0387, EV-0471, EV-0424, EV-0526]

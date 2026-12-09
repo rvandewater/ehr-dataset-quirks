@@ -1,0 +1,593 @@
+# Findings of one dataset. Schema: schema/finding.schema.json. Evidence records: data/evidence/. See AGENTS.md.
+dataset: OMOP
+findings:
+- id: OMOP-L001
+  title: >-
+    OMOP sources place billing and discharge diagnoses at visit start; OMOP_MEDS moves them to visit end since 0.7.0
+  statement: >-
+    Rows whose type concept marks them as billing, claim or discharge records (188 concept IDs in known_at_visit_end,
+    e.g. 32821 EHR billing record, 32823 EHR discharge record) or whose condition_status is a discharge-type status
+    are moved to max(time, visit end) by billing_leak_guard, on by default from 0.7.0. Earlier versions and meds_etl
+    leave them at the source time, usually the admission date. On the MIMIC-IV OMOP demo every diagnoses_icd row
+    moves; on STARR about half of diagnoses.
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: OMOP_MEDS 0.7.0
+  observed_in: [OMOP_MEDS@v0.7.0]
+  mitigated_by: [OMOP_MEDS@v0.7.0]
+  tags: ['leakage:late-timestamped-codes', 'leakage:label-in-codes', 'etl:version-drift']
+  severity: high
+  affects_tasks: [mortality/in_hospital/first_24h, readmission/hospital/30d, length_of_stay/hospital/shorter_than_7d_after_24h,
+    new_diagnosis/after_discharge/essential_hypertension_1y]
+  mitigation: >-
+    Use OMOP_MEDS >= 0.7.0 with the guard on, and check the pre-check report for how many rows moved. With older
+    builds blank diagnoses until discharge.
+  supported_by: [EV-0846, EV-0913, EV-0893, EV-0844]
+  related:
+  - {id: OMOP-L002, relation: related_to}
+  - {id: OMOP-L003, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-L002
+  title: The billing guard cannot move rows without a visit_occurrence_id
+  statement: >-
+    Billing rows that are not linked to a visit keep their date. An open issue adds that visit-less copies of visit-linked
+    billing rows stay on the original date (tens to hundreds of thousands of rows on two STARR exports), so the
+    diagnosis is visible before the visit ends.
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: OMOP_MEDS 0.7.0
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tags: ['leakage:late-timestamped-codes', 'etl:known-bug', 'missing:linkage']
+  severity: medium
+  supported_by: [EV-0846, EV-0845]
+  related:
+  - {id: OMOP-L001, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-09'
+- id: OMOP-L003
+  title: >-
+    The CDM has two conventions for an unknown time (00:00:00 or NULL); midnight-filled sources leak unless midnight_is_unknown_time
+    is set
+  statement: >-
+    The CDM's general conventions say to store 00:00:00 when the time is unknown; the field-level conventions say
+    to leave the datetime NULL. OMOP_MEDS and meds_etl send only empty datetimes to the end of the day; a midnight-filled
+    datetime stays at 00:00:00 and sorts before that day's timed events. 0.7.0 adds midnight_is_unknown_time (false
+    by default; auto decides per column and type concept when midnight is at least 5 times the mean of other whole
+    hours with at least 1,000 rows; decisions are written to metadata/dataset.json).
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: OMOP_MEDS 0.7.0
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tags: ['time:placeholder-timestamps', 'time:date-only', 'leakage:late-timestamped-codes']
+  severity: high
+  affects_tasks: &id001 [mortality/in_hospital/first_24h, readmission/hospital/30d, length_of_stay/hospital/shorter_than_7d_after_24h]
+  mitigation: >-
+    Set midnight_is_unknown_time=auto (or true) for sources that fill midnight, and read omop_meds.midnight_decisions.
+    The default keeps midnight.
+  supported_by: [EV-0847, EV-0848, EV-0914, EV-0915]
+  related:
+  - {id: OMOP-T001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-L004
+  title: meds_etl stores the visit end as an 'end' column on the admission row
+  statement: >-
+    meds_etl_omop writes '<table>_end_datetime' into an 'end' column of the event at the start time. A model reading
+    all columns sees the discharge time at admission. meds_etl 0.3.9 added a separate discharged_to event at the
+    visit end for ACES, but the column remains.
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: meds_etl 0.3.11 (main at 319ed76)
+  observed_in: [meds_etl@0.3.11]
+  tags: ['leakage:future-info-static', 'leakage:end-of-stay-timestamp']
+  severity: high
+  affects_tasks: *id001
+  mitigation: >-
+    Drop the 'end' column before modelling, or use OMOP_MEDS, which emits //end events instead.
+  supported_by: [EV-0916, EV-0917, EV-0918]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-L005
+  title: >-
+    DISCHARGED_TO and visit-level attributes: placed at visit end by OMOP_MEDS, and visit joins can carry future
+    information
+  statement: >-
+    OMOP_MEDS emits ADMITTED_FROM// at the visit start and DISCHARGED_TO// only at the visit end. Its docs warn
+    that joining events to their visit through visit_occurrence_id brings visit attributes that are known only later,
+    and that the provider specialty is the provider's current specialty, not that at the time.
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: OMOP_MEDS 0.7.0
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tags: ['leakage:future-info-static', 'leakage:outcome-in-static']
+  severity: medium
+  mitigation: Keep record_type and provider_specialty off (the default) unless needed.
+  supported_by: [EV-0874, EV-0919]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-L006
+  title: >-
+    Era tables are derived over whole eras; start events carried end-of-era counts before 0.7.0
+  statement: >-
+    condition_era and drug_era summarise occurrences over a span that is known only when it ends. Before 0.7.0 the
+    start event carried the occurrence count of the whole era; now the count is on the end event only. Era start
+    events still exist and their existence depends on later records being merged into the era.
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: OMOP_MEDS 0.6.0
+  observed_in: [OMOP_MEDS@v0.6.0]
+  mitigated_by: [OMOP_MEDS@v0.7.0]
+  tables: [condition_era, drug_era, dose_era]
+  tags: ['leakage:future-info-static', 'etl:known-bug']
+  severity: medium
+  mitigation: Exclude era codes from model inputs for prediction tasks.
+  supported_by: [EV-0920, EV-0919, EV-0893]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-L007
+  title: Deaths without a time are placed at 23:59:59, after any same-day discharge
+  statement: >-
+    MEDS_DEATH is at death_datetime, else death_date at 23:59:59 (meds_etl does the same). A patient who dies in
+    hospital on the discharge day is ordered after the discharge, so in-hospital mortality defined by ordering is
+    far too low on date-only sources (INSPECT: 67% of deaths within 32 days of discharge are on the discharge date).
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: OMOP_MEDS 0.7.0
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tags: ['time:date-only', 'leakage:death-source', 'time:ties-ordering']
+  severity: high
+  affects_tasks: [mortality/in_hospital/first_24h, mortality/in_icu/first_24h, mortality/post_discharge/32d]
+  mitigation: >-
+    On date-only death sources use day-granular horizons, or count deaths within 24 h after discharge.
+  supported_by: [EV-0919, EV-0921, EV-0877]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-L008
+  title: Random splits by default; no split in meds_etl output
+  statement: >-
+    OMOP_MEDS draws random 80/10/10 subject splits (seed 1) unless external_splits_json_fp is given; meds_etl writes
+    no subject_splits file. Official splits of a source dataset are not carried over.
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: OMOP_MEDS 0.7.0
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tags: ['leakage:split', 'etl:design-choice']
+  severity: medium
+  supported_by: [EV-0922, EV-0880]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-T001
+  title: >-
+    Time rules of 0.7.0: unknown times go to 23:59:59 for point events and ends, 00:00 for visit and period starts
+  statement: >-
+    Point events, ends, eras, deaths and notes with unknown time are at 23:59:59; visit, visit_detail and observation_period
+    starts at 00:00:00; MEDS_BIRTH at midnight. Missing month or day of birth becomes 1, a missing year 1900. An
+    end without a date gives no end event; ends before their start are corrected. Under 0.6.x every empty datetime,
+    including visit starts, went to 23:59:59, and eras and observation periods were at 00:00.
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: OMOP_MEDS 0.7.0
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tags: ['time:placeholder-timestamps', 'time:date-only', 'etl:version-drift']
+  severity: medium
+  mitigation: >-
+    Treat 23:59:59 and 00:00:00 as 'time unknown'; never compute hour-of-day features from them.
+  supported_by: [EV-0914, EV-0893, EV-0919]
+  related:
+  - {id: OMOP-L003, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-T002
+  title: >-
+    meds_etl: person demographics as events at birth; birth from birth_datetime or year/month/day defaulting to
+    1 January
+  statement: >-
+    meds_etl places gender, race and ethnicity at the birth time; OMOP_MEDS emits them as static events with null
+    time. Birth is birth_datetime, else year with month and day defaulting to 1.
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: meds_etl 0.3.11 (main at 319ed76)
+  observed_in: [meds_etl@0.3.11]
+  tags: ['time:placeholder-timestamps', 'etl:design-choice']
+  severity: low
+  supported_by: [EV-0918, EV-0919]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-T003
+  title: Timezone-suffixed or timezone-aware datetimes break or null the conversion (All of Us)
+  statement: >-
+    meds_etl parses only two naive formats; strings with a '+00:00' suffix yield null times, and timezone-aware
+    birth_datetime in All of Us exports raises a type error (open issues). OMOP_MEDS treats times as naive and had
+    the same supertype error reported.
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: meds_etl 0.3.11 (main at 319ed76)
+  observed_in: [meds_etl@0.3.11]
+  tags: ['time:timezone', 'etl:known-bug']
+  severity: medium
+  mitigation: >-
+    Strip time zones to naive local time before conversion and check for null times afterwards.
+  supported_by: [EV-0923, EV-0924, EV-0848]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-T004
+  title: Visits overlap and nest; visit_detail is emitted separately
+  statement: >-
+    OMOP visits may overlap. OMOP_MEDS emits visit_occurrence as '<vocab>//<code>//start|end' and visit_detail as
+    'VISIT_DETAIL//...//start|end'; meds_etl writes both as plain visit codes, so visit_detail segments look like
+    visits.
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: OMOP_MEDS 0.7.0
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tags: ['structure:stay-definition', 'etl:design-choice']
+  severity: medium
+  affects_tasks: [readmission/hospital/30d]
+  supported_by: [EV-0874, EV-0919, EV-0918]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-T005
+  title: Observation periods are events in OMOP_MEDS and absent from meds_etl
+  statement: >-
+    OMOP_MEDS emits observation_period start (00:00) and end (23:59:59) events coded by period type, usable for
+    censoring. meds_etl does not convert observation_period, eras, specimen, payer_plan_period, provider, care_site,
+    location or cost.
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: OMOP_MEDS 0.7.0
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tags: ['missing:etl-dropped', 'missing:death-followup']
+  severity: medium
+  supported_by: [EV-0919, EV-0154, EV-0925]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-M001
+  title: >-
+    Rows with concept 0 and no source mapping are dropped by meds_etl; OMOP_MEDS emits OMOP_<table>//UNK
+  statement: >-
+    meds_etl drops rows whose code is null (concept 0 without fallback). OMOP_MEDS keeps them under an UNK code,
+    uses 'OMOP_<table>//<col>:<id>' when a concept is missing from the concept table, and offers an opt-in source_value_fallback
+    with a minimum count of 11.
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: meds_etl 0.3.11 (main at 319ed76)
+  observed_in: [meds_etl@0.3.11]
+  tags: ['missing:etl-dropped', 'coding:local-ids']
+  severity: medium
+  supported_by: [EV-0880, EV-0926]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-M002
+  title: Note text is not emitted by OMOP_MEDS; meds_etl writes it as text_value
+  statement: >-
+    OMOP_MEDS emits a note event with its class, title and note_id but not note_text; the optional nlp_features
+    setting is broken in 0.7.0 (open issue). meds_etl writes note_text as the event's text value.
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: OMOP_MEDS 0.7.0
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tags: ['missing:modality', 'missing:etl-dropped', 'etl:known-bug']
+  severity: medium
+  supported_by: [EV-0909, EV-0919, EV-0927, EV-0918]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-M003
+  title: Categorical results were dropped before 0.7.0
+  statement: >-
+    Until 0.6.0 value_as_concept_id was not written for measurement or observation; rows differing only in a categorical
+    value collapsed as duplicates (about 22% fewer observation events on one export).
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: OMOP_MEDS 0.6.0
+  observed_in: [OMOP_MEDS@v0.6.0]
+  mitigated_by: [OMOP_MEDS@v0.7.0]
+  tags: ['missing:etl-dropped', 'etl:known-bug']
+  severity: medium
+  supported_by: [EV-0891, EV-0928]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-M004
+  title: >-
+    Tables not converted: cost, location, fact_relationship, cohort tables; payer_plan_period, note_nlp and episode
+    are opt-in
+  statement: >-
+    A survey in the tracker counts 470 CDM table/field pairs, of which 118 were extracted before 0.7.0. 0.7.0 adds
+    many fields; cost, location and fact_relationship remain unconverted, and three tables are behind options.
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: OMOP_MEDS 0.7.0
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tags: ['missing:table', 'missing:etl-dropped']
+  severity: low
+  supported_by: [EV-0873, EV-0919]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-M005
+  title: Persons without a visit are dropped by default
+  statement: >-
+    get_patient_link keeps only persons present in visit_occurrence when join_on_visit is true (the default in the
+    function signature); with it off, a warning reports the number of persons without visits.
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: OMOP_MEDS 0.7.0
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tags: ['missing:partial-cohort', 'etl:design-choice']
+  severity: medium
+  mitigation: Compare subject counts with the person table after conversion.
+  supported_by: [EV-0921]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-M006
+  title: Duplicate rows are merged
+  statement: >-
+    OMOP_MEDS merges duplicate events (24% fewer events on INSPECT between 0.6.0 and 0.7.0). Counts of repeated
+    identical records are lost.
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: OMOP_MEDS 0.7.0
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tags: ['missing:sampling-aggregation', 'etl:design-choice']
+  severity: low
+  supported_by: [EV-0877, EV-0914]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-C001
+  title: >-
+    Standard concepts by default in OMOP_MEDS, source concepts in meds_etl: the same data yields different codes
+  statement: >-
+    meds_etl prefers the source concept (e.g. ICD10CM) when non-zero; OMOP_MEDS uses standard concepts (e.g. SNOMED)
+    unless prefer_source=true. Code formats also differ: '<vocab>/<code>' against '<vocab>//<code>' with //start
+    and //end suffixes. Predicates and pretrained vocabularies do not transfer between the two.
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: OMOP_MEDS 0.7.0
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tags: ['coding:standard-vocab', 'coding:icd-version-mix', 'etl:design-choice']
+  severity: high
+  supported_by: [EV-0929, EV-0930, EV-0926, EV-0925]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-C002
+  title: >-
+    Before 0.7.0 drug, era, device and specimen codes ended in a concept_id and could collide with real codes
+  statement: >-
+    drug_exposure, device_exposure, specimen and era events used the OMOP concept_id where a concept_code belongs,
+    so 'SNOMED//<id>' could equal the code of an unrelated concept, and RxNorm predicates did not match.
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: OMOP_MEDS 0.6.0
+  observed_in: [OMOP_MEDS@v0.6.0]
+  mitigated_by: [OMOP_MEDS@v0.7.0]
+  tags: ['etl:known-bug', 'coding:local-ids', 'etl:version-drift']
+  severity: high
+  supported_by: [EV-0892, EV-0893]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-C003
+  title: >-
+    Units: a code modifier from unit concept or source value; before 0.7.0 the unit was a concept_id
+  statement: >-
+    OMOP_MEDS writes unit as unit_concept_code, else unit_source_value, and declares it a code modifier; meds_etl
+    prefers unit_source_value and falls back to the unit concept (added for sources that suppress source values).
+    ACES cannot filter on units.
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: OMOP_MEDS 0.7.0
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tags: ['missing:units', 'missing:mixed-units', 'etl:version-drift']
+  severity: medium
+  supported_by: [EV-0919, EV-0916, EV-0931, EV-0893]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-C004
+  title: Censored results are in value_operator, not in the number
+  statement: >-
+    A result such as '<0.5' is stored as value_as_number with operator concept (e.g. 4171756 '<'); OMOP_MEDS 0.7.0
+    exposes value_operator, range_low and range_high as columns. Thresholding numeric_value alone treats censored
+    values as exact.
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: OMOP_MEDS 0.7.0
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tags: ['missing:censored-values', 'coding:value-conventions']
+  severity: low
+  supported_by: [EV-0928, EV-0919]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-C005
+  title: GENDER//0 when only the standard gender concept is filled (before 0.7.0)
+  statement: >-
+    Gender was built from gender_source_concept_id whenever the column existed, giving GENDER//0 for every person
+    of the MIMIC-IV OMOP demo. 0.7.0 uses gender_concept_id with fallback; with prefer_source=true a few INSPECT
+    persons still get GENDER//0.
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: OMOP_MEDS 0.6.0
+  observed_in: [OMOP_MEDS@v0.6.0]
+  mitigated_by: [OMOP_MEDS@v0.7.0]
+  tags: ['etl:known-bug', 'coding:value-conventions']
+  severity: low
+  supported_by: [EV-0932, EV-0877]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-C006
+  title: Concept 0 means both 'home' and 'unknown' for admitted-from and discharged-to
+  statement: >-
+    The CDM uses concept 0 for home as well as for unknown; OMOP_MEDS emits no ADMITTED_FROM or DISCHARGED_TO event
+    for it, so absence of the event is not a discharge home.
+  scope: dataset
+  dataset_version: OMOP CDM v5.3/v5.4
+  tags: ['coding:value-conventions', 'missing:informative']
+  severity: medium
+  affects_tasks: [readmission/hospital/30d]
+  supported_by: [EV-0874]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-C007
+  title: Care site only as free text on the visit event
+  statement: >-
+    care_site_name is the text_value of the visit start event; there is no care-site code, and the name can identify
+    the institution. ICU identification therefore depends on source-specific visit_detail concepts.
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: OMOP_MEDS 0.7.0
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tags: ['coding:free-text', 'coding:local-ids']
+  severity: low
+  supported_by: [EV-0919, EV-0874]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-C008
+  title: >-
+    codes.parquet: custom-concept mappings only in meds_etl; full concept metadata in OMOP_MEDS 0.7.0
+  statement: >-
+    meds_etl writes code metadata only for custom concepts (concept_id above 2,000,000,000) with their 'Maps to'
+    parents. OMOP_MEDS 0.7.0 adds domain, concept class and standard flag to codes.parquet.
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: meds_etl 0.3.11 (main at 319ed76)
+  observed_in: [meds_etl@0.3.11]
+  tags: ['coding:standard-vocab', 'etl:version-drift']
+  severity: low
+  supported_by: [EV-0880, EV-0873]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-Q001
+  title: The CDM version must be set by hand; a wrong version does not fail
+  statement: >-
+    OMOP_MEDS defaults to 5.3 when OMOP_VERSION is unset, meds_etl to 5.4. Column renames between versions (e.g.
+    discharge_to_concept_id / discharged_to_concept_id) give nulls, not errors. Dataset documentation can be wrong
+    about the version (EHRSHOT's page says 5.4, its tables are 5.3).
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: OMOP_MEDS 0.7.0
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tags: ['etl:design-choice', 'quality:documentation-drift']
+  severity: medium
+  mitigation: Read cdm_source and the column names; set the version explicitly.
+  supported_by: [EV-0933, EV-0918, EV-0844]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-Q002
+  title: meds_etl had a data-loss bug in early versions
+  statement: >-
+    A pull request of April 2024 fixed a critical bug that lost data by overwriting output files. Conversions made
+    with earlier 0.0.x/0.1.x versions should be redone.
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: meds_etl before the April 2024 fix
+  tags: ['etl:known-bug', 'quality:known-errors']
+  severity: medium
+  supported_by: [EV-0934]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-Q003
+  title: >-
+    All of Us exports deviate from the CDM: extra person columns, partial tables, type inference problems
+  statement: >-
+    Issues report All of Us person tables with extra columns, missing tables, a 'missing birth or death concept'
+    error in the workbench, float-typed ID columns after CSV export, and timezone-aware datetimes. No All of Us
+    entry exists in MEDS-DEV.
+  scope: dataset
+  dataset_version: OMOP CDM v5.3/v5.4
+  tags: ['quality:known-errors', 'meds-dev:task-support']
+  severity: medium
+  mitigation: >-
+    Expect a site-specific configuration; verify subject and event counts per table after conversion.
+  supported_by: [EV-0935, EV-0936, EV-0937]
+  related:
+  - {id: OMOP-T003, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-E001
+  title: 'meds_etl is superseded: last release 0.3.11 (2025-07), MEDS 0.3.3 only'
+  statement: >-
+    The README points users to OMOP_MEDS. meds_etl depends on meds 0.3.3; upgrading to MEDS 0.4 is an open issue.
+    Public Stanford MEDS releases were made with it.
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: meds_etl 0.3.11 (main at 319ed76)
+  observed_in: [meds_etl@0.3.11]
+  tags: ['etl:version-drift']
+  severity: medium
+  supported_by: [EV-0154, EV-0938, EV-0939]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-E002
+  title: OMOP_MEDS changed codes and times in 0.7.0; results from 0.6.x builds are not comparable
+  statement: >-
+    0.7.0 changes drug, era, device and specimen codes, note codes, gender, units, categorical values, time rules
+    and the billing guard. On STARR data diagnosis-based prevalences shift by a factor of up to 1.7. The main branch
+    is already ahead of the tag.
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: OMOP_MEDS 0.7.0
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tags: ['etl:version-drift']
+  severity: high
+  mitigation: >-
+    Record the ETL version and options (prefer_source, midnight rule, guard) with every result.
+  supported_by: [EV-0893, EV-0844, EV-0877]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-E003
+  title: Open follow-ups after 0.7.0
+  statement: >-
+    Open issues list refactors and a design question on the visit source concept; nlp_features is broken; the visit-less
+    billing copies are not handled.
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: OMOP_MEDS 0.7.0
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tags: ['etl:known-bug']
+  severity: low
+  supported_by: [EV-0940, EV-0927, EV-0845]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-S001
+  title: MEDS-DEV has no generic OMOP dataset; predicates are per source
+  statement: >-
+    The generic OMOP entry was removed in 2025 because its predicates were specific to one site. Current OMOP-based
+    entries (EHRShot-OMOP, INSPECT-OMOP) carry their own predicates, with source-specific visit and ICU codes.
+  scope: meds-dev
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: OMOP_MEDS 0.7.0
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tags: ['meds-dev:predicates', 'meds-dev:task-support']
+  severity: medium
+  supported_by: [EV-0941, EV-0844]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-S002
+  title: >-
+    What an OMOP source means for ACES tasks: which events are timed decides which tasks are valid
+  statement: >-
+    On the two STARR exports only labs, medication administrations and visit_detail are timed; diagnoses, billing
+    procedures, orders, visits and deaths are date-only. Tasks with hour-level windows are valid only on timed event
+    types, and listing rules in MEDS-DEV exclude tasks whose label depends on ordering a date-only death against
+    a same-day discharge.
+  scope: meds-dev
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: OMOP_MEDS 0.7.0
+  observed_in: [OMOP_MEDS@v0.7.0]
+  tags: ['meds-dev:task-support', 'time:date-only']
+  severity: high
+  affects_tasks: *id001
+  supported_by: [EV-0844, EV-0877]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: OMOP-I001
+  title: >-
+    'OMOP' is a schema, not a dataset: content, vocabularies and conventions are set by each source's ETL
+  statement: >-
+    Which type concepts, time conventions, source vocabularies and visit definitions occur is decided by the site's
+    own ETL into OMOP. Findings here describe the conversion route; source-specific findings are under the datasets
+    (EHRSHOT, INSPECT, MedAlign).
+  scope: dataset
+  dataset_version: OMOP CDM v5.3/v5.4
+  tags: ['identity:version-change', 'coding:standard-vocab']
+  severity: info
+  supported_by: [EV-0912, EV-0848]
+  verification: verified
+  date_checked: '2026-12-09'

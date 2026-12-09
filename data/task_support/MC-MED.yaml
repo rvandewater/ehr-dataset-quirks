@@ -1,0 +1,328 @@
+# Task support: status of each capability an ACES task may need. Schema: schema/task_support.schema.json.
+dataset: MC-MED
+etl_release: 0.4.0
+capabilities:
+- capability: hospital_admission
+  status: supported-with-caveat
+  code_pattern: ^HOSPITAL_ADMISSION//.*
+  caveats: >-
+    HOSPITAL_ADMISSION//{Admit_service} at visits.Admit_time, documented as the time of the admission ORDER, for
+    visits admitted from the ED only (about 41% of visits by ED disposition: inpatient, observation, ICU). The patient
+    is still in the ED when it fires (boarding), and no inpatient data follow. 64 distinct codes in a 0.3.0 build.
+    Unchanged 0.1.0-0.4.0. hadm_id is set on every ED visit, admitted or not.
+  findings: [MC-MED-T009, MC-MED-T008, MC-MED-M002]
+  verification: verified
+  supported_by: [EV-1129, EV-1130, EV-1086]
+- capability: hospital_discharge
+  status: supported-with-caveat
+  code_pattern: ^HOSPITAL_DISCHARGE//.*
+  caveats: >-
+    HOSPITAL_DISCHARGE//{DC_dispo} with numeric_value Hosp_LOS (days). MC-MED has no discharge time: the event is
+    at Arrival_time + whole-day Hosp_LOS, clamped to no earlier than ED departure, accurate to about a day and with
+    the arrival's clock time. Admitted visits only. The code reveals death (Expired...) and shares its timestamp
+    with MEDS_DEATH; in-stay events can follow it. Same in 0.3.0 and 0.4.0.
+  findings: [MC-MED-T004, MC-MED-L003, MC-MED-L007]
+  verification: verified
+  supported_by: [EV-1064, EV-1130]
+- capability: icu_admission
+  status: supported-with-caveat
+  code_pattern: ED_DISPOSITION//ICU
+  caveats: >-
+    No ICU admission time exists. MEDS-DEV uses ED_DISPOSITION//ICU, the ED's decision to admit to the ICU at Dispo_time
+    (2.3% of visits), a median 2.3 h before ED departure. All data after it are ED data until departure, then nothing.
+    Patients transferred to an ICU later in the admission are not identifiable.
+  findings: [MC-MED-T009, MC-MED-M003]
+  verification: verified
+  supported_by: [EV-1076, EV-1131]
+- capability: icu_discharge
+  status: not-possible
+  caveats: >-
+    MC-MED records no ICU discharge time and no ICU data; MEDS-DEV leaves icu_discharge deliberately undefined,
+    so tasks using it stop.
+  findings: [MC-MED-M003]
+  verification: verified
+  supported_by: [EV-1076]
+- capability: ed_visit
+  status: supported
+  code_pattern: ^ED_ARRIVAL//.* (arrival); ED_ROOMED; ^ED_DISPOSITION//.*; ED_DEPARTURE (departure)
+  caveats: >-
+    ED arrival is ED_ARRIVAL//{Means_of_arrival} at Arrival_time; rooming is ED_ROOMED; the disposition decision
+    is ED_DISPOSITION//{ED_dispo}; departure is ED_DEPARTURE (numeric_value = ED length of stay in hours). Real
+    (shifted) clock times. Triage events, PAYOR and AGE share the arrival timestamp; ED diagnoses share the departure
+    timestamp. Only visits to monitored beds are in the dataset. No MEDS-DEV predicate is defined for ED arrival
+    or departure.
+  findings: [MC-MED-T005, MC-MED-T012, MC-MED-L002, MC-MED-I003]
+  verification: verified
+  supported_by: [EV-1132, EV-1133]
+- capability: death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH
+  caveats: >-
+    MEDS_DEATH exists only for in-hospital deaths (DC_dispo starting with 'Expired'), at the reconstructed discharge
+    time (day accuracy), else ED departure, else disposition time. 810 subjects. No out-of-hospital deaths; a subject
+    without MEDS_DEATH is not known to be alive. Some events follow it.
+  findings: [MC-MED-L004, MC-MED-L007, MC-MED-T004]
+  verification: verified
+  supported_by: [EV-1088, EV-1082, EV-1087]
+- capability: birth
+  status: not-possible
+  code_pattern: AGE (0.3.0/0.4.0, numeric age in years); MEDS_BIRTH only on unreleased main
+  caveats: >-
+    Releases 0.3.0 and 0.4.0 emit no MEDS_BIRTH; age is a numeric AGE event at each ED arrival (perturbed by -2..+2
+    years per visit, clipped to 18-90). Unreleased main (0.5.0) replaces AGE with one estimated MEDS_BIRTH per patient
+    (mean of Arrival_time - (Age + 0.5) years), accurate to a few years. All patients are adults.
+  findings: [MC-MED-T002, MC-MED-T003]
+  verification: verified
+  supported_by: [EV-1059, EV-1060, EV-1058]
+- capability: surgery
+  status: not-possible
+  caveats: >-
+    No surgery or anaesthesia events: the dataset covers the ED visit only; orders are ORDER//{Order_type}//{Procedure_ID}
+    without operative times.
+  findings: [MC-MED-M004]
+  verification: inferred
+  supported_by: [EV-1049]
+- capability: in_hospital_death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH; ^HOSPITAL_DISCHARGE//Expired
+  caveats: >-
+    A death during the admission that follows the ED visit is identifiable two ways that coincide: MEDS_DEATH and
+    a HOSPITAL_DISCHARGE//Expired... code at the same timestamp. The time is day-accurate. Deaths in the ED without
+    admission are captured only if the visit has a DC_dispo starting with Expired (then MEDS_DEATH is at ED departure
+    and there is no HOSPITAL_DISCHARGE event). MEDS-DEV lists MC-MED for six mortality/in_hospital tasks; inputs
+    are ED data only.
+  findings: [MC-MED-L004, MC-MED-L003, MC-MED-M002, MC-MED-L005]
+  verification: verified
+  supported_by: [EV-1085, EV-1134]
+- capability: post_discharge_death
+  status: not-possible
+  caveats: >-
+    No death registry or post-discharge follow-up. A death after discharge is visible only as an in-hospital death
+    during a later admission through this ED. MEDS-DEV removed MC-MED from post-discharge and 28/90/365-day fixed-horizon
+    mortality; it is still listed for the 7-day horizon and for all_cause_mortality_365d, where negatives include
+    unobserved deaths.
+  findings: [MC-MED-L004, MC-MED-S003]
+  verification: verified
+  supported_by: [EV-1090, EV-1087, EV-1135]
+- capability: readmission_linkage
+  status: supported-with-caveat
+  code_pattern: ^HOSPITAL_ADMISSION//.* after ^HOSPITAL_DISCHARGE//.* of the same subject
+  caveats: >-
+    subject_id (MRN) links a patient's visits and within-patient intervals are preserved by the per-patient shift.
+    Only repeat visits to monitored beds of the same ED within Sept 2020-Sept 2022 are present; admissions not via
+    this ED are invisible; the index discharge time is day-accurate; there is no censoring marker for the end of
+    data collection; 494 patients start at Visit_no 2 or higher.
+  findings: [MC-MED-S005, MC-MED-T004, MC-MED-M007, MC-MED-I001]
+  verification: verified
+  supported_by: [EV-1053, EV-1128, EV-1058]
+- capability: longitudinal_history
+  status: supported-with-caveat
+  code_pattern: ^PMH//ICD//(10CM|9CM)//.*; ^HOME_MEDICATION//(START|END)//.*
+  caveats: >-
+    History before the index visit comes from (a) earlier MC-MED ED visits of the same subject, and (b) the per-patient
+    past-medical-history list (PMH//ICD//...) and home-medication list (HOME_MEDICATION//START|END//...), which
+    are dated (date only, 00:00) up to decades before the visits. Entries dated at or just after a visit appear
+    to depend on a later visit (survival/return leak), and undated PMH entries sit at 2150-01-01 in 0.3.0/0.4.0.
+    No outpatient encounters, labs or notes.
+  findings: [MC-MED-T006, MC-MED-T007, MC-MED-L005, MC-MED-L009]
+  verification: verified
+  supported_by: [EV-1136, EV-1069, EV-1089]
+- capability: diagnosis_codes
+  status: supported
+  code_pattern: ^ED_DIAGNOSIS//ICD//(10CM|9CM)//.*; ^PMH//ICD//(10CM|9CM)//.*
+  caveats: >-
+    ED visit diagnoses: ED_DIAGNOSIS//ICD//10CM//<dotted code> and ED_DIAGNOSIS//ICD//9CM//<dotted code> (both editions
+    for the same primary diagnosis, up to 4 each). History: PMH//ICD//10CM//<code>, PMH//ICD//9CM//<code>. Before
+    ETL 0.3.0 the layout was ...//ICD10CM//<code>. A handful of IMO placeholder values are not ICD codes. No inpatient
+    (discharge) diagnoses.
+  findings: [MC-MED-C001, MC-MED-C002, MC-MED-C003]
+  verification: verified
+  supported_by: [EV-1137, EV-1138, EV-1107]
+- capability: diagnosis_codes_timestamped
+  status: supported-with-caveat
+  caveats: >-
+    ED diagnoses carry no time of their own; the ETL stamps them at ED departure (disposition time if missing),
+    i.e. end of the ED visit, which is after the hospital-admission order. PMH entries are stamped at 00:00 of Noted_date
+    ('date when the diagnosis was recorded'), date only, with a 2150-01-01 placeholder for missing dates in 0.3.0/0.4.0.
+  findings: [MC-MED-L001, MC-MED-T006, MC-MED-T007, MC-MED-L005]
+  verification: verified
+  supported_by: [EV-1139, EV-1049]
+- capability: procedure_codes
+  status: not-possible
+  code_pattern: ^ORDER//.* (orders, local ids); ^RADIOLOGY//.*
+  caveats: >-
+    No coded procedures (CPT/ICD-PCS). Orders placed in the ED are ORDER//{Order_type}//{Procedure_ID} with local
+    identifiers (name as description); imaging results are RADIOLOGY//{Study}.
+  findings: [MC-MED-C004, MC-MED-M004]
+  verification: verified
+  supported_by: [EV-1140, EV-1049]
+- capability: discharge_disposition
+  status: supported-with-caveat
+  code_pattern: ^ED_DISPOSITION//.*; ^HOSPITAL_DISCHARGE//.*
+  caveats: >-
+    Two dispositions: ED_DISPOSITION//{ED_dispo} at the ED disposition decision (Discharge, Inpatient, Observation,
+    ICU, ...) and, for admitted visits, HOSPITAL_DISCHARGE//{DC_dispo} at the reconstructed discharge time. The
+    hospital discharge code itself reveals death (Expired...). 35 distinct HOSPITAL_DISCHARGE codes in a 0.3.0 build;
+    missing values are UNK.
+  findings: [MC-MED-L002, MC-MED-L003]
+  verification: verified
+  supported_by: [EV-1141, EV-1086]
+- capability: drg
+  status: not-possible
+  caveats: No DRG or billing data in the release.
+  findings: [MC-MED-M004]
+  verification: inferred
+  supported_by: [EV-1049]
+- capability: subject_is_person
+  status: supported
+  caveats: >-
+    subject_id is the de-identified MRN, one per patient across all of that patient's ED visits; visit id (CSN)
+    is in hadm_id. Some MRNs were re-generated between 1.0.0 and 1.0.1.
+  findings: [MC-MED-T008, MC-MED-I001]
+  verification: verified
+  supported_by: [EV-1142, EV-1050]
+- capability: absolute_time
+  status: supported-with-caveat
+  caveats: >-
+    Absolute timestamps shifted per patient into 2150-2350 (one shift in seconds per patient; quarter of the first
+    visit preserved). Intervals within a subject are real; calendar year, weekday and cross-patient order are not.
+    Hospital discharge and death times are constructed.
+  findings: [MC-MED-T001, MC-MED-T004]
+  verification: verified
+  supported_by: [EV-1053, EV-1057]
+- capability: time_of_day_resolution
+  status: supported-with-caveat
+  caveats: >-
+    ED events (arrival, rooming, disposition, admission order, departure, orders, first medication administration,
+    lab/radiology results, vitals) have real shifted clock times; monitor vitals are one-minute means. Date-only
+    at 00:00: PMH and home-medication events. Constructed: HOSPITAL_DISCHARGE and MEDS_DEATH (arrival clock time
+    + whole days, or ED departure). Triage events are at the arrival time; ED diagnoses at the departure time; AGE
+    at arrival; MEDS_BIRTH (main) is an estimate.
+  findings: [MC-MED-T004, MC-MED-T005, MC-MED-T006, MC-MED-T010, MC-MED-T012]
+  verification: verified
+  supported_by: [EV-1143, EV-1049]
+- capability: end_of_record
+  status: unknown
+  caveats: >-
+    No end-of-follow-up marker. A subject's last event is the last ED visit's events, the reconstructed HOSPITAL_DISCHARGE/MEDS_DEATH,
+    or a later-dated PMH/home-medication entry. The collection window (Sept 2020-Sept 2022) cannot be located on
+    the shifted timeline, so censoring cannot be determined per subject; ACES treats a record that ends early as
+    negative.
+  findings: [MC-MED-T001, MC-MED-L004, MC-MED-S005]
+  verification: inferred
+  supported_by: [EV-1049, EV-1144]
+- capability: creatinine
+  status: supported
+  code_pattern: LAB//CREATININE//mg/dL; LAB//POC:CREATININE,ISTAT//mg/dL
+  caveats: >-
+    Two codes with the unit in the code: serum/plasma and i-STAT point-of-care creatinine in mg/dL; urine creatinine
+    excluded. ED labs only, at result time. numeric_value is null for non-numeric results. Threshold > 1.3 mg/dL
+    applied by ACES on each code and OR-ed.
+  findings: [MC-MED-C004, MC-MED-M005, MC-MED-M002]
+  verification: verified
+  supported_by: [EV-1145, EV-1146]
+- capability: potassium
+  status: unknown
+  code_pattern: LAB//{Component_name}//{Component_units} (name not public)
+  caveats: >-
+    No potassium predicate is defined for MC-MED and the component name is not in any public source. Lab codes follow
+    LAB//{Component_name}//{Component_units}; the exact potassium component names (serum, i-STAT, whole blood) must
+    be read from the build's metadata/codes.parquet.
+  findings: [MC-MED-C004, MC-MED-S004]
+  verification: inferred
+  supported_by: [EV-1146, EV-1147]
+- capability: sodium
+  status: supported
+  code_pattern: LAB//SODIUM//mmol/L; LAB//POC:SODIUM, ISTAT//mmol/L; LAB//SODIUM.WHOLE BLD//mmol/L
+  caveats: >-
+    Three codes in mmol/L: serum/plasma, i-STAT and whole-blood sodium; urine sodium excluded. Threshold < 135.
+    ED labs only, result time.
+  findings: [MC-MED-C004, MC-MED-M002]
+  verification: verified
+  supported_by: [EV-1148]
+- capability: glucose
+  status: unknown
+  code_pattern: LAB//{Component_name}//{Component_units} (name not public)
+  caveats: >-
+    No glucose predicate is defined for MC-MED; lab codes are LAB//{Component_name}//{unit} with component names
+    not publicly listed.
+  findings: [MC-MED-C004, MC-MED-S004]
+  verification: inferred
+  supported_by: [EV-1146, EV-1147]
+- capability: hemoglobin
+  status: supported
+  code_pattern: LAB//HEMOGLOBIN (HGB)//g/dL; LAB//HGB//g/dL
+  caveats: >-
+    Two measured haemoglobin codes in g/dL (CBC and blood-gas co-oximetry); the i-STAT haemoglobin is calculated
+    from the haematocrit and is excluded. Threshold < 13 g/dL.
+  findings: [MC-MED-C004]
+  verification: verified
+  supported_by: [EV-1149]
+- capability: platelets
+  status: supported
+  code_pattern: LAB//PLATELET COUNT (PLT)//K/uL
+  caveats: One code, K/uL; threshold < 150.
+  findings: [MC-MED-C004]
+  verification: verified
+  supported_by: [EV-1150]
+- capability: wbc
+  status: supported
+  code_pattern: LAB//WHITE BLOOD CELLS (WBC)//K/uL
+  caveats: >-
+    One blood WBC code in K/uL; counts without a unit and CSF counts are excluded. Threshold > 11.
+  findings: [MC-MED-C004, MC-MED-C005]
+  verification: verified
+  supported_by: [EV-1113]
+- capability: bicarbonate
+  status: supported-with-caveat
+  code_pattern: LAB//CO2//mmol/L
+  caveats: >-
+    Serum/plasma total CO2 (LAB//CO2//mmol/L) is used as bicarbonate; i-STAT and blood-gas TCO2 are whole-blood
+    values that run a few mmol/L higher and are excluded. Threshold < 22. The metabolic-acidosis task needs an ICU
+    stay and does not list MC-MED.
+  findings: [MC-MED-S004, MC-MED-M003]
+  verification: verified
+  supported_by: [EV-1151, EV-1077]
+- capability: map
+  status: supported-with-caveat
+  code_pattern: VITAL//MAP//Chart; VITAL//MAP//Monitor
+  caveats: >-
+    MAP exists as a recorded measure from two sources: VITAL//MAP//Chart (nursing) and VITAL//MAP//Monitor (one-minute
+    means); unit mmHg per the documentation (not in the code). ED only. Threshold < 65 on each, OR-ed. No triage
+    MAP (only SBP/DBP at triage).
+  findings: [MC-MED-T010]
+  verification: verified
+  supported_by: [EV-1079, EV-1078]
+- capability: spo2
+  status: supported-with-caveat
+  code_pattern: VITAL//SpO2//Chart; VITAL//SpO2//Monitor; TRIAGE//SPO2//%
+  caveats: >-
+    No MEDS-DEV predicate. From the ETL config and the documented Measure name: VITAL//SpO2//Chart and VITAL//SpO2//Monitor
+    (percent, monitor values one-minute means) plus the triage value TRIAGE//SPO2//% stamped at arrival. ED only.
+  findings: [MC-MED-T010, MC-MED-T005]
+  verification: inferred
+  supported_by: [EV-1152, EV-1049]
+- capability: label_leak_families
+  status: supported-with-caveat
+  code_pattern: >-
+    ^ED_DIAGNOSIS//.*; ^ED_DISPOSITION//.*; ED_DEPARTURE; ^HOSPITAL_DISCHARGE//.*; MEDS_DEATH; ^PMH//.*; ^HOME_MEDICATION//.*
+  caveats: >-
+    Exclude or place the prediction time before: (1) ^ED_DIAGNOSIS// (stamped at ED departure, with Dx_name text)
+    for any prediction during or just after the ED stay; (2) ^ED_DISPOSITION//, ^HOSPITAL_ADMISSION// and ED_DEPARTURE
+    (value = ED LOS) for ED disposition/LOS tasks; (3) ^HOSPITAL_DISCHARGE// (disposition incl. Expired; value =
+    hospital LOS) and MEDS_DEATH at the day-accurate discharge time; (4) ^PMH// and ^HOME_MEDICATION// entries dated
+    on or around the visit (presence correlates with a later visit, hence survival), and PMH codes of the target
+    disease for 'new diagnosis' tasks; (5) RADIOLOGY text_value impressions.
+  findings: [MC-MED-L001, MC-MED-L002, MC-MED-L003, MC-MED-L005, MC-MED-L009, MC-MED-L010, MC-MED-C007]
+  verification: verified
+  supported_by: [EV-1069, EV-0167, EV-1153, EV-1154]
+- capability: cohort_size_caveats
+  status: supported-with-caveat
+  caveats: >-
+    MC-MED was unlisted from 144 tasks under the rule 'fewer than 10 positives or negatives in any split' (ACES
+    0.8.2). Tasks that label a measurement 24-48 h after admission extract fewer than 100 samples from about 48,000
+    admissions. 810 in-hospital deaths in total. ICU disposition is 2.3% of visits (2,766). FoMoH new-diagnosis
+    cohorts are too small for held-out evaluation.
+  findings: [MC-MED-S002, MC-MED-M002, MC-MED-L004]
+  verification: verified
+  supported_by: [EV-0387, EV-1077, EV-1012]

@@ -1,0 +1,223 @@
+# Task support: status of each capability an ACES task may need. Schema: schema/task_support.schema.json.
+dataset: INSPECT
+etl_release: meds_etl 0.3.9.dev11 (Stanford MEDS release); OMOP_MEDS 0.7.0 (INSPECT-OMOP)
+capabilities:
+- capability: hospital_admission
+  status: supported-with-caveat
+  code_pattern: ^STANFORD_VISIT/(Inpatient|...)[|]...Hospital Encounter
+  caveats: Regex on Stanford-local visit strings; result sensitive to the definition.
+  findings: [INSPECT-T003]
+  verification: verified
+  supported_by: [EV-0885]
+- capability: hospital_discharge
+  status: supported-with-caveat
+  code_pattern: same regex with //end (INSPECT-OMOP)
+  caveats: Not on Stanford's MEDS release; INSPECT-OMOP has //end events.
+  findings: [INSPECT-T002]
+  verification: verified
+  supported_by: [EV-0875, EV-0890]
+- capability: icu_admission
+  status: supported-with-caveat
+  code_pattern: Visit/OMOP4822460 | VISIT_DETAIL//Visit//OMOP4822460//start
+  caveats: Several segments per stay.
+  findings: [INSPECT-T004]
+  verification: verified
+  supported_by: [EV-0885]
+- capability: icu_discharge
+  status: supported-with-caveat
+  code_pattern: VISIT_DETAIL//Visit//OMOP4822460//end
+  caveats: INSPECT-OMOP only.
+  findings: [INSPECT-T004, INSPECT-T002]
+  verification: verified
+  supported_by: [EV-0890]
+- capability: ed_visit
+  status: supported-with-caveat
+  code_pattern: Visit/ER | Visit/ERIP
+  caveats: Visit/ER and Visit/ERIP events also come from visit_detail segments.
+  findings: [INSPECT-T003]
+  verification: verified
+  supported_by: [EV-0875]
+- capability: death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH
+  caveats: Date-only; 3,148 death rows; possibly in-hospital deaths only.
+  findings: [INSPECT-T001]
+  verification: verified
+  supported_by: [EV-0886, EV-0877]
+- capability: birth
+  status: supported
+  code_pattern: MEDS_BIRTH
+  caveats: MEDS_BIRTH present.
+  findings: []
+  verification: verified
+  supported_by: [EV-0875]
+- capability: surgery
+  status: unknown
+  caveats: >-
+    A 'Surgery Admit' visit type exists; no surgery predicate was found for INSPECT in the files read.
+  findings: []
+  verification: unverified
+  supported_by: [EV-0885]
+- capability: in_hospital_death
+  status: not-possible
+  caveats: Deaths at 23:59:59 follow a same-day discharge; tasks unlisted.
+  findings: [INSPECT-T001]
+  verification: verified
+  supported_by: [EV-0877]
+- capability: post_discharge_death
+  status: not-possible
+  caveats: 67% of deaths within 32 days of discharge are on the discharge date; task unlisted.
+  findings: [INSPECT-T001]
+  verification: verified
+  supported_by: [EV-0877]
+- capability: readmission_linkage
+  status: supported-with-caveat
+  caveats: Person-level; needs the admission regex and, for discharge-anchored tasks, INSPECT-OMOP.
+  findings: [INSPECT-T003, INSPECT-T002]
+  verification: verified
+  supported_by: [EV-0875]
+- capability: longitudinal_history
+  status: supported
+  caveats: Full STARR-OMOP history per patient (225+ million events for 19,390 persons).
+  findings: []
+  verification: verified
+  supported_by: [EV-0886]
+- capability: diagnosis_codes
+  status: supported
+  code_pattern: ^(ICD10CM/I50|ICD9CM/428)
+  caveats: ICD10CM/ICD9CM source codes; SNOMED in standard-concept builds.
+  findings: [INSPECT-C002]
+  verification: verified
+  supported_by: [EV-0885]
+- capability: diagnosis_codes_timestamped
+  status: supported-with-caveat
+  caveats: >-
+    Billing diagnoses date-only; at midnight of the visit start on Stanford's release, at visit end with the guard.
+  findings: [INSPECT-L005, INSPECT-E001, INSPECT-S003]
+  verification: verified
+  supported_by: [EV-0847, EV-0877]
+- capability: procedure_codes
+  status: supported-with-caveat
+  code_pattern: CPT4/71275
+  caveats: CPT4 billing codes, date-only; timed order rows with concept 0 are dropped.
+  findings: [INSPECT-L001, INSPECT-L002]
+  verification: verified
+  supported_by: [EV-0875]
+- capability: discharge_disposition
+  status: unknown
+  caveats: No discharged_to event in Stanford's release; fill rate in INSPECT-OMOP not found.
+  findings: []
+  verification: unverified
+  supported_by: [EV-0875]
+- capability: drg
+  status: unknown
+  caveats: Not mentioned in any source read.
+  findings: []
+  verification: unverified
+  supported_by: [EV-0875]
+- capability: subject_is_person
+  status: supported
+  caveats: subject_id is person_id; several CTPA studies per person.
+  findings: []
+  verification: verified
+  supported_by: [EV-0878]
+- capability: absolute_time
+  status: not-possible
+  caveats: Dates shifted per patient.
+  findings: [INSPECT-L006]
+  verification: verified
+  supported_by: [EV-0878]
+- capability: time_of_day_resolution
+  status: supported-with-caveat
+  caveats: Labs and visit_detail timed; diagnoses, billing procedures, orders, deaths date-only.
+  findings: [INSPECT-L005, INSPECT-T001]
+  verification: verified
+  supported_by: [EV-0848]
+- capability: end_of_record
+  status: supported-with-caveat
+  caveats: >-
+    No event on Stanford's release (meds_etl skips observation_period); observation-period events in INSPECT-OMOP.
+    MEDS-DEV treats censored cases as negatives.
+  findings: [INSPECT-L004]
+  verification: verified
+  supported_by: [EV-0880, EV-0875]
+- capability: creatinine
+  status: supported
+  code_pattern: LOINC/2160-0
+  caveats: mg/dL; threshold 1.3.
+  findings: []
+  verification: verified
+  supported_by: [EV-0885]
+- capability: potassium
+  status: unknown
+  caveats: No potassium predicate noted for INSPECT in the files read.
+  findings: []
+  verification: unverified
+  supported_by: [EV-0885]
+- capability: sodium
+  status: supported
+  code_pattern: LOINC/2951-2, LOINC/2947-0
+  caveats: ''
+  findings: []
+  verification: verified
+  supported_by: [EV-0885]
+- capability: glucose
+  status: unknown
+  caveats: No glucose predicate noted for INSPECT in the files read.
+  findings: []
+  verification: unverified
+  supported_by: [EV-0885]
+- capability: hemoglobin
+  status: supported-with-caveat
+  code_pattern: LOINC/718-7, LOINC/30313-1
+  caveats: Two codes excluded.
+  findings: [INSPECT-C001]
+  verification: verified
+  supported_by: [EV-0885]
+- capability: platelets
+  status: supported
+  code_pattern: LOINC/777-3
+  caveats: ''
+  findings: []
+  verification: verified
+  supported_by: [EV-0885]
+- capability: wbc
+  status: supported-with-caveat
+  code_pattern: LOINC/20584-9
+  caveats: LOINC/6690-2 excluded (mixed units).
+  findings: [INSPECT-C001]
+  verification: verified
+  supported_by: [EV-0885]
+- capability: bicarbonate
+  status: supported-with-caveat
+  code_pattern: LOINC/2028-9
+  caveats: Total CO2; pCO2 codes excluded.
+  findings: [INSPECT-C001]
+  verification: verified
+  supported_by: [EV-0885]
+- capability: map
+  status: supported
+  code_pattern: LOINC/8478-0
+  caveats: Threshold 65 mmHg in the hypotension task.
+  findings: []
+  verification: verified
+  supported_by: [EV-0885]
+- capability: spo2
+  status: unknown
+  caveats: No SpO2 predicate; hypoxemia tasks are not listed.
+  findings: []
+  verification: unverified
+  supported_by: [EV-0885]
+- capability: label_leak_families
+  status: supported-with-caveat
+  caveats: >-
+    CT billing code time, PE diagnosis codes, midnight-filled diagnoses, 'end' column, prior PH codes.
+  findings: [INSPECT-L001, INSPECT-L002, INSPECT-L003, INSPECT-L005, INSPECT-M002]
+  verification: verified
+  supported_by: [EV-0875]
+- capability: cohort_size_caveats
+  status: supported-with-caveat
+  caveats: 19,390 persons, all with a CTPA; 15% with ICU stay; counts differ between sources.
+  findings: [INSPECT-M005, INSPECT-Q001, INSPECT-S001]
+  verification: verified
+  supported_by: [EV-0877]

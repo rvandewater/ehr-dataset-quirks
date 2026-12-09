@@ -1,0 +1,3005 @@
+{
+ "generated_from": "data/",
+ "last_checked": "2026-12-09",
+ "site": "https://example.org/ehr-dataset-quirks/",
+ "registry": {
+  "id": "Zigong",
+  "title": "Zigong",
+  "name": "Zigong Fourth People's Hospital ICU infection database",
+  "group": "icu",
+  "host": "PhysioNet",
+  "latest_version": "1.1",
+  "etl_repo": "rvandewater/Zigong_MEDS",
+  "etl_latest_release": "0.7.0",
+  "meds_dev_entries": [
+   "Zigong"
+  ]
+ },
+ "profile": {},
+ "versions": [
+  {
+   "version": "1.1",
+   "date": null,
+   "changes": null,
+   "source": null,
+   "latest": true
+  }
+ ],
+ "findings": [],
+ "task_support": {},
+ "meds_dev": {
+  "commit": "ec074667122d11295a34cf8743fd713b45f00a81",
+  "entries": {
+   "Zigong": {
+    "requirements": [
+     "Zigong-MEDS==0.5.0"
+    ],
+    "predicates": {
+     "birth": {
+      "code": "AGE_AT_ADMISSION",
+      "value_min": null,
+      "value_max": 18,
+      "value_max_inclusive": false
+     },
+     "hospital_admission": {
+      "code": "HOSPITAL_ADMISSION"
+     },
+     "hospital_discharge": {
+      "code": "HOSPITAL_DISCHARGE"
+     },
+     "icu_admission": {
+      "code": {
+       "regex": "^ADMISSION_DEPARTMENT//(EICU|Emergency department ward \\(EICU\\)|Intensive care unit \\(ICU\\)|Respiratory intensive care unit RICU|SICU|Neurosurgery severe NICU|Department of Neurology critical NICU)$"
+      }
+     },
+     "icu_discharge": {
+      "code": "ICU_DISCHARGE"
+     },
+     "creatinine_1": {
+      "code": "LAB//Renal function (hospitalized)//Creatinine (enzymatic method) (CRE)//umol/L"
+     },
+     "creatinine_2": {
+      "code": "LAB//Biochemistry 2//Creatinine (enzymatic method) (CRE)//umol/L"
+     },
+     "creatinine_3": {
+      "code": "LAB//Biochemical 1//Creatinine (enzymatic method) (CRE)//umol/L"
+     },
+     "abnormally_high_creatinine_1": {
+      "code": "LAB//Renal function (hospitalized)//Creatinine (enzymatic method) (CRE)//umol/L",
+      "value_min": 114.92,
+      "value_min_inclusive": false,
+      "value_max": null
+     },
+     "abnormally_high_creatinine_2": {
+      "code": "LAB//Biochemistry 2//Creatinine (enzymatic method) (CRE)//umol/L",
+      "value_min": 114.92,
+      "value_min_inclusive": false,
+      "value_max": null
+     },
+     "abnormally_high_creatinine_3": {
+      "code": "LAB//Biochemical 1//Creatinine (enzymatic method) (CRE)//umol/L",
+      "value_min": 114.92,
+      "value_min_inclusive": false,
+      "value_max": null
+     },
+     "creatinine": {
+      "expr": "or(creatinine_1, creatinine_2, creatinine_3)"
+     },
+     "abnormally_high_creatinine": {
+      "expr": "or(abnormally_high_creatinine_1, abnormally_high_creatinine_2, abnormally_high_creatinine_3)"
+     },
+     "sodium_1": {
+      "code": "LAB//Electrolyte 2//Sodium (NA)//mmol/L"
+     },
+     "sodium_2": {
+      "code": "LAB//Electrolyte 1//Sodium (NA)//mmol/L"
+     },
+     "abnormally_low_sodium_1": {
+      "code": "LAB//Electrolyte 2//Sodium (NA)//mmol/L",
+      "value_max": 135,
+      "value_max_inclusive": false,
+      "value_min": null
+     },
+     "abnormally_low_sodium_2": {
+      "code": "LAB//Electrolyte 1//Sodium (NA)//mmol/L",
+      "value_max": 135,
+      "value_max_inclusive": false,
+      "value_min": null
+     },
+     "sodium": {
+      "expr": "or(sodium_1, sodium_2)"
+     },
+     "abnormally_low_sodium": {
+      "expr": "or(abnormally_low_sodium_1, abnormally_low_sodium_2)"
+     },
+     "bicarbonate_1": {
+      "code": "LAB//Electrolyte 2//Carbon dioxide (CO2)//mmol/L"
+     },
+     "bicarbonate_2": {
+      "code": "LAB//Electrolyte 1//Carbon dioxide (CO2)//mmol/L"
+     },
+     "bicarbonate_3": {
+      "code": "LAB//Blood gas analysis combination//Measured bicarbonate (hco3act)//mmol/L"
+     },
+     "bicarbonate_4": {
+      "code": "LAB//EICU blood gas analysis//HCO3 - measured bicarbonate (HCO3 -)//mmol/L"
+     },
+     "bicarbonate_5": {
+      "code": "LAB//Blood gas analysis in emergency department//HCO3 - measured bicarbonate (HCO3 -)//mmol/L"
+     },
+     "abnormally_low_bicarbonate_1": {
+      "code": "LAB//Electrolyte 2//Carbon dioxide (CO2)//mmol/L",
+      "value_max": 22,
+      "value_max_inclusive": false,
+      "value_min": null
+     },
+     "abnormally_low_bicarbonate_2": {
+      "code": "LAB//Electrolyte 1//Carbon dioxide (CO2)//mmol/L",
+      "value_max": 22,
+      "value_max_inclusive": false,
+      "value_min": null
+     },
+     "abnormally_low_bicarbonate_3": {
+      "code": "LAB//Blood gas analysis combination//Measured bicarbonate (hco3act)//mmol/L",
+      "value_max": 22,
+      "value_max_inclusive": false,
+      "value_min": null
+     },
+     "abnormally_low_bicarbonate_4": {
+      "code": "LAB//EICU blood gas analysis//HCO3 - measured bicarbonate (HCO3 -)//mmol/L",
+      "value_max": 22,
+      "value_max_inclusive": false,
+      "value_min": null
+     },
+     "abnormally_low_bicarbonate_5": {
+      "code": "LAB//Blood gas analysis in emergency department//HCO3 - measured bicarbonate (HCO3 -)//mmol/L",
+      "value_max": 22,
+      "value_max_inclusive": false,
+      "value_min": null
+     },
+     "bicarbonate": {
+      "expr": "or(bicarbonate_1, bicarbonate_2, bicarbonate_3, bicarbonate_4, bicarbonate_5)"
+     },
+     "abnormally_low_bicarbonate": {
+      "expr": "or(abnormally_low_bicarbonate_1, abnormally_low_bicarbonate_2, abnormally_low_bicarbonate_3, abnormally_low_bicarbonate_4, abnormally_low_bicarbonate_5)"
+     },
+     "hemoglobin_1": {
+      "code": "LAB//Blood analysis (five categories)//Hemoglobin (Hgb)//g/L"
+     },
+     "hemoglobin_2": {
+      "code": "LAB//Blood analysis + CRP//Hemoglobin (Hgb)//g/L"
+     },
+     "abnormally_low_hemoglobin_1": {
+      "code": "LAB//Blood analysis (five categories)//Hemoglobin (Hgb)//g/L",
+      "value_max": 130,
+      "value_max_inclusive": false,
+      "value_min": null
+     },
+     "abnormally_low_hemoglobin_2": {
+      "code": "LAB//Blood analysis + CRP//Hemoglobin (Hgb)//g/L",
+      "value_max": 130,
+      "value_max_inclusive": false,
+      "value_min": null
+     },
+     "hemoglobin": {
+      "expr": "or(hemoglobin_1, hemoglobin_2)"
+     },
+     "abnormally_low_hemoglobin": {
+      "expr": "or(abnormally_low_hemoglobin_1, abnormally_low_hemoglobin_2)"
+     },
+     "wbc_1": {
+      "code": "LAB//Blood analysis (five categories)//White blood cell (WBC)//10^9/L"
+     },
+     "wbc_2": {
+      "code": "LAB//Blood analysis + CRP//White blood cell (WBC)//10^9/L"
+     },
+     "abnormally_high_wbc_1": {
+      "code": "LAB//Blood analysis (five categories)//White blood cell (WBC)//10^9/L",
+      "value_min": 11,
+      "value_min_inclusive": false,
+      "value_max": null
+     },
+     "abnormally_high_wbc_2": {
+      "code": "LAB//Blood analysis + CRP//White blood cell (WBC)//10^9/L",
+      "value_min": 11,
+      "value_min_inclusive": false,
+      "value_max": null
+     },
+     "wbc": {
+      "expr": "or(wbc_1, wbc_2)"
+     },
+     "abnormally_high_wbc": {
+      "expr": "or(abnormally_high_wbc_1, abnormally_high_wbc_2)"
+     },
+     "platelets_1": {
+      "code": "LAB//Blood analysis (five categories)//Platelet (PLT)//10^9/L"
+     },
+     "platelets_2": {
+      "code": "LAB//Blood analysis + CRP//Platelet (PLT)//10^9/L"
+     },
+     "abnormally_low_platelets_1": {
+      "code": "LAB//Blood analysis (five categories)//Platelet (PLT)//10^9/L",
+      "value_max": 150,
+      "value_max_inclusive": false,
+      "value_min": null
+     },
+     "abnormally_low_platelets_2": {
+      "code": "LAB//Blood analysis + CRP//Platelet (PLT)//10^9/L",
+      "value_max": 150,
+      "value_max_inclusive": false,
+      "value_min": null
+     },
+     "platelets": {
+      "expr": "or(platelets_1, platelets_2)"
+     },
+     "abnormally_low_platelets": {
+      "expr": "or(abnormally_low_platelets_1, abnormally_low_platelets_2)"
+     }
+    },
+    "tasks": {
+     "abnormal_lab/blood_chemistry/elevated_creatinine/first_24h": {
+      "status": "predicates-defined",
+      "listed": false,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "abnormal_lab/blood_chemistry/elevated_creatinine/until_discharge_after_24h": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "abnormal_lab/blood_chemistry/hyperkalemia/next_result_mild_or_worse": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "lab_hyperkalemia_mild_or_worse",
+       "potassium"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "abnormal_lab/blood_chemistry/hyperkalemia/next_result_moderate_or_worse": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "lab_hyperkalemia_moderate_or_worse",
+       "potassium"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "abnormal_lab/blood_chemistry/hyperkalemia/next_result_severe": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "lab_hyperkalemia_severe",
+       "potassium"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "abnormal_lab/blood_chemistry/hypoglycemia/next_result_mild_or_worse": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "glucose",
+       "lab_hypoglycemia_mild_or_worse"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "abnormal_lab/blood_chemistry/hypoglycemia/next_result_moderate_or_worse": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "glucose",
+       "lab_hypoglycemia_moderate_or_worse"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "abnormal_lab/blood_chemistry/hypoglycemia/next_result_severe": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "glucose",
+       "lab_hypoglycemia_severe"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "abnormal_lab/blood_chemistry/hyponatremia/first_24h": {
+      "status": "predicates-defined",
+      "listed": false,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "abnormal_lab/blood_chemistry/hyponatremia/next_result_mild_or_worse": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "lab_hyponatremia_mild_or_worse"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "abnormal_lab/blood_chemistry/hyponatremia/next_result_moderate_or_worse": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "lab_hyponatremia_moderate_or_worse"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "abnormal_lab/blood_chemistry/hyponatremia/next_result_severe": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "lab_hyponatremia_severe"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "abnormal_lab/blood_chemistry/hyponatremia/until_discharge_after_24h": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "abnormal_lab/blood_chemistry/metabolic_acidosis/first_24h": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "abnormal_lab/cbc/anemia/first_24h": {
+      "status": "predicates-defined",
+      "listed": false,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "abnormal_lab/cbc/anemia/next_result_mild_or_worse": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "lab_anemia_mild_or_worse"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "abnormal_lab/cbc/anemia/next_result_moderate_or_worse": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "lab_anemia_moderate_or_worse"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "abnormal_lab/cbc/anemia/next_result_severe": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "lab_anemia_severe"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "abnormal_lab/cbc/anemia/until_discharge_after_24h": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "abnormal_lab/cbc/leukocytosis/first_24h": {
+      "status": "predicates-defined",
+      "listed": false,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "abnormal_lab/cbc/leukocytosis/until_discharge_after_24h": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "abnormal_lab/cbc/thrombocytopenia/first_24h": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "abnormal_lab/cbc/thrombocytopenia/next_result_mild_or_worse": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "lab_thrombocytopenia_mild_or_worse"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "abnormal_lab/cbc/thrombocytopenia/next_result_moderate_or_worse": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "lab_thrombocytopenia_moderate_or_worse"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "abnormal_lab/cbc/thrombocytopenia/next_result_severe": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "lab_thrombocytopenia_severe"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "abnormal_lab/cbc/thrombocytopenia/until_discharge_after_24h": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "abnormal_lab/vital/hypotension/during_first_surgery": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "surgery",
+       "surgery_end",
+       "surgery_start"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "abnormal_lab/vital/hypotension/first_24h": {
+      "status": "predicates-defined",
+      "listed": false,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "abnormal_lab/vital/hypotension/within_24h_after_first_surgery": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "surgery",
+       "surgery_end",
+       "surgery_start"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "abnormal_lab/vital/hypoxemia/within_24h_after_first_surgery": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "surgery",
+       "surgery_end",
+       "surgery_start"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/acute_lymphocytic_leukemia_mortality_730d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "acute_lymphocytic_leukemia"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/acute_myeloid_leukemia_mortality_730d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "acute_myeloid_leukemia"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/all_leukemia_mortality_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "all_leukemia"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/aortic_stenosis_mortality_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "aortic_stenosis"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/atrial_fibrillation_to_ischemic_stroke_3y": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "atrial_fibrillation",
+       "ischemic_stroke"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/barrett_esophagus_to_esophageal_cancer_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "barrett_esophagus",
+       "esophageal_cancer"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/benign_prostatic_hyperplasia_to_urinary_retention_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "benign_prostatic_hyperplasia",
+       "urinary_retention"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/bladder_cancer_metastasis_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "bladder_cancer",
+       "secondary_malignant_neoplasm"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/bladder_cancer_mortality_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "bladder_cancer"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/breast_cancer_metastasis_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "breast_cancer",
+       "secondary_malignant_neoplasm"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/breast_cancer_mortality_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "breast_cancer"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/breast_cancer_palliative_care_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "breast_cancer",
+       "palliative_care_encounter"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/chronic_hepatitis_or_fatty_liver_to_cirrhosis_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "chronic_hepatitis_or_fatty_liver",
+       "cirrhosis"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/chronic_ischemic_heart_disease_to_acute_myocardial_infarction_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "acute_myocardial_infarction_i21",
+       "coronary_artery_disease"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/chronic_ischemic_heart_disease_to_heart_failure_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "coronary_artery_disease",
+       "heart_failure"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/chronic_lymphocytic_leukemia_mortality_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "chronic_lymphocytic_leukemia"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/chronic_myeloid_leukemia_mortality_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "chronic_myeloid_leukemia"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/cirrhosis_to_esophageal_varices_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "cirrhosis",
+       "esophageal_varices"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/cirrhosis_to_liver_cancer_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "cirrhosis",
+       "liver_cancer"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/ckd_stage_2_to_stage_3_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "chronic_kidney_disease_stage_2",
+       "chronic_kidney_disease_stage_3"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/ckd_stage_3_to_stage_4_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "chronic_kidney_disease_stage_3",
+       "chronic_kidney_disease_stage_4_or_higher"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/colorectal_cancer_metastasis_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "colorectal_cancer",
+       "secondary_malignant_neoplasm"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/colorectal_cancer_mortality_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "colorectal_cancer"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/copd_to_chronic_respiratory_failure_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "chronic_obstructive_pulmonary_disease",
+       "chronic_respiratory_failure"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/copd_to_exacerbation_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "chronic_obstructive_pulmonary_disease",
+       "exacerbation"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/copd_to_pulmonary_hypertension_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "chronic_obstructive_pulmonary_disease",
+       "pulmonary_hypertension"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/covid_19_mortality_60d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "covid_19"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/diabetes_mellitus_to_diabetic_retinopathy_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "diabetes_mellitus",
+       "diabetic_retinopathy"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/diabetes_mellitus_to_peripheral_artery_disease_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "diabetes_mellitus",
+       "peripheral_artery_disease"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/episodic_to_chronic_migraine_365d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "chronic_migraine",
+       "migraine"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/gerd_to_barrett_esophagus_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "barrett_esophagus",
+       "gerd"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/gestational_diabetes_to_type_2_diabetes_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "gestational_diabetes",
+       "type_2_diabetes"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/glaucoma_to_blindness_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "blindness",
+       "glaucoma"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/heart_failure_mortality_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "heart_failure"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/heart_failure_to_acute_kidney_failure_1y": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "acute_kidney_failure",
+       "heart_failure"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/hepatitis_c_to_cirrhosis_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "cirrhosis",
+       "hepatitis_c"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/hypertension_to_atrial_fibrillation_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "atrial_fibrillation",
+       "essential_hypertension"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/hypertension_to_chronic_kidney_disease_stage_3_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "chronic_kidney_disease_stage_3_or_higher",
+       "essential_hypertension"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/hypertension_to_heart_failure_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "essential_hypertension",
+       "heart_failure"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/inflammatory_bowel_disease_to_colorectal_cancer_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "colorectal_cancer",
+       "inflammatory_bowel_disease"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/kidney_cancer_metastasis_730d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "kidney_cancer",
+       "secondary_malignant_neoplasm"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/kidney_cancer_mortality_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "kidney_cancer"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/liver_cancer_metastasis_730d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "liver_cancer",
+       "secondary_malignant_neoplasm"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/liver_cancer_mortality_365d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "liver_cancer"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/lung_cancer_metastasis_730d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "lung_cancer",
+       "secondary_malignant_neoplasm"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/lung_cancer_mortality_730d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "lung_cancer"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/melanoma_metastasis_730d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "melanoma",
+       "secondary_malignant_neoplasm"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/melanoma_mortality_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "melanoma"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/mild_cognitive_impairment_to_dementia_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "dementia",
+       "mild_cognitive_impairment"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/myelodysplastic_syndrome_to_leukemia_730d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "all_leukemia",
+       "myelodysplastic_syndrome"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/nash_to_cirrhosis_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "cirrhosis",
+       "nash"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/non_proliferative_to_proliferative_diabetic_retinopathy_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "non_proliferative_diabetic_retinopathy",
+       "proliferative_diabetic_retinopathy"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/obesity_to_type_2_diabetes_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "obesity",
+       "type_2_diabetes"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/osteoporosis_to_bone_fracture_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "bone_fracture",
+       "osteoporosis_m81"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/ovarian_cancer_metastasis_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "ovarian_cancer",
+       "secondary_malignant_neoplasm"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/ovarian_cancer_mortality_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "ovarian_cancer"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/pancreatic_cancer_metastasis_730d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "pancreatic_cancer",
+       "secondary_malignant_neoplasm"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/pancreatic_cancer_mortality_730d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "pancreatic_cancer"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/paroxysmal_to_persistent_afib_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "paroxysmal_atrial_fibrillation",
+       "persistent_atrial_fibrillation"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/prediabetes_to_type_2_diabetes_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "prediabetes",
+       "type_2_diabetes"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/prostate_cancer_mortality_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "prostate_cancer"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/psoriasis_to_psoriatic_arthritis_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "psoriasis",
+       "psoriatic_arthritis"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/pulmonary_fibrosis_to_pulmonary_hypertension_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "pulmonary_fibrosis",
+       "pulmonary_hypertension"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/rheumatoid_arthritis_to_interstitial_lung_disease_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "interstitial_lung_disease",
+       "rheumatoid_arthritis"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/stroke_mortality_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "stroke"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/thyroid_cancer_mortality_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "thyroid_cancer"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/type_2_diabetes_to_diabetic_foot_ulcer_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "diabetic_foot_ulcer",
+       "type_2_diabetes"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/type_2_diabetes_to_diabetic_nephropathy_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "diabetic_nephropathy",
+       "type_2_diabetes"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "disease_progression/type_2_diabetes_to_diabetic_neuropathy_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "diabetic_neuropathy",
+       "type_2_diabetes"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "icu_transfer/in_hospital/first_24h": {
+      "status": "predicates-defined",
+      "listed": false,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "icu_transfer/next_24h/first_24h": {
+      "status": "predicates-defined",
+      "listed": false,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "length_of_stay/hospital/discharge_within_7d_after_48h": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "length_of_stay/hospital/discharge_within_7d_after_first_surgery": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "surgery",
+       "surgery_end",
+       "surgery_start"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "length_of_stay/hospital/shorter_than_48h_after_24h": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "length_of_stay/hospital/shorter_than_7d_after_24h": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "length_of_stay/icu/discharge_in_2h_to_24h_hourly": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "length_of_stay/icu/shorter_than_3d_after_24h": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "mortality/decompensation/icu_hourly_24h": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "mortality/fixed_horizon/180d_after_ctpa": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "ct_pulmonary_angiography"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "mortality/fixed_horizon/1d_after_first_24h_of_icu": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "mortality/fixed_horizon/28d_after_first_24h_of_icu": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "mortality/fixed_horizon/2d_after_first_24h_of_icu": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "mortality/fixed_horizon/30d_after_ctpa": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "ct_pulmonary_angiography"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "mortality/fixed_horizon/365d_after_ctpa": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "ct_pulmonary_angiography"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "mortality/fixed_horizon/365d_after_first_24h_of_icu": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "mortality/fixed_horizon/3d_after_first_24h_of_icu": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "mortality/fixed_horizon/7d_after_first_24h_of_icu": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "mortality/fixed_horizon/90d_after_first_24h_of_icu": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "mortality/in_hospital/after_first_surgery": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "surgery",
+       "surgery_end",
+       "surgery_start"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "mortality/in_hospital/first_12h_of_icu": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "mortality/in_hospital/first_24h": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "mortality/in_hospital/first_24h_of_icu": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "mortality/in_hospital/first_48h": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "mortality/in_hospital/first_48h_of_icu": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "mortality/in_hospital/first_72h_of_icu": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "mortality/in_icu/first_24h": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "mortality/in_icu/first_24h_gap_2h": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "mortality/in_icu/first_24h_gap_4h": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "mortality/in_icu/first_24h_gap_6h": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "mortality/in_icu/first_24h_gap_8h": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "mortality/next_24h/first_24h": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "mortality/post_discharge/32d": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_admission/pulmonary_embolism_90d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "pulmonary_embolism"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_ctpa/pulmonary_hypertension_365d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "ct_pulmonary_angiography",
+       "pulmonary_hypertension_i27_416"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge/acute_myocardial_infarction_1y": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "acute_myocardial_infarction"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge/acute_myocardial_infarction_1y_with_2y_history": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "acute_myocardial_infarction"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge/celiac_disease_1y": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "celiac_disease"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge/essential_hypertension_1y": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "essential_hypertension"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge/fomoh/acute_myocardial_infarction_1y": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "fomoh_acute_myocardial_infarction_at_risk",
+       "fomoh_acute_myocardial_infarction_case"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge/fomoh/hypertension_1y": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "fomoh_hypertension_at_risk",
+       "fomoh_hypertension_case"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge/fomoh/ischemic_stroke_1y": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "fomoh_ischemic_stroke_at_risk",
+       "fomoh_ischemic_stroke_case"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge/fomoh/osteoporosis_1y": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "fomoh_osteoporosis_at_risk",
+       "osteoporosis"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge/fomoh/schizophrenia_1y": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "fomoh_schizophrenia_at_risk",
+       "fomoh_schizophrenia_case"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge/fomoh/steatotic_liver_disease_1y": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "fomoh_steatotic_liver_disease_at_risk",
+       "fomoh_steatotic_liver_disease_case"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge/fomoh/type_2_diabetes_1y": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "fomoh_type_2_diabetes_case"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge/hyperlipidemia_1y": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "hyperlipidemia"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge/ischemic_stroke_1y_with_2y_history": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "ischemic_stroke"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge/pancreatic_cancer_1y": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "pancreatic_cancer"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge/steatotic_liver_disease_1y_with_2y_history": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "steatotic_liver_disease"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge/systemic_lupus_erythematosus_1y": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "systemic_lupus_erythematosus"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/acute_lymphocytic_leukemia_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "acute_lymphocytic_leukemia"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/acute_myeloid_leukemia_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "acute_myeloid_leukemia"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/acute_myocardial_infarction_365d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "acute_myocardial_infarction_i21"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/acute_pancreatitis_365d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "acute_pancreatitis"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/all_cause_mortality_365d": {
+      "status": "predicates-defined",
+      "listed": false,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/all_leukemia_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "all_leukemia"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/alzheimer_disease_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "alzheimer_disease"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/amyotrophic_lateral_sclerosis_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "amyotrophic_lateral_sclerosis"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/ankylosing_spondylitis_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "ankylosing_spondylitis"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/aortic_aneurysm_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "aortic_aneurysm"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/aortic_stenosis_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "aortic_stenosis"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/aplastic_anemia_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "aplastic_anemia"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/asthma_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "asthma"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/atrial_fibrillation_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "atrial_fibrillation"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/benign_prostatic_hyperplasia_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "benign_prostatic_hyperplasia"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/bipolar_disorder_365d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "bipolar_disorder"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/bladder_cancer_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "bladder_cancer"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/breast_cancer_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "breast_cancer"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/chronic_ischemic_heart_disease_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "coronary_artery_disease"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/chronic_kidney_disease_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "chronic_kidney_disease"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/chronic_lymphocytic_leukemia_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "chronic_lymphocytic_leukemia"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/chronic_myeloid_leukemia_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "chronic_myeloid_leukemia"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/chronic_obstructive_pulmonary_disease_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "chronic_obstructive_pulmonary_disease"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/chronic_otitis_media_365d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "chronic_otitis_media"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/cirrhosis_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "cirrhosis"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/colorectal_cancer_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "colorectal_cancer"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/crohn_disease_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "crohn_disease"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/cushing_syndrome_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "cushing_syndrome"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/depression_365d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "depression"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/dyslipidemia_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "dyslipidemia"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/endometrial_cancer_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "endometrial_cancer"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/endometriosis_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "endometriosis"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/epilepsy_365d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "epilepsy"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/generalized_anxiety_disorder_365d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "generalized_anxiety_disorder"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/glaucoma_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "glaucoma"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/glioblastoma_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "glioblastoma"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/gout_365d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "gout"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/heart_failure_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "heart_failure"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/hepatitis_b_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "hepatitis_b"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/hepatitis_c_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "hepatitis_c"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/hip_fracture_365d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "hip_fracture"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/hypertension_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "essential_hypertension"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/hyperthyroidism_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "hyperthyroidism"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/hypothyroidism_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "hypothyroidism"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/immune_thrombocytopenia_365d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "immune_thrombocytopenia"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/inflammatory_bowel_disease_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "inflammatory_bowel_disease"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/interstitial_lung_disease_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "interstitial_lung_disease"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/intracranial_hemorrhage_365d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "intracranial_hemorrhage"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/iron_deficiency_anemia_365d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "iron_deficiency_anemia"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/kidney_cancer_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "kidney_cancer"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/liver_cancer_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "liver_cancer"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/lung_cancer_2190d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "lung_cancer"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/macular_degeneration_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "macular_degeneration"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/melanoma_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "melanoma"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/meniere_disease_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "meniere_disease"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/migraine_365d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "migraine"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/multiple_myeloma_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "multiple_myeloma"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/multiple_sclerosis_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "multiple_sclerosis"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/myasthenia_gravis_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "myasthenia_gravis"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/nephrotic_syndrome_365d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "nephrotic_syndrome"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/non_alcoholic_fatty_liver_disease_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "non_alcoholic_fatty_liver_disease"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/non_hodgkin_lymphoma_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "non_hodgkin_lymphoma"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/non_melanoma_skin_cancer_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "non_melanoma_skin_cancer"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/oropharyngeal_cancer_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "oropharyngeal_cancer"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/osteoarthritis_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "osteoarthritis"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/osteoporosis_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "osteoporosis"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/ovarian_cancer_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "ovarian_cancer"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/pancreatic_cancer_730d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "pancreatic_cancer"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/parkinson_disease_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "parkinson_disease"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/peripheral_artery_disease_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "peripheral_artery_disease"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/peripheral_neuropathy_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "peripheral_neuropathy"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/pneumonia_365d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "pneumonia"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/prostate_cancer_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "prostate_cancer"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/psoriasis_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "psoriasis"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/pyelonephritis_365d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "pyelonephritis"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/retinal_detachment_365d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "retinal_detachment"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/rheumatoid_arthritis_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "rheumatoid_arthritis"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/sarcoidosis_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "sarcoidosis"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/schizophrenia_365d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "schizophrenia"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/sensorineural_hearing_loss_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "sensorineural_hearing_loss"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/sleep_apnea_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "sleep_apnea"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/stroke_365d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "stroke"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/systemic_lupus_erythematosus_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "systemic_lupus_erythematosus_m32"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/systemic_sclerosis_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "systemic_sclerosis"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/thyroid_cancer_1825d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "thyroid_cancer"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/type_2_diabetes_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "type_2_diabetes"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/ulcerative_colitis_1095d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "ulcerative_colitis"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/venous_thromboembolism_365d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "venous_thromboembolism_i26_i81_i82"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/after_discharge_30d_blackout/vitamin_b12_deficiency_anemia_365d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "vitamin_b12_deficiency_anemia"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "new_diagnosis/sliding_monthly/end_stage_renal_disease": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "end_stage_renal_disease"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "postoperative_complication/in_hospital/after_first_surgery": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "postoperative_complication",
+       "surgery",
+       "surgery_end",
+       "surgery_start"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "readmission/after_ctpa/180d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "ct_pulmonary_angiography",
+       "visit_ip_admission"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "readmission/after_ctpa/30d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "ct_pulmonary_angiography",
+       "visit_ip_admission"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "readmission/after_ctpa/365d": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "ct_pulmonary_angiography",
+       "visit_ip_admission"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "readmission/hospital/30d": {
+      "status": "predicates-defined",
+      "listed": false,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "readmission/hospital/30d_after_chronic_kidney_disease_stay": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "chronic_kidney_disease"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "readmission/hospital/30d_after_chronic_obstructive_pulmonary_disease_stay": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "chronic_obstructive_pulmonary_disease"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "readmission/hospital/30d_after_coronary_artery_disease_stay": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "coronary_artery_disease"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "readmission/hospital/30d_after_heart_failure_stay": {
+      "status": "missing-predicates",
+      "listed": false,
+      "missing_predicates": [
+       "heart_failure"
+      ],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "readmission/hospital_or_death/30d": {
+      "status": "listed",
+      "listed": true,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "readmission/icu/30d": {
+      "status": "predicates-defined",
+      "listed": false,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     },
+     "readmission/icu/same_hospital_stay": {
+      "status": "predicates-defined",
+      "listed": false,
+      "missing_predicates": [],
+      "blocked_capabilities": [],
+      "caveat_capabilities": [],
+      "threats": [],
+      "n_high_threats": 0
+     }
+    }
+   }
+  }
+ },
+ "evidence": []
+}

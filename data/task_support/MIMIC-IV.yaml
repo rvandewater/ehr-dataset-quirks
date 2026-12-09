@@ -1,0 +1,420 @@
+# Task support: status of each capability an ACES task may need. Schema: schema/task_support.schema.json.
+dataset: MIMIC-IV
+etl_release: 0.5.1
+capabilities:
+- capability: hospital_admission
+  status: supported
+  code_pattern: ^HOSPITAL_ADMISSION//.*
+  caveats: >-
+    Code is HOSPITAL_ADMISSION//<admission_type>//<admission_location or UNK> at admissions.admittime (minute resolution).
+    The prefix matches all nine admission types, including observation stays (EU OBSERVATION, AMBULATORY OBSERVATION,
+    DIRECT OBSERVATION, OBSERVATION ADMIT); filter on the type component for inpatient-only cohorts. INSURANCE//,
+    LANGUAGE//, MARITAL_STATUS// and RACE// events share the timestamp. For ED admissions ED_REGISTRATION precedes
+    it. Same-day omr values and date-only pharmacy times sit at 00:00 of the day, before the admission. Organ-donor
+    accounts are admissions after death. The cohort is patients ever seen in the ED or an ICU, not a general inpatient
+    population. Codes are the same in the MEDS-DEV pin (0.4.0) and in 0.5.1.
+  findings: [MIMIC-IV-M002, MIMIC-IV-L011, MIMIC-IV-L012, MIMIC-IV-Q002, MIMIC-IV-T005]
+  verification: verified
+  supported_by: [EV-0169, EV-0170, EV-0164]
+- capability: hospital_discharge
+  status: supported-with-caveat
+  code_pattern: ^HOSPITAL_DISCHARGE//.*
+  caveats: >-
+    Code is HOSPITAL_DISCHARGE//<discharge_location or UNK> at admissions.dischtime, so the code itself carries
+    the disposition (DIED, HOSPICE, HOME, SKILLED NURSING FACILITY ...). Every DIAGNOSIS//ICD, PROCEDURE//ICD, DRG
+    and HCPCS event of the stay has the same timestamp, with no defined order. dischtime is administrative: it can
+    be at or before admittime and can differ from deathtime. For discharge-anchored tasks exclude DIED discharges
+    explicitly (MEDS_DEATH may lie after the discharge) and end the input window before the trigger or drop the
+    co-timed code families. Codes are the same in the MEDS-DEV pin (0.4.0) and in 0.5.1. In 0.4.0 HCPCS events are
+    not at discharge but at midnight of the service date.
+  findings: [MIMIC-IV-L006, MIMIC-IV-L002, MIMIC-IV-L007, MIMIC-IV-T005, MIMIC-IV-Q002, MIMIC-IV-L003]
+  verification: verified
+  supported_by: [EV-0036, EV-0171, EV-0024]
+- capability: icu_admission
+  status: supported
+  code_pattern: ^ICU_ADMISSION//.*
+  caveats: >-
+    ICU_ADMISSION//<first_careunit> at icustays.intime. icustays is derived from transfers: consecutive ICU transfers
+    are merged, a return after a ward stay is a new ICU stay, and ICU stays without a heart-rate measurement are
+    excluded from the source table. A co-timed TRANSFER_TO//<eventtype>//<careunit> event usually exists and its
+    care unit can differ. Only MetaVision-era ICU stays exist (no CareVue). Codes are the same in the MEDS-DEV pin
+    (0.4.0) and in 0.5.1.
+  findings: [MIMIC-IV-M014, MIMIC-IV-M015, MIMIC-IV-M001]
+  verification: verified
+  supported_by: [EV-0172, EV-0173]
+- capability: icu_discharge
+  status: supported-with-caveat
+  code_pattern: ^ICU_DISCHARGE//.*
+  caveats: >-
+    ICU_DISCHARGE//<last_careunit> at icustays.outtime. outtime is administrative; it can be later than the hospital
+    discharge or the death time, and transfers can continue after deathtime. There is no ICU discharge disposition:
+    death in the ICU must be inferred from MEDS_DEATH (or HOSPITAL_DISCHARGE//DIED) relative to the ICU stay, with
+    a tolerance. Codes are the same in the MEDS-DEV pin (0.4.0) and in 0.5.1.
+  findings: [MIMIC-IV-M014, MIMIC-IV-M015, MIMIC-IV-L007, MIMIC-IV-Q002]
+  verification: verified
+  supported_by: [EV-0174, EV-0175, EV-0100]
+- capability: ed_visit
+  status: supported-with-caveat
+  code_pattern: ED_REGISTRATION | ED_OUT | ^TRANSFER_TO//ED//.*
+  caveats: >-
+    ED_REGISTRATION (admissions.edregtime) and ED_OUT (admissions.edouttime) exist only for ED visits that led to
+    a hospital admission. ED visits without admission appear only as TRANSFER_TO//ED//<careunit> from hosp/transfers
+    (arrival time; the transfer end time is not emitted), so ED departure is not available for them. MIMIC-IV-ED
+    (triage, ED vitals, ED diagnoses; 2011-2019 only) is not mapped by the released ETL, so ED-based tasks have
+    almost no ED inputs; 141,175 subjects were only ever seen in the ED. edouttime is inconsistent with the MIMIC-IV-ED
+    stay end. MEDS-DEV ED tasks are not listed for MIMIC-IV. The TRANSFER_TO pattern is derived from the ETL template
+    and the documented eventtype value 'ED'.
+  findings: [MIMIC-IV-M003, MIMIC-IV-M004, MIMIC-IV-Q002]
+  verification: inferred
+  supported_by: [EV-0176, EV-0177, EV-0178, EV-0075, EV-0179]
+- capability: death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH
+  caveats: >-
+    One MEDS_DEATH per deceased subject, at the earliest admissions.deathtime over the subject's admissions, otherwise
+    at 00:00 of patients.dod (date only; hospital records plus Massachusetts registry linkage). Follow-up ends one
+    year after the last hospital or ED discharge, and a missing death does not prove survival. A date-only death
+    precedes all other events of that day. MEDS_DEATH can lie hours after the HOSPITAL_DISCHARGE//DIED event of
+    the same stay, and events (donor admissions, transfers) can follow it. MEDS-DEV tasks define death as regex
+    MEDS_DEATH.* inside each task file; the dataset predicates.yaml has no death predicate.
+  findings: [MIMIC-IV-L007, MIMIC-IV-L008, MIMIC-IV-L009, MIMIC-IV-L010, MIMIC-IV-L012, MIMIC-IV-S005]
+  verification: verified
+  supported_by: [EV-0042, EV-0001, EV-0040]
+- capability: birth
+  status: supported-with-caveat
+  code_pattern: MEDS_BIRTH
+  caveats: >-
+    MEDS_BIRTH is constructed: 1 January 00:00 of (anchor_year - anchor_age). Age is therefore accurate to about
+    a year only, and patients older than 89 in the anchor year have anchor_age 91, so their derived birth year is
+    wrong by an unknown amount. All patients were at least 18 at their first visit. GENDER//<gender> is a static
+    event (null time).
+  findings: [MIMIC-IV-T003]
+  verification: verified
+  supported_by: [EV-0180, EV-0013]
+- capability: surgery
+  status: not-possible
+  caveats: >-
+    There is no operating-room or anaesthesia table in MIMIC-IV hosp or icu, so no surgery start or end event exists.
+    Procedures appear only as billing codes stamped at discharge (PROCEDURE//ICD//9CM|10PCS//<code>, HCPCS//<description>)
+    and as ICU bedside procedures (PROCEDURE//START//<itemid>, PROCEDURE//END//<itemid> from icu/procedureevents),
+    which are not operations. hosp/services (surgical versus medical service) is not extracted. MEDS-DEV surgery
+    tasks do not list MIMIC-IV.
+  findings: [MIMIC-IV-L001, MIMIC-IV-M007, MIMIC-IV-M011, MIMIC-IV-S002]
+  verification: inferred
+  supported_by: [EV-0181, EV-0182, EV-0001]
+- capability: in_hospital_death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH | HOSPITAL_DISCHARGE//DIED
+  caveats: >-
+    Two signals exist and they disagree for some stays: MEDS_DEATH (deathtime, else dod at midnight) and the discharge
+    disposition HOSPITAL_DISCHARGE//DIED. The ETL maintainers state that DIED occurs without MEDS_DEATH for a few
+    stays and that timing can differ, rarely by a calendar day; an open MEDS-DEV issue reports MEDS_DEATH falling
+    after the DIED discharge (4 of 15 on the demo) so a window ending at discharge misses the death (about 3-4%
+    of positives on the full data). hospital_expire_flag is not extracted. Safest label: or(MEDS_DEATH within the
+    stay plus a tolerance, HOSPITAL_DISCHARGE//DIED). The DIED pattern is derived from the ETL template and the
+    documented discharge_location value.
+  findings: [MIMIC-IV-L007, MIMIC-IV-L006, MIMIC-IV-L010, MIMIC-IV-L005, MIMIC-IV-Q002]
+  verification: verified
+  supported_by: [EV-0036, EV-0042, EV-0039, EV-0040]
+- capability: post_discharge_death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH
+  caveats: >-
+    Out-of-hospital deaths come from hospital records and a probabilistic linkage to the Massachusetts death registry,
+    as a date (placed at 00:00). Deaths more than one year after the patient's LAST hospital or ED discharge are
+    removed, so horizons up to one year after the last discharge are observable and longer horizons are incomplete;
+    deaths outside Massachusetts or unmatched are missing. Exclude index discharges with disposition DIED; HOSPICE
+    dispositions nearly determine the label.
+  findings: [MIMIC-IV-L008, MIMIC-IV-L009, MIMIC-IV-L010, MIMIC-IV-L006, MIMIC-IV-S005]
+  verification: verified
+  supported_by: [EV-0001, EV-0005, EV-0037]
+- capability: readmission_linkage
+  status: supported-with-caveat
+  code_pattern: ^HOSPITAL_ADMISSION//.*
+  caveats: >-
+    subject_id is constant across all admissions of a patient at this one hospital and intervals within a patient
+    are exact, so readmission to BIDMC is observable. Not observable: admissions to other hospitals, and anything
+    after the end of the data (no end-of-record marker; a record that ends early is labelled negative in MEDS-DEV).
+    Observation stays and organ-donor accounts match the admission pattern, and deaths after discharge compete with
+    readmission (known only to one year). Calendar year is unknown, so follow-up availability near the end of data
+    collection cannot be computed per patient.
+  findings: [MIMIC-IV-L012, MIMIC-IV-L006, MIMIC-IV-T001, MIMIC-IV-M002, MIMIC-IV-L008]
+  verification: inferred
+  supported_by: [EV-0038, EV-0001, EV-0053]
+- capability: longitudinal_history
+  status: supported-with-caveat
+  caveats: >-
+    History is limited to contacts with this hospital since 2008: earlier admissions and ED visits, outpatient and
+    pre-admission labs (LAB//RESULT without hadm_id), omr outpatient blood pressure, weight, height, BMI and eGFR
+    (date-only, at midnight), and billing diagnoses of earlier admissions. There are no primary-care or outpatient
+    diagnoses, no medication history outside admissions, and no notes. Many subjects have a single encounter (median
+    48 events per subject), so 'no prior diagnosis' usually means 'no prior admission here'.
+  findings: [MIMIC-IV-M001, MIMIC-IV-M002, MIMIC-IV-M003, MIMIC-IV-M012, MIMIC-IV-C008]
+  verification: inferred
+  supported_by: [EV-0183, EV-0121, EV-0011]
+- capability: diagnosis_codes
+  status: supported
+  code_pattern: ^DIAGNOSIS//ICD//9CM//.* | ^DIAGNOSIS//ICD//10CM//.*
+  caveats: >-
+    Hospital billing diagnoses only, ICD-9-CM and ICD-10-CM mixed (switch in October 2015), codes without the decimal
+    point; dotted ICD9CM//... / ICD10CM//... parents are in codes.parquet. seq_num is not carried, so the primary
+    diagnosis cannot be identified. Up to 39 diagnoses per admission; a few hundred admissions have duplicated codes
+    (collapsed by the ETL). No ED diagnoses and no problem list. Up to ETL 0.3.0 the codes were DIAGNOSIS//ICD//9//...
+    and //10//...; MEDS-DEV diagnosis-group predicates are regexes over both editions.
+  findings: [MIMIC-IV-L013, MIMIC-IV-L001, MIMIC-IV-M008, MIMIC-IV-Q004]
+  verification: verified
+  supported_by: [EV-0184, EV-0185, EV-0137]
+- capability: diagnosis_codes_timestamped
+  status: not-possible
+  caveats: >-
+    The source has no time for diagnoses: they are coded for billing after discharge. The ETL stamps every diagnosis
+    of a stay at admissions.dischtime, the same timestamp as HOSPITAL_DISCHARGE. Onset or first-known time within
+    a stay cannot be recovered, and 'new diagnosis' can only be defined between stays. For discharge-anchored tasks
+    end the input window before the trigger (the MEDS-DEV FoMoH tasks use trigger - 1s) or use a blackout.
+  findings: [MIMIC-IV-L001, MIMIC-IV-L002, MIMIC-IV-T005, MIMIC-IV-S006]
+  verification: verified
+  supported_by: [EV-0186, EV-0187, EV-0166]
+- capability: procedure_codes
+  status: supported-with-caveat
+  code_pattern: >-
+    ^PROCEDURE//ICD//9CM//.* | ^PROCEDURE//ICD//10PCS//.* | ^HCPCS//.* | ^PROCEDURE//(START|END)//.*
+  caveats: >-
+    ICD-9 and ICD-10-PCS hospital-billed procedures and HCPCS/CPT codes are stamped at hospital discharge in 0.5.x;
+    the real procedure date (chartdate) is kept only for HCPCS as an extension column and is dropped for procedures_icd.
+    HCPCS events are keyed on the short description, which for CPT codes is only the section name. In the MEDS-DEV
+    pin 0.4.0 HCPCS events are at midnight of chartdate instead. ICU bedside procedures (PROCEDURE//START|END//<itemid>)
+    have real times but documentation is optional, so absence is not a negative.
+  findings: [MIMIC-IV-L001, MIMIC-IV-L002, MIMIC-IV-L003, MIMIC-IV-C005, MIMIC-IV-M011]
+  verification: verified
+  supported_by: [EV-0181, EV-0188, EV-0182, EV-0030]
+- capability: discharge_disposition
+  status: supported-with-caveat
+  code_pattern: ^HOSPITAL_DISCHARGE//.*
+  caveats: >-
+    The disposition is the suffix of the discharge code itself (HOSPITAL_DISCHARGE//<discharge_location>, UNK when
+    null), at dischtime. It reveals in-hospital death (DIED) and strongly predicts post-discharge death and readmission
+    (HOSPICE, transfers to other facilities). Any model whose input window includes the discharge event sees it.
+  findings: [MIMIC-IV-L006, MIMIC-IV-L005]
+  verification: verified
+  supported_by: [EV-0036, EV-0189]
+- capability: drg
+  status: supported-with-caveat
+  code_pattern: ^DRG//HCFA//.* | ^DRG//APR//.*
+  caveats: >-
+    DRG//<drg_type>//<drg_code> at dischtime; HCFA means MS-DRG. The DRG title is in text_value and the APR-DRG
+    severity and mortality subclasses are extension columns drg_severity and drg_mortality on the event. All of
+    these summarise the whole stay. The grouper version per year is not released, so a code number can change meaning
+    over time. The type values in the pattern are those documented for drg_type.
+  findings: [MIMIC-IV-L004, MIMIC-IV-C004, MIMIC-IV-L002]
+  verification: verified
+  supported_by: [EV-0032, EV-0033]
+- capability: subject_is_person
+  status: supported
+  caveats: >-
+    subject_id is a person (the hospital's merged medical record numbers), constant across admissions, ICU stays
+    and ED visits; the ETL splits by subject. The same person has an unrelated subject_id in MIMIC-III, with which
+    MIMIC-IV overlaps for 2008-2012.
+  findings: [MIMIC-IV-L017, MIMIC-IV-L016]
+  verification: verified
+  supported_by: [EV-0001, EV-0011]
+- capability: absolute_time
+  status: supported-with-caveat
+  caveats: >-
+    Timestamps are absolute but shifted by a random per-patient offset in days into 2100-2200. Intervals and time
+    of day within a patient are real; calendar year, season and weekday are not, and two patients cannot be aligned
+    in time. The approximate real period (anchor_year_group) is not emitted by the ETL, so temporal splits are impossible
+    from MEDS alone.
+  findings: [MIMIC-IV-T001, MIMIC-IV-T002, MIMIC-IV-M013]
+  verification: verified
+  supported_by: [EV-0001, EV-0095]
+- capability: time_of_day_resolution
+  status: supported-with-caveat
+  caveats: >-
+    Real clock times (minute or second resolution, often rounded to the hour for charted values): admissions, transfers,
+    ICU stays, ICU_CHART, LAB//SPECIMEN_COLLECTED (charttime), LAB//RESULT (storetime), eMAR MEDICATION events,
+    infusions, ICU procedures, outputs, in-hospital deaths. At 00:00 of a date: all omr events, MEDS_DEATH without
+    a deathtime, pharmacy MEDICATION//START and //END when the raw value is a date. At 1 January 00:00: MEDS_BIRTH.
+    At the discharge time instead of their own time: all diagnosis, ICD procedure, DRG and HCPCS codes. ICU chart
+    values are timed at charttime although entered later.
+  findings: [MIMIC-IV-T004, MIMIC-IV-L010, MIMIC-IV-L011, MIMIC-IV-L002, MIMIC-IV-L014, MIMIC-IV-L015, MIMIC-IV-T003]
+  verification: verified
+  supported_by: [EV-0190, EV-0016]
+- capability: end_of_record
+  status: not-possible
+  caveats: >-
+    Nothing marks the end of a subject's observation. The last event is simply the last recorded contact (or MEDS_DEATH).
+    Data collection ended in 2022, but because of date shifting the distance from a patient's last event to that
+    end is unknown, so administrative censoring cannot be computed. The only documented follow-up rule is for death:
+    one year after the last discharge. MEDS-DEV tasks label a record that ends inside the target window as negative.
+  findings: [MIMIC-IV-T001, MIMIC-IV-L008, MIMIC-IV-M013]
+  verification: inferred
+  supported_by: [EV-0001, EV-0038]
+- capability: creatinine
+  status: supported
+  code_pattern: LAB//RESULT//50912//mg/dL | LAB//RESULT//52546//mg/dL
+  caveats: >-
+    MEDS-DEV: creatinine = or(50912, 52546), abnormal above 1.3 mg/dL; hospital labs only (no ICU chart copy is
+    used). 50912 is blood chemistry creatinine (3.4M rows); 52546 is a second, very rare chemistry itemid (360 rows).
+    Urine creatinine has other itemids and is not matched. The unit is part of the code string and the predicate
+    matches that exact string: rows of the same itemid with a null unit (//UNK) or another unit spelling are not
+    matched. LAB//RESULT is timed at storetime (result available); the value-free LAB//SPECIMEN_COLLECTED//<itemid>//<priority>
+    event at charttime also starts with LAB//. Row counts cited are the public v2.0 counts in the mimic-code map.
+    Values are uncleaned.
+  findings: [MIMIC-IV-S004, MIMIC-IV-C002, MIMIC-IV-L014, MIMIC-IV-Q001]
+  verification: verified
+  supported_by: [EV-0191, EV-0109, EV-0161]
+- capability: potassium
+  status: supported-with-caveat
+  code_pattern: LAB//RESULT//50971//mEq/L
+  caveats: >-
+    No MEDS-DEV predicate exists for MIMIC-IV (the hyperkalemia task does not list the dataset), so the pattern
+    is derived from the ETL template and the public lab map, not from a tested predicate. 50971 is serum/plasma
+    potassium (3.3M rows); 50822 is whole-blood potassium from the blood-gas panel (259k rows); 52610 is a rare
+    duplicate. Whether to pool blood-gas values is the author's decision. The unit is part of the code string and
+    the predicate matches that exact string: rows of the same itemid with a null unit (//UNK) or another unit spelling
+    are not matched. LAB//RESULT is timed at storetime (result available); the value-free LAB//SPECIMEN_COLLECTED//<itemid>//<priority>
+    event at charttime also starts with LAB//. Row counts cited are the public v2.0 counts in the mimic-code map.
+    Values are uncleaned.
+  findings: [MIMIC-IV-S004, MIMIC-IV-C002, MIMIC-IV-S002]
+  verification: inferred
+  supported_by: [EV-0149, EV-0109, EV-0161]
+- capability: sodium
+  status: supported
+  code_pattern: ICU_CHART//220645//mEq/L | LAB//RESULT//50983//mEq/L | LAB//RESULT//52623//mEq/L
+  caveats: >-
+    MEDS-DEV: sodium = or(ICU chart 220645, lab 50983, lab 52623), abnormal below 135 mEq/L. The ICU chart item
+    is a copy of lab results pushed into MetaVision, timed at charttime, so the same measurement can match twice
+    at different times. Whole-blood sodium (50824, blood gas) is not included. Up to ETL 0.3.0 the chart code was
+    LAB//220645//mEq/L. The unit is part of the code string and the predicate matches that exact string: rows of
+    the same itemid with a null unit (//UNK) or another unit spelling are not matched. LAB//RESULT is timed at storetime
+    (result available); the value-free LAB//SPECIMEN_COLLECTED//<itemid>//<priority> event at charttime also starts
+    with LAB//. Row counts cited are the public v2.0 counts in the mimic-code map. Values are uncleaned.
+  findings: [MIMIC-IV-S004, MIMIC-IV-C002, MIMIC-IV-Q003, MIMIC-IV-L014]
+  verification: verified
+  supported_by: [EV-0192, EV-0109]
+- capability: glucose
+  status: supported-with-caveat
+  code_pattern: LAB//RESULT//50931//mg/dL | LAB//RESULT//50809//mg/dL
+  caveats: >-
+    No MEDS-DEV predicate exists for MIMIC-IV (the hypoglycemia task does not list the dataset); the pattern is
+    derived from the ETL template and the public lab map. 50931 is chemistry glucose (2.9M rows), 50809 blood-gas
+    glucose (223k rows), 52569 a rare duplicate. Bedside fingerstick glucose is charted in the ICU under chartevents
+    itemids (ICU_CHART//...), which were not looked up here. The unit is part of the code string and the predicate
+    matches that exact string: rows of the same itemid with a null unit (//UNK) or another unit spelling are not
+    matched. LAB//RESULT is timed at storetime (result available); the value-free LAB//SPECIMEN_COLLECTED//<itemid>//<priority>
+    event at charttime also starts with LAB//. Row counts cited are the public v2.0 counts in the mimic-code map.
+    Values are uncleaned.
+  findings: [MIMIC-IV-S004, MIMIC-IV-C002, MIMIC-IV-S002]
+  verification: inferred
+  supported_by: [EV-0149, EV-0109, EV-0161]
+- capability: hemoglobin
+  status: supported-with-caveat
+  code_pattern: ICU_CHART//220228//g/dl | LAB//RESULT//50811//g/dL
+  caveats: >-
+    MEDS-DEV: hemoglobin = or(ICU chart 220228, lab 50811), abnormal below 13 g/dL for both sexes. Lab 50811 is
+    the blood-gas hemoglobin (117k rows); the main hematology hemoglobin, 51222 (3.3M rows, the item ricu uses),
+    is NOT in the predicate, so most ward hemoglobin results are ignored. Add LAB//RESULT//51222//g/dL. Note the
+    lower-case 'g/dl' in the chart code against 'g/dL' in the lab code. The unit is part of the code string and
+    the predicate matches that exact string: rows of the same itemid with a null unit (//UNK) or another unit spelling
+    are not matched. LAB//RESULT is timed at storetime (result available); the value-free LAB//SPECIMEN_COLLECTED//<itemid>//<priority>
+    event at charttime also starts with LAB//. Row counts cited are the public v2.0 counts in the mimic-code map.
+    Values are uncleaned.
+  findings: [MIMIC-IV-S003, MIMIC-IV-S004, MIMIC-IV-C002, MIMIC-IV-Q003]
+  verification: inferred
+  supported_by: [EV-0193, EV-0109, EV-0161]
+- capability: platelets
+  status: supported
+  code_pattern: ICU_CHART//227457//K/uL | LAB//RESULT//51265//K/uL
+  caveats: >-
+    MEDS-DEV: platelets = or(ICU chart 227457, lab 51265), abnormal below 150 K/uL. 51265 is the main platelet count
+    (3.4M rows, also used by ricu). The chart item duplicates lab results at charttime. The unit is part of the
+    code string and the predicate matches that exact string: rows of the same itemid with a null unit (//UNK) or
+    another unit spelling are not matched. LAB//RESULT is timed at storetime (result available); the value-free
+    LAB//SPECIMEN_COLLECTED//<itemid>//<priority> event at charttime also starts with LAB//. Row counts cited are
+    the public v2.0 counts in the mimic-code map. Values are uncleaned.
+  findings: [MIMIC-IV-S004, MIMIC-IV-C002, MIMIC-IV-Q003]
+  verification: verified
+  supported_by: [EV-0194, EV-0109, EV-0161]
+- capability: wbc
+  status: supported-with-caveat
+  code_pattern: ICU_CHART//220546//K/uL | LAB//RESULT//51300//K/uL
+  caveats: >-
+    MEDS-DEV: wbc = or(ICU chart 220546, lab 51300), abnormal above 11 K/uL. Lab 51300 'WBC Count' has 27k rows;
+    the main item 51301 'White Blood Cells' (3.3M rows, used by ricu, annotated in the map as a duplicate of 51300)
+    is NOT in the predicate. Add LAB//RESULT//51301//K/uL. The unit is part of the code string and the predicate
+    matches that exact string: rows of the same itemid with a null unit (//UNK) or another unit spelling are not
+    matched. LAB//RESULT is timed at storetime (result available); the value-free LAB//SPECIMEN_COLLECTED//<itemid>//<priority>
+    event at charttime also starts with LAB//. Row counts cited are the public v2.0 counts in the mimic-code map.
+    Values are uncleaned.
+  findings: [MIMIC-IV-S003, MIMIC-IV-S004, MIMIC-IV-C002, MIMIC-IV-Q003]
+  verification: inferred
+  supported_by: [EV-0195, EV-0109, EV-0161]
+- capability: bicarbonate
+  status: supported
+  code_pattern: ICU_CHART//227443//mEq/L | LAB//RESULT//50882//mEq/L
+  caveats: >-
+    MEDS-DEV: bicarbonate = or(ICU chart 227443, lab 50882), abnormal below 22 mEq/L. 50882 is serum bicarbonate
+    (3.1M rows); calculated whole-blood bicarbonate from blood gases (50803) is not included. The unit is part of
+    the code string and the predicate matches that exact string: rows of the same itemid with a null unit (//UNK)
+    or another unit spelling are not matched. LAB//RESULT is timed at storetime (result available); the value-free
+    LAB//SPECIMEN_COLLECTED//<itemid>//<priority> event at charttime also starts with LAB//. Row counts cited are
+    the public v2.0 counts in the mimic-code map. Values are uncleaned.
+  findings: [MIMIC-IV-S004, MIMIC-IV-C002, MIMIC-IV-Q003]
+  verification: verified
+  supported_by: [EV-0196, EV-0109]
+- capability: map
+  status: supported-with-caveat
+  code_pattern: ICU_CHART//220052//mmHg | ICU_CHART//220181//mmHg | ICU_CHART//225312//mmHg
+  caveats: >-
+    MEDS-DEV: map = or(220052 arterial, 220181 non-invasive, 225312 ART), abnormal below 65 mmHg. Mean arterial
+    pressure exists only in ICU charting, so the hypotension task sees a patient only while in an ICU although it
+    triggers on hospital admission; ward patients have no blood pressure except sparse omr values (systolic/diastolic,
+    date-only). Invasive and non-invasive readings are pooled. Charted values are nurse-validated, roughly hourly,
+    timed at charttime, and uncleaned. Up to ETL 0.3.0 the codes were LAB//<itemid>//mmHg.
+  findings: [MIMIC-IV-M001, MIMIC-IV-S004, MIMIC-IV-M016, MIMIC-IV-Q001, MIMIC-IV-L015]
+  verification: verified
+  supported_by: [EV-0197, EV-0161, EV-0163]
+- capability: spo2
+  status: supported-with-caveat
+  code_pattern: ^ICU_CHART//220277//.*
+  caveats: >-
+    No MEDS-DEV predicate exists for MIMIC-IV (the hypoxemia task does not list the dataset). ricu takes pulse-oximetry
+    saturation from chartevents itemids 220277, 226253 and 220227 and blood-gas oxygen saturation from lab 50817;
+    the pattern above is derived from the ETL template ICU_CHART//<itemid>//<unit> with the unit left as a wildcard
+    because the recorded unit string was not verified from a public source. ICU only; values uncleaned (implausible
+    SpO2 values are reported). Arterial saturation (lab 50817, LAB//RESULT//50817//%) is a different measurement.
+  findings: [MIMIC-IV-M001, MIMIC-IV-Q001, MIMIC-IV-C002, MIMIC-IV-S002]
+  verification: inferred
+  supported_by: [EV-0198, EV-0161, EV-0109]
+- capability: label_leak_families
+  status: supported-with-caveat
+  code_pattern: >-
+    ^DIAGNOSIS//ICD//.* | ^PROCEDURE//ICD//.* | ^DRG//.* | ^HCPCS//.* | ^HOSPITAL_DISCHARGE//.* | MEDS_DEATH | ^MEDICATION//END//.*
+  caveats: >-
+    (1) Billing codes of the index stay (diagnoses, ICD procedures, DRG with severity/mortality columns, HCPCS)
+    all sit at the discharge timestamp: for discharge-time predictions end the input before the trigger or drop
+    them; in ETL 0.4.0 (the MEDS-DEV pin) HCPCS codes instead sit at midnight of the service date and leak into
+    in-stay windows, so drop ^HCPCS// there. (2) The discharge code contains the disposition (DIED, HOSPICE). (3)
+    MEDS_DEATH can lie after the DIED discharge, and date-only deaths sit at midnight before same-day events. (4)
+    Pharmacy MEDICATION//END events sit at the order's stop time, which can be a planned future time or a date at
+    midnight; check that windows do not include them early. (5) omr and date-only events at 00:00 precede the day's
+    admission. (6) Presence of ICU_CHART events reveals ICU care for hospital-level tasks such as ICU transfer.
+    (7) ICD edition (9CM versus 10CM) reveals the calendar era.
+  findings: [MIMIC-IV-L001, MIMIC-IV-L002, MIMIC-IV-L003, MIMIC-IV-L004, MIMIC-IV-L006, MIMIC-IV-L007, MIMIC-IV-L010,
+    MIMIC-IV-L011, MIMIC-IV-L013, MIMIC-IV-S006, MIMIC-IV-T005]
+  verification: inferred
+  supported_by: [EV-0190, EV-0166, EV-0023]
+- capability: cohort_size_caveats
+  status: supported-with-caveat
+  caveats: >-
+    MEDS-DEV lists a dataset for a task only when every split has at least 10 positives and 10 negatives (ACES 0.8.2).
+    At MEDS-DEV commit ec07466, 168 of 252 task files list MIMIC-IV; seven task files carry an explicit 'Unlisted'
+    comment naming MIMIC-IV (for example new_diagnosis/after_discharge_30d_blackout/amyotrophic_lateral_sclerosis_1825d).
+    Documented prevalence anomalies: phenotyping tasks reached AUROC 1.0 and were removed; in-hospital mortality
+    misses about 3-4% of positives because of death timing; death outcomes beyond one year are censored; the anemia
+    and leukocytosis cohorts depend on rare lab itemids. 141,175 of 364,627 subjects are ED-only and cannot trigger
+    admission-based tasks. No per-task cohort sizes for MIMIC-IV are published in the MEDS-DEV repository files
+    read; no ACES issue specific to MIMIC-IV task definition was found.
+  findings: [MIMIC-IV-S002, MIMIC-IV-S003, MIMIC-IV-S006, MIMIC-IV-L007, MIMIC-IV-L008, MIMIC-IV-M003]
+  verification: inferred
+  supported_by: [EV-0157, EV-0040, EV-0166]

@@ -1,0 +1,204 @@
+# Task support: status of each capability an ACES task may need. Schema: schema/task_support.schema.json.
+dataset: MedAlign
+etl_release: none (no MEDS-DEV entry)
+capabilities:
+- capability: hospital_admission
+  status: unknown
+  caveats: visit_occurrence has 29,252 rows; STARR visit types need local rules (see INSPECT).
+  findings: [MedAlign-T001]
+  verification: unverified
+  supported_by: [EV-0907]
+- capability: hospital_discharge
+  status: unknown
+  caveats: No MEDS-DEV predicates; not assessed on data.
+  findings: []
+  verification: unverified
+  supported_by: [EV-0911]
+- capability: icu_admission
+  status: unknown
+  caveats: visit_detail has 3,507 rows; ICU concept not verified.
+  findings: []
+  verification: unverified
+  supported_by: [EV-0907]
+- capability: icu_discharge
+  status: unknown
+  caveats: No MEDS-DEV predicates; not assessed on data.
+  findings: []
+  verification: unverified
+  supported_by: [EV-0911]
+- capability: ed_visit
+  status: unknown
+  caveats: No MEDS-DEV predicates; not assessed on data.
+  findings: []
+  verification: unverified
+  supported_by: [EV-0911]
+- capability: death
+  status: not-possible
+  caveats: 4 death rows.
+  findings: [MedAlign-T002]
+  verification: verified
+  supported_by: [EV-0907]
+- capability: birth
+  status: supported-with-caveat
+  code_pattern: MEDS_BIRTH
+  caveats: From the person table via any OMOP converter; dates shifted.
+  findings: [MedAlign-L005]
+  verification: inferred
+  supported_by: [EV-0880]
+- capability: surgery
+  status: unknown
+  caveats: No MEDS-DEV predicates; not assessed on data.
+  findings: []
+  verification: unverified
+  supported_by: [EV-0911]
+- capability: in_hospital_death
+  status: not-possible
+  caveats: 4 death rows.
+  findings: [MedAlign-T002]
+  verification: verified
+  supported_by: [EV-0907]
+- capability: post_discharge_death
+  status: not-possible
+  caveats: 4 death rows.
+  findings: [MedAlign-T002]
+  verification: verified
+  supported_by: [EV-0907]
+- capability: readmission_linkage
+  status: unknown
+  caveats: No MEDS-DEV predicates; not assessed on data.
+  findings: []
+  verification: unverified
+  supported_by: [EV-0911]
+- capability: longitudinal_history
+  status: supported
+  caveats: Full longitudinal records; median about 78k tokens.
+  findings: [MedAlign-M005]
+  verification: verified
+  supported_by: [EV-0908]
+- capability: diagnosis_codes
+  status: supported-with-caveat
+  caveats: condition_occurrence 60,427 rows; vocabulary not verified.
+  findings: []
+  verification: inferred
+  supported_by: [EV-0907]
+- capability: diagnosis_codes_timestamped
+  status: supported-with-caveat
+  caveats: STARR billing diagnoses are date-only and placed at visit start.
+  findings: [MedAlign-T001]
+  verification: inferred
+  supported_by: [EV-0848]
+- capability: procedure_codes
+  status: supported-with-caveat
+  caveats: procedure_occurrence 40,731 rows.
+  findings: []
+  verification: inferred
+  supported_by: [EV-0907]
+- capability: discharge_disposition
+  status: unknown
+  caveats: No MEDS-DEV predicates; not assessed on data.
+  findings: []
+  verification: unverified
+  supported_by: [EV-0911]
+- capability: drg
+  status: unknown
+  caveats: No MEDS-DEV predicates; not assessed on data.
+  findings: []
+  verification: unverified
+  supported_by: [EV-0911]
+- capability: subject_is_person
+  status: supported
+  caveats: 275 persons.
+  findings: []
+  verification: verified
+  supported_by: [EV-0907]
+- capability: absolute_time
+  status: not-possible
+  caveats: Dates jittered per patient.
+  findings: [MedAlign-L005]
+  verification: verified
+  supported_by: [EV-0907]
+- capability: time_of_day_resolution
+  status: supported-with-caveat
+  caveats: Mixed; STARR fills unknown times with midnight.
+  findings: [MedAlign-T001]
+  verification: inferred
+  supported_by: [EV-0848]
+- capability: end_of_record
+  status: supported-with-caveat
+  caveats: Time anchor = last timestamp; observation_period has only 37 rows.
+  findings: [MedAlign-L003, MedAlign-T002]
+  verification: verified
+  supported_by: [EV-0908, EV-0907]
+- capability: creatinine
+  status: unknown
+  caveats: measurement has 248,889 rows; codes and units not assessed.
+  findings: []
+  verification: unverified
+  supported_by: [EV-0911]
+- capability: potassium
+  status: unknown
+  caveats: measurement has 248,889 rows; codes and units not assessed.
+  findings: []
+  verification: unverified
+  supported_by: [EV-0911]
+- capability: sodium
+  status: unknown
+  caveats: measurement has 248,889 rows; codes and units not assessed.
+  findings: []
+  verification: unverified
+  supported_by: [EV-0911]
+- capability: glucose
+  status: unknown
+  caveats: measurement has 248,889 rows; codes and units not assessed.
+  findings: []
+  verification: unverified
+  supported_by: [EV-0911]
+- capability: hemoglobin
+  status: unknown
+  caveats: measurement has 248,889 rows; codes and units not assessed.
+  findings: []
+  verification: unverified
+  supported_by: [EV-0911]
+- capability: platelets
+  status: unknown
+  caveats: measurement has 248,889 rows; codes and units not assessed.
+  findings: []
+  verification: unverified
+  supported_by: [EV-0911]
+- capability: wbc
+  status: unknown
+  caveats: measurement has 248,889 rows; codes and units not assessed.
+  findings: []
+  verification: unverified
+  supported_by: [EV-0911]
+- capability: bicarbonate
+  status: unknown
+  caveats: measurement has 248,889 rows; codes and units not assessed.
+  findings: []
+  verification: unverified
+  supported_by: [EV-0911]
+- capability: map
+  status: unknown
+  caveats: measurement has 248,889 rows; codes and units not assessed.
+  findings: []
+  verification: unverified
+  supported_by: [EV-0911]
+- capability: spo2
+  status: unknown
+  caveats: measurement has 248,889 rows; codes and units not assessed.
+  findings: []
+  verification: unverified
+  supported_by: [EV-0911]
+- capability: label_leak_families
+  status: supported-with-caveat
+  caveats: >-
+    Cohort chosen by retrieval; whole record is context; possible overlap with Stanford pretraining data.
+  findings: [MedAlign-L002, MedAlign-L003, MedAlign-L004]
+  verification: verified
+  supported_by: [EV-0908]
+- capability: cohort_size_caveats
+  status: not-possible
+  caveats: 275 patients, test-only.
+  findings: [MedAlign-M001, MedAlign-L001]
+  verification: verified
+  supported_by: [EV-0907]

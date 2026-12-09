@@ -1,0 +1,232 @@
+# Task support: status of each capability an ACES task may need. Schema: schema/task_support.schema.json.
+dataset: EHRSHOT
+etl_release: EHRSHOT => MEDS ETL 1.0 (official release); OMOP_MEDS 0.7.0 (EHRShot-OMOP)
+capabilities:
+- capability: hospital_admission
+  status: supported-with-caveat
+  code_pattern: Visit/IP | Visit//IP//start
+  caveats: >-
+    MEDS release: Visit/IP or Visit/ERIP; OMOP build: Visit//IP//start, Visit//ERIP//start. Most are same-day encounters;
+    start times are derived.
+  findings: [EHRSHOT-T004, EHRSHOT-T002]
+  verification: verified
+  supported_by: [EV-0860, EV-0872]
+- capability: hospital_discharge
+  status: supported-with-caveat
+  code_pattern: Visit//IP//end (OMOP build only)
+  caveats: >-
+    Not possible on the official MEDS release (no end events). OMOP build: Visit//IP//end; date-only ends at 23:59:59.
+  findings: [EHRSHOT-T003, EHRSHOT-T005]
+  verification: verified
+  supported_by: [EV-0852, EV-0872]
+- capability: icu_admission
+  status: supported-with-caveat
+  code_pattern: CARE_SITE/<id> | VISIT_DETAIL//Visit//OMOP4822460//start
+  caveats: 'MEDS release: 25 unverified CARE_SITE codes. OMOP build: visit_detail concept 32037.'
+  findings: [EHRSHOT-C007]
+  verification: verified
+  supported_by: [EV-0860, EV-0844]
+- capability: icu_discharge
+  status: supported-with-caveat
+  code_pattern: VISIT_DETAIL//Visit//OMOP4822460//end
+  caveats: OMOP build only.
+  findings: [EHRSHOT-C007, EHRSHOT-T003]
+  verification: verified
+  supported_by: [EV-0844, EV-0852]
+- capability: ed_visit
+  status: supported-with-caveat
+  code_pattern: Visit/ER | Visit/ERIP
+  caveats: Visit/ER and Visit/ERIP at visit start; no ED departure on the MEDS release.
+  findings: [EHRSHOT-T003]
+  verification: verified
+  supported_by: [EV-0860]
+- capability: death
+  status: supported-with-caveat
+  code_pattern: Condition Type/OMOP4822053 | MEDS_DEATH
+  caveats: Date-only, at end of day; 680 death rows; source of deaths undocumented.
+  findings: [EHRSHOT-M006, EHRSHOT-C006]
+  verification: verified
+  supported_by: [EV-0860, EV-0842]
+- capability: birth
+  status: supported-with-caveat
+  code_pattern: SNOMED/3950001 | MEDS_BIRTH
+  caveats: Non-standard birth code on the official release.
+  findings: [EHRSHOT-C006]
+  verification: verified
+  supported_by: [EV-0860]
+- capability: surgery
+  status: unknown
+  caveats: >-
+    No surgery predicate is defined for either entry; procedure codes exist but billing procedures are date-only.
+  findings: []
+  verification: unverified
+  supported_by: [EV-0860]
+- capability: in_hospital_death
+  status: not-possible
+  caveats: >-
+    Deaths are date-only and fall after a same-day discharge; no discharge at all on the MEDS release.
+  findings: [EHRSHOT-M006]
+  verification: verified
+  supported_by: [EV-0844]
+- capability: post_discharge_death
+  status: supported-with-caveat
+  caveats: OMOP build only, in whole days; out-of-hospital death capture undocumented.
+  findings: [EHRSHOT-M006]
+  verification: inferred
+  supported_by: [EV-0844]
+- capability: readmission_linkage
+  status: supported-with-caveat
+  caveats: >-
+    Longitudinal person IDs; needs discharges (OMOP build) and a stay definition that drops same-day visits.
+  findings: [EHRSHOT-T004]
+  verification: verified
+  supported_by: [EV-0844]
+- capability: longitudinal_history
+  status: supported
+  caveats: Median timeline 7.8 years; inpatient and outpatient visits.
+  findings: []
+  verification: verified
+  supported_by: [EV-0855]
+- capability: diagnosis_codes
+  status: supported
+  code_pattern: SNOMED/<code> | SNOMED//<code>//start
+  caveats: SNOMED (standard concepts) with descendants; ICD source codes in the official release.
+  findings: [EHRSHOT-C005]
+  verification: verified
+  supported_by: [EV-0860]
+- capability: diagnosis_codes_timestamped
+  status: supported-with-caveat
+  caveats: >-
+    Billing diagnoses are moved to the visit end and are date-only; problem-list rows keep their date.
+  findings: [EHRSHOT-L003, EHRSHOT-L004, EHRSHOT-T001]
+  verification: verified
+  supported_by: [EV-0843, EV-0844]
+- capability: procedure_codes
+  status: supported-with-caveat
+  caveats: CPT4/ICD procedure codes; billing procedures are date-only.
+  findings: [EHRSHOT-T001]
+  verification: inferred
+  supported_by: [EV-0848]
+- capability: discharge_disposition
+  status: unknown
+  caveats: >-
+    Not in the MEDS release. OMOP_MEDS emits DISCHARGED_TO// when the concept is non-zero; fill rate on EHRSHOT
+    visit_occurrence not found (5-9% on STARR visit_detail).
+  findings: []
+  verification: unverified
+  supported_by: [EV-0873]
+- capability: drg
+  status: unknown
+  caveats: No DRG predicate or mention in any source read.
+  findings: []
+  verification: unverified
+  supported_by: [EV-0852]
+- capability: subject_is_person
+  status: supported
+  caveats: subject_id is the OMOP person_id.
+  findings: [EHRSHOT-I004]
+  verification: verified
+  supported_by: [EV-0851]
+- capability: absolute_time
+  status: not-possible
+  caveats: Dates shifted per patient into 2100-2200.
+  findings: [EHRSHOT-L002]
+  verification: verified
+  supported_by: [EV-0840]
+- capability: time_of_day_resolution
+  status: supported-with-caveat
+  caveats: >-
+    Labs, medication administrations and visit_detail are timed; diagnoses, orders and most visit rows are date-only
+    (23:59 / 23:59:59).
+  findings: [EHRSHOT-T001, EHRSHOT-T002, EHRSHOT-L005]
+  verification: verified
+  supported_by: [EV-0844]
+- capability: end_of_record
+  status: supported-with-caveat
+  caveats: Last event on the MEDS release; observation-period events in the OMOP build.
+  findings: [EHRSHOT-T007]
+  verification: verified
+  supported_by: [EV-0854, EV-0874]
+- capability: creatinine
+  status: unknown
+  caveats: No creatinine predicate is defined for either EHRShot entry.
+  findings: []
+  verification: unverified
+  supported_by: [EV-0860]
+- capability: potassium
+  status: supported
+  code_pattern: LOINC/2823-3, LOINC/6298-4, LOINC/39789-3
+  caveats: mmol/L assumed; some results lack a unit.
+  findings: [EHRSHOT-C003, EHRSHOT-C004]
+  verification: verified
+  supported_by: [EV-0860]
+- capability: sodium
+  status: supported
+  code_pattern: LOINC/2951-2, LOINC/2947-0, LOINC/39791-9, LOINC/32717-1
+  caveats: LOINC/39791-9 is absent from the OMOP build.
+  findings: [EHRSHOT-C008]
+  verification: verified
+  supported_by: [EV-0860]
+- capability: glucose
+  status: supported-with-caveat
+  code_pattern: LOINC/2345-7, LOINC/2339-0, ... (long list)
+  caveats: Values in mg/dL even under molar LOINC codes.
+  findings: [EHRSHOT-C002, EHRSHOT-C008]
+  verification: verified
+  supported_by: [EV-0860]
+- capability: hemoglobin
+  status: supported
+  code_pattern: LOINC/718-7, LOINC/20509-6
+  caveats: g/dL.
+  findings: [EHRSHOT-C003]
+  verification: verified
+  supported_by: [EV-0860]
+- capability: platelets
+  status: supported
+  code_pattern: LOINC/777-3, LOINC/9317-9, LOINC/26515-7, LOINC/49497-1
+  caveats: K/uL; ACES labels equal EHRSHOT's.
+  findings: []
+  verification: verified
+  supported_by: [EV-0860]
+- capability: wbc
+  status: supported-with-caveat
+  code_pattern: LOINC/20584-9
+  caveats: LOINC/6690-2 must not be used.
+  findings: [EHRSHOT-C001]
+  verification: verified
+  supported_by: [EV-0860]
+- capability: bicarbonate
+  status: supported-with-caveat
+  code_pattern: LOINC/2028-9, LOINC/1959-6
+  caveats: Total CO2; LOINC/2021-4 is venous pCO2; LOINC/1959-6 absent from the OMOP build.
+  findings: [EHRSHOT-C008]
+  verification: verified
+  supported_by: [EV-0860]
+- capability: map
+  status: unknown
+  caveats: >-
+    Only systolic (LOINC/8480-6) and diastolic (LOINC/8462-4) predicates exist; no MAP predicate.
+  findings: [EHRSHOT-M007]
+  verification: unverified
+  supported_by: [EV-0860]
+- capability: spo2
+  status: unknown
+  caveats: No SpO2 predicate; flowsheets are removed by FEMR's pipeline.
+  findings: [EHRSHOT-M007]
+  verification: unverified
+  supported_by: [EV-0860]
+- capability: label_leak_families
+  status: supported-with-caveat
+  caveats: >-
+    Billing diagnoses at visit start (raw OMOP), midnight-filled times, same-day visit codes, visit end columns
+    in meds_etl builds.
+  findings: [EHRSHOT-L003, EHRSHOT-L004, EHRSHOT-L005, EHRSHOT-L007, EHRSHOT-E006]
+  verification: verified
+  supported_by: [EV-0844]
+- capability: cohort_size_caveats
+  status: supported-with-caveat
+  caveats: >-
+    6,739 patients chosen by task labels; 9.5% with ICU stay; several listed tasks below 11 positives.
+  findings: [EHRSHOT-L001, EHRSHOT-S002, EHRSHOT-S004, EHRSHOT-M004]
+  verification: verified
+  supported_by: [EV-0844, EV-0840]

@@ -1,0 +1,1090 @@
+# Evidence records (sources that were opened). Schema: schema/evidence.schema.json. IDs are stable and global.
+dataset: SICdb
+evidence:
+- id: EV-0757
+  type: landing-page
+  url: https://physionet.org/content/sicdb/1.0.8/
+  title: >-
+    PhysioNet: Salzburg Intensive Care database (SICdb), a freely accessible intensive care database v1.0.8
+  source: physionet.org
+  source_date: '2024-09-10'
+  accessed: '2026-12-08'
+  summary: >-
+    Header: 'Published Sept. 10, 2024 · Version 1.0.8'; Discovery box: DOI (v1.0.8) 10.13026/8m72-6j83, DOI (latest)
+    10.13026/ezs8-6v88; Versions: 1.0.5 Feb. 14, 2023, 1.0.6 June 12, 2023, 1.0.8 Sept. 10, 2024. Versions list
+    has no 1.0.7; Data Description: 'The dataset, version 1.0.7, includes data from more than 27350 admissions';
+    Usage Notes: 'To access SICdb (1.0.7) contributors' approval is required'. 'The OffsetOfDeath field indicates
+    survival in seconds from admission and is capped at one year, thus representing on-year mortality. Mortality
+    data has been obtained from multiple sources including governmental mortality data and therefore includes out-of-hospital
+    deaths.' 'Due to technical limitations, only 41 of the 58 beds are included in the SICdb dataset. Most notably
+    this excludes a large part of internal medicine patients. This leads to a relative overrepresentation of perioperative
+    cases, explaining the overall low mortality in the dataset.' Access Policy: 'Only credentialed users who sign
+    the DUA can access the files. In addition, users must have individual studies reviewed by the contributor.'
+    License: PhysioNet Contributor Review Health Data License 1.5.0. 'Additionally, please cite the original publication:
+    Rodemund ... Sci Data 11, 320 (2024)'. 'Time-related data, other than the admission year, were removed'; 'the
+    offset field indicating the number of seconds from admission to the time of the event'. 'Personal data such
+    as age, weight, and height have been grouped into bins of 5, with ages over 90 placed in the final bin.' 'SICdb
+    is a real-world dataset created from data automatically collected in clinical practice. As such, it may contain
+    implausible values.'
+- id: EV-0758
+  type: release-notes
+  url: https://physionet.org/content/sicdb/1.0.8/#release-notes
+  title: PhysioNet SICdb v1.0.8, Release Notes section (v1.0.6, v1.0.7, v1.0.8)
+  source: physionet.org
+  source_date: '2024-09-10'
+  accessed: '2026-12-08'
+  summary: >-
+    v1.0.8 'released in September, 2024': mapped LOINC codes to laboratory references; introduced d_references.LOINC_code,
+    LOINC_short, LOINC_long. v1.0.7: 'Removed 36 invalid cases'; 'Recalculated field cases.OffsetAfterFirstAdmission,
+    fixing an issue that occasionally led to invalid values'. v1.0.7: 'Recalculated field cases.OffsetAfterFirstAdmission,
+    fixing an issue that occasionally led to invalid values'. v1.0.6: 'Added KDIGO_AKI_168, indicating the stage
+    of AKI ... in the first 168 hours of stay.' v1.0.7: 'Added Richmond Agitation-Sedation Scale (RASS) score; Added
+    Numeric Rating Scale (NRS-11); Added SOFA Score; Added High Flow (HFNC) therapy data'. v1.0.8: 'Mapped LOINC
+    codes to laboratory references'; introduced LOINC_code, LOINC_short, LOINC_long. v1.0.6: 'Fixed the invalid
+    mapping of the ecg heart rate signal in data_float_h.csv where DataID = 707.'
+- id: EV-0759
+  type: release-notes
+  url: https://www.sicdb.com/Documentation/Version
+  title: 'SICdb Documentation wiki: Version (changelog 1.0.4 to 1.0.8)'
+  source: sicdb.com
+  source_date: '2024-07-12'
+  accessed: '2026-12-08'
+  summary: >-
+    Changelog headings '1.0.8 (07/2024)' and '1.0.7 (04/2024)'. 1.0.5: 'Merged additional mortality data and changed
+    OffsetOfDeath from in-hospital-mortality to general 1-year-mortality'. 1.0.6: '[Important] Update a major error
+    at the heart rate signal (invalid mapping of ecg signal)'; '[Important] Renamed heart rate signals'. 1.0.6:
+    'Added KDIGO_AKI_168 and published algorithm (note: in general be careful with using urine output KDIGO in automated
+    datasets)'.
+- id: EV-0760
+  type: issue
+  url: https://github.com/nrodemund/sicdb/issues/6
+  title: 'nrodemund/sicdb#6: Issues about the Glasgow Coma Scale (GCS) Score in SICDB v1.0.6'
+  source: nrodemund/sicdb
+  source_date: '2024-07-11'
+  accessed: '2026-12-08'
+  summary: >-
+    Maintainer, 2024-08-08: GCS 'is included in 1.0.7 / 1.0.8 which is in review since some months on PhysioNet'.
+    Owner, 2024-08-08: 'GCS is included in 1.0.7 / 1.0.8 ... Unfortunately it won't help you in a scientific way
+    because it is not mandatory on our icu and therefore not valid enough. Additionally sometimes someone gives
+    a low GCS for deeply sedated patients.'
+- id: EV-0761
+  type: pr
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/430
+  title: >-
+    MEDS-DEV#430: Describe every dataset from its official source, with a two-sentence ETL summary
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-06'
+  accessed: '2026-12-08'
+  summary: >-
+    MEDS-DEV description audit notes: 'the PhysioNet Data Description still refers to version 1.0.7, although the
+    page is version 1.0.8'.
+- id: EV-0762
+  type: issue
+  url: https://github.com/nrodemund/sicdb/issues/2
+  title: 'nrodemund/sicdb#2: Invalid cases'
+  source: nrodemund/sicdb
+  source_date: '2024-03-30'
+  accessed: '2026-12-08'
+  summary: >-
+    'In version 1.0.6 cases, where a medication was started but the patient was never truly admitted are not deleted
+    correctly.' Owner: 'identified and removed in 1.0.7'.
+- id: EV-0763
+  type: issue
+  url: https://github.com/nrodemund/sicdb/issues/3
+  title: 'nrodemund/sicdb#3: Invalid OffsetAfterFirstAdmission'
+  source: nrodemund/sicdb
+  source_date: '2024-03-30'
+  accessed: '2026-12-08'
+  summary: >-
+    'In some cases OffsetAfterFirstAdmission does not seem to be valid' - 'Corrected in 1.0.7'.
+- id: EV-0764
+  type: paper
+  url: https://doi.org/10.1038/s41597-024-03164-9
+  title: >-
+    Rodemund et al., Harnessing Big Data in Critical Care: Exploring a new European Dataset, Scientific Data 11,
+    320 (2024)
+  source: doi.org
+  source_date: '2024-03-28'
+  accessed: '2026-12-08'
+  summary: >-
+    'SICdb offers insights in currently 27,386 intensive care admissions from 21,583 patients' (version 1.0.6).
+    'SICdb excludes all patients under the age of 18'; an additional ICU for non-surgical cardiac and internal medical
+    patients 'could not be included'; Table 1: in-hospital mortality 2,186 (7.9%). 'all dates and times during the
+    stay were recalculated to a relative time in seconds starting from admission. The absolute admission time is
+    stored within the lookup database ... and is not published. The year of admission was added to the dataset'.
+    'Each CaseID corresponds to an admission within the MetaVision PDMS, encompassing pre-surgery, surgery, and
+    intensive care data. For alignment with intensive care datasets that exclude surgery data, the file cases.ICUOffset
+    indicates the time, in seconds, from the PDMS admission to the initial admission to intensive care unit.' 'Data
+    on long term mortality was provided by Statistics Austria, matching patients by clear name and birth date.'
+    Table 1 footnote: long-term mortality 'as of 01/01/2022. The observation period for mortality is one year from
+    the time of admission.' 'Among the Austrian patients, the one-year mortality rate is 19.4% (n = 4,939), while
+    in the non-Austrian group it is 8.0% (n = 154) ... this analysis is somewhat biased by a higher loss-of-follow-up
+    rates for non-Austrian patients.' 'The export from ORBIS ... contained mainly ICD10 diagnosis codes, duration
+    of hospital and in-hospital mortality data. All ICD10 codes have been encoded within the first two days after
+    admission.' 'All free-text fields have been removed to reduce the risk of exposing any personal health information
+    (PHI).' 'A valid ICD10 code representing the primary diagnosis was a prerequisite for inclusion in SICdb. Hence,
+    ICD10 is available for every patient entry.' 'Due to the high daily sampling rate, 75.8% (n = 13,430,538) of
+    measurements are derived from blood gas analysis (BGA).' 'Height and weight ... failed the plausibility analysis
+    in 207 cases. Most common errors were flipped height/weight values and missing zeroes. Implausible values were
+    corrected by manual lookup in medical archive.' 'We deliberately choose not to preprocess the majority of this
+    data ... there are three exceptions, namely: height, weight and biological sex.' Statistics Austria source;
+    Table 1 footnote on the one-year observation period; Austrian vs non-Austrian mortality. 'All ICD10 codes have
+    been encoded within the first two days after admission.' Absolute admission time is not published; only the
+    year of admission is kept. Children are not a hidden subgroup: patients under 18 are excluded outright.
+- id: EV-0765
+  type: code
+  url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L63-L112
+  title: 'SICdb_MEDS 0.4.0 messy.yaml: timeline comment block (offsets, origin, measurements)'
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: >-
+    ETL comment: '21,566 subjects over 27,350 cases; up to 12 cases for one patient' (measured on 1.0.8). '_origin
+    2017-07-02, the midpoint of SICdb's stated 2013..2021 collection window. Every patient's FIRST admission is
+    placed here ... THE ABSOLUTE DATES ARE NOT REAL. Only differences within one subject carry meaning; two subjects'
+    calendars are deliberately superimposed.' ETL measurement: heart surgery 'Median begin is +1.2 h and median
+    end +5.4 h against a median ICUOffset of +5.0 h'. 'CaseID identifies one ICU admission; PatientID identifies
+    the person and is what makes a MEDS subject (21,566 subjects over 27,350 cases; up to 12 cases for one patient).'
+    _defaults.subject_id: $PatientID. 'OffsetAfterFirstAdmission == 0 marks the patient's first case, exactly once,
+    for 21,563 of 21,566 patients ... (3 patients never have a 0; their first admission predates the release.)'
+    and the 99.97% year-consistency check. 'OffsetOfDeath is anchored to each case's OWN admission, so a patient's
+    death is recorded at a different raw offset on each of their cases.' 'HeartSurgeryBeginOffset/EndOffset are
+    from the CASE admission, NOT "from ICU admission" as the PDF's cases table says.' Per-case anchor _adm = origin
+    + OffsetAfterFirstAdmission; consistency checks on 1.0.8. _defaults.subject_id: $PatientID; 21,566 subjects
+    over 27,350 cases. 'THE ABSOLUTE DATES ARE NOT REAL. Only differences within one subject carry meaning'. The
+    ETL splits by subject (PatientID), so a patient's cases never straddle train and held-out splits.
+- id: EV-0766
+  type: code
+  url: >-
+    https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/data-sources.json#L9574-L9593
+  title: 'eth-mds/ricu inst/extdata/config/data-sources.json (sic source: url and id_cfg)'
+  source: eth-mds/ricu
+  source_date: '2025-09-03'
+  accessed: '2026-12-08'
+  summary: >-
+    ricu's sic source points at https://physionet.org/files/sicdb/1.0.6 and expects cases num_rows 27386.
+- id: EV-0767
+  type: docs
+  url: https://www.sicdb.com/Documentation/Introduction
+  title: 'SICdb Documentation wiki: Introduction'
+  source: sicdb.com
+  source_date: '2024-07-12'
+  accessed: '2026-12-08'
+  summary: >-
+    Introduction (edited 2024-07-12) and Main Page still say: 'The OffsetOfDeath field indicates survival in seconds
+    from admission. This data represents in-hospital mortality and may extend beyond the length of the intensive
+    care stay or the current hospital stay.'
+- id: EV-0768
+  type: docs
+  url: https://www.sicdb.com/Documentation/Case_Description
+  title: 'SICdb Documentation wiki: Case Description (case selection, units, validation)'
+  source: sicdb.com
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    Exclusion list: 'Less the 10 minutes of Stay; Missing mandatory admission data; No monitor signals; No medication
+    data; hospital number mismatch'. 'all patients admitted to one of our intensive or intermediate care units are
+    included ... patients that are uniquely associated (see unitlog) to INIC or INID did not receive high level
+    intensive care treatment. Please note that the field cases.HospitalUnit gives no information about the level
+    of intensive care a patient received.' 'INIC and INID are lower level of care and do not provide invasive mechanical
+    ventilation ..., CRRT or ECMO.'
+- id: EV-0769
+  type: paper
+  url: https://doi.org/10.1007/s00134-023-07046-3
+  title: >-
+    Rodemund et al., The Salzburg Intensive Care database (SICdb): an openly available critical care dataset, Intensive
+    Care Medicine 49, 700-702 (2023)
+  source: doi.org
+  source_date: '2023'
+  accessed: '2026-12-08'
+  summary: '''It is mandatory to cite this paper in subsequent analyses of the database.'''
+- id: EV-0770
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/SICdb/README.md
+  title: MEDS-DEV src/MEDS_DEV/datasets/SICdb/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    'SICdb has no demo, so the integration tests do not exercise these pairs.' 'Dates are not real. SICdb gives
+    offsets in seconds, not dates. Every patient's first admission is placed on 2017-07-02 and everything else keeps
+    its offset from it'. 'Vital signs are VITAL//<DataID> and are hourly aggregates, so abnormally_low_map flags
+    an hour whose mean pressure is below 65 mmHg rather than a single reading.' 'Supported Tasks: Every current
+    task, each extracted on the full 1.0.8 release' followed by eight task paths; 'SICdb has no demo, so the integration
+    tests do not exercise these pairs.'
+- id: EV-0771
+  type: paper
+  url: https://doi.org/10.1038/s41598-024-61380-0
+  title: >-
+    Sadeghi et al., Salzburg Intensive Care database (SICdb): a detailed exploration and comparative analysis with
+    MIMIC-IV, Scientific Reports 14, 11438 (2024)
+  source: doi.org
+  source_date: '2024'
+  accessed: '2026-12-08'
+  summary: >-
+    'the 24-hour day-night cycle ... cannot be measured in the SICdb'. Table 1: availability of radiology images
+    and clinical notes 'Not reported' for SICdb; 'the current version of SICdb does not provide radiology images
+    or clinical notes'. 'The SICdb represents diagnoses using ICD-10 codes, with only the primary diagnosis being
+    accessible. Secondary diagnoses can be obtained upon request to SICdb providers.' 'non-invasive blood pressure
+    occurs less than 30% and rapidly diminishes. The respiratory rate is less frequent during the first four hours
+    ... respiratory rate and non-invasive blood pressure data are less available in the SICdb during the first day
+    of stay.' 'the MIMIC-IV not only focuses on ICU data, but also encompasses other available hospital data, while
+    the SICdb exclusively concentrates on ICU data.' On 1.0.6: 'the Logical Observation Identifiers Names and Codes
+    (LOINC) ... is not reported in the SICdb.' 'only the primary diagnosis being accessible'.
+- id: EV-0772
+  type: code
+  url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/e1c27c6a3f045ff5b01c602762b783e8aaccf584/tests/regression/full_summary_stats.json
+  title: >-
+    SICdb_MEDS tests/regression/full_summary_stats.json (aggregate fingerprint of the full build)
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    time.by_year of the full build: 61.6M of 68.6M measurements fall in 2017, the remainder in 2015-2025, and birth
+    events in 1926-2001. counts.n_subjects 21566; splits train 17,253 / tuning 2,157 / held_out 2,156 subjects.
+    counts.n_subjects_with_birth 21563 of 21566; per_subject.age_years p95 and p99 are both 90.0. counts.n_subjects_with_death
+    4142 of 21566. dataset.dataset_version '1.0.8:0.4.0', created 2026-12-08, counts.n_events 7979178 (the post-change
+    value). per_subject.follow_up_days median 14.5, p95 822.5 in the full build.
+- id: EV-0773
+  type: code
+  url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L207-L216
+  title: 'SICdb_MEDS 0.4.0 messy.yaml: cases.admission_year event'
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: >-
+    admission_year: code f"ADMISSION_YEAR//{$AdmissionYear}", time: $_adm; description 'Event times are on a shifted
+    timeline; this code keeps the real year'.
+- id: EV-0774
+  type: docs
+  url: https://www.sicdb.com/Documentation/Data_Description_Cases
+  title: 'SICdb Documentation wiki: Data Description Cases (cases.csv.gz field list)'
+  source: sicdb.com
+  source_date: '2024-07-12'
+  accessed: '2026-12-08'
+  summary: >-
+    ICUOffset: 'SICdb includes preceding surgery if applicable, this field indicates the first transfer to an intensive
+    or intermediate care ward'; TimeOfStay: 'Time from primary metavision admission, to last discharge ... this
+    will include surgery time.' 'CaseID is unique to each admission.' 'PatientID is unique to each Patient, useful
+    to identify readmission'. HospitalDischargeDay: 'The day of hospital discharge after admission. Note that this
+    data is only available in days'. AgeOnAdmission: 'Rounded to +-5y, over 90 set to 90'. OffsetAfterFirstAdmission:
+    'If a patient has more than one admission, this is the offset in seconds from the first'. HospitalDischargeType:
+    'Type of hospital discharge. This field indicates survival.' DischargeState: 'Type of icu discharge. This field
+    indicates survival on icu'. saps3: Float, 'Simplified Acute Physiology Score III' (no timing given). Field list
+    has no procedure or DRG codes; SurgicalSite (Reference), InterventionsText (Text), HeartSurgery* fields. ReferringUnit:
+    'Unfortunatly in some cases "Notaufnahme" is selected here'. ICD10Main: Text, 'ICD10 main code'; ICD10MainText:
+    'ICD10 main text'. WeightOnAdmission: Float, 'Rounded to +-5kg'; HeightOnAdmission: 'Rounded to +-5cm'. OffsetOfDeath:
+    '1-year mortality in seconds from primary admission to death'; HeartSurgeryBeginOffset: 'Offset in seconds from
+    ICU admission to cut'. HospitalStayDays: 'Days stayed in hospital for this case, including pre icu.' ReferringUnit:
+    'Referring unit as selected in admission form. Note: Unfortunatly in some cases "Notaufnahme" is selected here,
+    so the referring unit is not specified in these cases.' DischargeState 'indicates survival on icu'; HospitalDischargeType
+    'indicates survival'. cases field list has no procedure codes. cases field list has no DRG or billing field.
+    Diagnoses are ICD-10 only; there is no ICD-9 era in the data.
+- id: EV-0775
+  type: code
+  url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L280-L288
+  title: 'SICdb_MEDS 0.4.0 messy.yaml: cases.icu_admission event'
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: >-
+    icu_admission: code ICU_ADMISSION, time: $_icu (= case admission + ICUOffset). icu_admission: code ICU_ADMISSION,
+    time: $_icu, icustay_id: $CaseID.
+- id: EV-0776
+  type: docs
+  url: https://www.sicdb.com/Documentation/Data_Description_Unitlog
+  title: 'SICdb Documentation wiki: Data Description Unitlog'
+  source: sicdb.com
+  source_date: '2022-11-09'
+  accessed: '2026-12-08'
+  summary: >-
+    'Note that in many cases Metavision creates multiple entries and this data is difficult to interpret.' 'The
+    unitlog table contains information of patient transportation. Note that in many cases Metavision creates multiple
+    entries and this data is difficult to interpret.' LogState: 'in this version of the dataset this is a raw unencoded
+    value'.
+- id: EV-0777
+  type: code
+  url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L779-L794
+  title: 'SICdb_MEDS 0.4.0 messy.yaml: unitlog comment block (not extracted)'
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: >-
+    ETL: 'unitlog -- NOT EXTRACTED, on the evidence.' '18.1% (25,297) carry a CaseID that does not exist in cases;
+    23.1% carry a HospitalUnit that is not a d_references HospitalUnit key ...; of the rows that do join, only 61.5%
+    have an Offset inside [0, TimeOfStay] ...; LogState ... is the constant 0 on every row'.
+- id: EV-0778
+  type: release-notes
+  url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/e1c27c6a3f045ff5b01c602762b783e8aaccf584/README.md#breaking-changes
+  title: SICdb_MEDS README, Breaking changes section (Unreleased, 0.4.0, 0.3.0)
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    0.3.0: 'CaseID is renamed icustay_id. The column holds the same value as before, cases.CaseID (one ICU admission)'.
+    0.4.0 (2026-11-27): 'SURVIVAL_OBSERVATION_WINDOW//... is placed at the death, not at the case admission (#27)'.
+    'Unreleased (after 0.4.0)': 'VITAL//<DataID> is placed at the end of the hour it aggregates, Offset + 1 h, not
+    at its start.' 0.3.0: 'Diagnoses DIAGNOSIS//ICD10GM//<code> are now DIAGNOSIS//ICD//10GM//<code>'. 'Unreleased
+    (after 0.4.0)' lists the three changes with their effect on the summary statistics (n_events 7,941,577 to 7,979,178).
+    0.3.0 (2026-11-20) breaking changes with the old/new code table and migration regexes. 0.4.0 moves SURVIVAL_OBSERVATION_WINDOW
+    from the case admission to the death. Unreleased changes to VITAL timing and medication amount.
+- id: EV-0779
+  type: code
+  url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L132-L158
+  title: 'SICdb_MEDS 0.4.0 messy.yaml: cases _table.cols (derived time columns)'
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: >-
+    '_hospdis: $_adm - (-($HospitalDischargeDay * 86400 + 43200))::seconds' with comment 'day-resolution; +12 h
+    centres it in the day rather than implying midnight. It is later than the case close by a median of 6.5 days'.
+    '_dob: $_origin - ($AgeOnAdmission * 365.25 + 182.625)::days' with comment 'AgeOnAdmission is whole years, binned
+    to 5 and capped at 90, so the true age lies in [age, age+5)'. '_icu ... <= TimeOfStay on 99.8% of cases'; '_dis:
+    $_adm - (-$TimeOfStay)::seconds ... the close of the case. Never null.' 'WeightOnAdmission is GRAMS (median
+    75,000; "Rounded to +-5kg"), not kg.' _weight_kg: $WeightOnAdmission / 1000.0. _hospdis is computed per case
+    from that case's _adm and HospitalDischargeDay. _hospdis = _adm + HospitalDischargeDay*86400 + 43200 seconds.
+    _dob = _origin - (AgeOnAdmission*365.25 + 182.625) days. Derived time columns, including the day-resolution
+    _hospdis.
+- id: EV-0780
+  type: code
+  url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L327-L392
+  title: 'SICdb_MEDS 0.4.0 messy.yaml: weight, height, saps3, crrt_hours, hospital_stay_days events'
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: >-
+    hospital_stay_days comment: '25 cases have a discharge day but no stay length ... (The other 109 nulls are already
+    dropped by the null _hospdis.)' crrt_hours: 'A whole-stay total, so it is only known at the case close' (time:
+    $_dis); hospital_stay_days at $_hospdis. 'SAPS III is scored on the first hour of ICU care, so it belongs at
+    the ICU admission, not at the case admission that may precede it by a surgery. 2 cases score 0, which is below
+    the floor of the instrument and is a missing marker.' saps3: time: $_icu. '33 cases carry 0 for both weight
+    and height. 0 g / 0 cm is the missing-value placeholder'.
+- id: EV-0781
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/SICdb/predicates.yaml#L1-L18
+  title: 'MEDS-DEV SICdb predicates.yaml: stay predicates and their comments'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    'HOSPITAL_DISCHARGE//<type> is recorded to the day; the ETL places it at noon.' 'Codes are those of SICdb-MEDS
+    0.3.0 (unchanged since 0.1.0).' 'ADMISSION//<urgency> opens the case. SICdb records no hospital admission time,
+    so the start of the case is used for hospital_admission. HOSPITAL_DISCHARGE//<type> is recorded to the day;
+    the ETL places it at noon.' icu_admission: ICU_ADMISSION; icu_discharge: ^DISCHARGE//.* hospital_admission:
+    ^ADMISSION//.*; hospital_discharge: ^HOSPITAL_DISCHARGE//.* hospital_admission: { regex: "^ADMISSION//.*" };
+    'SICdb records no hospital admission time, so the start of the case is used'. hospital_discharge: { regex: "^HOSPITAL_DISCHARGE//.*"
+    }. icu_admission: code: ICU_ADMISSION. icu_discharge: { regex: "^DISCHARGE//.*" }; 'DISCHARGE//<state> closes
+    the case and carries the patient's state on leaving the ICU.'
+- id: EV-0782
+  type: code
+  url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L160-L175
+  title: 'SICdb_MEDS 0.4.0 messy.yaml: cases.birth event'
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: >-
+    birth: code '"MEDS_BIRTH" if $OffsetAfterFirstAdmission == 0'; 'The 3 patients who have no zero-offset case
+    get no birth'. birth: code '"MEDS_BIRTH" if $OffsetAfterFirstAdmission == 0', time: $_dob.
+- id: EV-0783
+  type: docs
+  url: https://www.sicdb.com/Documentation/Case_Data
+  title: 'SICdb Documentation wiki: Case Data (field list, linked data, known limitations)'
+  source: sicdb.com
+  source_date: '2022-11-03'
+  accessed: '2026-12-08'
+  summary: >-
+    Known Limitations: 'In most cases at a readmission in same hospital stay a new case is created. In rare cases
+    the preceding case is reopened causing that TimeOfStay includes the time patient was on normal ward.' 'In most
+    cases at a readmission in same hospital stay a new case is created. In rare cases the preceding case is reopened'.
+- id: EV-0784
+  type: issue
+  url: https://github.com/nrodemund/sicdb/issues/4
+  title: 'nrodemund/sicdb#4: Overestimation of TimeOfStay'
+  source: nrodemund/sicdb
+  source_date: '2024-03-30'
+  accessed: '2026-12-08'
+  summary: >-
+    'While TimeOfStay is automatically capped if the case was accidentally not closed, this may not work if the
+    medication was never stopped.' Owner: 'In version 1.0.7 the method has been changed, the case will be closed
+    if no vital signals are available anymore.'
+- id: EV-0785
+  type: issue
+  url: https://github.com/nrodemund/sicdb/issues/5
+  title: 'nrodemund/sicdb#5: Issues about the outcome and time related fields of the SICDB v1.0.6'
+  source: nrodemund/sicdb
+  source_date: '2024-06-27'
+  accessed: '2026-12-08'
+  summary: >-
+    Owner on TimeOfStay == ICUOffset: 'error in raw data ... happen if patient, who was planned for IMC, never reaches
+    IMC ... This happened in a minor amount of cases (45) ... I recommend setting a minimal icu time, i.e. 6 hours'.
+    Owner: 'The OffsetOfDeath field is combined and at least 180 days. The EstimatedObservationTime indicates when
+    it is a year. (simple answer: all patients with admissionyear <2021 have one year)'. Owner: 'If someone dies
+    out of hospital: TimeOfStay is in seconds/minutes ..., OffsetOfDeath is in days as it is retrieved from official
+    data. Theoretically up to 23h59min error can happen. If someone dies in hospital: The "official" time of death
+    may not represent the actual ... documented on station release, which is up to 4 hours after actual death.'
+    Owner: 'admitting physician's clinical impression, it is a SAPS3 field. That is why the "AdmissionForm" is added,
+    to show that it may have observer bias'. 'individuals with an empty OffsetOfDeath field but an in-hospital outcome
+    of death (34 cases), and an ICU outcome of death (36 cases) ... patients with a non-empty OffsetOfDeath field
+    and an ICU outcome of death but an in-hospital outcome of survival' (12 CaseIDs listed). Owner: 'It is difficult
+    to find out what happened here (most likely human error), I will look into this'. Inconsistent death fields
+    reported for 1.0.6. 'at least 180 days ... all patients with admissionyear <2021 have one year'. Follow-up length
+    depends on the admission year.
+- id: EV-0786
+  type: docs
+  url: https://www.sicdb.com/Documentation/Laboratory_Data
+  title: 'SICdb Documentation wiki: Laboratory Data (laboratory.csv.gz)'
+  source: sicdb.com
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    'The laboratory table contains all available lab data, in many cases including the pre-admission labs.' LaboratoryType:
+    'Used for special laboratory types, i.e. arterial blood gas.' laboratory.csv.gz field list: id, CaseID, PatientID,
+    DrugID, Offset, LaboratoryValue, LaboratoryType.
+- id: EV-0787
+  type: code
+  url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L481-L542
+  title: 'SICdb_MEDS 0.4.0 messy.yaml: laboratory table and lab event'
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: >-
+    '2.3% of offsets are negative -- the documented pre-admission labs -- and 11% land after the case closes, because
+    SICdb also returns results belonging to the same patient's neighbouring stays. Both are real and are kept.'
+    The lab event has no icustay_id. '403 of the 427 analytes carry a LOINC_code, but 10 of those are local Salzburg
+    identifiers wearing the column's name -- ZL-315, ZL-3188, V00055, V00578-7, #NOCDAEXPORT# ... only the 393 that
+    full-match the canonical <digits>-<check digit> shape pass. Those 393 resolve to 371 distinct LOINC concepts'.
+    'Across all 17.9M rows it takes exactly one non-null value, 2296 = "Arterial" (10.8M rows). 28 of the 427 analytes
+    are measured both ways ... It costs 28 extra codes (455 rather than 427)'; _specimen: '"ARTERIAL" if $LaboratoryType
+    == 2296 else "UNSPEC"'. 'The table has no PatientID column in this release (the PDF claims one; the CSV header
+    is id,CaseID,LaboratoryID,Offset,LaboratoryValue,LaboratoryType)'. 'One well-formed code is withheld as well:
+    8310-5 is LOINC's body temperature ... The one SICdb analyte that carries it ... has a median of 55.6 ...: no
+    body temperature in any unit'; '22 LOINCs are each shared by two SICdb analytes'. 2.3% of lab offsets are negative
+    (pre-admission labs). lab: code f"LAB//{$LaboratoryID}//{$_specimen}".
+- id: EV-0788
+  type: pr
+  url: https://github.com/rvandewater/SICdb_MEDS/pull/3
+  title: >-
+    SICdb_MEDS#3: Migrate to MEDS-Extract 0.8: rebuild the config against real data, pure-config package
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-08-04'
+  accessed: '2026-12-08'
+  summary: >-
+    'lab no longer carries CaseID. SICdb repeats the same result across a patient's cases, so keeping it defeated
+    dedup and emitted 1,138,706 duplicate rows. Every duplicate group spanned more than one case'. Reviewer: 'the
+    output does not preserve the join to d_references?: VITAL//SPO2//% (old) vs: VITAL//710 (new)'; answer: the
+    name and unit now land in codes.parquet; ids are kept in the code for stability. 'The Documentation is wrong
+    twice. OffsetOfDeath is case-relative, not "from primary admission" -- OffsetAfterFirstAdmission + OffsetOfDeath
+    has spread 0 across all 713 multi-case deaths while the raw column has spread 0 for none. The heart-surgery
+    offsets are likewise case-relative, not ICU-relative.' Verification table: rows 68,584,759; subjects 21,566;
+    codes 4,547; births/deaths 21,563/4,142.
+- id: EV-0789
+  type: docs
+  url: https://www.sicdb.com/Documentation/Medication_Data
+  title: 'SICdb Documentation wiki: Medication Data (medication.csv.gz, known limitations)'
+  source: sicdb.com
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    'As the observed intensive care unity do not use perfusor telemetry all values are entered manually ... +/-
+    5 minutes in anaesthesia settings, +/- 5 minutes in resuscitation settings, +/- 15 minutes in intensive care
+    settings'; 'a single dose is set to 60 second admission time. Each change of a continuous application will end
+    the current entry and create a new one.' 'Due to liberal laws concerning drug names in Austria not all drugs
+    are correctly labeled by their INN name and sometimes multiple proprietary products for the same substance are
+    used. The SICDB Team used an algorithm to identify and unify the medication data. There may be special cases
+    where this procedure failed, for example at compound antihypertensive drugs.' Amount: 'Full amount given regardless
+    of time'; AmountPerMinute: 'Dosage per minute'; both 'Unity of measurement found in d_references'.
+- id: EV-0790
+  type: code
+  url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L218-L265
+  title: 'SICdb_MEDS 0.4.0 messy.yaml: admission-time reference-coded events of cases'
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: >-
+    admission, referring_unit, surgical_admission_type, surgical_site, sepsis_on_admission all use time: $_adm.
+    sepsis_on_admission: code f"SEPSIS_ON_ADMISSION//{$AdmissionFormHasSepsis}", time: $_adm. admission: code f"ADMISSION//{$AdmissionUrgency}",
+    time: $_adm, icustay_id: $CaseID.
+- id: EV-0791
+  type: code
+  url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L289-L325
+  title: >-
+    SICdb_MEDS 0.4.0 messy.yaml: discharge, discharge_unit, hospital_unit, hospital_discharge events
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: >-
+    discharge, discharge_unit, hospital_unit use time: $_dis; hospital_discharge uses $_hospdis. discharge: code
+    f"DISCHARGE//{$DischargeState}", time: $_dis; hospital_discharge: code f"HOSPITAL_DISCHARGE//{$HospitalDischargeType}",
+    time: $_hospdis. discharge: code f"DISCHARGE//{$DischargeState}", time: $_dis. discharge, discharge_unit, hospital_unit,
+    hospital_discharge events and the documentation quotes in their comments. Discharge-state codes.
+- id: EV-0792
+  type: code
+  url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L394-L435
+  title: 'SICdb_MEDS 0.4.0 messy.yaml: diagnosis and diagnosis_secondary_text events'
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: >-
+    diagnosis and diagnosis_secondary_text use time: $_dis. 'Placed at the case close, not at admission: ICD10Main
+    is the case's coded main diagnosis, which is only settled administratively at discharge. Dating it to admission
+    would leak the outcome into every prediction window.' diagnosis: time: $_dis. diagnosis_secondary_text: 'A free-text
+    secondary diagnosis with no code of its own' (cases.DiagnosisT2 in text_value). German ICD wordings quoted in
+    the config comment (e.g. 'Diabetes mellitus, Typ 2: Ohne Komplikationen'). 'SICdb's ICD-10 is the German modification
+    ICD-10-GM and it already arrives dotted ("R96.0", "S62.60") ... 15 of the 2,168 distinct values are not canonical
+    -- ICD-10-GM .x extension codes (C19.x1, T68.x9) plus a handful of typos with a leading digit'; '16 of the 2,168
+    distinct ICD-10-GM codes carry two German wordings'. diagnosis: code f"DIAGNOSIS//ICD//10GM//{$ICD10Main}";
+    parent ICD10GM//<code> for canonical codes. diagnosis: time: $_dis, with the comment on why it is not dated
+    to admission.
+- id: EV-0793
+  type: code
+  url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L610-L675
+  title: 'SICdb_MEDS 0.4.0 messy.yaml: data_ref table (baseline and derived events)'
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: >-
+    baseline CASE_ATTR at $_adm, derived CASE_ATTR at $_dis. 'Everything else is derived from the stay itself --
+    the interventions performed, whether SARS-CoV-2 pneumonia was present, and the 168-hour KDIGO AKI stage. Dating
+    these to the admission would leak an outcome, so they are stamped at the case close.' '97.7% of rows join to
+    a real case (8,686 rows carry a CaseID that is not in cases ... and drop out)'; 'FieldID 3096 (HeartSurgeryType)
+    is excluded ...: all 27,350 of its rows point at RefID 2017, whose ReferenceValue is the literal UI placeholder
+    "Add a new one"'. baseline: code f"CASE_ATTR//{$FieldID}//{$_val}" if BASELINE, time: $_adm; eight Precondition*/Premedication*
+    fields plus NYHA. Derived CASE_ATTR codes at case close.
+- id: EV-0794
+  type: issue
+  url: https://github.com/rvandewater/SICdb_MEDS/issues/27
+  title: >-
+    SICdb_MEDS#27: SURVIVAL_OBSERVATION_WINDOW is timed at admission but exists only for patients who die within
+    a year
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: >-
+    'at admission, the presence of this code says "this patient dies within a year"'; found in the MEDS-DEV#388
+    audit as a top SHAP feature of the SICdb abnormal-lab tasks; 'MEDS-DEV has no way to apply such an exclusion'.
+    Survival-window code at admission in <= 0.3.0. Survival-window leak found via SHAP in the MEDS-DEV audit.
+- id: EV-0795
+  type: code
+  url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/dc5d6d9f0679943ff566813ee0b24a167047a6f6/src/SICdb_MEDS/messy.yaml#L266-L275
+  title: 'SICdb_MEDS 0.3.0 messy.yaml: cases.survival_observation_window event (time: $_adm)'
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-11-21'
+  accessed: '2026-12-08'
+  summary: '0.3.0: survival_observation_window has time: $_adm.'
+- id: EV-0796
+  type: code
+  url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L266-L279
+  title: 'SICdb_MEDS 0.4.0 messy.yaml: cases.survival_observation_window event'
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: >-
+    0.4.0: time: $_death, comment 'Present on exactly the cases that carry an OffsetOfDeath (null-agreement 100%:
+    5,088 of the 27,350 cases in 1.0.8 ...)'. Survival-window code exists only on cases with a recorded death.
+- id: EV-0797
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/SICdb/requirements.txt
+  title: MEDS-DEV src/MEDS_DEV/datasets/SICdb/requirements.txt (SICdb-MEDS==0.3.0)
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: MEDS-DEV pins SICdb-MEDS==0.3.0.
+- id: EV-0798
+  type: docs
+  url: https://www.sicdb.com/Documentation/Mortality
+  title: 'SICdb Documentation wiki: Mortality'
+  source: sicdb.com
+  source_date: '2023-02-05'
+  accessed: '2026-12-08'
+  summary: >-
+    'It is set to null if the death occurs more than one year after admission, since it is defined to 1-year mortality.
+    For technical reasons observation time is only 6 month for some patients, field EstimatedSurvivalObservationTime
+    holds information about that.' OffsetOfDeath is 'set to null if the death occurs more than one year after admission';
+    'observation time is only 6 month for some patients'. 'if a patient dies in foreign countries, the information
+    may be scarce'. 1-year mortality definition and 6-month observation for some patients.
+- id: EV-0799
+  type: code
+  url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L177-L192
+  title: 'SICdb_MEDS 0.4.0 messy.yaml: cases.death event'
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: >-
+    'SICdb records 1-year mortality only: a death more than a year after every admission of the subject is absent';
+    'null when death is more than a year out (81.4% of cases)'. 'every case of a dead patient that carries OffsetOfDeath
+    resolves to the identical instant on this timeline (verified: zero spread across all 713 multi-case deaths)
+    ... Guarding on the first case instead would lose 518 of the 4,142 deaths'. death: code MEDS_DEATH, time: $_death.
+- id: EV-0800
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/fixed_horizon/365d_after_first_24h_of_icu.yaml#L1-L36
+  title: MEDS-DEV task mortality/fixed_horizon/365d_after_first_24h_of_icu.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    Task description: 'the label depends on deaths after discharge being recorded in the dataset. A record that
+    ends before the 365 days are over is labelled negative'; audit comments remove CDSL, HIRID, MC-MED, PICdb and
+    eICU; SICdb remains in supported_datasets.
+- id: EV-0801
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/disease_progression/ovarian_cancer_mortality_1095d.yaml
+  title: MEDS-DEV task disease_progression/ovarian_cancer_mortality_1095d.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    disease_progression/ovarian_cancer_mortality_1095d lists SICdb; target window is 30 to 1095 days after the diagnosis
+    event.
+- id: EV-0802
+  type: pr
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/363
+  title: 'MEDS-DEV#363: Add the SICdb dataset and its predicates'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-11-03'
+  accessed: '2026-12-08'
+  summary: >-
+    'Within +-24 h of the ICU discharge, most deaths are recorded before the case closes (997 of 1,246; median 45
+    min earlier). So the target window, which ends at the first of discharge or death, includes them.' '#310 ...
+    can no longer work: it called MEDS_extract-SICdb, a CLI the package no longer ships; its predicates targeted
+    the old pre-MEDS code scheme'. 'Within a case, admission <= ICU admission on 100% of cases, ICU admission <=
+    ICU discharge on 99.8%, and ICU discharge <= hospital discharge on 99.5%.' Predicate table with codes and notes;
+    'The predicates were chosen from an aggregate code summary of the full release'. Test-plan table of samples,
+    subjects and positive rate per task; 'The anemia and hypotension cohorts are small because those tasks exclude
+    stays that are already abnormal in the first 24 h. The median SICdb hemoglobin is 9.4 g/dl.' 997 of 1,246 deaths
+    within +-24 h of ICU discharge are recorded before the case closes. Anemia: 1,268 samples, 33.5% positive; 'The
+    median SICdb hemoglobin is 9.4 g/dl.' Cohort table for the first eight tasks.
+- id: EV-0803
+  type: issue
+  url: https://github.com/nrodemund/sicdb/issues/9
+  title: >-
+    nrodemund/sicdb#9: Inquiry Regarding Availability of Comprehensive ICD Diagnosis Codes in SICDB (v1.0.8)
+  source: nrodemund/sicdb
+  source_date: '2025-06-23'
+  accessed: '2026-12-08'
+  summary: >-
+    User: 'the cases table provides the fields ICD10Main and ICD10MainText, which represent the primary discharge
+    diagnosis'. Open issue: 'I attempted to identify patients with liver cirrhosis using the existing ICD-10 fields,
+    and found only around 70 cases'; asks for all coded discharge diagnoses.
+- id: EV-0804
+  type: pr
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/333
+  title: 'MEDS-DEV#333: Fix SICdb predicates to match SICdb-MEDS 0.0.8 output'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-10-19'
+  accessed: '2026-12-08'
+  summary: >-
+    On SICdb-MEDS 0.0.8: 'ICD-10 diagnoses exist, but only the main diagnosis per case, untimed (time: null)'. 'ICD-10
+    diagnoses exist, but only the main diagnosis per case ... with <=81 subjects per code'. On 0.0.8: 'Only bare
+    ADMISSION / DISCHARGE codes exist'; 'SICdb-MEDS emits ADMISSION for the first admission and for each readmission
+    (27,353 events across 21,566 subjects), but only one DISCHARGE per subject (17,854 subjects)'; codes such as
+    LAB//LOINC//2823-3//mmol/L and VITAL//BloodPressureArterialMAP//mmHg. Before/after on 0.0.8: elevated_creatinine
+    prevalence 0.0% to 4.8%; hypotension 0 to 2,717 samples; 'wbc_2 = 26511-6 (%) ... neutrophil fraction, not a
+    count. 99.9% abnormally high'. 0.0.8-era predicate: 'LAB//LOINC//2823-3//mmol/L only'. 0.0.8-era predicate:
+    'LAB//LOINC//2345-7//mg/dl only'. wbc_2 = 26511-6 was a neutrophil fraction.
+- id: EV-0805
+  type: pr
+  url: https://github.com/rvandewater/SICdb_MEDS/pull/31
+  title: 'SICdb_MEDS#31: Stamp hourly VITAL values at the end of their hour, not the start'
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-12-04'
+  accessed: '2026-12-08'
+  summary: >-
+    'A data_float_h row aggregates the hour that starts at Offset, so the value is known only at Offset + 1 h ...
+    at Offset, a prediction made during the hour saw up to 59 minutes of its future'; names the MEDS-DEV hypotension
+    task as affected. States that the hypotension cohort and labels change with the VITAL timing fix. Hourly values
+    and their timestamp. Timing fix and its effect on the hypotension task.
+- id: EV-0806
+  type: code
+  url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L718-L777
+  title: 'SICdb_MEDS 0.4.0 messy.yaml: data_float_h table (vital event)'
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: >-
+    0.4.0: vital: time: $_t with _t = origin + OffsetAfterFirstAdmission + Offset. 'The rawdata blob is deliberately
+    not read here'; vital: numeric_value: $Val, n_samples: $cnt. 'None of the 73 SignalFloat references carries
+    a LOINC_code, so the LOINC parents below are added here, for the twelve DataIDs that a public source names'.
+    parent_codes: 'LOINC//8867-4' if ReferenceGlobalID == '708'; 'ricu ... add 724 to heart rate, which stays without
+    a parent here'. vital: code f"VITAL//{$DataID}", numeric_value: $Val, n_samples: $cnt; time at Offset in 0.4.0.
+    parent_codes: 'LOINC//59408-5' for DataID 710; 'SpO2 is the monitor's pulse-oximetry signal (59408-5), not the
+    blood-gas saturation (2708-6) that the laboratory table reports'.
+- id: EV-0807
+  type: code
+  url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/e1c27c6a3f045ff5b01c602762b783e8aaccf584/src/SICdb_MEDS/messy.yaml#L746-L823
+  title: 'SICdb_MEDS main messy.yaml: data_float_h table (value at end of hour; unreleased)'
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    main: _tend adds 3600 seconds and vital uses time: $_tend. 'the DrugDosagePerHour rows of norepinephrine, propofol
+    and remifentanil each equal the amount medication delivers in [Offset, Offset + 1 h) on 100% of rows'; 'A row
+    with a single value (cnt 1: the NRS and RASS scores, SOFA, sparse signals)'; 'urine 50 per hour'.
+- id: EV-0808
+  type: code
+  url: >-
+    https://github.com/nrodemund/sicdb/blob/44a27cc8dc7923917a7b07c01717a4e63e464ee4/Scripts/Unpack%20raw%20data/unpack.py
+  title: nrodemund/sicdb Scripts/Unpack raw data/unpack.py (minute-data unpack script)
+  source: nrodemund/sicdb
+  source_date: '2026-05-05'
+  accessed: '2026-12-08'
+  summary: 'unpack.py: newrow["Offset"] = t + i*60 for the i-th of the 60 minute values.'
+- id: EV-0809
+  type: pr
+  url: https://github.com/rvandewater/SICdb_MEDS/pull/29
+  title: 'SICdb_MEDS#29: Put the administered amount on MEDICATION_ADMINISTRATION//END, not //START'
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-12-03'
+  accessed: '2026-12-08'
+  summary: >-
+    'For a continuous entry, that amount is known only when the entry ends ... 2,314,248 of the 5,129,423 START
+    values tell a prediction made while the entry runs when it will end.'
+- id: EV-0810
+  type: code
+  url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L544-L608
+  title: >-
+    SICdb_MEDS 0.4.0 messy.yaml: medication table (administration, medication_end, infusion_rate)
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: >-
+    0.4.0: administration (START) has numeric_value: $Amount. '0.23% of rows record Amount == 0, i.e. an order that
+    delivered nothing; those emit no administration event.' 'd_references splits the 710 DrugIDs into Drug (561),
+    Fluid (137), Food (9) and FoodKcal (3) -- that split rides along as the category metadata column'. 0.4.0 infusion_rate:
+    unit: $ReferenceUnit; code emitted 'if $IsSingleDose == 0 and $AmountPerMinute > 0'.
+- id: EV-0811
+  type: code
+  url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/e1c27c6a3f045ff5b01c602762b783e8aaccf584/src/SICdb_MEDS/messy.yaml#L544-L636
+  title: >-
+    SICdb_MEDS main messy.yaml: medication table (amount on END, rate unit per minute; unreleased)
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    main: numeric_value: $Amount is on medication_end; START carries EventID and IsSingleDose only; 'One trace of
+    the end stays on the START: it is emitted only if Amount > 0'.
+- id: EV-0812
+  type: docs
+  url: https://www.sicdb.com/Documentation/File_List
+  title: 'SICdb Documentation wiki: File List'
+  source: sicdb.com
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    Data files: cases, d_references, data_float_h, data_ref, laboratory, medication, data_range, unitlog. File list
+    contains no ED table. File list has no billing table.
+- id: EV-0813
+  type: code
+  url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L437-L479
+  title: 'SICdb_MEDS 0.4.0 messy.yaml: heart surgery events'
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: >-
+    'Cardiac surgery (8.6% of cases)': HEART_SURGERY//START, HEART_SURGERY//END, HEART_SURGERY_CPB_MINUTES, HEART_SURGERY_CROSSCLAMP_MINUTES.
+    heart_surgery_begin / heart_surgery_end at $_surg_beg / $_surg_end; CPB and cross-clamp minutes at $_surg_end.
+- id: EV-0814
+  type: code
+  url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L676-L717
+  title: 'SICdb_MEDS 0.4.0 messy.yaml: data_range table (device events)'
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: >-
+    'data_range -- 183k rows of invasive devices with a real start and end: arterial, central and peripheral lines,
+    drains, urinary catheters, airways, feeding tubes ... 15 DataIDs'; the Data column 'is null on all 183,339 rows'.
+    device_start / device_end: DEVICE//START//<DataID>, DEVICE//END//<DataID>, paired by EventID.
+- id: EV-0815
+  type: docs
+  url: https://www.sicdb.com/Documentation/Float_Data_Hourly
+  title: 'SICdb Documentation wiki: Float Data Hourly (data_float_h)'
+  source: sicdb.com
+  source_date: '2022-10-31'
+  accessed: '2026-12-08'
+  summary: >-
+    'Contains hourly float data associated with a case. If more (minute) data is available, data was aggregated
+    and the corresponding values are stored in rawdata field ... The field cnt indicates the amount of values aggregated.'
+    'Metavision does, in database, not differentiate between qualitative (i.e. blood pressure) and quantitative
+    (i.e. drainage volume) data, this was done programatically saving the sum instead of average.'
+- id: EV-0816
+  type: docs
+  url: https://www.sicdb.com/Documentation/Deserialize_Raw_Data
+  title: 'SICdb Documentation wiki: Deserialize Raw Data'
+  source: sicdb.com
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    'The raw data field is a stream of 60 little endian IEEE 754 floats ... The first 4 bytes represent the first
+    minute of the hour ... 0x000000 is defined to be NULL (no value).'
+- id: EV-0817
+  type: issue
+  url: https://github.com/rvandewater/SICdb_MEDS/issues/1
+  title: 'SICdb_MEDS#1: Add a way to aggregate waveform'
+  source: rvandewater/SICdb_MEDS
+  source_date: '2025-10-23'
+  accessed: '2026-12-08'
+  summary: >-
+    Open: 'The data_float_h file contains the waveform files but is enormous and makes the amount of events in the
+    MEDS dataset explode. Find a way to aggregate this'.
+- id: EV-0818
+  type: issue
+  url: https://github.com/eth-mds/ricu/issues/82
+  title: >-
+    eth-mds/ricu#82: SICdb concept mappings: review hr source (DataID 708 vs 707) and improve resp coverage
+  source: eth-mds/ricu
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    Table for resp: DataID 719 covers 71.8% of stays in the first 24 h; 2274 RespRateEKG 83.4%; '2274 covers 95.4%
+    of the stays where 719 is missing'. 'In d_references, 708 = HeartRateSPO2, 707 = HeartRateECG and 724 = HeartRateABP';
+    stays with 24 h max > 180/min: 20.2% (708), 0.1% (707), 13.4% (724); 'With 707, 9.3% of stays have an hourly
+    value of exactly 0 in the first 24 h'.
+- id: EV-0819
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/icu_transfer/in_hospital/first_24h.yaml#L14
+  title: MEDS-DEV task icu_transfer/in_hospital/first_24h.yaml (audit comment)
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    'Audit 2026-11: SICdb removed: its cohort has 42 samples, all positive, so AUROC is undefined (infeasible).'
+    'SICdb removed: its cohort has 42 samples, all positive'.
+- id: EV-0820
+  type: docs
+  url: https://www.sicdb.com/Documentation/Data_Description_References
+  title: 'SICdb Documentation wiki: Data Description References (d_references.csv.gz)'
+  source: sicdb.com
+  source_date: '2024-07-12'
+  accessed: '2026-12-08'
+  summary: >-
+    'The d_references table contains information on all encoded data fields of the SICdb dataset. Each field, that
+    has "Reference" as field type, is associated with the ReferenceGlobalID'.
+- id: EV-0821
+  type: issue
+  url: https://github.com/rvandewater/SICdb_MEDS/issues/26
+  title: 'SICdb_MEDS#26: Units: g/L on cell counts is 10*9/L; None/null units on labs and vitals'
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-11-21'
+  accessed: '2026-12-08'
+  summary: >-
+    'All 21 Laboratory entries of d_references with a g/L unit are spelled g/L in the raw file, so the giga/gram
+    case is already lost in the release. In the build, 20 LAB codes carry g/L, with 385,865 values'; 'The None placeholder
+    appears on 26 LAB codes (1,361,508 values), and one LAB code has a null unit'; '17 VITAL codes (15 null, 2 None;
+    6.70 M values) have neither a unit nor a LOINC parent'. 'The other 4 codes (18,615 values) have the LOINC parents
+    737-7, 714-6, 744-3 and 707-0. Those LOINC codes are differentials per 100 leukocytes (manual count), but the
+    values look like absolute counts ... These four parents look wrong as well'. 'Platelets 26515-7 (two codes,
+    p50 211)' carry the unit g/L. 'Leukocytes 26464-8 (p50 9.66)' carry the unit g/L. LOINC 2708-6 (oxygen saturation)
+    lab codes carry the unit placeholder None.
+- id: EV-0822
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/SICdb/predicates.yaml#L20-L165
+  title: 'MEDS-DEV SICdb predicates.yaml: lab predicates and their comments'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    Predicate comments: 'Leukocytes [#/volume] in Blood (G/L = 10^9/L = K/uL)'; 'Platelets [#/volume] in Blood (G/L
+    = K/uL)'. Lab predicate definitions and comments (LOINC per analyte, exclusions, units). creatinine_1: LAB//367//UNSPEC;
+    creatinine_2: LAB//368//UNSPEC; 'LOINC 2160-0, Creatinine [Mass/volume] in Serum or Plasma (mg/dl)'. No potassium
+    predicate in the current file. sodium_1: LAB//469//UNSPEC; sodium_2: LAB//686//ARTERIAL; sodium_3: LAB//686//UNSPEC;
+    'Urine sodium (LOINC 2955-3, LAB//470//UNSPEC) is excluded.' No glucose predicate in the current file. hemoglobin_1:
+    LAB//289//UNSPEC; hemoglobin_2: LAB//658//ARTERIAL; hemoglobin_3: LAB//658//UNSPEC. platelets_1: LAB//314//UNSPEC;
+    platelets_2: LAB//315//UNSPEC; 'Platelets [#/volume] in Blood (G/L = K/uL)'. wbc: LAB//301//UNSPEC; 'The neutrophil
+    percentage (LOINC 26511-6, LAB//230//UNSPEC) is excluded.' 'SICdb has no serum bicarbonate; it is measured by
+    blood-gas analysis. LOINC 1960-4 (Arterial blood), 14627-4 (Venous blood) and 1961-2 (Capillary blood)'; bicarbonate_1..4.
+- id: EV-0823
+  type: pr
+  url: https://github.com/rvandewater/SICdb_MEDS/pull/30
+  title: 'SICdb_MEDS#30: MEDICATION_RATE''s unit is the amount''s unit per minute'
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-12-04'
+  accessed: '2026-12-08'
+  summary: >-
+    MEDICATION_RATE's unit 'was that ReferenceUnit as it stands ..., so a rate read as an amount. It is now ReferenceUnit
+    followed by /min'.
+- id: EV-0824
+  type: code
+  url: >-
+    https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/R/callback-itm.R#L612-L623
+  title: eth-mds/ricu R/callback-itm.R sic_dur and sic_rate_kg callbacks
+  source: eth-mds/ricu
+  source_date: '2025-09-03'
+  accessed: '2026-12-08'
+  summary: 'sic_rate_kg: val * 10^6 / weight, expanded between Offset and OffsetDrugEnd.'
+- id: EV-0825
+  type: docs
+  url: https://www.sicdb.com/Documentation/Special:AllPages
+  title: 'SICdb Documentation wiki: list of all pages'
+  source: sicdb.com
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    Wiki pages 'Data Description Treatment' / 'Treatment Data' describe treatment.csv.gz, which is not in the File
+    List.
+- id: EV-0826
+  type: docs
+  url: https://www.sicdb.com/Documentation/Generated_Field
+  title: 'SICdb Documentation wiki: Generated Field'
+  source: sicdb.com
+  source_date: '2022-09-10'
+  accessed: '2026-12-08'
+  summary: >-
+    'several fields have been computed using machine learning methods, rules and manual edits ... it is expected
+    that all published generated fields have more than 95% validity.'
+- id: EV-0827
+  type: docs
+  url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/e1c27c6a3f045ff5b01c602762b783e8aaccf584/README.md
+  title: SICdb_MEDS README (main, incl. Breaking changes per release)
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    Usage and Configuration sections: 'The entire ETL is described by one file, src/SICdb_MEDS/messy.yaml'; 'There
+    is no wrapper CLI and no pre-MEDS step.'
+- id: EV-0828
+  type: release-notes
+  url: https://github.com/rvandewater/SICdb_MEDS/releases
+  title: SICdb_MEDS GitHub releases (0.0.1 to 0.4.0)
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: >-
+    Release 0.4.0 tagged 2026-11-27 (Latest). Release dates: 0.0.8 2026-10-12, 0.1.0 2026-11-02, 0.2.0 2026-11-12,
+    0.3.0 2026-11-21, 0.4.0 2026-11-27.
+- id: EV-0829
+  type: code
+  url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/e1c27c6a3f045ff5b01c602762b783e8aaccf584/pyproject.toml#L5-L45
+  title: SICdb_MEDS pyproject.toml on main (version string and dependency pins)
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    dependencies: MEDS-extract[download]>=0.9.2,<0.10; sumeds>=0.6.11,<0.7. main: version = "0.4.0".
+- id: EV-0830
+  type: issue
+  url: https://github.com/rvandewater/SICdb_MEDS/issues/4
+  title: 'SICdb_MEDS#4: Sex labels are inverted: every subject''s sex is wrong in released cohorts'
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-08-10'
+  accessed: '2026-12-08'
+  summary: >-
+    'pre_MEDS.py maps SICdb's Sex reference ids to the wrong labels. Every SEX//male in a cohort built with the
+    released ETL is a female patient and vice versa ... the released ETL describes SICdb as 62% female, when it
+    is 62% male.' Closed 2026-08-10: 'Hotfix: Adressed in latest commit.'
+- id: EV-0831
+  type: code
+  url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L194-L205
+  title: 'SICdb_MEDS 0.4.0 messy.yaml: cases.sex event'
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-08'
+  summary: >-
+    '735 is MALE and 736 is FEMALE per d_references -- the pre-0.7 pre_MEDS.py had these two swapped'.
+- id: EV-0832
+  type: code
+  url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/fa28efe50b0856d181b72b107a9ba6b92b6b0edf/src/SICdb_MEDS/pre_MEDS.py#L60-L62
+  title: SICdb_MEDS 0.0.7 pre_MEDS.py (sex mapping)
+  source: rvandewater/SICdb_MEDS
+  source_date: '2025-10-31'
+  accessed: '2026-12-08'
+  summary: '0.0.7: lambda x: "male" if x == 736 else "female" if x == 735.'
+- id: EV-0833
+  type: code
+  url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/fcc6c219d9c3bdedf8de84a8b64b7f65e1aeab6c/src/SICdb_MEDS/pre_MEDS.py#L60-L62
+  title: SICdb_MEDS 0.0.8 pre_MEDS.py (sex mapping)
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-10-12'
+  accessed: '2026-12-08'
+  summary: '0.0.8: lambda x: "Male" if x == 735 else "Female" if x == 736.'
+- id: EV-0834
+  type: code
+  url: >-
+    https://github.com/rvandewater/SICdb_MEDS/blob/fcc6c219d9c3bdedf8de84a8b64b7f65e1aeab6c/src/SICdb_MEDS/configs/event_configs.yaml
+  title: SICdb_MEDS 0.0.8 configs/event_configs.yaml (old event configuration)
+  source: rvandewater/SICdb_MEDS
+  source_date: '2026-10-12'
+  accessed: '2026-12-08'
+  summary: >-
+    0.0.8 config: DIAGNOSIS//ICD10//<code> with time: null; lab code LAB//LOINC//<LOINC_code>//<unit>; VITAL//<ReferenceValue>//<unit>;
+    DISCHARGE from a synthesised patient table.
+- id: EV-0835
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/icu_transfer/next_24h/first_24h.yaml#L11-L21
+  title: MEDS-DEV task icu_transfer/next_24h/first_24h.yaml (supported_datasets)
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    Comment format used for unlisting: 'Unlisted (fewer than 10 positives or negatives in a split, ACES 0.8.2):
+    CDSL'. supported_datasets of icu_transfer/next_24h/first_24h still contains SICdb at ec07466.
+- id: EV-0836
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/SICdb/predicates.yaml#L188-L277
+  title: 'MEDS-DEV SICdb predicates.yaml: diagnosis-group predicates'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    Diagnosis-group predicates, e.g. cirrhosis: ^(DIAGNOSIS//ICD//10GM//(K70[.]3|K71[.]7|K74)); comment 'Generated
+    from the dataset's suMEDS code catalog'. Diagnosis-group predicates use ^(DIAGNOSIS//ICD//10GM//...) regexes.
+- id: EV-0837
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/new_diagnosis/after_discharge_30d_blackout/cirrhosis_1825d.yaml
+  title: MEDS-DEV task new_diagnosis/after_discharge_30d_blackout/cirrhosis_1825d.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    new_diagnosis/after_discharge_30d_blackout/cirrhosis_1825d lists SICdb; label is a cirrhosis code 30 to 1825
+    days after a hospital discharge.
+- {id: EV-0838, type: docs, url: 'https://www.sicdb.com/Documentation/Data_ref', title: 'SICdb Documentation wiki:
+    Data ref (data_ref.csv.gz, predefined fields)', source: sicdb.com, source_date: '2022-11-01', accessed: '2026-12-08',
+  summary: Predefined fields PremedicationBetablocker ... PreconditionRenalDysfunction.}
+- id: EV-0839
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/SICdb/predicates.yaml#L167-L186
+  title: 'MEDS-DEV SICdb predicates.yaml: map predicates'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-08'
+  summary: >-
+    map_1: VITAL//703; map_2: VITAL//706; value_max: 65; 'hourly aggregates of the minute-resolution signal: 703
+    is the invasive arterial mean pressure and 706 the non-invasive mean pressure (mmHg)'.

@@ -1,0 +1,514 @@
+# Dataset profile. Schema: schema/dataset.schema.json. See AGENTS.md.
+id: INSPIRE
+name: INSPIRE, a publicly available research dataset for perioperative medicine
+summary: >-
+  INSPIRE holds about 130,000 operations under anaesthesia (a random 50% of eligible patients, adults 18 to 90)
+  at Seoul National University Hospital from 2011 to 2020, with operation times, intraoperative and ward/ICU vitals,
+  selected labs, medications without doses, three-character diagnoses and death. All times are minutes relative
+  to each patient's first admission, so there is no calendar time; the MEDS ETL anchors everyone at 2016-01-01.
+  Measured values are replaced by 5%-step percentile values and clipped at the 2.5th/97.5th percentiles, ages are
+  rounded to five years, diagnoses are date-only KCD categories, only surgical admissions and post-operative ICU
+  stays exist, and in 1.4.2 about 17% of ICU stays are linked to the wrong admission. Out-of-hospital deaths are
+  stamped at their registration date (about 11 days late). MEDS-DEV pins ETL 1.2.0 (latest 1.3.0) and defines no
+  surgery predicates.
+proposed_tags: []
+identity:
+  host: PhysioNet
+  landing_page: https://physionet.org/content/inspire/1.4.2/
+  access: >-
+    PhysioNet credentialed access; CITI 'Data or Specimens Only Research' training; Korea Credentialed Health Data
+    Agreement 1.0.0
+  licence: Korea Credentialed Health Data License-1-0-0
+  latest_version: 1.4.2
+  latest_version_date: '2026-06-09'
+  version_verified_from: https://physionet.org/content/inspire/1.4.2/
+  doi: 10.13026/1eay-yc85
+  population: >-
+    Patients aged 18 to 90 who had surgery under general, neuraxial or regional anaesthesia or monitored anaesthesia
+    care; opt-outs and publicly identifiable patients excluded; random 50% of patients released.
+  sites: Seoul National University Hospital (SNUH), South Korea; single centre.
+  years: 2011-2020 (January 2011 to December 2020)
+  sizes: >-
+    'approximately 130,000 cases (50% of all surgical cases)' (landing page); 131,109 operations (paper, Table 1);
+    ETL-measured on 1.4.2: 130,960 operations, 99,886 patients in operations, 99,900 MEDS subjects, 140,714,606
+    measurements
+  sizes_source: https://physionet.org/content/inspire/1.4.2/
+version_history:
+- version: 1.4.2
+  date: '2026-06-09'
+  changes: >-
+    Corrected ASA physical status (n=22) and ICD-10-PCS (n=10) for cadaveric organ donor and related cases; no schema
+    changes (release note dated May 5, 2026).
+  source: https://physionet.org/content/inspire/1.4.2/
+- version: '1.4'
+  date: '2026-04-15'
+  changes: >-
+    Two new intraoperative vitals (ds, cpat); about 16,000 ICD-10-PCS laterality corrections; art_sbp added to ward_vitals;
+    improved mechanical-ventilation detection; height/weight cleaning; medication filter (<100 patients) fixed.
+  source: https://physionet.org/content/inspire/1.4.2/
+- version: '1.3'
+  date: '2024-08-12'
+  changes: >-
+    icuin_time correction for one subject; parameters typo; compound medications split; WHO ATC codes added; ICU
+    criteria text added; anesthesia practice notes; all-cause mortality column added.
+  source: https://physionet.org/content/inspire/1.4.2/
+- version: '1.2'
+  date: '2023-12-28'
+  changes: >-
+    Excluded-diagnosis list updated per the Rare Disease Management Act of Korea (icd10_excluded.csv).
+  source: https://physionet.org/content/inspire/1.4.2/
+- {version: '1.1', date: '2023-11-03', changes: All measurements categorised into 5th-percentile values for greater
+    anonymity., source: 'https://physionet.org/content/inspire/1.4.2/'}
+- {version: '1.0', date: '2023-10-06', changes: 'About 130,000 cases.', source: 'https://physionet.org/content/inspire/1.4.2/'}
+- {version: '0.1', date: '2023-09-19', changes: 'First release, about 52,000 cases.', source: 'https://physionet.org/content/inspire/1.4.2/'}
+structure_time: >-
+  Three id levels: subject_id (person), hadm_id (admission, only on operations), op_id (operation; also on vitals).
+  Every time is an offset in minutes from the subject's first admission (time zero); no calendar dates exist. Ages
+  are in five-year levels (20 to 90), values of weight, height, vitals and labs are percentile-categorised and clipped,
+  vitals/labs are 5-minute medians. Diagnosis times, operation dates and registry death dates are at day resolution;
+  operation, anaesthesia, ICU and in-hospital death times are at minute resolution.
+coding_systems: >-
+  Diagnoses: KCD (Korean ICD-10 modification) truncated to three characters, documented as ICD-10-CM. Procedures:
+  ICD-10-PCS truncated to five characters, model-predicted in 1.4.2. Medications: ingredient name plus manually
+  mapped WHO ATC code and route, no dose. Labs and vitals: local item names with units in parameters.csv; no LOINC.
+  Departments: abbreviations expanded by department.csv.
+etl:
+  repo: https://github.com/rvandewater/INSPIRE_MEDS
+  version_read: 1.3.0
+  commit_read: eee739fd785fc1796dc7744c0654dff563d2a7a6
+  release_date: '2026-11-27'
+  builds_on: >-
+    MEDS-Extract (MESSY config, meds-extract-run) with one Python pre-stage (inspire_subject_table) and suMEDS post-stages
+  tables_mapped: [operations, labs, medications, diagnosis, vitals, ward_vitals, parameters (metadata), department
+      (metadata)]
+  tables_not_mapped: [icd10_excluded.csv (list of excluded diagnosis codes), schema.csv (documentation)]
+  notes: >-
+    HEAD (eee739f, 2026-12-04) differs from the 1.3.0 tag only in the summary-stats script and baseline. The ETL
+    constructs timestamps as 2016-01-01 plus the minute offset; emits bare literal codes for admissions, discharges,
+    ICU and operation times; puts operation attributes at 00:00 of the operation date; derives one MEDS_BIRTH and
+    one MEDS_DEATH per subject in a pre-stage; keeps diagnoses labelled ICD//10CM at 00:00 of their date; emits
+    medications by ATC code and route; writes units from parameters.csv into lab and vital codes. Open PRs would
+    move operation attributes and diagnoses in time (#37) and relabel diagnoses as KCD (#35).
+  other_routes: []
+meds_dev:
+  entry: INSPIRE
+  commit_read: ec074667122d11295a34cf8743fd713b45f00a81
+  etl_version_pinned: INSPIRE-MEDS==1.2.0 (requirements.txt); latest release is 1.3.0
+  tasks_listed: [abnormal_lab/blood_chemistry/elevated_creatinine/until_discharge_after_24h, abnormal_lab/blood_chemistry/hyponatremia/until_discharge_after_24h,
+    abnormal_lab/cbc/anemia/until_discharge_after_24h, abnormal_lab/cbc/leukocytosis/until_discharge_after_24h,
+    abnormal_lab/cbc/thrombocytopenia/until_discharge_after_24h, disease_progression/bladder_cancer_mortality_1095d,
+    disease_progression/breast_cancer_metastasis_1825d, disease_progression/breast_cancer_mortality_1095d, disease_progression/colorectal_cancer_metastasis_1095d,
+    disease_progression/colorectal_cancer_mortality_1095d, disease_progression/heart_failure_mortality_1095d, disease_progression/kidney_cancer_mortality_1095d,
+    disease_progression/liver_cancer_metastasis_730d, disease_progression/liver_cancer_mortality_365d, disease_progression/lung_cancer_metastasis_730d,
+    disease_progression/lung_cancer_mortality_730d, disease_progression/pancreatic_cancer_mortality_730d, disease_progression/prostate_cancer_mortality_1825d,
+    disease_progression/stroke_mortality_1095d, disease_progression/thyroid_cancer_mortality_1825d, icu_transfer/in_hospital/first_24h,
+    icu_transfer/next_24h/first_24h, length_of_stay/hospital/discharge_within_7d_after_48h, length_of_stay/hospital/shorter_than_48h_after_24h,
+    length_of_stay/hospital/shorter_than_7d_after_24h, length_of_stay/icu/discharge_in_2h_to_24h_hourly, length_of_stay/icu/shorter_than_3d_after_24h,
+    mortality/decompensation/icu_hourly_24h, mortality/fixed_horizon/28d_after_first_24h_of_icu, mortality/fixed_horizon/365d_after_first_24h_of_icu,
+    mortality/fixed_horizon/7d_after_first_24h_of_icu, mortality/fixed_horizon/90d_after_first_24h_of_icu, mortality/in_hospital/first_12h_of_icu,
+    mortality/in_hospital/first_24h, mortality/in_hospital/first_24h_of_icu, mortality/in_hospital/first_48h, mortality/in_hospital/first_48h_of_icu,
+    mortality/in_hospital/first_72h_of_icu, mortality/in_icu/first_24h_gap_2h, mortality/in_icu/first_24h_gap_4h,
+    mortality/in_icu/first_24h_gap_6h, mortality/in_icu/first_24h_gap_8h, mortality/post_discharge/32d, new_diagnosis/after_admission/pulmonary_embolism_90d,
+    new_diagnosis/after_discharge/essential_hypertension_1y, new_diagnosis/after_discharge/ischemic_stroke_1y_with_2y_history,
+    new_diagnosis/after_discharge_30d_blackout/all_cause_mortality_365d, new_diagnosis/after_discharge_30d_blackout/aortic_aneurysm_1825d,
+    new_diagnosis/after_discharge_30d_blackout/asthma_1095d, new_diagnosis/after_discharge_30d_blackout/atrial_fibrillation_1825d,
+    new_diagnosis/after_discharge_30d_blackout/benign_prostatic_hyperplasia_1095d, new_diagnosis/after_discharge_30d_blackout/bladder_cancer_1825d,
+    new_diagnosis/after_discharge_30d_blackout/breast_cancer_1825d, new_diagnosis/after_discharge_30d_blackout/chronic_ischemic_heart_disease_1825d,
+    new_diagnosis/after_discharge_30d_blackout/chronic_kidney_disease_1095d, new_diagnosis/after_discharge_30d_blackout/chronic_obstructive_pulmonary_disease_1825d,
+    new_diagnosis/after_discharge_30d_blackout/colorectal_cancer_1825d, new_diagnosis/after_discharge_30d_blackout/endometriosis_1095d,
+    new_diagnosis/after_discharge_30d_blackout/glaucoma_1825d, new_diagnosis/after_discharge_30d_blackout/gout_365d,
+    new_diagnosis/after_discharge_30d_blackout/heart_failure_1095d, new_diagnosis/after_discharge_30d_blackout/hip_fracture_365d,
+    new_diagnosis/after_discharge_30d_blackout/hypertension_1095d, new_diagnosis/after_discharge_30d_blackout/hypothyroidism_1095d,
+    new_diagnosis/after_discharge_30d_blackout/iron_deficiency_anemia_365d, new_diagnosis/after_discharge_30d_blackout/kidney_cancer_1825d,
+    new_diagnosis/after_discharge_30d_blackout/liver_cancer_1825d, new_diagnosis/after_discharge_30d_blackout/lung_cancer_2190d,
+    new_diagnosis/after_discharge_30d_blackout/migraine_365d, new_diagnosis/after_discharge_30d_blackout/osteoarthritis_1825d,
+    new_diagnosis/after_discharge_30d_blackout/osteoporosis_1825d, new_diagnosis/after_discharge_30d_blackout/parkinson_disease_1825d,
+    new_diagnosis/after_discharge_30d_blackout/pneumonia_365d, new_diagnosis/after_discharge_30d_blackout/prostate_cancer_1825d,
+    new_diagnosis/after_discharge_30d_blackout/pyelonephritis_365d, new_diagnosis/after_discharge_30d_blackout/stroke_365d,
+    new_diagnosis/after_discharge_30d_blackout/thyroid_cancer_1825d, new_diagnosis/after_discharge_30d_blackout/type_2_diabetes_1095d,
+    new_diagnosis/after_discharge_30d_blackout/venous_thromboembolism_365d, readmission/hospital/30d, readmission/hospital_or_death/30d,
+    readmission/icu/30d, readmission/icu/same_hospital_stay]
+  tasks_notes: >-
+    83 of 252 task files list INSPIRE. predicates.yaml has literal stay and ICU codes, six lab predicates with MIMIC-IV
+    thresholds, three MAP codes, and ICD-10-CM-labelled diagnosis regexes (including FoMoH lists with codes longer
+    than the three released characters); no ED, surgery, potassium, glucose or SpO2 predicate. PR #419 unlisted
+    49 pairs. The pin (1.2.0) differs from the latest ETL (1.3.0) in birth and death timing only.
+citations:
+- key: lim2026inspire_physionet
+  role: dataset
+  required: true
+  text: >-
+    Lim, L., & Lee, H. (2026). INSPIRE, a publicly available research dataset for perioperative medicine (version
+    1.4.2). PhysioNet. RRID:SCR_007345. https://doi.org/10.13026/1eay-yc85
+  source: https://physionet.org/content/inspire/1.4.2/
+  bibtex: |
+    @article{lim2026inspire_physionet,
+      author = {Lim, Leerang and Lee, Hyung-Chul},
+      title = {{INSPIRE, a publicly available research dataset for perioperative medicine}},
+      journal = {{PhysioNet}},
+      year = {2026},
+      month = jun,
+      note = {Version 1.4.2},
+      doi = {10.13026/1eay-yc85},
+      url = {https://doi.org/10.13026/1eay-yc85}
+    }
+- key: lim2024inspire
+  role: paper
+  required: true
+  text: >-
+    Leerang Lim et al. INSPIRE, a publicly available research dataset for perioperative medicine. Sci Data. 2024
+    Jun 21;11(1):655. https://doi.org/10.1038/s41597-024-03517-4
+  source: https://physionet.org/content/inspire/1.4.2/
+  bibtex: |
+    @article{lim2024inspire,
+      author = {Lim, Leerang and Lee, Hyeonhoon and Jung, Chul-Woo and Sim, Dayeon and Borrat, Xavier and Pollard, Tom J. and Celi, Leo A. and Mark, Roger G. and Vistisen, Simon T. and Lee, Hyung-Chul},
+      title = {{INSPIRE}, a publicly available research dataset for perioperative medicine},
+      journal = {Scientific Data},
+      volume = {11},
+      number = {1},
+      pages = {655},
+      year = {2024},
+      doi = {10.1038/s41597-024-03517-4}
+    }
+- key: pollard2026physionet
+  role: platform
+  required: true
+  text: >-
+    Pollard, T., Moody, B. E., Lehman, L., Gow, B., Fernandes, C., Xie, C., Johnson, A., Mark, R. G., & Heldt, T.
+    (2026). PhysioNet as a global platform for biomedical research. Nature Health. https://doi.org/10.1038/s44360-026-00096-z
+  source: https://physionet.org/content/inspire/1.4.2/
+  bibtex: |
+    @article{pollard2026physionet,
+      title = {{PhysioNet} as a global platform for biomedical research},
+      author = {Pollard, Tom and Moody, Benjamin E. and Lehman, Li-wei H. and Gow, Brian J. and Fernandes, Chrystinne and Xie, Chen and Johnson, Alistair and Mark, Roger G. and Heldt, Thomas},
+      journal = {Nature Health},
+      volume = {1},
+      number = {8},
+      pages = {792--795},
+      year = {2026},
+      month = aug,
+      doi = {10.1038/s44360-026-00096-z}
+    }
+issue_log:
+- date: '2026-12-08'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 484
+  kind: pr
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/484
+  title: Fail when a dataset was built by another ETL version than the pinned one
+  takeaway: INSPIRE pin 1.2.0 vs audit build 1.3.0.
+  findings: [INSPIRE-E001]
+- date: '2026-12-08'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 477
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/477
+  title: 'Remove the phenotyping tasks: their inputs contain the label (#449)'
+  takeaway: INSPIRE heart failure 0.975 without vs 1.000 with stay diagnoses.
+  findings: [INSPIRE-L004]
+- date: '2026-12-05'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 419
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419
+  title: Unlist datasets from tasks with fewer than 10 positives or negatives in a split
+  takeaway: 49 INSPIRE pairs unlisted.
+  findings: [INSPIRE-S002]
+- date: '2026-12-03'
+  repo: rvandewater/INSPIRE_MEDS
+  number: 37
+  kind: pr
+  state: open
+  url: https://github.com/rvandewater/INSPIRE_MEDS/pull/37
+  title: Place an operation's codes at its OR entry, not at 00:00 of its date
+  takeaway: >-
+    Operation attributes are visible a median 11.4 h before OR entry in 1.3.0; pending re-timing of attributes and
+    diagnoses.
+  findings: [INSPIRE-T004, INSPIRE-E003, INSPIRE-Q003]
+- date: '2026-12-03'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 406
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/406
+  title: Add seven FoMoH phenotype tasks
+  takeaway: INSPIRE FoMoH cohorts are small (<20 held-out positives).
+  findings: [INSPIRE-S002]
+- date: '2026-11-22'
+  repo: rvandewater/INSPIRE_MEDS
+  number: 35
+  kind: pr
+  state: open
+  url: https://github.com/rvandewater/INSPIRE_MEDS/pull/35
+  title: 'BREAKING (draft): code diagnoses as KCD, DIAGNOSIS//KCD//UNK//<code>'
+  takeaway: Diagnoses are KCD; edition unrecoverable.
+  findings: [INSPIRE-C001]
+- date: '2026-11-22'
+  repo: rvandewater/INSPIRE_MEDS
+  number: 32
+  kind: issue
+  state: open
+  url: https://github.com/rvandewater/INSPIRE_MEDS/issues/32
+  title: >-
+    ICU stays linked to the wrong operation in 1.4.2 (16.7% of stays): flag them, or wait for v1.5
+  takeaway: Counts of mislinked ICU stays; downstream SHAP symptom.
+  findings: [INSPIRE-Q001, INSPIRE-L003]
+- date: '2026-11-21'
+  repo: rvandewater/INSPIRE_MEDS
+  number: 31
+  kind: issue
+  state: open
+  url: https://github.com/rvandewater/INSPIRE_MEDS/issues/31
+  title: >-
+    unit holds scale descriptions (0/1, 1/2/3/4, ...) for 7 ward-vital codes; 2 codes have no unit and no public
+    source
+  takeaway: Scale strings as units; quantile rounding visible.
+  findings: [INSPIRE-C005, INSPIRE-M004]
+- date: '2026-11-21'
+  repo: rvandewater/INSPIRE_MEDS
+  number: 30
+  kind: issue
+  state: open
+  url: https://github.com/rvandewater/INSPIRE_MEDS/issues/30
+  title: >-
+    71 diagnosis codes without a description: WHO ICD-10/KCD categories that ICD-10-CM does not have
+  takeaway: Confirmation that diagnoses are KCD and date-only.
+  findings: [INSPIRE-C001, INSPIRE-T003]
+- date: '2026-08-08'
+  repo: rvandewater/INSPIRE_MEDS
+  number: 6
+  kind: issue
+  state: open
+  url: https://github.com/rvandewater/INSPIRE_MEDS/issues/6
+  title: 20 subjects get two MEDS_BIRTH events, exactly 5 years apart (age-band boundary)
+  takeaway: Age bands differ across a patient's operations; 14 subjects without birth.
+  findings: [INSPIRE-M012, INSPIRE-T006]
+- date: '2026-07-20'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 320
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/320
+  title: Add INSPIRE dataset - task-contract predicates + INSPIRE-MEDS 0.1.0
+  takeaway: Original predicates matched zero events; no ED.
+  findings: [INSPIRE-S004]
+- date: '2025-10-21'
+  repo: rvandewater/INSPIRE_MEDS
+  number: 1
+  kind: issue
+  state: closed
+  url: https://github.com/rvandewater/INSPIRE_MEDS/issues/1
+  title: Case IDs are being tracked as codes
+  takeaway: Identifier rows exist as codes.
+  findings: [INSPIRE-L002]
+not_affected:
+- tag: leakage:outcome-in-static
+  statement: >-
+    Static rows are SEX, RACE and VITALDB_CASE_ID only; no death flag, length of stay or disposition is placed at
+    admission or as static data (but see the static-row count finding).
+  supported_by: [EV-0991]
+- tag: leakage:split
+  statement: >-
+    subject_id is a person (replaced medical record number) across admissions and operations, so subject-level splits
+    do not separate one person's stays.
+  supported_by: [EV-0980]
+- tag: missing:mixed-units
+  statement: parameters.csv has one unit per item, so no item has several unit codes in 1.4.2.
+  supported_by: [EV-1005]
+- tag: missing:death-followup
+  statement: >-
+    Out-of-hospital death follow-up exists (national registry linkage to 2023-06-15), unlike most ICU datasets;
+    caveats are the registration delay and 2% unlinked.
+  supported_by: [EV-0982]
+gaps:
+- what: >-
+    Statements attributed to the INSPIRE team (KCD coding, registration-date deaths, 2.1% unlinked, model-predicted
+    ICD-10-PCS, v1.5 plans) are personal communications relayed in the ETL README and issues, not in official INSPIRE
+    documentation; marked unverified where they are the only source.
+  tried: [PhysioNet page, paper, ETL README and issues]
+- what: >-
+    parameters.csv (item names and units) and schema.csv are part of the credentialed download and were not read;
+    potassium, glucose and SpO2 item codes are therefore unknown.
+  tried: [PhysioNet page, paper, MEDS-DEV predicates.yaml]
+- what: >-
+    The nature.com article page redirected to an authentication URL; the paper was read through the Europe PMC full-text
+    XML instead (figures and supplementary tables not read).
+  tried: [WebFetch nature.com, Europe PMC REST]
+- what: >-
+    https://inspire.or.kr (project website named on PhysioNet) and the vitaldb/inspire GitHub repository were not
+    read.
+  tried: []
+- what: >-
+    Whether admission_time/discharge_time carry a time of day, and the ordering of death and discharge times, are
+    not publicly documented.
+  tried: [ETL README, 'PR #37']
+- what: ricu, YAIB-cohorts and BlendedICU contain no INSPIRE configuration.
+  tried: [grep of local clones]
+sources_read:
+- url: https://physionet.org/content/inspire/1.4.2/
+  type: landing-page
+  note: >-
+    INSPIRE, a publicly available research dataset for perioperative medicine v1.4.2, PhysioNet project page
+- url: https://europepmc.org/article/PMC/PMC11192876
+  type: paper
+  note: >-
+    Lim et al. INSPIRE, a publicly available research dataset for perioperative medicine. Sci Data 2024;11:655 (full
+    text via Europe PMC, doi:10.1038/s41597-024-03517-4)
+- url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L73-L100
+  type: code
+  note: src/INSPIRE_MEDS/messy.yaml, operations table columns (pseudo-time construction)
+- url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L101-L258
+  type: code
+  note: src/INSPIRE_MEDS/messy.yaml, operations events placed at the operation date
+- url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L259-L349
+  type: code
+  note: src/INSPIRE_MEDS/messy.yaml, operations time events
+- url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L350-L376
+  type: code
+  note: src/INSPIRE_MEDS/messy.yaml, ICU_ADMISSION / ICU_DISCHARGE events
+- url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L377-L391
+  type: code
+  note: src/INSPIRE_MEDS/messy.yaml, MEDS_DEATH event
+- url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L393-L420
+  type: code
+  note: src/INSPIRE_MEDS/messy.yaml, labs block
+- url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L422-L440
+  type: code
+  note: src/INSPIRE_MEDS/messy.yaml, medications block
+- url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L442-L459
+  type: code
+  note: src/INSPIRE_MEDS/messy.yaml, diagnosis block
+- url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L461-L507
+  type: code
+  note: src/INSPIRE_MEDS/messy.yaml, vitals and ward_vitals blocks
+- url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L68-L76
+  type: docs
+  note: INSPIRE_MEDS README, section Pseudo-timestamps
+- url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L90-L129
+  type: docs
+  note: INSPIRE_MEDS README, section Birth and death
+- url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L131-L163
+  type: docs
+  note: INSPIRE_MEDS README, section Stay and operation ids
+- url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229
+  type: docs
+  note: INSPIRE_MEDS README, section Source caveats (INSPIRE 1.4.2)
+- url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L250-L270
+  type: docs
+  note: INSPIRE_MEDS README, section Code metadata, Units
+- url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L418-L438
+  type: docs
+  note: INSPIRE_MEDS README, Breaking changes 1.3.0
+- url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L440-L504
+  type: docs
+  note: INSPIRE_MEDS README, Breaking changes 1.2.0
+- url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/pre_MEDS.py
+  type: code
+  note: src/INSPIRE_MEDS/pre_MEDS.py (inspire_subject_table pre-stage)
+- url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/tests/regression/full_summary_stats.json
+  type: code
+  note: >-
+    tests/regression/full_summary_stats.json, committed aggregate statistics of the full INSPIRE 1.4.2 build with
+    ETL 1.3.0
+- {url: 'https://github.com/rvandewater/INSPIRE_MEDS/releases', type: release-notes, note: INSPIRE_MEDS releases
+    (0.0.1 ... 1.3.0)}
+- url: https://github.com/rvandewater/INSPIRE_MEDS/pull/37
+  type: pr
+  note: >-
+    INSPIRE_MEDS PR #37 (open): Place an operation's codes at its OR entry, not at 00:00 of its date
+- {url: 'https://github.com/rvandewater/INSPIRE_MEDS/pull/35', type: pr, note: 'INSPIRE_MEDS PR #35 (open draft):
+    code diagnoses as KCD, DIAGNOSIS//KCD//UNK//<code>'}
+- url: https://github.com/rvandewater/INSPIRE_MEDS/issues/32
+  type: issue
+  note: >-
+    INSPIRE_MEDS issue #32 (open): ICU stays linked to the wrong operation in 1.4.2 (16.7% of stays)
+- url: https://github.com/rvandewater/INSPIRE_MEDS/issues/31
+  type: issue
+  note: >-
+    INSPIRE_MEDS issue #31 (open): unit holds scale descriptions (0/1, 1/2/3/4, ...) for 7 ward-vital codes; 2 codes
+    have no unit
+- url: https://github.com/rvandewater/INSPIRE_MEDS/issues/30
+  type: issue
+  note: >-
+    INSPIRE_MEDS issue #30 (open): 71 diagnosis codes without a description: WHO ICD-10/KCD categories that ICD-10-CM
+    does not have
+- url: https://github.com/rvandewater/INSPIRE_MEDS/issues/6
+  type: issue
+  note: >-
+    INSPIRE_MEDS issue #6 (open): 20 subjects get two MEDS_BIRTH events, exactly 5 years apart (age-band boundary)
+- {url: 'https://github.com/rvandewater/INSPIRE_MEDS/issues/1', type: issue, note: 'INSPIRE_MEDS issue #1 (closed):
+    Case IDs are being tracked as codes'}
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPIRE/predicates.yaml
+  type: code
+  note: MEDS-DEV datasets/INSPIRE/predicates.yaml
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPIRE/README.md
+  type: docs
+  note: MEDS-DEV datasets/INSPIRE/README.md
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPIRE/requirements.txt
+  type: code
+  note: MEDS-DEV datasets/INSPIRE/requirements.txt
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks
+  type: code
+  note: MEDS-DEV src/MEDS_DEV/tasks (metadata.supported_datasets of 252 task files)
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419
+  type: pr
+  note: >-
+    MEDS-DEV PR #419 (merged): Unlist datasets from tasks with fewer than 10 positives or negatives in a split
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/484
+  type: pr
+  note: >-
+    MEDS-DEV PR #484 (open): Fail when a dataset was built by another ETL version than the pinned one
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/477
+  type: pr
+  note: >-
+    MEDS-DEV PR #477 (merged): Remove the phenotyping tasks: their inputs contain the label (#449)
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/449', type: issue, note: 'MEDS-DEV issue
+    #449 (open): Label leakage: 17 near-perfect AUROC results'}
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/406', type: pr, note: 'MEDS-DEV PR #406 (merged):
+    Add seven FoMoH phenotype tasks'}
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/387
+  type: pr
+  note: >-
+    MEDS-DEV PR #387 (merged): Datasets: predicates, pins and build commands for the 2026-11 ETL releases
+- url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/320
+  type: pr
+  note: >-
+    MEDS-DEV PR #320 (merged): Add INSPIRE dataset - task-contract predicates + INSPIRE-MEDS 0.1.0
+- url: https://github.com/mmcdermott/MEDS_extract/issues/312
+  type: issue
+  note: >-
+    MEDS_extract issue #312 (open): Literal codes need per-event metadata: MEDS_DEATH has a different definition
+    in each ETL
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/in_hospital/after_first_surgery.yaml
+  type: code
+  note: MEDS-DEV task mortality/in_hospital/after_first_surgery
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/readmission/hospital/30d.yaml
+  type: code
+  note: MEDS-DEV task readmission/hospital/30d

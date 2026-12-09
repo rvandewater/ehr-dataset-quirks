@@ -1,0 +1,27 @@
+# Site-wide gaps and limits (docs/sources/coverage.md). Per-dataset gaps are in data/datasets/<id>.yaml under `gaps`.
+sections:
+  - title: What the method cannot show
+    items:
+      - "No data was opened. Every statement about what data contain comes from documentation, code, papers or issues. Statements marked `inferred` are conclusions from code or configuration and were not confirmed on data."
+      - "Counts and percentages are quoted from public sources (ETL summary statistics, issue texts, papers) and were not recomputed."
+      - "Code patterns in the task-support records come from ETL configuration and MEDS-DEV `predicates.yaml`. Whether a pattern matches events in a given build was not tested."
+      - "Task requirements marked `rule` are derived mechanically from a task's windows and label (see `Model.task_requirements` in `scripts/model.py`). They can over- or under-state what a task needs."
+      - "Depth differs between datasets. MIMIC-IV, MIMIC-III, eICU, AUMCdb, HiRID and SICdb were each researched in a dedicated pass; the other datasets were researched in groups of three or four with a smaller budget per dataset."
+  - title: Not covered
+    items:
+      - "MIMIC-IV-ED and MIMIC-IV-Note are mentioned only where the MIMIC-IV ETL or documentation touches them; they have no entry of their own."
+      - "All of Us has no entry; notes on it are under the generic OMOP route."
+      - "Private or unreleased ETL repositories, forks, and generic tooling are listed with reasons in `data/datasets.yaml` under `excluded`."
+      - "Harmonisation projects (ricu, YAIB, BlendedICU) were read as evidence only for the datasets they cover; several datasets have no configuration in any of them."
+      - "Waveform, imaging and free-text modalities are covered only as far as their presence or absence matters for MEDS builds."
+  - title: Sources that could not be opened
+    items:
+      - "OpenReview pages and API (bot challenge), including the MEDS-DEV paper page; see the MEDS-DEV entry for what citation information was obtained elsewhere."
+      - "Credentialed files inside dataset releases (data dictionaries, schema PDFs, reference tables shipped with the data) were not opened for any dataset."
+      - "Publisher pages behind logins or bot checks; where a paper was read as a preprint or through Europe PMC, the dataset's gap list says so."
+      - "mover.ics.uci.edu was read through Internet Archive captures because its certificate was rejected."
+  - title: Deviations from the plan
+    items:
+      - "A pseudo-dataset `MEDS-DEV` holds findings about MEDS-DEV, ACES and the MEDS tooling that apply to every dataset."
+      - "`site_url` in `zensical.toml` is a placeholder. Graph IRIs and `llms.txt` links use it and must be regenerated after it is set."
+      - "Evidence URLs were opened during research but were not re-requested in bulk afterwards (`scripts/validate.py --check-links` does that)."

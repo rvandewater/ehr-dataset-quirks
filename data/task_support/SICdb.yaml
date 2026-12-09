@@ -1,0 +1,402 @@
+# Task support: status of each capability an ACES task may need. Schema: schema/task_support.schema.json.
+dataset: SICdb
+etl_release: 0.4.0
+capabilities:
+- capability: hospital_admission
+  status: supported-with-caveat
+  code_pattern: ^ADMISSION//.*
+  caveats: >-
+    SICdb has no hospital admission time. ADMISSION//<AdmissionUrgency id> is the start of the PDMS case (offset
+    0), which can be a preceding surgery or pre-surgical optimisation, and MEDS-DEV uses it as hospital_admission.
+    One event per ICU case, so two ICU cases in one hospital stay give two 'hospital admissions'. Shares its timestamp
+    with ADMISSION_YEAR, REFERRING_UNIT, SURGICAL_ADMISSION_TYPE, SURGICAL_SITE, SEPSIS_ON_ADMISSION, WEIGHT, HEIGHT
+    and baseline CASE_ATTR codes; a patient's first admission is always at 2017-07-02 00:00:00. The regex ^ADMISSION//.*
+    does not match ADMISSION_YEAR//. Same code in 0.1.0-0.4.0.
+  findings: [SICdb-S002, SICdb-T004, SICdb-T002, SICdb-T013, SICdb-S007]
+  verification: verified
+  supported_by: [EV-0790, EV-0781]
+- capability: hospital_discharge
+  status: supported-with-caveat
+  code_pattern: ^HOSPITAL_DISCHARGE//.*
+  caveats: >-
+    HOSPITAL_DISCHARGE//<HospitalDischargeType id> is day-resolution: placed at case admission + HospitalDischargeDay
+    days + 12 h (described as 'noon' in MEDS-DEV), so accurate to about +-12 h. One event per case; 109 cases without
+    a discharge day have none. The type id encodes survival ('This field indicates survival'). HOSPITAL_STAY_DAYS
+    shares the timestamp. A death later on the discharge day can fall after this event. Same code in 0.1.0-0.4.0.
+  findings: [SICdb-T007, SICdb-L006, SICdb-S002, SICdb-S007]
+  verification: verified
+  supported_by: [EV-0791, EV-0779, EV-0781]
+- capability: icu_admission
+  status: supported-with-caveat
+  code_pattern: ICU_ADMISSION
+  caveats: >-
+    ICU_ADMISSION is at case admission + cases.ICUOffset, 'the first transfer to an intensive or intermediate care
+    ward': intensive and intermediate care are not distinguished. Intra-operative data of the same case precede
+    it. ICUOffset equals TimeOfStay in a few dozen cases and exceeds it in 0.2%, so require a minimum ICU duration.
+    Ties with ADMISSION when ICUOffset is 0; SAPS3 shares its timestamp.
+  findings: [SICdb-T004, SICdb-T005, SICdb-T010, SICdb-L011]
+  verification: verified
+  supported_by: [EV-0775, EV-0781]
+- capability: icu_discharge
+  status: supported-with-caveat
+  code_pattern: ^DISCHARGE//.*
+  caveats: >-
+    DISCHARGE//<DischargeState id> at case admission + TimeOfStay, the PDMS case close. The state id 'indicates
+    survival on icu', so the code reveals ICU death. Case close can include ward time when a case was reopened and
+    is capped at the last vital signal since 1.0.7. DISCHARGE_UNIT, HOSPITAL_UNIT, DIAGNOSIS, CRRT_HOURS and derived
+    CASE_ATTR codes share the timestamp. The regex ^DISCHARGE//.* does not match DISCHARGE_UNIT//. Deaths are sometimes
+    timed after the case close.
+  findings: [SICdb-L006, SICdb-T010, SICdb-T013, SICdb-L005, SICdb-L007]
+  verification: verified
+  supported_by: [EV-0791, EV-0781]
+- capability: ed_visit
+  status: not-possible
+  caveats: >-
+    SICdb has no emergency-department table or timestamps. The only trace is the referring unit of the admission
+    form (REFERRING_UNIT//<id> at case admission), where 'Notaufnahme' (emergency department) is one value.
+  findings: [SICdb-M003, SICdb-M009]
+  verification: verified
+  supported_by: [EV-0774, EV-0812]
+- capability: death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH
+  caveats: >-
+    MEDS_DEATH, one per subject, at case admission + cases.OffsetOfDeath. Recorded only when death occurs within
+    one year of an admission (six months for some patients, mainly 2021 admissions); otherwise absent with no censoring
+    marker. In-hospital death times can be documented up to 4 h late and out-of-hospital deaths have day resolution.
+    From 0.4.0, SURVIVAL_OBSERVATION_WINDOW//<id> shares the death timestamp; in 0.1.0-0.3.0 (the MEDS-DEV pin)
+    that code is at the case admission and reveals the death.
+  findings: [SICdb-L002, SICdb-L001, SICdb-L005, SICdb-L004, SICdb-E005, SICdb-Q001]
+  verification: verified
+  supported_by: [EV-0799, EV-0798, EV-0794]
+- capability: birth
+  status: supported-with-caveat
+  code_pattern: MEDS_BIRTH
+  caveats: >-
+    MEDS_BIRTH is synthetic: first admission (2017-07-02) minus (AgeOnAdmission + 0.5) years, where age is binned
+    to 5 years and capped at 90, and patients are adults only. Derived age is accurate to a 5-year bin; birth years
+    are artefacts of the shared origin. Three subjects have no MEDS_BIRTH.
+  findings: [SICdb-T008, SICdb-T002]
+  verification: verified
+  supported_by: [EV-0782, EV-0779]
+- capability: surgery
+  status: supported-with-caveat
+  code_pattern: HEART_SURGERY//START, HEART_SURGERY//END
+  caveats: >-
+    Only cardiac surgery has start and end events: HEART_SURGERY//START and HEART_SURGERY//END (8.6% of cases; HEART_SURGERY_BEGIN
+    / HEART_SURGERY_END before 0.3.0), with HEART_SURGERY_CPB_MINUTES and HEART_SURGERY_CROSSCLAMP_MINUTES at the
+    end. Offsets are relative to the case admission (the documentation wrongly says ICU admission). Other surgery
+    is visible only as SURGICAL_ADMISSION_TYPE//<id> and SURGICAL_SITE//<id> at case admission, without times; there
+    is no anaesthesia start/end.
+  findings: [SICdb-M003, SICdb-Q002, SICdb-E004]
+  verification: verified
+  supported_by: [EV-0813, EV-0765]
+- capability: in_hospital_death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH; ^DISCHARGE//.*; ^HOSPITAL_DISCHARGE//.*
+  caveats: >-
+    Two sources: MEDS_DEATH before the HOSPITAL_DISCHARGE event (or before DISCHARGE for in-ICU death), and the
+    state ids inside DISCHARGE//<DischargeState> ('survival on icu') and HOSPITAL_DISCHARGE//<HospitalDischargeType>
+    ('indicates survival'); the ids must be looked up in metadata/codes.parquet. They disagree in a few dozen cases
+    (reported on 1.0.6). Hospital discharge is day-resolution, and some ICU deaths are timed after the case close
+    (997 of 1,246 deaths within +-24 h of ICU discharge were before it), so MEDS_DEATH-before-discharge logic misses
+    some in-stay deaths.
+  findings: [SICdb-L005, SICdb-L006, SICdb-Q001, SICdb-T007]
+  verification: verified
+  supported_by: [EV-0774, EV-0802, EV-0785]
+- capability: post_discharge_death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH
+  caveats: >-
+    Out-of-hospital deaths are included (Statistics Austria, matched by name and birth date, status 2022-01-01)
+    but only up to one year after an admission; the maintainer states at least 180 days of follow-up for everyone
+    and one year for admissions before 2021. Later deaths are absent and survivors carry no end-of-follow-up marker.
+    Non-Austrian residents are under-ascertained (8.0% vs 19.4% one-year mortality in 1.0.6). Time of out-of-hospital
+    death is day-resolution. Horizons must be measured from the admission: 365 days after discharge or after ICU
+    day 1 exceeds the follow-up.
+  findings: [SICdb-L002, SICdb-L003, SICdb-L004, SICdb-L005]
+  verification: verified
+  supported_by: [EV-0764, EV-0785, EV-0037]
+- capability: readmission_linkage
+  status: supported-with-caveat
+  code_pattern: ^ADMISSION//.* / ICU_ADMISSION after ^DISCHARGE//.* / ^HOSPITAL_DISCHARGE//.*
+  caveats: >-
+    Several cases per subject (up to 12) are linked by PatientID with true between-case intervals from OffsetAfterFirstAdmission
+    (recalculated in 1.0.7). Only re-admissions to the participating ICU/IMC units exist; hospital readmissions
+    without ICU care are invisible. A re-admission within the same hospital stay is usually a new case but occasionally
+    reopens the old one. Each case has its own HOSPITAL_DISCHARGE event.
+  findings: [SICdb-T006, SICdb-T009, SICdb-M009, SICdb-S007, SICdb-T010]
+  verification: verified
+  supported_by: [EV-0765, EV-0783, EV-0520]
+- capability: longitudinal_history
+  status: supported-with-caveat
+  code_pattern: ^CASE_ATTR//(3097|3098|3103|3104|3105|3106|3107|3108|3111)//.*
+  caveats: >-
+    History before the index stay is limited to earlier ICU cases of the same patient, pre-admission laboratory
+    results returned with a case (2.3% of lab offsets are negative), and admission-form flags emitted as CASE_ATTR//<FieldID>//<value>
+    at case admission (diabetes, lung disease, arterial hypertension, renal dysfunction, four premedication classes,
+    NYHA). No outpatient, ward or prior-hospitalisation records.
+  findings: [SICdb-M009, SICdb-T011, SICdb-M002]
+  verification: verified
+  supported_by: [EV-0793, EV-0838, EV-0787]
+- capability: diagnosis_codes
+  status: supported-with-caveat
+  code_pattern: ^DIAGNOSIS//ICD//10GM//.*
+  caveats: >-
+    One code per case: DIAGNOSIS//ICD//10GM//<dotted code> from cases.ICD10Main (DIAGNOSIS//ICD10GM//<code> in 0.1.0-0.2.0;
+    untimed DIAGNOSIS//ICD10//<code> up to 0.0.8). Only the primary diagnosis exists; secondary diagnoses are not
+    released (a free-text secondary diagnosis is in text_value of DIAGNOSIS_SECONDARY_TEXT). The ETL labels the
+    codes ICD-10-GM; 15 distinct values are non-canonical. No Z85 history codes. Descriptions are German.
+  findings: [SICdb-M002, SICdb-C004, SICdb-S006, SICdb-E004]
+  verification: verified
+  supported_by: [EV-0792, EV-0836, EV-0771]
+- capability: diagnosis_codes_timestamped
+  status: not-possible
+  caveats: >-
+    ICD10Main has no time of its own. The ETL stamps it at the case close (same instant as DISCHARGE//<state>);
+    the data descriptor says codes were assigned within two days of admission. The timestamp therefore says only
+    'known by the end of the ICU case', and a diagnosis first appears on the timeline at the close of the first
+    ICU case that has it as primary diagnosis.
+  findings: [SICdb-L008, SICdb-T013]
+  verification: verified
+  supported_by: [EV-0792, EV-0764]
+- capability: procedure_codes
+  status: not-possible
+  code_pattern: ^DEVICE//(START|END)//.*
+  caveats: >-
+    No coded procedures. Substitutes: DEVICE//START//<DataID> and DEVICE//END//<DataID> for 15 kinds of invasive
+    devices (lines, drains, catheters, airways, feeding tubes; DEVICE//<DataID>//START|END before 0.3.0), heart
+    surgery events, CRRT_HOURS at case close, and intervention flags among the derived CASE_ATTR codes (stamped
+    at case close).
+  findings: [SICdb-M003, SICdb-L007]
+  verification: verified
+  supported_by: [EV-0814, EV-0774]
+- capability: discharge_disposition
+  status: supported-with-caveat
+  code_pattern: ^DISCHARGE//.*; ^HOSPITAL_DISCHARGE//.*; ^DISCHARGE_UNIT//.*; ^HOSPITAL_UNIT//.*
+  caveats: >-
+    Encoded in the codes themselves: DISCHARGE//<DischargeState id> (ICU discharge state), HOSPITAL_DISCHARGE//<HospitalDischargeType
+    id> (how the hospital case was closed), plus DISCHARGE_UNIT//<id> and HOSPITAL_UNIT//<id> at case close. Both
+    state codes reveal death. Ids are local d_references keys; labels are in metadata/codes.parquet.
+  findings: [SICdb-L006, SICdb-C001]
+  verification: verified
+  supported_by: [EV-0791]
+- capability: drg
+  status: not-possible
+  caveats: SICdb contains no DRG or billing data.
+  findings: [SICdb-M003]
+  verification: verified
+  supported_by: [EV-0774, EV-0812]
+- capability: subject_is_person
+  status: supported
+  caveats: >-
+    subject_id is cases.PatientID, a person across ICU admissions; the stay id is the extension column icustay_id
+    (= CaseID; the column was named CaseID before 0.3.0). LAB events and MEDS_DEATH/MEDS_BIRTH/SEX carry no icustay_id.
+  findings: [SICdb-T006, SICdb-T011]
+  verification: verified
+  supported_by: [EV-0765]
+- capability: absolute_time
+  status: not-possible
+  code_pattern: ^ADMISSION_YEAR//.*
+  caveats: >-
+    All timestamps are constructed: every subject's first admission is 2017-07-02 00:00:00 and events are offset
+    from it in seconds. Calendar date, weekday and season are meaningless, and different subjects cannot be ordered
+    in real time. The real admission year is only in the code ADMISSION_YEAR//<yyyy>. Within-subject intervals,
+    including between cases, are real.
+  findings: [SICdb-T001, SICdb-T002, SICdb-T003]
+  verification: verified
+  supported_by: [EV-0765, EV-0764]
+- capability: time_of_day_resolution
+  status: not-possible
+  caveats: >-
+    No real clock times exist. Offsets have second resolution relative to the case admission, but the admission's
+    time of day is unknown (the first one is placed at 00:00:00). Coarser events: HOSPITAL_DISCHARGE and HOSPITAL_STAY_DAYS
+    (day resolution, placed at +12 h); VITAL//<DataID> (hourly aggregates, stamped at the start of the hour in <=
+    0.4.0 and at the end on unreleased main); out-of-hospital deaths (day resolution); medication times (+-5 to
+    15 minutes, boluses lasting a nominal 60 s); MEDS_BIRTH (5-year bins).
+  findings: [SICdb-T001, SICdb-T002, SICdb-T007, SICdb-L009, SICdb-T012, SICdb-L005, SICdb-T008]
+  verification: verified
+  supported_by: [EV-0771, EV-0779, EV-0805]
+- capability: end_of_record
+  status: supported-with-caveat
+  caveats: >-
+    Nothing marks the end of observation. A subject's last events are typically HOSPITAL_DISCHARGE (about 6.5 days
+    after case close at the median), late lab results, or MEDS_DEATH with SURVIVAL_OBSERVATION_WINDOW (only for
+    decedents, 0.4.0). Death follow-up ends 180 to 365 days after an admission without a marker, and re-admission
+    follow-up ends with the data collection in 2021, which cannot be located on the constructed timeline except
+    via ADMISSION_YEAR. ACES windows that run past the last event label 'no event' as negative.
+  findings: [SICdb-L002, SICdb-L003, SICdb-T002, SICdb-M009]
+  verification: inferred
+  supported_by: [EV-0796, EV-0785, EV-0772]
+- capability: creatinine
+  status: supported
+  code_pattern: LAB//367//UNSPEC, LAB//368//UNSPEC
+  caveats: >-
+    MEDS-DEV: creatinine = LAB//367//UNSPEC or LAB//368//UNSPEC (LOINC 2160-0, serum/plasma, mg/dL); abnormally_high_creatinine
+    = value > 1.3 on either code. ricu uses LaboratoryID 367 only. Codes are LAB//<LaboratoryID>//<specimen> with
+    specimen ARTERIAL (LaboratoryType 2296, blood-gas runs flagged arterial) or UNSPEC (everything else, not necessarily
+    venous); the unit is not in the code but in metadata/codes.parquet (one unit per code, from d_references.ReferenceUnit).
+    LAB events carry no icustay_id, include pre-admission results (negative offsets) and results after the case
+    close, and are identical in ETL 0.3.0 (MEDS-DEV pin) and 0.4.0.
+  findings: [SICdb-S005, SICdb-T011, SICdb-C006]
+  verification: verified
+  supported_by: [EV-0822, EV-0161, EV-0787]
+- capability: potassium
+  status: supported-with-caveat
+  code_pattern: ^LAB//(463|685)//.*
+  caveats: >-
+    No MEDS-DEV predicate. ricu maps potassium to LaboratoryIDs 463 and 685, which in the MEDS build correspond
+    to LAB//463//<specimen> and LAB//685//<specimen>; which specimen variants exist and their units must be checked
+    in metadata/codes.parquet (an earlier 0.0.8-era predicate used LOINC 2823-3 in mmol/L). One id is presumably
+    the central-lab and the other the blood-gas analyte, as for sodium. Codes are LAB//<LaboratoryID>//<specimen>
+    with specimen ARTERIAL (LaboratoryType 2296, blood-gas runs flagged arterial) or UNSPEC (everything else, not
+    necessarily venous); the unit is not in the code but in metadata/codes.parquet (one unit per code, from d_references.ReferenceUnit).
+    LAB events carry no icustay_id, include pre-admission results (negative offsets) and results after the case
+    close, and are identical in ETL 0.3.0 (MEDS-DEV pin) and 0.4.0.
+  findings: [SICdb-S005, SICdb-C006, SICdb-T011]
+  verification: inferred
+  supported_by: [EV-0161, EV-0804, EV-0822]
+- capability: sodium
+  status: supported
+  code_pattern: LAB//469//UNSPEC, LAB//686//ARTERIAL, LAB//686//UNSPEC
+  caveats: >-
+    MEDS-DEV: sodium = LAB//469//UNSPEC (LOINC 2951-2, serum/plasma) or LAB//686//ARTERIAL or LAB//686//UNSPEC (LOINC
+    32717-1, arterial blood), mmol/L; abnormally_low_sodium = value < 135. Urine sodium LAB//470//UNSPEC (LOINC
+    2955-3) is deliberately excluded; a regex on 'sodium' LOINCs would pick it up. Blood-gas sodium dominates by
+    count and differs slightly from central-lab sodium. Codes are LAB//<LaboratoryID>//<specimen> with specimen
+    ARTERIAL (LaboratoryType 2296, blood-gas runs flagged arterial) or UNSPEC (everything else, not necessarily
+    venous); the unit is not in the code but in metadata/codes.parquet (one unit per code, from d_references.ReferenceUnit).
+    LAB events carry no icustay_id, include pre-admission results (negative offsets) and results after the case
+    close, and are identical in ETL 0.3.0 (MEDS-DEV pin) and 0.4.0.
+  findings: [SICdb-S005, SICdb-C006, SICdb-T011]
+  verification: verified
+  supported_by: [EV-0822, EV-0161]
+- capability: glucose
+  status: supported-with-caveat
+  code_pattern: ^LAB//(348|656)//.*
+  caveats: >-
+    No MEDS-DEV predicate. ricu maps glucose to LaboratoryIDs 348 and 656 (LAB//348//<specimen>, LAB//656//<specimen>
+    in the MEDS build); specimen variants and units must be checked in metadata/codes.parquet (an earlier 0.0.8-era
+    predicate used LOINC 2345-7 in mg/dl). Point-of-care and blood-gas glucose are part of the laboratory table.
+    Codes are LAB//<LaboratoryID>//<specimen> with specimen ARTERIAL (LaboratoryType 2296, blood-gas runs flagged
+    arterial) or UNSPEC (everything else, not necessarily venous); the unit is not in the code but in metadata/codes.parquet
+    (one unit per code, from d_references.ReferenceUnit). LAB events carry no icustay_id, include pre-admission
+    results (negative offsets) and results after the case close, and are identical in ETL 0.3.0 (MEDS-DEV pin) and
+    0.4.0.
+  findings: [SICdb-S005, SICdb-C006, SICdb-T011]
+  verification: inferred
+  supported_by: [EV-0161, EV-0804, EV-0822]
+- capability: hemoglobin
+  status: supported
+  code_pattern: LAB//289//UNSPEC, LAB//658//ARTERIAL, LAB//658//UNSPEC
+  caveats: >-
+    MEDS-DEV: hemoglobin = LAB//289//UNSPEC (LOINC 718-7, blood) or LAB//658//ARTERIAL or LAB//658//UNSPEC (LOINC
+    30313-1, arterial blood), g/dL; abnormally_low_hemoglobin = value < 13. The median SICdb haemoglobin is 9.4
+    g/dL, so most stays are 'abnormal' from the start and the anemia task cohort is small (1,268 samples). Codes
+    are LAB//<LaboratoryID>//<specimen> with specimen ARTERIAL (LaboratoryType 2296, blood-gas runs flagged arterial)
+    or UNSPEC (everything else, not necessarily venous); the unit is not in the code but in metadata/codes.parquet
+    (one unit per code, from d_references.ReferenceUnit). LAB events carry no icustay_id, include pre-admission
+    results (negative offsets) and results after the case close, and are identical in ETL 0.3.0 (MEDS-DEV pin) and
+    0.4.0.
+  findings: [SICdb-S005, SICdb-S008, SICdb-C006]
+  verification: verified
+  supported_by: [EV-0822, EV-0802, EV-0161]
+- capability: platelets
+  status: supported-with-caveat
+  code_pattern: LAB//314//UNSPEC, LAB//315//UNSPEC
+  caveats: >-
+    MEDS-DEV: platelets = LAB//314//UNSPEC or LAB//315//UNSPEC (LOINC 26515-7); abnormally_low_platelets = value
+    < 150. Values are in 10^9/L (= K/uL), but the unit recorded in d_references and codes.parquet is 'g/L' (giga
+    per litre with the case lost), which unit-conversion code will misread as grams per litre. ricu uses 314 only.
+    Codes are LAB//<LaboratoryID>//<specimen> with specimen ARTERIAL (LaboratoryType 2296, blood-gas runs flagged
+    arterial) or UNSPEC (everything else, not necessarily venous); the unit is not in the code but in metadata/codes.parquet
+    (one unit per code, from d_references.ReferenceUnit). LAB events carry no icustay_id, include pre-admission
+    results (negative offsets) and results after the case close, and are identical in ETL 0.3.0 (MEDS-DEV pin) and
+    0.4.0.
+  findings: [SICdb-C005, SICdb-S005]
+  verification: verified
+  supported_by: [EV-0822, EV-0821, EV-0161]
+- capability: wbc
+  status: supported-with-caveat
+  code_pattern: LAB//301//UNSPEC
+  caveats: >-
+    MEDS-DEV: wbc = LAB//301//UNSPEC (LOINC 26464-8); abnormally_high_wbc = value > 11. Values are in 10^9/L although
+    the recorded unit is 'g/L'. The neutrophil percentage LAB//230//UNSPEC (LOINC 26511-6) must not be used as a
+    white-cell count (an earlier predicate did, giving 99.9% 'abnormal'). Codes are LAB//<LaboratoryID>//<specimen>
+    with specimen ARTERIAL (LaboratoryType 2296, blood-gas runs flagged arterial) or UNSPEC (everything else, not
+    necessarily venous); the unit is not in the code but in metadata/codes.parquet (one unit per code, from d_references.ReferenceUnit).
+    LAB events carry no icustay_id, include pre-admission results (negative offsets) and results after the case
+    close, and are identical in ETL 0.3.0 (MEDS-DEV pin) and 0.4.0.
+  findings: [SICdb-C005, SICdb-S005, SICdb-Q003]
+  verification: verified
+  supported_by: [EV-0822, EV-0821, EV-0804]
+- capability: bicarbonate
+  status: supported-with-caveat
+  code_pattern: LAB//666//ARTERIAL, LAB//666//UNSPEC, LAB//456//UNSPEC, LAB//667//UNSPEC
+  caveats: >-
+    SICdb has no serum bicarbonate; all values come from blood-gas analysis. MEDS-DEV: bicarbonate = LAB//666//ARTERIAL,
+    LAB//666//UNSPEC (LOINC 1960-4, arterial), LAB//456//UNSPEC (14627-4, venous) or LAB//667//UNSPEC (1961-2, capillary),
+    mmol/L; abnormally_low_bicarbonate = value < 22. Calculated blood-gas bicarbonate is not equivalent to the serum
+    total CO2 used on US datasets. ricu also includes LaboratoryID 451. Codes are LAB//<LaboratoryID>//<specimen>
+    with specimen ARTERIAL (LaboratoryType 2296, blood-gas runs flagged arterial) or UNSPEC (everything else, not
+    necessarily venous); the unit is not in the code but in metadata/codes.parquet (one unit per code, from d_references.ReferenceUnit).
+    LAB events carry no icustay_id, include pre-admission results (negative offsets) and results after the case
+    close, and are identical in ETL 0.3.0 (MEDS-DEV pin) and 0.4.0.
+  findings: [SICdb-S005, SICdb-C006]
+  verification: verified
+  supported_by: [EV-0822, EV-0161]
+- capability: map
+  status: supported-with-caveat
+  code_pattern: VITAL//703, VITAL//706
+  caveats: >-
+    MEDS-DEV: map = VITAL//703 (invasive arterial mean pressure) or VITAL//706 (non-invasive mean pressure), mmHg;
+    abnormally_low_map = value < 65. Values are hourly means of minute data (n_samples holds the count), so the
+    predicate flags an hour whose mean is below 65, not a reading. In 0.3.0 and 0.4.0 the value is stamped at the
+    start of its hour (it contains up to 59 minutes of future and a window ending at trigger + 24 h includes the
+    hour starting there); unreleased main stamps it at the end. Non-invasive pressure is sparse. Unit and LOINC
+    parent 8478-0 are in codes.parquet. Intra-operative hours precede ICU_ADMISSION.
+  findings: [SICdb-M004, SICdb-L009, SICdb-M008, SICdb-E002]
+  verification: verified
+  supported_by: [EV-0839, EV-0806, EV-0805, EV-0161]
+- capability: spo2
+  status: supported-with-caveat
+  code_pattern: VITAL//710
+  caveats: >-
+    No MEDS-DEV predicate. Pulse-oximetry SpO2 is VITAL//710 (hourly mean, LOINC parent 59408-5 assigned by the
+    ETL; same timing caveat as MAP). Blood-gas oxygen saturation is a set of LAB codes (ricu: LaboratoryIDs 184,
+    673, 690) whose unit is recorded as 'None' although values are percentages.
+  findings: [SICdb-M004, SICdb-L009, SICdb-C005]
+  verification: verified
+  supported_by: [EV-0806, EV-0161, EV-0821]
+- capability: label_leak_families
+  status: supported-with-caveat
+  code_pattern: >-
+    ^SURVIVAL_OBSERVATION_WINDOW//.*; ^DISCHARGE//.*; ^HOSPITAL_DISCHARGE//.*; ^DIAGNOSIS.*; CRRT_HOURS; ^CASE_ATTR//.*;
+    HOSPITAL_STAY_DAYS; ^(DISCHARGE|HOSPITAL)_UNIT//.*
+  caveats: >-
+    Exclude or handle: (1) SURVIVAL_OBSERVATION_WINDOW//* in builds of 0.1.0-0.3.0 (at admission, present only for
+    patients who die within the window); (2) DISCHARGE//<state> and HOSPITAL_DISCHARGE//<type>, whose ids encode
+    death, when the input window includes the discharge instant; (3) codes stamped at case close that summarise
+    the stay: DIAGNOSIS//ICD//10GM//*, DIAGNOSIS_SECONDARY_TEXT, CRRT_HOURS, derived CASE_ATTR//* (KDIGO AKI stage,
+    interventions, SARS-CoV-2 pneumonia), DISCHARGE_UNIT//*, HOSPITAL_UNIT//*, and HOSPITAL_STAY_DAYS at hospital
+    discharge; (4) in <= 0.4.0, VITAL//* values (hour start) and the amount on MEDICATION_ADMINISTRATION//START//*
+    carry up to an hour, or the entry duration, of future; (5) SAPS3 at ICU admission uses the first ICU hour. Place
+    prediction times strictly before the case close for in-stay tasks and use an exclusive window end at discharge
+    triggers.
+  findings: [SICdb-L001, SICdb-L006, SICdb-L007, SICdb-L008, SICdb-L009, SICdb-L010, SICdb-L011, SICdb-T013]
+  verification: verified
+  supported_by: [EV-0794, EV-0791, EV-0793, EV-0778]
+- capability: cohort_size_caveats
+  status: supported-with-caveat
+  caveats: >-
+    Publicly reported (full 1.0.8, ETL 0.1.0): in-ICU mortality 9,528 samples (6.4% positive); elevated creatinine
+    10,654 (4.4%); hyponatremia 10,284 (16.9%); metabolic acidosis 3,980 (8.9%); anemia 1,268 (33.5%); leukocytosis
+    5,560 (15.5%); thrombocytopenia 9,478 (14.8%); hypotension 3,274 (22.0%); readmission/icu/30d 2,034 samples
+    after the audit. icu_transfer/in_hospital/first_24h was unlisted (42 samples, all positive) and removal from
+    icu_transfer/next_24h/first_24h is proposed. Diagnosis-based tasks rest on one primary diagnosis per ICU case
+    (at most a few dozen subjects per code), and mortality horizons beyond the 1-year-from-admission follow-up are
+    under-labelled. MEDS-DEV lists a task only with at least 10 positives and 10 negatives per split (ACES 0.8.2);
+    no SICdb task carries an 'Unlisted' comment at commit ec07466. SICdb has no demo, so no pair is tested in CI.
+  findings: [SICdb-S008, SICdb-S004, SICdb-S006, SICdb-L003, SICdb-S003]
+  verification: verified
+  supported_by: [EV-0802, EV-0819, EV-0307, EV-0520]

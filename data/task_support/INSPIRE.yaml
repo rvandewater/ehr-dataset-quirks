@@ -1,0 +1,295 @@
+# Task support: status of each capability an ACES task may need. Schema: schema/task_support.schema.json.
+dataset: INSPIRE
+etl_release: 1.3.0
+capabilities:
+- capability: hospital_admission
+  status: supported-with-caveat
+  code_pattern: HOSPITAL_ADMISSION
+  caveats: >-
+    Literal code HOSPITAL_ADMISSION at operations.admission_time (pseudo-time: 2016-01-01 plus offset; the first
+    admission of every subject is exactly 2016-01-01 00:00). Only admissions containing an operation exist. WEIGHT
+    and HEIGHT share the timestamp; whether the time has a real time of day is undocumented.
+  findings: [INSPIRE-M002, INSPIRE-T002, INSPIRE-E005, INSPIRE-T007]
+  verification: verified
+  supported_by: [EV-0987, EV-1004, EV-0984]
+- capability: hospital_discharge
+  status: supported-with-caveat
+  code_pattern: HOSPITAL_DISCHARGE
+  caveats: >-
+    Literal code HOSPITAL_DISCHARGE at operations.discharge_time, no disposition. Death in hospital is visible only
+    as MEDS_DEATH. Diagnoses dated on the discharge day sit at 00:00, before the discharge event.
+  findings: [INSPIRE-M009, INSPIRE-T003]
+  verification: verified
+  supported_by: [EV-0987, EV-1004]
+- capability: icu_admission
+  status: supported-with-caveat
+  code_pattern: ICU_ADMISSION
+  caveats: >-
+    Literal ICU_ADMISSION at operations.icuin_time, one per distinct stay, without admission or operation id. Only
+    ICU stays recorded after surgery exist, and 16.7% of them follow no operation of the same admission (a quarter
+    of linked rows start after that operation's hospital discharge).
+  findings: [INSPIRE-Q001, INSPIRE-M003, INSPIRE-E004, INSPIRE-L003]
+  verification: verified
+  supported_by: [EV-0988, EV-1003, EV-1004]
+- capability: icu_discharge
+  status: supported-with-caveat
+  code_pattern: ICU_DISCHARGE
+  caveats: >-
+    Literal ICU_DISCHARGE at operations.icuout_time; same caveats as ICU admission. No stay has more than one icuout_time,
+    but stays cannot be tied to an admission by id.
+  findings: [INSPIRE-Q001, INSPIRE-E004]
+  verification: verified
+  supported_by: [EV-0988, EV-1003]
+- capability: ed_visit
+  status: not-possible
+  caveats: INSPIRE has no emergency-department data; MEDS-DEV omits ED predicates for it.
+  findings: []
+  verification: verified
+  supported_by: [EV-1013, EV-0980]
+- capability: death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH
+  caveats: >-
+    MEDS_DEATH, one per subject: the EMR in-hospital death time where present, else 00:00 of the national registration
+    date (median about 11 days after death). Follow-up to 2023-06-15; about 2% of patients unlinked. On the MEDS-DEV
+    pin (1.2.0) it is the earlier of the two.
+  findings: [INSPIRE-L001, INSPIRE-T005, INSPIRE-M011, INSPIRE-E001, INSPIRE-E002]
+  verification: verified
+  supported_by: [EV-0993, EV-0982, EV-1008]
+- capability: birth
+  status: supported-with-caveat
+  code_pattern: MEDS_BIRTH
+  caveats: >-
+    MEDS_BIRTH estimated from an age rounded to the nearest five years: uncertain by up to 2.5 years; about half
+    a year earlier in builds of 1.2.0 and before; missing for 14 subjects.
+  findings: [INSPIRE-T006, INSPIRE-E001, INSPIRE-M012]
+  verification: verified
+  supported_by: [EV-1000, EV-1008, EV-0994]
+- capability: surgery
+  status: supported-with-caveat
+  code_pattern: OR_IN ; OR_OUT ; OPERATION//START ; OPERATION//END ; ANESTHESIA//START ; ANESTHESIA//END
+  caveats: >-
+    Rich: OR_IN / OR_OUT (operating-room entry and exit), OPERATION//START / OPERATION//END, ANESTHESIA//START /
+    ANESTHESIA//END, CPB_ON / CPB_OFF, OPERATION_ID at operation start, all with operation_id. All 130,960 operations
+    have an orin_time. Operation attributes (ASA, emergency, department, anesthesia type, ICD//10PCS) are at 00:00
+    of the operation date in 1.3.0, hours before OR_IN. MEDS-DEV defines no surgery predicates for INSPIRE. Names
+    before 1.2.0 were OPERATION_START etc.
+  findings: [INSPIRE-T004, INSPIRE-S001, INSPIRE-E003, INSPIRE-E006]
+  verification: verified
+  supported_by: [EV-0987, EV-0991, EV-0985, EV-1004]
+- capability: in_hospital_death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH
+  caveats: >-
+    A MEDS_DEATH between HOSPITAL_ADMISSION and HOSPITAL_DISCHARGE. In-hospital deaths have the actual EMR time
+    (1.3.0). There is no disposition code to cross-check, and the ordering of death time and discharge_time for
+    fatal admissions is not documented.
+  findings: [INSPIRE-L001, INSPIRE-M009, INSPIRE-E002]
+  verification: inferred
+  supported_by: [EV-0993, EV-1001, EV-1000]
+- capability: post_discharge_death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH
+  caveats: >-
+    Available from national registry linkage with follow-up to 2023-06-15 (at least 896 days after every operation),
+    but stamped at 00:00 of the registration date, a median of about 11 days after death, and about 2% of patients
+    are unlinked and look like survivors. Short horizons (30 days) are biased downward.
+  findings: [INSPIRE-T005, INSPIRE-M011, INSPIRE-L001]
+  verification: inferred
+  supported_by: [EV-0982, EV-0993]
+- capability: readmission_linkage
+  status: supported-with-caveat
+  caveats: >-
+    subject_id links a patient's admissions and within-subject intervals are real, but only admissions with an operation
+    exist, so a 'readmission' is a re-operation admission; non-surgical readmissions are absent.
+  findings: [INSPIRE-M002, INSPIRE-S003]
+  verification: inferred
+  supported_by: [EV-0986, EV-0980, EV-0038]
+- capability: longitudinal_history
+  status: supported-with-caveat
+  caveats: >-
+    Diagnoses and labs reach back about six months before the first admission (24.1% of diagnosis rows are dated
+    before it) and labs to six months after the last discharge; nothing else exists outside surgical admissions,
+    and medications and ward vitals start at time zero.
+  findings: [INSPIRE-M008, INSPIRE-Q004]
+  verification: verified
+  supported_by: [EV-0982, EV-0980, EV-0983]
+- capability: diagnosis_codes
+  status: supported-with-caveat
+  code_pattern: ^DIAGNOSIS//ICD//10CM//.*
+  caveats: >-
+    DIAGNOSIS//ICD//10CM//{three characters}: actually KCD (WHO ICD-10 based) categories, 1,136 distinct, 71 without
+    an ICD-10-CM counterpart; sensitive categories removed. Builds before 1.2.0 use DIAGNOSIS//ICD//10//.
+  findings: [INSPIRE-C001, INSPIRE-C002, INSPIRE-M006, INSPIRE-E006]
+  verification: verified
+  supported_by: [EV-0998, EV-0982, EV-0999]
+- capability: diagnosis_codes_timestamped
+  status: supported-with-caveat
+  caveats: >-
+    Each diagnosis has a date (00:00 of the EMR diagnosis date), not a time, and no admission id. The date can be
+    later than the clinical event; the source team advises against using an admission's diagnoses as features during
+    that admission.
+  findings: [INSPIRE-T003, INSPIRE-E003, INSPIRE-Q003]
+  verification: verified
+  supported_by: [EV-0982, EV-0998, EV-0985]
+- capability: procedure_codes
+  status: supported-with-caveat
+  code_pattern: ^ICD//10PCS//.*
+  caveats: >-
+    ICD//10PCS//{first five characters}, one per operation, placed at 00:00 of the operation date in 1.3.0 (before
+    the operation; a pending change moves it to OR_OUT). In 1.4.2 the code was predicted from the procedure name.
+    Before ETL 1.2.0: ICD10_PCS//.
+  findings: [INSPIRE-C003, INSPIRE-T004, INSPIRE-E003]
+  verification: verified
+  supported_by: [EV-0991, EV-0982, EV-0985]
+- capability: discharge_disposition
+  status: not-possible
+  caveats: No discharge destination in the release; HOSPITAL_DISCHARGE has no suffix.
+  findings: [INSPIRE-M009]
+  verification: inferred
+  supported_by: [EV-0987, EV-0980]
+- capability: drg
+  status: not-possible
+  caveats: No DRG or other billing grouper in the release.
+  findings: []
+  verification: inferred
+  supported_by: [EV-0980]
+- capability: subject_is_person
+  status: supported
+  caveats: >-
+    subject_id replaces the medical record number, so it is a person across admissions and operations; hadm_id and
+    operation_id are extension columns on operation events.
+  findings: []
+  verification: verified
+  supported_by: [EV-0980, EV-0986]
+- capability: absolute_time
+  status: not-possible
+  caveats: >-
+    No calendar time exists: the source has minutes relative to each patient's first admission, and the ETL constructs
+    timestamps by adding them to 2016-01-01. Timestamps are comparable only within a subject.
+  findings: [INSPIRE-T001, INSPIRE-T002]
+  verification: verified
+  supported_by: [EV-0997, EV-0984, EV-0980]
+- capability: time_of_day_resolution
+  status: supported-with-caveat
+  caveats: >-
+    Minute offsets; vitals and labs on a 5-minute grid; operation times are clock times relative to an apparently
+    midnight-aligned time zero. Date-only (00:00): diagnoses, OPERATION_DATE and the operation attributes, registry
+    deaths. MEDS_BIRTH is an estimate.
+  findings: [INSPIRE-T007, INSPIRE-T003, INSPIRE-T004, INSPIRE-T005, INSPIRE-M005]
+  verification: inferred
+  supported_by: [EV-0985, EV-0982, EV-0980]
+- capability: end_of_record
+  status: supported-with-caveat
+  caveats: >-
+    No explicit end marker. Diagnoses, ward vitals and medications stop at the discharge after the last operation,
+    labs six months later; death follow-up continues to 2023-06-15 for linked patients. After the last discharge
+    only death is observable.
+  findings: [INSPIRE-S005, INSPIRE-L001, INSPIRE-M008]
+  verification: inferred
+  supported_by: [EV-0980, EV-0982, EV-0994]
+- capability: creatinine
+  status: supported-with-caveat
+  code_pattern: LAB//creatinine//mg/dL
+  caveats: >-
+    Single code, unit mg/dL from parameters.csv; threshold > 1.3 in MEDS-DEV. Values are percentile-categorised
+    (about 20 levels, clipped at the 2.5th/97.5th percentiles) and 5-minute medians. chart_time semantics (collection
+    vs result) are not documented.
+  findings: [INSPIRE-M004, INSPIRE-S004, INSPIRE-C004, INSPIRE-M008]
+  verification: verified
+  supported_by: [EV-1004, EV-1006, EV-0980]
+- capability: potassium
+  status: unknown
+  caveats: >-
+    No MEDS-DEV predicate, and the public page does not list item names (they are in the credentialed parameters.csv).
+    If present the code would be LAB//{item}//{unit}; check codes.parquet.
+  findings: [INSPIRE-S004, INSPIRE-C004]
+  verification: verified
+  supported_by: [EV-1004, EV-0980]
+- capability: sodium
+  status: supported-with-caveat
+  code_pattern: LAB//sodium//mmol/L
+  caveats: Single code in mmol/L; threshold < 135. Same quantisation caveats.
+  findings: [INSPIRE-M004, INSPIRE-S004, INSPIRE-C004, INSPIRE-M008]
+  verification: verified
+  supported_by: [EV-1004, EV-1006, EV-0980]
+- capability: glucose
+  status: unknown
+  caveats: No MEDS-DEV predicate; item names are not public. Check codes.parquet.
+  findings: [INSPIRE-S004]
+  verification: verified
+  supported_by: [EV-1004, EV-0980]
+- capability: hemoglobin
+  status: supported-with-caveat
+  code_pattern: LAB//hb//g/dL
+  caveats: Single code LAB//hb//g/dL; threshold < 13. Same quantisation caveats.
+  findings: [INSPIRE-M004, INSPIRE-S004, INSPIRE-C004, INSPIRE-M008]
+  verification: verified
+  supported_by: [EV-1004, EV-1006, EV-0980]
+- capability: platelets
+  status: supported-with-caveat
+  code_pattern: LAB//platelet///nL
+  caveats: >-
+    Single code with unit '/nL' (triple slash in the code string); threshold < 150 (K/uL equals /nL).
+  findings: [INSPIRE-M004, INSPIRE-S004, INSPIRE-C004, INSPIRE-M008]
+  verification: verified
+  supported_by: [EV-1004, EV-1006, EV-0980]
+- capability: wbc
+  status: supported-with-caveat
+  code_pattern: LAB//wbc///nL
+  caveats: Single code with unit '/nL' (triple slash); threshold > 11.
+  findings: [INSPIRE-M004, INSPIRE-S004, INSPIRE-C004, INSPIRE-M008]
+  verification: verified
+  supported_by: [EV-1004, EV-1006, EV-0980]
+- capability: bicarbonate
+  status: supported-with-caveat
+  code_pattern: LAB//hco3//mmol/L
+  caveats: >-
+    Single code LAB//hco3//mmol/L (the item name suggests blood-gas bicarbonate rather than chemistry total CO2);
+    threshold < 22.
+  findings: [INSPIRE-M004, INSPIRE-S004, INSPIRE-C004, INSPIRE-M008]
+  verification: verified
+  supported_by: [EV-1004, EV-1006, EV-0980]
+- capability: map
+  status: supported-with-caveat
+  code_pattern: VITAL//art_mbp//mmHg ; VITAL//nibp_mbp//mmHg ; WARD_VITAL//nibp_mbp//mmHg
+  caveats: >-
+    Three codes: invasive and non-invasive mean pressure in the OR (VITAL//art_mbp//mmHg, VITAL//nibp_mbp//mmHg)
+    and non-invasive on wards/ICU (WARD_VITAL//nibp_mbp//mmHg); pulmonary-artery mean excluded. 5-minute medians,
+    percentile-categorised. Predicates exist but no hypotension task lists INSPIRE.
+  findings: [INSPIRE-M004, INSPIRE-M005, INSPIRE-S004]
+  verification: verified
+  supported_by: [EV-1004, EV-1007, EV-0980]
+- capability: spo2
+  status: unknown
+  caveats: >-
+    No MEDS-DEV predicate; item names are in the credentialed parameters.csv. Codes would be VITAL//{item}//{unit}
+    and WARD_VITAL//{item}//{unit}.
+  findings: [INSPIRE-S004]
+  verification: verified
+  supported_by: [EV-1004, EV-1007]
+- capability: label_leak_families
+  status: supported-with-caveat
+  code_pattern: >-
+    ^DIAGNOSIS//ICD//10CM//.* ; OPERATION_DATE ; ^ASA//.* ; ^EMERGENCY_OPERATION//.* ; ^ADMISSION_DEPARTMENT//.*
+    ; ^ANESTHESIA_TYPE//.* ; ^ICD//10PCS//.* ; VITALDB_CASE_ID ; OPERATION_ID
+  caveats: >-
+    (1) ^DIAGNOSIS//ICD// dated within the index admission (dates, possibly entered at or after discharge); (2)
+    the six operation-attribute families at 00:00 of the operation day (OPERATION_DATE, ^ASA//, ^EMERGENCY_OPERATION//,
+    ^ADMISSION_DEPARTMENT//, ^ANESTHESIA_TYPE//, ^ICD//10PCS//) for any prediction before the operation; (3) static
+    VITALDB_CASE_ID rows (one per operation, including future ones) and OPERATION_ID; (4) ICU_ADMISSION/ICU_DISCHARGE
+    belonging to other admissions, and HOSPITAL_DISCHARGE inside ICU stays; (5) the timestamp itself, which encodes
+    time since first admission.
+  findings: [INSPIRE-T003, INSPIRE-T004, INSPIRE-L002, INSPIRE-L003, INSPIRE-T002]
+  verification: verified
+  supported_by: [EV-0982, EV-0985, EV-1002, EV-1003, EV-0997]
+- capability: cohort_size_caveats
+  status: supported-with-caveat
+  caveats: >-
+    99,900 subjects, 130,960 operations, 15,977 ICU stays, 13,323 subjects with a death (any time to 2023-06-15);
+    in-hospital mortality 1.21% of operations per the paper. 49 task pairs unlisted for fewer than 10 positives
+    or negatives in a split, including next-24h and 1-3 day mortality; FoMoH cohorts have fewer than 20 held-out
+    positives.
+  findings: [INSPIRE-S002, INSPIRE-S003]
+  verification: verified
+  supported_by: [EV-0994, EV-1003, EV-0983, EV-0387, EV-1012]

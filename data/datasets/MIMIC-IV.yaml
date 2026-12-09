@@ -1,0 +1,846 @@
+# Dataset profile. Schema: schema/dataset.schema.json. See AGENTS.md.
+id: MIMIC-IV
+name: MIMIC-IV (Medical Information Mart for Intensive Care IV)
+summary: >-
+  De-identified electronic health records of adults seen in the emergency department or an intensive care unit of
+  Beth Israel Deaconess Medical Center, Boston, 2008-2022: hospital-wide tables (admissions, labs, orders, medication
+  administration, billing codes) plus MetaVision ICU charting. Version 3.1 has 364,627 patients, 546,028 admissions
+  and 94,458 ICU stays. Dates are shifted per patient; notes and ED detail are separate projects.
+identity:
+  host: PhysioNet (MIT Laboratory for Computational Physiology)
+  landing_page: https://physionet.org/content/mimiciv/3.1/
+  access: >-
+    Credentialed: PhysioNet credentialed user, CITI 'Data or Specimens Only Research' training, signed PhysioNet
+    Credentialed Health Data Use Agreement 1.5.0. The 100-patient demo (v2.2) is open access.
+  licence: >-
+    PhysioNet Credentialed Health Data License 1.5.0 (demo: Open Data Commons Open Database License v1.0)
+  latest_version: '3.1'
+  latest_version_date: '2024-10-11'
+  version_verified_from: https://physionet.org/content/mimiciv/3.1/
+  doi: 10.13026/kpb9-mt58 (v3.1); 10.13026/07hj-2a80 (latest version)
+  population: >-
+    Patients admitted to the emergency department or an ICU of one tertiary academic medical centre, at least 18
+    years old at first visit; all their hospitalisations are included. Neonates removed since v2.0.
+  sites: 1 (Beth Israel Deaconess Medical Center, Boston, MA, USA)
+  years: >-
+    2008-2022 (real period released only as 3-year anchor_year_group; dates shifted into 2100-2200)
+  sizes: >-
+    patients: 364627; patients with hospital admission: 223452; patients ed only: 141175; hospital admissions: 546028;
+    icu stays: 94458; icu patients: 65366
+  sizes_source: >-
+    https://physionet.org/content/mimiciv/3.1/ (Data Description, Patient composition, as of v3.0) and https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/blob/e86c2ba05a0f3901a8d37131d09ab7ab0bc1d52f/tests/regression/full_summary_stats.json
+    (committed aggregate statistics of the MEDS build)
+version_history:
+- version: '3.1'
+  date: '2024-10-11'
+  changes: >-
+    Restored lab itemids changed by mistake in v3.0; removed two subject_ids absent from patients; eight tables
+    modified.
+  source: https://physionet.org/content/mimiciv/3.1/
+- version: '3.0'
+  date: '2024-07-23'
+  changes: >-
+    Added 2020-2022 stays (364,627 patients, 546,028 admissions, 94,458 ICU stays); mortality up to one year after
+    hospital or ED discharge; language and insurance recoded.
+  source: https://physionet.org/content/mimiciv/3.1/
+- version: '2.2'
+  date: '2023-01-06'
+  changes: >-
+    Provider identifiers added; emar hadm_id imputed for about 2.5% of rows; held-out subject subset changed. Version
+    described by the Scientific Data paper; MIMIC-IV-ED 2.2 and MIMIC-IV-Note 2.2 released alongside.
+  source: https://physionet.org/content/mimiciv/3.1/
+- version: '2.1'
+  date: '2022-11-16'
+  changes: >-
+    Removed 15,748 subject_ids as an internal held-out test set. (The documentation changelog dates this release
+    14 November 2022.)
+  source: https://physionet.org/content/mimiciv/3.1/
+- version: '2.0'
+  date: '2022-06-12'
+  changes: >-
+    Out-of-hospital date of death from state records; omr and ingredientevents added; core module removed; neonates
+    removed; 43 lab itemids changed; loinc_code column removed.
+  source: https://physionet.org/content/mimiciv/3.1/
+- version: '1.0'
+  date: '2021-03-16'
+  changes: >-
+    First full release; date of death from in-hospital deathtime only; missing billing rows fixed.
+  source: https://physionet.org/content/mimiciv/3.1/
+- {version: '0.4', date: '2020-08-13', changes: Pre-release versions 0.3/0.4 (2008-2019)., source: 'https://physionet.org/content/mimiciv/3.1/'}
+structure_time: >-
+  Relational tables in two modules: hosp (hospital-wide EHR: patients, admissions, transfers, labevents, microbiologyevents,
+  poe, emar, prescriptions, pharmacy, diagnoses_icd, procedures_icd, drgcodes, hcpcsevents, omr, services) and icu
+  (MetaVision: icustays, chartevents, inputevents, ingredientevents, outputevents, procedureevents, datetimeevents).
+  Identifiers: subject_id (person), hadm_id (hospitalisation), stay_id (ICU stay, derived from transfers). Each
+  patient has one random date shift into 2100-2200; intervals are preserved, calendar time is not. 'time' columns
+  have minute resolution, 'date' columns day resolution. charttime is the time of measurement or specimen collection,
+  storetime the time of entry or result availability. Billing codes have no assignment time. Date of death is a
+  date, known up to one year after the last discharge.
+coding_systems: |-
+  - **diagnoses**: ICD-9-CM and ICD-10-CM (billing, per admission, undotted)
+  - **procedures**: ICD-9 procedure codes and ICD-10-PCS; HCPCS/CPT in hcpcsevents (CPT descriptions not distributed)
+  - **drg**: MS-DRG (drg_type HCFA) and APR-DRG with severity and mortality subclasses
+  - **labs**: Local itemids (d_labitems); LOINC mapping maintained in mimic-code, not in the release
+  - **icu charting**: Local MetaVision itemids (d_items, all above 220000); sparse LOINC/SNOMED mapping in mimic-code
+  - **medications**: Free-text drug names, NDC, GSN and formulary codes in prescriptions/pharmacy; eMAR by name; no RxNorm
+  - **units**: Free-text valueuom per row; often null; UCUM added only by the MEDS ETL in codes.parquet
+  - **demographics**: gender (M/F), race, language, marital_status, insurance as hospital categories per admission
+etl:
+  repo: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS
+  version_read: 0.5.1
+  commit_read: >-
+    1e2580f8e641ee17dfd9d4370908b04b159a04ee (tag 0.5.1); files read at main e86c2ba05a0f3901a8d37131d09ab7ab0bc1d52f,
+    one commit later, which changes only a summary-stats baseline
+  release_date: '2026-12-08'
+  builds_on: >-
+    MEDS-Extract (meds-extract[download] >=0.9.2,<0.10) driven by one MESSY spec (event_configs.yaml); suMEDS (>=0.6.11,<0.7)
+    for code-metadata enrichment; mimic-code concept maps pinned to commit e3e0310
+  tables_mapped: [hosp/admissions, hosp/patients, hosp/transfers, hosp/diagnoses_icd, hosp/procedures_icd, hosp/drgcodes,
+    hosp/hcpcsevents, hosp/labevents, hosp/omr, hosp/emar, hosp/pharmacy, icu/icustays, icu/chartevents, icu/inputevents,
+    icu/outputevents, icu/procedureevents, hosp/prescriptions (only to join the NDC), 'hosp/d_icd_diagnoses, d_icd_procedures,
+      d_hcpcs, icu/d_items (code metadata)']
+  tables_not_mapped: [hosp/microbiologyevents, hosp/emar_detail, hosp/poe, hosp/poe_detail, hosp/services, hosp/provider,
+    hosp/d_labitems (descriptions come from the mimic-code map), icu/datetimeevents, icu/ingredientevents, icu/caregiver,
+    MIMIC-IV-ED (all tables), MIMIC-IV-Note (all tables)]
+  notes: >-
+    Default spec builds MIMIC-IV 3.1 (dataset_key=demo builds the open demo 2.2). Subject-level 80/10/10 split,
+    1000 subjects per shard. Billing codes at discharge; lab results at storetime; date-only values at midnight;
+    units in the code string. 0.5.0 (2026-11-27) moved HCPCS to discharge; 0.5.1 changed no event configuration.
+    MEDS-DEV pins 0.4.0 (2026-11-21). MIMIC-IV-ED, MIMIC-IV-Note and other modality extensions exist only in unmerged
+    pull requests. The pre-built open demo on PhysioNet was made with ETL 0.0.6.
+  other_routes:
+  - name: meds_etl (meds_etl_mimic)
+    url: https://github.com/Medical-Event-Data-Standard/meds_etl
+    note: >-
+      Deprecated; MIMIC-IV 2.2 only; different codes and timing (ICU events at storetime, procedures and HCPCS at
+      chartdate, death from dod only); maps microbiology and prescriptions.
+  - name: MIMIC-IV demo data in MEDS (PhysioNet)
+    url: https://physionet.org/content/mimic-iv-demo-meds/0.0.1/
+    note: >-
+      Pre-built open demo (100 patients), built with MIMIC-IV-MEDS 0.0.6 and MEDS 0.3.3; outdated codes and timing.
+  - name: ricu
+    url: https://github.com/eth-mds/ricu
+    note: >-
+      R concept dictionary with a 'miiv' source for 89 of 121 concepts; not MEDS; in-hospital death only (deathtime
+      + hospital_expire_flag).
+  - {name: YAIB-cohorts, url: 'https://github.com/rvandewater/YAIB-cohorts', note: ICU benchmark cohorts through
+      ricu; supports miiv; not MEDS.}
+  - {name: BlendedICU, url: 'https://github.com/USM-CHU-FGuyon/BlendedICU', note: Harmonises MIMIC-IV with other
+      ICU datasets into OMOP; not MEDS.}
+meds_dev:
+  entry: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MIMIC-IV
+  commit_read: ec074667122d11295a34cf8743fd713b45f00a81
+  etl_version_pinned: MIMIC-IV-MEDS==0.4.0
+  tasks_listed: 168
+  tasks_notes: >-
+    168 of 252 task YAML files list MIMIC-IV in metadata.supported_datasets (counted at the commit read): 61 new_diagnosis/after_discharge_30d_blackout,
+    44 disease_progression, 7 mortality/fixed_horizon, 7 new_diagnosis/after_discharge/fomoh, 6 mortality/in_hospital,
+    6 other new_diagnosis/after_discharge, 5 mortality/in_icu, 5 readmission/hospital, 3 length_of_stay/hospital,
+    2 length_of_stay/icu, 2 readmission/icu, 12 abnormal_lab, 2 icu_transfer, and single tasks for decompensation,
+    next_24h mortality, post_discharge/32d, new_diagnosis/after_admission, sliding_monthly and readmission/hospital_or_death/30d.
+    A dataset is unlisted when a split has fewer than 10 positives or negatives (ACES 0.8.2). Not listed: surgery
+    and CTPA tasks, next_result tasks, hyperkalemia, hypoglycemia, hypoxemia. The dataset README names only eight
+    tasks. Phenotyping tasks were removed on 2026-12-08.
+citations:
+- key: johnson2024mimiciv
+  role: dataset
+  required: true
+  text: >-
+    Johnson, A., Bulgarelli, L., Pollard, T., Gow, B., Moody, B., Horng, S., Celi, L. A., & Mark, R. (2024). MIMIC-IV
+    (version 3.1). PhysioNet. RRID:SCR_007345. https://doi.org/10.13026/kpb9-mt58
+  source: https://physionet.org/content/mimiciv/3.1/
+  bibtex: |-
+    @article{johnson2024mimiciv,
+      author = {Johnson, Alistair and Bulgarelli, Lucas and Pollard, Tom and Gow, Brian and Moody, Benjamin and Horng, Steven and Celi, Leo Anthony and Mark, Roger},
+      title = {{MIMIC-IV}},
+      journal = {{PhysioNet}},
+      year = {2024},
+      month = oct,
+      note = {Version 3.1},
+      doi = {10.13026/kpb9-mt58},
+      url = {https://doi.org/10.13026/kpb9-mt58}
+    }
+- key: johnson2023mimiciv
+  role: paper
+  required: true
+  text: >-
+    Johnson, A.E.W., Bulgarelli, L., Shen, L. et al. MIMIC-IV, a freely accessible electronic health record dataset.
+    Sci Data 10, 1 (2023). https://doi.org/10.1038/s41597-022-01899-x
+  source: https://physionet.org/content/mimiciv/3.1/
+  bibtex: null
+- key: pollard_physionet_2026
+  role: platform
+  required: true
+  text: >-
+    Pollard, T., Moody, B. E., Lehman, L., Gow, B., Fernandes, C., Xie, C., Johnson, A., Mark, R. G., & Heldt, T.
+    (2026). PhysioNet as a global platform for biomedical research. Nature Health. https://doi.org/10.1038/s44360-026-00096-z
+  source: https://physionet.org/content/mimiciv/3.1/
+  bibtex: |-
+    @article{pollard_physionet_2026,
+      author = {Pollard, Tom and Moody, Benjamin E. and Lehman, Li-wei and Gow, Brian and Fernandes, Chrystinne and Xie, Chen and Johnson, Alistair and Mark, Roger G. and Heldt, Thomas},
+      title = {PhysioNet as a global platform for biomedical research},
+      journal = {Nature Health},
+      year = {2026},
+      month = aug,
+      volume = {1},
+      number = {8},
+      pages = {792--795},
+      doi = {10.1038/s44360-026-00096-z}
+    }
+- key: johnson2023mimicivdemo
+  role: dataset
+  required: false
+  text: >-
+    Johnson, A., Bulgarelli, L., Pollard, T., Horng, S., Celi, L. A., & Mark, R. (2023). MIMIC-IV Clinical Database
+    Demo (version 2.2). PhysioNet. https://doi.org/10.13026/dp1f-ex47
+  source: https://physionet.org/content/mimic-iv-demo/2.2/
+  bibtex: null
+- key: vandewater2025mimicivdemomeds
+  role: dataset
+  required: false
+  text: >-
+    van de Water, R. P., Steinberg, E., Wornow, M., Rockenschaub, P., & McDermott, M. (2025). MIMIC-IV demo data
+    in the Medical Event Data Standard (MEDS) (version 0.0.1). PhysioNet. https://doi.org/10.13026/t2y8-ea41
+  source: https://physionet.org/content/mimic-iv-demo-meds/0.0.1/
+  bibtex: null
+- key: mimic_iv_meds_etl
+  role: etl
+  required: false
+  text: >-
+    McDermott, M. & Xu, J. MIMIC-IV MEDS (software). https://doi.org/10.5281/zenodo.17535580 (CITATION.cff of the
+    ETL repository; MIT licence).
+  source: >-
+    https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/blob/e86c2ba05a0f3901a8d37131d09ab7ab0bc1d52f/CITATION.cff
+  bibtex: null
+issue_log:
+- date: '2026-12-08'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 484
+  kind: pr
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/484
+  title: Fail when a dataset was built by another ETL version than the pinned one
+  takeaway: MIMIC-IV pinned at 0.4.0 while audits ran on 0.5.0 builds; proposes a version check.
+  findings: [MIMIC-IV-S001, MIMIC-IV-L003]
+- date: '2026-12-08'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 477
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/477
+  title: 'Remove the phenotyping tasks: their inputs contain the label (#449)'
+  takeaway: Phenotyping tasks removed after label-at-prediction-time leakage.
+  findings: [MIMIC-IV-S006]
+- date: '2026-12-07'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 475
+  kind: pr
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/475
+  title: >-
+    Add in-hospital mortality tasks that count deaths up to 24h after discharge (for date-only deaths)
+  takeaway: Proposed variant tasks; at the time of reading aimed at INSPECT-OMOP, not MIMIC-IV.
+  findings: [MIMIC-IV-L007]
+- date: '2026-12-07'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 449
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/449
+  title: >-
+    Label leakage: 17 near-perfect AUROC results on phenotyping, ICU-transfer and decompensation tasks
+  takeaway: >-
+    MIMIC-IV phenotyping results at AUROC 1.0 because stay diagnoses are stamped at the discharge trigger.
+  findings: [MIMIC-IV-S006, MIMIC-IV-L002]
+- date: '2026-12-06'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 429
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/429
+  title: In-hospital mortality on MIMIC-IV misses deaths stamped after the DIED discharge
+  takeaway: >-
+    MEDS_DEATH can follow the DIED discharge, so in-hospital mortality labels miss about 3-4% of positives.
+  findings: [MIMIC-IV-L007, MIMIC-IV-L006]
+- date: '2026-11-28'
+  repo: MIT-LCP/mimic-code
+  number: 2187
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/mimic-code/issues/2187
+  title: >-
+    Stay-level absence of inputevents, ingredientevents, and procedureevents in post-2020 admissions
+  takeaway: 'User audit: most 2020-2022 ICU stays have none of the three tables; unanswered.'
+  findings: [MIMIC-IV-M010]
+- date: '2026-11-23'
+  repo: MIT-LCP/mimic-code
+  number: 2181
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/mimic-code/issues/2181
+  title: 'mimic-iv/mapping: three omop_concept_code values mangled by a spreadsheet'
+  takeaway: Three concept-map codes were corrupted; fixed upstream and pinned by ETL 0.5.0.
+  findings: [MIMIC-IV-E001]
+- date: '2026-11-21'
+  repo: Medical-Event-Data-Standard/MIMIC_IV_MEDS
+  number: 120
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/issues/120
+  title: >-
+    173 lab codes without a description: 56 itemids missing from mimic-code's d_labitems_to_loinc map
+  takeaway: Lab codes for 56 itemids have no description or parent.
+  findings: [MIMIC-IV-E005]
+- date: '2026-11-21'
+  repo: Medical-Event-Data-Standard/MIMIC_IV_MEDS
+  number: 117
+  kind: issue
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/issues/117
+  title: Three mimic-code parents are spreadsheet-mangled
+  takeaway: Wrong LOINC/SNOMED parents up to 0.4.0; fixed in 0.5.0.
+  findings: [MIMIC-IV-E001]
+- date: '2026-11-20'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 377
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/377
+  title: 'MIMIC-IV: ICU chart predicates as ICU_CHART; build with MIMIC-IV-MEDS 0.4.0'
+  takeaway: Predicates and pin moved together to 0.4.0.
+  findings: [MIMIC-IV-E002, MIMIC-IV-S001]
+- date: '2026-11-13'
+  repo: Medical-Event-Data-Standard/MIMIC_IV_MEDS
+  number: 100
+  kind: pr
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/pull/100
+  title: All modality extensions in one branch, with one --extensions interface
+  takeaway: ED, Note and other extension specs are not merged into main.
+  findings: [MIMIC-IV-M004, MIMIC-IV-M005]
+- date: '2026-11-12'
+  repo: Medical-Event-Data-Standard/MIMIC_IV_MEDS
+  number: 92
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/pull/92
+  title: Time HCPCS events at discharge instead of chartdate (#65)
+  takeaway: HCPCS events moved to discharge in 0.5.0.
+  findings: [MIMIC-IV-L002, MIMIC-IV-L003]
+- date: '2026-11-06'
+  repo: Medical-Event-Data-Standard/MIMIC_IV_MEDS
+  number: 81
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/issues/81
+  title: Add optional MIMIC-IV structured notes
+  takeaway: >-
+    Scoping: note-derived data cover 55% of admissions and about 7% of 2020-2022; hosp has no inpatient vitals;
+    services not extracted.
+  findings: [MIMIC-IV-M005, MIMIC-IV-M001, MIMIC-IV-M007]
+- date: '2026-10-30'
+  repo: mmcdermott/MEDS_extract
+  number: 312
+  kind: issue
+  state: open
+  url: https://github.com/mmcdermott/MEDS_extract/issues/312
+  title: 'Literal codes need per-event metadata: MEDS_DEATH has a different definition in each ETL'
+  takeaway: MEDS_DEATH on MIMIC-IV includes registry deaths; definitions differ across ETLs.
+  findings: [MIMIC-IV-S005]
+- date: '2026-10-22'
+  repo: Medical-Event-Data-Standard/MIMIC_IV_MEDS
+  number: 74
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/issues/74
+  title: Add optional MIMIC-IV-ED module (opt-in flag)
+  takeaway: ED module not mapped; ED-only subjects have near-empty timelines.
+  findings: [MIMIC-IV-M003, MIMIC-IV-M004]
+- date: '2026-09-06'
+  repo: MIT-LCP/mimic-code
+  number: 2168
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/mimic-code/issues/2168
+  title: Implausible values in icu.chartevents and hosp.labevents, MIMIC-IV v3.1
+  takeaway: Range audit of implausible vital and lab values.
+  findings: [MIMIC-IV-Q001]
+- date: '2026-08-05'
+  repo: Medical-Event-Data-Standard/MIMIC_IV_MEDS
+  number: 66
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/issues/66
+  title: 'Released 0.1.x installs a broken ETL: meds-extract~=0.5 admits the breaking 0.6.x'
+  takeaway: Seven old releases are broken; sibling releases published.
+  findings: [MIMIC-IV-E003]
+- date: '2026-08-03'
+  repo: Medical-Event-Data-Standard/MIMIC_IV_MEDS
+  number: 65
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/issues/65
+  title: HCPCS timestamp is chartdate ==> potentially leakage!
+  takeaway: >-
+    HCPCS chartdate is a service date; maintainers recommend end-of-day placement for date-only events.
+  findings: [MIMIC-IV-L001, MIMIC-IV-L003, MIMIC-IV-L010]
+- date: '2026-08-01'
+  repo: Medical-Event-Data-Standard/MIMIC_IV_MEDS
+  number: 64
+  kind: issue
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/issues/64
+  title: ICU Chart events as LAB
+  takeaway: chartevents were coded LAB//; renamed ICU_CHART// in 0.4.0.
+  findings: [MIMIC-IV-E002]
+- date: '2026-01-28'
+  repo: Medical-Event-Data-Standard/MIMIC_IV_MEDS
+  number: 30
+  kind: issue
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/issues/30
+  title: Labevents - Time Leakage
+  takeaway: Lab results were at charttime; split into collection and result events in 0.1.0.
+  findings: [MIMIC-IV-L014, MIMIC-IV-L015]
+- date: '2025-10-27'
+  repo: MIT-LCP/mimic-code
+  number: 1945
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/mimic-code/issues/1945
+  title: Interpretation Deathtime
+  takeaway: Transfers can continue after deathtime.
+  findings: [MIMIC-IV-L012]
+- date: '2025-07-29'
+  repo: MIT-LCP/mimic-code
+  number: 1922
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/mimic-code/issues/1922
+  title: Incorrect valueuom in hosp.labevents for itemid 51249
+  takeaway: One lab itemid recorded in two units.
+  findings: [MIMIC-IV-C003]
+- date: '2025-07-18'
+  repo: MIT-LCP/mimic-code
+  number: 1918
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/mimic-code/issues/1918
+  title: Units of OMR measurements
+  takeaway: Unit-less omr height, weight, BMI behave like the labelled variants.
+  findings: [MIMIC-IV-C008]
+- date: '2025-07-17'
+  repo: Medical-Event-Data-Standard/MIMIC_IV_MEDS
+  number: 26
+  kind: issue
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/issues/26
+  title: We should use the transfers table instead of or in addition to the icustays table
+  takeaway: Both kept; care units differ nontrivially often.
+  findings: [MIMIC-IV-M015]
+- date: '2025-07-07'
+  repo: Medical-Event-Data-Standard/MIMIC_IV_MEDS
+  number: 25
+  kind: issue
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/issues/25
+  title: procedures_icd should be added at EOD, not beginning of day
+  takeaway: ICD procedures moved from chartdate midnight to discharge.
+  findings: [MIMIC-IV-L002]
+- date: '2025-05-27'
+  repo: Medical-Event-Data-Standard/MIMIC_IV_MEDS
+  number: 23
+  kind: issue
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/issues/23
+  title: Second 'DIED' code
+  takeaway: HOSPITAL_DISCHARGE//DIED and MEDS_DEATH are not redundant and can differ in timing.
+  findings: [MIMIC-IV-L006, MIMIC-IV-L007]
+- date: '2025-04-22'
+  repo: Medical-Event-Data-Standard/MIMIC_IV_MEDS
+  number: 18
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/issues/18
+  title: Correct metadata output
+  takeaway: Demo builds labelled as MIMIC-IV.
+  findings: [MIMIC-IV-E004]
+- date: '2025-03-11'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 185
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/185
+  title: Further improvements to abnormal_lab tasks
+  takeaway: MIMIC-IV is not a general hospital population; abnormal-lab task design questioned.
+  findings: [MIMIC-IV-M002]
+- date: '2025-03-06'
+  repo: Medical-Event-Data-Standard/MIMIC_IV_MEDS
+  number: 10
+  kind: issue
+  state: closed
+  url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/issues/10
+  title: Death time columns reported with a 24h time of 00:00 should likely be pushed back to 23:59
+  takeaway: Closed without change; dod-only deaths remain at midnight.
+  findings: [MIMIC-IV-L010]
+- date: '2025-03-03'
+  repo: MIT-LCP/mimic-code
+  number: 1862
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/mimic-code/issues/1862
+  title: How to Accurately Determine Medication Administration in MIMIC-IV v3.1?
+  takeaway: Medication tables are incomplete and inconsistent with each other.
+  findings: [MIMIC-IV-M009]
+- date: '2025-01-07'
+  repo: Medical-Event-Data-Standard/meds_etl
+  number: 50
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/meds_etl/issues/50
+  title: We should deprecate (and remove) the MIMIC ETL in favor of MIMIC_IV_MEDS
+  takeaway: meds_etl_mimic is superseded.
+  findings: [MIMIC-IV-E008]
+- date: '2024-12-22'
+  repo: MIT-LCP/mimic-code
+  number: 1838
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/mimic-code/issues/1838
+  title: The update 2.2 -> 3.1 added stays with anchor_year_group != '2020 - 2022'
+  takeaway: anchor_year_group is the first encounter, not the stay.
+  findings: [MIMIC-IV-T002, MIMIC-IV-I002, MIMIC-IV-I003]
+- date: '2024-10-30'
+  repo: MIT-LCP/mimic-code
+  number: 1823
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/mimic-code/issues/1823
+  title: Why are the values of some hadm_id in the labevents table null in MIMIC-IV
+  takeaway: Null hadm_id means outside an admission, including ED labs before admission.
+  findings: [MIMIC-IV-M012]
+- date: '2024-09-21'
+  repo: MIT-LCP/mimic-code
+  number: 1798
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/mimic-code/issues/1798
+  title: Out of Hospital Mortality in MIMIC-IV v3.0
+  takeaway: dod cannot be more than one year after the last admission.
+  findings: [MIMIC-IV-L008]
+- date: '2024-08-16'
+  repo: MIT-LCP/mimic-code
+  number: 1781
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/mimic-code/issues/1781
+  title: Heights and Weights in MIMIC-IV v2.2
+  takeaway: Heights duplicated in inch and cm; extreme values; weights mostly from inputevents.
+  findings: [MIMIC-IV-Q003, MIMIC-IV-Q001, MIMIC-IV-C007]
+- date: '2024-07-25'
+  repo: MIT-LCP/mimic-code
+  number: 1768
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/mimic-code/issues/1768
+  title: Capitalization of Units of Measure
+  takeaway: Unit spelling inconsistent; millions of lab rows without unit.
+  findings: [MIMIC-IV-C002, MIMIC-IV-C003]
+- date: '2024-06-24'
+  repo: MIT-LCP/mimic-code
+  number: 1760
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/mimic-code/issues/1760
+  title: A question about inter-patient date consistency in MIMIC-IV
+  takeaway: Date shifts are random across patients.
+  findings: [MIMIC-IV-T001]
+- date: '2024-02-29'
+  repo: MIT-LCP/mimic-code
+  number: 1717
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/mimic-code/issues/1717
+  title: edstays and hospadmission not matching
+  takeaway: ED departure times are inconsistent between modules.
+  findings: [MIMIC-IV-Q002]
+- date: '2024-01-08'
+  repo: MIT-LCP/mimic-code
+  number: 1691
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/mimic-code/issues/1691
+  title: Discharge time before admit time?
+  takeaway: Admissions with non-positive length of stay; deathtime after dischtime.
+  findings: [MIMIC-IV-Q002, MIMIC-IV-L007]
+- date: '2023-11-07'
+  repo: MIT-LCP/mimic-code
+  number: 1666
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/mimic-code/issues/1666
+  title: Patients have edregtime in hosp, but no intime in the ED dataset
+  takeaway: MIMIC-IV-ED lacks 2008-2010.
+  findings: [MIMIC-IV-M004]
+- date: '2023-10-11'
+  repo: MIT-LCP/mimic-code
+  number: 1657
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/mimic-code/issues/1657
+  title: Over 8% of chartevents have charttime > storetime
+  takeaway: storetime can precede charttime.
+  findings: [MIMIC-IV-L015]
+- date: '2023-06-05'
+  repo: MIT-LCP/mimic-code
+  number: 1561
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/mimic-code/issues/1561
+  title: Question about DRG codes in MIMIC-IV
+  takeaway: HCFA = MS-DRG; grouper version per year not released.
+  findings: [MIMIC-IV-C004]
+- date: '2022-10-19'
+  repo: MIT-LCP/mimic-code
+  number: 1406
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/mimic-code/issues/1406
+  title: hospital_expire_flag = 1, BUT deathtime = null (MIMIC-IV 2.0)
+  takeaway: Expire flag and deathtime are separate source fields and disagree for a few admissions.
+  findings: [MIMIC-IV-L010]
+- date: '2022-08-01'
+  repo: MIT-LCP/mimic-code
+  number: 1352
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/mimic-code/issues/1352
+  title: Duplicate Diagnoses in MIMIC-IV and MIMIC-IV-ED
+  takeaway: Duplicate ICD codes exist in raw data.
+  findings: [MIMIC-IV-Q004]
+- date: '2022-07-22'
+  repo: MIT-LCP/mimic-code
+  number: 1346
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/mimic-code/issues/1346
+  title: Error in MIMIC-IV-v2.0 dod record
+  takeaway: Some linked dates of death are wrong (before ICU admission).
+  findings: [MIMIC-IV-L009]
+- date: '2022-07-04'
+  repo: MIT-LCP/mimic-code
+  number: 1331
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/mimic-code/issues/1331
+  title: >-
+    Are there duplications between patients in CareVue part of MIMIC III and patients in MIMIC IV ?
+  takeaway: MIMIC-III and MIMIC-IV overlap; CareVue subset removes MIMIC-IV patients.
+  findings: [MIMIC-IV-L016]
+- date: '2021-11-23'
+  repo: MIT-LCP/mimic-code
+  number: 1194
+  kind: issue
+  state: open
+  url: https://github.com/MIT-LCP/mimic-code/issues/1194
+  title: >-
+    MIMIC-IV Admissions table - Patients who died are later admitted to the hospital with the new hadm_id
+  takeaway: Organ-donor accounts appear as admissions after death.
+  findings: [MIMIC-IV-L012]
+- date: '2021-03-19'
+  repo: MIT-LCP/mimic-code
+  number: 874
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/mimic-code/issues/874
+  title: Death in ICU
+  takeaway: ICU outtime is administrative; infer ICU death from transfers.
+  findings: [MIMIC-IV-M015]
+- date: '2020-12-23'
+  repo: MIT-LCP/mimic-code
+  number: 966
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/mimic-code/issues/966
+  title: Dischtime and Deathtime
+  takeaway: Discharge times are administrative and inconsistent.
+  findings: [MIMIC-IV-Q002]
+- date: '2020-09-18'
+  repo: MIT-LCP/mimic-code
+  number: 994
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/mimic-code/issues/994
+  title: subject_ids between mimic iii and mimic iv
+  takeaway: No identifier link between MIMIC-III and MIMIC-IV; do not mix.
+  findings: [MIMIC-IV-L016]
+- date: '2020-09-09'
+  repo: MIT-LCP/mimic-code
+  number: 997
+  kind: issue
+  state: closed
+  url: https://github.com/MIT-LCP/mimic-code/issues/997
+  title: Many admissions do not have dx code
+  takeaway: ICD version by anchor group; v1.0 fixed missing billing rows.
+  findings: [MIMIC-IV-L013]
+not_affected:
+- tag: time:relative-time
+  statement: >-
+    Timestamps are absolute (shifted) datetimes, not offsets from admission; no reconstruction from relative times
+    is needed.
+  supported_by: [EV-0001]
+- tag: time:timezone
+  statement: Single site with local times; no time-zone handling is documented or needed across sites.
+  supported_by: [EV-0001]
+- tag: quality:source-system-change
+  statement: >-
+    No CareVue-to-MetaVision switch inside MIMIC-IV: the icu module is MetaVision only (the 2001-2008 CareVue era
+    is MIMIC-III). Other system changes (eMAR roll-out, ICD-10) do apply.
+  supported_by: [EV-0199]
+- tag: leakage:split
+  statement: >-
+    Within MIMIC-IV the ETL split is by subject, so stays of one patient do not cross splits (leakage arises only
+    when mixing with MIMIC-III).
+  supported_by: [EV-0011]
+- tag: leakage:outcome-in-static
+  statement: >-
+    The ETL emits only GENDER as a static (null-time) event; no outcome field is placed in static data. Demographics
+    are events at admission time.
+  supported_by: [EV-0200]
+- tag: missing:sampling-aggregation
+  statement: >-
+    No pre-aggregation to fixed intervals: rows are individual charted or resulted values (though charting itself
+    is roughly hourly).
+  supported_by: [EV-0201]
+gaps:
+- what: Exact number of lab rows with null storetime in v3.1 (results that the ETL would drop).
+  tried: >-
+    ETL README and config, MIMIC docs, mimic-code issues; no public aggregate found. Non-public data were not inspected.
+- what: >-
+    Maintainer confirmation of the reported absence of inputevents/ingredientevents/procedureevents for 2020-2022
+    ICU stays (mimic-code #2187).
+  tried: Issue read on 2026-12-08; no maintainer reply. Finding marked unverified.
+- what: >-
+    Root cause of MEDS_DEATH falling after HOSPITAL_DISCHARGE//DIED (MEDS-DEV #429): the issue says end-of-day stamping,
+    the ETL config shows min(deathtime) or dod at midnight.
+  tried: >-
+    Read ETL config at 0.5.1 and MIMIC docs/issues on deathtime versus dischtime; cause inferred, not confirmed
+    by maintainers.
+- {what: 'Which eMAR roll-out period is correct (documentation: 2011-2013; paper: 2014-2016).', tried: 'emar.md,
+    emar_detail.md, the Scientific Data paper; no reconciling source found.'}
+- what: >-
+    Whether ICU stays separated by less than 24 hours share a stay_id (concepts page) or only consecutive transfers
+    are merged (landing page).
+  tried: docs/iv/about/concepts.md, icustays.md, PhysioNet landing page.
+- what: >-
+    Real share of rows per lab itemid and unit in v3.1 for the MEDS-DEV predicates (for example hemoglobin 50811
+    versus 51222).
+  tried: Used the public mimic-code map row counts (MIMIC-IV v2.0); v3.1 counts are not public.
+- what: Per-task cohort sizes and prevalences for MIMIC-IV in MEDS-DEV.
+  tried: >-
+    MEDS-DEV task YAMLs, dataset README, issues #429/#449; only the listing rule and a few aggregates are public.
+- what: >-
+    mimic-code GitHub Discussions and the PhysioNet project discussion pages were not searched.
+  tried: Only GitHub issues and pull requests were searched with gh.
+- what: ACES issues specific to MIMIC-IV task definition.
+  tried: >-
+    gh search of justin13601/ACES for 'MIMIC': only performance and tooling items, none about task definition problems
+    on MIMIC-IV.
+- what: >-
+    Chart itemids and unit strings for SpO2, glucose and potassium in ICU charting as coded by the ETL.
+  tried: >-
+    ricu concept dictionary gives itemids; the recorded unit strings were not confirmed from a public source, so
+    task_support uses wildcards or lab codes only.
+- {what: DRG grouper version per year., tried: 'mimic-code #1561: not released because it would reveal the year.'}
+- {what: The Nature-hosted paper page could not be opened (login redirect)., tried: Read the full text through Europe
+    PMC (PMC9810617) instead.}
+- {what: 'BibTeX for the Scientific Data paper, demo and MEDS-demo citations.', tried: 'Citation text taken from
+    the PhysioNet pages; BibTeX not copied for these, left null.'}
+sources_read:
+- {url: 'https://physionet.org/content/mimiciv/3.1/', type: landing-page, note: 'MIMIC-IV v3.1: description, methods,
+    release notes, citation, access.'}
+- {url: 'https://physionet.org/content/mimic-iv-demo/2.2/', type: landing-page, note: Open demo v2.2.}
+- {url: 'https://physionet.org/content/mimic-iv-demo-meds/0.0.1/', type: landing-page, note: Pre-built MEDS demo.}
+- {url: 'https://physionet.org/content/mimic-iv-ed/2.2/', type: landing-page, note: MIMIC-IV-ED v2.2.}
+- {url: 'https://physionet.org/content/mimic-iv-note/2.2/', type: landing-page, note: MIMIC-IV-Note v2.2.}
+- {url: 'https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9810617/fullTextXML', type: paper, note: 'Johnson et
+    al. 2023, Sci Data, full text via Europe PMC (PMC9810617).'}
+- url: >-
+    https://github.com/MIT-LCP/mimic-website/blob/81822278432bc33e101116427e05fa4f69265a01/docs/iv/
+  type: docs
+  note: >-
+    mimic.mit.edu documentation source (docs/iv): about pages, hosp and icu table pages, note and ed index, at commit
+    8182227.
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/blob/e86c2ba05a0f3901a8d37131d09ab7ab0bc1d52f/src/MIMIC_IV_MEDS/event_configs.yaml
+  type: code
+  note: ETL event configuration (912 lines) at main e86c2ba = 0.5.1 content.
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/blob/e86c2ba05a0f3901a8d37131d09ab7ab0bc1d52f/README.md
+  type: docs
+  note: 'ETL README: event timing, units, breaking changes, run statistics.'
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/blob/e86c2ba05a0f3901a8d37131d09ab7ab0bc1d52f/tests/regression/full_summary_stats.json
+  type: code
+  note: >-
+    Committed aggregate summary statistics of the full v3.1 build; also demo_summary_stats.json.
+- {url: 'https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/releases', type: release-notes, note: Release
+    list and dates 0.0.1 to 0.5.1; compare 0.4.0...0.5.1.}
+- url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/issues
+  type: issue
+  note: >-
+    Issues #10, #14, #15, #18, #22, #23, #25, #26, #30, #64, #65, #66, #68, #74, #81, #117, #120 and PRs #38, #39,
+    #71, #76, #92, #93, #94, #100, #102.
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MIMIC-IV
+  type: code
+  note: 'MEDS-DEV entry: dataset.yaml, requirements.txt, predicates.yaml, README.md.'
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks
+  type: code
+  note: >-
+    All task YAMLs parsed for supported_datasets; several task definitions and the FoMoH README read.
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues', type: issue, note: 'Issues and PRs #184,
+    #185, #365, #377, #387, #398, #412, #429, #449, #475, #477, #484.'}
+- url: https://github.com/MIT-LCP/mimic-code/issues
+  type: issue
+  note: >-
+    About 45 issues on MIMIC-IV timing, death, units, ED linkage, anchor years (numbers in issue_log and findings).
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/mimic/__init__.py
+  type: code
+  note: Deprecated meds_etl_mimic route and its copy of the mimic-code lab concept map.
+- {url: 'https://github.com/mmcdermott/MEDS_extract/issues/312', type: issue, note: 'MEDS_DEATH definitions per
+    ETL; also #343.'}
+- url: >-
+    https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/concept-dict.json
+  type: code
+  note: ricu concept dictionary, miiv sources.
+- url: >-
+    https://github.com/rvandewater/YAIB-cohorts/blob/74ac699f5d4117613f9c48bdc4e0852099c42e19/ricu-extensions/callbacks/callback-icu-mortality.R
+  type: code
+  note: ICU mortality callback for miiv (death in ICU via last ward).
+- {url: 'https://github.com/USM-CHU-FGuyon/BlendedICU/tree/5d3a68f381634a9581636ddcf36238cb153c02d5', type: code,
+  note: Repository listing and README only (MIMIC-IV is one of its sources).}
+- {url: 'https://github.com/justin13601/ACES/issues', type: issue, note: Search for MIMIC-specific task-definition
+    issues; none found.}
+proposed_tags:
+- tag: leakage:discharge-disposition
+  why: >-
+    The discharge event code itself carries the outcome (DIED, HOSPICE); distinct from label-in-codes for diagnoses.
+- tag: quality:documentation-drift
+  why: >-
+    Official documentation lags the release (docs describe v2.2 while v3.1 is current; conflicting statements between
+    docs, paper and landing page).
+- tag: quality:duplicate-measurements
+  why: >-
+    The same measurement appears in two tables or under two item ids (labs copied into ICU charting, heights in
+    inch and cm).
+- tag: missing:era-dependent
+  why: >-
+    A table or modality exists only for part of the period (eMAR roll-out, ED module 2011-2019, notes to 2019, possibly
+    infusions after 2020), so missingness encodes calendar time.
+- {tag: 'structure:events-after-death', why: 'Administrative records (organ-donor admissions, transfers) continue
+    after the death time.'}
+- {tag: 'meds-dev:version-pin', why: Benchmark pin lags the ETL release and nothing enforces the build version.}

@@ -1,0 +1,205 @@
+# Cross-dataset links between findings, curated by hand. Each group is linked to its first member.
+# relation: same_as (the same problem in another dataset) or related_to. Both are symmetric.
+links:
+- from: MIMIC-IV-L001
+  to: MIMIC-III-L003
+  relation: same_as
+  note: Billing or discharge-coded diagnoses have no time of their own and are stamped at the end of the stay (or visit).
+- from: MIMIC-IV-L001
+  to: NWICU-L001
+  relation: same_as
+  note: Billing or discharge-coded diagnoses have no time of their own and are stamped at the end of the stay (or visit).
+- from: MIMIC-IV-L001
+  to: ALOTT-L002
+  relation: same_as
+  note: Billing or discharge-coded diagnoses have no time of their own and are stamped at the end of the stay (or visit).
+- from: MIMIC-IV-L001
+  to: CDSL-L005
+  relation: same_as
+  note: Billing or discharge-coded diagnoses have no time of their own and are stamped at the end of the stay (or visit).
+- from: MIMIC-IV-L001
+  to: MC-MED-L001
+  relation: same_as
+  note: Billing or discharge-coded diagnoses have no time of their own and are stamped at the end of the stay (or visit).
+- from: MIMIC-IV-L001
+  to: MOVER-T003
+  relation: same_as
+  note: Billing or discharge-coded diagnoses have no time of their own and are stamped at the end of the stay (or visit).
+- from: MIMIC-IV-L001
+  to: OMOP-L001
+  relation: same_as
+  note: Billing or discharge-coded diagnoses have no time of their own and are stamped at the end of the stay (or visit).
+- from: MIMIC-IV-L001
+  to: EHRSHOT-L003
+  relation: same_as
+  note: Billing or discharge-coded diagnoses have no time of their own and are stamped at the end of the stay (or visit).
+- from: MIMIC-IV-L006
+  to: MIMIC-III-L005
+  relation: same_as
+  note: The discharge event code spells out the disposition, including death.
+- from: MIMIC-IV-L006
+  to: NWICU-L002
+  relation: same_as
+  note: The discharge event code spells out the disposition, including death.
+- from: MIMIC-IV-L006
+  to: AUMCdb-L002
+  relation: same_as
+  note: The discharge event code spells out the disposition, including death.
+- from: eICU-L005
+  to: HiRID-L002
+  relation: same_as
+  note: Deaths are known only up to the end of the stay; there is no follow-up after discharge.
+- from: eICU-L005
+  to: NWICU-M007
+  relation: same_as
+  note: Deaths are known only up to the end of the stay; there is no follow-up after discharge.
+- from: eICU-L005
+  to: MOVER-M002
+  relation: same_as
+  note: Deaths are known only up to the end of the stay; there is no follow-up after discharge.
+- from: eICU-L005
+  to: MC-MED-L004
+  relation: same_as
+  note: Deaths are known only up to the end of the stay; there is no follow-up after discharge.
+- from: eICU-L005
+  to: CDSL-L001
+  relation: same_as
+  note: Deaths are known only up to the end of the stay; there is no follow-up after discharge.
+- from: MIMIC-IV-L007
+  to: NWICU-T007
+  relation: related_to
+  note: The death event and the discharge event of a fatal stay do not coincide, so windows ending at 'discharge or death'
+    can miss or misorder the death.
+- from: MIMIC-IV-L007
+  to: eICU-S004
+  relation: related_to
+  note: The death event and the discharge event of a fatal stay do not coincide, so windows ending at 'discharge or death'
+    can miss or misorder the death.
+- from: MIMIC-IV-L007
+  to: AUMCdb-L001
+  relation: related_to
+  note: The death event and the discharge event of a fatal stay do not coincide, so windows ending at 'discharge or death'
+    can miss or misorder the death.
+- from: MIMIC-IV-L007
+  to: CDSL-L002
+  relation: related_to
+  note: The death event and the discharge event of a fatal stay do not coincide, so windows ending at 'discharge or death'
+    can miss or misorder the death.
+- from: MIMIC-IV-L007
+  to: OMOP-L007
+  relation: related_to
+  note: The death event and the discharge event of a fatal stay do not coincide, so windows ending at 'discharge or death'
+    can miss or misorder the death.
+- from: MIMIC-IV-L007
+  to: HiRID-E001
+  relation: related_to
+  note: The death event and the discharge event of a fatal stay do not coincide, so windows ending at 'discharge or death'
+    can miss or misorder the death.
+- from: eICU-L002
+  to: HiRID-T003
+  relation: same_as
+  note: The MEDS subject is a stay or episode, not a person; a subject-level split can separate one person's stays.
+- from: eICU-L002
+  to: CDSL-I003
+  relation: same_as
+  note: The MEDS subject is a stay or episode, not a person; a subject-level split can separate one person's stays.
+- from: AUMCdb-L005
+  to: HiRID-S002
+  relation: same_as
+  note: MEDS-DEV aliases the hospital admission and discharge predicates to ICU events in an ICU-only dataset.
+- from: AUMCdb-L005
+  to: SICdb-S002
+  relation: same_as
+  note: MEDS-DEV aliases the hospital admission and discharge predicates to ICU events in an ICU-only dataset.
+- from: eICU-L001
+  to: AUMCdb-T002
+  relation: related_to
+  note: The source has only relative times and the ETL constructs calendar timestamps from an arbitrary anchor.
+- from: eICU-L001
+  to: INSPIRE-T002
+  relation: related_to
+  note: The source has only relative times and the ETL constructs calendar timestamps from an arbitrary anchor.
+- from: eICU-S001
+  to: SICdb-S001
+  relation: same_as
+  note: MEDS-DEV pins an older ETL release than the latest, and the two differ in ways that matter for leakage or labels.
+- from: eICU-S001
+  to: CDSL-E001
+  relation: same_as
+  note: MEDS-DEV pins an older ETL release than the latest, and the two differ in ways that matter for leakage or labels.
+- from: eICU-S001
+  to: MIMIC-IV-L003
+  relation: same_as
+  note: MEDS-DEV pins an older ETL release than the latest, and the two differ in ways that matter for leakage or labels.
+- from: MIMIC-III-L001
+  to: MIMIC-IV-L016
+  relation: same_as
+  note: MIMIC-III and MIMIC-IV overlap for 2008-2012 with unlinkable identifiers.
+- from: SICdb-L003
+  to: NWICU-S004
+  relation: same_as
+  note: MEDS-DEV lists the dataset for outcome horizons longer than its follow-up.
+- from: SICdb-L003
+  to: MOVER-S002
+  relation: same_as
+  note: MEDS-DEV lists the dataset for outcome horizons longer than its follow-up.
+- from: SICdb-L003
+  to: MC-MED-S003
+  relation: same_as
+  note: MEDS-DEV lists the dataset for outcome horizons longer than its follow-up.
+- from: SICdb-L003
+  to: HiRID-S003
+  relation: same_as
+  note: MEDS-DEV lists the dataset for outcome horizons longer than its follow-up.
+- from: SICdb-L003
+  to: ALOTT-S003
+  relation: same_as
+  note: MEDS-DEV lists the dataset for outcome horizons longer than its follow-up.
+- from: OMOP-L003
+  to: EHRSHOT-L005
+  relation: same_as
+  note: Unknown times are stored as midnight, placing events before the rest of their day.
+- from: OMOP-L003
+  to: INSPECT-L005
+  relation: same_as
+  note: Unknown times are stored as midnight, placing events before the rest of their day.
+- from: OMOP-L003
+  to: CDSL-T003
+  relation: same_as
+  note: Unknown times are stored as midnight, placing events before the rest of their day.
+- from: OMOP-L003
+  to: INSPIRE-T003
+  relation: same_as
+  note: Unknown times are stored as midnight, placing events before the rest of their day.
+- from: MIMIC-III-M001
+  to: eICU-M010
+  relation: same_as
+  note: Only stays that include ICU care are recorded.
+- from: MIMIC-III-M001
+  to: SICdb-M009
+  relation: same_as
+  note: Only stays that include ICU care are recorded.
+- from: MIMIC-III-M001
+  to: AUMCdb-M007
+  relation: same_as
+  note: Only stays that include ICU care are recorded.
+- from: INSPIRE-M002
+  to: MOVER-M001
+  relation: same_as
+  note: Only stays that include surgery are recorded.
+- from: MIMIC-III-L002
+  to: EHRSHOT-L001
+  relation: same_as
+  note: The cohort is selected on future information or on the benchmark labels.
+- from: MIMIC-III-L002
+  to: MedAlign-L002
+  relation: same_as
+  note: The cohort is selected on future information or on the benchmark labels.
+- from: eICU-S003
+  to: CDSL-L003
+  relation: same_as
+  note: A near-perfect score exposed a timing artefact in a listed task.
+- from: eICU-S003
+  to: NWICU-S003
+  relation: same_as
+  note: A near-perfect score exposed a timing artefact in a listed task.

@@ -1,0 +1,399 @@
+# Evidence records (sources that were opened). Schema: schema/evidence.schema.json. IDs are stable and global.
+dataset: INSPIRE
+evidence:
+- id: EV-0980
+  type: landing-page
+  url: https://physionet.org/content/inspire/1.4.2/
+  title: >-
+    INSPIRE, a publicly available research dataset for perioperative medicine v1.4.2, PhysioNet project page
+  source: physionet.org
+  source_date: '2026-06-09'
+  accessed: '2026-12-09'
+  summary: >-
+    Project page: methods (population, processing, anonymization), data description per table, usage notes, release
+    notes 0.1 to 1.4.2, access terms, version list. Anonymization: 'For each measured variable, the values below
+    the 2.5th percentile were replaced by the 2.5th percentile value, and the values above the 97.5th percentile
+    were replaced by the 97.5th percentile value. The rest were replaced with the closest 5th percentile value...'
+    Anonymization: 'For each subject, the initial admission time for operation during the study period was regarded
+    as time zero. All times were converted to times (minutes) relative to the time zero.' 'Diagnoses were converted
+    to ICD-10-CM, and the first three digits of the codes were extracted.' 'Only ICU admissions within 24 hours
+    of surgery were included in the icuin_time and icuout_time columns.' subject_id is a person (replaced medical
+    record number) across admissions and operations, so subject-level splits do not separate one person's stays.
+- id: EV-0981
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPIRE/README.md
+  title: MEDS-DEV datasets/INSPIRE/README.md
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    MEDS-DEV pins INSPIRE-MEDS==1.2.0; access terms (Korea Credentialed Health Data License/Agreement 1.0.0, five-year
+    term).
+- id: EV-0982
+  type: docs
+  url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229
+  title: INSPIRE_MEDS README, section Source caveats (INSPIRE 1.4.2)
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    Answers of the INSPIRE team (personal communication, 2026-11-22) with counts measured on 1.4.2: diagnoses are
+    KCD not ICD-10-CM; diagnosis times are dates (9.2% within an admission, 4.8% within 7 days after a discharge,
+    24.1% before the first admission); icd10_pcs predicted by a model; age rounded to nearest five years, levels
+    20 to 90, no top-coding; death registration date and follow-up to 2023-06-15, 2.1% unlinked; no LOINC; medications
+    without doses; ICU stays mislinked (4,887 of 19,195 operations' stays begin after the hospital discharge); planned
+    changes in v1.5. Out-of-hospital death follow-up exists (national registry linkage to 2023-06-15), unlike most
+    ICU datasets; caveats are the registration delay and 2% unlinked.
+- id: EV-0983
+  type: paper
+  url: https://europepmc.org/article/PMC/PMC11192876
+  title: >-
+    Lim et al. INSPIRE, a publicly available research dataset for perioperative medicine. Sci Data 2024;11:655 (full
+    text via Europe PMC, doi:10.1038/s41597-024-03517-4)
+  source: europepmc.org
+  source_date: '2024-06-21'
+  accessed: '2026-12-09'
+  summary: >-
+    Data descriptor: N = 131,109 operations; random 50% of patients released (subject_id ending 0 to 4); ICU admission
+    in 14,971 (11.4%) and in-hospital mortality in 1,581 (1.21%) of operations; values replaced by 5%-interval percentile
+    values, clipped at the 2.5th/97.5th percentiles; diagnoses 'from 6 months before the time zero'. 'all diagnoses
+    claimed by a physician in the form of ICD-10-CM'
+- id: EV-0984
+  type: docs
+  url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L68-L76
+  title: INSPIRE_MEDS README, section Pseudo-timestamps
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    Every time column is an offset in minutes anchored per patient at their own first admission (min(admission_time)
+    is 0 for all 99,886 subjects); each anchor is placed at the shared origin 2016-01-01, so absolute dates are
+    not real and cannot be compared across subjects.
+- id: EV-0985
+  type: pr
+  url: https://github.com/rvandewater/INSPIRE_MEDS/pull/37
+  title: >-
+    INSPIRE_MEDS PR #37 (open): Place an operation's codes at its OR entry, not at 00:00 of its date
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2026-12-03'
+  accessed: '2026-12-09'
+  summary: >-
+    opdate is 00:00 in every row; all 130,960 operations have an orin_time; OR_IN is a median of 11.4 h after 00:00
+    of opdate, so ASA, emergency flag, department, anesthesia type and procedure code are visible hours before the
+    operation. Maintainer commit moves ICD-10-PCS to OR_OUT and diagnoses to 23:59:59 of their date; 81,950 exact
+    duplicate diagnosis rows merge; 2,212 diagnosis rows of 854 patients fall after MEDS_DEATH.
+- id: EV-0986
+  type: docs
+  url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L131-L163
+  title: INSPIRE_MEDS README, section Stay and operation ids
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    Only operations carries hadm_id; operations and vitals carry op_id; other tables carry subject_id alone. About
+    1,800 ICU admissions appear on operations of more than one admission; about 323,000 vital events merge rows
+    repeated under overlapping operations.
+- id: EV-0987
+  type: code
+  url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L259-L349
+  title: src/INSPIRE_MEDS/messy.yaml, operations time events
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    OR_IN, OR_OUT, OPERATION//START, OPERATION//END, ANESTHESIA//START, ANESTHESIA//END, CPB_ON, CPB_OFF, HOSPITAL_ADMISSION
+    (admission_time) and HOSPITAL_DISCHARGE (discharge_time), all literal codes without suffix.
+- id: EV-0988
+  type: code
+  url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L350-L376
+  title: src/INSPIRE_MEDS/messy.yaml, ICU_ADMISSION / ICU_DISCHARGE events
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    ICU events from operations.icuin_time/icuout_time, without hadm_id or operation_id; comment: in v1.3-v1.4.2
+    a stay was linked to operations by patient only; 2,667 of 15,977 distinct ICU stays (16.7%) begin neither during
+    nor within 24 h after any operation of the same admission.
+- id: EV-0989
+  type: issue
+  url: https://github.com/rvandewater/INSPIRE_MEDS/issues/31
+  title: >-
+    INSPIRE_MEDS issue #31 (open): unit holds scale descriptions (0/1, 1/2/3/4, ...) for 7 ward-vital codes; 2 codes
+    have no unit
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2026-11-21'
+  accessed: '2026-12-09'
+  summary: >-
+    pH quantiles in a full build (median equal to p95) show the rounding. Four ward-vital device flags (CRRT, ECMO,
+    IABP, mechanical ventilation) have 'unit' 0/1, the three GCS components have scale strings, BIS and pH have
+    no unit; pH value quantiles show the release's 5%-quantile rounding (median equals p95).
+- id: EV-0990
+  type: code
+  url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L422-L440
+  title: src/INSPIRE_MEDS/messy.yaml, medications block
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    MEDICATION//{atc_code or UNK}//{route} at chart_time, drug name in text_value; administered orders without dose
+    or amount; one row per component of a combination product.
+- id: EV-0991
+  type: code
+  url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L101-L258
+  title: src/INSPIRE_MEDS/messy.yaml, operations events placed at the operation date
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    OPERATION_ID at opstart; VITALDB_CASE_ID, SEX and RACE static (time null); WEIGHT/HEIGHT at admission; OPERATION_DATE,
+    ASA//, EMERGENCY_OPERATION//, ADMISSION_DEPARTMENT//, ANESTHESIA_TYPE// and ICD//10PCS// at opdate (00:00 of
+    the operation date). Static rows are SEX, RACE and VITALDB_CASE_ID only; no death flag, length of stay or disposition
+    is placed at admission or as static data (but see the static-row count finding).
+- id: EV-0992
+  type: issue
+  url: https://github.com/rvandewater/INSPIRE_MEDS/issues/1
+  title: 'INSPIRE_MEDS issue #1 (closed): Case IDs are being tracked as codes'
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2025-10-21'
+  accessed: '2026-12-09'
+  summary: >-
+    VITALDB_CASE_ID and OPERATION_ID are identifier rows emitted as codes (now with the id in text_value).
+- id: EV-0993
+  type: code
+  url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L377-L391
+  title: src/INSPIRE_MEDS/messy.yaml, MEDS_DEATH event
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    MEDS_DEATH at inhosp_death_time where present, else 00:00 of the date the death was registered (allcause_death_time,
+    median about 11 days after death; follow-up to 2023-06-15); about 2% of patients not linked to the registry.
+- id: EV-0994
+  type: code
+  url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/tests/regression/full_summary_stats.json
+  title: >-
+    tests/regression/full_summary_stats.json, committed aggregate statistics of the full INSPIRE 1.4.2 build with
+    ETL 1.3.0
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2026-12-04'
+  accessed: '2026-12-09'
+  summary: >-
+    Aggregates: 99,900 subjects, 99,886 with a birth, 13,323 with a death, 19,783,903 events, 140,714,606 measurements,
+    4,515 codes; follow-up days p50 196.5, p95 1,434.6, p99 2,804.
+- id: EV-0995
+  type: issue
+  url: https://github.com/rvandewater/INSPIRE_MEDS/issues/6
+  title: >-
+    INSPIRE_MEDS issue #6 (open): 20 subjects get two MEDS_BIRTH events, exactly 5 years apart (age-band boundary)
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2026-08-08'
+  accessed: '2026-12-09'
+  summary: >-
+    Before the subject-table pre-stage, 20 subjects had two births and 20 two deaths; 14 of 99,900 subjects have
+    no birth event.
+- id: EV-0996
+  type: pr
+  url: https://github.com/rvandewater/INSPIRE_MEDS/pull/35
+  title: 'INSPIRE_MEDS PR #35 (open draft): code diagnoses as KCD, DIAGNOSIS//KCD//UNK//<code>'
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2026-11-22'
+  accessed: '2026-12-09'
+  summary: >-
+    Proposes relabelling diagnoses as KCD; the edition (6/7/8) cannot be derived because the release has no calendar
+    dates; 1,065 of 1,136 codes keep an ICD10CM parent, 71 get none.
+- id: EV-0997
+  type: code
+  url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L73-L100
+  title: src/INSPIRE_MEDS/messy.yaml, operations table columns (pseudo-time construction)
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    Every *_time offset (minutes) is added to the literal origin 2016-01-01; date_of_birth = origin - birth_age
+    years; date_of_death = origin + death_min.
+- id: EV-0998
+  type: code
+  url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L442-L459
+  title: src/INSPIRE_MEDS/messy.yaml, diagnosis block
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    DIAGNOSIS//ICD//10CM//{icd10_cm} at chart_time; comment: codes are KCD (KCD-6/7/8 by date) cut to three characters,
+    71 are not ICD-10-CM categories; chart_time is 00:00 of the diagnosis date recorded in the EMR.
+- id: EV-0999
+  type: issue
+  url: https://github.com/rvandewater/INSPIRE_MEDS/issues/30
+  title: >-
+    INSPIRE_MEDS issue #30 (open): 71 diagnosis codes without a description: WHO ICD-10/KCD categories that ICD-10-CM
+    does not have
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2026-11-21'
+  accessed: '2026-12-09'
+  summary: >-
+    71 of 1,136 diagnosis codes (59,287 of 2,382,670 diagnosis events) are not ICD-10-CM categories; the INSPIRE
+    team confirmed the column holds KCD codes and that chart_time is date-only, recommending not to use an admission's
+    diagnoses as features during that stay.
+- id: EV-1000
+  type: docs
+  url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L90-L129
+  title: INSPIRE_MEDS README, section Birth and death
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    age is rounded to the nearest five years and can differ between a patient's operations; inhosp_death_time appears
+    only on rows of the admission of death, allcause_death_time on all rows; MEDS_BIRTH = date of the earliest operation
+    with the smallest age of the first admission minus that age; MEDS_DEATH = inhosp time, else registration date.
+- id: EV-1001
+  type: code
+  url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/pre_MEDS.py
+  title: src/INSPIRE_MEDS/pre_MEDS.py (inspire_subject_table pre-stage)
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    Reduces operations to one row per subject: birth_age from the first admission's smallest age; death_min = coalesce(min
+    inhosp_death_time, min allcause_death_time).
+- id: EV-1002
+  type: docs
+  url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L440-L504
+  title: INSPIRE_MEDS README, Breaking changes 1.2.0
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2026-11-20'
+  accessed: '2026-12-09'
+  summary: >-
+    1.2.0: DIAGNOSIS//ICD//10// -> //10CM//, ICD10_PCS// -> ICD//10PCS//, OPERATION_START -> OPERATION//START etc.,
+    unit stripping, new hadm_id/operation_id columns; VITALDB_CASE_ID static rows now one per operation (130,960).
+- id: EV-1003
+  type: issue
+  url: https://github.com/rvandewater/INSPIRE_MEDS/issues/32
+  title: >-
+    INSPIRE_MEDS issue #32 (open): ICU stays linked to the wrong operation in 1.4.2 (16.7% of stays)
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2026-11-22'
+  accessed: '2026-12-09'
+  summary: >-
+    19,195 operations carry an ICU stay; for 4,887 (25.5%) it begins after that operation's hospital discharge;
+    5,817 (30.3%) fail the v1.5 rule; 15,977 distinct ICU stays, 2,667 (16.7%) follow no operation of the same admission.
+    A MEDS-DEV audit found HOSPITAL_DISCHARGE as top feature inside ICU stays on INSPIRE.
+- id: EV-1004
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPIRE/predicates.yaml
+  title: MEDS-DEV datasets/INSPIRE/predicates.yaml
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: >-
+    Literal stay/ICU codes; lab predicates LAB//creatinine//mg/dL, LAB//sodium//mmol/L, LAB//hco3//mmol/L, LAB//hb//g/dL,
+    LAB//wbc///nL, LAB//platelet///nL; MAP from VITAL//art_mbp, VITAL//nibp_mbp and WARD_VITAL//nibp_mbp; no ED,
+    surgery, potassium, glucose or SpO2 predicate; ICD-10-CM-labelled diagnosis regexes.
+- id: EV-1005
+  type: docs
+  url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L250-L270
+  title: INSPIRE_MEDS README, section Code metadata, Units
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    Units come from the release's parameters.csv, one unit per item; WEIGHT and HEIGHT units (kg, cm) are taken
+    from the PhysioNet page; an item without a Unit has a //UNK code. parameters.csv has one unit per item, so no
+    item has several unit codes in 1.4.2.
+- id: EV-1006
+  type: code
+  url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L393-L420
+  title: src/INSPIRE_MEDS/messy.yaml, labs block
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    LAB//{item_name}//{Unit from parameters.csv, stripped, or UNK} at chart_time with numeric value.
+- id: EV-1007
+  type: code
+  url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L461-L507
+  title: src/INSPIRE_MEDS/messy.yaml, vitals and ward_vitals blocks
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    VITAL//{item_name}//{unit} and WARD_VITAL//{item_name}//{unit} at chart_time; no operation_id on vitals.
+- id: EV-1008
+  type: docs
+  url: >-
+    https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L418-L438
+  title: INSPIRE_MEDS README, Breaking changes 1.3.0
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    1.3.0: MEDS_BIRTH moves about half a year later (median 183.6 days) for all 99,886 births; MEDS_DEATH prefers
+    the in-hospital time instead of the earlier of the two, moving fewer than 20 of 13,323 deaths.
+- id: EV-1009
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPIRE/requirements.txt
+  title: MEDS-DEV datasets/INSPIRE/requirements.txt
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: INSPIRE-MEDS==1.2.0
+- id: EV-1010
+  type: release-notes
+  url: https://github.com/rvandewater/INSPIRE_MEDS/releases
+  title: INSPIRE_MEDS releases (0.0.1 ... 1.3.0)
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-09'
+  summary: >-
+    Tags include 0.0.13 (2025-10-31), v0.1.0 (2026-07-17), 1.0.1 (2026-11-11), 1.1.0, 1.2.0 (2026-11-21), 1.3.0
+    (2026-11-27, latest).
+- id: EV-1011
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/in_hospital/after_first_surgery.yaml
+  title: MEDS-DEV task mortality/in_hospital/after_first_surgery
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-08'
+  accessed: '2026-12-09'
+  summary: Perioperative tasks need surgery, surgery_start and surgery_end predicates.
+- id: EV-1012
+  type: pr
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/406
+  title: 'MEDS-DEV PR #406 (merged): Add seven FoMoH phenotype tasks'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-03'
+  accessed: '2026-12-09'
+  summary: >-
+    INSPIRE cohorts for FoMoH tasks have 707 to 6,542 subjects with fewer than 20 held-out positives. 'MC-MED and
+    INSPIRE are listed as supported because their codes support the tasks ... Their cohorts are too small for held-out
+    evaluation.' FoMoH cohorts on MC-MED too small for held-out evaluation.
+- id: EV-1013
+  type: pr
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/320
+  title: >-
+    MEDS-DEV PR #320 (merged): Add INSPIRE dataset - task-contract predicates + INSPIRE-MEDS 0.1.0
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-07-20'
+  accessed: '2026-12-09'
+  summary: >-
+    Original predicates matched zero events (unit and name reversed, regex suffixes on bare codes); INSPIRE has
+    no ED encounters so ED predicates are omitted.

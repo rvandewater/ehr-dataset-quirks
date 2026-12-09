@@ -1,0 +1,248 @@
+# Zensical configuration (https://zensical.org/docs/setup/basics/). The `nav` block is generated from the data
+# files by scripts/generate.py; everything else is edited by hand.
+[project]
+site_name = "EHR dataset quirks"
+site_description = "A sourced catalogue of the particularities of EHR datasets that have MEDS ETLs: leakage, missing data, time, coding, ETL choices."
+# Set this to the address the site is served from, e.g. https://<user>.github.io/ehr-dataset-quirks/
+site_url = "https://example.org/ehr-dataset-quirks/"
+docs_dir = "docs"
+site_dir = "site"
+extra_css = ["stylesheets/extra.css"]
+# BEGIN GENERATED NAV (scripts/generate.py rewrites this block; do not edit)
+nav = [
+  { "Home" = "index.md" },
+  { "Problems" = [
+    "problems/index.md",
+    { "Dataset × problem matrix" = "problems/matrix.md" },
+    { "High-severity findings" = "problems/high-severity.md" },
+    { "Information leakage" = [
+      "problems/leakage/index.md",
+      { "Codes recorded after the fact" = "problems/leakage/late-timestamped-codes.md" },
+      { "Events stamped at the end of the stay" = "problems/leakage/end-of-stay-timestamp.md" },
+      { "Outcome information in admission-time or static rows" = "problems/leakage/outcome-in-static.md" },
+      { "Label derivable from a code" = "problems/leakage/label-in-codes.md" },
+      { "Source and completeness of death information" = "problems/leakage/death-source.md" },
+      { "Static fields computed with future information" = "problems/leakage/future-info-static.md" },
+      { "Split leakage and patient overlap" = "problems/leakage/split.md" },
+      { "Cohort selected on future information" = "problems/leakage/cohort-selection.md" },
+      { "De-identification artefacts" = "problems/leakage/deid-artefact.md" },
+    ] },
+    { "Time representation" = [
+      "problems/time/index.md",
+      { "Date shifting" = "problems/time/date-shifted.md" },
+      { "Relative time only" = "problems/time/relative-time.md" },
+      { "Date-only events" = "problems/time/date-only.md" },
+      { "Placeholder times (midnight, offset zero)" = "problems/time/placeholder-timestamps.md" },
+      { "Age capping and age representation" = "problems/time/age-capped.md" },
+      { "Measurement time versus recording time" = "problems/time/charttime-vs-storetime.md" },
+      { "Simultaneous events and ordering" = "problems/time/ties-ordering.md" },
+      { "Time zones and daylight saving" = "problems/time/timezone.md" },
+      { "Coarse or irregular time resolution" = "problems/time/resolution.md" },
+    ] },
+    { "Missing data" = [
+      "problems/missing/index.md",
+      { "Missing modality" = "problems/missing/modality.md" },
+      { "Table not released or not mapped" = "problems/missing/table.md" },
+      { "Clinical concept absent or not identifiable" = "problems/missing/concept-absent.md" },
+      { "Units missing" = "problems/missing/units.md" },
+      { "Mixed units for one item" = "problems/missing/mixed-units.md" },
+      { "Aggregated or downsampled values" = "problems/missing/sampling-aggregation.md" },
+      { "Censored, binned or clipped values" = "problems/missing/censored-values.md" },
+      { "Informative missingness" = "problems/missing/informative.md" },
+      { "Partial cohort" = "problems/missing/partial-cohort.md" },
+      { "Missing or unreliable links" = "problems/missing/linkage.md" },
+      { "No or limited follow-up after discharge" = "problems/missing/death-followup.md" },
+      { "Dropped or unmapped by the ETL" = "problems/missing/etl-dropped.md" },
+    ] },
+    { "Coding systems, units and values" = [
+      "problems/coding/index.md",
+      { "Local item identifiers" = "problems/coding/local-ids.md" },
+      { "ICD versions and national variants" = "problems/coding/icd-version-mix.md" },
+      { "Standard vocabularies" = "problems/coding/standard-vocab.md" },
+      { "Free text and non-English content used as codes" = "problems/coding/free-text.md" },
+      { "Value conventions" = "problems/coding/value-conventions.md" },
+    ] },
+    { "Data quality" = [
+      "problems/quality/index.md",
+      { "Known data errors" = "problems/quality/known-errors.md" },
+      { "Change of source system or practice" = "problems/quality/source-system-change.md" },
+      { "Events outside the stay or after death" = "problems/quality/events-outside-stay.md" },
+      { "Documentation disagrees with data or code" = "problems/quality/documentation-drift.md" },
+    ] },
+    { "Structure" = [
+      "problems/structure/index.md",
+      { "Definition of patients, admissions and stays" = "problems/structure/stay-definition.md" },
+    ] },
+    { "ETL particulars" = [
+      "problems/etl/index.md",
+      { "Known ETL bug" = "problems/etl/known-bug.md" },
+      { "ETL design choice" = "problems/etl/design-choice.md" },
+      { "Differences between ETL versions" = "problems/etl/version-drift.md" },
+    ] },
+    { "MEDS-DEV status" = [
+      "problems/meds-dev/index.md",
+      { "MEDS-DEV task support" = "problems/meds-dev/task-support.md" },
+      { "MEDS-DEV predicates" = "problems/meds-dev/predicates.md" },
+    ] },
+    { "Identity and versions" = [
+      "problems/identity/index.md",
+      { "Access procedure and obstacles" = "problems/identity/access.md" },
+      { "Changes between dataset versions" = "problems/identity/version-change.md" },
+    ] },
+    { "All findings" = "findings/index.md" },
+    { "Tag index" = "problems/tags.md" },
+  ] },
+  { "Datasets" = [
+    "datasets/index.md",
+    { "MIMIC-IV" = "datasets/MIMIC-IV.md" },
+    { "MIMIC-III" = "datasets/MIMIC-III.md" },
+    { "eICU-CRD" = "datasets/eICU.md" },
+    { "AmsterdamUMCdb" = "datasets/AUMCdb.md" },
+    { "HiRID" = "datasets/HiRID.md" },
+    { "SICdb" = "datasets/SICdb.md" },
+    { "NWICU" = "datasets/NWICU.md" },
+    { "INSPIRE" = "datasets/INSPIRE.md" },
+    { "MOVER" = "datasets/MOVER.md" },
+    { "MC-MED" = "datasets/MC-MED.md" },
+    { "CDSL" = "datasets/CDSL.md" },
+    { "ALOTT" = "datasets/ALOTT.md" },
+    { "PIC" = "datasets/PICdb.md" },
+    { "Zigong" = "datasets/Zigong.md" },
+    { "EHRSHOT" = "datasets/EHRSHOT.md" },
+    { "INSPECT" = "datasets/INSPECT.md" },
+    { "MedAlign" = "datasets/MedAlign.md" },
+    { "Synthetic-SNUH" = "datasets/Synthetic-SNUH.md" },
+    { "Synthetic K-MIMIC" = "datasets/K-MIMIC.md" },
+    { "OMOP route (generic)" = "datasets/OMOP.md" },
+    { "MEDS-DEV and ACES (general)" = "datasets/MEDS-DEV.md" },
+  ] },
+  { "Defining tasks" = [
+    { "Porting a task: checklist" = "porting-checklist.md" },
+    { "Capabilities" = [
+      "capabilities/index.md",
+      { "Hospital admission event" = "capabilities/hospital_admission.md" },
+      { "Hospital discharge event" = "capabilities/hospital_discharge.md" },
+      { "ICU admission event" = "capabilities/icu_admission.md" },
+      { "ICU discharge event" = "capabilities/icu_discharge.md" },
+      { "Emergency department visit events" = "capabilities/ed_visit.md" },
+      { "Death event" = "capabilities/death.md" },
+      { "Birth event" = "capabilities/birth.md" },
+      { "Surgery or anaesthesia events" = "capabilities/surgery.md" },
+      { "In-hospital death identifiable" = "capabilities/in_hospital_death.md" },
+      { "Death after discharge recorded" = "capabilities/post_discharge_death.md" },
+      { "Readmissions linkable with real intervals" = "capabilities/readmission_linkage.md" },
+      { "History before the index stay" = "capabilities/longitudinal_history.md" },
+      { "Diagnosis codes present" = "capabilities/diagnosis_codes.md" },
+      { "Diagnosis codes carry a meaningful time" = "capabilities/diagnosis_codes_timestamped.md" },
+      { "Procedure codes present" = "capabilities/procedure_codes.md" },
+      { "Discharge disposition" = "capabilities/discharge_disposition.md" },
+      { "DRG or billing summary codes" = "capabilities/drg.md" },
+      { "Subject is a person" = "capabilities/subject_is_person.md" },
+      { "Absolute timestamps" = "capabilities/absolute_time.md" },
+      { "Real time of day" = "capabilities/time_of_day_resolution.md" },
+      { "End of record and censoring" = "capabilities/end_of_record.md" },
+      { "Creatinine" = "capabilities/creatinine.md" },
+      { "Potassium" = "capabilities/potassium.md" },
+      { "Sodium" = "capabilities/sodium.md" },
+      { "Glucose" = "capabilities/glucose.md" },
+      { "Hemoglobin" = "capabilities/hemoglobin.md" },
+      { "Platelets" = "capabilities/platelets.md" },
+      { "White blood cell count" = "capabilities/wbc.md" },
+      { "Bicarbonate" = "capabilities/bicarbonate.md" },
+      { "Mean arterial pressure" = "capabilities/map.md" },
+      { "Oxygen saturation (SpO2)" = "capabilities/spo2.md" },
+      { "Code families that leak labels" = "capabilities/label_leak_families.md" },
+      { "Cohort size and prevalence caveats" = "capabilities/cohort_size_caveats.md" },
+      { "Other MEDS-DEV predicates" = "capabilities/predicates.md" },
+    ] },
+    { "MEDS-DEV tasks" = "tasks/index.md" },
+    { "Dataset × task matrix" = "tasks/matrix.md" },
+    { "ETLs and releases" = "etls.md" },
+  ] },
+  { "Sources and method" = [
+    { "Method" = "sources/method.md" },
+    { "Evidence" = [
+      "evidence/index.md",
+      { "ALOTT" = "evidence/ALOTT.md" },
+      { "AmsterdamUMCdb" = "evidence/AUMCdb.md" },
+      { "CDSL" = "evidence/CDSL.md" },
+      { "EHRSHOT" = "evidence/EHRSHOT.md" },
+      { "HiRID" = "evidence/HiRID.md" },
+      { "INSPECT" = "evidence/INSPECT.md" },
+      { "INSPIRE" = "evidence/INSPIRE.md" },
+      { "MC-MED" = "evidence/MC-MED.md" },
+      { "MIMIC-III" = "evidence/MIMIC-III.md" },
+      { "MIMIC-IV" = "evidence/MIMIC-IV.md" },
+      { "MOVER" = "evidence/MOVER.md" },
+      { "MedAlign" = "evidence/MedAlign.md" },
+      { "NWICU" = "evidence/NWICU.md" },
+      { "OMOP route (generic)" = "evidence/OMOP.md" },
+      { "SICdb" = "evidence/SICdb.md" },
+      { "eICU-CRD" = "evidence/eICU.md" },
+    ] },
+    { "Coverage and gaps" = "sources/coverage.md" },
+    { "Issue log" = "sources/issue-log.md" },
+    { "Sources read" = "sources/sources.md" },
+    { "Knowledge graph" = "graph/index.md" },
+  ] },
+  { "How to cite" = "cite.md" },
+  { "For AI agents" = "agents.md" },
+]
+# END GENERATED NAV
+
+[project.theme]
+language = "en"
+features = [
+  "content.code.copy",
+  "content.footnote.tooltips",
+  "content.tooltips",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.path",
+  "navigation.prune",
+  "navigation.tabs",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "toc.follow",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+# Tags: dataset pages carry the tags of their findings, theme pages carry their own tag;
+# docs/themes/tags.md holds the tag index.
+[project.plugins.tags]
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+toc.toc_depth = 4
+pymdownx.betterem = {}
+pymdownx.details = {}
+pymdownx.highlight.anchor_linenums = true
+pymdownx.inlinehilite = {}
+pymdownx.magiclink = {}
+pymdownx.superfences = {}
+pymdownx.tilde = {}

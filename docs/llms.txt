@@ -1,0 +1,177 @@
+# EHR dataset quirks
+
+> Sourced catalogue of the particularities (information leakage, missing data, time representation, coding, data quality, ETL choices, MEDS-DEV status, task-definition support) of public and credentialed EHR datasets that have ETLs to the Medical Event Data Standard (MEDS). Every finding is a record with a stable ID, problems (tags), severity, evidence records and a verification status. 21 datasets, 847 findings, 1308 evidence records, last checked 2026-12-09.
+
+Use `api/findings.json` for all findings, `api/datasets/<id>.json` for one dataset, `api/matrix.json` for the dataset × problem status, `api/tasks.json` and `api/capabilities.json` for task definition, `api/graph.json` or `api/graph.jsonld` for the whole graph, and `llms-full.txt` for everything as plain text. `not-assessed` and a missing capability record mean unknown. Findings marked `inferred` were concluded from code, not stated in a source.
+
+## Checking an ACES task on a dataset
+
+Given an ACES task configuration and a target dataset, look up, in this order:
+
+1. **The task.** If it is a MEDS-DEV task, read `api/tasks.json` → `tasks[<name>]`: `requires` (capabilities, with
+   `basis` `predicate` or `rule`), `windows`, `label`, and `portability[<MEDS-DEV entry>]` (`status`: `listed`,
+   `predicates-defined` or `missing-predicates`; `missing_predicates`; `blocked_capabilities`;
+   `caveat_capabilities`; `threats`: finding IDs). For a new task, list its predicates and treat each as a
+   required capability; add `post_discharge_death` if the label is a death in a fixed-length window,
+   `readmission_linkage` if the label is a later admission, `diagnosis_codes_timestamped` if the label or the
+   trigger is a diagnosis code.
+2. **The dataset's capabilities.** Read `api/datasets/<id>.json` → `task_support.capabilities[]`: for each
+   required capability take `status` (`supported`, `supported-with-caveat`, `not-possible`, `unknown`),
+   `code_pattern`, `caveats`, `findings`, `supported_by`. No entry means unknown. `not-possible` means the
+   task cannot be valid on this dataset as defined.
+3. **The predicates.** In the same file, `meds_dev.entries[<entry>].predicates` holds the MEDS-DEV definitions
+   for the ETL version in `requirements`. Compare with `task_support.etl_release`; if they differ, read the
+   findings tagged `etl:version-drift` for the dataset.
+4. **The threats.** For every finding ID collected in steps 1 and 2, read `api/findings.json` (or
+   `findings/<ID>/`): `statement`, `mitigation`, `severity`, `verification`, `evidence[]`. Then read all findings
+   of the dataset tagged `leakage:*` with severity `high` or `medium`, whether or not they name the task.
+5. **The problem matrix.** `api/matrix.json` → `matrix[<dataset>]` gives, per problem, `affected`,
+   `not-affected` or `not-assessed`. Treat `not-assessed` as unknown and say so.
+6. **Report** per checklist step (anchor events, prediction time, input window, gap, label window, censoring,
+   predicates, leakage, prevalence): what is supported, what is not, which findings apply (by ID), what is
+   inferred rather than stated, and what is unknown. Do not claim a task is valid on the strength of this site
+   alone: findings are dated and versioned, and absence of a finding is not evidence of absence.
+
+## Machine-readable files
+
+- [llms-full.txt](llms-full.txt): all findings as plain text
+- [api/findings.json](api/findings.json): all findings
+- [api/evidence.json](api/evidence.json): all evidence records
+- [api/datasets.json](api/datasets.json): dataset registry with counts
+- [api/tags.json](api/tags.json): problem hierarchy and per-problem statuses
+- [api/matrix.json](api/matrix.json): dataset × problem status
+- [api/tasks.json](api/tasks.json): MEDS-DEV tasks, requirements, portability per dataset
+- [api/capabilities.json](api/capabilities.json): capabilities and per-dataset status with code patterns
+- [api/graph.json](api/graph.json): graph: nodes and edges
+- [api/graph.jsonld](api/graph.jsonld): graph as JSON-LD
+- [api/graph.nt](api/graph.nt): graph as N-Triples
+- [api/finding.schema.json](api/finding.schema.json): JSON Schema of a finding
+- [references.bib](references.bib): all citations
+
+## Datasets
+
+- [MIMIC-IV](datasets/MIMIC-IV/): MIMIC-IV (hosp + icu; ED and Note extensions where the ETL touches them; includes the open demo); version 3.1; 72 findings, 8 high. JSON: [MIMIC-IV.json](api/datasets/MIMIC-IV.json)
+- [MIMIC-III](datasets/MIMIC-III/): MIMIC-III (full) and its CareVue subset; version 1.4 (mimiciii 1.4; mimic3-carevue 1.4); 71 findings, 13 high. JSON: [MIMIC-III.json](api/datasets/MIMIC-III.json)
+- [eICU-CRD](datasets/eICU/): eICU Collaborative Research Database (includes the open demo); version 2.0 (demo 2.0.1); 83 findings, 18 high. JSON: [eICU.json](api/datasets/eICU.json)
+- [AmsterdamUMCdb](datasets/AUMCdb/): AmsterdamUMCdb; version 1.0.2; 75 findings, 16 high. JSON: [AUMCdb.json](api/datasets/AUMCdb.json)
+- [HiRID](datasets/HiRID/): HiRID; version 1.1.1; 69 findings, 9 high. JSON: [HiRID.json](api/datasets/HiRID.json)
+- [SICdb](datasets/SICdb/): Salzburg Intensive Care database (SICdb); version 1.0.8; 67 findings, 8 high. JSON: [SICdb.json](api/datasets/SICdb.json)
+- [NWICU](datasets/NWICU/): Northwestern ICU (NWICU) database; version 0.1.0; 52 findings, 11 high. JSON: [NWICU.json](api/datasets/NWICU.json)
+- [INSPIRE](datasets/INSPIRE/): INSPIRE (perioperative, Seoul National University Hospital); version 1.4.2; 48 findings, 12 high. JSON: [INSPIRE.json](api/datasets/INSPIRE.json)
+- [MOVER](datasets/MOVER/): MOVER (UC Irvine perioperative; EPIC EMR release); version unversioned (DOI 10.24432/C5VS5G); 52 findings, 7 high. JSON: [MOVER.json](api/datasets/MOVER.json)
+- [MC-MED](datasets/MC-MED/): MC-MED (Stanford emergency department); version 1.0.1; 50 findings, 8 high. JSON: [MC-MED.json](api/datasets/MC-MED.json)
+- [CDSL](datasets/CDSL/): COVID Data for Shared Learning (CDSL, HM Hospitales); version 1.0.0; 43 findings, 12 high. JSON: [CDSL.json](api/datasets/CDSL.json)
+- [ALOTT](datasets/ALOTT/): ALOTT (Ohio State telemetry + EMR); version 1.0.0; 37 findings, 9 high. JSON: [ALOTT.json](api/datasets/ALOTT.json)
+- [PIC](datasets/PICdb/): Paediatric Intensive Care (PIC) database; version 1.1.0; 0 findings, 0 high. JSON: [PICdb.json](api/datasets/PICdb.json)
+- [Zigong](datasets/Zigong/): Zigong Fourth People's Hospital ICU infection database; version 1.1; 0 findings, 0 high. JSON: [Zigong.json](api/datasets/Zigong.json)
+- [EHRSHOT](datasets/EHRSHOT/): EHRSHOT (Stanford; native MEDS release and OMOP release); version v3.2 (OMOP tables, per MEDS-DEV); MEDS release EHRSHOT_MEDS.zip; 44 findings, 8 high. JSON: [EHRSHOT.json](api/datasets/EHRSHOT.json)
+- [INSPECT](datasets/INSPECT/): INSPECT (Stanford CTPA cohort; STARR-OMOP tables); version v1.2 (per MEDS-DEV); 28 findings, 7 high. JSON: [INSPECT.json](api/datasets/INSPECT.json)
+- [MedAlign](datasets/MedAlign/): MedAlign (Stanford; OMOP-format EHRs of 275 patients); version to-be-verified; 20 findings, 3 high. JSON: [MedAlign.json](api/datasets/MedAlign.json)
+- [Synthetic-SNUH](datasets/Synthetic-SNUH/): Synthetic-SNUH (synthetic OMOP CDM 5.4, Seoul National University Hospital); version 4.0.0; 0 findings, 0 high. JSON: [Synthetic-SNUH.json](api/datasets/Synthetic-SNUH.json)
+- [Synthetic K-MIMIC](datasets/K-MIMIC/): Synthetic K-MIMIC (SYN-ICU); version to-be-verified; 0 findings, 0 high. JSON: [K-MIMIC.json](api/datasets/K-MIMIC.json)
+- [OMOP route (generic)](datasets/OMOP/): Generic OMOP CDM route (not a dataset; quirks of OMOP-to-MEDS conversion, incl. STARR-OMOP and All of Us notes); version OMOP CDM 5.3 / 5.4 (5.5 in OMOP_MEDS); 36 findings, 8 high. JSON: [OMOP.json](api/datasets/OMOP.json)
+- [MEDS-DEV and ACES (general)](datasets/MEDS-DEV/): MEDS-DEV benchmark and ACES task extraction: findings that apply to every dataset (not a dataset); version MEDS-DEV commit ec07466 (2026-12-08); 0 findings, 0 high. JSON: [MEDS-DEV.json](api/datasets/MEDS-DEV.json)
+
+## Problems
+
+- [leakage:late-timestamped-codes](problems/leakage/late-timestamped-codes/): Diagnosis, billing, DRG or procedure codes that are assigned after the care they describe but can be used as features. (34 findings)
+- [leakage:end-of-stay-timestamp](problems/leakage/end-of-stay-timestamp/): Events that the dataset or the ETL places at discharge, at midnight or at the end of the stay and that summarise the stay. (32 findings)
+- [leakage:outcome-in-static](problems/leakage/outcome-in-static/): Death flags, discharge disposition, length of stay or similar outcome fields stored on the admission or patient row. (16 findings)
+- [leakage:label-in-codes](problems/leakage/label-in-codes/): A task label can be read directly from a code that is present at or before the prediction time. (39 findings)
+- [leakage:death-source](problems/leakage/death-source/): Where death information comes from, whether out-of-hospital deaths are recorded, and until when. (47 findings)
+- [leakage:future-info-static](problems/leakage/future-info-static/): Demographic or static fields whose value depends on events later than the prediction time. (13 findings)
+- [leakage:split](problems/leakage/split/): The same person on both sides of a split, through stay-level splits, several IDs per person, or overlap between datasets. (21 findings)
+- [leakage:cohort-selection](problems/leakage/cohort-selection/): Membership of the released cohort depends on what happened to the patient later. (8 findings)
+- [leakage:deid-artefact](problems/leakage/deid-artefact/): Artefacts of de-identification that reveal order, calendar period or outcome. (20 findings)
+- [time:date-shifted](problems/time/date-shifted/): Dates are shifted per patient; real calendar time is lost and only intervals within a patient are preserved. (21 findings)
+- [time:relative-time](problems/time/relative-time/): Times are offsets from an admission rather than timestamps; the ETL must invent absolute dates. (14 findings)
+- [time:date-only](problems/time/date-only/): Events recorded with a date but no time of day, and how the ETL places them within the day. (40 findings)
+- [time:placeholder-timestamps](problems/time/placeholder-timestamps/): Timestamps at 00:00:00, or offsets of zero, that stand for "time unknown" inside time columns. (38 findings)
+- [time:age-capped](problems/time/age-capped/): Ages that are top-coded, shifted, binned or otherwise altered, and how birth is represented. (19 findings)
+- [time:charttime-vs-storetime](problems/time/charttime-vs-storetime/): The difference between when something happened and when it was entered, validated or resulted. (26 findings)
+- [time:ties-ordering](problems/time/ties-ordering/): Events that share a timestamp, so that their order is undefined or set by the ETL. (26 findings)
+- [time:timezone](problems/time/timezone/): Time zone, daylight-saving or clock problems in recorded times. (3 findings)
+- [time:resolution](problems/time/resolution/): Timestamped data whose real resolution is coarser than its format suggests. (20 findings)
+- [missing:modality](problems/missing/modality/): A whole kind of data is absent from the dataset or from its MEDS build (notes, waveforms, imaging, microbiology). (28 findings)
+- [missing:table](problems/missing/table/): A specific table that exists in the source or in the documentation but is not released, or not mapped by the ETL. (16 findings)
+- [missing:concept-absent](problems/missing/concept-absent/): A clinical concept that is structurally missing, or present but not identifiable, in a dataset. (54 findings)
+- [missing:units](problems/missing/units/): Units of measurement that are absent, NULL or not carried into the MEDS build. (25 findings)
+- [missing:mixed-units](problems/missing/mixed-units/): Several units for the same item, or unit conventions that differ between datasets or change over time. (27 findings)
+- [missing:sampling-aggregation](problems/missing/sampling-aggregation/): Values that are medians, averages, validated subsets or downsampled versions of what was measured. (18 findings)
+- [missing:censored-values](problems/missing/censored-values/): Values that are top- or bottom-coded, given with comparators, binned or clipped. (25 findings)
+- [missing:informative](problems/missing/informative/): Whether something was recorded depends on the patient's state, the unit or the outcome. (35 findings)
+- [missing:partial-cohort](problems/missing/partial-cohort/): The dataset covers a selected part of the population or of each patient's care. (72 findings)
+- [missing:linkage](problems/missing/linkage/): Links between tables, stays or patients that are absent or unreliable. (40 findings)
+- [missing:death-followup](problems/missing/death-followup/): Post-discharge outcomes (death, readmission elsewhere) are unavailable or limited. (35 findings)
+- [missing:etl-dropped](problems/missing/etl-dropped/): Data that is present in the source but dropped, filtered or left unmapped by the MEDS ETL. (67 findings)
+- [coding:local-ids](problems/coding/local-ids/): Events identified by local item IDs or names without a standard vocabulary. (53 findings)
+- [coding:icd-version-mix](problems/coding/icd-version-mix/): Diagnosis and procedure codes in more than one ICD version or in a national variant. (11 findings)
+- [coding:standard-vocab](problems/coding/standard-vocab/): Whether LOINC, SNOMED CT, RxNorm, ATC or OMOP concepts are available, and how completely. (46 findings)
+- [coding:free-text](problems/coding/free-text/): Free-text or semi-structured fields used as codes, and content in languages other than English. (37 findings)
+- [coding:value-conventions](problems/coding/value-conventions/): Value encodings that need care, such as categorical values as numbers, numbers as text, rates versus amounts. (84 findings)
+- [quality:known-errors](problems/quality/known-errors/): Documented data errors such as implausible values, duplicates, inconsistent records. (92 findings)
+- [quality:source-system-change](problems/quality/source-system-change/): A change of EHR or ICU system, or of recording practice, within the data period. (17 findings)
+- [quality:events-outside-stay](problems/quality/events-outside-stay/): Events recorded before admission, after discharge or after death. (18 findings)
+- [quality:documentation-drift](problems/quality/documentation-drift/): Official documentation, papers and code disagree with each other or with the released data. (40 findings)
+- [structure:stay-definition](problems/structure/stay-definition/): How patients, hospital admissions and ICU stays are defined, and how transfers and readmissions are represented. (64 findings)
+- [etl:known-bug](problems/etl/known-bug/): An open or recently fixed bug in the MEDS ETL that changes its output. (38 findings)
+- [etl:design-choice](problems/etl/design-choice/): A decision of the ETL that changes what the data mean. (142 findings)
+- [etl:version-drift](problems/etl/version-drift/): Differences between versions of an ETL, or between the version a benchmark pins and the latest release. (65 findings)
+- [meds-dev:task-support](problems/meds-dev/task-support/): Which MEDS-DEV tasks list the dataset, which do not, and why. (84 findings)
+- [meds-dev:predicates](problems/meds-dev/predicates/): Predicate definitions that are approximate, dataset-specific or risky. (54 findings)
+- [identity:access](problems/identity/access/): How the dataset is obtained, and what stands in the way of obtaining or sharing it. (12 findings)
+- [identity:version-change](problems/identity/version-change/): Notable changes between versions of the dataset. (43 findings)
+
+## Capabilities
+
+- [hospital_admission](capabilities/hospital_admission/): An event marking the start of a hospital admission, usable as trigger or window bound.
+- [hospital_discharge](capabilities/hospital_discharge/): An event marking the end of a hospital admission. Check whether its code or timestamp also carries the disposition.
+- [icu_admission](capabilities/icu_admission/): An event marking the start of an ICU stay.
+- [icu_discharge](capabilities/icu_discharge/): An event marking the end of an ICU stay.
+- [ed_visit](capabilities/ed_visit/): Events marking arrival at and departure from the emergency department.
+- [death](capabilities/death/): A `MEDS_DEATH` event. Its source, time resolution and placement relative to discharge decide which mortality tasks are valid.
+- [birth](capabilities/birth/): A `MEDS_BIRTH` event, from which age is computed. Often constructed from an age or a year of birth.
+- [surgery](capabilities/surgery/): Events marking the start and end of an operation or anaesthesia (MEDS-DEV predicates `surgery`, `surgery_start`, `surgery_end`).
+- [in_hospital_death](capabilities/in_hospital_death/): A death during the stay can be identified, and it is clear whether through a death event, a discharge disposition, or both.
+- [post_discharge_death](capabilities/post_discharge_death/): Out-of-hospital deaths are recorded from a stated source, up to a stated limit. Needed for fixed-horizon and post-discharge mortality tasks.
+- [readmission_linkage](capabilities/readmission_linkage/): Several admissions of one person are linked under one subject, and the time between them is real rather than constructed.
+- [longitudinal_history](capabilities/longitudinal_history/): Data from before the index admission (earlier stays, outpatient care) are present, as needed for history windows and new-diagnosis tasks.
+- [diagnosis_codes](capabilities/diagnosis_codes/): Coded diagnoses exist, in a named vocabulary.
+- [diagnosis_codes_timestamped](capabilities/diagnosis_codes_timestamped/): Diagnoses carry the time they became known, rather than being stamped at admission, discharge or midnight.
+- [procedure_codes](capabilities/procedure_codes/): Coded procedures exist, in a named vocabulary, with a stated time.
+- [discharge_disposition](capabilities/discharge_disposition/): Where the discharge disposition is encoded, and whether the discharge code itself reveals death.
+- [drg](capabilities/drg/): Whether DRG or similar stay-summary billing codes exist and where the ETL places them.
+- [subject_is_person](capabilities/subject_is_person/): `subject_id` identifies a person across stays, not a single stay. Decides whether subject-level splits prevent leakage and whether per-subject history exists.
+- [absolute_time](capabilities/absolute_time/): Timestamps come from (possibly shifted) absolute dates in the source rather than being constructed from offsets.
+- [time_of_day_resolution](capabilities/time_of_day_resolution/): Event times are real clock times; which events are date-only or sit at midnight or at a constructed time.
+- [end_of_record](capabilities/end_of_record/): What marks the end of a subject's data, and how censoring should be handled in label windows.
+- [creatinine](capabilities/creatinine/): Serum or plasma creatinine results, with a known unit.
+- [potassium](capabilities/potassium/): Blood potassium results, with a known unit.
+- [sodium](capabilities/sodium/): Blood sodium results, with a known unit.
+- [glucose](capabilities/glucose/): Blood glucose results (laboratory or point of care), with a known unit.
+- [hemoglobin](capabilities/hemoglobin/): Hemoglobin results, with a known unit.
+- [platelets](capabilities/platelets/): Platelet counts, with a known unit.
+- [wbc](capabilities/wbc/): White blood cell counts, with a known unit.
+- [bicarbonate](capabilities/bicarbonate/): Bicarbonate results, with a known unit.
+- [map](capabilities/map/): Mean arterial pressure measurements (invasive or non-invasive), as a recorded item rather than computed.
+- [spo2](capabilities/spo2/): Peripheral oxygen saturation measurements.
+- [label_leak_families](capabilities/label_leak_families/): The code families that reveal a label if left in the input window on this dataset, and what to exclude.
+- [cohort_size_caveats](capabilities/cohort_size_caveats/): Publicly documented caveats about cohort size or label prevalence for tasks on this dataset.
+
+## Other pages
+
+- [problems/matrix/](problems/matrix/): dataset × problem matrix
+- [problems/high-severity/](problems/high-severity/): all high-severity findings
+- [porting-checklist/](porting-checklist/): checklist for porting an ACES task
+- [tasks/](tasks/): MEDS-DEV tasks; one page per task at tasks/<name>/
+- [tasks/matrix/](tasks/matrix/): dataset × task portability matrix
+- [capabilities/](capabilities/): dataset × capability matrix
+- [findings/](findings/): all findings; one page per finding at findings/<ID>/
+- [evidence/](evidence/): evidence records per dataset
+- [etls/](etls/): ETLs and releases
+- [graph/](graph/): graph model and vocabulary
+- [sources/method/](sources/method/): sources and method
+- [sources/coverage/](sources/coverage/): coverage and gaps
+- [sources/issue-log/](sources/issue-log/): combined issue log
+- [cite/](cite/): how to cite
+- [agents/](agents/): description of the machine-readable files

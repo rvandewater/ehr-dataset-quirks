@@ -1,0 +1,135 @@
+# Dataset profile. Schema: schema/dataset.schema.json. See AGENTS.md.
+id: MedAlign
+name: MedAlign
+summary: >-
+  Clinician-written instruction-following benchmark over 275 full Stanford EHRs (STARR-OMOP) including de-identified
+  note text. Test-only, selected by retrieval against the instructions, and too small for prediction tasks; no MEDS-DEV
+  entry.
+proposed_tags: []
+identity:
+  host: Redivis (Stanford Shah Lab)
+  landing_page: https://redivis.com/datasets/48nr-frxd97exb
+  access: >-
+    MedAlign Data Set License 1.0, CITI training, DUA; 7-10 business days; no non-HIPAA-compliant APIs
+  licence: MedAlign Data Set License 1.0
+  latest_version: v1.3
+  latest_version_date: '2025-03-30'
+  version_verified_from: https://redivis.com/api/v1/datasets/shahlab.medalign:48nr/versions
+  doi: 10.57761/5b7c-pm72
+  population: >-
+    275 patients retrieved for clinician instructions from a 77,200-patient subsample; 90+ removed
+  sites: Stanford Medicine
+  years: Not recoverable (dates jittered)
+  sizes: >-
+    patients: 275; instructions: 983; reference responses: 303; notes: 46252; note types: 128; measurement rows:
+    248889; visit occurrence rows: 29252; death rows: 4
+  sizes_source: README (instructions, responses, notes); Redivis table overview (row counts)
+version_history:
+- {version: v1.0, date: '2024-12-06', changes: No public notes (creation date from the Redivis API), source: 'https://redivis.com/api/v1/datasets/shahlab.medalign:48nr/versions'}
+- {version: v1.1, date: '2025-01-22', changes: No public notes (creation date from the Redivis API), source: 'https://redivis.com/api/v1/datasets/shahlab.medalign:48nr/versions'}
+- {version: v1.2, date: '2025-02-15', changes: No public notes (creation date from the Redivis API), source: 'https://redivis.com/api/v1/datasets/shahlab.medalign:48nr/versions'}
+- {version: v1.3, date: '2025-03-30', changes: No public notes (creation date from the Redivis API), source: 'https://redivis.com/api/v1/datasets/shahlab.medalign:48nr/versions'}
+structure_time: >-
+  Person-level OMOP record; dates jittered per patient; each instruction is anchored at the record's last timestamp.
+coding_systems: OMOP vocabularies (STARR-OMOP); not verified per table.
+etl:
+  repo: null
+  version_read: null
+  commit_read: null
+  release_date: null
+  builds_on: null
+  tables_mapped: []
+  tables_not_mapped: []
+  notes: >-
+    No dedicated MEDS ETL. A MEDS folder ships on Redivis (converter undocumented). The benchmark code renders OMOP
+    as XML.
+  other_routes:
+  - {name: OMOP_MEDS, url: 'https://github.com/rvandewater/OMOP_MEDS', note: Generic OMOP route; does not emit note
+      text}
+  - {name: meds_etl (meds_etl_omop), url: 'https://github.com/Medical-Event-Data-Standard/meds_etl', note: Emits
+      note_text as text value; superseded}
+meds_dev:
+  entry: []
+  commit_read: ec074667122d11295a34cf8743fd713b45f00a81
+  etl_version_pinned: null
+  tasks_listed: 0
+  tasks_notes: No MEDS-DEV dataset entry.
+citations:
+- key: fleming2024medalign
+  role: paper
+  required: true
+  text: >-
+    Fleming SL, et al. MedAlign: A Clinician-Generated Dataset for Instruction Following with Electronic Medical
+    Records. AAAI 2024. doi:10.1609/AAAI.V38I20.30205
+  source: >-
+    https://github.com/som-shahlab/medalign/blob/4a88e4744ea31b1fdea8b191fdc9e4dc05cf624e/README.md
+  bibtex: null
+- {key: medalign_redivis, role: dataset, required: false, text: 'Shah Lab. MedAlign. Redivis, 2025. doi:10.57761/5b7c-pm72',
+  source: 'https://api.datacite.org/dois/10.57761/5b7c-pm72', bibtex: null}
+issue_log:
+- date: '2023-10-23'
+  repo: som-shahlab/medalign
+  number: 2
+  kind: issue
+  state: closed
+  url: https://github.com/som-shahlab/medalign/issues/2
+  title: instruction-dataset
+  takeaway: Only issue in the repository; body not read.
+  findings: []
+not_affected:
+- tag: time:relative-time
+  statement: Timestamps are absolute (jittered) datetimes.
+  supported_by: [EV-0907]
+gaps:
+- {what: Converter and version behind the MEDS folder on Redivis, tried: Redivis API table list; no description}
+- {what: Redivis release notes v1.0-v1.3, tried: Redivis public API}
+- {what: Overlap with EHRSHOT/INSPECT cohorts and with Stanford foundation-model pretraining data, tried: 'Paper,
+    README, Redivis text'}
+- {what: Share of midnight timestamps and billing rows in MedAlign's OMOP tables, tried: No public aggregate found;
+    no data access by design}
+- {what: Verbatim BibTeX and full author list, tried: README BibTeX seen earlier in the session but not retained;
+    key and DOI recorded}
+- {what: Age range (presence of minors), tried: Paper example only}
+- {what: Why '3.6M events' exceeds the public OMOP row counts, tried: README and Redivis table overview}
+- {what: AAAI proceedings page content, tried: Linked from Redivis; arXiv v2 read instead}
+- {what: 'Repository sample data files and issue #2', tried: Deliberately not opened (sample EHR content)}
+sources_read:
+- url: >-
+    https://github.com/som-shahlab/medalign/blob/4a88e4744ea31b1fdea8b191fdc9e4dc05cf624e/README.md
+  type: docs
+  note: som-shahlab/medalign README.md
+- {url: 'https://redivis.com/datasets/48nr-frxd97exb', type: landing-page, note: 'MedAlign on Redivis (overview,
+    usage, table list; read through the public Redivis API)'}
+- url: https://arxiv.org/abs/2308.14089v2
+  type: paper
+  note: >-
+    Fleming et al., MedAlign: A Clinician-Generated Dataset for Instruction Following with Electronic Medical Records
+    (arXiv 2308.14089v2)
+- url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/times.md
+  type: docs
+  note: 'OMOP_MEDS docs: times (v0.7.0)'
+- url: >-
+    https://github.com/som-shahlab/femr/blob/a67aad87c44c4ec9581c65d079287b27ceb391fc/src/femr/transforms/stanford.py
+  type: code
+  note: FEMR transforms/stanford.py (STARR-OMOP transforms)
+- url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/notes.md
+  type: docs
+  note: 'OMOP_MEDS docs: notes (v0.7.0)'
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py
+  type: code
+  note: meds_etl src/meds_etl/omop.py
+- {url: 'https://redivis.com/api/v1/datasets/shahlab.medalign:48nr/versions', type: landing-page, note: 'Redivis
+    API: MedAlign version list'}
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets
+  type: code
+  note: MEDS-DEV datasets folder (no MedAlign entry)
+- url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/redivis.md
+  type: docs
+  note: 'OMOP_MEDS docs: Redivis datasets (v0.7.0)'
+- {url: 'https://api.datacite.org/dois/10.57761/5b7c-pm72', type: landing-page, note: 'DataCite record for 10.57761/5b7c-pm72
+    (MedAlign, Redivis, 2025)'}

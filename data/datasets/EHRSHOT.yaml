@@ -1,0 +1,339 @@
+# Dataset profile. Schema: schema/dataset.schema.json. See AGENTS.md.
+id: EHRSHOT
+name: EHRSHOT
+summary: >-
+  Longitudinal structured EHR of 6,739 adult patients of Stanford Medicine (STARR-OMOP, Epic), released with 15
+  few-shot benchmark tasks. The cohort was selected on the task labels, dates are shifted to 2100-2200, and text
+  is removed. Three releases with different content exist (FEMR/CSV, MEDS, full OMOP tables).
+identity:
+  host: Redivis (Stanford Shah Lab)
+  landing_page: https://redivis.com/datasets/53gc-8rhx41kgt
+  access: >-
+    Verified institutional email, EHRSHOT Data Set License 1.0, research description, CITI training; 7-10 business
+    days; no redistribution
+  licence: >-
+    EHRSHOT Data Set License 1.0 (credentialed; modelled on PhysioNet 1.5.0); benchmark code Apache 2.0
+  latest_version: v3.2
+  latest_version_date: '2025-01-22'
+  version_verified_from: https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions
+  doi: 10.57761/0gv9-nd83
+  population: >-
+    Adults aged 19-88 with at least 10 events, selected per task from about 3.67M STARR-OMOP patients
+  sites: >-
+    Stanford Medicine (Stanford Health Care and Lucile Packard Children's Hospital records in STARR-OMOP), single
+    centre
+  years: Not recoverable (dates shifted to 2100-2200); source years not stated in the sources read
+  sizes: >-
+    patients: 6739; events: 41661637; visits: 921499; tasks: 15; omop person rows: 6731; omop measurement rows:
+    40242868; omop death rows: 680
+  sizes_source: >-
+    ehrshot-benchmark README (patients, events, visits); Redivis table overview (OMOP row counts)
+version_history:
+- {version: v1.0, date: '2024-05-07', changes: First Redivis version (creation date from the API; no public notes),
+  source: 'https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions'}
+- {version: v2.0, date: '2024-06-01', changes: 'No public notes; splits were released in June 2024 per ehrshot-benchmark
+    #2', source: 'https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions'}
+- {version: v2.1, date: '2024-06-28', changes: No public notes, source: 'https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions'}
+- {version: v2.2, date: '2024-10-09', changes: No public notes, source: 'https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions'}
+- {version: v3.0, date: '2024-12-11', changes: No public notes, source: 'https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions'}
+- {version: v3.1, date: '2024-12-17', changes: No public notes, source: 'https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions'}
+- {version: v3.2, date: '2025-01-22', changes: Current version; no public notes, source: 'https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions'}
+structure_time: >-
+  Person-level longitudinal timelines (median 7.8 years) with overlapping visits. Dates are shifted per patient
+  into 2100-2200. Events without a time of day are at 23:59:00 (official release) or 23:59:59 (OMOP_MEDS). Visits
+  have only a start event in the official MEDS release; the OMOP tables have visit_occurrence and visit_detail with
+  ends.
+coding_systems: >-
+  OMOP vocabularies as '<vocab>/<code>': SNOMED, LOINC, RxNorm, CPT4, ICD9CM/ICD10CM (source codes), Visit, Stanford-local
+  STANFORD_* vocabularies, CARE_SITE/<id>.
+etl:
+  repo: https://github.com/som-shahlab/ehrshot-benchmark
+  version_read: EHRSHOT => MEDS ETL 1.0 (no repository releases)
+  commit_read: a7cfb5298f99504740387bad8b55b9c9fa4578a3
+  release_date: null
+  builds_on: FEMR 0.1.16 extract of STARR-OMOP; MEDS 0.3.3
+  tables_mapped: ['FEMR events (subject_id, time, code, numeric_value, text_value, unit, omop_table)', official
+      splits, benchmark labels]
+  tables_not_mapped: [event end times, visit_id, code descriptions, OMOP tables outside the FEMR extract]
+  notes: >-
+    The official MEDS release is a conversion of the FEMR release, after FEMR's Stanford transforms (billing codes
+    to visit end, midnight to 23:59, visit start to first event).
+  other_routes:
+  - {name: OMOP_MEDS 0.7.0 on the EHRSHOT-OMOP tables (MEDS-DEV EHRShot-OMOP), url: 'https://github.com/rvandewater/OMOP_MEDS',
+    note: 'OMOP_VERSION=5.3, midnight_is_unknown_time=auto, billing guard on, random splits'}
+  - {name: meds_etl 0.3.8 (EHRSHOT_OMOP_MEDS.zip on Redivis), url: 'https://github.com/Medical-Event-Data-Standard/meds_etl',
+    note: 'No billing guard, midnight kept'}
+meds_dev:
+  entry: [EHRShot, EHRShot-OMOP]
+  commit_read: ec074667122d11295a34cf8743fd713b45f00a81
+  etl_version_pinned: 'EHRShot: official EHRSHOT_MEDS.zip (not built); EHRShot-OMOP: OMOP_MEDS==0.7.0'
+  tasks_listed: {EHRShot: 48, EHRShot-OMOP: 52}
+  tasks_notes: >-
+    EHRShot: 15 lab, 26 disease_progression, 7 mortality/fixed_horizon. EHRShot-OMOP adds length_of_stay/icu (2),
+    mortality/decompensation/icu_hourly_24h and readmission/icu/30d. Counted by grepping supported_datasets in the
+    task files.
+citations:
+- key: wornow2023ehrshot
+  role: paper
+  required: true
+  text: >-
+    Wornow M, Thapa R, Steinberg E, Fries J, Shah N. EHRSHOT: An EHR Benchmark for Few-Shot Evaluation of Foundation
+    Models. arXiv:2307.02028 (2023).
+  source: >-
+    https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/README.md
+  bibtex: |-
+    @article{wornow2023ehrshot,
+      title={EHRSHOT: An EHR Benchmark for Few-Shot Evaluation of Foundation Models},
+      author={Michael Wornow and Rahul Thapa and Ethan Steinberg and Jason Fries and Nigam Shah},
+      year={2023},
+      eprint={2307.02028},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG}
+    }
+- {key: ehrshot_redivis, role: dataset, required: false, text: 'Shah Lab. EHRSHOT. Redivis, 2025. doi:10.57761/0gv9-nd83',
+  source: 'https://api.datacite.org/dois/10.57761/0gv9-nd83', bibtex: null}
+issue_log:
+- date: '2023-07-18'
+  repo: som-shahlab/ehrshot-benchmark
+  number: 2
+  kind: issue
+  state: closed
+  url: https://github.com/som-shahlab/ehrshot-benchmark/issues/2
+  title: Splits
+  takeaway: Official splits were released on Redivis in June 2024.
+  findings: [EHRSHOT-I002]
+- date: '2024-06-21'
+  repo: som-shahlab/ehrshot-benchmark
+  number: 11
+  kind: issue
+  state: closed
+  url: https://github.com/som-shahlab/ehrshot-benchmark/issues/11
+  title: visit_id
+  takeaway: visit_id is unreliable; about half of events have none; visits overlap.
+  findings: [EHRSHOT-M005]
+- date: '2024-10-29'
+  repo: som-shahlab/ehrshot-benchmark
+  number: 20
+  kind: issue
+  state: closed
+  url: https://github.com/som-shahlab/ehrshot-benchmark/issues/20
+  title: Note on identifying visit types
+  takeaway: ICU events are found through visit_detail and care-site codes.
+  findings: [EHRSHOT-C007]
+- date: '2025-05-01'
+  repo: som-shahlab/ehrshot-benchmark
+  number: 26
+  kind: issue
+  state: closed
+  url: https://github.com/som-shahlab/ehrshot-benchmark/issues/26
+  title: Patients without labels
+  takeaway: 437 patients have no label.
+  findings: [EHRSHOT-M004]
+- date: '2025-05-13'
+  repo: som-shahlab/ehrshot-benchmark
+  number: 27
+  kind: issue
+  state: closed
+  url: https://github.com/som-shahlab/ehrshot-benchmark/issues/27
+  title: Split ratio
+  takeaway: Splits follow the source database's hash split; person IDs unchanged.
+  findings: [EHRSHOT-L006, EHRSHOT-I004]
+- date: '2026-01-14'
+  repo: som-shahlab/ehrshot-benchmark
+  number: 32
+  kind: issue
+  state: open
+  url: https://github.com/som-shahlab/ehrshot-benchmark/issues/32
+  title: codes.parquet descriptions
+  takeaway: Code metadata lacks descriptions.
+  findings: [EHRSHOT-C005]
+- date: '2026-05-20'
+  repo: som-shahlab/ehrshot-benchmark
+  number: 34
+  kind: issue
+  state: closed
+  url: https://github.com/som-shahlab/ehrshot-benchmark/issues/34
+  title: Numeric values
+  takeaway: MEDS release keeps raw values.
+  findings: [EHRSHOT-E001]
+- date: '2026-06-03'
+  repo: som-shahlab/ehrshot-benchmark
+  number: 35
+  kind: issue
+  state: open
+  url: https://github.com/som-shahlab/ehrshot-benchmark/issues/35
+  title: Birth code
+  takeaway: Birth code differs from what FEMR 0.2.3 expects.
+  findings: [EHRSHOT-C006]
+- date: '2026-12-07'
+  repo: rvandewater/OMOP_MEDS
+  number: 122
+  kind: issue
+  state: open
+  url: https://github.com/rvandewater/OMOP_MEDS/issues/122
+  title: Billing rows without a visit that copy a visit-linked billing row stay on their date
+  takeaway: 53,763 visit-less billing copies in EHRSHOT v3.2 are not moved by the guard.
+  findings: [EHRSHOT-L004]
+- date: '2026-11-28'
+  repo: rvandewater/OMOP_MEDS
+  number: 54
+  kind: issue
+  state: closed
+  url: https://github.com/rvandewater/OMOP_MEDS/issues/54
+  title: Midnight-filled datetimes are kept at 00:00:00
+  takeaway: 16% of EHRSHOT events were at midnight under 0.6.0.
+  findings: [EHRSHOT-L005]
+- date: '2026-11-28'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 393
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/393
+  title: Support tasks whose labels are supplied by the dataset
+  takeaway: CheXpert task cannot be expressed in ACES.
+  findings: [EHRSHOT-S005, EHRSHOT-M001]
+not_affected:
+- tag: time:relative-time
+  statement: Timestamps are absolute (shifted) datetimes, not offsets from admission.
+  supported_by: [EV-0840]
+- tag: coding:icd-version-mix
+  statement: >-
+    Diagnosis predicates use standard SNOMED concepts with descendants, so ICD-9/ICD-10 mixing does not affect them.
+  supported_by: [EV-0860]
+gaps:
+- what: Release notes for Redivis versions v1.0-v3.2
+  tried: >-
+    Redivis public API (dataset, versions, tables); no notes exposed; landing page is JS-rendered
+- what: Real release dates per version
+  tried: >-
+    API createdAt used; the API's releasedAt field shows one identical 2026 date for all versions and was not used
+- {what: Source of death records (hospital only vs linked registry) and death completeness, tried: 'Paper, Redivis
+    text, README, MEDS-DEV READMEs'}
+- {what: Calendar years covered by the source data, tried: Paper and Redivis text; not stated}
+- {what: 'Whether EHRSHOT, INSPECT and MedAlign patients overlap or share person IDs', tried: All three papers and
+    Redivis pages; none states it}
+- {what: NeurIPS proceedings BibTeX entry, tried: Only the arXiv BibTeX from the repository README was read}
+- {what: STARR-OMOP paper full text (only the arXiv abstract was read), tried: arxiv.org/abs/2003.10534}
+- {what: Share of potassium results with unit mg/dL (effect of the factor-18 conversion), tried: Code only; no data
+    access by design}
+- {what: 'ehrshot-benchmark issues #31 and #33', tried: 'Listed, bodies not read'}
+- {what: Contents of EHRSHOT_OMOP_MEDS.zip, tried: Only its Redivis description was read}
+sources_read:
+- url: https://arxiv.org/html/2307.02028v3
+  type: paper
+  note: >-
+    Wornow et al., EHRSHOT: An EHR Benchmark for Few-Shot Evaluation of Foundation Models (arXiv 2307.02028v3)
+- {url: 'https://github.com/som-shahlab/ehrshot-benchmark/issues/27', type: issue, note: 'ehrshot-benchmark #27
+    (splits ratio)'}
+- url: https://redivis.com/datasets/53gc-8rhx41kgt
+  type: landing-page
+  note: >-
+    EHRSHOT on Redivis (overview, methodology, usage, table list; read through the public Redivis API)
+- url: >-
+    https://github.com/som-shahlab/femr/blob/a67aad87c44c4ec9581c65d079287b27ceb391fc/src/femr/transforms/stanford.py
+  type: code
+  note: FEMR transforms/stanford.py (STARR-OMOP transforms)
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md
+  type: docs
+  note: MEDS-DEV datasets/EHRShot-OMOP/README.md
+- url: https://github.com/rvandewater/OMOP_MEDS/issues/122
+  type: issue
+  note: >-
+    OMOP_MEDS #122: Billing rows without a visit that copy a visit-linked billing row stay on their date
+- url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/record-type.md
+  type: docs
+  note: 'OMOP_MEDS docs: record type and billing leak guard (v0.7.0)'
+- {url: 'https://github.com/rvandewater/OMOP_MEDS/issues/54', type: issue, note: 'OMOP_MEDS #54: Midnight-filled
+    datetimes are kept at 00:00:00 and leak same-day events'}
+- url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/times.md
+  type: docs
+  note: 'OMOP_MEDS docs: times (v0.7.0)'
+- url: >-
+    https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/labelers/ehrshot.py
+  type: code
+  note: ehrshot-benchmark labelers/ehrshot.py
+- url: >-
+    https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/README.md
+  type: docs
+  note: ehrshot-benchmark README.md
+- url: >-
+    https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/scripts/convert_to_meds.py
+  type: code
+  note: ehrshot-benchmark convert_to_meds.py
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot/README.md
+  type: docs
+  note: MEDS-DEV datasets/EHRShot/README.md
+- url: >-
+    https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/labelers/omop.py
+  type: code
+  note: ehrshot-benchmark labelers/omop.py
+- url: >-
+    https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/labelers/core.py
+  type: code
+  note: ehrshot-benchmark labelers/core.py
+- url: >-
+    https://github.com/som-shahlab/ehrshot-website/blob/8980032dde43264aa8dd1ec2cf60752a1c660a00/content/docs/intro/dataset.md
+  type: docs
+  note: 'ehrshot-website docs: dataset'
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/393', type: issue, note: 'MEDS-DEV #393:
+    Support tasks whose labels are supplied by the dataset'}
+- {url: 'https://github.com/som-shahlab/ehrshot-benchmark/issues/26', type: issue, note: 'ehrshot-benchmark #26
+    (patients without labels)'}
+- {url: 'https://github.com/som-shahlab/ehrshot-benchmark/issues/11', type: issue, note: 'ehrshot-benchmark #11
+    (visit_id)'}
+- url: >-
+    https://github.com/som-shahlab/femr/blob/a67aad87c44c4ec9581c65d079287b27ceb391fc/src/femr/post_etl_pipelines/stanford.py
+  type: code
+  note: FEMR post_etl_pipelines/stanford.py
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot/predicates.yaml
+  type: code
+  note: MEDS-DEV datasets/EHRShot/predicates.yaml
+- {url: 'https://github.com/som-shahlab/ehrshot-benchmark/issues/32', type: issue, note: 'ehrshot-benchmark #32
+    (codes.parquet descriptions)'}
+- {url: 'https://github.com/som-shahlab/ehrshot-benchmark/issues/35', type: issue, note: 'ehrshot-benchmark #35
+    (birth code)'}
+- {url: 'https://github.com/som-shahlab/ehrshot-benchmark/issues/20', type: issue, note: 'ehrshot-benchmark #20
+    (ICU events)'}
+- url: >-
+    https://github.com/som-shahlab/ehrshot-website/blob/8980032dde43264aa8dd1ec2cf60752a1c660a00/content/docs/intro/benchmark.md
+  type: docs
+  note: 'ehrshot-website docs: benchmark'
+- {url: 'https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions', type: landing-page, note: 'Redivis
+    API: EHRSHOT version list'}
+- {url: 'https://github.com/som-shahlab/ehrshot-benchmark/issues/2', type: issue, note: 'ehrshot-benchmark #2 (splits)'}
+- {url: 'https://shahlab.stanford.edu/doku.php?id=ehrshot_license', type: docs, note: EHRSHOT Credentialed Health
+    Data License (Shah Lab wiki)}
+- {url: 'https://github.com/som-shahlab/ehrshot-benchmark/issues/34', type: issue, note: 'ehrshot-benchmark #34
+    (raw numeric values)'}
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot/dataset.yaml
+  type: code
+  note: MEDS-DEV datasets/EHRShot/dataset.yaml
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/requirements.txt
+  type: code
+  note: MEDS-DEV datasets/EHRShot-OMOP/requirements.txt
+- {url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/411', type: issue, note: 'MEDS-DEV #411:
+    EHRShot README says three task categories; the paper defines four'}
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/predicates.yaml
+  type: code
+  note: MEDS-DEV datasets/EHRShot-OMOP/predicates.yaml
+- {url: 'https://github.com/rvandewater/OMOP_MEDS/issues/94', type: issue, note: 'OMOP_MEDS #94: Tracking: extract
+    more from OMOP tables (survey results)'}
+- url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/visits.md
+  type: docs
+  note: 'OMOP_MEDS docs: visits (v0.7.0)'
+- url: https://arxiv.org/abs/2003.10534
+  type: paper
+  note: >-
+    Datta et al., A new paradigm for accelerating clinical data science at Stanford Medicine (STARR-OMOP), arXiv
+    2003.10534 (abstract only)
+- {url: 'https://api.datacite.org/dois/10.57761/0gv9-nd83', type: landing-page, note: 'DataCite record for DOI 10.57761/0gv9-nd83
+    (EHRSHOT, Redivis, 2025)'}

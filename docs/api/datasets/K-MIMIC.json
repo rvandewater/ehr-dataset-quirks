@@ -1,0 +1,33 @@
+{
+ "generated_from": "data/",
+ "last_checked": "2026-12-09",
+ "site": "https://example.org/ehr-dataset-quirks/",
+ "registry": {
+  "id": "K-MIMIC",
+  "title": "Synthetic K-MIMIC",
+  "name": "Synthetic K-MIMIC (SYN-ICU)",
+  "group": "synthetic",
+  "host": "KHDP (Korean Health Data Platform)",
+  "latest_version": "to-be-verified",
+  "etl_repo": "rvandewater/K_MIMIC_MEDS (no release yet); ji-ch01/K-MIMIC-MEDS (earlier ETL)",
+  "etl_latest_release": null,
+  "meds_dev_entries": []
+ },
+ "profile": {},
+ "versions": [
+  {
+   "version": "to-be-verified",
+   "date": null,
+   "changes": null,
+   "source": null,
+   "latest": true
+  }
+ ],
+ "findings": [],
+ "task_support": {},
+ "meds_dev": {
+  "commit": "ec074667122d11295a34cf8743fd713b45f00a81",
+  "entries": {}
+ },
+ "evidence": []
+}

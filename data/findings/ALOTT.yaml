@@ -1,0 +1,738 @@
+# Findings of one dataset. Schema: schema/finding.schema.json. Evidence records: data/evidence/. See AGENTS.md.
+dataset: ALOTT
+findings:
+- id: ALOTT-I001
+  title: ALOTT has a single release, 1.0.0 (PhysioNet, 2025-03-19)
+  statement: >-
+    The PhysioNet page lists only version 1.0.0, published March 19, 2025 (version DOI 10.13026/sbq5-dy17, latest-version
+    DOI 10.13026/46e5-hh23); its release notes say 'Version 1.0.0 is the first public release of the ALOTT Database'.
+    The references mention a 'Pre Publication Release (Version v0.0.1)' of the authors' software on Zenodo, which
+    is code, not data.
+  scope: dataset
+  dataset_version: 1.0.0
+  tags: ['identity:version-change']
+  severity: info
+  supported_by: [EV-1242]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-I002
+  title: >-
+    Restricted (not credentialed) PhysioNet access; no describing paper, no demo, and the promised data dictionary
+    is not public
+  statement: >-
+    Access needs a PhysioNet account and the PhysioNet Restricted Health Data Use Agreement 1.5.0 (licence: PhysioNet
+    Restricted Health Data License 1.5.0); no training is required, although the ETL README calls it 'a credentialed
+    release'. The landing page is the only description: it documents the ten EMR tables at table level, names no
+    EMR columns and says 'a full data dictionary can be found in the repository', but the authors' repository (Carescape,
+    last commit 2023-05-10) holds only processing notebooks and a README that still says 'future open access publication
+    here'. No peer-reviewed data descriptor was found. There is no demo subset.
+  scope: dataset
+  dataset_version: 1.0.0
+  tags: ['identity:access', 'quality:documentation-drift']
+  severity: medium
+  supported_by: [EV-1242, EV-1243, EV-1244, EV-1245]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-I003
+  title: >-
+    Cohort: admissions to telemetry-monitored beds of a cancer hospital and a heart hospital, Sept 2018 to Nov 2020
+  statement: >-
+    ALOTT is 'a pilot project that gathered telemetry data from 270 beds and over 15,000 hospital admissions from
+    September 2018 through November 2020 at The James Cancer Hospital and Ross Heart Hospital' (Ohio State University).
+    EMR data were provided only 'for patients that were included in the bedside monitor dataset', at the hospital-admission
+    level. The population is therefore oncology and cardiology inpatients on monitored beds, 57.8% male, with a
+    median hospital stay of 69 h and a median ICU stay of 128 h. A full MEDS build has 18,472 subjects; 47.5% of
+    hospital stays have an ICU admission. It is not a general hospital population.
+  scope: dataset
+  dataset_version: 1.0.0
+  tables: [admission]
+  tags: ['missing:partial-cohort']
+  severity: medium
+  supported_by: [EV-1242, EV-1246, EV-0307]
+  related:
+  - {id: ALOTT-M001, relation: related_to}
+  - {id: ALOTT-T010, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-T001
+  title: Dates are shifted by a random -180..+180 days per patient; the time of day is kept
+  statement: >-
+    Each patient (aMRN) was assigned 'a random offset between -180 and 180 days' and all dates were shifted by it;
+    'the time of day was not shifted'. Intervals within a patient are preserved, and shifted dates stay within half
+    a year of the truth (a full build spans roughly the real collection years), so year and season are blurred rather
+    than removed and day of week is lost. Because shifts differ per patient, calendar-based splits and cross-patient
+    ordering are unreliable.
+  scope: dataset
+  dataset_version: 1.0.0
+  tags: ['time:date-shifted']
+  severity: low
+  supported_by: [EV-1242, EV-1247, EV-1248]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-T002
+  title: 'No age and no birth date anywhere: no MEDS_BIRTH, and age filters cannot be applied'
+  statement: >-
+    The landing page states 'The honest broker did not provide ages, and it is not a populated variable in this
+    dataset' (the authors' export code still lists an Age column in the demographics output). The ETL therefore
+    emits no MEDS_BIRTH and no age event (n_subjects_with_birth = 0). MEDS-DEV notes that 'the tasks' adult filter
+    excludes no one': any task that restricts or stratifies by age silently runs on the whole cohort, and age, a
+    strong predictor in every comparison dataset, is unavailable as a feature.
+  scope: dataset
+  dataset_version: 1.0.0
+  tables: [demographics]
+  tags: ['missing:concept-absent', 'quality:documentation-drift']
+  severity: high
+  affects_tasks: [abnormal_lab, readmission, length_of_stay, new_diagnosis, disease_progression]
+  supported_by: [EV-1242, EV-1248, EV-1249, EV-1250, EV-1246]
+  related:
+  - {id: ALOTT-L001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-T003
+  title: >-
+    Labs and orders carry only a date: the ETL places orders and results at 23:59:59 of that day
+  statement: >-
+    In the published files, labs and orders have a shifted order date and result date without a time of day (the
+    authors' export code computed separate time columns, but the release keeps only the date). The ETL stamps LAB//ORDERED,
+    LAB//RESULT, ORDER//ORDERED and ORDER//RESULT events at the end of the day (23:59:59), reasoning that midnight
+    'would make a result visible before it existed'. Consequences: a result is visible up to a day late; a same-day
+    order and its result share one timestamp; results of the discharge day fall after the HOSPITAL_DISCHARGE event;
+    and windows such as 'first 24 h after admission' act as calendar days (input = labs of the admission day, target
+    = labs of the next day).
+  scope: etl
+  dataset_version: 1.0.0
+  etl_version: 0.2.0 (commit c040534)
+  observed_in: [ALOTT_MEDS@0.2.0]
+  tables: [labs, orders]
+  tags: ['time:date-only', 'time:placeholder-timestamps', 'etl:design-choice', 'quality:events-outside-stay']
+  severity: high
+  affects_tasks: [abnormal_lab, length_of_stay, icu_transfer, readmission]
+  mitigation: >-
+    Use day-granular windows for lab features and labels; for prediction at discharge add a one-day margin so that
+    discharge-day results are not counted as post-discharge.
+  supported_by: [EV-1251, EV-1252, EV-1253, EV-1248, EV-1250]
+  related:
+  - {id: ALOTT-T004, relation: related_to}
+  - {id: ALOTT-T005, relation: related_to}
+  - {id: ALOTT-S005, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-T004
+  title: >-
+    Medication order start and end are dates (always 00:00:00), placed at 23:59:59; only administrations have a
+    time of day
+  statement: >-
+    In the medications table every row is one administration that repeats its order's start and end; those two are
+    'datetimes in form but always 00:00:00 in the release'. The ETL emits MEDICATION//START//<drug>//<dose unit>
+    and MEDICATION//END//<drug> at 23:59:59 of their dates and MEDICATION//MAR//<drug>//<action>//<dose unit> at
+    the recorded administration time. A drug's first administration therefore usually precedes its own START event,
+    and the medication order date is not extracted.
+  scope: etl
+  dataset_version: 1.0.0
+  etl_version: 0.2.0 (commit c040534)
+  observed_in: [ALOTT_MEDS@0.2.0]
+  tables: [medications]
+  tags: ['time:date-only', 'time:placeholder-timestamps', 'etl:design-choice', 'time:ties-ordering']
+  severity: medium
+  supported_by: [EV-1254, EV-1255]
+  related:
+  - {id: ALOTT-T003, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-T005
+  title: Identical same-day events are merged and same-day results cannot be ordered
+  statement: >-
+    Because labs, orders and medication start/end have day resolution, several rows collapse onto one timestamp.
+    The ETL notes that 'fewer lab, order and medication start/stop events come out than raw rows because identical
+    events are merged': two results of the same component with the same value on one day become one event, and results
+    with different values on one day keep no order. Tasks that use the 'first' or 'last' value of a day, or count
+    measurements, are affected.
+  scope: etl
+  dataset_version: 1.0.0
+  etl_version: 0.2.0 (commit c040534)
+  observed_in: [ALOTT_MEDS@0.2.0]
+  tables: [labs, orders, medications]
+  tags: ['time:ties-ordering', 'time:resolution', 'etl:design-choice']
+  severity: medium
+  affects_tasks: [abnormal_lab]
+  supported_by: [EV-1256]
+  related:
+  - {id: ALOTT-T003, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-T006
+  title: >-
+    ICU stays have only a start and an end time (no unit); some ICU stamps precede the hospital admission
+  statement: >-
+    The icu table of the release 'keeps only the ICU stay's times, not which unit it was' (the authors' export code
+    had department and event-type columns that are not in the published file). The ETL emits bare ICU_ADMISSION
+    and ICU_DISCHARGE events with hadm_id. A MEDS-DEV audit reports that ALOTT's 'ICU times look date-only': at
+    least 35.0% of the negatives of icu_transfer/in_hospital/first_24h have their only ICU stamp in the 24 h before
+    the hospital admission, so the task's windows miss an ICU stay that had effectively already begun. The landing
+    page reports a median ICU length of stay of 128 h.
+  scope: dataset
+  dataset_version: 1.0.0
+  tables: [icu]
+  tags: ['structure:stay-definition', 'quality:events-outside-stay', 'time:resolution']
+  severity: high
+  affects_tasks: [icu_transfer, length_of_stay/icu, readmission/icu, abnormal_lab/blood_chemistry/metabolic_acidosis/first_24h]
+  supported_by: [EV-1257, EV-0307, EV-1248, EV-1256]
+  related:
+  - {id: ALOTT-S004, relation: related_to}
+  verification: unverified
+  date_checked: '2026-12-09'
+- id: ALOTT-T007
+  title: 'Bed moves are bare TRANSFER events: no department, room or bed'
+  statement: >-
+    The location table of the release carries only each bed stay's start and end. The ETL emits a literal TRANSFER
+    code at the start time, so ward type (step-down, ICU, floor) cannot be derived from transfers, and care-level
+    features available in other datasets are missing.
+  scope: dataset
+  dataset_version: 1.0.0
+  tables: [location]
+  tags: ['missing:concept-absent']
+  severity: low
+  supported_by: [EV-1258]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-T008
+  title: >-
+    subject_id is aMRN and hadm_id is aCSN; lab results carry the resulting encounter, orders the ordering one
+  statement: >-
+    aMRN (masked patient id) is the MEDS subject_id and aCSN (masked encounter id) is carried as hadm_id. Lab and
+    order results use the resulting encounter (resulting_aCSN, which holds the string 'nan' for unresulted rows
+    and becomes null), while LAB//ORDERED and ORDER//ORDERED use the ordering encounter, so an order and its result
+    can sit under different hadm_id values or have none. Demographics are keyed per encounter in the source but
+    emitted as static subject-level events.
+  scope: etl
+  dataset_version: 1.0.0
+  etl_version: 0.2.0 (commit c040534)
+  observed_in: [ALOTT_MEDS@0.2.0]
+  tables: [labs, orders, demographics]
+  tags: ['structure:stay-definition', 'missing:linkage']
+  severity: low
+  supported_by: [EV-1259, EV-1260]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-T009
+  title: >-
+    Demographics and allergies have no time and become static events, visible from the start of the record
+  statement: >-
+    The release gives no timestamp for allergies or demographics, so the ETL emits GENDER, MARITAL_STATUS, RACE,
+    ETHNICITY, LANGUAGE, BLOOD_TYPE and ALLERGY//<allergen> (reaction in text_value) as static (null-time) events.
+    An allergy or blood type documented during a later admission is thus an input for predictions at an earlier
+    admission; marital status or language that changed between visits yields several static values. Missing demographics
+    produce no event rather than an UNK category.
+  scope: etl
+  dataset_version: 1.0.0
+  etl_version: 0.2.0 (commit c040534)
+  observed_in: [ALOTT_MEDS@0.2.0]
+  tables: [demographics, allergy]
+  tags: ['leakage:future-info-static', 'etl:design-choice']
+  severity: low
+  supported_by: [EV-1261, EV-1246]
+  verification: inferred
+  date_checked: '2026-12-09'
+- id: ALOTT-T010
+  title: 'Records are short: the median span of a subject''s events is 105 days'
+  statement: >-
+    Summary statistics of a full 0.2.0 build give a per-subject span (first to last event) of median 105 days (p25
+    39, p75 246, p95 491 days). EMR data were requested 'at the hospital admission level' for admissions in the
+    telemetry cohort only, so there is no outpatient history and long look-back or long-horizon tasks (multi-year
+    new-diagnosis or disease-progression windows) have little data; most were unlisted for ALOTT.
+  scope: dataset
+  dataset_version: 1.0.0
+  tags: ['missing:partial-cohort', 'missing:death-followup']
+  severity: medium
+  affects_tasks: [new_diagnosis, disease_progression]
+  supported_by: [EV-1246, EV-1242, EV-0387]
+  related:
+  - {id: ALOTT-I003, relation: related_to}
+  - {id: ALOTT-S002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-L001
+  title: >-
+    No death information at all: no death date, no MEDS_DEATH, and no discharge destination that marks a death
+  statement: >-
+    The EMR tables contain no death date or flag, and MEDS-DEV found that 'no discharge destination marks one'.
+    A full build has 0 subjects with MEDS_DEATH. Mortality tasks cannot be defined (mortality/in_icu/first_24h extracts
+    15,135 samples with 0.0% positives), and every task that uses a death predicate for labels, exclusions or censoring
+    (readmission-or-death, 'already dead' exclusions, death-censored windows) silently treats all patients as alive.
+    In-hospital deaths are presumably present as ordinary discharges.
+  scope: dataset
+  dataset_version: 1.0.0
+  tables: [admission]
+  tags: ['leakage:death-source', 'missing:death-followup', 'missing:concept-absent']
+  severity: high
+  affects_tasks: [mortality, readmission/hospital_or_death, disease_progression, new_diagnosis]
+  mitigation: >-
+    Do not use ALOTT for any mortality label; treat readmission-or-death as readmission only and note that deaths
+    are unobserved competing events.
+  supported_by: [EV-1262, EV-1263, EV-1264, EV-1246, EV-1249]
+  related:
+  - {id: ALOTT-S003, relation: related_to}
+  - {id: ALOTT-T002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-L002
+  title: >-
+    Primary and secondary diagnoses are stamped at the discharge time, tied with the discharge event
+  statement: >-
+    The admission table gives a primary and a secondary ICD-10 code list with free-text names per visit, without
+    times. The ETL emits DIAGNOSIS//ICD//10CM//<code> at the discharge time 'as in MIMIC-IV MEDS', with the diagnosis
+    text in text_value and diagnosis_rank PRIMARY/SECONDARY. They share the HOSPITAL_DISCHARGE timestamp, so a prediction
+    'at discharge' with an inclusive input window sees the stay's diagnoses, and a label such as 'diagnosis within
+    N days of admission' is only observable at discharge. On the removed phenotyping tasks ALOTT scored AUROC 0.9979
+    (septicemia), with DIAGNOSIS//ICD//10CM codes as top features.
+  scope: etl
+  dataset_version: 1.0.0
+  etl_version: 0.2.0 (commit c040534)
+  observed_in: [ALOTT_MEDS@0.2.0]
+  tables: [admission]
+  tags: ['leakage:end-of-stay-timestamp', 'leakage:late-timestamped-codes', 'leakage:label-in-codes', 'time:ties-ordering']
+  severity: high
+  affects_tasks: [new_diagnosis/after_admission, readmission/hospital/30d_after_heart_failure_stay, readmission,
+    new_diagnosis/after_discharge_30d_blackout]
+  mitigation: >-
+    For prediction at discharge, either accept that discharge diagnoses are inputs (as on MIMIC-IV) or exclude ^DIAGNOSIS//
+    at the trigger timestamp; never use them for in-stay prediction.
+  supported_by: [EV-1265, EV-0166, EV-0167]
+  related:
+  - {id: ALOTT-L003, relation: related_to}
+  - {id: ALOTT-S006, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-L003
+  title: >-
+    Admission and discharge codes embed admission type, source and discharge destination; reason for visit is in
+    text_value
+  statement: >-
+    HOSPITAL_ADMISSION//<admission type>//<admit source> is emitted at the admission time with REASON_VISIT_NAME
+    as text_value, and HOSPITAL_DISCHARGE//<discharge destination> at the discharge time. The destination in the
+    discharge code (for example hospice or another facility) is outcome information for length-of-stay or disposition
+    tasks if the discharge event falls inside an input window. The source admission table also holds the admission's
+    length of stay on the same row; the ETL does not extract it.
+  scope: etl
+  dataset_version: 1.0.0
+  etl_version: 0.2.0 (commit c040534)
+  observed_in: [ALOTT_MEDS@0.2.0]
+  tables: [admission]
+  tags: ['leakage:label-in-codes', 'leakage:outcome-in-static']
+  severity: low
+  affects_tasks: [length_of_stay/hospital]
+  supported_by: [EV-1266, EV-1242, EV-1248]
+  related:
+  - {id: ALOTT-L002, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-09'
+- id: ALOTT-L004
+  title: >-
+    Emergency response team events, the dataset's intended outcome, are ordinary flowsheet rows without a dedicated
+    code
+  statement: >-
+    ALOTT 'was constructed to facilitate the creation of algorithms to predict ERT events', which are recorded in
+    the nursing flowsheet together with vitals, risk scores (sepsis risk, MEWS, Braden, RASS, GCS) and ventilator
+    use. In MEDS all of these are FLOWSHEET//<FLO_MEAS_ID> with a flow_type column; no predicate identifies ERT
+    events, and the risk scores are themselves clinician- or EHR-computed predictions of deterioration that sit
+    in the inputs of any decompensation task.
+  scope: dataset
+  dataset_version: 1.0.0
+  tables: [flowsheet]
+  tags: ['coding:local-ids', 'leakage:label-in-codes']
+  severity: low
+  supported_by: [EV-1242, EV-1267, EV-1268]
+  verification: inferred
+  date_checked: '2026-12-09'
+- id: ALOTT-M001
+  title: >-
+    Telemetry (alarms, 2-second measurements, waveforms) is the bulk of ALOTT and is not in the MEDS build
+  statement: >-
+    Per admission the release has on average 28,193 telemetry alarms, about 1.0 million 2-second measurements and
+    524,744 waveform segments, stored as per-admission files whose patient and encounter ids are in the file name.
+    The ETL extracts only the ten EMR CSVs (emr-datasets/*). Monitor-derived heart rate, SpO2, blood pressure and
+    alarms are therefore absent from MEDS, although the telemetry measurement files do carry a unit column (muom).
+  scope: etl
+  dataset_version: 1.0.0
+  etl_version: 0.2.0 (commit c040534)
+  observed_in: [ALOTT_MEDS@0.2.0]
+  tables: [alarm, measurement, waveform]
+  tags: ['missing:modality', 'missing:etl-dropped']
+  severity: high
+  supported_by: [EV-1242, EV-1269, EV-1270]
+  related:
+  - {id: ALOTT-M002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-M002
+  title: >-
+    The EMR flowsheet has no blood pressure, heart rate or SpO2: only 13 numeric flowsheet items
+  statement: >-
+    Only 'selected' nursing flowsheets were released. In a full build the flowsheet contributes 13 numeric codes:
+    respiratory rate, temperature, weight, height, risk and acuity scores (sepsis risk, RASS, RASS-to-GCS, Braden,
+    MEWS, GCS) and two ventilator on/off rows. MEDS-DEV states that 'the EMR flowsheet has no blood pressure' (only
+    orders to measure it), so hypotension and MAP-based tasks extract nothing, and there is no charted heart rate
+    or SpO2. Haemodynamic vitals exist only in the unextracted telemetry.
+  scope: dataset
+  dataset_version: 1.0.0
+  tables: [flowsheet]
+  tags: ['missing:concept-absent']
+  severity: high
+  supported_by: [EV-1268, EV-1262, EV-1264, EV-1242]
+  related:
+  - {id: ALOTT-M001, relation: related_to}
+  - {id: ALOTT-M003, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-M003
+  title: >-
+    No units for flowsheet, lab or order values; values indicate weight in ounces, height in inches, temperature
+    in Fahrenheit
+  statement: >-
+    The release records no unit column for flowsheets, labs or orders and its documentation states none, so 96%
+    of the numeric events have a null unit in codes.parquet (only medication doses have units). From aggregate value
+    distributions the ETL maintainer infers: flowsheet weight is in ounces (median about 2,917, i.e. 83 kg), height
+    in inches, temperature in degrees F, and lab medians match US conventional units (mg/dL, mmol/L, g/dL, K/uL).
+    These are inferences, not documented facts; nothing in the data distinguishes a unit change.
+  scope: dataset
+  dataset_version: 1.0.0
+  tables: [flowsheet, labs, orders]
+  tags: ['missing:units', 'coding:value-conventions']
+  severity: high
+  affects_tasks: [abnormal_lab]
+  mitigation: >-
+    Convert flowsheet weight (oz), height (in) and temperature (degF) explicitly before pooling with other datasets;
+    verify lab unit assumptions per code.
+  supported_by: [EV-1268, EV-1271, EV-1272]
+  related:
+  - {id: ALOTT-C003, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-M004
+  title: >-
+    Result values are free text: numeric where it parses, with Epic's 9999999 sentinel for non-numeric results
+  statement: >-
+    Flowsheet (MEAS_VALUE), lab and order results (ORD_VALUE, ORD_NUM_VALUE) are free text. The ETL keeps a numeric_value
+    where the text parses, takes the leading score of scale items charted as '<score>--><label>', keeps the raw
+    string in text_value, and never turns Epic's non-numeric sentinel 9999999 into a number. Comparator results
+    ('<0.5') therefore have a null numeric_value, and the ordered medication dose can be a range ('1-2') kept as
+    text.
+  scope: etl
+  dataset_version: 1.0.0
+  etl_version: 0.2.0 (commit c040534)
+  observed_in: [ALOTT_MEDS@0.2.0]
+  tables: [flowsheet, labs, orders, medications]
+  tags: ['coding:value-conventions', 'missing:censored-values', 'coding:free-text']
+  severity: medium
+  affects_tasks: [abnormal_lab]
+  supported_by: [EV-1267, EV-1252, EV-1249]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-M005
+  title: >-
+    Not extracted by the ETL: telemetry, social history, medication order date and comment columns
+  statement: >-
+    Besides the telemetry, the ETL skips the social_hx table ('no event time other than quit dates, and its *_C
+    columns are Epic category codes whose labels are not in the release'), the medication order date, and comment
+    columns. The admission's length of stay is not emitted (it follows from admission and discharge times).
+  scope: etl
+  dataset_version: 1.0.0
+  etl_version: 0.2.0 (commit c040534)
+  observed_in: [ALOTT_MEDS@0.2.0]
+  tables: [social_hx, medications]
+  tags: ['missing:etl-dropped', 'missing:table']
+  severity: low
+  supported_by: [EV-1273, EV-1249]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-M006
+  title: >-
+    No coded procedures, DRG, notes or microbiology table; orders are the only procedure signal
+  statement: >-
+    The ten EMR tables are allergy, demographics, social_hx, admission, location, icu, orders, labs, medications
+    and flowsheet. There are no procedure codes (CPT/ICD-10-PCS), DRG, clinical notes or separate microbiology table.
+    The orders table 'holds every order type except labs; roughly half carry a single result', coded by Epic PROC_ID
+    under ORDER//ORDERED//<order type>//<PROC_ID> and ORDER//RESULT//<order type>//<PROC_ID> at day resolution.
+  scope: dataset
+  dataset_version: 1.0.0
+  tables: [orders]
+  tags: ['missing:concept-absent', 'missing:modality']
+  severity: medium
+  supported_by: [EV-1242, EV-1249, EV-1274]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-C001
+  title: >-
+    Diagnoses are ICD-10-CM only, as primary and secondary lists; about 4% of cells hold several codes
+  statement: >-
+    Each visit has a Primary_ICD10 and a Secondary_ICD10 cell with free-text names; about 4% of cells list up to
+    four comma-separated codes, and 1,536 codes occur both as primary and as secondary. The ETL emits one DIAGNOSIS//ICD//10CM//<dotted
+    code> event per code through fixed slots, with diagnosis_rank and the cell's full text in text_value. There
+    is no ICD-9 (data from 2018-2020). Two values (26 events) are IMO#### EHR placeholders rather than ICD codes.
+    Before 0.2.0 the layout was DIAGNOSIS//ICD//10//<code>.
+  scope: etl
+  dataset_version: 1.0.0
+  etl_version: 0.2.0 (commit c040534)
+  observed_in: [ALOTT_MEDS@0.2.0]
+  introduced_by: [ALOTT_MEDS@0.2.0]
+  tables: [admission]
+  tags: ['coding:standard-vocab', 'coding:value-conventions', 'quality:known-errors']
+  severity: low
+  affects_tasks: [new_diagnosis, disease_progression]
+  supported_by: [EV-1275, EV-1276, EV-1277]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-C002
+  title: >-
+    All non-diagnosis codes are local: Epic procedure ids, flowsheet ids and medication names; no LOINC, RxNorm
+    or NDC
+  statement: >-
+    Labs and orders are keyed by Epic PROC_ID, flowsheets by Epic FLO_MEAS_ID and medications by their name string;
+    'the release has no LOINC, RxNorm or NDC column'. ICD-10-CM is the only standard vocabulary, and only diagnosis
+    codes get vocabulary parents (via suMEDS). A full 0.2.0 build has 78,163 rows in codes.parquet (25,606 of them
+    unit-free stem rows without events) and 52,557 codes with events. Cross-dataset mapping needs manual curation.
+  scope: dataset
+  dataset_version: 1.0.0
+  tables: [labs, orders, flowsheet, medications]
+  tags: ['coding:local-ids', 'coding:standard-vocab']
+  severity: medium
+  supported_by: [EV-1278, EV-1276, EV-1246, EV-0499]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-C003
+  title: 'One analyte is spread over many lab codes: panel id times two component spellings'
+  statement: >-
+    Lab result codes are LAB//RESULT//<PROC_ID>//<COMPONENT_NAME>: the Epic panel/procedure id and the component
+    name, with no unit. The same analyte appears under each panel that contains it and under two component spellings
+    ('BKR <ANALYTE>' or the plain name; total CO2 as 'CARBON DIOXIDE' or 'CARBON DIOXIDE (CO2)'). MEDS-DEV's predicates
+    therefore enumerate 15 creatinine codes (8 panels), 14 sodium, 17 bicarbonate, 8 haemoglobin, 4 WBC and 8 platelet
+    codes, listing only codes seen in at least 20 subjects. An early version missed most chemistry CO2 results because
+    the larger panels use the other spelling. The last code segment is a component name, not a unit.
+  scope: meds-dev
+  dataset_version: 1.0.0
+  etl_version: 0.2.0 (pinned by MEDS-DEV at ec07466)
+  observed_in: [ALOTT_MEDS@0.2.0]
+  tables: [labs]
+  tags: ['meds-dev:predicates', 'coding:local-ids']
+  severity: medium
+  affects_tasks: [abnormal_lab]
+  supported_by: [EV-1279, EV-1280, EV-1264, EV-1268]
+  related:
+  - {id: ALOTT-M003, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-C004
+  title: Medication codes are free-text drug names with the dose unit (and MAR action) in the code
+  statement: >-
+    Medications are identified by the MEDICATION name string. Since 0.2.0 every start and administration code ends
+    in its dose unit as recorded: MEDICATION//START//<drug>//<dose unit> and MEDICATION//MAR//<drug>//<action>//<dose
+    unit> (UNK when missing), where the action distinguishes given, held or refused doses. MEDICATION//END//<drug>
+    has no unit (it was MEDICATION//STOP//<drug> before 0.2.0). A given dose must be selected by action; counting
+    all MAR events counts held and refused doses too. Each source row is one administration repeating its order's
+    start and end.
+  scope: etl
+  dataset_version: 1.0.0
+  etl_version: 0.2.0 (commit c040534)
+  observed_in: [ALOTT_MEDS@0.2.0]
+  introduced_by: [ALOTT_MEDS@0.2.0]
+  tables: [medications]
+  tags: ['coding:free-text', 'coding:value-conventions', 'etl:version-drift']
+  severity: medium
+  supported_by: [EV-1281, EV-1282]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-E001
+  title: ETL 0.2.0 renamed diagnosis and medication codes relative to 0.0.x/0.1.0
+  statement: >-
+    Release 0.2.0 (2026-11-20/21) changed DIAGNOSIS//ICD//10//<code> to DIAGNOSIS//ICD//10CM//<code>, MEDICATION//STOP//<drug>
+    to MEDICATION//END//<drug>, appended the dose unit to every MEDICATION//START and MEDICATION//MAR code (24,340
+    of 25,606 such codes gained one), wrote codes.parquet units in UCUM with unit_source_value, added unit-free
+    stem rows, and stopped keeping intermediate stage outputs. Events, values and times are unchanged. MEDS-DEV's
+    lab and stay predicates use none of the renamed codes, but its diagnosis-group predicates use the new ICD layout.
+  scope: etl
+  dataset_version: 1.0.0
+  etl_version: 0.2.0 (commit c040534)
+  observed_in: [ALOTT_MEDS@0.2.0]
+  introduced_by: [ALOTT_MEDS@0.2.0]
+  tags: ['etl:version-drift']
+  severity: medium
+  supported_by: [EV-1283, EV-0393, EV-1284]
+  related:
+  - {id: ALOTT-C001, relation: related_to}
+  - {id: ALOTT-C004, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-E002
+  title: >-
+    MEDS-DEV pins the latest ETL release (0.2.0); the default branch has the same event configuration
+  statement: >-
+    MEDS-DEV's requirements.txt pins ALOTT-MEDS==0.2.0, which is also the latest release on GitHub and PyPI. The
+    default branch (52bab1c, 2026-12-04) differs from the 0.2.0 tag only in a regenerated summary-statistics baseline;
+    event_configs.yaml and the README are identical. PR #484 lists ALOTT among the datasets whose audit build matches
+    the pin.
+  scope: meds-dev
+  dataset_version: 1.0.0
+  etl_version: 0.2.0 (pinned by MEDS-DEV at ec07466)
+  observed_in: [ALOTT_MEDS@0.2.0]
+  tags: ['etl:version-drift']
+  severity: info
+  supported_by: [EV-1285, EV-1284, EV-0031]
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-E003
+  title: >-
+    The ETL spec was first written from the authors' release code, which does not match the published files
+  statement: >-
+    The published CSVs differ from the Carescape export code: tables are lowercase, keys are aMRN/aCSN rather than
+    csID/CS_PAT_ENC_CSN_ID, each timestamp is one already-shifted column, labs and orders keep only the date, and
+    icu/location lack department, event-type, room and bed columns. The ETL was corrected by profiling value shapes
+    of the 1.0.0 files. Its README still carries a note that the folder name 'emr-datasets/' 'has not been checked
+    against a download'. The release code is thus not a reliable schema reference.
+  scope: etl
+  dataset_version: 1.0.0
+  etl_version: 0.2.0 (commit c040534)
+  observed_in: [ALOTT_MEDS@0.2.0]
+  tags: ['quality:documentation-drift']
+  severity: low
+  supported_by: [EV-1256, EV-1286, EV-1248]
+  related:
+  - {id: ALOTT-I002, relation: related_to}
+  - {id: ALOTT-T003, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-E004
+  title: The ETL draws a random subject-level split; no split is provided by the dataset
+  statement: >-
+    ALOTT ships no train/test split. MEDS-Extract assigns subjects at random: 14,778 train, 1,847 tuning and 1,847
+    held-out subjects in the committed build statistics. Splitting is by aMRN, so a patient's admissions stay together.
+  scope: etl
+  dataset_version: 1.0.0
+  etl_version: 0.2.0 (commit c040534)
+  observed_in: [ALOTT_MEDS@0.2.0]
+  tags: ['leakage:split']
+  severity: info
+  supported_by: [EV-1246, EV-1287]
+  verification: inferred
+  date_checked: '2026-12-09'
+- id: ALOTT-S001
+  title: MEDS-DEV README lists six supported tasks, but 28 task files list ALOTT at commit ec07466
+  statement: >-
+    The ALOTT README in MEDS-DEV names only the six first_24h blood abnormal_lab tasks. At ec07466, 28 task YAMLs
+    list ALOTT in supported_datasets: 11 abnormal_lab (first_24h and until_discharge_after_24h), 2 icu_transfer,
+    3 length_of_stay/hospital, 2 length_of_stay/icu, 1 new_diagnosis/after_admission, 4 new_diagnosis/after_discharge_30d_blackout,
+    3 readmission/hospital, 1 readmission/hospital_or_death and 2 readmission/icu. No mortality task lists it.
+  scope: meds-dev
+  dataset_version: 1.0.0
+  etl_version: 0.2.0 (pinned by MEDS-DEV at ec07466)
+  observed_in: [ALOTT_MEDS@0.2.0]
+  tags: ['meds-dev:task-support', 'quality:documentation-drift']
+  severity: low
+  supported_by: [EV-1288, EV-0608]
+  related:
+  - {id: ALOTT-S002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-S002
+  title: ALOTT was unlisted from 97 tasks for too few positives or negatives in a split
+  statement: >-
+    PR #419 unlisted ALOTT from 97 tasks (fewer than 10 positive or 10 negative labels in a split, ACES 0.8.2),
+    mostly multi-year new_diagnosis/after_discharge_30d_blackout and disease_progression tasks; 95 task files at
+    ec07466 carry the 'Unlisted' comment naming ALOTT. With about two years of data, a median record span of 105
+    days and no deaths, long-horizon outcomes are rarely observed.
+  scope: meds-dev
+  dataset_version: 1.0.0
+  etl_version: 0.2.0 (pinned by MEDS-DEV at ec07466)
+  observed_in: [ALOTT_MEDS@0.2.0]
+  tags: ['meds-dev:task-support']
+  severity: medium
+  affects_tasks: [new_diagnosis/after_discharge_30d_blackout, disease_progression, new_diagnosis/after_discharge]
+  supported_by: [EV-0387, EV-0608]
+  related:
+  - {id: ALOTT-T010, relation: related_to}
+  - {id: ALOTT-S001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-S003
+  title: readmission/hospital_or_death/30d lists ALOTT although no death is recorded
+  statement: >-
+    ALOTT is in supported_datasets of readmission/hospital_or_death/30d, whose label is death or readmission within
+    30 days and which excludes discharges 'at which the patient is already dead'. With zero MEDS_DEATH events the
+    task degenerates to readmission only, in-hospital deaths are treated as live discharges with a negative or readmission
+    label, and results are not comparable with datasets that record deaths. The same holds for the death-based exclusions
+    and negatives of the listed new_diagnosis tasks ('a record that ends before the target window is over is labelled
+    negative').
+  scope: meds-dev
+  dataset_version: 1.0.0
+  etl_version: 0.2.0 (pinned by MEDS-DEV at ec07466)
+  observed_in: [ALOTT_MEDS@0.2.0]
+  tags: ['meds-dev:task-support', 'missing:death-followup']
+  severity: high
+  affects_tasks: [readmission/hospital_or_death/30d, new_diagnosis/after_admission/pulmonary_embolism_90d, readmission/hospital]
+  supported_by: [EV-1289, EV-1246, EV-1290]
+  related:
+  - {id: ALOTT-L001, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-09'
+- id: ALOTT-S004
+  title: >-
+    ICU-transfer and ICU tasks list ALOTT, but a third of the negatives have an ICU stamp just before admission
+  statement: >-
+    icu_transfer/in_hospital/first_24h, icu_transfer/next_24h/first_24h, both length_of_stay/icu tasks and both
+    readmission/icu tasks list ALOTT. The MEDS-DEV audit found that at least 35.0% of ALOTT's negatives in icu_transfer/in_hospital/first_24h
+    have their only ICU stamp in the 24 h before the hospital admission: these patients were effectively already
+    in the ICU, which the task's windows miss. The proposed fix (a window excluding stays with an ICU admission
+    in the 24 h before admission) was 'still to be measured' on 2026-12-08.
+  scope: meds-dev
+  dataset_version: 1.0.0
+  etl_version: 0.2.0 (pinned by MEDS-DEV at ec07466)
+  observed_in: [ALOTT_MEDS@0.2.0]
+  tags: ['meds-dev:task-support', 'quality:events-outside-stay']
+  severity: medium
+  affects_tasks: [icu_transfer/in_hospital/first_24h, icu_transfer/next_24h/first_24h, length_of_stay/icu, readmission/icu]
+  supported_by: [EV-0307, EV-1291]
+  related:
+  - {id: ALOTT-T006, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-S005
+  title: >-
+    Abnormal-lab tasks on ALOTT work in calendar days; the anemia cohort is small and 64% positive
+  statement: >-
+    With labs at 23:59:59 of their result date, the first_24h abnormal-lab tasks use the admission day's labs as
+    input and the next day's as target. Counts from the original extraction (ACES 0.7.3, ETL 0.0.1): elevated creatinine
+    18,208 samples (5.5% positive), hyponatremia 14,976 (10.9%), metabolic acidosis 14,702 (12.9%), leukocytosis
+    13,825 (18.4%), thrombocytopenia 16,493 (11.5%), and anemia only 7,457 samples with 63.9% positive, because
+    haemoglobin in this oncology/cardiology population is low (median about 9 g/dL) so most stays are excluded as
+    already abnormal. Prevalences are not comparable with datasets that have timed labs.
+  scope: meds-dev
+  dataset_version: 1.0.0
+  etl_version: 0.2.0 (pinned by MEDS-DEV at ec07466)
+  observed_in: [ALOTT_MEDS@0.2.0]
+  tags: ['meds-dev:task-support', 'meds-dev:predicates', 'time:date-only']
+  severity: medium
+  affects_tasks: [abnormal_lab]
+  supported_by: [EV-1264, EV-1250, EV-1292]
+  related:
+  - {id: ALOTT-T003, relation: related_to}
+  - {id: ALOTT-C003, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
+- id: ALOTT-S006
+  title: >-
+    Phenotyping tasks scored up to AUROC 0.998 on ALOTT from discharge-stamped diagnosis codes (tasks removed)
+  statement: >-
+    An accepted result for phenotyping/hospital_stay/septicemia on ALOTT had AUROC 0.9979. The audit behind the
+    removal of the phenotyping tasks listed, for ALOTT, the top features DIAGNOSIS//ICD//10CM//I50.23 (heart failure),
+    A41.9 (septicemia) and N17.9 (acute kidney failure): the stay's own diagnosis codes, stamped at the discharge
+    timestamp that was also the prediction time. The tasks were removed on 2026-12-08.
+  scope: meds-dev
+  dataset_version: 1.0.0
+  etl_version: 0.2.0 (pinned by MEDS-DEV at ec07466)
+  observed_in: [ALOTT_MEDS@0.2.0]
+  tags: ['leakage:label-in-codes', 'meds-dev:task-support']
+  severity: info
+  supported_by: [EV-0166, EV-0167]
+  related:
+  - {id: ALOTT-L002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-09'
