@@ -49,70 +49,125 @@ tags:
 
 The high-severity findings: each can silently invalidate a common task or a cross-dataset comparison.
 
-- [Synthetic-SNUH-L001](../findings/Synthetic-SNUH-L001.md): Death and discharge share a timestamp, so in-hospital mortality labels depend on tie-breaking
-- [Synthetic-SNUH-M001](../findings/Synthetic-SNUH-M001.md): No vital signs, notes, allergies, immunisations, imaging or pathology; several OMOP tables are empty
-- [Synthetic-SNUH-M002](../findings/Synthetic-SNUH-M002.md): No visit_detail rows and no care sites, so ICU stays cannot be identified
-- [Synthetic-SNUH-T001](../findings/Synthetic-SNUH-T001.md): The export has dates only: every *_datetime column is empty
-- [Synthetic-SNUH-T003](../findings/Synthetic-SNUH-T003.md): Nearly every inpatient lab falls on the admission day
-- [Synthetic-SNUH-Q001](../findings/Synthetic-SNUH-Q001.md): Records are sampled from aggregate statistics and clinical rules, not derived from individual patients
-- [Synthetic-SNUH-Q002](../findings/Synthetic-SNUH-Q002.md): Rare codes and rare patient profiles are removed by design
+- [Synthetic-SNUH-M001](../findings/Synthetic-SNUH-M001.md) (data): No vital signs, notes, allergies, immunisations, imaging or pathology; several OMOP tables are empty
+- [Synthetic-SNUH-M002](../findings/Synthetic-SNUH-M002.md) (data): No visit_detail rows and no care sites, so ICU stays cannot be identified
+- [Synthetic-SNUH-T001](../findings/Synthetic-SNUH-T001.md) (data): The export has dates only: every *_datetime column is empty
+- [Synthetic-SNUH-T003](../findings/Synthetic-SNUH-T003.md) (data): Nearly every inpatient lab falls on the admission day
+- [Synthetic-SNUH-Q001](../findings/Synthetic-SNUH-Q001.md) (data): Records are sampled from aggregate statistics and clinical rules, not derived from individual patients
+- [Synthetic-SNUH-Q002](../findings/Synthetic-SNUH-Q002.md) (data): Rare codes and rare patient profiles are removed by design
+- [Synthetic-SNUH-L001](../findings/Synthetic-SNUH-L001.md) (MEDS-DEV): Death and discharge share a timestamp, so in-hospital mortality labels depend on tie-breaking
 
-## Identity
+## Problems in the data
 
-| | |
-|---|---|
-| Host | KHDP (Korean Health Data Platform) |
-| Landing page | [khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0) |
-| Access | Open: anyone can access the files under the licence terms (no credentialing) |
-| Licence | CC-BY-NC-4.0 (vocabulary concepts subject to their own licences) |
-| Latest version | 4.0.0 |
-| Released | 2026-10-23 |
-| Version checked at | [khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0) |
-| DOI | [10.23421/2026.03183](https://doi.org/10.23421/2026.03183) |
-| Population | 10,000 virtual (synthetic) patients; no real patient record. |
-| Sites | Modelled on Seoul National University Hospital, Republic of Korea. |
-| Years | 2021-2025 (synthetic) |
-| Sizes (as publicly reported) | person 10,000; visit_occurrence 55,934; condition_occurrence 81,253; drug_exposure 428,321; measurement 1,170,252; procedure_occurrence 73,044; observation 4,216; death 48; concept 5,192. ([source](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0)) |
+Properties of the source dataset itself. Every MEDS build inherits them, whichever ETL produced it, so check them when defining or porting a task.
 
-### Versions
+### Information leakage
 
-| Version | Date | What changed | Source | Findings checked against it |
-|---|---|---|---|---|
-| <a id="version-4.0.0"></a>4.0.0 (latest) | 2026-10-23 |  |  | 23 |
+#### Synthetic-SNUH-L002 · Only 48 of 10,000 virtual patients have a death record { #Synthetic-SNUH-L002 }
 
-## Structure and time
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 4.0.0
 
-Fully synthetic OMOP CDM 5.4: no de-identification or date shifting is involved, dates are generated within 2021-2025. **All *_datetime columns are empty; only dates exist.** One observation period per person. Visits are inpatient, emergency or outpatient; there are no visit_detail rows or care sites. Birth is given as year, month and day.
+The death table has 48 rows. Death is far too rare for mortality tasks (post-discharge 32-day mortality and the CTPA mortality tasks fall below the cut-off), and nothing documents whether the synthetic generator prevents events after death or how death relates to the observation period.
 
-## Coding systems and units
+Problems: [`leakage:death-source`](../problems/leakage/death-source.md) [`missing:death-followup`](../problems/missing/death-followup.md) [`quality:synthetic-fidelity`](../problems/quality/synthetic-fidelity.md) · Evidence: [EV-1585](../evidence/Synthetic-SNUH.md#EV-1585) ([khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0)), [EV-1592](../evidence/Synthetic-SNUH.md#EV-1592) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L90](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L90)) · [finding page](../findings/Synthetic-SNUH-L002.md)
 
-Standard OMOP concepts: conditions and procedures in SNOMED CT (conditions derived one-to-one from KCD-7 source codes via the public KCD7 mapping), measurements in LOINC, visits in the OMOP Visit vocabulary. No units (unit_concept_id empty). The concept table holds only the 5,192 concepts used and there is no concept_relationship table. FHIR resources declare KR Core 1.0.2 profiles.
+### Missing data
 
-## MEDS ETL
+#### Synthetic-SNUH-M001 · No vital signs, notes, allergies, immunisations, imaging or pathology; several OMOP tables are empty { #Synthetic-SNUH-M001 }
 
-| | |
-|---|---|
-| Repository | [github.com/rvandewater/OMOP_MEDS](https://github.com/rvandewater/OMOP_MEDS) |
-| Version read | v0.7.0 |
-| Commit read | `5115be6cbe7d6af61c122529679ba5a5bc7f6522` |
-| Released | 2026-12-03 |
-| Builds on | MEDS-Extract (spec=OMOP) |
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 4.0.0
 
-Generic OMOP route (see the OMOP entry for the ETL itself); only the time-handling documentation and PR #43 were read for this dataset. Built with omop_version=5.4 from the Parquet tables. Date-only rows: visit starts 00:00, all other events 23:59:59; identical same-day rows kept once; no parent codes. Commit 5115be6 (main) is two commits ahead of tag v0.7.0 (900b708). The tables_mapped list is inferred from the non-empty OMOP tables and the code families MEDS-DEV describes.
+The usage notes list what is absent: clinical notes, vital signs, allergies, immunisations, imaging and pathology. The tables care_site, device_exposure, location, note, provider and specimen have 0 rows. Blood pressure (MAP) and SpO2 predicates cannot be defined.
 
-**Tables mapped:** person; death; visit_occurrence; condition_occurrence; drug_exposure; measurement; procedure_occurrence; observation; observation_period
+Problems: [`missing:modality`](../problems/missing/modality.md) [`missing:table`](../problems/missing/table.md) · Evidence: [EV-1585](../evidence/Synthetic-SNUH.md#EV-1585) ([khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0)), [EV-1596](../evidence/Synthetic-SNUH.md#EV-1596) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L24-L25](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L24-L25)) · [finding page](../findings/Synthetic-SNUH-M001.md)
 
-**Tables not mapped:** care_site, device_exposure, location, note, provider, specimen (0 rows in the export); FHIR files (not used)
+#### Synthetic-SNUH-M002 · No visit_detail rows and no care sites, so ICU stays cannot be identified { #Synthetic-SNUH-M002 }
 
-ETLs and releases in the graph: [OMOP_MEDS](../etls.md#OMOP_MEDS).
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 4.0.0
 
-## MEDS-DEV status
+The export has no visit_detail table rows and care_site is empty. Visits are only typed as inpatient, emergency or outpatient. MEDS-DEV leaves icu_admission and icu_discharge undefined, which rules out 26 ICU or blood-pressure tasks.
 
-ETL version used by MEDS-DEV: OMOP_MEDS==0.7.0 (requirements.txt)
+Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) · Evidence: [EV-1597](../evidence/Synthetic-SNUH.md#EV-1597) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L96-L97](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L96-L97)), [EV-1585](../evidence/Synthetic-SNUH.md#EV-1585) ([khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0)) · [finding page](../findings/Synthetic-SNUH-M002.md)
 
-Listed when definable, at least 10 positive and 10 negative samples in the ACES 0.8.2 extraction, and the label does not depend on ordering a death against a same-day discharge. predicates.yaml defines visit, ED, CTPA, lab (one LOINC code per analyte, units inferred from medians) and about 108 SNOMED diagnosis predicates built from KCD-7; ICU and MAP are deliberately undefined.
+#### Synthetic-SNUH-M003 · Measurement units are not recorded { #Synthetic-SNUH-M003 }
 
-Task counts and the list of tasks are in the next section.
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 4.0.0
+
+unit_concept_id is empty, so MEDS codes carry no unit. MEDS-DEV chose one serum/plasma/blood LOINC code per analyte and checked that each code's median is consistent with the unit of the task threshold (e.g. creatinine median 0.84, so mg/dL; hemoglobin 13.3, g/dL). Values are in conventional US-style units by inference only.
+
+Problems: [`missing:units`](../problems/missing/units.md) · Evidence: [EV-1598](../evidence/Synthetic-SNUH.md#EV-1598) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L27-L32](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L27-L32)), [EV-1599](../evidence/Synthetic-SNUH.md#EV-1599) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L110-L111](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L110-L111)) · [finding page](../findings/Synthetic-SNUH-M003.md)
+
+#### Synthetic-SNUH-M004 · No concept_relationship table: codes have descriptions but no parent codes { #Synthetic-SNUH-M004 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 4.0.0
+
+The export ships only the concepts it uses and no concept_relationship table. OMOP_MEDS warns and continues, so metadata/codes.parquet describes each code but gives no 'Maps to' or hierarchy parents. Predicates cannot rely on ancestor expansion and must list concept codes explicitly.
+
+Problems: [`missing:table`](../problems/missing/table.md) [`coding:standard-vocab`](../problems/coding/standard-vocab.md) · Evidence: [EV-1600](../evidence/Synthetic-SNUH.md#EV-1600) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L133-L134](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L133-L134)), [EV-1601](../evidence/Synthetic-SNUH.md#EV-1601) ([rvandewater/OMOP_MEDS#43](https://github.com/rvandewater/OMOP_MEDS/pull/43)) · [finding page](../findings/Synthetic-SNUH-M004.md)
+
+### Time and structure
+
+#### Synthetic-SNUH-T001 · The export has dates only: every *_datetime column is empty { #Synthetic-SNUH-T001 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 4.0.0
+
+Every *_date column is filled and every *_datetime column is empty. OMOP_MEDS 0.7.0 therefore puts visit starts at 00:00 of their date and every other event (measurements, conditions, drugs, procedures, visit ends, deaths) at 23:59:59, the latest time it can have happened. There is no within-day order: all events of a day tie at 23:59:59, after the admission of that day.
+
+Problems: [`time:date-only`](../problems/time/date-only.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`time:ties-ordering`](../problems/time/ties-ordering.md) · Evidence: [EV-1588](../evidence/Synthetic-SNUH.md#EV-1588) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L127-L129](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L127-L129)), [EV-1589](../evidence/Synthetic-SNUH.md#EV-1589) ([rvandewater/OMOP_MEDS@5115be6: docs/reference/time-handling.md#L6-L24](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md#L6-L24)) · [finding page](../findings/Synthetic-SNUH-T001.md)
+
+#### Synthetic-SNUH-T003 · Nearly every inpatient lab falls on the admission day { #Synthetic-SNUH-T003 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 4.0.0
+
+MEDS-DEV observed that Synthetic-SNUH places nearly every inpatient lab on the admission day. Tasks that label a lab after the first 24 hours of a stay (the first_24h and until_discharge_after_24h abnormal-lab families) find almost no outcomes. Within-stay temporal structure is not realistic.
+
+Problems: [`quality:synthetic-fidelity`](../problems/quality/synthetic-fidelity.md) [`time:resolution`](../problems/time/resolution.md) · Evidence: [EV-1593](../evidence/Synthetic-SNUH.md#EV-1593) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L87-L89](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L87-L89)) · [finding page](../findings/Synthetic-SNUH-T003.md)
+
+### Data quality
+
+#### Synthetic-SNUH-Q001 · Records are sampled from aggregate statistics and clinical rules, not derived from individual patients { #Synthetic-SNUH-Q001 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 4.0.0
+
+Only anonymised aggregate statistics were extracted from the hospital OMOP CDM: patient counts per code, quantiles and co-occurrence frequencies. Virtual records were then sampled outside the hospital from those statistics and public clinical rules. No patient-level trajectory was modelled, so longitudinal structure, higher-order dependencies between events and realistic timing are not guaranteed. The authors say to use the data to build and test pipelines, 'not to estimate clinical effects or prevalence'.
+
+**Mitigation.** Treat results as pipeline tests; do not compare model performance with real datasets.
+
+Problems: [`quality:synthetic-fidelity`](../problems/quality/synthetic-fidelity.md) · Evidence: [EV-1585](../evidence/Synthetic-SNUH.md#EV-1585) ([khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0)) · [finding page](../findings/Synthetic-SNUH-Q001.md)
+
+#### Synthetic-SNUH-Q002 · Rare codes and rare patient profiles are removed by design { #Synthetic-SNUH-Q002 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 4.0.0
+
+Every statistics cell under 10 patients was suppressed before generation, and a candidate record was discarded if its patient or visit profile matched a real equivalence class of fewer than 10 patients or its attribution probability was too high. Rare diagnoses, rare combinations and outliers are therefore absent: the concept table has only 5,192 concepts, and MEDS-DEV found 46 tasks whose diagnosis matches no condition in the export.
+
+Problems: [`quality:synthetic-fidelity`](../problems/quality/synthetic-fidelity.md) [`missing:concept-absent`](../problems/missing/concept-absent.md) · Evidence: [EV-1585](../evidence/Synthetic-SNUH.md#EV-1585) ([khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0)), [EV-1587](../evidence/Synthetic-SNUH.md#EV-1587) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L94-L104](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L94-L104)) · [finding page](../findings/Synthetic-SNUH-Q002.md)
+
+#### Synthetic-SNUH-Q003 · Drug route and dose were sampled independently for each drug { #Synthetic-SNUH-Q003 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 4.0.0
+
+The usage notes state that drug route and dose were sampled independently for each drug, so dose, route and clinical context are not jointly realistic. Dose-based features or dosing tasks are meaningless.
+
+Problems: [`quality:synthetic-fidelity`](../problems/quality/synthetic-fidelity.md) · Evidence: [EV-1585](../evidence/Synthetic-SNUH.md#EV-1585) ([khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0)) · [finding page](../findings/Synthetic-SNUH-Q003.md)
+
+### Identity and versions
+
+#### Synthetic-SNUH-I002 · Open access under CC BY-NC 4.0; files must be downloaded by hand { #Synthetic-SNUH-I002 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version 4.0.0
+
+Anyone can access the files under CC BY-NC 4.0 (non-commercial); OMOP vocabulary concepts keep their own licences. There is no credentialing or DUA. The MEDS-DEV build does not download: the user fetches the Parquet zip from KHDP and passes the directory (do_download=false).
+
+Problems: [`identity:access`](../problems/identity/access.md) · Evidence: [EV-1585](../evidence/Synthetic-SNUH.md#EV-1585) ([khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0)), [EV-1586](../evidence/Synthetic-SNUH.md#EV-1586) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/dataset.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/dataset.yaml)) · [finding page](../findings/Synthetic-SNUH-I002.md)
+
+#### Synthetic-SNUH-I001 · Synthetic-SNUH v4 (4.0.0, 2026-10-23) is an open synthetic OMOP CDM 5.4 / FHIR dataset on KHDP { #Synthetic-SNUH-I001 }
+
+<span class="sev sev-info">info</span> · scope: dataset · verified · version 4.0.0
+
+The dataset is hosted on the Korean Health Data Platform (KHDP), version 4.0.0, published 2026-10-23, DOI 10.23421/2026.03183, author Hyung-Chul Lee, data source SNUH. It holds 10,000 virtual patients modelled on Seoul National University Hospital, 2021-2025, as OMOP CDM v5.4 tables (CSV and Parquet with the same rows) and HL7 FHIR R4 resources. MEDS-DEV builds from the OMOP Parquet tables.
+
+Problems: [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-1585](../evidence/Synthetic-SNUH.md#EV-1585) ([khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0)), [EV-1586](../evidence/Synthetic-SNUH.md#EV-1586) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/dataset.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/dataset.yaml)) · [finding page](../findings/Synthetic-SNUH-I001.md)
 
 ## Defining tasks on this dataset
 
@@ -407,9 +462,17 @@ How the MEDS-DEV entry defines the standard predicates (MEDS-DEV commit `ec07466
 - [Synthetic-SNUH-L001](../findings/Synthetic-SNUH-L001.md) <span class="sev sev-high">high</span> Death and discharge share a timestamp, so in-hospital mortality labels depend on tie-breaking
 - [Synthetic-SNUH-L002](../findings/Synthetic-SNUH-L002.md) <span class="sev sev-medium">medium</span> Only 48 of 10,000 virtual patients have a death record
 
-## Findings
+## MEDS-DEV status
 
-### Information leakage
+ETL version used by MEDS-DEV: OMOP_MEDS==0.7.0 (requirements.txt)
+
+Listed when definable, at least 10 positive and 10 negative samples in the ACES 0.8.2 extraction, and the label does not depend on ordering a death against a same-day discharge. predicates.yaml defines visit, ED, CTPA, lab (one LOINC code per analyte, units inferred from medians) and about 108 SNOMED diagnosis predicates built from KCD-7; ICU and MAP are deliberately undefined.
+
+Task counts and the list of tasks are in the next section.
+
+### Findings about the MEDS-DEV entry
+
+Task listings and predicates in MEDS-DEV for this dataset.
 
 #### Synthetic-SNUH-L001 · Death and discharge share a timestamp, so in-hospital mortality labels depend on tie-breaking { #Synthetic-SNUH-L001 }
 
@@ -419,84 +482,6 @@ Both deaths and visit ends have only a date and land at 23:59:59. MEDS-DEV found
 
 Problems: [`leakage:death-source`](../problems/leakage/death-source.md) [`time:ties-ordering`](../problems/time/ties-ordering.md) [`meds-dev:task-support`](../problems/meds-dev/task-support.md) · Evidence: [EV-1591](../evidence/Synthetic-SNUH.md#EV-1591) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L79-L81](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L79-L81)), [EV-1539](../evidence/MEDS-DEV.md#EV-1539) ([Medical-Event-Data-Standard/MEDS-DEV#415](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/415)) · [finding page](../findings/Synthetic-SNUH-L001.md)
 
-#### Synthetic-SNUH-L002 · Only 48 of 10,000 virtual patients have a death record { #Synthetic-SNUH-L002 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 4.0.0
-
-The death table has 48 rows. Death is far too rare for mortality tasks (post-discharge 32-day mortality and the CTPA mortality tasks fall below the cut-off), and nothing documents whether the synthetic generator prevents events after death or how death relates to the observation period.
-
-Problems: [`leakage:death-source`](../problems/leakage/death-source.md) [`missing:death-followup`](../problems/missing/death-followup.md) [`quality:synthetic-fidelity`](../problems/quality/synthetic-fidelity.md) · Evidence: [EV-1585](../evidence/Synthetic-SNUH.md#EV-1585) ([khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0)), [EV-1592](../evidence/Synthetic-SNUH.md#EV-1592) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L90](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L90)) · [finding page](../findings/Synthetic-SNUH-L002.md)
-
-### Missing data
-
-#### Synthetic-SNUH-M001 · No vital signs, notes, allergies, immunisations, imaging or pathology; several OMOP tables are empty { #Synthetic-SNUH-M001 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 4.0.0
-
-The usage notes list what is absent: clinical notes, vital signs, allergies, immunisations, imaging and pathology. The tables care_site, device_exposure, location, note, provider and specimen have 0 rows. Blood pressure (MAP) and SpO2 predicates cannot be defined.
-
-Problems: [`missing:modality`](../problems/missing/modality.md) [`missing:table`](../problems/missing/table.md) · Evidence: [EV-1585](../evidence/Synthetic-SNUH.md#EV-1585) ([khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0)), [EV-1596](../evidence/Synthetic-SNUH.md#EV-1596) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L24-L25](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L24-L25)) · [finding page](../findings/Synthetic-SNUH-M001.md)
-
-#### Synthetic-SNUH-M002 · No visit_detail rows and no care sites, so ICU stays cannot be identified { #Synthetic-SNUH-M002 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 4.0.0
-
-The export has no visit_detail table rows and care_site is empty. Visits are only typed as inpatient, emergency or outpatient. MEDS-DEV leaves icu_admission and icu_discharge undefined, which rules out 26 ICU or blood-pressure tasks.
-
-Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) · Evidence: [EV-1597](../evidence/Synthetic-SNUH.md#EV-1597) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L96-L97](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L96-L97)), [EV-1585](../evidence/Synthetic-SNUH.md#EV-1585) ([khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0)) · [finding page](../findings/Synthetic-SNUH-M002.md)
-
-#### Synthetic-SNUH-M003 · Measurement units are not recorded { #Synthetic-SNUH-M003 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 4.0.0
-
-unit_concept_id is empty, so MEDS codes carry no unit. MEDS-DEV chose one serum/plasma/blood LOINC code per analyte and checked that each code's median is consistent with the unit of the task threshold (e.g. creatinine median 0.84, so mg/dL; hemoglobin 13.3, g/dL). Values are in conventional US-style units by inference only.
-
-Problems: [`missing:units`](../problems/missing/units.md) · Evidence: [EV-1598](../evidence/Synthetic-SNUH.md#EV-1598) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L27-L32](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L27-L32)), [EV-1599](../evidence/Synthetic-SNUH.md#EV-1599) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L110-L111](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L110-L111)) · [finding page](../findings/Synthetic-SNUH-M003.md)
-
-#### Synthetic-SNUH-M004 · No concept_relationship table: codes have descriptions but no parent codes { #Synthetic-SNUH-M004 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 4.0.0
-
-The export ships only the concepts it uses and no concept_relationship table. OMOP_MEDS warns and continues, so metadata/codes.parquet describes each code but gives no 'Maps to' or hierarchy parents. Predicates cannot rely on ancestor expansion and must list concept codes explicitly.
-
-Problems: [`missing:table`](../problems/missing/table.md) [`coding:standard-vocab`](../problems/coding/standard-vocab.md) · Evidence: [EV-1600](../evidence/Synthetic-SNUH.md#EV-1600) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L133-L134](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L133-L134)), [EV-1601](../evidence/Synthetic-SNUH.md#EV-1601) ([rvandewater/OMOP_MEDS#43](https://github.com/rvandewater/OMOP_MEDS/pull/43)) · [finding page](../findings/Synthetic-SNUH-M004.md)
-
-### Time and structure
-
-#### Synthetic-SNUH-T001 · The export has dates only: every *_datetime column is empty { #Synthetic-SNUH-T001 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 4.0.0
-
-Every *_date column is filled and every *_datetime column is empty. OMOP_MEDS 0.7.0 therefore puts visit starts at 00:00 of their date and every other event (measurements, conditions, drugs, procedures, visit ends, deaths) at 23:59:59, the latest time it can have happened. There is no within-day order: all events of a day tie at 23:59:59, after the admission of that day.
-
-Problems: [`time:date-only`](../problems/time/date-only.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`time:ties-ordering`](../problems/time/ties-ordering.md) · Evidence: [EV-1588](../evidence/Synthetic-SNUH.md#EV-1588) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L127-L129](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L127-L129)), [EV-1589](../evidence/Synthetic-SNUH.md#EV-1589) ([rvandewater/OMOP_MEDS@5115be6: docs/reference/time-handling.md#L6-L24](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md#L6-L24)) · [finding page](../findings/Synthetic-SNUH-T001.md)
-
-#### Synthetic-SNUH-T003 · Nearly every inpatient lab falls on the admission day { #Synthetic-SNUH-T003 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 4.0.0
-
-MEDS-DEV observed that Synthetic-SNUH places nearly every inpatient lab on the admission day. Tasks that label a lab after the first 24 hours of a stay (the first_24h and until_discharge_after_24h abnormal-lab families) find almost no outcomes. Within-stay temporal structure is not realistic.
-
-Problems: [`quality:synthetic-fidelity`](../problems/quality/synthetic-fidelity.md) [`time:resolution`](../problems/time/resolution.md) · Evidence: [EV-1593](../evidence/Synthetic-SNUH.md#EV-1593) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L87-L89](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L87-L89)) · [finding page](../findings/Synthetic-SNUH-T003.md)
-
-#### Synthetic-SNUH-T002 · Identical same-day events collapse: events of the same code and value on one date are kept once { #Synthetic-SNUH-T002 }
-
-<span class="sev sev-low">low</span> · scope: etl · verified · version 4.0.0
-
-With date-only times, two events with the same code and value on the same day become identical MEDS rows and are de-duplicated. Repeated same-day measurements with equal values, or repeated drug records, are undercounted relative to the OMOP tables.
-
-Problems: [`time:date-only`](../problems/time/date-only.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) · Evidence: [EV-1590](../evidence/Synthetic-SNUH.md#EV-1590) ([rvandewater/OMOP_MEDS@5115be6: docs/reference/time-handling.md#L59-L63](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md#L59-L63)), [EV-1588](../evidence/Synthetic-SNUH.md#EV-1588) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L127-L129](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L127-L129)) · [finding page](../findings/Synthetic-SNUH-T002.md)
-
-#### Synthetic-SNUH-T004 · Birth is built from year, month and day of birth at 00:00; all data lie in 2021-2025 { #Synthetic-SNUH-T004 }
-
-<span class="sev sev-info">info</span> · scope: etl · verified · version 4.0.0
-
-MEDS_BIRTH comes from year_of_birth, month_of_birth and day_of_birth (00:00), since birth_datetime is empty. The records cover 2021-2025 with one observation period per person (10,000 rows). Dates are synthetic, so there is no date shift and no real calendar meaning.
-
-Problems: [`time:date-only`](../problems/time/date-only.md) · Evidence: [EV-1594](../evidence/Synthetic-SNUH.md#EV-1594) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L135](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L135)), [EV-1595](../evidence/Synthetic-SNUH.md#EV-1595) ([rvandewater/OMOP_MEDS@5115be6: docs/reference/time-handling.md#L33-L36](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md#L33-L36)), [EV-1585](../evidence/Synthetic-SNUH.md#EV-1585) ([khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0)) · [finding page](../findings/Synthetic-SNUH-T004.md)
-
-### Coding systems, units and values
-
 #### Synthetic-SNUH-C001 · Diagnoses are standard SNOMED concepts, each derived from exactly one KCD-7 source code { #Synthetic-SNUH-C001 }
 
 <span class="sev sev-medium">medium</span> · scope: meds-dev · verified · version 4.0.0
@@ -504,54 +489,6 @@ Problems: [`time:date-only`](../problems/time/date-only.md) · Evidence: [EV-159
 Conditions are coded as SNOMED standard concepts (MEDS code SNOMED//&lt;code>//start). Source codes are KCD-7, the Korean modification of ICD-10; the landing page says KCD was assigned through the public KCD7 mapping, and MEDS-DEV found that every SNOMED concept in the export comes from exactly one KCD-7 code. MEDS-DEV diagnosis predicates list the SNOMED concepts whose KCD-7 code matches the ICD-10-CM predicate of MIMIC-IV (or NWICU / INSPECT-OMOP), which assumes KCD-7 and ICD-10-CM roots are equivalent.
 
 Problems: [`coding:icd-version-mix`](../problems/coding/icd-version-mix.md) [`coding:standard-vocab`](../problems/coding/standard-vocab.md) [`meds-dev:predicates`](../problems/meds-dev/predicates.md) · Evidence: [EV-1585](../evidence/Synthetic-SNUH.md#EV-1585) ([khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0)), [EV-1602](../evidence/Synthetic-SNUH.md#EV-1602) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L189-L197](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L189-L197)) · [finding page](../findings/Synthetic-SNUH-C001.md)
-
-#### Synthetic-SNUH-C002 · Codes are &lt;vocabulary>//&lt;concept code> with //start and //end suffixes; conditions have only //start { #Synthetic-SNUH-C002 }
-
-<span class="sev sev-low">low</span> · scope: etl · verified · version 4.0.0
-
-OMOP_MEDS writes the standard concept as &lt;vocabulary>//&lt;concept code>, e.g. LOINC//2160-0. Visits and drug exposures get //start and //end (Visit//IP//start, Visit//IP//end, Visit//ER, Visit//OP), conditions only //start. Hospital admission and discharge are Visit//IP//start and Visit//IP//end; emergency visits are separate visits, not part of the inpatient stay.
-
-Problems: [`coding:value-conventions`](../problems/coding/value-conventions.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) · Evidence: [EV-1603](../evidence/Synthetic-SNUH.md#EV-1603) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L130-L132](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L130-L132)), [EV-1604](../evidence/Synthetic-SNUH.md#EV-1604) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L6-L14](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L6-L14)) · [finding page](../findings/Synthetic-SNUH-C002.md)
-
-### Data quality
-
-#### Synthetic-SNUH-Q001 · Records are sampled from aggregate statistics and clinical rules, not derived from individual patients { #Synthetic-SNUH-Q001 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 4.0.0
-
-Only anonymised aggregate statistics were extracted from the hospital OMOP CDM: patient counts per code, quantiles and co-occurrence frequencies. Virtual records were then sampled outside the hospital from those statistics and public clinical rules. No patient-level trajectory was modelled, so longitudinal structure, higher-order dependencies between events and realistic timing are not guaranteed. The authors say to use the data to build and test pipelines, 'not to estimate clinical effects or prevalence'.
-
-**Mitigation.** Treat results as pipeline tests; do not compare model performance with real datasets.
-
-Problems: [`quality:synthetic-fidelity`](../problems/quality/synthetic-fidelity.md) · Evidence: [EV-1585](../evidence/Synthetic-SNUH.md#EV-1585) ([khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0)) · [finding page](../findings/Synthetic-SNUH-Q001.md)
-
-#### Synthetic-SNUH-Q002 · Rare codes and rare patient profiles are removed by design { #Synthetic-SNUH-Q002 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 4.0.0
-
-Every statistics cell under 10 patients was suppressed before generation, and a candidate record was discarded if its patient or visit profile matched a real equivalence class of fewer than 10 patients or its attribution probability was too high. Rare diagnoses, rare combinations and outliers are therefore absent: the concept table has only 5,192 concepts, and MEDS-DEV found 46 tasks whose diagnosis matches no condition in the export.
-
-Problems: [`quality:synthetic-fidelity`](../problems/quality/synthetic-fidelity.md) [`missing:concept-absent`](../problems/missing/concept-absent.md) · Evidence: [EV-1585](../evidence/Synthetic-SNUH.md#EV-1585) ([khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0)), [EV-1587](../evidence/Synthetic-SNUH.md#EV-1587) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L94-L104](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L94-L104)) · [finding page](../findings/Synthetic-SNUH-Q002.md)
-
-#### Synthetic-SNUH-Q003 · Drug route and dose were sampled independently for each drug { #Synthetic-SNUH-Q003 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 4.0.0
-
-The usage notes state that drug route and dose were sampled independently for each drug, so dose, route and clinical context are not jointly realistic. Dose-based features or dosing tasks are meaningless.
-
-Problems: [`quality:synthetic-fidelity`](../problems/quality/synthetic-fidelity.md) · Evidence: [EV-1585](../evidence/Synthetic-SNUH.md#EV-1585) ([khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0)) · [finding page](../findings/Synthetic-SNUH-Q003.md)
-
-### ETL particulars
-
-#### Synthetic-SNUH-E001 · Date-only OMOP exports lost every event before OMOP_MEDS PR #43; MEDS-DEV requires 0.7.0 { #Synthetic-SNUH-E001 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version 4.0.0
-
-Before PR #43 (merged 2026-11-24) OMOP_MEDS timed events only by *_datetime, so on this export every event was dropped except births and static codes, including all 48 deaths. The fix places such events at the end of their date and is contained in release v0.6.0 (the merge commit precedes that tag). Release 0.7.0 additionally moves visit starts to 00:00. MEDS-DEV pins OMOP_MEDS==0.7.0, which is also the latest release; older OMOP_MEDS versions give an almost empty or differently timed dataset.
-
-Problems: [`etl:version-drift`](../problems/etl/version-drift.md) [`etl:known-bug`](../problems/etl/known-bug.md) [`time:date-only`](../problems/time/date-only.md) · Evidence: [EV-1601](../evidence/Synthetic-SNUH.md#EV-1601) ([rvandewater/OMOP_MEDS#43](https://github.com/rvandewater/OMOP_MEDS/pull/43)), [EV-1605](../evidence/Synthetic-SNUH.md#EV-1605) ([Medical-Event-Data-Standard/MEDS-DEV#373](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/373)), [EV-1606](../evidence/Synthetic-SNUH.md#EV-1606) ([rvandewater/OMOP_MEDS@5115be6: docs/reference/time-handling.md#L26-L29](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md#L26-L29)), [EV-1607](../evidence/Synthetic-SNUH.md#EV-1607) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/requirements.txt](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/requirements.txt)), [EV-1608](../evidence/Synthetic-SNUH.md#EV-1608) ([github.com/rvandewater/OMOP_MEDS/releases](https://github.com/rvandewater/OMOP_MEDS/releases)) · [finding page](../findings/Synthetic-SNUH-E001.md)
-
-### MEDS-DEV status
 
 #### Synthetic-SNUH-S002 · Many listed tasks have only 10 to 50 positive samples in total { #Synthetic-SNUH-S002 }
 
@@ -593,23 +530,90 @@ Of 261 MEDS-DEV tasks, 189 are definable and 36 list the dataset: 12 next-result
 
 Problems: [`meds-dev:task-support`](../problems/meds-dev/task-support.md) · Evidence: [EV-1609](../evidence/Synthetic-SNUH.md#EV-1609) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L25-L75](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L25-L75)), [EV-0608](../evidence/HiRID.md#EV-0608) ([github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf87...](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks)), [EV-1539](../evidence/MEDS-DEV.md#EV-1539) ([Medical-Event-Data-Standard/MEDS-DEV#415](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/415)) · [finding page](../findings/Synthetic-SNUH-S001.md)
 
-### Identity and versions
+## MEDS ETL
 
-#### Synthetic-SNUH-I002 · Open access under CC BY-NC 4.0; files must be downloaded by hand { #Synthetic-SNUH-I002 }
+| | |
+|---|---|
+| Repository | [github.com/rvandewater/OMOP_MEDS](https://github.com/rvandewater/OMOP_MEDS) |
+| Version read | v0.7.0 |
+| Commit read | `5115be6cbe7d6af61c122529679ba5a5bc7f6522` |
+| Released | 2026-12-03 |
+| Builds on | MEDS-Extract (spec=OMOP) |
 
-<span class="sev sev-low">low</span> · scope: dataset · verified · version 4.0.0
+Generic OMOP route (see the OMOP entry for the ETL itself); only the time-handling documentation and PR #43 were read for this dataset. Built with omop_version=5.4 from the Parquet tables. Date-only rows: visit starts 00:00, all other events 23:59:59; identical same-day rows kept once; no parent codes. Commit 5115be6 (main) is two commits ahead of tag v0.7.0 (900b708). The tables_mapped list is inferred from the non-empty OMOP tables and the code families MEDS-DEV describes.
 
-Anyone can access the files under CC BY-NC 4.0 (non-commercial); OMOP vocabulary concepts keep their own licences. There is no credentialing or DUA. The MEDS-DEV build does not download: the user fetches the Parquet zip from KHDP and passes the directory (do_download=false).
+**Tables mapped:** person; death; visit_occurrence; condition_occurrence; drug_exposure; measurement; procedure_occurrence; observation; observation_period
 
-Problems: [`identity:access`](../problems/identity/access.md) · Evidence: [EV-1585](../evidence/Synthetic-SNUH.md#EV-1585) ([khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0)), [EV-1586](../evidence/Synthetic-SNUH.md#EV-1586) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/dataset.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/dataset.yaml)) · [finding page](../findings/Synthetic-SNUH-I002.md)
+**Tables not mapped:** care_site, device_exposure, location, note, provider, specimen (0 rows in the export); FHIR files (not used)
 
-#### Synthetic-SNUH-I001 · Synthetic-SNUH v4 (4.0.0, 2026-10-23) is an open synthetic OMOP CDM 5.4 / FHIR dataset on KHDP { #Synthetic-SNUH-I001 }
+ETLs and releases in the graph: [OMOP_MEDS](../etls.md#OMOP_MEDS).
 
-<span class="sev sev-info">info</span> · scope: dataset · verified · version 4.0.0
+### Findings about the ETL
 
-The dataset is hosted on the Korean Health Data Platform (KHDP), version 4.0.0, published 2026-10-23, DOI 10.23421/2026.03183, author Hyung-Chul Lee, data source SNUH. It holds 10,000 virtual patients modelled on Seoul National University Hospital, 2021-2025, as OMOP CDM v5.4 tables (CSV and Parquet with the same rows) and HL7 FHIR R4 resources. MEDS-DEV builds from the OMOP Parquet tables.
+Behaviour of the MEDS ETL at the release that was read. Problems that the ETL has since fixed are removed from this page and listed under [resolved ETL issues](../sources/resolved.md).
 
-Problems: [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-1585](../evidence/Synthetic-SNUH.md#EV-1585) ([khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0)), [EV-1586](../evidence/Synthetic-SNUH.md#EV-1586) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/dataset.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/dataset.yaml)) · [finding page](../findings/Synthetic-SNUH-I001.md)
+#### Synthetic-SNUH-T002 · Identical same-day events collapse: events of the same code and value on one date are kept once { #Synthetic-SNUH-T002 }
+
+<span class="sev sev-low">low</span> · scope: etl · verified · version 4.0.0
+
+With date-only times, two events with the same code and value on the same day become identical MEDS rows and are de-duplicated. Repeated same-day measurements with equal values, or repeated drug records, are undercounted relative to the OMOP tables.
+
+Problems: [`time:date-only`](../problems/time/date-only.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) · Evidence: [EV-1590](../evidence/Synthetic-SNUH.md#EV-1590) ([rvandewater/OMOP_MEDS@5115be6: docs/reference/time-handling.md#L59-L63](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md#L59-L63)), [EV-1588](../evidence/Synthetic-SNUH.md#EV-1588) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L127-L129](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L127-L129)) · [finding page](../findings/Synthetic-SNUH-T002.md)
+
+#### Synthetic-SNUH-T004 · Birth is built from year, month and day of birth at 00:00; all data lie in 2021-2025 { #Synthetic-SNUH-T004 }
+
+<span class="sev sev-info">info</span> · scope: etl · verified · version 4.0.0
+
+MEDS_BIRTH comes from year_of_birth, month_of_birth and day_of_birth (00:00), since birth_datetime is empty. The records cover 2021-2025 with one observation period per person (10,000 rows). Dates are synthetic, so there is no date shift and no real calendar meaning.
+
+Problems: [`time:date-only`](../problems/time/date-only.md) · Evidence: [EV-1594](../evidence/Synthetic-SNUH.md#EV-1594) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L135](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L135)), [EV-1595](../evidence/Synthetic-SNUH.md#EV-1595) ([rvandewater/OMOP_MEDS@5115be6: docs/reference/time-handling.md#L33-L36](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md#L33-L36)), [EV-1585](../evidence/Synthetic-SNUH.md#EV-1585) ([khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0)) · [finding page](../findings/Synthetic-SNUH-T004.md)
+
+#### Synthetic-SNUH-C002 · Codes are &lt;vocabulary>//&lt;concept code> with //start and //end suffixes; conditions have only //start { #Synthetic-SNUH-C002 }
+
+<span class="sev sev-low">low</span> · scope: etl · verified · version 4.0.0
+
+OMOP_MEDS writes the standard concept as &lt;vocabulary>//&lt;concept code>, e.g. LOINC//2160-0. Visits and drug exposures get //start and //end (Visit//IP//start, Visit//IP//end, Visit//ER, Visit//OP), conditions only //start. Hospital admission and discharge are Visit//IP//start and Visit//IP//end; emergency visits are separate visits, not part of the inpatient stay.
+
+Problems: [`coding:value-conventions`](../problems/coding/value-conventions.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) · Evidence: [EV-1603](../evidence/Synthetic-SNUH.md#EV-1603) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L130-L132](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L130-L132)), [EV-1604](../evidence/Synthetic-SNUH.md#EV-1604) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L6-L14](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L6-L14)) · [finding page](../findings/Synthetic-SNUH-C002.md)
+
+#### Synthetic-SNUH-E001 · Date-only OMOP exports lost every event before OMOP_MEDS PR #43; MEDS-DEV requires 0.7.0 { #Synthetic-SNUH-E001 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · verified · version 4.0.0
+
+Before PR #43 (merged 2026-11-24) OMOP_MEDS timed events only by *_datetime, so on this export every event was dropped except births and static codes, including all 48 deaths. The fix places such events at the end of their date and is contained in release v0.6.0 (the merge commit precedes that tag). Release 0.7.0 additionally moves visit starts to 00:00. MEDS-DEV pins OMOP_MEDS==0.7.0, which is also the latest release; older OMOP_MEDS versions give an almost empty or differently timed dataset.
+
+Problems: [`etl:version-drift`](../problems/etl/version-drift.md) [`etl:known-bug`](../problems/etl/known-bug.md) [`time:date-only`](../problems/time/date-only.md) · Evidence: [EV-1601](../evidence/Synthetic-SNUH.md#EV-1601) ([rvandewater/OMOP_MEDS#43](https://github.com/rvandewater/OMOP_MEDS/pull/43)), [EV-1605](../evidence/Synthetic-SNUH.md#EV-1605) ([Medical-Event-Data-Standard/MEDS-DEV#373](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/373)), [EV-1606](../evidence/Synthetic-SNUH.md#EV-1606) ([rvandewater/OMOP_MEDS@5115be6: docs/reference/time-handling.md#L26-L29](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md#L26-L29)), [EV-1607](../evidence/Synthetic-SNUH.md#EV-1607) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/requirements.txt](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/requirements.txt)), [EV-1608](../evidence/Synthetic-SNUH.md#EV-1608) ([github.com/rvandewater/OMOP_MEDS/releases](https://github.com/rvandewater/OMOP_MEDS/releases)) · [finding page](../findings/Synthetic-SNUH-E001.md)
+
+## Identity
+
+| | |
+|---|---|
+| Host | KHDP (Korean Health Data Platform) |
+| Landing page | [khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0) |
+| Access | Open: anyone can access the files under the licence terms (no credentialing) |
+| Licence | CC-BY-NC-4.0 (vocabulary concepts subject to their own licences) |
+| Latest version | 4.0.0 |
+| Released | 2026-10-23 |
+| Version checked at | [khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0) |
+| DOI | [10.23421/2026.03183](https://doi.org/10.23421/2026.03183) |
+| Population | 10,000 virtual (synthetic) patients; no real patient record. |
+| Sites | Modelled on Seoul National University Hospital, Republic of Korea. |
+| Years | 2021-2025 (synthetic) |
+| Sizes (as publicly reported) | person 10,000; visit_occurrence 55,934; condition_occurrence 81,253; drug_exposure 428,321; measurement 1,170,252; procedure_occurrence 73,044; observation 4,216; death 48; concept 5,192. ([source](https://khdp.net/database/data-search-detail/synthetic-snuh?version=4.0.0)) |
+
+### Versions
+
+| Version | Date | What changed | Source | Findings checked against it |
+|---|---|---|---|---|
+| <a id="version-4.0.0"></a>4.0.0 (latest) | 2026-10-23 |  |  | 23 |
+
+## Structure and time
+
+Fully synthetic OMOP CDM 5.4: no de-identification or date shifting is involved, dates are generated within 2021-2025. **All *_datetime columns are empty; only dates exist.** One observation period per person. Visits are inpatient, emergency or outpatient; there are no visit_detail rows or care sites. Birth is given as year, month and day.
+
+## Coding systems and units
+
+Standard OMOP concepts: conditions and procedures in SNOMED CT (conditions derived one-to-one from KCD-7 source codes via the public KCD7 mapping), measurements in LOINC, visits in the OMOP Visit vocabulary. No units (unit_concept_id empty). The concept table holds only the 5,192 concepts used and there is no concept_relationship table. FHIR resources declare KR Core 1.0.2 profiles.
 
 ## Tables and components
 

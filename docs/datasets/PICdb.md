@@ -69,73 +69,247 @@ tags:
 
 The high-severity findings: each can silently invalidate a common task or a cross-dataset comparison.
 
-- [PICdb-L003](../findings/PICdb-L003.md): Deaths are recorded only in hospital: no out-of-hospital follow-up at all
-- [PICdb-L006](../findings/PICdb-L006.md): Most ICU admissions are stamped before their hospital admission, which breaks ICU-transfer task logic
-- [PICdb-L007](../findings/PICdb-L007.md): PIC contains only hospital admissions with an ICU stay, and the admitting department is often the ICU itself
-- [PICdb-M001](../findings/PICdb-M001.md): Table coverage varies widely by admission: outputs 11.7%, symptoms 6.7%, inputs 41.1%, prescriptions 51.5%
-- [PICdb-T002](../findings/PICdb-T002.md): All patients are children (0 to 18 years, median under one year); ages are not capped
-- [PICdb-T006](../findings/PICdb-T006.md): ICU vital signs are intermittent nurse-charted values; frequent monitoring exists only during surgery
-- [PICdb-C001](../findings/PICdb-C001.md): Diagnoses use a 7-character Chinese extension of ICD-10 plus ICD-O-3 codes; standard ICD-10 only as parent
-- [PICdb-S004](../findings/PICdb-S004.md): ICU-transfer tasks still list PICdb at ec07466 although an audit showed they are meaningless there
-- [PICdb-S005](../findings/PICdb-S005.md): Readmission tasks list PICdb, but only 3.6% of patients have more than one admission and all admissions are ICU admissions
+- [PICdb-L003](../findings/PICdb-L003.md) (data): Deaths are recorded only in hospital: no out-of-hospital follow-up at all
+- [PICdb-L007](../findings/PICdb-L007.md) (data): PIC contains only hospital admissions with an ICU stay, and the admitting department is often the ICU itself
+- [PICdb-M001](../findings/PICdb-M001.md) (data): Table coverage varies widely by admission: outputs 11.7%, symptoms 6.7%, inputs 41.1%, prescriptions 51.5%
+- [PICdb-T002](../findings/PICdb-T002.md) (data): All patients are children (0 to 18 years, median under one year); ages are not capped
+- [PICdb-T006](../findings/PICdb-T006.md) (data): ICU vital signs are intermittent nurse-charted values; frequent monitoring exists only during surgery
+- [PICdb-C001](../findings/PICdb-C001.md) (data): Diagnoses use a 7-character Chinese extension of ICD-10 plus ICD-O-3 codes; standard ICD-10 only as parent
+- [PICdb-S004](../findings/PICdb-S004.md) (MEDS-DEV): ICU-transfer tasks still list PICdb at ec07466 although an audit showed they are meaningless there
+- [PICdb-S005](../findings/PICdb-S005.md) (MEDS-DEV): Readmission tasks list PICdb, but only 3.6% of patients have more than one admission and all admissions are ICU admissions
+- [PICdb-L006](../findings/PICdb-L006.md) (ETL): Most ICU admissions are stamped before their hospital admission, which breaks ICU-transfer task logic
 
-## Identity
+## Problems in the data
 
-| | |
-|---|---|
-| Host | PhysioNet |
-| Landing page | [physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/) |
-| Access | PhysioNet credentialed (CITI Data or Specimens Only Research training + PhysioNet Credentialed Health Data Use Agreement 1.5.0) |
-| Licence | PhysioNet Credentialed Health Data License 1.5.0 |
-| Latest version | 1.1.0 |
-| Released | 2020-11-12 |
-| Version checked at | [physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/) |
-| DOI | [10.13026/32x9-wv38](https://doi.org/10.13026/32x9-wv38) |
-| Population | Children aged 0-18 years (median under one year) admitted to one of five ICUs (general, paediatric, surgical, cardiac, neonatal). |
-| Sites | The Children's Hospital, Zhejiang University School of Medicine, Hangzhou, China (single centre, 119 critical care beds). |
-| Years | 2010-2018 |
-| Sizes (as publicly reported) | 12,881 patients; 13,449 hospital admissions; 13,941 ICU stays; hospital mortality 7.2% (as reported for v1.0 in the paper). ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)) |
+Properties of the source dataset itself. Every MEDS build inherits them, whichever ETL produced it, so check them when defining or porting a task.
 
-### Versions
+### Information leakage
 
-| Version | Date | What changed | Source | Findings checked against it |
-|---|---|---|---|---|
-| <a id="version-1.1.0"></a>1.1.0 (latest) | 2020-11-12 |  |  | 45 |
-| <a id="version-1.0.0"></a>1.0.0 | 2019-12-01 | First PhysioNet release (landing page text: released 26 November 2019); the version described by the Scientific Data paper. | [source](https://physionet.org/content/picdb/1.1.0/) |  |
+#### PICdb-L003 · Deaths are recorded only in hospital: no out-of-hospital follow-up at all { #PICdb-L003 }
 
-## Structure and time
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.1.0
 
-MIMIC-III-like relational schema keyed by SUBJECT_ID, HADM_ID and a generated ICUSTAY_ID (ICU admissions within 24 h are one stay). **All dates shifted 50-100 years into the future by one offset per patient**; intervals, time of day, weekday and season preserved. No age capping (all patients under 18); DOB is a shifted datetime. DIAGNOSES_ICD has no time (billing at end of stay). LABEVENTS.CHARTTIME is specimen collection; CHARTEVENTS/OUTPUTEVENTS also have STORETIME. INPUTEVENTS is one fluid total per morning. ED times duplicate admission/discharge times. DEATHTIME exists only for in-hospital deaths and is almost always DISCHTIME.
+PIC takes deaths only from the hospital database: DEATHTIME is present only for in-hospital deaths and DOD is the date of death as recorded in the hospital database. The paper contrasts this with MIMIC-III's social-security linkage. A patient discharged alive is never seen to die. MEDS-DEV removed PICdb from post-discharge and 28/90/365 day fixed-horizon mortality tasks because deaths are recorded for 0 days after discharge.
 
-## Coding systems and units
+Problems: [`leakage:death-source`](../problems/leakage/death-source.md) [`missing:death-followup`](../problems/missing/death-followup.md) · Evidence: [EV-1320](../evidence/PICdb.md#EV-1320) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/patients.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/patients.vue)), [EV-1312](../evidence/PICdb.md#EV-1312) ([pmc.ncbi.nlm.nih.gov/articles/PMC6957490](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)), [EV-1321](../evidence/PICdb.md#EV-1321) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/mortality/post_discharge/32d.yaml#L13-L14](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/post_discharge/32d.yaml#L13-L14)), [EV-1322](../evidence/PICdb.md#EV-1322) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/mortality/fixed_horizon/28d_after_first_24h_of_icu.yaml#L19](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/fixed_horizon/28d_after_first_24h_of_icu.yaml#L19)) · [finding page](../findings/PICdb-L003.md)
 
-Diagnoses: Chinese 7-character extension of ICD-10 (ICD10_CODE_CN) plus ICD-O-3, with a dictionary mapping to standard ICD-10 and English titles. Items: local character ITEMIDs (D_ITEMS, D_LABITEMS); LOINC for part of the lab dictionary. Drugs, exams, symptoms and surgery names: English translations of Chinese terms, no ATC/RxNorm. Labs in SI units. All Chinese originals are kept in *_CN columns (bilingual database).
+#### PICdb-L007 · PIC contains only hospital admissions with an ICU stay, and the admitting department is often the ICU itself { #PICdb-L007 }
 
-## MEDS ETL
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.1.0
 
-| | |
-|---|---|
-| Repository | [github.com/rvandewater/PICdb_MEDS](https://github.com/rvandewater/PICdb_MEDS) |
-| Version read | 0.3.0 |
-| Commit read | `969c85fec49eb1da31853ef5ca3dfaa4050b6814` |
-| Released | 2026-11-27 |
-| Builds on | MEDS-Extract >=0.9.2 (MESSY config only); suMEDS for code-metadata enrichment |
+The database was built from patients admitted to any of the five ICUs between 2010 and 2018, with ADMISSIONS, PATIENTS and ICUSTAYS used to filter all other tables. Every admission therefore contains an ICU stay by construction, and codes such as HOSPITAL_ADMISSION//PICU reveal an ICU start. Hospital-wide tasks (ICU transfer, ward deterioration) have essentially no negatives, and readmissions that did not involve an ICU are absent.
 
-Pure-config ETL. GENDER// static; MEDS_BIRTH at DOB; MEDS_DEATH at earliest DEATHTIME else DOD; HOSPITAL_ADMISSION//&lt;dept>, INSURANCE//, ETHNICITY//, ADMISSION_DIAGNOSIS//ICD//10CN// at ADMITTIME; HOSPITAL_DISCHARGE//&lt;dept> and DIAGNOSIS//ICD//10CN// at DISCHTIME; ICU_ADMISSION//&lt;unit> at INTIME, ICU_DISCHARGE//&lt;unit> at OUTTIME; LAB//&lt;itemid>//&lt;unit>, CHART//&lt;itemid>//&lt;unit>, OUTPUT//&lt;itemid>//&lt;unit>, FLUID_INPUT//&lt;unit> at CHARTTIME; MEDICATION//START//&lt;drug>//&lt;unit> and MEDICATION//END//&lt;drug>; MICROBIOLOGY//SPECIMEN|ORGANISM|SUSCEPTIBILITY; EXAM//&lt;type>//&lt;item>; SYMPTOM//&lt;name>//&lt;+/->; SURGERY// and ANESTHESIA// START/END; SURGERY_VITAL//&lt;itemid>. HEAD 969c85f differs from tag 0.3.0 only in the summary-stats script and baseline.
+Problems: [`leakage:cohort-selection`](../problems/leakage/cohort-selection.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/)), [EV-0307](../evidence/eICU.md#EV-0307) ([Medical-Event-Data-Standard/MEDS-DEV#481](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481)) · [finding page](../findings/PICdb-L007.md)
 
-**Tables mapped:** PATIENTS; ADMISSIONS; ICUSTAYS; DIAGNOSES_ICD; LABEVENTS; CHARTEVENTS; INPUTEVENTS; OUTPUTEVENTS; PRESCRIPTIONS; MICROBIOLOGYEVENTS; OR_EXAM_REPORTS; EMR_SYMPTOMS; SURGERY_INFO; SURGERY_VITAL_SIGNS
+#### PICdb-L008 · Lab CHARTTIME is the specimen collection time; results came back 4 to 12 hours later { #PICdb-L008 }
 
-**Tables not mapped:** D_ITEMS, D_LABITEMS, D_ICD_DIAGNOSES (used for code metadata only); root-level v1.0.0 files and update_to_v1.1.0/ delta
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.1.0
 
-ETLs and releases in the graph: [PICdb_MEDS](../etls.md#PICdb_MEDS).
+LABEVENTS has only CHARTTIME, documented as the time of fluid acquisition, not the time the result was available; the lab 'returns a result within 4-12 hours' and there is no STORETIME. The ETL stamps LAB events at CHARTTIME, so a model sees a result hours before clinicians could. Short-horizon predictions (first 24 h, next 24 h) and 'next lab' tasks are optimistic.
 
-## MEDS-DEV status
+Problems: [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) · Evidence: [EV-1329](../evidence/PICdb.md#EV-1329) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/labevents.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/labevents.vue)), [EV-1330](../evidence/PICdb.md#EV-1330) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L241-L267](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L241-L267)) · [finding page](../findings/PICdb-L008.md)
 
-ETL version used by MEDS-DEV: PICdb-MEDS==0.2.0 (requirements.txt)
+#### PICdb-L009 · EMR_SYMPTOMS are NLP extractions from notes including discharge summaries, timed at note recording time { #PICdb-L009 }
 
-Support is recorded in each task file's supported_datasets (28 files at ec07466); the dataset README still names only mortality/in_icu/first_24h. predicates.yaml defines the four stay predicates and 23 diagnosis-group regexes; no lab predicates (adult tasks do not apply). Eight pairs unlisted by PR #419; removed from long-horizon mortality by the 2026-11 audit; PR #481 (open) removes it from ICU-transfer tasks.
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.1.0
 
-Task counts and the list of tasks are in the next section.
+Symptoms (with + present / - absent) were extracted by NLP from progress notes and discharge summaries and carry the note's RECORDTIME, the time the note was recorded in the system. A discharge summary restates the whole stay, so its symptoms describe earlier events at an end-of-stay time, and a note can be recorded after the events it describes. Reported accuracy is 91.9%; errors include negation mistakes and symptoms of family members. Only 6.7% of admissions have any symptom rows.
+
+Problems: [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) [`quality:known-errors`](../problems/quality/known-errors.md) [`missing:informative`](../problems/missing/informative.md) · Evidence: [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/)), [EV-1331](../evidence/PICdb.md#EV-1331) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/emr_symptoms.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/emr_symptoms.vue)), [EV-1312](../evidence/PICdb.md#EV-1312) ([pmc.ncbi.nlm.nih.gov/articles/PMC6957490](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)), [EV-1332](../evidence/PICdb.md#EV-1332) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L434-L447](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L434-L447)) · [finding page](../findings/PICdb-L009.md)
+
+#### PICdb-L005 · Source rows carry HOSPITAL_EXPIRE_FLAG and EXPIRE_FLAG; the ETL does not emit them { #PICdb-L005 }
+
+<span class="sev sev-low">low</span> · scope: dataset · inferred · version 1.1.0
+
+ADMISSIONS.HOSPITAL_EXPIRE_FLAG (death within the hospitalisation) and PATIENTS.EXPIRE_FLAG are outcome flags on static rows, as in MIMIC-III, and ICUSTAYS.LOS is the stay length. Anyone working from the raw tables must drop them. The MEDS ETL maps none of them: death appears only as MEDS_DEATH, and hospital discharge is HOSPITAL_DISCHARGE//&lt;discharge department>, not a disposition.
+
+Problems: [`leakage:outcome-in-static`](../problems/leakage/outcome-in-static.md) · Evidence: [EV-1317](../evidence/PICdb.md#EV-1317) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/admissions.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/admissions.vue)), [EV-1320](../evidence/PICdb.md#EV-1320) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/patients.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/patients.vue)), [EV-1326](../evidence/PICdb.md#EV-1326) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/icustays.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/icustays.vue)), [EV-1327](../evidence/PICdb.md#EV-1327) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L96-L218](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L96-L218)) · [finding page](../findings/PICdb-L005.md)
+
+### Missing data
+
+#### PICdb-M001 · Table coverage varies widely by admission: outputs 11.7%, symptoms 6.7%, inputs 41.1%, prescriptions 51.5% { #PICdb-M001 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.1.0
+
+The paper reports the share of admissions with any data per table: CHARTEVENTS 79.7%, DIAGNOSES_ICD 99.4%, EMR_SYMPTOMS 6.7%, INPUTEVENTS 41.1%, LABEVENTS 93.9%, MICROBIOLOGYEVENTS 89.7%, OR_EXAM_REPORTS 91.9%, OUTPUTEVENTS 11.7%, PRESCRIPTIONS 51.5%, SURGERY_VITAL_SIGNS 47.7%. The gaps arise because information systems were introduced at different times, so absence of medication, output or chart data usually means 'system not yet live', not 'nothing given'. With shifted dates the period cannot be identified.
+
+Problems: [`missing:informative`](../problems/missing/informative.md) [`missing:linkage`](../problems/missing/linkage.md) [`quality:source-system-change`](../problems/quality/source-system-change.md) · Evidence: [EV-1312](../evidence/PICdb.md#EV-1312) ([pmc.ncbi.nlm.nih.gov/articles/PMC6957490](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)) · [finding page](../findings/PICdb-M001.md)
+
+#### PICdb-M002 · Nursing and EMR system vendors changed during the collection period { #PICdb-M002 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.1.0
+
+The paper states that the vendors of the nursing systems and EMR systems changed during data collection, which complicated integration. Item usage and charting practice may therefore differ between early and late admissions, and the per-patient date shift hides which regime an admission belongs to.
+
+Problems: [`quality:source-system-change`](../problems/quality/source-system-change.md) · Evidence: [EV-1312](../evidence/PICdb.md#EV-1312) ([pmc.ncbi.nlm.nih.gov/articles/PMC6957490](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)) · [finding page](../findings/PICdb-M002.md)
+
+#### PICdb-M003 · No mean arterial pressure in ICU chart data; MAP exists only intra-operatively { #PICdb-M003 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.1.0
+
+MEDS-DEV found that the ICU chart data has only systolic and diastolic pressure; mean arterial pressure is recorded only during surgery (SURGERY_VITAL//SV5 and SURGERY_VITAL//SV12). The hypotension task cannot be defined for the ICU.
+
+Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) · Evidence: [EV-1314](../evidence/PICdb.md#EV-1314) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md)), [EV-1344](../evidence/PICdb.md#EV-1344) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/predicates.yaml#L1-L5](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/predicates.yaml#L1-L5)) · [finding page](../findings/PICdb-M003.md)
+
+#### PICdb-M004 · No clinical notes, report contents, waveforms, procedure codes, DRG or transfer history { #PICdb-M004 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · inferred · version 1.1.0
+
+Free-text documents are in Chinese and were not released; only NLP-extracted symptoms are. OR_EXAM_REPORTS records that an examination took place (type, item, body part) without the report. There are no bedside waveforms, no coded procedures (SURGERY_INFO has free-text surgery names and anaesthesia methods), no DRG or billing table and no ward transfer table.
+
+Problems: [`missing:modality`](../problems/missing/modality.md) [`missing:table`](../problems/missing/table.md) · Evidence: [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/)), [EV-1345](../evidence/PICdb.md#EV-1345) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/or_exam_report.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/or_exam_report.vue)), [EV-1312](../evidence/PICdb.md#EV-1312) ([pmc.ncbi.nlm.nih.gov/articles/PMC6957490](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)) · [finding page](../findings/PICdb-M004.md)
+
+#### PICdb-M007 · Microbiology rows often lack an antibiotic id; some specimen ids are composites missing from D_ITEMS { #PICdb-M007 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.1.0
+
+One raw row is a (specimen, organism, antibiotic) result. In v1.1.0, of 183,869 rows 67,086 have a null AB_ITEMID (no susceptibility event) and 6,201 a whitespace-only one, which the 0.2.0/0.3.0 ETL turns into two meaningless susceptibility codes. Specimen ids can be composite strings not present in D_ITEMS, and item ids and Chinese names are many-to-many. Culture-negative results are not explicit.
+
+Problems: [`quality:known-errors`](../problems/quality/known-errors.md) [`coding:local-ids`](../problems/coding/local-ids.md) [`etl:known-bug`](../problems/etl/known-bug.md) · Evidence: [EV-1349](../evidence/PICdb.md#EV-1349) ([rvandewater/PICdb_MEDS#22](https://github.com/rvandewater/PICdb_MEDS/issues/22)), [EV-1350](../evidence/PICdb.md#EV-1350) ([Healthink/PIC#26](https://github.com/Healthink/PIC/issues/26)), [EV-1351](../evidence/PICdb.md#EV-1351) ([rvandewater/PICdb_MEDS@969c85f: README.md#L291-L293](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md#L291-L293)) · [finding page](../findings/PICdb-M007.md)
+
+### Time and structure
+
+#### PICdb-T002 · All patients are children (0 to 18 years, median under one year); ages are not capped { #PICdb-T002 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.1.0
+
+PIC holds only paediatric patients: mean age 2.5 years, median 0.8 years, and about a quarter of ICU stays are in the neonatal ICU with a mean age of 14.5 days. Because nobody is older than 89 no age top-coding was applied and DOB is a full shifted datetime, emitted as MEDS_BIRTH. Adult reference ranges, adult severity scores and tasks that exclude minors do not apply.
+
+Problems: [`time:age-capped`](../problems/time/age-capped.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/)), [EV-1312](../evidence/PICdb.md#EV-1312) ([pmc.ncbi.nlm.nih.gov/articles/PMC6957490](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)), [EV-1335](../evidence/PICdb.md#EV-1335) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L112-L117](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L112-L117)) · [finding page](../findings/PICdb-T002.md)
+
+#### PICdb-T006 · ICU vital signs are intermittent nurse-charted values; frequent monitoring exists only during surgery { #PICdb-T006 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.1.0
+
+CHARTEVENTS contains no bedside-monitor data: vital signs are those documented and validated by nurses (the paper describes them as daily nurse-recorded), while the anaesthesia system gives one value every 5 minutes only in the operating room (SURGERY_VITAL_SIGNS). Hourly decompensation or early-warning tasks have very sparse ICU inputs, and intra-operative values are a different regime from ICU values.
+
+Problems: [`time:resolution`](../problems/time/resolution.md) [`missing:sampling-aggregation`](../problems/missing/sampling-aggregation.md) [`missing:modality`](../problems/missing/modality.md) · Evidence: [EV-1338](../evidence/PICdb.md#EV-1338) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/chartevents.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/chartevents.vue)), [EV-1312](../evidence/PICdb.md#EV-1312) ([pmc.ncbi.nlm.nih.gov/articles/PMC6957490](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)), [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/)) · [finding page](../findings/PICdb-T006.md)
+
+#### PICdb-T001 · Dates are shifted 50 to 100 years into the future per patient; time of day, weekday and season are kept { #PICdb-T001 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.1.0
+
+All dates of a patient were shifted by one random offset of 50-100 years, so stays fall roughly in 2060-2120 (the ETL expects years 2049-2119 including births). Intervals within a patient are exact; time of day, day of week and approximate season are preserved. Calendar year and the order of different patients are lost, so temporal train/test splits and period effects (the systems changed over 2010-2018) cannot be reconstructed.
+
+Problems: [`time:date-shifted`](../problems/time/date-shifted.md) · Evidence: [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/)), [EV-1333](../evidence/PICdb.md#EV-1333) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L19-L20](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L19-L20)), [EV-1334](../evidence/PICdb.md#EV-1334) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/times.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/times.vue)) · [finding page](../findings/PICdb-T001.md)
+
+#### PICdb-T004 · An ICU stay groups ICU admissions within 24 hours of each other; ICUSTAY_ID is generated { #PICdb-T004 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.1.0
+
+ICUSTAY_ID is a generated identifier: the hospital and ICU databases have no ICU encounter id. One ICUSTAY_ID groups all ICU admissions within 24 h of each other, so a stay can span several ICU types (first and last care unit differ) and short returns to ICU are not separate stays. The ETL emits ICU_ADMISSION//&lt;first care unit> at INTIME and ICU_DISCHARGE//&lt;last care unit> at OUTTIME.
+
+Problems: [`structure:stay-definition`](../problems/structure/stay-definition.md) · Evidence: [EV-1326](../evidence/PICdb.md#EV-1326) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/icustays.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/icustays.vue)), [EV-1336](../evidence/PICdb.md#EV-1336) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L186-L218](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L186-L218)) · [finding page](../findings/PICdb-T004.md)
+
+#### PICdb-T008 · INPUTEVENTS holds one calculated fluid-intake total per morning, with no item identifier { #PICdb-T008 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.1.0
+
+Unlike MIMIC, PIC's INPUTEVENTS has no ITEMID and no rates: it is the fluid input calculated every morning for each ICU patient. The ETL emits FLUID_INPUT//&lt;unit> with the amount at CHARTTIME. The value summarises the preceding period at a single timestamp, and there is no record of drug infusions or vasopressor rates.
+
+Problems: [`missing:sampling-aggregation`](../problems/missing/sampling-aggregation.md) [`missing:concept-absent`](../problems/missing/concept-absent.md) [`time:resolution`](../problems/time/resolution.md) · Evidence: [EV-1312](../evidence/PICdb.md#EV-1312) ([pmc.ncbi.nlm.nih.gov/articles/PMC6957490](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)), [EV-1340](../evidence/PICdb.md#EV-1340) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L291-L309](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L291-L309)) · [finding page](../findings/PICdb-T008.md)
+
+#### PICdb-T009 · Prescriptions are order validity periods, and the CSV column names differ from the documentation { #PICdb-T009 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.1.0
+
+PRESCRIPTIONS records medication orders with the period for which the prescription was valid, not administrations. The ETL emits MEDICATION//START//&lt;drug>//&lt;dose unit> and MEDICATION//END//&lt;drug> from the CSV columns STARTDATE and ENDDATE (the documentation calls them STARTTIME and ENDTIME). In the v1.1.0 CSV the header DRUG_NAME holds the Chinese name and DRUG_NAME_EN the English one, the opposite of the documentation and bundled SQL scripts.
+
+Problems: [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) [`quality:documentation-drift`](../problems/quality/documentation-drift.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-1341](../evidence/PICdb.md#EV-1341) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/prescriptions.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/prescriptions.vue)), [EV-1342](../evidence/PICdb.md#EV-1342) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L331-L364](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L331-L364)), [EV-1343](../evidence/PICdb.md#EV-1343) ([rvandewater/PICdb_MEDS@969c85f: README.md#L289-L290](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md#L289-L290)) · [finding page](../findings/PICdb-T009.md)
+
+#### PICdb-T003 · Some newborn admissions start up to a day before the recorded time of birth { #PICdb-T003 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.1.0
+
+MEDS-DEV found 68 admissions of newborns recorded up to a day before the recorded time of birth. These subjects have events before MEDS_BIRTH and a negative age at admission; an 'age below 18' exclusion window anchored on birth does not catch them, which is the only reason the adult abnormal-lab tasks extracted any PICdb rows.
+
+Problems: [`quality:known-errors`](../problems/quality/known-errors.md) [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) · Evidence: [EV-1314](../evidence/PICdb.md#EV-1314) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md)), [EV-1325](../evidence/PICdb.md#EV-1325) ([Medical-Event-Data-Standard/MEDS-DEV#339](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/339)) · [finding page](../findings/PICdb-T003.md)
+
+#### PICdb-T005 · ED registration and departure times equal admission and discharge times in every row { #PICdb-T005 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.1.0
+
+ADMISSIONS has EDREGTIME and EDOUTTIME columns as in MIMIC-III, but the ETL authors found them identical to ADMITTIME and DISCHTIME in every row, so they carry no emergency-department information and no ED events are emitted.
+
+Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) · Evidence: [EV-1337](../evidence/PICdb.md#EV-1337) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L129-L131](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L129-L131)), [EV-1317](../evidence/PICdb.md#EV-1317) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/admissions.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/admissions.vue)) · [finding page](../findings/PICdb-T005.md)
+
+### Coding systems, units and values
+
+#### PICdb-C001 · Diagnoses use a 7-character Chinese extension of ICD-10 plus ICD-O-3 codes; standard ICD-10 only as parent { #PICdb-C001 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.1.0
+
+ICD10_CODE_CN is the local extended ICD-10 (more specific than the standard code), and DIAGNOSES_ICD also holds ICD-O-3 Chinese codes. D_ICD_DIAGNOSES maps each local code to a standard ICD10_CODE and an English title that is identical for all local codes under one standard code. The ETL emits DIAGNOSIS//ICD//10CN//&lt;dotted local code> and attaches ICD10//&lt;code> as parent only when the mapped code is a valid 3- or 4-character WHO code. Regexes written for ICD-10-CM (no dot, US extensions) do not match; MEDS-DEV predicates use dotted roots such as C91[.]0.
+
+Problems: [`coding:icd-version-mix`](../problems/coding/icd-version-mix.md) [`coding:standard-vocab`](../problems/coding/standard-vocab.md) · Evidence: [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/)), [EV-1312](../evidence/PICdb.md#EV-1312) ([pmc.ncbi.nlm.nih.gov/articles/PMC6957490](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)), [EV-1313](../evidence/PICdb.md#EV-1313) ([rvandewater/PICdb_MEDS#1](https://github.com/rvandewater/PICdb_MEDS/issues/1)), [EV-1352](../evidence/PICdb.md#EV-1352) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L227-L239](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L227-L239)) · [finding page](../findings/PICdb-C001.md)
+
+#### PICdb-C002 · Item identifiers are local character strings; LOINC exists for part of the lab dictionary only { #PICdb-C002 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.1.0
+
+ITEMID is a character field (not an integer as in MIMIC) defined in D_ITEMS (466 entries in v1.0) and D_LABITEMS (832). Lab items with a LOINC code get a LOINC parent in codes.parquet when the code is well-formed; chart, output, microbiology and surgery items have no standard vocabulary. Predicates must list local item ids, e.g. LAB//5041//μmol/L for creatinine.
+
+Problems: [`coding:local-ids`](../problems/coding/local-ids.md) [`coding:standard-vocab`](../problems/coding/standard-vocab.md) · Evidence: [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/)), [EV-1353](../evidence/PICdb.md#EV-1353) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L253-L264](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L253-L264)), [EV-1314](../evidence/PICdb.md#EV-1314) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md)) · [finding page](../findings/PICdb-C002.md)
+
+#### PICdb-C003 · Bilingual data: codes are built from English translations, Chinese originals kept as metadata { #PICdb-C003 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.1.0
+
+All terms were recorded in Chinese; English labels are translations (standard-code titles for ICD and LOINC, manual translation otherwise). Drug, exam, symptom and surgery codes are built from the translated English strings (MEDICATION//START//&lt;English drug name>//&lt;unit>, EXAM//&lt;type>//&lt;item>, SYMPTOM//&lt;name>//&lt;+/->, SURGERY//START//&lt;name>), i.e. free text without ATC or RxNorm. The ETL keeps the Chinese terms in *_cn metadata columns.
+
+Problems: [`coding:free-text`](../problems/coding/free-text.md) [`coding:standard-vocab`](../problems/coding/standard-vocab.md) · Evidence: [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/)), [EV-1354](../evidence/PICdb.md#EV-1354) ([rvandewater/PICdb_MEDS@969c85f: README.md#L153-L155](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md#L153-L155)) · [finding page](../findings/PICdb-C003.md)
+
+#### PICdb-C004 · Laboratory values are in SI units { #PICdb-C004 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.1.0
+
+The lab codes MEDS-DEV lists for a paediatric variant show SI units: creatinine in μmol/L, sodium and bicarbonate in mmol/L, hemoglobin in g/L, cell counts in ×10^9/L. Thresholds from US datasets (mg/dL, g/dL) must be converted, and the unit strings use non-ASCII characters (μ, ×) inside the code.
+
+Problems: [`missing:mixed-units`](../problems/missing/mixed-units.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-1314](../evidence/PICdb.md#EV-1314) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md)) · [finding page](../findings/PICdb-C004.md)
+
+### Data quality
+
+#### PICdb-Q001 · Published counts disagree: 13,449 vs 13,499 admissions, and documentation row counts are for v1.0 { #PICdb-Q001 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.1.0
+
+The paper's tables and the landing page give 13,449 admissions for 12,881 patients, while the paper's text says 13,499 and the documentation page mentions 15,033 admissions as of v1.0. Documentation pages and bundled SQL scripts were not updated for v1.1.0 (row counts, the new DIAGNOSES_ICD column, a float VALUE declared SMALLINT in SURGERY_VITAL_SIGNS, a misspelled table name), so the build scripts fail without edits.
+
+Problems: [`quality:documentation-drift`](../problems/quality/documentation-drift.md) · Evidence: [EV-1312](../evidence/PICdb.md#EV-1312) ([pmc.ncbi.nlm.nih.gov/articles/PMC6957490](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)), [EV-1317](../evidence/PICdb.md#EV-1317) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/admissions.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/admissions.vue)), [EV-1350](../evidence/PICdb.md#EV-1350) ([Healthink/PIC#26](https://github.com/Healthink/PIC/issues/26)) · [finding page](../findings/PICdb-Q001.md)
+
+#### PICdb-Q002 · Documented data errors: DEATHTIME typos, demographics changing between admissions, dictionary gaps { #PICdb-Q002 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.1.0
+
+The documentation warns of typographical discrepancies between DEATHTIME and DISCHTIME and of demographic values (including ethnicity) that change between a patient's admissions. Ethnic minorities with small populations were recoded to 'Other'. Users reported surgery vital-sign item ids absent from D_ITEMS in v1.0, and the ETL authors found one admitting-diagnosis code missing from D_ICD_DIAGNOSES in v1.1.0.
+
+Problems: [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-1317](../evidence/PICdb.md#EV-1317) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/admissions.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/admissions.vue)), [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/)), [EV-1356](../evidence/PICdb.md#EV-1356) ([Healthink/PIC#32](https://github.com/Healthink/PIC/issues/32)), [EV-1349](../evidence/PICdb.md#EV-1349) ([rvandewater/PICdb_MEDS#22](https://github.com/rvandewater/PICdb_MEDS/issues/22)) · [finding page](../findings/PICdb-Q002.md)
+
+### Identity and versions
+
+#### PICdb-I001 · Latest release is PIC v1.1.0 (2020-11-12); current tables sit under V1.1.0/, root-level files are superseded v1.0.0 { #PICdb-I001 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.1.0
+
+The PhysioNet project 'Paediatric Intensive Care database' (slug picdb) is at version 1.1.0, published 2020-11-12, DOI 10.13026/32x9-wv38. The release keeps the complete current table set in a folder V1.1.0/ and a delta in update_to_v1.1.0/; the gzipped files at the release root are the old v1.0.0 tables. Loading the root files gives the outdated version. The ETL reads only V1.1.0/*.csv.
+
+Problems: [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/)), [EV-1310](../evidence/PICdb.md#EV-1310) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L510-L523](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L510-L523)), [EV-1311](../evidence/PICdb.md#EV-1311) ([rvandewater/PICdb_MEDS@969c85f: README.md#L284-L285](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md#L284-L285)) · [finding page](../findings/PICdb-I001.md)
+
+#### PICdb-I002 · v1.1.0 added SURGERY_INFO, primary/other diagnosis categories and more intra-operative vital signs { #PICdb-I002 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.1.0
+
+Version 1.0.0 (2019) is what the descriptor paper describes (16 tables). Version 1.1.0 added the SURGERY_INFO table (surgery name, times, anaesthesia method), a diagnosis category (primary and other diagnoses) in DIAGNOSES_ICD, more SURGERY_VITAL_SIGNS items (SpO2, end-tidal CO2, ST change) and updated the D_ICD_DIAGNOSES and D_ITEMS dictionaries. Row counts and columns in the paper and in the old documentation pages no longer match v1.1.0.
+
+Problems: [`identity:version-change`](../problems/identity/version-change.md) [`quality:documentation-drift`](../problems/quality/documentation-drift.md) · Evidence: [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/)), [EV-1312](../evidence/PICdb.md#EV-1312) ([pmc.ncbi.nlm.nih.gov/articles/PMC6957490](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)), [EV-1313](../evidence/PICdb.md#EV-1313) ([rvandewater/PICdb_MEDS#1](https://github.com/rvandewater/PICdb_MEDS/issues/1)) · [finding page](../findings/PICdb-I002.md)
+
+#### PICdb-I003 · Credentialed PhysioNet access with CITI training; no demo subset { #PICdb-I003 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.1.0
+
+Access needs a credentialed PhysioNet account, CITI 'Data or Specimens Only Research' training and the PhysioNet Credentialed Health Data Use Agreement 1.5.0. The landing-page text still describes an older application process through the PIC website. There is no open demo, so the ETL is tested on synthetic data and MEDS-DEV has no build_demo for PICdb.
+
+Problems: [`identity:access`](../problems/identity/access.md) · Evidence: [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/)), [EV-1314](../evidence/PICdb.md#EV-1314) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md)) · [finding page](../findings/PICdb-I003.md)
 
 ## Defining tasks on this dataset
 
@@ -313,303 +487,17 @@ How the MEDS-DEV entry defines the standard predicates (MEDS-DEV commit `ec07466
 - [PICdb-L009](../findings/PICdb-L009.md) <span class="sev sev-medium">medium</span> EMR_SYMPTOMS are NLP extractions from notes including discharge summaries, timed at note recording time
 - [PICdb-S004](../findings/PICdb-S004.md) <span class="sev sev-high">high</span> ICU-transfer tasks still list PICdb at ec07466 although an audit showed they are meaningless there
 
-## Findings
+## MEDS-DEV status
 
-### Information leakage
+ETL version used by MEDS-DEV: PICdb-MEDS==0.2.0 (requirements.txt)
 
-#### PICdb-L003 · Deaths are recorded only in hospital: no out-of-hospital follow-up at all { #PICdb-L003 }
+Support is recorded in each task file's supported_datasets (28 files at ec07466); the dataset README still names only mortality/in_icu/first_24h. predicates.yaml defines the four stay predicates and 23 diagnosis-group regexes; no lab predicates (adult tasks do not apply). Eight pairs unlisted by PR #419; removed from long-horizon mortality by the 2026-11 audit; PR #481 (open) removes it from ICU-transfer tasks.
 
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.1.0
+Task counts and the list of tasks are in the next section.
 
-PIC takes deaths only from the hospital database: DEATHTIME is present only for in-hospital deaths and DOD is the date of death as recorded in the hospital database. The paper contrasts this with MIMIC-III's social-security linkage. A patient discharged alive is never seen to die. MEDS-DEV removed PICdb from post-discharge and 28/90/365 day fixed-horizon mortality tasks because deaths are recorded for 0 days after discharge.
+### Findings about the MEDS-DEV entry
 
-Problems: [`leakage:death-source`](../problems/leakage/death-source.md) [`missing:death-followup`](../problems/missing/death-followup.md) · Evidence: [EV-1320](../evidence/PICdb.md#EV-1320) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/patients.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/patients.vue)), [EV-1312](../evidence/PICdb.md#EV-1312) ([pmc.ncbi.nlm.nih.gov/articles/PMC6957490](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)), [EV-1321](../evidence/PICdb.md#EV-1321) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/mortality/post_discharge/32d.yaml#L13-L14](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/post_discharge/32d.yaml#L13-L14)), [EV-1322](../evidence/PICdb.md#EV-1322) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/mortality/fixed_horizon/28d_after_first_24h_of_icu.yaml#L19](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/fixed_horizon/28d_after_first_24h_of_icu.yaml#L19)) · [finding page](../findings/PICdb-L003.md)
-
-#### PICdb-L006 · Most ICU admissions are stamped before their hospital admission, which breaks ICU-transfer task logic { #PICdb-L006 }
-
-<span class="sev sev-high">high</span> · scope: etl · verified · version 1.1.0
-
-An audit of the 0.3.0 build found that 99.4% of hospital stays have an ICU admission and that in the icu_transfer/in_hospital/first_24h cohort at least 96.7% of the negatives have their only ICU admission stamped in the 24 h before HOSPITAL_ADMISSION, outside the task windows. The model reached AUROC 0.999, with HOSPITAL_ADMISSION//PICU, //NICU and //General ICU among the top features. Whether ICUSTAYS.INTIME precedes ADMITTIME in the source or the offset is produced elsewhere is an open ETL issue.
-
-**Mitigation.** Do not assume ICU_ADMISSION falls inside [HOSPITAL_ADMISSION, HOSPITAL_DISCHARGE]; anchor ICU tasks on ICU_ADMISSION.
-
-Problems: [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) [`etl:known-bug`](../problems/etl/known-bug.md) · Evidence: [EV-1328](../evidence/PICdb.md#EV-1328) ([rvandewater/PICdb_MEDS#24](https://github.com/rvandewater/PICdb_MEDS/issues/24)), [EV-0166](../evidence/MIMIC-IV.md#EV-0166) ([Medical-Event-Data-Standard/MEDS-DEV#449](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/449)), [EV-0307](../evidence/eICU.md#EV-0307) ([Medical-Event-Data-Standard/MEDS-DEV#481](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481)) · [finding page](../findings/PICdb-L006.md)
-
-#### PICdb-L007 · PIC contains only hospital admissions with an ICU stay, and the admitting department is often the ICU itself { #PICdb-L007 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.1.0
-
-The database was built from patients admitted to any of the five ICUs between 2010 and 2018, with ADMISSIONS, PATIENTS and ICUSTAYS used to filter all other tables. Every admission therefore contains an ICU stay by construction, and codes such as HOSPITAL_ADMISSION//PICU reveal an ICU start. Hospital-wide tasks (ICU transfer, ward deterioration) have essentially no negatives, and readmissions that did not involve an ICU are absent.
-
-Problems: [`leakage:cohort-selection`](../problems/leakage/cohort-selection.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/)), [EV-0307](../evidence/eICU.md#EV-0307) ([Medical-Event-Data-Standard/MEDS-DEV#481](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481)) · [finding page](../findings/PICdb-L007.md)
-
-#### PICdb-L001 · Diagnosis codes are billing codes assigned at the end of the stay, with no timestamp; the ETL stamps them at discharge { #PICdb-L001 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version 1.1.0
-
-DIAGNOSES_ICD has no time column and the documentation says the ICD codes are generated for billing at the end of the hospital stay. The ETL joins DISCHTIME and emits DIAGNOSIS//ICD//10CN//&lt;code> at hospital discharge, keeping seq_num and diag_category as columns. They tie with HOSPITAL_DISCHARGE (and, for deaths, with MEDS_DEATH and the ICU discharge), so they are invisible during the stay but in-stay diagnosis onset cannot be studied.
-
-Problems: [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) [`time:ties-ordering`](../problems/time/ties-ordering.md) · Evidence: [EV-1315](../evidence/PICdb.md#EV-1315) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/diagnoses_icd.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/diagnoses_icd.vue)), [EV-1316](../evidence/PICdb.md#EV-1316) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L220-L239](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L220-L239)) · [finding page](../findings/PICdb-L001.md)
-
-#### PICdb-L002 · The admitting diagnosis is emitted as a coded event at admission time and MEDS-DEV diagnosis predicates match it { #PICdb-L002 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version 1.1.0
-
-ADMISSIONS carries a preliminary diagnosis assigned by the admitting clinician, mapped to ICD10_CODE_CN. The ETL emits it as ADMISSION_DIAGNOSIS//ICD//10CN//&lt;code> at ADMITTIME. It is legitimately known at admission, but the MEDS-DEV diagnosis-group predicates match both ADMISSION_DIAGNOSIS and DIAGNOSIS codes, so a 'new diagnosis' can be triggered by an admitting diagnosis and an admission-time feature can state the stay's main condition.
-
-Problems: [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1317](../evidence/PICdb.md#EV-1317) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/admissions.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/admissions.vue)), [EV-1318](../evidence/PICdb.md#EV-1318) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L160-L175](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L160-L175)), [EV-1319](../evidence/PICdb.md#EV-1319) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/predicates.yaml#L19-L25](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/predicates.yaml#L19-L25)) · [finding page](../findings/PICdb-L002.md)
-
-#### PICdb-L004 · MEDS_DEATH uses the earliest ADMISSIONS.DEATHTIME (fallback DOD) and almost always coincides with discharge { #PICdb-L004 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version 1.1.0
-
-The ETL sets MEDS_DEATH to the minimum DEATHTIME over a subject's admissions, falling back to PATIENTS.DOD (the config notes that a handful of subjects have only DEATHTIME). The documentation says DEATHTIME is almost always equal to DISCHTIME, with some typographical discrepancies; MEDS-DEV found that 968 of 971 deaths are at the subject's last ICU discharge and none earlier. Death therefore ties with ICU_DISCHARGE, HOSPITAL_DISCHARGE and the discharge-stamped diagnoses, and windows must include their end point to count it.
-
-Problems: [`leakage:death-source`](../problems/leakage/death-source.md) [`time:ties-ordering`](../problems/time/ties-ordering.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1323](../evidence/PICdb.md#EV-1323) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L96-L127](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L96-L127)), [EV-1317](../evidence/PICdb.md#EV-1317) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/admissions.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/admissions.vue)), [EV-1324](../evidence/PICdb.md#EV-1324) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/predicates.yaml#L17](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/predicates.yaml#L17)), [EV-1325](../evidence/PICdb.md#EV-1325) ([Medical-Event-Data-Standard/MEDS-DEV#339](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/339)) · [finding page](../findings/PICdb-L004.md)
-
-#### PICdb-L008 · Lab CHARTTIME is the specimen collection time; results came back 4 to 12 hours later { #PICdb-L008 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.1.0
-
-LABEVENTS has only CHARTTIME, documented as the time of fluid acquisition, not the time the result was available; the lab 'returns a result within 4-12 hours' and there is no STORETIME. The ETL stamps LAB events at CHARTTIME, so a model sees a result hours before clinicians could. Short-horizon predictions (first 24 h, next 24 h) and 'next lab' tasks are optimistic.
-
-Problems: [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) · Evidence: [EV-1329](../evidence/PICdb.md#EV-1329) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/labevents.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/labevents.vue)), [EV-1330](../evidence/PICdb.md#EV-1330) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L241-L267](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L241-L267)) · [finding page](../findings/PICdb-L008.md)
-
-#### PICdb-L009 · EMR_SYMPTOMS are NLP extractions from notes including discharge summaries, timed at note recording time { #PICdb-L009 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.1.0
-
-Symptoms (with + present / - absent) were extracted by NLP from progress notes and discharge summaries and carry the note's RECORDTIME, the time the note was recorded in the system. A discharge summary restates the whole stay, so its symptoms describe earlier events at an end-of-stay time, and a note can be recorded after the events it describes. Reported accuracy is 91.9%; errors include negation mistakes and symptoms of family members. Only 6.7% of admissions have any symptom rows.
-
-Problems: [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) [`quality:known-errors`](../problems/quality/known-errors.md) [`missing:informative`](../problems/missing/informative.md) · Evidence: [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/)), [EV-1331](../evidence/PICdb.md#EV-1331) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/emr_symptoms.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/emr_symptoms.vue)), [EV-1312](../evidence/PICdb.md#EV-1312) ([pmc.ncbi.nlm.nih.gov/articles/PMC6957490](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)), [EV-1332](../evidence/PICdb.md#EV-1332) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L434-L447](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L434-L447)) · [finding page](../findings/PICdb-L009.md)
-
-#### PICdb-L005 · Source rows carry HOSPITAL_EXPIRE_FLAG and EXPIRE_FLAG; the ETL does not emit them { #PICdb-L005 }
-
-<span class="sev sev-low">low</span> · scope: dataset · inferred · version 1.1.0
-
-ADMISSIONS.HOSPITAL_EXPIRE_FLAG (death within the hospitalisation) and PATIENTS.EXPIRE_FLAG are outcome flags on static rows, as in MIMIC-III, and ICUSTAYS.LOS is the stay length. Anyone working from the raw tables must drop them. The MEDS ETL maps none of them: death appears only as MEDS_DEATH, and hospital discharge is HOSPITAL_DISCHARGE//&lt;discharge department>, not a disposition.
-
-Problems: [`leakage:outcome-in-static`](../problems/leakage/outcome-in-static.md) · Evidence: [EV-1317](../evidence/PICdb.md#EV-1317) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/admissions.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/admissions.vue)), [EV-1320](../evidence/PICdb.md#EV-1320) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/patients.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/patients.vue)), [EV-1326](../evidence/PICdb.md#EV-1326) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/icustays.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/icustays.vue)), [EV-1327](../evidence/PICdb.md#EV-1327) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L96-L218](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L96-L218)) · [finding page](../findings/PICdb-L005.md)
-
-### Missing data
-
-#### PICdb-M001 · Table coverage varies widely by admission: outputs 11.7%, symptoms 6.7%, inputs 41.1%, prescriptions 51.5% { #PICdb-M001 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.1.0
-
-The paper reports the share of admissions with any data per table: CHARTEVENTS 79.7%, DIAGNOSES_ICD 99.4%, EMR_SYMPTOMS 6.7%, INPUTEVENTS 41.1%, LABEVENTS 93.9%, MICROBIOLOGYEVENTS 89.7%, OR_EXAM_REPORTS 91.9%, OUTPUTEVENTS 11.7%, PRESCRIPTIONS 51.5%, SURGERY_VITAL_SIGNS 47.7%. The gaps arise because information systems were introduced at different times, so absence of medication, output or chart data usually means 'system not yet live', not 'nothing given'. With shifted dates the period cannot be identified.
-
-Problems: [`missing:informative`](../problems/missing/informative.md) [`missing:linkage`](../problems/missing/linkage.md) [`quality:source-system-change`](../problems/quality/source-system-change.md) · Evidence: [EV-1312](../evidence/PICdb.md#EV-1312) ([pmc.ncbi.nlm.nih.gov/articles/PMC6957490](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)) · [finding page](../findings/PICdb-M001.md)
-
-#### PICdb-M002 · Nursing and EMR system vendors changed during the collection period { #PICdb-M002 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.1.0
-
-The paper states that the vendors of the nursing systems and EMR systems changed during data collection, which complicated integration. Item usage and charting practice may therefore differ between early and late admissions, and the per-patient date shift hides which regime an admission belongs to.
-
-Problems: [`quality:source-system-change`](../problems/quality/source-system-change.md) · Evidence: [EV-1312](../evidence/PICdb.md#EV-1312) ([pmc.ncbi.nlm.nih.gov/articles/PMC6957490](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)) · [finding page](../findings/PICdb-M002.md)
-
-#### PICdb-M003 · No mean arterial pressure in ICU chart data; MAP exists only intra-operatively { #PICdb-M003 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.1.0
-
-MEDS-DEV found that the ICU chart data has only systolic and diastolic pressure; mean arterial pressure is recorded only during surgery (SURGERY_VITAL//SV5 and SURGERY_VITAL//SV12). The hypotension task cannot be defined for the ICU.
-
-Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) · Evidence: [EV-1314](../evidence/PICdb.md#EV-1314) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md)), [EV-1344](../evidence/PICdb.md#EV-1344) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/predicates.yaml#L1-L5](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/predicates.yaml#L1-L5)) · [finding page](../findings/PICdb-M003.md)
-
-#### PICdb-M004 · No clinical notes, report contents, waveforms, procedure codes, DRG or transfer history { #PICdb-M004 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · inferred · version 1.1.0
-
-Free-text documents are in Chinese and were not released; only NLP-extracted symptoms are. OR_EXAM_REPORTS records that an examination took place (type, item, body part) without the report. There are no bedside waveforms, no coded procedures (SURGERY_INFO has free-text surgery names and anaesthesia methods), no DRG or billing table and no ward transfer table.
-
-Problems: [`missing:modality`](../problems/missing/modality.md) [`missing:table`](../problems/missing/table.md) · Evidence: [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/)), [EV-1345](../evidence/PICdb.md#EV-1345) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/or_exam_report.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/or_exam_report.vue)), [EV-1312](../evidence/PICdb.md#EV-1312) ([pmc.ncbi.nlm.nih.gov/articles/PMC6957490](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)) · [finding page](../findings/PICdb-M004.md)
-
-#### PICdb-M005 · Units are part of the code; missing units become UNK and intra-operative vitals take units from the dictionary { #PICdb-M005 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version 1.1.0
-
-Lab, chart, output, fluid-input and prescription-start codes end in the row's own unit (LAB//&lt;itemid>//&lt;unit>), stripped of whitespace, with UNK when the unit is missing or blank; one item can therefore have several codes. SURGERY_VITAL//&lt;itemid> has no unit per row and takes it from D_ITEMS.UNITNAME. Events have no unit column: the unit is in metadata/codes.parquet. Item labels were judged unreliable as a unit source.
-
-Problems: [`missing:units`](../problems/missing/units.md) [`missing:mixed-units`](../problems/missing/mixed-units.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1346](../evidence/PICdb.md#EV-1346) ([rvandewater/PICdb_MEDS@969c85f: README.md#L123-L166](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md#L123-L166)), [EV-1347](../evidence/PICdb.md#EV-1347) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L241-L247](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L241-L247)) · [finding page](../findings/PICdb-M005.md)
-
-#### PICdb-M006 · ETL leaves out outcome flags, free-text diagnosis, ward ids, STORETIME and single-valued demographics { #PICdb-M006 }
-
-<span class="sev sev-low">low</span> · scope: etl · inferred · version 1.1.0
-
-Not mapped from the source: PATIENTS.EXPIRE_FLAG, ADMISSIONS.HOSPITAL_EXPIRE_FLAG, the free-text Chinese ADMISSIONS.DIAGNOSIS, HAS_CHARTEVENTS_DATA, EDREGTIME/EDOUTTIME, ICUSTAYS ward ids and LOS, STORETIME, chart VALUE text, and LANGUAGE, RELIGION and MARITAL_STATUS (a single value across the release). Dictionary tables are used only for code metadata. GENDER is a static event with null time.
-
-Problems: [`missing:etl-dropped`](../problems/missing/etl-dropped.md) · Evidence: [EV-1337](../evidence/PICdb.md#EV-1337) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L129-L131](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L129-L131)), [EV-1348](../evidence/PICdb.md#EV-1348) ([rvandewater/PICdb_MEDS@969c85f: README.md#L104-L126](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md#L104-L126)) · [finding page](../findings/PICdb-M006.md)
-
-#### PICdb-M007 · Microbiology rows often lack an antibiotic id; some specimen ids are composites missing from D_ITEMS { #PICdb-M007 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.1.0
-
-One raw row is a (specimen, organism, antibiotic) result. In v1.1.0, of 183,869 rows 67,086 have a null AB_ITEMID (no susceptibility event) and 6,201 a whitespace-only one, which the 0.2.0/0.3.0 ETL turns into two meaningless susceptibility codes. Specimen ids can be composite strings not present in D_ITEMS, and item ids and Chinese names are many-to-many. Culture-negative results are not explicit.
-
-Problems: [`quality:known-errors`](../problems/quality/known-errors.md) [`coding:local-ids`](../problems/coding/local-ids.md) [`etl:known-bug`](../problems/etl/known-bug.md) · Evidence: [EV-1349](../evidence/PICdb.md#EV-1349) ([rvandewater/PICdb_MEDS#22](https://github.com/rvandewater/PICdb_MEDS/issues/22)), [EV-1350](../evidence/PICdb.md#EV-1350) ([Healthink/PIC#26](https://github.com/Healthink/PIC/issues/26)), [EV-1351](../evidence/PICdb.md#EV-1351) ([rvandewater/PICdb_MEDS@969c85f: README.md#L291-L293](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md#L291-L293)) · [finding page](../findings/PICdb-M007.md)
-
-### Time and structure
-
-#### PICdb-T002 · All patients are children (0 to 18 years, median under one year); ages are not capped { #PICdb-T002 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.1.0
-
-PIC holds only paediatric patients: mean age 2.5 years, median 0.8 years, and about a quarter of ICU stays are in the neonatal ICU with a mean age of 14.5 days. Because nobody is older than 89 no age top-coding was applied and DOB is a full shifted datetime, emitted as MEDS_BIRTH. Adult reference ranges, adult severity scores and tasks that exclude minors do not apply.
-
-Problems: [`time:age-capped`](../problems/time/age-capped.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/)), [EV-1312](../evidence/PICdb.md#EV-1312) ([pmc.ncbi.nlm.nih.gov/articles/PMC6957490](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)), [EV-1335](../evidence/PICdb.md#EV-1335) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L112-L117](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L112-L117)) · [finding page](../findings/PICdb-T002.md)
-
-#### PICdb-T006 · ICU vital signs are intermittent nurse-charted values; frequent monitoring exists only during surgery { #PICdb-T006 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.1.0
-
-CHARTEVENTS contains no bedside-monitor data: vital signs are those documented and validated by nurses (the paper describes them as daily nurse-recorded), while the anaesthesia system gives one value every 5 minutes only in the operating room (SURGERY_VITAL_SIGNS). Hourly decompensation or early-warning tasks have very sparse ICU inputs, and intra-operative values are a different regime from ICU values.
-
-Problems: [`time:resolution`](../problems/time/resolution.md) [`missing:sampling-aggregation`](../problems/missing/sampling-aggregation.md) [`missing:modality`](../problems/missing/modality.md) · Evidence: [EV-1338](../evidence/PICdb.md#EV-1338) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/chartevents.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/chartevents.vue)), [EV-1312](../evidence/PICdb.md#EV-1312) ([pmc.ncbi.nlm.nih.gov/articles/PMC6957490](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)), [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/)) · [finding page](../findings/PICdb-T006.md)
-
-#### PICdb-T001 · Dates are shifted 50 to 100 years into the future per patient; time of day, weekday and season are kept { #PICdb-T001 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.1.0
-
-All dates of a patient were shifted by one random offset of 50-100 years, so stays fall roughly in 2060-2120 (the ETL expects years 2049-2119 including births). Intervals within a patient are exact; time of day, day of week and approximate season are preserved. Calendar year and the order of different patients are lost, so temporal train/test splits and period effects (the systems changed over 2010-2018) cannot be reconstructed.
-
-Problems: [`time:date-shifted`](../problems/time/date-shifted.md) · Evidence: [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/)), [EV-1333](../evidence/PICdb.md#EV-1333) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L19-L20](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L19-L20)), [EV-1334](../evidence/PICdb.md#EV-1334) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/times.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/times.vue)) · [finding page](../findings/PICdb-T001.md)
-
-#### PICdb-T004 · An ICU stay groups ICU admissions within 24 hours of each other; ICUSTAY_ID is generated { #PICdb-T004 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.1.0
-
-ICUSTAY_ID is a generated identifier: the hospital and ICU databases have no ICU encounter id. One ICUSTAY_ID groups all ICU admissions within 24 h of each other, so a stay can span several ICU types (first and last care unit differ) and short returns to ICU are not separate stays. The ETL emits ICU_ADMISSION//&lt;first care unit> at INTIME and ICU_DISCHARGE//&lt;last care unit> at OUTTIME.
-
-Problems: [`structure:stay-definition`](../problems/structure/stay-definition.md) · Evidence: [EV-1326](../evidence/PICdb.md#EV-1326) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/icustays.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/icustays.vue)), [EV-1336](../evidence/PICdb.md#EV-1336) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L186-L218](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L186-L218)) · [finding page](../findings/PICdb-T004.md)
-
-#### PICdb-T008 · INPUTEVENTS holds one calculated fluid-intake total per morning, with no item identifier { #PICdb-T008 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.1.0
-
-Unlike MIMIC, PIC's INPUTEVENTS has no ITEMID and no rates: it is the fluid input calculated every morning for each ICU patient. The ETL emits FLUID_INPUT//&lt;unit> with the amount at CHARTTIME. The value summarises the preceding period at a single timestamp, and there is no record of drug infusions or vasopressor rates.
-
-Problems: [`missing:sampling-aggregation`](../problems/missing/sampling-aggregation.md) [`missing:concept-absent`](../problems/missing/concept-absent.md) [`time:resolution`](../problems/time/resolution.md) · Evidence: [EV-1312](../evidence/PICdb.md#EV-1312) ([pmc.ncbi.nlm.nih.gov/articles/PMC6957490](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)), [EV-1340](../evidence/PICdb.md#EV-1340) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L291-L309](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L291-L309)) · [finding page](../findings/PICdb-T008.md)
-
-#### PICdb-T009 · Prescriptions are order validity periods, and the CSV column names differ from the documentation { #PICdb-T009 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.1.0
-
-PRESCRIPTIONS records medication orders with the period for which the prescription was valid, not administrations. The ETL emits MEDICATION//START//&lt;drug>//&lt;dose unit> and MEDICATION//END//&lt;drug> from the CSV columns STARTDATE and ENDDATE (the documentation calls them STARTTIME and ENDTIME). In the v1.1.0 CSV the header DRUG_NAME holds the Chinese name and DRUG_NAME_EN the English one, the opposite of the documentation and bundled SQL scripts.
-
-Problems: [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) [`quality:documentation-drift`](../problems/quality/documentation-drift.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-1341](../evidence/PICdb.md#EV-1341) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/prescriptions.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/prescriptions.vue)), [EV-1342](../evidence/PICdb.md#EV-1342) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L331-L364](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L331-L364)), [EV-1343](../evidence/PICdb.md#EV-1343) ([rvandewater/PICdb_MEDS@969c85f: README.md#L289-L290](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md#L289-L290)) · [finding page](../findings/PICdb-T009.md)
-
-#### PICdb-T003 · Some newborn admissions start up to a day before the recorded time of birth { #PICdb-T003 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.1.0
-
-MEDS-DEV found 68 admissions of newborns recorded up to a day before the recorded time of birth. These subjects have events before MEDS_BIRTH and a negative age at admission; an 'age below 18' exclusion window anchored on birth does not catch them, which is the only reason the adult abnormal-lab tasks extracted any PICdb rows.
-
-Problems: [`quality:known-errors`](../problems/quality/known-errors.md) [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) · Evidence: [EV-1314](../evidence/PICdb.md#EV-1314) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md)), [EV-1325](../evidence/PICdb.md#EV-1325) ([Medical-Event-Data-Standard/MEDS-DEV#339](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/339)) · [finding page](../findings/PICdb-T003.md)
-
-#### PICdb-T005 · ED registration and departure times equal admission and discharge times in every row { #PICdb-T005 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.1.0
-
-ADMISSIONS has EDREGTIME and EDOUTTIME columns as in MIMIC-III, but the ETL authors found them identical to ADMITTIME and DISCHTIME in every row, so they carry no emergency-department information and no ED events are emitted.
-
-Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) · Evidence: [EV-1337](../evidence/PICdb.md#EV-1337) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L129-L131](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L129-L131)), [EV-1317](../evidence/PICdb.md#EV-1317) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/admissions.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/admissions.vue)) · [finding page](../findings/PICdb-T005.md)
-
-#### PICdb-T007 · CHARTEVENTS and OUTPUTEVENTS have a STORETIME; the ETL uses CHARTTIME only { #PICdb-T007 }
-
-<span class="sev sev-low">low</span> · scope: etl · verified · version 1.1.0
-
-CHARTTIME is the time an observation was made and STORETIME the time it was entered or validated by staff, 'often by hours' later. The ETL stamps chart and output events at CHARTTIME and does not keep STORETIME, so data appear available at measurement time rather than at entry time.
-
-Problems: [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) · Evidence: [EV-1334](../evidence/PICdb.md#EV-1334) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/times.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/times.vue)), [EV-1339](../evidence/PICdb.md#EV-1339) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L269-L329](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L269-L329)) · [finding page](../findings/PICdb-T007.md)
-
-### Coding systems, units and values
-
-#### PICdb-C001 · Diagnoses use a 7-character Chinese extension of ICD-10 plus ICD-O-3 codes; standard ICD-10 only as parent { #PICdb-C001 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.1.0
-
-ICD10_CODE_CN is the local extended ICD-10 (more specific than the standard code), and DIAGNOSES_ICD also holds ICD-O-3 Chinese codes. D_ICD_DIAGNOSES maps each local code to a standard ICD10_CODE and an English title that is identical for all local codes under one standard code. The ETL emits DIAGNOSIS//ICD//10CN//&lt;dotted local code> and attaches ICD10//&lt;code> as parent only when the mapped code is a valid 3- or 4-character WHO code. Regexes written for ICD-10-CM (no dot, US extensions) do not match; MEDS-DEV predicates use dotted roots such as C91[.]0.
-
-Problems: [`coding:icd-version-mix`](../problems/coding/icd-version-mix.md) [`coding:standard-vocab`](../problems/coding/standard-vocab.md) · Evidence: [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/)), [EV-1312](../evidence/PICdb.md#EV-1312) ([pmc.ncbi.nlm.nih.gov/articles/PMC6957490](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)), [EV-1313](../evidence/PICdb.md#EV-1313) ([rvandewater/PICdb_MEDS#1](https://github.com/rvandewater/PICdb_MEDS/issues/1)), [EV-1352](../evidence/PICdb.md#EV-1352) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L227-L239](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L227-L239)) · [finding page](../findings/PICdb-C001.md)
-
-#### PICdb-C002 · Item identifiers are local character strings; LOINC exists for part of the lab dictionary only { #PICdb-C002 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.1.0
-
-ITEMID is a character field (not an integer as in MIMIC) defined in D_ITEMS (466 entries in v1.0) and D_LABITEMS (832). Lab items with a LOINC code get a LOINC parent in codes.parquet when the code is well-formed; chart, output, microbiology and surgery items have no standard vocabulary. Predicates must list local item ids, e.g. LAB//5041//μmol/L for creatinine.
-
-Problems: [`coding:local-ids`](../problems/coding/local-ids.md) [`coding:standard-vocab`](../problems/coding/standard-vocab.md) · Evidence: [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/)), [EV-1353](../evidence/PICdb.md#EV-1353) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L253-L264](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L253-L264)), [EV-1314](../evidence/PICdb.md#EV-1314) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md)) · [finding page](../findings/PICdb-C002.md)
-
-#### PICdb-C003 · Bilingual data: codes are built from English translations, Chinese originals kept as metadata { #PICdb-C003 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.1.0
-
-All terms were recorded in Chinese; English labels are translations (standard-code titles for ICD and LOINC, manual translation otherwise). Drug, exam, symptom and surgery codes are built from the translated English strings (MEDICATION//START//&lt;English drug name>//&lt;unit>, EXAM//&lt;type>//&lt;item>, SYMPTOM//&lt;name>//&lt;+/->, SURGERY//START//&lt;name>), i.e. free text without ATC or RxNorm. The ETL keeps the Chinese terms in *_cn metadata columns.
-
-Problems: [`coding:free-text`](../problems/coding/free-text.md) [`coding:standard-vocab`](../problems/coding/standard-vocab.md) · Evidence: [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/)), [EV-1354](../evidence/PICdb.md#EV-1354) ([rvandewater/PICdb_MEDS@969c85f: README.md#L153-L155](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md#L153-L155)) · [finding page](../findings/PICdb-C003.md)
-
-#### PICdb-C004 · Laboratory values are in SI units { #PICdb-C004 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.1.0
-
-The lab codes MEDS-DEV lists for a paediatric variant show SI units: creatinine in μmol/L, sodium and bicarbonate in mmol/L, hemoglobin in g/L, cell counts in ×10^9/L. Thresholds from US datasets (mg/dL, g/dL) must be converted, and the unit strings use non-ASCII characters (μ, ×) inside the code.
-
-Problems: [`missing:mixed-units`](../problems/missing/mixed-units.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-1314](../evidence/PICdb.md#EV-1314) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md)) · [finding page](../findings/PICdb-C004.md)
-
-#### PICdb-C005 · Susceptibility results put the S/I/R interpretation in the code and the comparator in a side column { #PICdb-C005 }
-
-<span class="sev sev-low">low</span> · scope: etl · verified · version 1.1.0
-
-MICROBIOLOGY//SUSCEPTIBILITY//&lt;antibiotic id>//&lt;interpretation> carries the MIC dilution as numeric_value, while the comparison operator (DILUTION_COMPARISON) is only in an extension column, so the number alone is a censored value. A missing interpretation becomes UNK. Specimen and organism events repeat across a culture's antibiotic rows and are de-duplicated.
-
-Problems: [`missing:censored-values`](../problems/missing/censored-values.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-1355](../evidence/PICdb.md#EV-1355) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L366-L412](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L366-L412)) · [finding page](../findings/PICdb-C005.md)
-
-### Data quality
-
-#### PICdb-Q001 · Published counts disagree: 13,449 vs 13,499 admissions, and documentation row counts are for v1.0 { #PICdb-Q001 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.1.0
-
-The paper's tables and the landing page give 13,449 admissions for 12,881 patients, while the paper's text says 13,499 and the documentation page mentions 15,033 admissions as of v1.0. Documentation pages and bundled SQL scripts were not updated for v1.1.0 (row counts, the new DIAGNOSES_ICD column, a float VALUE declared SMALLINT in SURGERY_VITAL_SIGNS, a misspelled table name), so the build scripts fail without edits.
-
-Problems: [`quality:documentation-drift`](../problems/quality/documentation-drift.md) · Evidence: [EV-1312](../evidence/PICdb.md#EV-1312) ([pmc.ncbi.nlm.nih.gov/articles/PMC6957490](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)), [EV-1317](../evidence/PICdb.md#EV-1317) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/admissions.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/admissions.vue)), [EV-1350](../evidence/PICdb.md#EV-1350) ([Healthink/PIC#26](https://github.com/Healthink/PIC/issues/26)) · [finding page](../findings/PICdb-Q001.md)
-
-#### PICdb-Q002 · Documented data errors: DEATHTIME typos, demographics changing between admissions, dictionary gaps { #PICdb-Q002 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.1.0
-
-The documentation warns of typographical discrepancies between DEATHTIME and DISCHTIME and of demographic values (including ethnicity) that change between a patient's admissions. Ethnic minorities with small populations were recoded to 'Other'. Users reported surgery vital-sign item ids absent from D_ITEMS in v1.0, and the ETL authors found one admitting-diagnosis code missing from D_ICD_DIAGNOSES in v1.1.0.
-
-Problems: [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-1317](../evidence/PICdb.md#EV-1317) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/admissions.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/admissions.vue)), [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/)), [EV-1356](../evidence/PICdb.md#EV-1356) ([Healthink/PIC#32](https://github.com/Healthink/PIC/issues/32)), [EV-1349](../evidence/PICdb.md#EV-1349) ([rvandewater/PICdb_MEDS#22](https://github.com/rvandewater/PICdb_MEDS/issues/22)) · [finding page](../findings/PICdb-Q002.md)
-
-### ETL particulars
-
-#### PICdb-E001 · ETL 0.2.0 renamed diagnosis codes to ICD//10CN and normalised units in codes; 0.3.0 only adds two descriptions { #PICdb-E001 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version 1.1.0
-
-Release 0.2.0 renamed DIAGNOSIS//ICD10_CN//&lt;code> to DIAGNOSIS//ICD//10CN//&lt;code> (and the ADMISSION_DIAGNOSIS equivalent), respelled parents as VOCABULARY//CODE, stripped whitespace from units inside codes (blank becomes UNK) and added unit-free stem rows. Release 0.3.0 changes no event or code: it only gives MEDS_BIRTH and MEDS_DEATH a description. Predicates written for 0.0.x/0.1.0 diagnosis codes do not match newer builds.
-
-Problems: [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-1357](../evidence/PICdb.md#EV-1357) ([rvandewater/PICdb_MEDS@969c85f: README.md#L362-L411](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md#L362-L411)), [EV-0393](../evidence/eICU.md#EV-0393) ([Medical-Event-Data-Standard/MEDS-DEV#387](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/387)) · [finding page](../findings/PICdb-E001.md)
-
-#### PICdb-E003 · OR_EXAM_REPORTS events fall back to the report time when the exam time is missing { #PICdb-E003 }
-
-<span class="sev sev-low">low</span> · scope: etl · verified · version 1.1.0
-
-EXAM//&lt;type>//&lt;item> is timed at EXAMTIME, or at REPORTTIME when EXAMTIME is null. The documentation describes both as dates. A fallback event sits at the later reporting time, and no result content is attached, so the event only says that an examination (radiology, ultrasound, ECG, pathology) was performed.
-
-Problems: [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) [`etl:design-choice`](../problems/etl/design-choice.md) [`time:date-only`](../problems/time/date-only.md) · Evidence: [EV-1360](../evidence/PICdb.md#EV-1360) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L420-L432](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L420-L432)), [EV-1345](../evidence/PICdb.md#EV-1345) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/or_exam_report.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/or_exam_report.vue)) · [finding page](../findings/PICdb-E003.md)
-
-#### PICdb-E002 · The ETL is one MEDS-Extract config with no pre-MEDS step; code metadata is joined from PIC dictionaries at run time { #PICdb-E002 }
-
-<span class="sev sev-info">info</span> · scope: etl · verified · version 1.1.0
-
-PICdb_MEDS has no Python. Every table already has SUBJECT_ID and one timestamp format, so events are declared directly; descriptions, LOINC and ICD10 parents come from D_LABITEMS, D_ICD_DIAGNOSES and D_ITEMS joined during the run. The text encoding is pinned to UTF-8. A final suMEDS stage enriches codes.parquet and soft-fails without internet, so two builds can differ in code metadata but not in events.
-
-Problems: [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1358](../evidence/PICdb.md#EV-1358) ([rvandewater/PICdb_MEDS@969c85f: README.md#L82-L102](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md#L82-L102)), [EV-1359](../evidence/PICdb.md#EV-1359) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L50-L91](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L50-L91)) · [finding page](../findings/PICdb-E002.md)
-
-### MEDS-DEV status
+Task listings and predicates in MEDS-DEV for this dataset.
 
 #### PICdb-S004 · ICU-transfer tasks still list PICdb at ec07466 although an audit showed they are meaningless there { #PICdb-S004 }
 
@@ -667,31 +555,149 @@ requirements.txt pins PICdb-MEDS==0.2.0. Release 0.3.0 has identical events and 
 
 Problems: [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-1361](../evidence/PICdb.md#EV-1361) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/requirements.txt](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/requirements.txt)), [EV-1362](../evidence/PICdb.md#EV-1362) ([rvandewater/PICdb_MEDS@969c85f: README.md#L364-L368](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md#L364-L368)), [EV-1328](../evidence/PICdb.md#EV-1328) ([rvandewater/PICdb_MEDS#24](https://github.com/rvandewater/PICdb_MEDS/issues/24)) · [finding page](../findings/PICdb-S006.md)
 
-### Identity and versions
+## MEDS ETL
 
-#### PICdb-I001 · Latest release is PIC v1.1.0 (2020-11-12); current tables sit under V1.1.0/, root-level files are superseded v1.0.0 { #PICdb-I001 }
+| | |
+|---|---|
+| Repository | [github.com/rvandewater/PICdb_MEDS](https://github.com/rvandewater/PICdb_MEDS) |
+| Version read | 0.3.0 |
+| Commit read | `969c85fec49eb1da31853ef5ca3dfaa4050b6814` |
+| Released | 2026-11-27 |
+| Builds on | MEDS-Extract >=0.9.2 (MESSY config only); suMEDS for code-metadata enrichment |
 
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.1.0
+Pure-config ETL. GENDER// static; MEDS_BIRTH at DOB; MEDS_DEATH at earliest DEATHTIME else DOD; HOSPITAL_ADMISSION//&lt;dept>, INSURANCE//, ETHNICITY//, ADMISSION_DIAGNOSIS//ICD//10CN// at ADMITTIME; HOSPITAL_DISCHARGE//&lt;dept> and DIAGNOSIS//ICD//10CN// at DISCHTIME; ICU_ADMISSION//&lt;unit> at INTIME, ICU_DISCHARGE//&lt;unit> at OUTTIME; LAB//&lt;itemid>//&lt;unit>, CHART//&lt;itemid>//&lt;unit>, OUTPUT//&lt;itemid>//&lt;unit>, FLUID_INPUT//&lt;unit> at CHARTTIME; MEDICATION//START//&lt;drug>//&lt;unit> and MEDICATION//END//&lt;drug>; MICROBIOLOGY//SPECIMEN|ORGANISM|SUSCEPTIBILITY; EXAM//&lt;type>//&lt;item>; SYMPTOM//&lt;name>//&lt;+/->; SURGERY// and ANESTHESIA// START/END; SURGERY_VITAL//&lt;itemid>. HEAD 969c85f differs from tag 0.3.0 only in the summary-stats script and baseline.
 
-The PhysioNet project 'Paediatric Intensive Care database' (slug picdb) is at version 1.1.0, published 2020-11-12, DOI 10.13026/32x9-wv38. The release keeps the complete current table set in a folder V1.1.0/ and a delta in update_to_v1.1.0/; the gzipped files at the release root are the old v1.0.0 tables. Loading the root files gives the outdated version. The ETL reads only V1.1.0/*.csv.
+**Tables mapped:** PATIENTS; ADMISSIONS; ICUSTAYS; DIAGNOSES_ICD; LABEVENTS; CHARTEVENTS; INPUTEVENTS; OUTPUTEVENTS; PRESCRIPTIONS; MICROBIOLOGYEVENTS; OR_EXAM_REPORTS; EMR_SYMPTOMS; SURGERY_INFO; SURGERY_VITAL_SIGNS
 
-Problems: [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/)), [EV-1310](../evidence/PICdb.md#EV-1310) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L510-L523](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L510-L523)), [EV-1311](../evidence/PICdb.md#EV-1311) ([rvandewater/PICdb_MEDS@969c85f: README.md#L284-L285](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md#L284-L285)) · [finding page](../findings/PICdb-I001.md)
+**Tables not mapped:** D_ITEMS, D_LABITEMS, D_ICD_DIAGNOSES (used for code metadata only); root-level v1.0.0 files and update_to_v1.1.0/ delta
 
-#### PICdb-I002 · v1.1.0 added SURGERY_INFO, primary/other diagnosis categories and more intra-operative vital signs { #PICdb-I002 }
+ETLs and releases in the graph: [PICdb_MEDS](../etls.md#PICdb_MEDS).
 
-<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.1.0
+### Findings about the ETL
 
-Version 1.0.0 (2019) is what the descriptor paper describes (16 tables). Version 1.1.0 added the SURGERY_INFO table (surgery name, times, anaesthesia method), a diagnosis category (primary and other diagnoses) in DIAGNOSES_ICD, more SURGERY_VITAL_SIGNS items (SpO2, end-tidal CO2, ST change) and updated the D_ICD_DIAGNOSES and D_ITEMS dictionaries. Row counts and columns in the paper and in the old documentation pages no longer match v1.1.0.
+Behaviour of the MEDS ETL at the release that was read. Problems that the ETL has since fixed are removed from this page and listed under [resolved ETL issues](../sources/resolved.md).
 
-Problems: [`identity:version-change`](../problems/identity/version-change.md) [`quality:documentation-drift`](../problems/quality/documentation-drift.md) · Evidence: [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/)), [EV-1312](../evidence/PICdb.md#EV-1312) ([pmc.ncbi.nlm.nih.gov/articles/PMC6957490](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)), [EV-1313](../evidence/PICdb.md#EV-1313) ([rvandewater/PICdb_MEDS#1](https://github.com/rvandewater/PICdb_MEDS/issues/1)) · [finding page](../findings/PICdb-I002.md)
+#### PICdb-L006 · Most ICU admissions are stamped before their hospital admission, which breaks ICU-transfer task logic { #PICdb-L006 }
 
-#### PICdb-I003 · Credentialed PhysioNet access with CITI training; no demo subset { #PICdb-I003 }
+<span class="sev sev-high">high</span> · scope: etl · verified · version 1.1.0
 
-<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.1.0
+An audit of the 0.3.0 build found that 99.4% of hospital stays have an ICU admission and that in the icu_transfer/in_hospital/first_24h cohort at least 96.7% of the negatives have their only ICU admission stamped in the 24 h before HOSPITAL_ADMISSION, outside the task windows. The model reached AUROC 0.999, with HOSPITAL_ADMISSION//PICU, //NICU and //General ICU among the top features. Whether ICUSTAYS.INTIME precedes ADMITTIME in the source or the offset is produced elsewhere is an open ETL issue.
 
-Access needs a credentialed PhysioNet account, CITI 'Data or Specimens Only Research' training and the PhysioNet Credentialed Health Data Use Agreement 1.5.0. The landing-page text still describes an older application process through the PIC website. There is no open demo, so the ETL is tested on synthetic data and MEDS-DEV has no build_demo for PICdb.
+**Mitigation.** Do not assume ICU_ADMISSION falls inside [HOSPITAL_ADMISSION, HOSPITAL_DISCHARGE]; anchor ICU tasks on ICU_ADMISSION.
 
-Problems: [`identity:access`](../problems/identity/access.md) · Evidence: [EV-1309](../evidence/PICdb.md#EV-1309) ([physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/)), [EV-1314](../evidence/PICdb.md#EV-1314) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/README.md)) · [finding page](../findings/PICdb-I003.md)
+Problems: [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) [`etl:known-bug`](../problems/etl/known-bug.md) · Evidence: [EV-1328](../evidence/PICdb.md#EV-1328) ([rvandewater/PICdb_MEDS#24](https://github.com/rvandewater/PICdb_MEDS/issues/24)), [EV-0166](../evidence/MIMIC-IV.md#EV-0166) ([Medical-Event-Data-Standard/MEDS-DEV#449](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/449)), [EV-0307](../evidence/eICU.md#EV-0307) ([Medical-Event-Data-Standard/MEDS-DEV#481](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481)) · [finding page](../findings/PICdb-L006.md)
+
+#### PICdb-L001 · Diagnosis codes are billing codes assigned at the end of the stay, with no timestamp; the ETL stamps them at discharge { #PICdb-L001 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · verified · version 1.1.0
+
+DIAGNOSES_ICD has no time column and the documentation says the ICD codes are generated for billing at the end of the hospital stay. The ETL joins DISCHTIME and emits DIAGNOSIS//ICD//10CN//&lt;code> at hospital discharge, keeping seq_num and diag_category as columns. They tie with HOSPITAL_DISCHARGE (and, for deaths, with MEDS_DEATH and the ICU discharge), so they are invisible during the stay but in-stay diagnosis onset cannot be studied.
+
+Problems: [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) [`time:ties-ordering`](../problems/time/ties-ordering.md) · Evidence: [EV-1315](../evidence/PICdb.md#EV-1315) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/diagnoses_icd.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/diagnoses_icd.vue)), [EV-1316](../evidence/PICdb.md#EV-1316) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L220-L239](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L220-L239)) · [finding page](../findings/PICdb-L001.md)
+
+#### PICdb-L002 · The admitting diagnosis is emitted as a coded event at admission time and MEDS-DEV diagnosis predicates match it { #PICdb-L002 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · verified · version 1.1.0
+
+ADMISSIONS carries a preliminary diagnosis assigned by the admitting clinician, mapped to ICD10_CODE_CN. The ETL emits it as ADMISSION_DIAGNOSIS//ICD//10CN//&lt;code> at ADMITTIME. It is legitimately known at admission, but the MEDS-DEV diagnosis-group predicates match both ADMISSION_DIAGNOSIS and DIAGNOSIS codes, so a 'new diagnosis' can be triggered by an admitting diagnosis and an admission-time feature can state the stay's main condition.
+
+Problems: [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1317](../evidence/PICdb.md#EV-1317) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/admissions.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/admissions.vue)), [EV-1318](../evidence/PICdb.md#EV-1318) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L160-L175](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L160-L175)), [EV-1319](../evidence/PICdb.md#EV-1319) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/predicates.yaml#L19-L25](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/predicates.yaml#L19-L25)) · [finding page](../findings/PICdb-L002.md)
+
+#### PICdb-L004 · MEDS_DEATH uses the earliest ADMISSIONS.DEATHTIME (fallback DOD) and almost always coincides with discharge { #PICdb-L004 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · verified · version 1.1.0
+
+The ETL sets MEDS_DEATH to the minimum DEATHTIME over a subject's admissions, falling back to PATIENTS.DOD (the config notes that a handful of subjects have only DEATHTIME). The documentation says DEATHTIME is almost always equal to DISCHTIME, with some typographical discrepancies; MEDS-DEV found that 968 of 971 deaths are at the subject's last ICU discharge and none earlier. Death therefore ties with ICU_DISCHARGE, HOSPITAL_DISCHARGE and the discharge-stamped diagnoses, and windows must include their end point to count it.
+
+Problems: [`leakage:death-source`](../problems/leakage/death-source.md) [`time:ties-ordering`](../problems/time/ties-ordering.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1323](../evidence/PICdb.md#EV-1323) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L96-L127](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L96-L127)), [EV-1317](../evidence/PICdb.md#EV-1317) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/admissions.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/admissions.vue)), [EV-1324](../evidence/PICdb.md#EV-1324) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/PICdb/predicates.yaml#L17](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/PICdb/predicates.yaml#L17)), [EV-1325](../evidence/PICdb.md#EV-1325) ([Medical-Event-Data-Standard/MEDS-DEV#339](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/339)) · [finding page](../findings/PICdb-L004.md)
+
+#### PICdb-M005 · Units are part of the code; missing units become UNK and intra-operative vitals take units from the dictionary { #PICdb-M005 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · verified · version 1.1.0
+
+Lab, chart, output, fluid-input and prescription-start codes end in the row's own unit (LAB//&lt;itemid>//&lt;unit>), stripped of whitespace, with UNK when the unit is missing or blank; one item can therefore have several codes. SURGERY_VITAL//&lt;itemid> has no unit per row and takes it from D_ITEMS.UNITNAME. Events have no unit column: the unit is in metadata/codes.parquet. Item labels were judged unreliable as a unit source.
+
+Problems: [`missing:units`](../problems/missing/units.md) [`missing:mixed-units`](../problems/missing/mixed-units.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1346](../evidence/PICdb.md#EV-1346) ([rvandewater/PICdb_MEDS@969c85f: README.md#L123-L166](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md#L123-L166)), [EV-1347](../evidence/PICdb.md#EV-1347) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L241-L247](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L241-L247)) · [finding page](../findings/PICdb-M005.md)
+
+#### PICdb-M006 · ETL leaves out outcome flags, free-text diagnosis, ward ids, STORETIME and single-valued demographics { #PICdb-M006 }
+
+<span class="sev sev-low">low</span> · scope: etl · inferred · version 1.1.0
+
+Not mapped from the source: PATIENTS.EXPIRE_FLAG, ADMISSIONS.HOSPITAL_EXPIRE_FLAG, the free-text Chinese ADMISSIONS.DIAGNOSIS, HAS_CHARTEVENTS_DATA, EDREGTIME/EDOUTTIME, ICUSTAYS ward ids and LOS, STORETIME, chart VALUE text, and LANGUAGE, RELIGION and MARITAL_STATUS (a single value across the release). Dictionary tables are used only for code metadata. GENDER is a static event with null time.
+
+Problems: [`missing:etl-dropped`](../problems/missing/etl-dropped.md) · Evidence: [EV-1337](../evidence/PICdb.md#EV-1337) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L129-L131](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L129-L131)), [EV-1348](../evidence/PICdb.md#EV-1348) ([rvandewater/PICdb_MEDS@969c85f: README.md#L104-L126](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md#L104-L126)) · [finding page](../findings/PICdb-M006.md)
+
+#### PICdb-T007 · CHARTEVENTS and OUTPUTEVENTS have a STORETIME; the ETL uses CHARTTIME only { #PICdb-T007 }
+
+<span class="sev sev-low">low</span> · scope: etl · verified · version 1.1.0
+
+CHARTTIME is the time an observation was made and STORETIME the time it was entered or validated by staff, 'often by hours' later. The ETL stamps chart and output events at CHARTTIME and does not keep STORETIME, so data appear available at measurement time rather than at entry time.
+
+Problems: [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) · Evidence: [EV-1334](../evidence/PICdb.md#EV-1334) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/times.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/times.vue)), [EV-1339](../evidence/PICdb.md#EV-1339) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L269-L329](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L269-L329)) · [finding page](../findings/PICdb-T007.md)
+
+#### PICdb-C005 · Susceptibility results put the S/I/R interpretation in the code and the comparator in a side column { #PICdb-C005 }
+
+<span class="sev sev-low">low</span> · scope: etl · verified · version 1.1.0
+
+MICROBIOLOGY//SUSCEPTIBILITY//&lt;antibiotic id>//&lt;interpretation> carries the MIC dilution as numeric_value, while the comparison operator (DILUTION_COMPARISON) is only in an extension column, so the number alone is a censored value. A missing interpretation becomes UNK. Specimen and organism events repeat across a culture's antibiotic rows and are de-duplicated.
+
+Problems: [`missing:censored-values`](../problems/missing/censored-values.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-1355](../evidence/PICdb.md#EV-1355) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L366-L412](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L366-L412)) · [finding page](../findings/PICdb-C005.md)
+
+#### PICdb-E001 · ETL 0.2.0 renamed diagnosis codes to ICD//10CN and normalised units in codes; 0.3.0 only adds two descriptions { #PICdb-E001 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · verified · version 1.1.0
+
+Release 0.2.0 renamed DIAGNOSIS//ICD10_CN//&lt;code> to DIAGNOSIS//ICD//10CN//&lt;code> (and the ADMISSION_DIAGNOSIS equivalent), respelled parents as VOCABULARY//CODE, stripped whitespace from units inside codes (blank becomes UNK) and added unit-free stem rows. Release 0.3.0 changes no event or code: it only gives MEDS_BIRTH and MEDS_DEATH a description. Predicates written for 0.0.x/0.1.0 diagnosis codes do not match newer builds.
+
+Problems: [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-1357](../evidence/PICdb.md#EV-1357) ([rvandewater/PICdb_MEDS@969c85f: README.md#L362-L411](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md#L362-L411)), [EV-0393](../evidence/eICU.md#EV-0393) ([Medical-Event-Data-Standard/MEDS-DEV#387](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/387)) · [finding page](../findings/PICdb-E001.md)
+
+#### PICdb-E003 · OR_EXAM_REPORTS events fall back to the report time when the exam time is missing { #PICdb-E003 }
+
+<span class="sev sev-low">low</span> · scope: etl · verified · version 1.1.0
+
+EXAM//&lt;type>//&lt;item> is timed at EXAMTIME, or at REPORTTIME when EXAMTIME is null. The documentation describes both as dates. A fallback event sits at the later reporting time, and no result content is attached, so the event only says that an examination (radiology, ultrasound, ECG, pathology) was performed.
+
+Problems: [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) [`etl:design-choice`](../problems/etl/design-choice.md) [`time:date-only`](../problems/time/date-only.md) · Evidence: [EV-1360](../evidence/PICdb.md#EV-1360) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L420-L432](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L420-L432)), [EV-1345](../evidence/PICdb.md#EV-1345) ([Healthink/PIC@810a133: pic-doc/src/components/Pages/or_exam_report.vue](https://github.com/Healthink/PIC/blob/810a1334826b9f790bf9a7f09cda13ddc128f4e4/pic-doc/src/components/Pages/or_exam_report.vue)) · [finding page](../findings/PICdb-E003.md)
+
+#### PICdb-E002 · The ETL is one MEDS-Extract config with no pre-MEDS step; code metadata is joined from PIC dictionaries at run time { #PICdb-E002 }
+
+<span class="sev sev-info">info</span> · scope: etl · verified · version 1.1.0
+
+PICdb_MEDS has no Python. Every table already has SUBJECT_ID and one timestamp format, so events are declared directly; descriptions, LOINC and ICD10 parents come from D_LABITEMS, D_ICD_DIAGNOSES and D_ITEMS joined during the run. The text encoding is pinned to UTF-8. A final suMEDS stage enriches codes.parquet and soft-fails without internet, so two builds can differ in code metadata but not in events.
+
+Problems: [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1358](../evidence/PICdb.md#EV-1358) ([rvandewater/PICdb_MEDS@969c85f: README.md#L82-L102](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/README.md#L82-L102)), [EV-1359](../evidence/PICdb.md#EV-1359) ([rvandewater/PICdb_MEDS@969c85f: src/PICdb_MEDS/event_configs.yaml#L50-L91](https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L50-L91)) · [finding page](../findings/PICdb-E002.md)
+
+## Identity
+
+| | |
+|---|---|
+| Host | PhysioNet |
+| Landing page | [physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/) |
+| Access | PhysioNet credentialed (CITI Data or Specimens Only Research training + PhysioNet Credentialed Health Data Use Agreement 1.5.0) |
+| Licence | PhysioNet Credentialed Health Data License 1.5.0 |
+| Latest version | 1.1.0 |
+| Released | 2020-11-12 |
+| Version checked at | [physionet.org/content/picdb/1.1.0](https://physionet.org/content/picdb/1.1.0/) |
+| DOI | [10.13026/32x9-wv38](https://doi.org/10.13026/32x9-wv38) |
+| Population | Children aged 0-18 years (median under one year) admitted to one of five ICUs (general, paediatric, surgical, cardiac, neonatal). |
+| Sites | The Children's Hospital, Zhejiang University School of Medicine, Hangzhou, China (single centre, 119 critical care beds). |
+| Years | 2010-2018 |
+| Sizes (as publicly reported) | 12,881 patients; 13,449 hospital admissions; 13,941 ICU stays; hospital mortality 7.2% (as reported for v1.0 in the paper). ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)) |
+
+### Versions
+
+| Version | Date | What changed | Source | Findings checked against it |
+|---|---|---|---|---|
+| <a id="version-1.1.0"></a>1.1.0 (latest) | 2020-11-12 |  |  | 45 |
+| <a id="version-1.0.0"></a>1.0.0 | 2019-12-01 | First PhysioNet release (landing page text: released 26 November 2019); the version described by the Scientific Data paper. | [source](https://physionet.org/content/picdb/1.1.0/) |  |
+
+## Structure and time
+
+MIMIC-III-like relational schema keyed by SUBJECT_ID, HADM_ID and a generated ICUSTAY_ID (ICU admissions within 24 h are one stay). **All dates shifted 50-100 years into the future by one offset per patient**; intervals, time of day, weekday and season preserved. No age capping (all patients under 18); DOB is a shifted datetime. DIAGNOSES_ICD has no time (billing at end of stay). LABEVENTS.CHARTTIME is specimen collection; CHARTEVENTS/OUTPUTEVENTS also have STORETIME. INPUTEVENTS is one fluid total per morning. ED times duplicate admission/discharge times. DEATHTIME exists only for in-hospital deaths and is almost always DISCHTIME.
+
+## Coding systems and units
+
+Diagnoses: Chinese 7-character extension of ICD-10 (ICD10_CODE_CN) plus ICD-O-3, with a dictionary mapping to standard ICD-10 and English titles. Items: local character ITEMIDs (D_ITEMS, D_LABITEMS); LOINC for part of the lab dictionary. Drugs, exams, symptoms and surgery names: English translations of Chinese terms, no ATC/RxNorm. Labs in SI units. All Chinese originals are kept in *_CN columns (bilingual database).
 
 ## Tables and components
 

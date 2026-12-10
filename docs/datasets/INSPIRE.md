@@ -64,81 +64,276 @@ tags:
 
 The high-severity findings: each can silently invalidate a common task or a cross-dataset comparison.
 
-- [INSPIRE-L003](../findings/INSPIRE-L003.md): HOSPITAL_DISCHARGE was the top feature inside ICU stays in a MEDS-DEV audit because ICU stays are mislinked
-- [INSPIRE-M002](../findings/INSPIRE-M002.md): Only hospital admissions that contain an operation exist, so readmissions without surgery are invisible
-- [INSPIRE-M003](../findings/INSPIRE-M003.md): ICU stays are only those recorded after surgery; non-surgical ICU admissions are out of scope
-- [INSPIRE-M004](../findings/INSPIRE-M004.md): All measured values are replaced by 5%-interval percentile values and clipped at the 2.5th and 97.5th percentiles
-- [INSPIRE-T001](../findings/INSPIRE-T001.md): All times are minutes relative to each patient's first admission; there are no calendar dates at all
-- [INSPIRE-T002](../findings/INSPIRE-T002.md): The ETL anchors every patient's time zero at 2016-01-01, so all first admissions share one timestamp
-- [INSPIRE-T003](../findings/INSPIRE-T003.md): Diagnosis times are dates at 00:00, not linked to an admission, and may post-date the clinical event
-- [INSPIRE-T004](../findings/INSPIRE-T004.md): Operation attributes sit at 00:00 of the operation day, a median of 11.4 hours before the patient enters the OR
-- [INSPIRE-T005](../findings/INSPIRE-T005.md): Out-of-hospital deaths are timed at the registration date, a median of about 11 days after the death
-- [INSPIRE-Q001](../findings/INSPIRE-Q001.md): ICU stays are linked to operations by patient only: 16.7% of ICU stays follow no operation of the same admission
-- [INSPIRE-S003](../findings/INSPIRE-S003.md): ICU and readmission tasks are listed although ICU stays are surgical-only and mislinked and admissions are surgical-only
-- [INSPIRE-S005](../findings/INSPIRE-S005.md): Diagnosis-based tasks treat KCD three-character codes as ICD-10-CM and ignore the short follow-up for non-death events
+- [INSPIRE-M002](../findings/INSPIRE-M002.md) (data): Only hospital admissions that contain an operation exist, so readmissions without surgery are invisible
+- [INSPIRE-M003](../findings/INSPIRE-M003.md) (data): ICU stays are only those recorded after surgery; non-surgical ICU admissions are out of scope
+- [INSPIRE-M004](../findings/INSPIRE-M004.md) (data): All measured values are replaced by 5%-interval percentile values and clipped at the 2.5th and 97.5th percentiles
+- [INSPIRE-T001](../findings/INSPIRE-T001.md) (data): All times are minutes relative to each patient's first admission; there are no calendar dates at all
+- [INSPIRE-T003](../findings/INSPIRE-T003.md) (data): Diagnosis times are dates at 00:00, not linked to an admission, and may post-date the clinical event
+- [INSPIRE-T005](../findings/INSPIRE-T005.md) (data): Out-of-hospital deaths are timed at the registration date, a median of about 11 days after the death
+- [INSPIRE-Q001](../findings/INSPIRE-Q001.md) (data): ICU stays are linked to operations by patient only: 16.7% of ICU stays follow no operation of the same admission
+- [INSPIRE-L003](../findings/INSPIRE-L003.md) (MEDS-DEV): HOSPITAL_DISCHARGE was the top feature inside ICU stays in a MEDS-DEV audit because ICU stays are mislinked
+- [INSPIRE-S003](../findings/INSPIRE-S003.md) (MEDS-DEV): ICU and readmission tasks are listed although ICU stays are surgical-only and mislinked and admissions are surgical-only
+- [INSPIRE-S005](../findings/INSPIRE-S005.md) (MEDS-DEV): Diagnosis-based tasks treat KCD three-character codes as ICD-10-CM and ignore the short follow-up for non-death events
+- [INSPIRE-T002](../findings/INSPIRE-T002.md) (ETL): The ETL anchors every patient's time zero at 2016-01-01, so all first admissions share one timestamp
+- [INSPIRE-T004](../findings/INSPIRE-T004.md) (ETL): Operation attributes sit at 00:00 of the operation day, a median of 11.4 hours before the patient enters the OR
 
-## Identity
+## Problems in the data
 
-| | |
-|---|---|
-| Host | PhysioNet |
-| Landing page | [physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/) |
-| Access | PhysioNet credentialed access; CITI 'Data or Specimens Only Research' training; Korea Credentialed Health Data Agreement 1.0.0 |
-| Licence | Korea Credentialed Health Data License-1-0-0 |
-| Latest version | 1.4.2 |
-| Released | 2026-06-09 |
-| Version checked at | [physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/) |
-| DOI | [10.13026/1eay-yc85](https://doi.org/10.13026/1eay-yc85) |
-| Population | Patients aged 18 to 90 who had surgery under general, neuraxial or regional anaesthesia or monitored anaesthesia care; opt-outs and publicly identifiable patients excluded; random 50% of patients released. |
-| Sites | Seoul National University Hospital (SNUH), South Korea; single centre. |
-| Years | 2011-2020 (January 2011 to December 2020) |
-| Sizes (as publicly reported) | 'approximately 130,000 cases (50% of all surgical cases)' (landing page); 131,109 operations (paper, Table 1); ETL-measured on 1.4.2: 130,960 operations, 99,886 patients in operations, 99,900 MEDS subjects, 140,714,606 measurements ([source](https://physionet.org/content/inspire/1.4.2/)) |
+Properties of the source dataset itself. Every MEDS build inherits them, whichever ETL produced it, so check them when defining or porting a task.
 
-### Versions
+### Information leakage
 
-| Version | Date | What changed | Source | Findings checked against it |
-|---|---|---|---|---|
-| <a id="version-1.4.2"></a>1.4.2 (latest) | 2026-06-09 |  |  | 48 |
-| <a id="version-1.4"></a>1.4 | 2026-04-15 | Two new intraoperative vitals (ds, cpat); about 16,000 ICD-10-PCS laterality corrections; art_sbp added to ward_vitals; improved mechanical-ventilation detection; height/weight cleaning; medication filter (&lt;100 patients) fixed. | [source](https://physionet.org/content/inspire/1.4.2/) |  |
-| <a id="version-1.3"></a>1.3 | 2024-08-12 | icuin_time correction for one subject; parameters typo; compound medications split; WHO ATC codes added; ICU criteria text added; anesthesia practice notes; all-cause mortality column added. | [source](https://physionet.org/content/inspire/1.4.2/) |  |
-| <a id="version-1.2"></a>1.2 | 2023-12-28 | Excluded-diagnosis list updated per the Rare Disease Management Act of Korea (icd10_excluded.csv). | [source](https://physionet.org/content/inspire/1.4.2/) |  |
-| <a id="version-1.1"></a>1.1 | 2023-11-03 | All measurements categorised into 5th-percentile values for greater anonymity. | [source](https://physionet.org/content/inspire/1.4.2/) |  |
-| <a id="version-1.0"></a>1.0 | 2023-10-06 | About 130,000 cases. | [source](https://physionet.org/content/inspire/1.4.2/) |  |
-| <a id="version-0.1"></a>0.1 | 2023-09-19 | First release, about 52,000 cases. | [source](https://physionet.org/content/inspire/1.4.2/) |  |
+#### INSPIRE-L001 · Death information has two sources with different meaning: EMR in-hospital time and national registration date { #INSPIRE-L001 }
 
-## Structure and time
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.4.2
 
-Three id levels: subject_id (person), hadm_id (admission, only on operations), op_id (operation; also on vitals). Every time is an offset in minutes from the subject's first admission (time zero); no calendar dates exist. Ages are in five-year levels (20 to 90), values of weight, height, vitals and labs are percentile-categorised and clipped, vitals/labs are 5-minute medians. Diagnosis times, operation dates and registry death dates are at day resolution; operation, anaesthesia, ICU and in-hospital death times are at minute resolution.
+inhosp_death_time is the actual time of death from the EMR, present only on rows of the admission in which the patient died; allcause_death_time (added in dataset v1.3) is the registration date from the national resident registry with follow-up to 2023-06-15, so every operation (2011-2020) has at least 896 days of follow-up. ETL 1.3.0 emits one MEDS_DEATH per subject, preferring the in-hospital time. The build has 13,323 subjects with a death out of 99,900. Follow-up for death is long, unlike follow-up for any other event.
 
-## Coding systems and units
+Problems: [`leakage:death-source`](../problems/leakage/death-source.md) [`missing:death-followup`](../problems/missing/death-followup.md) · Evidence: [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)), [EV-0993](../evidence/INSPIRE.md#EV-0993) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L377-L391](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L377-L391)), [EV-1001](../evidence/INSPIRE.md#EV-1001) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/pre_MEDS.py](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/pre_MEDS.py)), [EV-0994](../evidence/INSPIRE.md#EV-0994) ([rvandewater/INSPIRE_MEDS@eee739f: tests/regression/full_summary_stats.json](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/tests/regression/full_summary_stats.json)), [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)) · [finding page](../findings/INSPIRE-L001.md)
 
-Diagnoses: KCD (Korean ICD-10 modification) truncated to three characters, documented as ICD-10-CM. Procedures: ICD-10-PCS truncated to five characters, model-predicted in 1.4.2. Medications: ingredient name plus manually mapped WHO ATC code and route, no dose. Labs and vitals: local item names with units in parameters.csv; no LOINC. Departments: abbreviations expanded by department.csv.
+### Missing data
 
-## MEDS ETL
+#### INSPIRE-M002 · Only hospital admissions that contain an operation exist, so readmissions without surgery are invisible { #INSPIRE-M002 }
 
-| | |
-|---|---|
-| Repository | [github.com/rvandewater/INSPIRE_MEDS](https://github.com/rvandewater/INSPIRE_MEDS) |
-| Version read | 1.3.0 |
-| Commit read | `eee739fd785fc1796dc7744c0654dff563d2a7a6` |
-| Released | 2026-11-27 |
-| Builds on | MEDS-Extract (MESSY config, meds-extract-run) with one Python pre-stage (inspire_subject_table) and suMEDS post-stages |
+<span class="sev sev-high">high</span> · scope: dataset · inferred · version 1.4.2
 
-HEAD (eee739f, 2026-12-04) differs from the 1.3.0 tag only in the summary-stats script and baseline. The ETL constructs timestamps as 2016-01-01 plus the minute offset; emits bare literal codes for admissions, discharges, ICU and operation times; puts operation attributes at 00:00 of the operation date; derives one MEDS_BIRTH and one MEDS_DEATH per subject in a pre-stage; keeps diagnoses labelled ICD//10CM at 00:00 of their date; emits medications by ATC code and route; writes units from parameters.csv into lab and vital codes. Open PRs would move operation attributes and diagnoses in time (#37) and relabel diagnoses as KCD (#35).
+The only table with admissions is operations (one row per operation, with hadm_id, admission_time and discharge_time). A hospital admission without an operation under anaesthesia has no row, and the other tables carry no admission id. A HOSPITAL_ADMISSION event therefore always means a surgical admission; a 30-day readmission label on INSPIRE captures only re-admissions that included another operation, and non-surgical readmissions count as negatives.
 
-**Tables mapped:** operations; labs; medications; diagnosis; vitals; ward_vitals; parameters (metadata); department (metadata)
+**Mitigation.** Describe readmission on INSPIRE as 'surgical readmission'; do not compare its prevalence with general-hospital datasets.
 
-**Tables not mapped:** icd10_excluded.csv (list of excluded diagnosis codes); schema.csv (documentation)
+Problems: [`missing:partial-cohort`](../problems/missing/partial-cohort.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) [`missing:linkage`](../problems/missing/linkage.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0986](../evidence/INSPIRE.md#EV-0986) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L131-L163](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L131-L163)), [EV-0987](../evidence/INSPIRE.md#EV-0987) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L259-L349](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L259-L349)), [EV-0038](../evidence/MIMIC-IV.md#EV-0038) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/readmission/hospital/30d.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/readmission/hospital/30d.yaml)) · [finding page](../findings/INSPIRE-M002.md)
 
-ETLs and releases in the graph: [INSPIRE_MEDS](../etls.md#INSPIRE_MEDS).
+#### INSPIRE-M003 · ICU stays are only those recorded after surgery; non-surgical ICU admissions are out of scope { #INSPIRE-M003 }
 
-## MEDS-DEV status
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.4.2
 
-ETL version used by MEDS-DEV: INSPIRE-MEDS==1.2.0 (requirements.txt); latest release is 1.3.0
+The page says only ICU admissions within 24 hours of surgery were included in icuin_time/icuout_time, and the INSPIRE team confirmed that ICU admissions without surgery are out of scope. ICU-transfer and ICU-readmission labels therefore miss every ICU admission that did not follow an operation, and there is no ICU-stay identifier.
 
-83 of 252 task files list INSPIRE. predicates.yaml has literal stay and ICU codes, six lab predicates with MIMIC-IV thresholds, three MAP codes, and ICD-10-CM-labelled diagnosis regexes (including FoMoH lists with codes longer than the three released characters); no ED, surgery, potassium, glucose or SpO2 predicate. PR #419 unlisted 49 pairs. The pin (1.2.0) differs from the latest ETL (1.3.0) in birth and death timing only.
+Problems: [`missing:partial-cohort`](../problems/missing/partial-cohort.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)), [EV-0988](../evidence/INSPIRE.md#EV-0988) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L350-L376](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L350-L376)) · [finding page](../findings/INSPIRE-M003.md)
 
-Task counts and the list of tasks are in the next section.
+#### INSPIRE-M004 · All measured values are replaced by 5%-interval percentile values and clipped at the 2.5th and 97.5th percentiles { #INSPIRE-M004 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.4.2
+
+For anonymity, weight, height, vital signs and laboratory results were 'categorized into the 5th percentile values': within each variable, values below the 2.5th percentile become the 2.5th percentile value, values above the 97.5th become the 97.5th, and the rest are replaced by the nearest 5%-step percentile value (19 segments). Every numeric variable thus has about 20 distinct values, extremes are censored, and thresholds that lie in the tails (severe hyperkalaemia, severe anaemia, very low MAP) may be unreachable. Introduced in version 1.1.
+
+**Mitigation.** Check, per item, that a task threshold lies strictly inside the released value range before defining an abnormal-lab label.
+
+Problems: [`missing:censored-values`](../problems/missing/censored-values.md) [`missing:sampling-aggregation`](../problems/missing/sampling-aggregation.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0983](../evidence/INSPIRE.md#EV-0983) ([europepmc.org/article/PMC/PMC11192876](https://europepmc.org/article/PMC/PMC11192876)), [EV-0989](../evidence/INSPIRE.md#EV-0989) ([rvandewater/INSPIRE_MEDS#31](https://github.com/rvandewater/INSPIRE_MEDS/issues/31)) · [finding page](../findings/INSPIRE-M004.md)
+
+#### INSPIRE-M001 · The public release is a random 50% of eligible patients of one hospital, adults 18 to 90 having anaesthesia for surgery { #INSPIRE-M001 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.4.2
+
+All patients who had surgery under general, neuraxial or regional anaesthesia or monitored anaesthesia care at Seoul National University Hospital between January 2011 and December 2020 were eligible; patients under 18 or over 90 on the operation day, 16,176 opt-out patients and 3 publicly identifiable patients were excluded, and a random 50% of patients was released (per the paper, those whose subject_id ends in 0 to 4). The paper reports 131,109 operations; the ETL counts 130,960 operations and 99,886 patients in 1.4.2. The cohort is surgical: there are no non-surgical admissions.
+
+Problems: [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0983](../evidence/INSPIRE.md#EV-0983) ([europepmc.org/article/PMC/PMC11192876](https://europepmc.org/article/PMC/PMC11192876)), [EV-0984](../evidence/INSPIRE.md#EV-0984) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L68-L76](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L68-L76)), [EV-0985](../evidence/INSPIRE.md#EV-0985) ([rvandewater/INSPIRE_MEDS#37](https://github.com/rvandewater/INSPIRE_MEDS/pull/37)) · [finding page](../findings/INSPIRE-M001.md)
+
+#### INSPIRE-M005 · Vitals and labs are 5-minute medians; ICU device use is a derived binary with inferred end times { #INSPIRE-M005 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.4.2
+
+All vital signs, laboratory results and device-use variables were aggregated to the median at a maximal resolution of 5 minutes, and chart_time is on a 5-minute grid. Mechanical ventilation, CRRT, ECMO and IABP were recorded as free text every 4 to 8 hours and converted to binary variables; the end of use is inferred when no record follows for more than 4 or 8 hours. Minute-level intraoperative dynamics and exact device times are not available.
+
+Problems: [`missing:sampling-aggregation`](../problems/missing/sampling-aggregation.md) [`time:resolution`](../problems/time/resolution.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0983](../evidence/INSPIRE.md#EV-0983) ([europepmc.org/article/PMC/PMC11192876](https://europepmc.org/article/PMC/PMC11192876)), [EV-0989](../evidence/INSPIRE.md#EV-0989) ([rvandewater/INSPIRE_MEDS#31](https://github.com/rvandewater/INSPIRE_MEDS/issues/31)) · [finding page](../findings/INSPIRE-M005.md)
+
+#### INSPIRE-M006 · Sensitive diagnoses are removed: mental disorders, STI, HIV, perinatal, congenital and listed rare diseases { #INSPIRE-M006 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.4.2
+
+The diagnosis table omits mental and behavioural disorders, sexually transmitted infections, HIV-related disease, termination- and abuse-related diagnoses, perinatal conditions, congenital malformations and rare diseases under the Korean Rare Disease Management Act (listed in icd10_excluded.csv). Only the matching diagnosis rows were removed; the patients and their other records remain. Tasks on depression, schizophrenia, dementia-type F codes and similar conditions cannot be defined, and absence of such a code is not absence of the disease.
+
+Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) [`missing:informative`](../problems/missing/informative.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)), [EV-0983](../evidence/INSPIRE.md#EV-0983) ([europepmc.org/article/PMC/PMC11192876](https://europepmc.org/article/PMC/PMC11192876)) · [finding page](../findings/INSPIRE-M006.md)
+
+#### INSPIRE-M007 · Medications have no dose, rate or amount; ward fluids, chemotherapy and rarely used drugs are excluded { #INSPIRE-M007 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.4.2
+
+The medications table holds administered orders with ingredient name, ATC code, route and time only; doses and amounts were not extracted, and a combination product is one row per component. Ward fluid administrations, chemotherapy, immunotherapy, research drugs and drugs given to fewer than 100 patients are excluded, and the table covers time zero to the last discharge only. Vasopressor dose, fluid balance and oncological treatment cannot be derived.
+
+Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) [`missing:censored-values`](../problems/missing/censored-values.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)), [EV-0990](../evidence/INSPIRE.md#EV-0990) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L422-L440](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L422-L440)) · [finding page](../findings/INSPIRE-M007.md)
+
+#### INSPIRE-M008 · Only pre-defined labs within a window around the surgical episodes are included; the window is documented inconsistently { #INSPIRE-M008 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.4.2
+
+Labs are a pre-defined list (blood gases, blood counts, renal and liver function, coagulation, HbA1c, lactate, cardiac enzymes). The data-processing section says labs and vitals were extracted for values 'between 30 days before and after each operation', while the data description says labs cover 6 months before time zero to 6 months after the last discharge and the abstract says six months before admission to six months after discharge. Ward vitals and medications run from time zero to the last discharge. Absence of a lab outside these windows is structural.
+
+Problems: [`missing:partial-cohort`](../problems/missing/partial-cohort.md) [`quality:documentation-drift`](../problems/quality/documentation-drift.md) [`missing:concept-absent`](../problems/missing/concept-absent.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0983](../evidence/INSPIRE.md#EV-0983) ([europepmc.org/article/PMC/PMC11192876](https://europepmc.org/article/PMC/PMC11192876)) · [finding page](../findings/INSPIRE-M008.md)
+
+#### INSPIRE-M011 · About 2% of patients could not be linked to the death registry and cannot be told apart from survivors { #INSPIRE-M011 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · unverified · version 1.4.2
+
+According to the INSPIRE team (via the ETL README), 2.1% of patients could not be linked to the resident registration system; for them a missing allcause_death_time means unknown vital status. Release 1.4.2 has no linkage-status column (announced for v1.5), so these patients are indistinguishable from linked survivors and are counted as alive in any mortality label.
+
+Problems: [`missing:death-followup`](../problems/missing/death-followup.md) [`leakage:death-source`](../problems/leakage/death-source.md) [`missing:linkage`](../problems/missing/linkage.md) · Evidence: [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)), [EV-0993](../evidence/INSPIRE.md#EV-0993) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L377-L391](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L377-L391)) · [finding page](../findings/INSPIRE-M011.md)
+
+#### INSPIRE-M009 · No discharge disposition, no admission type or source, no insurance; hospital discharge is a bare timestamp { #INSPIRE-M009 }
+
+<span class="sev sev-low">low</span> · scope: dataset · inferred · version 1.4.2
+
+operations gives admission_time and discharge_time only. There is no discharge destination, admission source or urgency at admission level (only the operation's emergency flag), so the MEDS codes are the bare literals HOSPITAL_ADMISSION and HOSPITAL_DISCHARGE. In-hospital death is known only through the death time.
+
+Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) · Evidence: [EV-0987](../evidence/INSPIRE.md#EV-0987) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L259-L349](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L259-L349)), [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)) · [finding page](../findings/INSPIRE-M009.md)
+
+#### INSPIRE-M010 · No notes, microbiology, imaging or waveforms in INSPIRE itself (waveforms only via the VitalDB link) { #INSPIRE-M010 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.4.2
+
+INSPIRE consists of six data tables (operations, diagnosis, vitals, ward_vitals, labs, medications) plus parameter and department dictionaries. There is no free text, microbiology, imaging or high-frequency waveform; operations.case_id links some cases to the separate open VitalDB dataset, which the ETL keeps as a static VITALDB_CASE_ID row.
+
+Problems: [`missing:modality`](../problems/missing/modality.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0991](../evidence/INSPIRE.md#EV-0991) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L101-L258](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L101-L258)), [EV-0992](../evidence/INSPIRE.md#EV-0992) ([rvandewater/INSPIRE_MEDS#1](https://github.com/rvandewater/INSPIRE_MEDS/issues/1)) · [finding page](../findings/INSPIRE-M010.md)
+
+### Time and structure
+
+#### INSPIRE-T001 · All times are minutes relative to each patient's first admission; there are no calendar dates at all { #INSPIRE-T001 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.4.2
+
+For each subject the first admission for an operation in the study period is time zero, and every *_time column is an offset in minutes from it. Year, season and order between patients are not recoverable: calendar trends over 2011-2020, temporal validation splits and anything depending on the calendar (such as the KCD edition of a diagnosis) cannot be studied.
+
+Problems: [`time:relative-time`](../problems/time/relative-time.md) [`time:date-shifted`](../problems/time/date-shifted.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0983](../evidence/INSPIRE.md#EV-0983) ([europepmc.org/article/PMC/PMC11192876](https://europepmc.org/article/PMC/PMC11192876)), [EV-0984](../evidence/INSPIRE.md#EV-0984) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L68-L76](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L68-L76)), [EV-0996](../evidence/INSPIRE.md#EV-0996) ([rvandewater/INSPIRE_MEDS#35](https://github.com/rvandewater/INSPIRE_MEDS/pull/35)) · [finding page](../findings/INSPIRE-T001.md)
+
+#### INSPIRE-T003 · Diagnosis times are dates at 00:00, not linked to an admission, and may post-date the clinical event { #INSPIRE-T003 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.4.2
+
+diagnosis.chart_time is 00:00 of the diagnosis date recorded in the EMR (every row), not the time the diagnosis was made, and a diagnosis entered at or after discharge can carry a late date. Diagnoses have no admission id. By date, 9.2% of rows fall within one of the patient's admissions, 4.8% within 7 days after a discharge, 24.1% before the first admission and the rest are outpatient-dated. The INSPIRE team recommends not using an admission's diagnoses as features during that admission. ETL 1.3.0 emits them at 00:00, i.e. before everything else that day.
+
+**Mitigation.** Exclude diagnosis codes dated within the index admission from inputs, or predict only after discharge.
+
+Problems: [`time:date-only`](../problems/time/date-only.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`missing:linkage`](../problems/missing/linkage.md) · Evidence: [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)), [EV-0998](../evidence/INSPIRE.md#EV-0998) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L442-L459](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L442-L459)), [EV-0999](../evidence/INSPIRE.md#EV-0999) ([rvandewater/INSPIRE_MEDS#30](https://github.com/rvandewater/INSPIRE_MEDS/issues/30)), [EV-0167](../evidence/MIMIC-IV.md#EV-0167) ([Medical-Event-Data-Standard/MEDS-DEV#477](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/477)) · [finding page](../findings/INSPIRE-T003.md)
+
+#### INSPIRE-T005 · Out-of-hospital deaths are timed at the registration date, a median of about 11 days after the death { #INSPIRE-T005 }
+
+<span class="sev sev-high">high</span> · scope: dataset · unverified · version 1.4.2
+
+allcause_death_time is the date the death was registered with the Korean Ministry of the Interior and Safety (linkage snapshot 2023-06-15), stored as 00:00 of that date. For the 923 patients with both times, registration is a median of 10.6 days (5th-95th percentile 2.4 to 33.9) after the in-hospital death time. MEDS_DEATH for deaths without an in-hospital time is therefore late by days to weeks: short-horizon post-discharge mortality is under-counted and events can appear to follow death by less than the true gap.
+
+**Mitigation.** Use horizons long relative to the registration delay (90 days or more), or report the delay as a limitation.
+
+Problems: [`leakage:death-source`](../problems/leakage/death-source.md) [`time:date-only`](../problems/time/date-only.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) · Evidence: [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)), [EV-0993](../evidence/INSPIRE.md#EV-0993) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L377-L391](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L377-L391)), [EV-1000](../evidence/INSPIRE.md#EV-1000) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L90-L129](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L90-L129)) · [finding page](../findings/INSPIRE-T005.md)
+
+#### INSPIRE-T006 · Ages are rounded to the nearest five years; MEDS_BIRTH is uncertain by up to 2.5 years { #INSPIRE-T006 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.4.2
+
+operations.age is the age on the operation date in five-year levels (the page gives 50 as covering 47.5 to 52.4). The INSPIRE team states it is rounded to the nearest five years in all releases, levels run from 20 to 90 in 1.4.2 and there is no top-coding (level 90 covers 87.5 to 89.98). The ETL sets MEDS_BIRTH to the date of the earliest operation of the first admission minus that age, so derived ages carry an error of up to 2.5 years and jump in five-year steps between patients.
+
+Problems: [`time:age-capped`](../problems/time/age-capped.md) [`missing:censored-values`](../problems/missing/censored-values.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)), [EV-1000](../evidence/INSPIRE.md#EV-1000) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L90-L129](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L90-L129)), [EV-1001](../evidence/INSPIRE.md#EV-1001) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/pre_MEDS.py](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/pre_MEDS.py)) · [finding page](../findings/INSPIRE-T006.md)
+
+#### INSPIRE-T007 · Time of day appears to be preserved, but admission-level and date columns are at day resolution { #INSPIRE-T007 }
+
+<span class="sev sev-low">low</span> · scope: dataset · inferred · version 1.4.2
+
+Operation dates and diagnosis dates are multiples of whole days from time zero (00:00 in every row after the ETL's conversion), and OR entry is a median of 11.4 hours after 00:00 of the operation date, which implies that time zero is a midnight and intra-day clock times are real. This is an inference from published aggregates, not a documented property; whether admission_time and discharge_time carry a time of day is not publicly documented.
+
+Problems: [`time:resolution`](../problems/time/resolution.md) [`time:date-only`](../problems/time/date-only.md) · Evidence: [EV-0985](../evidence/INSPIRE.md#EV-0985) ([rvandewater/INSPIRE_MEDS#37](https://github.com/rvandewater/INSPIRE_MEDS/pull/37)), [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)) · [finding page](../findings/INSPIRE-T007.md)
+
+### Coding systems, units and values
+
+#### INSPIRE-C001 · Diagnoses are Korean KCD codes cut to three characters, although documented and labelled as ICD-10-CM { #INSPIRE-C001 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.4.2
+
+The page and paper say diagnoses were converted to ICD-10-CM. The INSPIRE team told the ETL maintainers that diagnosis.icd10_cm holds KCD codes (Korean Standard Classification of Diseases, based on WHO ICD-10 with Korean additions) in the edition in force on the diagnosis date (KCD-6 to 2015, KCD-7 from 2016, KCD-8 from 2021), and the edition cannot be recovered because there are no dates. Of 1,136 distinct codes, 71 are not ICD-10-CM categories. The ETL keeps the label DIAGNOSIS//ICD//10CM//&lt;3 characters>.
+
+Problems: [`coding:icd-version-mix`](../problems/coding/icd-version-mix.md) [`quality:documentation-drift`](../problems/quality/documentation-drift.md) [`coding:standard-vocab`](../problems/coding/standard-vocab.md) · Evidence: [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)), [EV-0999](../evidence/INSPIRE.md#EV-0999) ([rvandewater/INSPIRE_MEDS#30](https://github.com/rvandewater/INSPIRE_MEDS/issues/30)), [EV-0996](../evidence/INSPIRE.md#EV-0996) ([rvandewater/INSPIRE_MEDS#35](https://github.com/rvandewater/INSPIRE_MEDS/pull/35)), [EV-0998](../evidence/INSPIRE.md#EV-0998) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L442-L459](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L442-L459)) · [finding page](../findings/INSPIRE-C001.md)
+
+#### INSPIRE-C002 · Three-character diagnosis codes cannot express sub-category phenotypes used by cross-dataset tasks { #INSPIRE-C002 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.4.2
+
+Only the first three characters of each diagnosis are released. Definitions that need a fourth character (for example N18.6 end-stage renal disease, I48.0 paroxysmal atrial fibrillation, E11.x complications, K76.0) cannot be matched; MEDS-DEV predicates for INSPIRE that list longer codes (several FoMoH at-risk lists) can match only through their three-character alternatives.
+
+Problems: [`missing:censored-values`](../problems/missing/censored-values.md) [`meds-dev:predicates`](../problems/meds-dev/predicates.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-1004](../evidence/INSPIRE.md#EV-1004) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPIRE/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPIRE/predicates.yaml)), [EV-0998](../evidence/INSPIRE.md#EV-0998) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L442-L459](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L442-L459)) · [finding page](../findings/INSPIRE-C002.md)
+
+#### INSPIRE-C003 · Procedure codes are ICD-10-PCS truncated to five characters and, in 1.4.2, predicted from the procedure name { #INSPIRE-C003 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.4.2
+
+operations.icd10_pcs holds the first five characters of ICD-10-PCS (section, body system, root operation, body part, approach); the paper says four. The page describes manual mapping from operation names, while the INSPIRE team states that in 1.4.2 the code was predicted from the procedure name by a model (v1.4 corrected about 16,000 laterality mismatches). The codes are approximate labels of the procedure, one per operation.
+
+Problems: [`coding:standard-vocab`](../problems/coding/standard-vocab.md) [`quality:known-errors`](../problems/quality/known-errors.md) [`quality:documentation-drift`](../problems/quality/documentation-drift.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0983](../evidence/INSPIRE.md#EV-0983) ([europepmc.org/article/PMC/PMC11192876](https://europepmc.org/article/PMC/PMC11192876)), [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)), [EV-0991](../evidence/INSPIRE.md#EV-0991) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L101-L258](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L101-L258)) · [finding page](../findings/INSPIRE-C003.md)
+
+#### INSPIRE-C004 · Lab and vital items are local short names; units come from parameters.csv and there is no LOINC { #INSPIRE-C004 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.4.2
+
+Items are identified by local names (creatinine, hb, hco3, wbc, platelet, art_mbp, nibp_mbp ...). Values are released 'without the unit'; the unit and description are in parameters.csv, one unit per item, which the ETL writes as the last code segment (LAB//wbc///nL has a triple slash because the unit is '/nL'). The source team has no LOINC mapping yet.
+
+Problems: [`coding:local-ids`](../problems/coding/local-ids.md) [`coding:standard-vocab`](../problems/coding/standard-vocab.md) [`missing:units`](../problems/missing/units.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-1005](../evidence/INSPIRE.md#EV-1005) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L250-L270](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L250-L270)), [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)), [EV-1006](../evidence/INSPIRE.md#EV-1006) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L393-L420](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L393-L420)), [EV-1004](../evidence/INSPIRE.md#EV-1004) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPIRE/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPIRE/predicates.yaml)) · [finding page](../findings/INSPIRE-C004.md)
+
+### Data quality
+
+#### INSPIRE-Q001 · ICU stays are linked to operations by patient only: 16.7% of ICU stays follow no operation of the same admission { #INSPIRE-Q001 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.4.2
+
+In v1.3 to v1.4.2 an ICU stay was attached to every operation of the patient. Measured on 1.4.2: 19,195 operations carry an ICU stay; for 4,887 (25.5%) it begins after that operation's hospital discharge and 5,817 (30.3%) fail the intended rule (start during or within 24 h after the operation, same admission). Of 15,977 distinct ICU stays, 2,667 (16.7%) follow no operation of the same admission and 1,822 are linked to operations of several admissions. The times are real, but 'post-operative ICU admission' per operation is wrong for about 30% of linked rows.
+
+**Mitigation.** Keep only ICU_ADMISSION events that start between an OR_IN and 24 h after the matching OR_OUT within a HOSPITAL_ADMISSION..HOSPITAL_DISCHARGE interval, until v1.5.
+
+Problems: [`quality:known-errors`](../problems/quality/known-errors.md) [`missing:linkage`](../problems/missing/linkage.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) · Evidence: [EV-1003](../evidence/INSPIRE.md#EV-1003) ([rvandewater/INSPIRE_MEDS#32](https://github.com/rvandewater/INSPIRE_MEDS/issues/32)), [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)), [EV-0988](../evidence/INSPIRE.md#EV-0988) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L350-L376](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L350-L376)) · [finding page](../findings/INSPIRE-Q001.md)
+
+#### INSPIRE-Q002 · Intraoperative vitals are repeated under each of two overlapping operations { #INSPIRE-Q002 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.4.2
+
+vitals has an op_id, but where two operations of a subject overlap the release repeats the same measurements under each; in 1.4.2 about 323,000 vital events merge rows of more than one operation. Counting raw rows per operation double-counts. The ETL does not attach operation_id to vitals, so MEDS-Extract merges the duplicates; a vital must be tied to its operation by time (between OR_IN and OR_OUT).
+
+Problems: [`quality:known-errors`](../problems/quality/known-errors.md) [`missing:linkage`](../problems/missing/linkage.md) · Evidence: [EV-0986](../evidence/INSPIRE.md#EV-0986) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L131-L163](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L131-L163)), [EV-1007](../evidence/INSPIRE.md#EV-1007) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L461-L507](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L461-L507)) · [finding page](../findings/INSPIRE-Q002.md)
+
+#### INSPIRE-Q003 · 81,950 diagnosis rows are exact duplicates; 2,212 diagnosis rows are dated after the patient's death { #INSPIRE-Q003 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.4.2
+
+A full build has 2,382,670 diagnosis events from 2,464,620 raw rows because 81,950 rows repeat another row exactly. With diagnoses at their date, 1,476 rows are dated after the subject's MEDS_DEATH in 1.3.0 (2,212 rows of 854 patients once day-of-death diagnoses are moved to the end of the day).
+
+Problems: [`quality:known-errors`](../problems/quality/known-errors.md) [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) · Evidence: [EV-0985](../evidence/INSPIRE.md#EV-0985) ([rvandewater/INSPIRE_MEDS#37](https://github.com/rvandewater/INSPIRE_MEDS/pull/37)) · [finding page](../findings/INSPIRE-Q003.md)
+
+#### INSPIRE-Q004 · Documentation disagrees on the start of the diagnosis and ward-vital windows { #INSPIRE-Q004 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.4.2
+
+The PhysioNet page says diagnoses and ward vitals run 'from the time zero', the paper says 'from 6 months before the time zero', and measured on 1.4.2 24.1% of diagnosis rows are dated before the first admission, which agrees with the paper. Data before time zero (negative offsets, pre-2016 pseudo-dates) is therefore expected.
+
+Problems: [`quality:documentation-drift`](../problems/quality/documentation-drift.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0983](../evidence/INSPIRE.md#EV-0983) ([europepmc.org/article/PMC/PMC11192876](https://europepmc.org/article/PMC/PMC11192876)), [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)) · [finding page](../findings/INSPIRE-Q004.md)
+
+#### INSPIRE-Q005 · Height and weight were cleaned and nulled outside plausible ranges { #INSPIRE-Q005 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.4.2
+
+Height values of 1400-1900 were treated as millimetres and divided by 10; heights outside 100-200 cm and weights outside 10-200 kg were set to null (v1.4), and both are percentile-categorised. The paper's Table 1 (earlier version) still shows a height SD of 69.8 cm, which suggests uncleaned values in older releases.
+
+Problems: [`quality:known-errors`](../problems/quality/known-errors.md) [`missing:censored-values`](../problems/missing/censored-values.md) [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0983](../evidence/INSPIRE.md#EV-0983) ([europepmc.org/article/PMC/PMC11192876](https://europepmc.org/article/PMC/PMC11192876)) · [finding page](../findings/INSPIRE-Q005.md)
+
+### Identity and versions
+
+#### INSPIRE-I002 · Versions 1.1 to 1.4.2 changed values, columns and corrections; results depend on the version used { #INSPIRE-I002 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.4.2
+
+Release notes: 0.1 (about 52,000 cases, Sept 2023), 1.0 (about 130,000 cases), 1.1 (all measurements categorised into 5th-percentile values), 1.2 (excluded-diagnosis list updated), 1.3 (Aug 2024: ATC codes, compound medications split, all-cause mortality column, ICU criteria text), 1.4 (April 2026: about 16,000 ICD-10-PCS laterality corrections, new vitals, improved ventilation detection, height/weight cleaning, medication filter fix) and 1.4.2 (ASA and ICD-10-PCS corrections for organ-donor cases). Work on versions before 1.3 has no all-cause mortality and no ATC codes.
+
+Problems: [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)) · [finding page](../findings/INSPIRE-I002.md)
+
+#### INSPIRE-I001 · Latest version is 1.4.2 (9 June 2026); Korea Credentialed Health Data License on PhysioNet { #INSPIRE-I001 }
+
+<span class="sev sev-info">info</span> · scope: dataset · verified · version 1.4.2
+
+INSPIRE is hosted on PhysioNet. Version 1.4.2 was published 2026-06-09 (version DOI 10.13026/1eay-yc85, latest-version DOI 10.13026/dv8j-5412). Access needs a credentialed PhysioNet account, CITI 'Data or Specimens Only Research' training and the Korea Credentialed Health Data Agreement 1.0.0 (research use only). The host asks for the PhysioNet dataset citation and the Scientific Data paper.
+
+Problems: [`identity:access`](../problems/identity/access.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0981](../evidence/INSPIRE.md#EV-0981) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPIRE/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPIRE/README.md)) · [finding page](../findings/INSPIRE-I001.md)
+
+#### INSPIRE-I003 · Version 1.5 is announced to fix ICU linkage, procedure codes, age range and documentation { #INSPIRE-I003 }
+
+<span class="sev sev-info">info</span> · scope: dataset · unverified · version 1.4.2
+
+According to the ETL maintainers' correspondence with the INSPIRE team (2026-11-22), v1.5 will re-derive icd10_pcs from the ICD-10-PCS 2022 code set, exclude operations of patients under 19, add an allcause_death linkage-status column, link ICU stays per operation and admission, correct the documentation (KCD, dates, age, death) and fix a case_id issue. The ETL targets 1.4.2 until updated.
+
+Problems: [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)) · [finding page](../findings/INSPIRE-I003.md)
 
 ## Defining tasks on this dataset
 
@@ -403,9 +598,17 @@ How the MEDS-DEV entry defines the standard predicates (MEDS-DEV commit `ec07466
 - [INSPIRE-T004](../findings/INSPIRE-T004.md) <span class="sev sev-high">high</span> Operation attributes sit at 00:00 of the operation day, a median of 11.4 hours before the patient enters the OR
 - [INSPIRE-T005](../findings/INSPIRE-T005.md) <span class="sev sev-high">high</span> Out-of-hospital deaths are timed at the registration date, a median of about 11 days after the death
 
-## Findings
+## MEDS-DEV status
 
-### Information leakage
+ETL version used by MEDS-DEV: INSPIRE-MEDS==1.2.0 (requirements.txt); latest release is 1.3.0
+
+83 of 252 task files list INSPIRE. predicates.yaml has literal stay and ICU codes, six lab predicates with MIMIC-IV thresholds, three MAP codes, and ICD-10-CM-labelled diagnosis regexes (including FoMoH lists with codes longer than the three released characters); no ED, surgery, potassium, glucose or SpO2 predicate. PR #419 unlisted 49 pairs. The pin (1.2.0) differs from the latest ETL (1.3.0) in birth and death timing only.
+
+Task counts and the list of tasks are in the next section.
+
+### Findings about the MEDS-DEV entry
+
+Task listings and predicates in MEDS-DEV for this dataset.
 
 #### INSPIRE-L003 · HOSPITAL_DISCHARGE was the top feature inside ICU stays in a MEDS-DEV audit because ICU stays are mislinked { #INSPIRE-L003 }
 
@@ -415,24 +618,6 @@ An end-to-end audit of MEDS-DEV tasks reported that for an hourly in-ICU task on
 
 Problems: [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) · Evidence: [EV-1003](../evidence/INSPIRE.md#EV-1003) ([rvandewater/INSPIRE_MEDS#32](https://github.com/rvandewater/INSPIRE_MEDS/issues/32)) · [finding page](../findings/INSPIRE-L003.md)
 
-#### INSPIRE-L001 · Death information has two sources with different meaning: EMR in-hospital time and national registration date { #INSPIRE-L001 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.4.2
-
-inhosp_death_time is the actual time of death from the EMR, present only on rows of the admission in which the patient died; allcause_death_time (added in dataset v1.3) is the registration date from the national resident registry with follow-up to 2023-06-15, so every operation (2011-2020) has at least 896 days of follow-up. ETL 1.3.0 emits one MEDS_DEATH per subject, preferring the in-hospital time. The build has 13,323 subjects with a death out of 99,900. Follow-up for death is long, unlike follow-up for any other event.
-
-Problems: [`leakage:death-source`](../problems/leakage/death-source.md) [`missing:death-followup`](../problems/missing/death-followup.md) · Evidence: [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)), [EV-0993](../evidence/INSPIRE.md#EV-0993) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L377-L391](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L377-L391)), [EV-1001](../evidence/INSPIRE.md#EV-1001) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/pre_MEDS.py](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/pre_MEDS.py)), [EV-0994](../evidence/INSPIRE.md#EV-0994) ([rvandewater/INSPIRE_MEDS@eee739f: tests/regression/full_summary_stats.json](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/tests/regression/full_summary_stats.json)), [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)) · [finding page](../findings/INSPIRE-L001.md)
-
-#### INSPIRE-L002 · Each operation adds a static VITALDB_CASE_ID row, so static rows reveal how many operations a patient will have { #INSPIRE-L002 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · inferred · version 1.4.2
-
-Since ETL 1.2.0 the untimed (static) VITALDB_CASE_ID event carries operation_id and is written once per operation: 130,960 static rows in the full build. Static rows are visible at every prediction time, so the number of such rows (and their ids) tells a model how many operations, including future ones, the patient has in the dataset. This is a property of the MEDS output, not of the source.
-
-**Mitigation.** Drop VITALDB_CASE_ID (and OPERATION_ID) rows before modelling.
-
-Problems: [`leakage:future-info-static`](../problems/leakage/future-info-static.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1002](../evidence/INSPIRE.md#EV-1002) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L440-L504](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L440-L504)), [EV-0991](../evidence/INSPIRE.md#EV-0991) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L101-L258](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L101-L258)), [EV-0992](../evidence/INSPIRE.md#EV-0992) ([rvandewater/INSPIRE_MEDS#1](https://github.com/rvandewater/INSPIRE_MEDS/issues/1)) · [finding page](../findings/INSPIRE-L002.md)
-
 #### INSPIRE-L004 · Phenotyping from discharge-time diagnoses leaked on INSPIRE as on other datasets { #INSPIRE-L004 }
 
 <span class="sev sev-medium">medium</span> · scope: meds-dev · verified · version 1.4.2
@@ -441,278 +626,6 @@ On MEDS-DEV's (now removed) phenotyping tasks INSPIRE reached AUROC 0.9998-0.999
 
 Problems: [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) · Evidence: [EV-0166](../evidence/MIMIC-IV.md#EV-0166) ([Medical-Event-Data-Standard/MEDS-DEV#449](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/449)), [EV-0167](../evidence/MIMIC-IV.md#EV-0167) ([Medical-Event-Data-Standard/MEDS-DEV#477](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/477)) · [finding page](../findings/INSPIRE-L004.md)
 
-### Missing data
-
-#### INSPIRE-M002 · Only hospital admissions that contain an operation exist, so readmissions without surgery are invisible { #INSPIRE-M002 }
-
-<span class="sev sev-high">high</span> · scope: dataset · inferred · version 1.4.2
-
-The only table with admissions is operations (one row per operation, with hadm_id, admission_time and discharge_time). A hospital admission without an operation under anaesthesia has no row, and the other tables carry no admission id. A HOSPITAL_ADMISSION event therefore always means a surgical admission; a 30-day readmission label on INSPIRE captures only re-admissions that included another operation, and non-surgical readmissions count as negatives.
-
-**Mitigation.** Describe readmission on INSPIRE as 'surgical readmission'; do not compare its prevalence with general-hospital datasets.
-
-Problems: [`missing:partial-cohort`](../problems/missing/partial-cohort.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) [`missing:linkage`](../problems/missing/linkage.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0986](../evidence/INSPIRE.md#EV-0986) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L131-L163](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L131-L163)), [EV-0987](../evidence/INSPIRE.md#EV-0987) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L259-L349](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L259-L349)), [EV-0038](../evidence/MIMIC-IV.md#EV-0038) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/readmission/hospital/30d.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/readmission/hospital/30d.yaml)) · [finding page](../findings/INSPIRE-M002.md)
-
-#### INSPIRE-M003 · ICU stays are only those recorded after surgery; non-surgical ICU admissions are out of scope { #INSPIRE-M003 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.4.2
-
-The page says only ICU admissions within 24 hours of surgery were included in icuin_time/icuout_time, and the INSPIRE team confirmed that ICU admissions without surgery are out of scope. ICU-transfer and ICU-readmission labels therefore miss every ICU admission that did not follow an operation, and there is no ICU-stay identifier.
-
-Problems: [`missing:partial-cohort`](../problems/missing/partial-cohort.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)), [EV-0988](../evidence/INSPIRE.md#EV-0988) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L350-L376](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L350-L376)) · [finding page](../findings/INSPIRE-M003.md)
-
-#### INSPIRE-M004 · All measured values are replaced by 5%-interval percentile values and clipped at the 2.5th and 97.5th percentiles { #INSPIRE-M004 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.4.2
-
-For anonymity, weight, height, vital signs and laboratory results were 'categorized into the 5th percentile values': within each variable, values below the 2.5th percentile become the 2.5th percentile value, values above the 97.5th become the 97.5th, and the rest are replaced by the nearest 5%-step percentile value (19 segments). Every numeric variable thus has about 20 distinct values, extremes are censored, and thresholds that lie in the tails (severe hyperkalaemia, severe anaemia, very low MAP) may be unreachable. Introduced in version 1.1.
-
-**Mitigation.** Check, per item, that a task threshold lies strictly inside the released value range before defining an abnormal-lab label.
-
-Problems: [`missing:censored-values`](../problems/missing/censored-values.md) [`missing:sampling-aggregation`](../problems/missing/sampling-aggregation.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0983](../evidence/INSPIRE.md#EV-0983) ([europepmc.org/article/PMC/PMC11192876](https://europepmc.org/article/PMC/PMC11192876)), [EV-0989](../evidence/INSPIRE.md#EV-0989) ([rvandewater/INSPIRE_MEDS#31](https://github.com/rvandewater/INSPIRE_MEDS/issues/31)) · [finding page](../findings/INSPIRE-M004.md)
-
-#### INSPIRE-M001 · The public release is a random 50% of eligible patients of one hospital, adults 18 to 90 having anaesthesia for surgery { #INSPIRE-M001 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.4.2
-
-All patients who had surgery under general, neuraxial or regional anaesthesia or monitored anaesthesia care at Seoul National University Hospital between January 2011 and December 2020 were eligible; patients under 18 or over 90 on the operation day, 16,176 opt-out patients and 3 publicly identifiable patients were excluded, and a random 50% of patients was released (per the paper, those whose subject_id ends in 0 to 4). The paper reports 131,109 operations; the ETL counts 130,960 operations and 99,886 patients in 1.4.2. The cohort is surgical: there are no non-surgical admissions.
-
-Problems: [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0983](../evidence/INSPIRE.md#EV-0983) ([europepmc.org/article/PMC/PMC11192876](https://europepmc.org/article/PMC/PMC11192876)), [EV-0984](../evidence/INSPIRE.md#EV-0984) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L68-L76](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L68-L76)), [EV-0985](../evidence/INSPIRE.md#EV-0985) ([rvandewater/INSPIRE_MEDS#37](https://github.com/rvandewater/INSPIRE_MEDS/pull/37)) · [finding page](../findings/INSPIRE-M001.md)
-
-#### INSPIRE-M005 · Vitals and labs are 5-minute medians; ICU device use is a derived binary with inferred end times { #INSPIRE-M005 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.4.2
-
-All vital signs, laboratory results and device-use variables were aggregated to the median at a maximal resolution of 5 minutes, and chart_time is on a 5-minute grid. Mechanical ventilation, CRRT, ECMO and IABP were recorded as free text every 4 to 8 hours and converted to binary variables; the end of use is inferred when no record follows for more than 4 or 8 hours. Minute-level intraoperative dynamics and exact device times are not available.
-
-Problems: [`missing:sampling-aggregation`](../problems/missing/sampling-aggregation.md) [`time:resolution`](../problems/time/resolution.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0983](../evidence/INSPIRE.md#EV-0983) ([europepmc.org/article/PMC/PMC11192876](https://europepmc.org/article/PMC/PMC11192876)), [EV-0989](../evidence/INSPIRE.md#EV-0989) ([rvandewater/INSPIRE_MEDS#31](https://github.com/rvandewater/INSPIRE_MEDS/issues/31)) · [finding page](../findings/INSPIRE-M005.md)
-
-#### INSPIRE-M006 · Sensitive diagnoses are removed: mental disorders, STI, HIV, perinatal, congenital and listed rare diseases { #INSPIRE-M006 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.4.2
-
-The diagnosis table omits mental and behavioural disorders, sexually transmitted infections, HIV-related disease, termination- and abuse-related diagnoses, perinatal conditions, congenital malformations and rare diseases under the Korean Rare Disease Management Act (listed in icd10_excluded.csv). Only the matching diagnosis rows were removed; the patients and their other records remain. Tasks on depression, schizophrenia, dementia-type F codes and similar conditions cannot be defined, and absence of such a code is not absence of the disease.
-
-Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) [`missing:informative`](../problems/missing/informative.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)), [EV-0983](../evidence/INSPIRE.md#EV-0983) ([europepmc.org/article/PMC/PMC11192876](https://europepmc.org/article/PMC/PMC11192876)) · [finding page](../findings/INSPIRE-M006.md)
-
-#### INSPIRE-M007 · Medications have no dose, rate or amount; ward fluids, chemotherapy and rarely used drugs are excluded { #INSPIRE-M007 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.4.2
-
-The medications table holds administered orders with ingredient name, ATC code, route and time only; doses and amounts were not extracted, and a combination product is one row per component. Ward fluid administrations, chemotherapy, immunotherapy, research drugs and drugs given to fewer than 100 patients are excluded, and the table covers time zero to the last discharge only. Vasopressor dose, fluid balance and oncological treatment cannot be derived.
-
-Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) [`missing:censored-values`](../problems/missing/censored-values.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)), [EV-0990](../evidence/INSPIRE.md#EV-0990) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L422-L440](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L422-L440)) · [finding page](../findings/INSPIRE-M007.md)
-
-#### INSPIRE-M008 · Only pre-defined labs within a window around the surgical episodes are included; the window is documented inconsistently { #INSPIRE-M008 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.4.2
-
-Labs are a pre-defined list (blood gases, blood counts, renal and liver function, coagulation, HbA1c, lactate, cardiac enzymes). The data-processing section says labs and vitals were extracted for values 'between 30 days before and after each operation', while the data description says labs cover 6 months before time zero to 6 months after the last discharge and the abstract says six months before admission to six months after discharge. Ward vitals and medications run from time zero to the last discharge. Absence of a lab outside these windows is structural.
-
-Problems: [`missing:partial-cohort`](../problems/missing/partial-cohort.md) [`quality:documentation-drift`](../problems/quality/documentation-drift.md) [`missing:concept-absent`](../problems/missing/concept-absent.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0983](../evidence/INSPIRE.md#EV-0983) ([europepmc.org/article/PMC/PMC11192876](https://europepmc.org/article/PMC/PMC11192876)) · [finding page](../findings/INSPIRE-M008.md)
-
-#### INSPIRE-M011 · About 2% of patients could not be linked to the death registry and cannot be told apart from survivors { #INSPIRE-M011 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · unverified · version 1.4.2
-
-According to the INSPIRE team (via the ETL README), 2.1% of patients could not be linked to the resident registration system; for them a missing allcause_death_time means unknown vital status. Release 1.4.2 has no linkage-status column (announced for v1.5), so these patients are indistinguishable from linked survivors and are counted as alive in any mortality label.
-
-Problems: [`missing:death-followup`](../problems/missing/death-followup.md) [`leakage:death-source`](../problems/leakage/death-source.md) [`missing:linkage`](../problems/missing/linkage.md) · Evidence: [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)), [EV-0993](../evidence/INSPIRE.md#EV-0993) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L377-L391](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L377-L391)) · [finding page](../findings/INSPIRE-M011.md)
-
-#### INSPIRE-M009 · No discharge disposition, no admission type or source, no insurance; hospital discharge is a bare timestamp { #INSPIRE-M009 }
-
-<span class="sev sev-low">low</span> · scope: dataset · inferred · version 1.4.2
-
-operations gives admission_time and discharge_time only. There is no discharge destination, admission source or urgency at admission level (only the operation's emergency flag), so the MEDS codes are the bare literals HOSPITAL_ADMISSION and HOSPITAL_DISCHARGE. In-hospital death is known only through the death time.
-
-Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) · Evidence: [EV-0987](../evidence/INSPIRE.md#EV-0987) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L259-L349](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L259-L349)), [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)) · [finding page](../findings/INSPIRE-M009.md)
-
-#### INSPIRE-M010 · No notes, microbiology, imaging or waveforms in INSPIRE itself (waveforms only via the VitalDB link) { #INSPIRE-M010 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.4.2
-
-INSPIRE consists of six data tables (operations, diagnosis, vitals, ward_vitals, labs, medications) plus parameter and department dictionaries. There is no free text, microbiology, imaging or high-frequency waveform; operations.case_id links some cases to the separate open VitalDB dataset, which the ETL keeps as a static VITALDB_CASE_ID row.
-
-Problems: [`missing:modality`](../problems/missing/modality.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0991](../evidence/INSPIRE.md#EV-0991) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L101-L258](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L101-L258)), [EV-0992](../evidence/INSPIRE.md#EV-0992) ([rvandewater/INSPIRE_MEDS#1](https://github.com/rvandewater/INSPIRE_MEDS/issues/1)) · [finding page](../findings/INSPIRE-M010.md)
-
-#### INSPIRE-M012 · 14 of 99,900 MEDS subjects have no birth event { #INSPIRE-M012 }
-
-<span class="sev sev-low">low</span> · scope: etl · inferred · version 1.4.2
-
-The committed statistics of the 1.3.0 build show 99,900 subjects, of which 99,886 have a MEDS_BIRTH. An ETL issue reported the 14 subjects without a birth; their cause is not documented (the README counts 99,886 subjects in operations, so the others would appear only in other tables). Age-dependent features are missing for them.
-
-Problems: [`missing:linkage`](../problems/missing/linkage.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-0994](../evidence/INSPIRE.md#EV-0994) ([rvandewater/INSPIRE_MEDS@eee739f: tests/regression/full_summary_stats.json](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/tests/regression/full_summary_stats.json)), [EV-0995](../evidence/INSPIRE.md#EV-0995) ([rvandewater/INSPIRE_MEDS#6](https://github.com/rvandewater/INSPIRE_MEDS/issues/6)), [EV-0984](../evidence/INSPIRE.md#EV-0984) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L68-L76](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L68-L76)) · [finding page](../findings/INSPIRE-M012.md)
-
-### Time and structure
-
-#### INSPIRE-T001 · All times are minutes relative to each patient's first admission; there are no calendar dates at all { #INSPIRE-T001 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.4.2
-
-For each subject the first admission for an operation in the study period is time zero, and every *_time column is an offset in minutes from it. Year, season and order between patients are not recoverable: calendar trends over 2011-2020, temporal validation splits and anything depending on the calendar (such as the KCD edition of a diagnosis) cannot be studied.
-
-Problems: [`time:relative-time`](../problems/time/relative-time.md) [`time:date-shifted`](../problems/time/date-shifted.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0983](../evidence/INSPIRE.md#EV-0983) ([europepmc.org/article/PMC/PMC11192876](https://europepmc.org/article/PMC/PMC11192876)), [EV-0984](../evidence/INSPIRE.md#EV-0984) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L68-L76](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L68-L76)), [EV-0996](../evidence/INSPIRE.md#EV-0996) ([rvandewater/INSPIRE_MEDS#35](https://github.com/rvandewater/INSPIRE_MEDS/pull/35)) · [finding page](../findings/INSPIRE-T001.md)
-
-#### INSPIRE-T002 · The ETL anchors every patient's time zero at 2016-01-01, so all first admissions share one timestamp { #INSPIRE-T002 }
-
-<span class="sev sev-high">high</span> · scope: etl · verified · version 1.4.2
-
-To create MEDS timestamps the ETL adds each offset to the literal origin 2016-01-01 (the midpoint of the study window). Every subject's first HOSPITAL_ADMISSION is at 2016-01-01 00:00:00, and later events at 2016 plus the offset. Absolute dates are artefacts: comparing them across subjects, splitting by date, or deriving calendar features is meaningless, and a model can read 'time since first surgical admission' directly from the timestamp.
-
-**Mitigation.** Use only within-subject time differences; never split or stratify INSPIRE by MEDS timestamp.
-
-Problems: [`time:relative-time`](../problems/time/relative-time.md) [`etl:design-choice`](../problems/etl/design-choice.md) [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) · Evidence: [EV-0997](../evidence/INSPIRE.md#EV-0997) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L73-L100](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L73-L100)), [EV-0984](../evidence/INSPIRE.md#EV-0984) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L68-L76](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L68-L76)) · [finding page](../findings/INSPIRE-T002.md)
-
-#### INSPIRE-T003 · Diagnosis times are dates at 00:00, not linked to an admission, and may post-date the clinical event { #INSPIRE-T003 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.4.2
-
-diagnosis.chart_time is 00:00 of the diagnosis date recorded in the EMR (every row), not the time the diagnosis was made, and a diagnosis entered at or after discharge can carry a late date. Diagnoses have no admission id. By date, 9.2% of rows fall within one of the patient's admissions, 4.8% within 7 days after a discharge, 24.1% before the first admission and the rest are outpatient-dated. The INSPIRE team recommends not using an admission's diagnoses as features during that admission. ETL 1.3.0 emits them at 00:00, i.e. before everything else that day.
-
-**Mitigation.** Exclude diagnosis codes dated within the index admission from inputs, or predict only after discharge.
-
-Problems: [`time:date-only`](../problems/time/date-only.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`missing:linkage`](../problems/missing/linkage.md) · Evidence: [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)), [EV-0998](../evidence/INSPIRE.md#EV-0998) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L442-L459](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L442-L459)), [EV-0999](../evidence/INSPIRE.md#EV-0999) ([rvandewater/INSPIRE_MEDS#30](https://github.com/rvandewater/INSPIRE_MEDS/issues/30)), [EV-0167](../evidence/MIMIC-IV.md#EV-0167) ([Medical-Event-Data-Standard/MEDS-DEV#477](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/477)) · [finding page](../findings/INSPIRE-T003.md)
-
-#### INSPIRE-T004 · Operation attributes sit at 00:00 of the operation day, a median of 11.4 hours before the patient enters the OR { #INSPIRE-T004 }
-
-<span class="sev sev-high">high</span> · scope: etl · verified · version 1.4.2
-
-ETL 1.3.0 places OPERATION_DATE, ASA//, EMERGENCY_OPERATION//, ADMISSION_DEPARTMENT//, ANESTHESIA_TYPE// and ICD//10PCS// at operations.opdate, which is a date (00:00 in every row). OR_IN is a median of 11.4 h later (quartiles 8.1 to 14.2; emergency 15.1 h). From midnight a timeline thus reveals that an operation will happen that day, whether it is an emergency, and the procedure code, which in 1.4.2 is derived after the fact. An open pull request moves the pre-operative codes to OR_IN and the procedure code to OR_OUT.
-
-**Mitigation.** Drop these six code families from inputs for predictions made before the operation, or shift them to the operation's OR_IN / OR_OUT.
-
-Problems: [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) [`time:date-only`](../problems/time/date-only.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`etl:known-bug`](../problems/etl/known-bug.md) · Evidence: [EV-0985](../evidence/INSPIRE.md#EV-0985) ([rvandewater/INSPIRE_MEDS#37](https://github.com/rvandewater/INSPIRE_MEDS/pull/37)), [EV-0991](../evidence/INSPIRE.md#EV-0991) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L101-L258](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L101-L258)) · [finding page](../findings/INSPIRE-T004.md)
-
-#### INSPIRE-T005 · Out-of-hospital deaths are timed at the registration date, a median of about 11 days after the death { #INSPIRE-T005 }
-
-<span class="sev sev-high">high</span> · scope: dataset · unverified · version 1.4.2
-
-allcause_death_time is the date the death was registered with the Korean Ministry of the Interior and Safety (linkage snapshot 2023-06-15), stored as 00:00 of that date. For the 923 patients with both times, registration is a median of 10.6 days (5th-95th percentile 2.4 to 33.9) after the in-hospital death time. MEDS_DEATH for deaths without an in-hospital time is therefore late by days to weeks: short-horizon post-discharge mortality is under-counted and events can appear to follow death by less than the true gap.
-
-**Mitigation.** Use horizons long relative to the registration delay (90 days or more), or report the delay as a limitation.
-
-Problems: [`leakage:death-source`](../problems/leakage/death-source.md) [`time:date-only`](../problems/time/date-only.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) · Evidence: [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)), [EV-0993](../evidence/INSPIRE.md#EV-0993) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L377-L391](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L377-L391)), [EV-1000](../evidence/INSPIRE.md#EV-1000) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L90-L129](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L90-L129)) · [finding page](../findings/INSPIRE-T005.md)
-
-#### INSPIRE-T006 · Ages are rounded to the nearest five years; MEDS_BIRTH is uncertain by up to 2.5 years { #INSPIRE-T006 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.4.2
-
-operations.age is the age on the operation date in five-year levels (the page gives 50 as covering 47.5 to 52.4). The INSPIRE team states it is rounded to the nearest five years in all releases, levels run from 20 to 90 in 1.4.2 and there is no top-coding (level 90 covers 87.5 to 89.98). The ETL sets MEDS_BIRTH to the date of the earliest operation of the first admission minus that age, so derived ages carry an error of up to 2.5 years and jump in five-year steps between patients.
-
-Problems: [`time:age-capped`](../problems/time/age-capped.md) [`missing:censored-values`](../problems/missing/censored-values.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)), [EV-1000](../evidence/INSPIRE.md#EV-1000) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L90-L129](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L90-L129)), [EV-1001](../evidence/INSPIRE.md#EV-1001) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/pre_MEDS.py](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/pre_MEDS.py)) · [finding page](../findings/INSPIRE-T006.md)
-
-#### INSPIRE-T007 · Time of day appears to be preserved, but admission-level and date columns are at day resolution { #INSPIRE-T007 }
-
-<span class="sev sev-low">low</span> · scope: dataset · inferred · version 1.4.2
-
-Operation dates and diagnosis dates are multiples of whole days from time zero (00:00 in every row after the ETL's conversion), and OR entry is a median of 11.4 hours after 00:00 of the operation date, which implies that time zero is a midnight and intra-day clock times are real. This is an inference from published aggregates, not a documented property; whether admission_time and discharge_time carry a time of day is not publicly documented.
-
-Problems: [`time:resolution`](../problems/time/resolution.md) [`time:date-only`](../problems/time/date-only.md) · Evidence: [EV-0985](../evidence/INSPIRE.md#EV-0985) ([rvandewater/INSPIRE_MEDS#37](https://github.com/rvandewater/INSPIRE_MEDS/pull/37)), [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)) · [finding page](../findings/INSPIRE-T007.md)
-
-### Coding systems, units and values
-
-#### INSPIRE-C001 · Diagnoses are Korean KCD codes cut to three characters, although documented and labelled as ICD-10-CM { #INSPIRE-C001 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.4.2
-
-The page and paper say diagnoses were converted to ICD-10-CM. The INSPIRE team told the ETL maintainers that diagnosis.icd10_cm holds KCD codes (Korean Standard Classification of Diseases, based on WHO ICD-10 with Korean additions) in the edition in force on the diagnosis date (KCD-6 to 2015, KCD-7 from 2016, KCD-8 from 2021), and the edition cannot be recovered because there are no dates. Of 1,136 distinct codes, 71 are not ICD-10-CM categories. The ETL keeps the label DIAGNOSIS//ICD//10CM//&lt;3 characters>.
-
-Problems: [`coding:icd-version-mix`](../problems/coding/icd-version-mix.md) [`quality:documentation-drift`](../problems/quality/documentation-drift.md) [`coding:standard-vocab`](../problems/coding/standard-vocab.md) · Evidence: [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)), [EV-0999](../evidence/INSPIRE.md#EV-0999) ([rvandewater/INSPIRE_MEDS#30](https://github.com/rvandewater/INSPIRE_MEDS/issues/30)), [EV-0996](../evidence/INSPIRE.md#EV-0996) ([rvandewater/INSPIRE_MEDS#35](https://github.com/rvandewater/INSPIRE_MEDS/pull/35)), [EV-0998](../evidence/INSPIRE.md#EV-0998) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L442-L459](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L442-L459)) · [finding page](../findings/INSPIRE-C001.md)
-
-#### INSPIRE-C002 · Three-character diagnosis codes cannot express sub-category phenotypes used by cross-dataset tasks { #INSPIRE-C002 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.4.2
-
-Only the first three characters of each diagnosis are released. Definitions that need a fourth character (for example N18.6 end-stage renal disease, I48.0 paroxysmal atrial fibrillation, E11.x complications, K76.0) cannot be matched; MEDS-DEV predicates for INSPIRE that list longer codes (several FoMoH at-risk lists) can match only through their three-character alternatives.
-
-Problems: [`missing:censored-values`](../problems/missing/censored-values.md) [`meds-dev:predicates`](../problems/meds-dev/predicates.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-1004](../evidence/INSPIRE.md#EV-1004) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPIRE/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPIRE/predicates.yaml)), [EV-0998](../evidence/INSPIRE.md#EV-0998) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L442-L459](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L442-L459)) · [finding page](../findings/INSPIRE-C002.md)
-
-#### INSPIRE-C003 · Procedure codes are ICD-10-PCS truncated to five characters and, in 1.4.2, predicted from the procedure name { #INSPIRE-C003 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.4.2
-
-operations.icd10_pcs holds the first five characters of ICD-10-PCS (section, body system, root operation, body part, approach); the paper says four. The page describes manual mapping from operation names, while the INSPIRE team states that in 1.4.2 the code was predicted from the procedure name by a model (v1.4 corrected about 16,000 laterality mismatches). The codes are approximate labels of the procedure, one per operation.
-
-Problems: [`coding:standard-vocab`](../problems/coding/standard-vocab.md) [`quality:known-errors`](../problems/quality/known-errors.md) [`quality:documentation-drift`](../problems/quality/documentation-drift.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0983](../evidence/INSPIRE.md#EV-0983) ([europepmc.org/article/PMC/PMC11192876](https://europepmc.org/article/PMC/PMC11192876)), [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)), [EV-0991](../evidence/INSPIRE.md#EV-0991) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L101-L258](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L101-L258)) · [finding page](../findings/INSPIRE-C003.md)
-
-#### INSPIRE-C004 · Lab and vital items are local short names; units come from parameters.csv and there is no LOINC { #INSPIRE-C004 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.4.2
-
-Items are identified by local names (creatinine, hb, hco3, wbc, platelet, art_mbp, nibp_mbp ...). Values are released 'without the unit'; the unit and description are in parameters.csv, one unit per item, which the ETL writes as the last code segment (LAB//wbc///nL has a triple slash because the unit is '/nL'). The source team has no LOINC mapping yet.
-
-Problems: [`coding:local-ids`](../problems/coding/local-ids.md) [`coding:standard-vocab`](../problems/coding/standard-vocab.md) [`missing:units`](../problems/missing/units.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-1005](../evidence/INSPIRE.md#EV-1005) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L250-L270](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L250-L270)), [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)), [EV-1006](../evidence/INSPIRE.md#EV-1006) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L393-L420](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L393-L420)), [EV-1004](../evidence/INSPIRE.md#EV-1004) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPIRE/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPIRE/predicates.yaml)) · [finding page](../findings/INSPIRE-C004.md)
-
-#### INSPIRE-C005 · Seven ward-vital codes carry a value-scale string as their unit (0/1, 1/2/3/4, ...) { #INSPIRE-C005 }
-
-<span class="sev sev-low">low</span> · scope: etl · verified · version 1.4.2
-
-For four device-use flags (CRRT, ECMO, IABP, mechanical ventilation) and the three GCS components, parameters.csv gives a description of the value scale instead of a unit, so the MEDS codes end in //0/1 or //1/2/3/4/5 and the unit metadata holds that string. Bispectral index and pH have no unit (code ending //UNK). Together these nine codes hold 2.82 million events, 2.3% of numeric events.
-
-Problems: [`coding:value-conventions`](../problems/coding/value-conventions.md) [`missing:units`](../problems/missing/units.md) [`etl:known-bug`](../problems/etl/known-bug.md) · Evidence: [EV-0989](../evidence/INSPIRE.md#EV-0989) ([rvandewater/INSPIRE_MEDS#31](https://github.com/rvandewater/INSPIRE_MEDS/issues/31)) · [finding page](../findings/INSPIRE-C005.md)
-
-#### INSPIRE-C006 · Medications are coded by WHO ATC code and route; a missing ATC code becomes UNK with the name only in text { #INSPIRE-C006 }
-
-<span class="sev sev-low">low</span> · scope: etl · verified · version 1.4.2
-
-The ETL emits MEDICATION//{atc_code}//{route} with the ingredient name in text_value. ATC codes were mapped manually by the dataset authors from the drug name (added in v1.3). Rows without an ATC code share the code MEDICATION//UNK//{route}, so different drugs collapse unless text_value is used. schema.csv lists drug_name2/3 and atc_code2/3 columns that the released file does not have.
-
-Problems: [`coding:standard-vocab`](../problems/coding/standard-vocab.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) [`quality:documentation-drift`](../problems/quality/documentation-drift.md) · Evidence: [EV-0990](../evidence/INSPIRE.md#EV-0990) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L422-L440](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L422-L440)), [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)), [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)) · [finding page](../findings/INSPIRE-C006.md)
-
-### Data quality
-
-#### INSPIRE-Q001 · ICU stays are linked to operations by patient only: 16.7% of ICU stays follow no operation of the same admission { #INSPIRE-Q001 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.4.2
-
-In v1.3 to v1.4.2 an ICU stay was attached to every operation of the patient. Measured on 1.4.2: 19,195 operations carry an ICU stay; for 4,887 (25.5%) it begins after that operation's hospital discharge and 5,817 (30.3%) fail the intended rule (start during or within 24 h after the operation, same admission). Of 15,977 distinct ICU stays, 2,667 (16.7%) follow no operation of the same admission and 1,822 are linked to operations of several admissions. The times are real, but 'post-operative ICU admission' per operation is wrong for about 30% of linked rows.
-
-**Mitigation.** Keep only ICU_ADMISSION events that start between an OR_IN and 24 h after the matching OR_OUT within a HOSPITAL_ADMISSION..HOSPITAL_DISCHARGE interval, until v1.5.
-
-Problems: [`quality:known-errors`](../problems/quality/known-errors.md) [`missing:linkage`](../problems/missing/linkage.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) · Evidence: [EV-1003](../evidence/INSPIRE.md#EV-1003) ([rvandewater/INSPIRE_MEDS#32](https://github.com/rvandewater/INSPIRE_MEDS/issues/32)), [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)), [EV-0988](../evidence/INSPIRE.md#EV-0988) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L350-L376](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L350-L376)) · [finding page](../findings/INSPIRE-Q001.md)
-
-#### INSPIRE-Q002 · Intraoperative vitals are repeated under each of two overlapping operations { #INSPIRE-Q002 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.4.2
-
-vitals has an op_id, but where two operations of a subject overlap the release repeats the same measurements under each; in 1.4.2 about 323,000 vital events merge rows of more than one operation. Counting raw rows per operation double-counts. The ETL does not attach operation_id to vitals, so MEDS-Extract merges the duplicates; a vital must be tied to its operation by time (between OR_IN and OR_OUT).
-
-Problems: [`quality:known-errors`](../problems/quality/known-errors.md) [`missing:linkage`](../problems/missing/linkage.md) · Evidence: [EV-0986](../evidence/INSPIRE.md#EV-0986) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L131-L163](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L131-L163)), [EV-1007](../evidence/INSPIRE.md#EV-1007) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L461-L507](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L461-L507)) · [finding page](../findings/INSPIRE-Q002.md)
-
-#### INSPIRE-Q003 · 81,950 diagnosis rows are exact duplicates; 2,212 diagnosis rows are dated after the patient's death { #INSPIRE-Q003 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.4.2
-
-A full build has 2,382,670 diagnosis events from 2,464,620 raw rows because 81,950 rows repeat another row exactly. With diagnoses at their date, 1,476 rows are dated after the subject's MEDS_DEATH in 1.3.0 (2,212 rows of 854 patients once day-of-death diagnoses are moved to the end of the day).
-
-Problems: [`quality:known-errors`](../problems/quality/known-errors.md) [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) · Evidence: [EV-0985](../evidence/INSPIRE.md#EV-0985) ([rvandewater/INSPIRE_MEDS#37](https://github.com/rvandewater/INSPIRE_MEDS/pull/37)) · [finding page](../findings/INSPIRE-Q003.md)
-
-#### INSPIRE-Q004 · Documentation disagrees on the start of the diagnosis and ward-vital windows { #INSPIRE-Q004 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.4.2
-
-The PhysioNet page says diagnoses and ward vitals run 'from the time zero', the paper says 'from 6 months before the time zero', and measured on 1.4.2 24.1% of diagnosis rows are dated before the first admission, which agrees with the paper. Data before time zero (negative offsets, pre-2016 pseudo-dates) is therefore expected.
-
-Problems: [`quality:documentation-drift`](../problems/quality/documentation-drift.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0983](../evidence/INSPIRE.md#EV-0983) ([europepmc.org/article/PMC/PMC11192876](https://europepmc.org/article/PMC/PMC11192876)), [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)) · [finding page](../findings/INSPIRE-Q004.md)
-
-#### INSPIRE-Q005 · Height and weight were cleaned and nulled outside plausible ranges { #INSPIRE-Q005 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.4.2
-
-Height values of 1400-1900 were treated as millimetres and divided by 10; heights outside 100-200 cm and weights outside 10-200 kg were set to null (v1.4), and both are percentile-categorised. The paper's Table 1 (earlier version) still shows a height SD of 69.8 cm, which suggests uncleaned values in older releases.
-
-Problems: [`quality:known-errors`](../problems/quality/known-errors.md) [`missing:censored-values`](../problems/missing/censored-values.md) [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0983](../evidence/INSPIRE.md#EV-0983) ([europepmc.org/article/PMC/PMC11192876](https://europepmc.org/article/PMC/PMC11192876)) · [finding page](../findings/INSPIRE-Q005.md)
-
-### ETL particulars
-
-#### INSPIRE-E003 · Pending change: operation attributes move to OR_IN / OR_OUT and diagnoses to 23:59:59 of their date { #INSPIRE-E003 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version 1.4.2
-
-Open pull request #37 (unreleased) moves ASA, emergency flag, department, anesthesia type and OPERATION_DATE to the operation's OR_IN, the ICD-10-PCS code to OR_OUT, and diagnoses from 00:00 to 23:59:59 of their date. Event counts change (19,783,903 to 19,953,684) and predictions at OR_IN see the pre-operative codes only with an inclusive window end. Task definitions written for 1.3.0 timing will behave differently after it is released.
-
-Problems: [`etl:version-drift`](../problems/etl/version-drift.md) [`time:ties-ordering`](../problems/time/ties-ordering.md) · Evidence: [EV-0985](../evidence/INSPIRE.md#EV-0985) ([rvandewater/INSPIRE_MEDS#37](https://github.com/rvandewater/INSPIRE_MEDS/pull/37)) · [finding page](../findings/INSPIRE-E003.md)
-
 #### INSPIRE-E001 · MEDS-DEV pins ETL 1.2.0 while 1.3.0 is the latest: birth and death timing differ { #INSPIRE-E001 }
 
 <span class="sev sev-low">low</span> · scope: meds-dev · verified · version 1.4.2
@@ -720,40 +633,6 @@ Problems: [`etl:version-drift`](../problems/etl/version-drift.md) [`time:ties-or
 Compared with the pinned 1.2.0, release 1.3.0 moves every MEDS_BIRTH about half a year later (median 183.6 days; 1.2.0 subtracted age + 0.5 years from the first admission) and makes MEDS_DEATH prefer the in-hospital time instead of the earlier of the two death columns, which moves fewer than 20 of 13,323 deaths later within the day. Codes are unchanged. Ages computed on a 1.2.0 build are about 0.5 years larger; leaderboard audits have already run on 1.3.0 builds.
 
 Problems: [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-1008](../evidence/INSPIRE.md#EV-1008) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L418-L438](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L418-L438)), [EV-1009](../evidence/INSPIRE.md#EV-1009) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPIRE/requirements.txt](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPIRE/requirements.txt)), [EV-0031](../evidence/MIMIC-IV.md#EV-0031) ([Medical-Event-Data-Standard/MEDS-DEV#484](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/484)) · [finding page](../findings/INSPIRE-E001.md)
-
-#### INSPIRE-E002 · In ETL releases up to 1.2.0, a death registered on the day it happened is stamped at 00:00, before the actual death { #INSPIRE-E002 }
-
-<span class="sev sev-low">low</span> · scope: etl · verified · version 1.4.2
-
-Up to 1.2.0 MEDS_DEATH was the earlier of inhosp_death_time and allcause_death_time. Where the registration date equals the day of an in-hospital death, the event sat at midnight, hours before the true time, so same-day events appear after death and hourly labels fire early. It affects fewer than 20 patients and is fixed in 1.3.0, but 1.2.0 is the MEDS-DEV pin.
-
-Problems: [`etl:known-bug`](../problems/etl/known-bug.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) · Evidence: [EV-1008](../evidence/INSPIRE.md#EV-1008) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L418-L438](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L418-L438)), [EV-1001](../evidence/INSPIRE.md#EV-1001) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/pre_MEDS.py](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/pre_MEDS.py)) · [finding page](../findings/INSPIRE-E002.md)
-
-#### INSPIRE-E004 · ICU events carry no admission, operation or stay id; one stay repeated on several operations becomes one event { #INSPIRE-E004 }
-
-<span class="sev sev-low">low</span> · scope: etl · verified · version 1.4.2
-
-Because the release repeats one ICU stay on every operation it is linked to, the ETL emits ICU_ADMISSION and ICU_DISCHARGE without hadm_id or operation_id and lets MEDS-Extract merge identical rows, giving one event per distinct stay (15,977). There is no ICU-stay identifier, so stays must be paired by time order.
-
-Problems: [`etl:design-choice`](../problems/etl/design-choice.md) [`missing:linkage`](../problems/missing/linkage.md) · Evidence: [EV-0986](../evidence/INSPIRE.md#EV-0986) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L131-L163](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L131-L163)), [EV-0988](../evidence/INSPIRE.md#EV-0988) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L350-L376](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L350-L376)), [EV-1003](../evidence/INSPIRE.md#EV-1003) ([rvandewater/INSPIRE_MEDS#32](https://github.com/rvandewater/INSPIRE_MEDS/issues/32)) · [finding page](../findings/INSPIRE-E004.md)
-
-#### INSPIRE-E006 · ETL code names changed in 1.2.0 (ICD layout, OPERATION//START, unit stripping); older extracts need migration { #INSPIRE-E006 }
-
-<span class="sev sev-low">low</span> · scope: etl · verified · version 1.4.2
-
-1.2.0 renamed DIAGNOSIS//ICD//10// to //10CM//, ICD10_PCS// to ICD//10PCS//, OPERATION_START/END and ANESTHESIA_START/END to OPERATION//START etc., strips unit whitespace and added the hadm_id and operation_id columns. Extracts from 1.0.x/1.1.0 or 0.x do not match predicates written for 1.2.0 without the documented regex migrations.
-
-Problems: [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-1002](../evidence/INSPIRE.md#EV-1002) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L440-L504](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L440-L504)), [EV-1010](../evidence/INSPIRE.md#EV-1010) ([github.com/rvandewater/INSPIRE_MEDS/releases](https://github.com/rvandewater/INSPIRE_MEDS/releases)), [EV-0393](../evidence/eICU.md#EV-0393) ([Medical-Event-Data-Standard/MEDS-DEV#387](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/387)) · [finding page](../findings/INSPIRE-E006.md)
-
-#### INSPIRE-E005 · Hospital admission and discharge events are repeated per operation row and merged; weight and height sit at admission { #INSPIRE-E005 }
-
-<span class="sev sev-info">info</span> · scope: etl · verified · version 1.4.2
-
-operations has one row per operation, so admission_time and discharge_time repeat for an admission with several operations; identical HOSPITAL_ADMISSION / HOSPITAL_DISCHARGE events merge. WEIGHT and HEIGHT ('measured before operation') are placed at the admission time, and SEX and RACE are static.
-
-Problems: [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0991](../evidence/INSPIRE.md#EV-0991) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L101-L258](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L101-L258)), [EV-0987](../evidence/INSPIRE.md#EV-0987) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L259-L349](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L259-L349)), [EV-0986](../evidence/INSPIRE.md#EV-0986) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L131-L163](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L131-L163)) · [finding page](../findings/INSPIRE-E005.md)
-
-### MEDS-DEV status
 
 #### INSPIRE-S003 · ICU and readmission tasks are listed although ICU stays are surgical-only and mislinked and admissions are surgical-only { #INSPIRE-S003 }
 
@@ -797,31 +676,158 @@ INSPIRE lab predicates use single codes (LAB//creatinine//mg/dL, LAB//sodium//mm
 
 Problems: [`meds-dev:predicates`](../problems/meds-dev/predicates.md) [`missing:censored-values`](../problems/missing/censored-values.md) · Evidence: [EV-1004](../evidence/INSPIRE.md#EV-1004) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPIRE/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPIRE/predicates.yaml)), [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0608](../evidence/HiRID.md#EV-0608) ([github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf87...](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks)), [EV-1013](../evidence/INSPIRE.md#EV-1013) ([Medical-Event-Data-Standard/MEDS-DEV#320](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/320)) · [finding page](../findings/INSPIRE-S004.md)
 
-### Identity and versions
+## MEDS ETL
 
-#### INSPIRE-I002 · Versions 1.1 to 1.4.2 changed values, columns and corrections; results depend on the version used { #INSPIRE-I002 }
+| | |
+|---|---|
+| Repository | [github.com/rvandewater/INSPIRE_MEDS](https://github.com/rvandewater/INSPIRE_MEDS) |
+| Version read | 1.3.0 |
+| Commit read | `eee739fd785fc1796dc7744c0654dff563d2a7a6` |
+| Released | 2026-11-27 |
+| Builds on | MEDS-Extract (MESSY config, meds-extract-run) with one Python pre-stage (inspire_subject_table) and suMEDS post-stages |
 
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.4.2
+HEAD (eee739f, 2026-12-04) differs from the 1.3.0 tag only in the summary-stats script and baseline. The ETL constructs timestamps as 2016-01-01 plus the minute offset; emits bare literal codes for admissions, discharges, ICU and operation times; puts operation attributes at 00:00 of the operation date; derives one MEDS_BIRTH and one MEDS_DEATH per subject in a pre-stage; keeps diagnoses labelled ICD//10CM at 00:00 of their date; emits medications by ATC code and route; writes units from parameters.csv into lab and vital codes. Open PRs would move operation attributes and diagnoses in time (#37) and relabel diagnoses as KCD (#35).
 
-Release notes: 0.1 (about 52,000 cases, Sept 2023), 1.0 (about 130,000 cases), 1.1 (all measurements categorised into 5th-percentile values), 1.2 (excluded-diagnosis list updated), 1.3 (Aug 2024: ATC codes, compound medications split, all-cause mortality column, ICU criteria text), 1.4 (April 2026: about 16,000 ICD-10-PCS laterality corrections, new vitals, improved ventilation detection, height/weight cleaning, medication filter fix) and 1.4.2 (ASA and ICD-10-PCS corrections for organ-donor cases). Work on versions before 1.3 has no all-cause mortality and no ATC codes.
+**Tables mapped:** operations; labs; medications; diagnosis; vitals; ward_vitals; parameters (metadata); department (metadata)
 
-Problems: [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)) · [finding page](../findings/INSPIRE-I002.md)
+**Tables not mapped:** icd10_excluded.csv (list of excluded diagnosis codes); schema.csv (documentation)
 
-#### INSPIRE-I001 · Latest version is 1.4.2 (9 June 2026); Korea Credentialed Health Data License on PhysioNet { #INSPIRE-I001 }
+ETLs and releases in the graph: [INSPIRE_MEDS](../etls.md#INSPIRE_MEDS).
 
-<span class="sev sev-info">info</span> · scope: dataset · verified · version 1.4.2
+### Findings about the ETL
 
-INSPIRE is hosted on PhysioNet. Version 1.4.2 was published 2026-06-09 (version DOI 10.13026/1eay-yc85, latest-version DOI 10.13026/dv8j-5412). Access needs a credentialed PhysioNet account, CITI 'Data or Specimens Only Research' training and the Korea Credentialed Health Data Agreement 1.0.0 (research use only). The host asks for the PhysioNet dataset citation and the Scientific Data paper.
+Behaviour of the MEDS ETL at the release that was read. Problems that the ETL has since fixed are removed from this page and listed under [resolved ETL issues](../sources/resolved.md).
 
-Problems: [`identity:access`](../problems/identity/access.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0981](../evidence/INSPIRE.md#EV-0981) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPIRE/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPIRE/README.md)) · [finding page](../findings/INSPIRE-I001.md)
+#### INSPIRE-L002 · Each operation adds a static VITALDB_CASE_ID row, so static rows reveal how many operations a patient will have { #INSPIRE-L002 }
 
-#### INSPIRE-I003 · Version 1.5 is announced to fix ICU linkage, procedure codes, age range and documentation { #INSPIRE-I003 }
+<span class="sev sev-medium">medium</span> · scope: etl · inferred · version 1.4.2
 
-<span class="sev sev-info">info</span> · scope: dataset · unverified · version 1.4.2
+Since ETL 1.2.0 the untimed (static) VITALDB_CASE_ID event carries operation_id and is written once per operation: 130,960 static rows in the full build. Static rows are visible at every prediction time, so the number of such rows (and their ids) tells a model how many operations, including future ones, the patient has in the dataset. This is a property of the MEDS output, not of the source.
 
-According to the ETL maintainers' correspondence with the INSPIRE team (2026-11-22), v1.5 will re-derive icd10_pcs from the ICD-10-PCS 2022 code set, exclude operations of patients under 19, add an allcause_death linkage-status column, link ICU stays per operation and admission, correct the documentation (KCD, dates, age, death) and fix a case_id issue. The ETL targets 1.4.2 until updated.
+**Mitigation.** Drop VITALDB_CASE_ID (and OPERATION_ID) rows before modelling.
 
-Problems: [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)) · [finding page](../findings/INSPIRE-I003.md)
+Problems: [`leakage:future-info-static`](../problems/leakage/future-info-static.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1002](../evidence/INSPIRE.md#EV-1002) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L440-L504](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L440-L504)), [EV-0991](../evidence/INSPIRE.md#EV-0991) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L101-L258](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L101-L258)), [EV-0992](../evidence/INSPIRE.md#EV-0992) ([rvandewater/INSPIRE_MEDS#1](https://github.com/rvandewater/INSPIRE_MEDS/issues/1)) · [finding page](../findings/INSPIRE-L002.md)
+
+#### INSPIRE-M012 · 14 of 99,900 MEDS subjects have no birth event { #INSPIRE-M012 }
+
+<span class="sev sev-low">low</span> · scope: etl · inferred · version 1.4.2
+
+The committed statistics of the 1.3.0 build show 99,900 subjects, of which 99,886 have a MEDS_BIRTH. An ETL issue reported the 14 subjects without a birth; their cause is not documented (the README counts 99,886 subjects in operations, so the others would appear only in other tables). Age-dependent features are missing for them.
+
+Problems: [`missing:linkage`](../problems/missing/linkage.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-0994](../evidence/INSPIRE.md#EV-0994) ([rvandewater/INSPIRE_MEDS@eee739f: tests/regression/full_summary_stats.json](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/tests/regression/full_summary_stats.json)), [EV-0995](../evidence/INSPIRE.md#EV-0995) ([rvandewater/INSPIRE_MEDS#6](https://github.com/rvandewater/INSPIRE_MEDS/issues/6)), [EV-0984](../evidence/INSPIRE.md#EV-0984) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L68-L76](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L68-L76)) · [finding page](../findings/INSPIRE-M012.md)
+
+#### INSPIRE-T002 · The ETL anchors every patient's time zero at 2016-01-01, so all first admissions share one timestamp { #INSPIRE-T002 }
+
+<span class="sev sev-high">high</span> · scope: etl · verified · version 1.4.2
+
+To create MEDS timestamps the ETL adds each offset to the literal origin 2016-01-01 (the midpoint of the study window). Every subject's first HOSPITAL_ADMISSION is at 2016-01-01 00:00:00, and later events at 2016 plus the offset. Absolute dates are artefacts: comparing them across subjects, splitting by date, or deriving calendar features is meaningless, and a model can read 'time since first surgical admission' directly from the timestamp.
+
+**Mitigation.** Use only within-subject time differences; never split or stratify INSPIRE by MEDS timestamp.
+
+Problems: [`time:relative-time`](../problems/time/relative-time.md) [`etl:design-choice`](../problems/etl/design-choice.md) [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) · Evidence: [EV-0997](../evidence/INSPIRE.md#EV-0997) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L73-L100](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L73-L100)), [EV-0984](../evidence/INSPIRE.md#EV-0984) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L68-L76](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L68-L76)) · [finding page](../findings/INSPIRE-T002.md)
+
+#### INSPIRE-T004 · Operation attributes sit at 00:00 of the operation day, a median of 11.4 hours before the patient enters the OR { #INSPIRE-T004 }
+
+<span class="sev sev-high">high</span> · scope: etl · verified · version 1.4.2
+
+ETL 1.3.0 places OPERATION_DATE, ASA//, EMERGENCY_OPERATION//, ADMISSION_DEPARTMENT//, ANESTHESIA_TYPE// and ICD//10PCS// at operations.opdate, which is a date (00:00 in every row). OR_IN is a median of 11.4 h later (quartiles 8.1 to 14.2; emergency 15.1 h). From midnight a timeline thus reveals that an operation will happen that day, whether it is an emergency, and the procedure code, which in 1.4.2 is derived after the fact. An open pull request moves the pre-operative codes to OR_IN and the procedure code to OR_OUT.
+
+**Mitigation.** Drop these six code families from inputs for predictions made before the operation, or shift them to the operation's OR_IN / OR_OUT.
+
+Problems: [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) [`time:date-only`](../problems/time/date-only.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`etl:known-bug`](../problems/etl/known-bug.md) · Evidence: [EV-0985](../evidence/INSPIRE.md#EV-0985) ([rvandewater/INSPIRE_MEDS#37](https://github.com/rvandewater/INSPIRE_MEDS/pull/37)), [EV-0991](../evidence/INSPIRE.md#EV-0991) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L101-L258](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L101-L258)) · [finding page](../findings/INSPIRE-T004.md)
+
+#### INSPIRE-C005 · Seven ward-vital codes carry a value-scale string as their unit (0/1, 1/2/3/4, ...) { #INSPIRE-C005 }
+
+<span class="sev sev-low">low</span> · scope: etl · verified · version 1.4.2
+
+For four device-use flags (CRRT, ECMO, IABP, mechanical ventilation) and the three GCS components, parameters.csv gives a description of the value scale instead of a unit, so the MEDS codes end in //0/1 or //1/2/3/4/5 and the unit metadata holds that string. Bispectral index and pH have no unit (code ending //UNK). Together these nine codes hold 2.82 million events, 2.3% of numeric events.
+
+Problems: [`coding:value-conventions`](../problems/coding/value-conventions.md) [`missing:units`](../problems/missing/units.md) [`etl:known-bug`](../problems/etl/known-bug.md) · Evidence: [EV-0989](../evidence/INSPIRE.md#EV-0989) ([rvandewater/INSPIRE_MEDS#31](https://github.com/rvandewater/INSPIRE_MEDS/issues/31)) · [finding page](../findings/INSPIRE-C005.md)
+
+#### INSPIRE-C006 · Medications are coded by WHO ATC code and route; a missing ATC code becomes UNK with the name only in text { #INSPIRE-C006 }
+
+<span class="sev sev-low">low</span> · scope: etl · verified · version 1.4.2
+
+The ETL emits MEDICATION//{atc_code}//{route} with the ingredient name in text_value. ATC codes were mapped manually by the dataset authors from the drug name (added in v1.3). Rows without an ATC code share the code MEDICATION//UNK//{route}, so different drugs collapse unless text_value is used. schema.csv lists drug_name2/3 and atc_code2/3 columns that the released file does not have.
+
+Problems: [`coding:standard-vocab`](../problems/coding/standard-vocab.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) [`quality:documentation-drift`](../problems/quality/documentation-drift.md) · Evidence: [EV-0990](../evidence/INSPIRE.md#EV-0990) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L422-L440](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L422-L440)), [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)), [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)) · [finding page](../findings/INSPIRE-C006.md)
+
+#### INSPIRE-E003 · Pending change: operation attributes move to OR_IN / OR_OUT and diagnoses to 23:59:59 of their date { #INSPIRE-E003 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · verified · version 1.4.2
+
+Open pull request #37 (unreleased) moves ASA, emergency flag, department, anesthesia type and OPERATION_DATE to the operation's OR_IN, the ICD-10-PCS code to OR_OUT, and diagnoses from 00:00 to 23:59:59 of their date. Event counts change (19,783,903 to 19,953,684) and predictions at OR_IN see the pre-operative codes only with an inclusive window end. Task definitions written for 1.3.0 timing will behave differently after it is released.
+
+Problems: [`etl:version-drift`](../problems/etl/version-drift.md) [`time:ties-ordering`](../problems/time/ties-ordering.md) · Evidence: [EV-0985](../evidence/INSPIRE.md#EV-0985) ([rvandewater/INSPIRE_MEDS#37](https://github.com/rvandewater/INSPIRE_MEDS/pull/37)) · [finding page](../findings/INSPIRE-E003.md)
+
+#### INSPIRE-E002 · In ETL releases up to 1.2.0, a death registered on the day it happened is stamped at 00:00, before the actual death { #INSPIRE-E002 }
+
+<span class="sev sev-low">low</span> · scope: etl · verified · version 1.4.2
+
+Up to 1.2.0 MEDS_DEATH was the earlier of inhosp_death_time and allcause_death_time. Where the registration date equals the day of an in-hospital death, the event sat at midnight, hours before the true time, so same-day events appear after death and hourly labels fire early. It affects fewer than 20 patients and is fixed in 1.3.0, but 1.2.0 is the MEDS-DEV pin.
+
+Problems: [`etl:known-bug`](../problems/etl/known-bug.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) · Evidence: [EV-1008](../evidence/INSPIRE.md#EV-1008) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L418-L438](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L418-L438)), [EV-1001](../evidence/INSPIRE.md#EV-1001) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/pre_MEDS.py](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/pre_MEDS.py)) · [finding page](../findings/INSPIRE-E002.md)
+
+#### INSPIRE-E004 · ICU events carry no admission, operation or stay id; one stay repeated on several operations becomes one event { #INSPIRE-E004 }
+
+<span class="sev sev-low">low</span> · scope: etl · verified · version 1.4.2
+
+Because the release repeats one ICU stay on every operation it is linked to, the ETL emits ICU_ADMISSION and ICU_DISCHARGE without hadm_id or operation_id and lets MEDS-Extract merge identical rows, giving one event per distinct stay (15,977). There is no ICU-stay identifier, so stays must be paired by time order.
+
+Problems: [`etl:design-choice`](../problems/etl/design-choice.md) [`missing:linkage`](../problems/missing/linkage.md) · Evidence: [EV-0986](../evidence/INSPIRE.md#EV-0986) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L131-L163](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L131-L163)), [EV-0988](../evidence/INSPIRE.md#EV-0988) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L350-L376](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L350-L376)), [EV-1003](../evidence/INSPIRE.md#EV-1003) ([rvandewater/INSPIRE_MEDS#32](https://github.com/rvandewater/INSPIRE_MEDS/issues/32)) · [finding page](../findings/INSPIRE-E004.md)
+
+#### INSPIRE-E006 · ETL code names changed in 1.2.0 (ICD layout, OPERATION//START, unit stripping); older extracts need migration { #INSPIRE-E006 }
+
+<span class="sev sev-low">low</span> · scope: etl · verified · version 1.4.2
+
+1.2.0 renamed DIAGNOSIS//ICD//10// to //10CM//, ICD10_PCS// to ICD//10PCS//, OPERATION_START/END and ANESTHESIA_START/END to OPERATION//START etc., strips unit whitespace and added the hadm_id and operation_id columns. Extracts from 1.0.x/1.1.0 or 0.x do not match predicates written for 1.2.0 without the documented regex migrations.
+
+Problems: [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-1002](../evidence/INSPIRE.md#EV-1002) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L440-L504](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L440-L504)), [EV-1010](../evidence/INSPIRE.md#EV-1010) ([github.com/rvandewater/INSPIRE_MEDS/releases](https://github.com/rvandewater/INSPIRE_MEDS/releases)), [EV-0393](../evidence/eICU.md#EV-0393) ([Medical-Event-Data-Standard/MEDS-DEV#387](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/387)) · [finding page](../findings/INSPIRE-E006.md)
+
+#### INSPIRE-E005 · Hospital admission and discharge events are repeated per operation row and merged; weight and height sit at admission { #INSPIRE-E005 }
+
+<span class="sev sev-info">info</span> · scope: etl · verified · version 1.4.2
+
+operations has one row per operation, so admission_time and discharge_time repeat for an admission with several operations; identical HOSPITAL_ADMISSION / HOSPITAL_DISCHARGE events merge. WEIGHT and HEIGHT ('measured before operation') are placed at the admission time, and SEX and RACE are static.
+
+Problems: [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0991](../evidence/INSPIRE.md#EV-0991) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L101-L258](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L101-L258)), [EV-0987](../evidence/INSPIRE.md#EV-0987) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L259-L349](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L259-L349)), [EV-0986](../evidence/INSPIRE.md#EV-0986) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L131-L163](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L131-L163)) · [finding page](../findings/INSPIRE-E005.md)
+
+## Identity
+
+| | |
+|---|---|
+| Host | PhysioNet |
+| Landing page | [physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/) |
+| Access | PhysioNet credentialed access; CITI 'Data or Specimens Only Research' training; Korea Credentialed Health Data Agreement 1.0.0 |
+| Licence | Korea Credentialed Health Data License-1-0-0 |
+| Latest version | 1.4.2 |
+| Released | 2026-06-09 |
+| Version checked at | [physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/) |
+| DOI | [10.13026/1eay-yc85](https://doi.org/10.13026/1eay-yc85) |
+| Population | Patients aged 18 to 90 who had surgery under general, neuraxial or regional anaesthesia or monitored anaesthesia care; opt-outs and publicly identifiable patients excluded; random 50% of patients released. |
+| Sites | Seoul National University Hospital (SNUH), South Korea; single centre. |
+| Years | 2011-2020 (January 2011 to December 2020) |
+| Sizes (as publicly reported) | 'approximately 130,000 cases (50% of all surgical cases)' (landing page); 131,109 operations (paper, Table 1); ETL-measured on 1.4.2: 130,960 operations, 99,886 patients in operations, 99,900 MEDS subjects, 140,714,606 measurements ([source](https://physionet.org/content/inspire/1.4.2/)) |
+
+### Versions
+
+| Version | Date | What changed | Source | Findings checked against it |
+|---|---|---|---|---|
+| <a id="version-1.4.2"></a>1.4.2 (latest) | 2026-06-09 |  |  | 48 |
+| <a id="version-1.4"></a>1.4 | 2026-04-15 | Two new intraoperative vitals (ds, cpat); about 16,000 ICD-10-PCS laterality corrections; art_sbp added to ward_vitals; improved mechanical-ventilation detection; height/weight cleaning; medication filter (&lt;100 patients) fixed. | [source](https://physionet.org/content/inspire/1.4.2/) |  |
+| <a id="version-1.3"></a>1.3 | 2024-08-12 | icuin_time correction for one subject; parameters typo; compound medications split; WHO ATC codes added; ICU criteria text added; anesthesia practice notes; all-cause mortality column added. | [source](https://physionet.org/content/inspire/1.4.2/) |  |
+| <a id="version-1.2"></a>1.2 | 2023-12-28 | Excluded-diagnosis list updated per the Rare Disease Management Act of Korea (icd10_excluded.csv). | [source](https://physionet.org/content/inspire/1.4.2/) |  |
+| <a id="version-1.1"></a>1.1 | 2023-11-03 | All measurements categorised into 5th-percentile values for greater anonymity. | [source](https://physionet.org/content/inspire/1.4.2/) |  |
+| <a id="version-1.0"></a>1.0 | 2023-10-06 | About 130,000 cases. | [source](https://physionet.org/content/inspire/1.4.2/) |  |
+| <a id="version-0.1"></a>0.1 | 2023-09-19 | First release, about 52,000 cases. | [source](https://physionet.org/content/inspire/1.4.2/) |  |
+
+## Structure and time
+
+Three id levels: subject_id (person), hadm_id (admission, only on operations), op_id (operation; also on vitals). Every time is an offset in minutes from the subject's first admission (time zero); no calendar dates exist. Ages are in five-year levels (20 to 90), values of weight, height, vitals and labs are percentile-categorised and clipped, vitals/labs are 5-minute medians. Diagnosis times, operation dates and registry death dates are at day resolution; operation, anaesthesia, ICU and in-hospital death times are at minute resolution.
+
+## Coding systems and units
+
+Diagnoses: KCD (Korean ICD-10 modification) truncated to three characters, documented as ICD-10-CM. Procedures: ICD-10-PCS truncated to five characters, model-predicted in 1.4.2. Medications: ingredient name plus manually mapped WHO ATC code and route, no dose. Labs and vitals: local item names with units in parameters.csv; no LOINC. Departments: abbreviations expanded by department.csv.
 
 ## Tables and components
 

@@ -64,81 +64,296 @@ tags:
 
 The high-severity findings: each can silently invalidate a common task or a cross-dataset comparison.
 
-- [EHRSHOT-L001](../findings/EHRSHOT-L001.md): The cohort was selected on the benchmark labels: patients were sampled per task for positives and negatives
-- [EHRSHOT-L003](../findings/EHRSHOT-L003.md): Billing diagnoses sit at visit start in STARR-OMOP; the official releases move them to visit end, a plain OMOP conversion does not
-- [EHRSHOT-L005](../findings/EHRSHOT-L005.md): STARR-OMOP fills unknown times with midnight: 16% of events sat at 00:00:00 under OMOP_MEDS 0.6.0
-- [EHRSHOT-M006](../findings/EHRSHOT-M006.md): Deaths: 680 death rows, date-only; in-hospital death cannot be separated from death after discharge
-- [EHRSHOT-T003](../findings/EHRSHOT-T003.md): The official MEDS release has no visit end and no discharge events
-- [EHRSHOT-T004](../findings/EHRSHOT-T004.md): Most Visit/IP rows are same-day encounters, not hospital stays
-- [EHRSHOT-E006](../findings/EHRSHOT-E006.md): EHRSHOT_OMOP_MEDS.zip was made with meds_etl 0.3.8, which has neither a billing guard nor a midnight rule
-- [EHRSHOT-I001](../findings/EHRSHOT-I001.md): Three releases share a name but not their content: FEMR/CSV, MEDS, and full OMOP tables
+- [EHRSHOT-L001](../findings/EHRSHOT-L001.md) (data): The cohort was selected on the benchmark labels: patients were sampled per task for positives and negatives
+- [EHRSHOT-L003](../findings/EHRSHOT-L003.md) (data): Billing diagnoses sit at visit start in STARR-OMOP; the official releases move them to visit end, a plain OMOP conversion does not
+- [EHRSHOT-M006](../findings/EHRSHOT-M006.md) (data): Deaths: 680 death rows, date-only; in-hospital death cannot be separated from death after discharge
+- [EHRSHOT-T004](../findings/EHRSHOT-T004.md) (data): Most Visit/IP rows are same-day encounters, not hospital stays
+- [EHRSHOT-I001](../findings/EHRSHOT-I001.md) (data): Three releases share a name but not their content: FEMR/CSV, MEDS, and full OMOP tables
+- [EHRSHOT-L005](../findings/EHRSHOT-L005.md) (ETL): STARR-OMOP fills unknown times with midnight: 16% of events sat at 00:00:00 under OMOP_MEDS 0.6.0
+- [EHRSHOT-T003](../findings/EHRSHOT-T003.md) (ETL): The official MEDS release has no visit end and no discharge events
+- [EHRSHOT-E006](../findings/EHRSHOT-E006.md) (ETL): EHRSHOT_OMOP_MEDS.zip was made with meds_etl 0.3.8, which has neither a billing guard nor a midnight rule
 
-## Identity
+## Problems in the data
 
-| | |
-|---|---|
-| Host | Redivis (Stanford Shah Lab) |
-| Landing page | [redivis.com/datasets/53gc-8rhx41kgt](https://redivis.com/datasets/53gc-8rhx41kgt) |
-| Access | Verified institutional email, EHRSHOT Data Set License 1.0, research description, CITI training; 7-10 business days; no redistribution |
-| Licence | EHRSHOT Data Set License 1.0 (credentialed; modelled on PhysioNet 1.5.0); benchmark code Apache 2.0 |
-| Latest version | v3.2 |
-| Released | 2025-01-22 |
-| Version checked at | [redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions](https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions) |
-| DOI | [10.57761/0gv9-nd83](https://doi.org/10.57761/0gv9-nd83) |
-| Population | Adults aged 19-88 with at least 10 events, selected per task from about 3.67M STARR-OMOP patients |
-| Sites | Stanford Medicine (Stanford Health Care and Lucile Packard Children's Hospital records in STARR-OMOP), single centre |
-| Years | Not recoverable (dates shifted to 2100-2200); source years not stated in the sources read |
-| Sizes (as publicly reported) | patients: 6739; events: 41661637; visits: 921499; tasks: 15; omop person rows: 6731; omop measurement rows: 40242868; omop death rows: 680 (ehrshot-benchmark README (patients, events, visits); Redivis table overview (OMOP row counts)) |
+Properties of the source dataset itself. Every MEDS build inherits them, whichever ETL produced it, so check them when defining or porting a task.
 
-### Versions
+### Information leakage
 
-| Version | Date | What changed | Source | Findings checked against it |
-|---|---|---|---|---|
-| <a id="version-v3.2"></a>v3.2 (latest) | 2025-01-22 |  |  | 44 |
-| <a id="version-v1.0"></a>v1.0 | 2024-05-07 | First Redivis version (creation date from the API; no public notes) | [source](https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions) |  |
-| <a id="version-v2.0"></a>v2.0 | 2024-06-01 | No public notes; splits were released in June 2024 per ehrshot-benchmark #2 | [source](https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions) |  |
-| <a id="version-v2.1"></a>v2.1 | 2024-06-28 | No public notes | [source](https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions) |  |
-| <a id="version-v2.2"></a>v2.2 | 2024-10-09 | No public notes | [source](https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions) |  |
-| <a id="version-v3.0"></a>v3.0 | 2024-12-11 | No public notes | [source](https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions) |  |
-| <a id="version-v3.1"></a>v3.1 | 2024-12-17 | No public notes | [source](https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions) |  |
+#### EHRSHOT-L001 · The cohort was selected on the benchmark labels: patients were sampled per task for positives and negatives { #EHRSHOT-L001 }
 
-## Structure and time
+<span class="sev sev-high">high</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
 
-Person-level longitudinal timelines (median 7.8 years) with overlapping visits. Dates are shifted per patient into 2100-2200. Events without a time of day are at 23:59:00 (official release) or 23:59:59 (OMOP_MEDS). Visits have only a start event in the official MEDS release; the OMOP tables have visit_occurrence and visit_detail with ends.
+EHRSHOT's 6,739 patients are not a random sample of Stanford patients. The paper (Appendix C.6) labels all tasks over about 3.67M STARR-OMOP patients, subsamples negatives and draws a fixed number of positive patients per task and split. The paper's limitations section says the cohort is under 1% of the source database and that patients were specifically selected for the tasks. Prevalences, comorbidity rates and any population statistics therefore reflect the sampling, not Stanford's population.
 
-## Coding systems and units
+**Mitigation.** Do not report EHRSHOT prevalences as population rates. Treat every task outside the 15 official ones as defined on an outcome-enriched cohort, and say so.
 
-OMOP vocabularies as '&lt;vocab>/&lt;code>': SNOMED, LOINC, RxNorm, CPT4, ICD9CM/ICD10CM (source codes), Visit, Stanford-local STANFORD_* vocabularies, CARE_SITE/&lt;id>.
+Problems: [`leakage:cohort-selection`](../problems/leakage/cohort-selection.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-0840](../evidence/EHRSHOT.md#EV-0840) ([arxiv.org/html/2307.02028v3](https://arxiv.org/html/2307.02028v3)), [EV-0841](../evidence/EHRSHOT.md#EV-0841) ([som-shahlab/ehrshot-benchmark#27](https://github.com/som-shahlab/ehrshot-benchmark/issues/27)) · [finding page](../findings/EHRSHOT-L001.md)
 
-## MEDS ETL
+#### EHRSHOT-L003 · Billing diagnoses sit at visit start in STARR-OMOP; the official releases move them to visit end, a plain OMOP conversion does not { #EHRSHOT-L003 }
 
-| | |
-|---|---|
-| Repository | [github.com/som-shahlab/ehrshot-benchmark](https://github.com/som-shahlab/ehrshot-benchmark) |
-| Version read | EHRSHOT => MEDS ETL 1.0 (no repository releases) |
-| Commit read | `a7cfb5298f99504740387bad8b55b9c9fa4578a3` |
-| Builds on | FEMR 0.1.16 extract of STARR-OMOP; MEDS 0.3.3 |
+<span class="sev sev-high">high</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
 
-The official MEDS release is a conversion of the FEMR release, after FEMR's Stanford transforms (billing codes to visit end, midnight to 23:59, visit start to first event).
+FEMR's Stanford pipeline states that billing codes are 'incorrectly assigned at the start of the visit' in the STARR-OMOP extract and moves them to the end of the visit (move_billing_codes); the EHRSHOT paper lists the same step. The EHRSHOT-OMOP tables on Redivis are the untransformed OMOP tables, so a conversion without such a guard places discharge diagnoses at admission. With OMOP_MEDS 0.7.0 (billing_leak_guard on by default) about half of the diagnoses move on STARR data.
 
-**Tables mapped:** FEMR events (subject_id, time, code, numeric_value, text_value, unit, omop_table); official splits; benchmark labels
+**Mitigation.** Use the official MEDS release or OMOP_MEDS >= 0.7.0 with billing_leak_guard. With any other OMOP conversion (e.g. meds_etl_omop, which made EHRSHOT_OMOP_MEDS.zip), treat diagnosis codes as known only after the visit end.
 
-**Tables not mapped:** event end times; visit_id; code descriptions; OMOP tables outside the FEMR extract
+Problems: [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) · Evidence: [EV-0843](../evidence/EHRSHOT.md#EV-0843) ([som-shahlab/femr@a67aad8: src/femr/transforms/stanford.py](https://github.com/som-shahlab/femr/blob/a67aad87c44c4ec9581c65d079287b27ceb391fc/src/femr/transforms/stanford.py)), [EV-0840](../evidence/EHRSHOT.md#EV-0840) ([arxiv.org/html/2307.02028v3](https://arxiv.org/html/2307.02028v3)), [EV-0844](../evidence/EHRSHOT.md#EV-0844) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md)) · [finding page](../findings/EHRSHOT-L003.md)
 
-**Other MEDS routes:**
+#### EHRSHOT-L002 · Every patient's dates are shifted by one random offset into 2100-2200; real calendar time is not recoverable { #EHRSHOT-L002 }
 
-- [OMOP_MEDS 0.7.0 on the EHRSHOT-OMOP tables (MEDS-DEV EHRShot-OMOP)](https://github.com/rvandewater/OMOP_MEDS): OMOP_VERSION=5.3, midnight_is_unknown_time=auto, billing guard on, random splits
-- [meds_etl 0.3.8 (EHRSHOT_OMOP_MEDS.zip on Redivis)](https://github.com/Medical-Event-Data-Standard/meds_etl): No billing guard, midnight kept
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
 
-ETLs and releases in the graph: [OMOP_MEDS](../etls.md#OMOP_MEDS), [meds_etl](../etls.md#meds_etl), [ehrshot-benchmark](../etls.md#ehrshot-benchmark).
+All dates within a patient's timeline are jittered by the same random amount, to a random year between 2100 and 2200 (paper, Appendix C.5). Intervals within a patient are kept; calendar year, season, weekday alignment across patients and secular trends are not available. Temporal (by-year) splits and comparisons across patients by date are not possible.
 
-## MEDS-DEV status
+**Mitigation.** Use only within-patient intervals. Do not build features from absolute dates, and do not split by time.
 
-ETL version used by MEDS-DEV: EHRShot: official EHRSHOT_MEDS.zip (not built); EHRShot-OMOP: OMOP_MEDS==0.7.0
+Problems: [`time:date-shifted`](../problems/time/date-shifted.md) [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) · Evidence: [EV-0840](../evidence/EHRSHOT.md#EV-0840) ([arxiv.org/html/2307.02028v3](https://arxiv.org/html/2307.02028v3)), [EV-0842](../evidence/EHRSHOT.md#EV-0842) ([redivis.com/datasets/53gc-8rhx41kgt](https://redivis.com/datasets/53gc-8rhx41kgt)) · [finding page](../findings/EHRSHOT-L002.md)
 
-EHRShot: 15 lab, 26 disease_progression, 7 mortality/fixed_horizon. EHRShot-OMOP adds length_of_stay/icu (2), mortality/decompensation/icu_hourly_24h and readmission/icu/30d. Counted by grepping supported_datasets in the task files.
+#### EHRSHOT-L006 · The official splits come from a hash split of the whole Stanford database, shared with the released foundation models { #EHRSHOT-L006 }
 
-Task counts and the list of tasks are in the next section.
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+EHRSHOT's train/val/test assignment follows a hash-based 70/15/15 split of the full Stanford database, from which the benchmark patients were drawn so that the three splits are about equal in size. The maintainers state that person IDs are unchanged from the source database. A model pretrained on the Stanford data with the same split (the paper's CLMBR-T-base was trained on 2.57M patients) therefore has not seen the test patients, whereas a random re-split, as in MEDS-DEV's EHRShot-OMOP, breaks that guarantee for such models.
+
+**Mitigation.** Use the official splits when evaluating Stanford-pretrained models (CLMBR, MOTOR). State which split is used; results on the random EHRShot-OMOP split are not comparable with the official benchmark.
+
+Problems: [`leakage:split`](../problems/leakage/split.md) · Evidence: [EV-0841](../evidence/EHRSHOT.md#EV-0841) ([som-shahlab/ehrshot-benchmark#27](https://github.com/som-shahlab/ehrshot-benchmark/issues/27)), [EV-0840](../evidence/EHRSHOT.md#EV-0840) ([arxiv.org/html/2307.02028v3](https://arxiv.org/html/2307.02028v3)), [EV-0844](../evidence/EHRSHOT.md#EV-0844) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md)) · [finding page](../findings/EHRSHOT-L006.md)
+
+#### EHRSHOT-L007 · Visit and lab codes on the day of a label: EHRSHOT's own labelers skip same-day readmissions and predict one minute before a result { #EHRSHOT-L007 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+The EHRSHOT labelers encode two leakage guards. The readmission labeler ignores patients readmitted on the day of discharge 'b/c of data leakage', because the prediction is made at 23:59 on the discharge day and same-day events are already visible. The lab labelers predict one minute before the result. A task definition that does not copy these rules sees the outcome among the inputs.
+
+**Mitigation.** Keep a gap between the prediction time and the label window, as the official labelers do.
+
+Problems: [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) [`time:ties-ordering`](../problems/time/ties-ordering.md) · Evidence: [EV-0849](../evidence/EHRSHOT.md#EV-0849) ([som-shahlab/ehrshot-benchmark@a7cfb52: ehrshot/labelers/ehrshot.py](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/labelers/ehrshot.py)), [EV-0850](../evidence/EHRSHOT.md#EV-0850) ([som-shahlab/ehrshot-benchmark@a7cfb52: README.md](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/README.md)) · [finding page](../findings/EHRSHOT-L007.md)
+
+### Missing data
+
+#### EHRSHOT-M006 · Deaths: 680 death rows, date-only; in-hospital death cannot be separated from death after discharge { #EHRSHOT-M006 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+The OMOP release has 680 death rows. Deaths carry a date without a time, so they are placed at the end of the day (23:59 in the official release, 23:59:59 by OMOP_MEDS), after a discharge on the same day. MEDS-DEV does not list mortality/in_icu tasks on EHRShot-OMOP (fewer than 11 positives, and date-only deaths fall after the ICU discharge). The source of deaths (hospital record only, or linked registry) is not documented in the sources read.
+
+**Mitigation.** Use fixed-horizon mortality in days. Do not define in-hospital or in-ICU death by ordering death against discharge.
+
+Problems: [`leakage:death-source`](../problems/leakage/death-source.md) [`missing:death-followup`](../problems/missing/death-followup.md) [`time:date-only`](../problems/time/date-only.md) · Evidence: [EV-0842](../evidence/EHRSHOT.md#EV-0842) ([redivis.com/datasets/53gc-8rhx41kgt](https://redivis.com/datasets/53gc-8rhx41kgt)), [EV-0844](../evidence/EHRSHOT.md#EV-0844) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md)) · [finding page](../findings/EHRSHOT-M006.md)
+
+#### EHRSHOT-M001 · No clinical text and no images; the 14 chest X-ray labels cannot be recomputed { #EHRSHOT-M001 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+The release contains no note text or images. The chest X-ray findings task uses labels produced by running the CheXpert labeler on radiology reports that are not released; only the label files are available. The OMOP release has a note table (2,099,909 rows) without usable text.
+
+Problems: [`missing:modality`](../problems/missing/modality.md) [`meds-dev:task-support`](../problems/meds-dev/task-support.md) · Evidence: [EV-0855](../evidence/EHRSHOT.md#EV-0855) ([som-shahlab/ehrshot-website@8980032: content/docs/intro/dataset.md](https://github.com/som-shahlab/ehrshot-website/blob/8980032dde43264aa8dd1ec2cf60752a1c660a00/content/docs/intro/dataset.md)), [EV-0856](../evidence/EHRSHOT.md#EV-0856) ([Medical-Event-Data-Standard/MEDS-DEV#393](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/393)), [EV-0842](../evidence/EHRSHOT.md#EV-0842) ([redivis.com/datasets/53gc-8rhx41kgt](https://redivis.com/datasets/53gc-8rhx41kgt)) · [finding page](../findings/EHRSHOT-M001.md)
+
+#### EHRSHOT-M002 · Free-text values are removed; only the 100 most frequent categorical strings are kept { #EHRSHOT-M002 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+During de-identification all free text is removed and categorical values are kept only for the 100 most frequent strings, which cover about 65% of categorical values; the rest are blanked. A missing text value therefore does not mean the result was absent.
+
+**Mitigation.** Do not treat an empty text_value as 'no result'.
+
+Problems: [`missing:censored-values`](../problems/missing/censored-values.md) [`coding:free-text`](../problems/coding/free-text.md) · Evidence: [EV-0840](../evidence/EHRSHOT.md#EV-0840) ([arxiv.org/html/2307.02028v3](https://arxiv.org/html/2307.02028v3)) · [finding page](../findings/EHRSHOT-M002.md)
+
+#### EHRSHOT-M003 · Adults aged 19-88 only; children and patients 89 or older are excluded { #EHRSHOT-M003 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+Patients aged 18 or younger and 89 or older are removed, as are patients with fewer than 10 events. Paediatric tasks and tasks on the very old cannot be studied. The paper words the bound two ways (under 19 or over 88; &lt;= 18 or >= 89), which agree.
+
+Problems: [`missing:partial-cohort`](../problems/missing/partial-cohort.md) [`time:age-capped`](../problems/time/age-capped.md) · Evidence: [EV-0840](../evidence/EHRSHOT.md#EV-0840) ([arxiv.org/html/2307.02028v3](https://arxiv.org/html/2307.02028v3)) · [finding page](../findings/EHRSHOT-M003.md)
+
+#### EHRSHOT-M005 · About half of the events have no visit_id, and visits overlap and nest { #EHRSHOT-M005 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+The maintainers state that visit_id is messy: about half of the events have none, and visits overlap or are nested, an artefact of the Epic Clarity to OMOP mapping. The official labelers therefore identify stays from omop_table and code, not from visit_id. The MEDS release drops visit_id altogether.
+
+**Mitigation.** Do not attribute events to a stay through visit_id; use time containment and state the rule.
+
+Problems: [`missing:linkage`](../problems/missing/linkage.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) · Evidence: [EV-0858](../evidence/EHRSHOT.md#EV-0858) ([som-shahlab/ehrshot-benchmark#11](https://github.com/som-shahlab/ehrshot-benchmark/issues/11)), [EV-0851](../evidence/EHRSHOT.md#EV-0851) ([som-shahlab/ehrshot-benchmark@a7cfb52: ehrshot/scripts/convert_to_meds.py](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/scripts/convert_to_meds.py)) · [finding page](../findings/EHRSHOT-M005.md)
+
+#### EHRSHOT-M004 · 437 of the 6,739 patients have no label in any task { #EHRSHOT-M004 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+Only 6,302 patients have at least one label. The maintainers explain that the labelers were redone during the release process and the 437 patients without labels were left in the data.
+
+Problems: [`missing:partial-cohort`](../problems/missing/partial-cohort.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-0857](../evidence/EHRSHOT.md#EV-0857) ([som-shahlab/ehrshot-benchmark#26](https://github.com/som-shahlab/ehrshot-benchmark/issues/26)) · [finding page](../findings/EHRSHOT-M004.md)
+
+#### EHRSHOT-M007 · Flowsheet observations are removed by the FEMR Stanford pipeline { #EHRSHOT-M007 }
+
+<span class="sev sev-low">low</span> · scope: dataset · inferred · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+FEMR's Stanford pipeline removes events coded STANFORD_OBS/Flowsheet because 'flowsheets in STARR-OMOP have known timing bugs, making them unsuitable for use as either features or labels'. Whether the pinned FEMR version (0.1.16) used for the EHRSHOT release already contained this step was not checked.
+
+Problems: [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-0859](../evidence/EHRSHOT.md#EV-0859) ([som-shahlab/femr@a67aad8: src/femr/post_etl_pipelines/stanford.py](https://github.com/som-shahlab/femr/blob/a67aad87c44c4ec9581c65d079287b27ceb391fc/src/femr/post_etl_pipelines/stanford.py)) · [finding page](../findings/EHRSHOT-M007.md)
+
+#### EHRSHOT-M008 · Consecutive duplicate codes on a day and valueless copies of valued codes are removed { #EHRSHOT-M008 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+The release removes duplicate codes that occur sequentially on the same day, and codes without a value on the same day as an identical code with a value. Event counts per day therefore understate repeated orders or repeated documentation.
+
+Problems: [`missing:sampling-aggregation`](../problems/missing/sampling-aggregation.md) · Evidence: [EV-0840](../evidence/EHRSHOT.md#EV-0840) ([arxiv.org/html/2307.02028v3](https://arxiv.org/html/2307.02028v3)), [EV-0859](../evidence/EHRSHOT.md#EV-0859) ([som-shahlab/femr@a67aad8: src/femr/post_etl_pipelines/stanford.py](https://github.com/som-shahlab/femr/blob/a67aad87c44c4ec9581c65d079287b27ceb391fc/src/femr/post_etl_pipelines/stanford.py)) · [finding page](../findings/EHRSHOT-M008.md)
+
+### Time and structure
+
+#### EHRSHOT-T004 · Most Visit/IP rows are same-day encounters, not hospital stays { #EHRSHOT-T004 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+MEDS-DEV reports that about three quarters (about 80% in the OMOP tables) of Visit/IP visits are same-day inpatient appointments such as imaging or anaesthesia. The EHRSHOT labelers take only Visit/IP rows from visit_occurrence and drop visits whose start equals their end. Counting every Visit/IP as an admission gives cohorts 2.2-4.3 times EHRSHOT's and a 30-day readmission prevalence of 56% against EHRSHOT's 13%.
+
+**Mitigation.** Require a minimum stay length (or start != end) before treating Visit/IP as a hospital admission. MEDS-DEV does not list hospital-stay tasks for either entry for this reason.
+
+Problems: [`structure:stay-definition`](../problems/structure/stay-definition.md) [`meds-dev:predicates`](../problems/meds-dev/predicates.md) · Evidence: [EV-0852](../evidence/EHRSHOT.md#EV-0852) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot/README.md)), [EV-0844](../evidence/EHRSHOT.md#EV-0844) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md)), [EV-0853](../evidence/EHRSHOT.md#EV-0853) ([som-shahlab/ehrshot-benchmark@a7cfb52: ehrshot/labelers/omop.py](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/labelers/omop.py)) · [finding page](../findings/EHRSHOT-T004.md)
+
+#### EHRSHOT-T001 · Events without a time of day are at 23:59:00 in the official MEDS release and at 23:59:59 in OMOP_MEDS builds { #EHRSHOT-T001 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+The FEMR Stanford pipeline moves every event at exactly 00:00:00 to 23:59:00 of the same day (move_to_day_end); OMOP_MEDS places date-only events at 23:59:59. About 13% of events in the official release sit at 23:59, and 15.6% of the EHRShot-OMOP build at 23:59:59. These are placeholders: the events are ordered after all timed events of their day, whatever their real time.
+
+**Mitigation.** Never read 23:59 as a real time. Tasks with sub-day horizons should not rely on diagnoses, medication orders or visit rows, which are date-only in STARR.
+
+Problems: [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`time:date-only`](../problems/time/date-only.md) [`time:ties-ordering`](../problems/time/ties-ordering.md) · Evidence: [EV-0843](../evidence/EHRSHOT.md#EV-0843) ([som-shahlab/femr@a67aad8: src/femr/transforms/stanford.py](https://github.com/som-shahlab/femr/blob/a67aad87c44c4ec9581c65d079287b27ceb391fc/src/femr/transforms/stanford.py)), [EV-0840](../evidence/EHRSHOT.md#EV-0840) ([arxiv.org/html/2307.02028v3](https://arxiv.org/html/2307.02028v3)), [EV-0847](../evidence/EHRSHOT.md#EV-0847) ([rvandewater/OMOP_MEDS#54](https://github.com/rvandewater/OMOP_MEDS/issues/54)), [EV-0844](../evidence/EHRSHOT.md#EV-0844) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md)) · [finding page](../findings/EHRSHOT-T001.md)
+
+#### EHRSHOT-T002 · Visit start times in the official release are the time of the visit's first same-day event, not the admission time { #EHRSHOT-T002 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+FEMR sets each visit's start to the start of the first non-visit event linked to that visit on the same day (move_visit_start_to_first_event_start). Its docstring says STARR-OMOP uses the hospital admission time when present and the effective date otherwise, and that only about 10% of visits had a time other than 00:00:00 in a 2022 extract. Admission times in EHRSHOT are therefore mostly derived, not recorded.
+
+**Mitigation.** Treat admission times as approximate; avoid tasks whose window is hours from admission.
+
+Problems: [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) · Evidence: [EV-0843](../evidence/EHRSHOT.md#EV-0843) ([som-shahlab/femr@a67aad8: src/femr/transforms/stanford.py](https://github.com/som-shahlab/femr/blob/a67aad87c44c4ec9581c65d079287b27ceb391fc/src/femr/transforms/stanford.py)), [EV-0840](../evidence/EHRSHOT.md#EV-0840) ([arxiv.org/html/2307.02028v3](https://arxiv.org/html/2307.02028v3)) · [finding page](../findings/EHRSHOT-T002.md)
+
+#### EHRSHOT-T007 · The end of a patient's record is the last event; there is no observation-period event in the MEDS release { #EHRSHOT-T007 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+The labelers take the patient's last event start as the end of the timeline. Time-horizon labelers apply censoring by default, but the new-diagnosis labeler sets censoring off, so a patient whose record ends inside the 365-day window is a negative. The OMOP release has an observation_period table (3,415 rows for 6,731 persons), which OMOP_MEDS turns into events.
+
+**Mitigation.** Require follow-up covering the horizon, or state that censored patients count as negatives.
+
+Problems: [`missing:death-followup`](../problems/missing/death-followup.md) [`missing:informative`](../problems/missing/informative.md) · Evidence: [EV-0854](../evidence/EHRSHOT.md#EV-0854) ([som-shahlab/ehrshot-benchmark@a7cfb52: ehrshot/labelers/core.py](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/labelers/core.py)), [EV-0849](../evidence/EHRSHOT.md#EV-0849) ([som-shahlab/ehrshot-benchmark@a7cfb52: ehrshot/labelers/ehrshot.py](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/labelers/ehrshot.py)), [EV-0842](../evidence/EHRSHOT.md#EV-0842) ([redivis.com/datasets/53gc-8rhx41kgt](https://redivis.com/datasets/53gc-8rhx41kgt)) · [finding page](../findings/EHRSHOT-T007.md)
+
+#### EHRSHOT-T006 · Events before birth are moved to after birth in the official release { #EHRSHOT-T006 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+The paper and FEMR's move_pre_birth move any event recorded before a patient's birth to after the time of birth. Such events exist in the source (the step would not be needed otherwise); the EHRSHOT-OMOP tables are not transformed this way.
+
+Problems: [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-0840](../evidence/EHRSHOT.md#EV-0840) ([arxiv.org/html/2307.02028v3](https://arxiv.org/html/2307.02028v3)), [EV-0843](../evidence/EHRSHOT.md#EV-0843) ([som-shahlab/femr@a67aad8: src/femr/transforms/stanford.py](https://github.com/som-shahlab/femr/blob/a67aad87c44c4ec9581c65d079287b27ceb391fc/src/femr/transforms/stanford.py)) · [finding page](../findings/EHRSHOT-T006.md)
+
+### Coding systems, units and values
+
+#### EHRSHOT-C001 · LOINC 6690-2 (leukocytes) holds erythrocyte-scale values; MEDS-DEV uses LOINC 20584-9 for white cells { #EHRSHOT-C001 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+MEDS-DEV found that LOINC/6690-2 carries values on the erythrocyte scale (MIL/uL) in EHRSHOT and defines the WBC predicate on LOINC/20584-9 instead.
+
+**Mitigation.** Do not use LOINC/6690-2 for leukocyte thresholds without checking units.
+
+Problems: [`coding:value-conventions`](../problems/coding/value-conventions.md) [`missing:mixed-units`](../problems/missing/mixed-units.md) [`meds-dev:predicates`](../problems/meds-dev/predicates.md) · Evidence: [EV-0860](../evidence/EHRSHOT.md#EV-0860) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot/predicates.yaml)), [EV-0852](../evidence/EHRSHOT.md#EV-0852) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot/README.md)) · [finding page](../findings/EHRSHOT-C001.md)
+
+#### EHRSHOT-C002 · Glucose values are in mg/dL even under LOINC codes defined as moles per volume { #EHRSHOT-C002 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+MEDS-DEV notes that glucose results are in mg/dL also for LOINC codes whose definition is a molar concentration, and sets the hypoglycaemia threshold in mg/dL (70.2). The EHRSHOT labeler converts by unit string instead, and skips results without a unit.
+
+Problems: [`missing:mixed-units`](../problems/missing/mixed-units.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-0860](../evidence/EHRSHOT.md#EV-0860) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot/predicates.yaml)), [EV-0849](../evidence/EHRSHOT.md#EV-0849) ([som-shahlab/ehrshot-benchmark@a7cfb52: ehrshot/labelers/ehrshot.py](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/labelers/ehrshot.py)) · [finding page](../findings/EHRSHOT-C002.md)
+
+#### EHRSHOT-C004 · The official hyperkalaemia labeler converts mg/dL potassium with the glucose factor 18 { #EHRSHOT-C004 }
+
+<span class="sev sev-low">low</span> · scope: dataset · inferred · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+HyperkalemiaInstantLabValueLabeler divides values with unit mg/dl by 18, the glucose conversion factor (potassium would need about 3.9). How many potassium results carry that unit was not checked (no data access), so the effect on labels is unknown.
+
+Problems: [`quality:known-errors`](../problems/quality/known-errors.md) [`missing:mixed-units`](../problems/missing/mixed-units.md) · Evidence: [EV-0849](../evidence/EHRSHOT.md#EV-0849) ([som-shahlab/ehrshot-benchmark@a7cfb52: ehrshot/labelers/ehrshot.py](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/labelers/ehrshot.py)) · [finding page](../findings/EHRSHOT-C004.md)
+
+#### EHRSHOT-C008 · Three lab codes used on the MEDS release are absent from the OMOP build { #EHRSHOT-C008 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+Sodium LOINC/39791-9 and glucose LOINC/14749-6 exist in the official MEDS release but not after the OMOP conversion, and LOINC/1959-6 (bicarbonate) is absent as well. The two releases contain different data for the same patients.
+
+Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-0844](../evidence/EHRSHOT.md#EV-0844) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md)) · [finding page](../findings/EHRSHOT-C008.md)
+
+### Data quality
+
+#### EHRSHOT-Q003 · The Redivis page says OMOP CDM v5.4; the tables follow CDM 5.3 { #EHRSHOT-Q003 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+Redivis describes the OMOP release as OMOP CDM v5.4. MEDS-DEV reports that cdm_source says v5.3.1 and that the tables use the 5.3 column names, and builds with OMOP_VERSION=5.3. A converter run with the wrong version silently yields nulls for renamed columns.
+
+**Mitigation.** Set the OMOP version to 5.3 explicitly.
+
+Problems: [`quality:documentation-drift`](../problems/quality/documentation-drift.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0844](../evidence/EHRSHOT.md#EV-0844) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md)) · [finding page](../findings/EHRSHOT-Q003.md)
+
+#### EHRSHOT-Q001 · Readmission prediction time is documented two ways: day of admission (paper, website) and day of discharge (README, code) { #EHRSHOT-Q001 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+The paper (Appendix C.3) and the website's benchmark page say 30-day readmission is predicted at 11:59pm on the day of admission; the repository README and the labeler predict at the end of the day of discharge.
+
+Problems: [`quality:documentation-drift`](../problems/quality/documentation-drift.md) · Evidence: [EV-0850](../evidence/EHRSHOT.md#EV-0850) ([som-shahlab/ehrshot-benchmark@a7cfb52: README.md](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/README.md)), [EV-0849](../evidence/EHRSHOT.md#EV-0849) ([som-shahlab/ehrshot-benchmark@a7cfb52: ehrshot/labelers/ehrshot.py](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/labelers/ehrshot.py)) · [finding page](../findings/EHRSHOT-Q001.md)
+
+#### EHRSHOT-Q002 · Label counts differ between the paper, the website and the repository { #EHRSHOT-Q002 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+The README states that its label counts are slightly different from those in the paper 'due to dataset updates pre-release'. Use the counts of the release in hand, not the paper's tables.
+
+Problems: [`quality:documentation-drift`](../problems/quality/documentation-drift.md) [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-0850](../evidence/EHRSHOT.md#EV-0850) ([som-shahlab/ehrshot-benchmark@a7cfb52: README.md](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/README.md)), [EV-0864](../evidence/EHRSHOT.md#EV-0864) ([som-shahlab/ehrshot-website@8980032: content/docs/intro/benchmark.md](https://github.com/som-shahlab/ehrshot-website/blob/8980032dde43264aa8dd1ec2cf60752a1c660a00/content/docs/intro/benchmark.md)) · [finding page](../findings/EHRSHOT-Q002.md)
+
+### Identity and versions
+
+#### EHRSHOT-I001 · Three releases share a name but not their content: FEMR/CSV, MEDS, and full OMOP tables { #EHRSHOT-I001 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+Redivis ships the original FEMR release (EHRSHOT_ASSETS.zip), a MEDS conversion of it with 'the same exact data', and the full OMOP tables, which have the same patients but different data: untransformed, with more tables and 6,731 persons against 6,739 patients. Two further files are MEDS conversions of the OMOP tables by meds_etl 0.3.8. Results on one are not results on another.
+
+**Mitigation.** Name the release file and the conversion (FEMR, ETL 1.0, meds_etl 0.3.8, OMOP_MEDS x.y) in every report.
+
+Problems: [`identity:version-change`](../problems/identity/version-change.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-0850](../evidence/EHRSHOT.md#EV-0850) ([som-shahlab/ehrshot-benchmark@a7cfb52: README.md](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/README.md)), [EV-0842](../evidence/EHRSHOT.md#EV-0842) ([redivis.com/datasets/53gc-8rhx41kgt](https://redivis.com/datasets/53gc-8rhx41kgt)), [EV-0844](../evidence/EHRSHOT.md#EV-0844) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md)) · [finding page](../findings/EHRSHOT-I001.md)
+
+#### EHRSHOT-I002 · Seven Redivis versions (v1.0-v3.2) without public release notes { #EHRSHOT-I002 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+The Redivis API lists v1.0 (2024-05-07), v2.0, v2.1, v2.2, v3.0, v3.1 and v3.2 (2025-01-22). No change notes are exposed publicly, so what changed between versions could not be established. Splits were added in June 2024 according to an issue.
+
+**Mitigation.** Record the Redivis version tag used.
+
+Problems: [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-0865](../evidence/EHRSHOT.md#EV-0865) ([redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions](https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions)), [EV-0866](../evidence/EHRSHOT.md#EV-0866) ([som-shahlab/ehrshot-benchmark#2](https://github.com/som-shahlab/ehrshot-benchmark/issues/2)) · [finding page](../findings/EHRSHOT-I002.md)
+
+#### EHRSHOT-I004 · Person IDs are the source database's IDs; the same patients may appear in INSPECT and MedAlign { #EHRSHOT-I004 }
+
+<span class="sev sev-low">low</span> · scope: dataset · inferred · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+The maintainers state that person IDs are unchanged from the Stanford source database. INSPECT and MedAlign are drawn from the same STARR-OMOP source. No source read states whether the cohorts overlap or whether IDs are shared across the three releases, so overlap is a possibility, not an established fact.
+
+**Mitigation.** When combining Stanford releases for training and testing, check subject overlap first.
+
+Problems: [`leakage:split`](../problems/leakage/split.md) [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) · Evidence: [EV-0841](../evidence/EHRSHOT.md#EV-0841) ([som-shahlab/ehrshot-benchmark#27](https://github.com/som-shahlab/ehrshot-benchmark/issues/27)), [EV-0842](../evidence/EHRSHOT.md#EV-0842) ([redivis.com/datasets/53gc-8rhx41kgt](https://redivis.com/datasets/53gc-8rhx41kgt)) · [finding page](../findings/EHRSHOT-I004.md)
+
+#### EHRSHOT-I003 · Access needs a signed licence and CITI training; data may not be sent to non-HIPAA-compliant APIs { #EHRSHOT-I003 }
+
+<span class="sev sev-info">info</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+Access requires a verified institutional email, the EHRSHOT data set licence, a research description and CITI training. The licence (modelled on PhysioNet 1.5.0) runs for 3 years, forbids sharing access, and asks that code for publications be shared. The Redivis usage text says that sending EHRSHOT data over a non-HIPAA-compliant API violates the agreement.
+
+Problems: [`identity:access`](../problems/identity/access.md) · Evidence: [EV-0842](../evidence/EHRSHOT.md#EV-0842) ([redivis.com/datasets/53gc-8rhx41kgt](https://redivis.com/datasets/53gc-8rhx41kgt)), [EV-0867](../evidence/EHRSHOT.md#EV-0867) ([shahlab.stanford.edu/doku.php?id=ehrshot_license](https://shahlab.stanford.edu/doku.php?id=ehrshot_license)) · [finding page](../findings/EHRSHOT-I003.md)
 
 ## Defining tasks on this dataset
 
@@ -468,257 +683,17 @@ How the MEDS-DEV entry defines the standard predicates (MEDS-DEV commit `ec07466
 - [EHRSHOT-S003](../findings/EHRSHOT-S003.md) <span class="sev sev-medium">medium</span> EHRShot-OMOP uses random 80/10/10 splits; the official benchmark is about one third each
 - [EHRSHOT-S004](../findings/EHRSHOT-S004.md) <span class="sev sev-medium">medium</span> Disease-progression and ICU tasks run on a cohort selected for other outcomes, with few positives
 
-## Findings
+## MEDS-DEV status
 
-### Information leakage
+ETL version used by MEDS-DEV: EHRShot: official EHRSHOT_MEDS.zip (not built); EHRShot-OMOP: OMOP_MEDS==0.7.0
 
-#### EHRSHOT-L001 · The cohort was selected on the benchmark labels: patients were sampled per task for positives and negatives { #EHRSHOT-L001 }
+EHRShot: 15 lab, 26 disease_progression, 7 mortality/fixed_horizon. EHRShot-OMOP adds length_of_stay/icu (2), mortality/decompensation/icu_hourly_24h and readmission/icu/30d. Counted by grepping supported_datasets in the task files.
 
-<span class="sev sev-high">high</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+Task counts and the list of tasks are in the next section.
 
-EHRSHOT's 6,739 patients are not a random sample of Stanford patients. The paper (Appendix C.6) labels all tasks over about 3.67M STARR-OMOP patients, subsamples negatives and draws a fixed number of positive patients per task and split. The paper's limitations section says the cohort is under 1% of the source database and that patients were specifically selected for the tasks. Prevalences, comorbidity rates and any population statistics therefore reflect the sampling, not Stanford's population.
+### Findings about the MEDS-DEV entry
 
-**Mitigation.** Do not report EHRSHOT prevalences as population rates. Treat every task outside the 15 official ones as defined on an outcome-enriched cohort, and say so.
-
-Problems: [`leakage:cohort-selection`](../problems/leakage/cohort-selection.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-0840](../evidence/EHRSHOT.md#EV-0840) ([arxiv.org/html/2307.02028v3](https://arxiv.org/html/2307.02028v3)), [EV-0841](../evidence/EHRSHOT.md#EV-0841) ([som-shahlab/ehrshot-benchmark#27](https://github.com/som-shahlab/ehrshot-benchmark/issues/27)) · [finding page](../findings/EHRSHOT-L001.md)
-
-#### EHRSHOT-L003 · Billing diagnoses sit at visit start in STARR-OMOP; the official releases move them to visit end, a plain OMOP conversion does not { #EHRSHOT-L003 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-FEMR's Stanford pipeline states that billing codes are 'incorrectly assigned at the start of the visit' in the STARR-OMOP extract and moves them to the end of the visit (move_billing_codes); the EHRSHOT paper lists the same step. The EHRSHOT-OMOP tables on Redivis are the untransformed OMOP tables, so a conversion without such a guard places discharge diagnoses at admission. With OMOP_MEDS 0.7.0 (billing_leak_guard on by default) about half of the diagnoses move on STARR data.
-
-**Mitigation.** Use the official MEDS release or OMOP_MEDS >= 0.7.0 with billing_leak_guard. With any other OMOP conversion (e.g. meds_etl_omop, which made EHRSHOT_OMOP_MEDS.zip), treat diagnosis codes as known only after the visit end.
-
-Problems: [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) · Evidence: [EV-0843](../evidence/EHRSHOT.md#EV-0843) ([som-shahlab/femr@a67aad8: src/femr/transforms/stanford.py](https://github.com/som-shahlab/femr/blob/a67aad87c44c4ec9581c65d079287b27ceb391fc/src/femr/transforms/stanford.py)), [EV-0840](../evidence/EHRSHOT.md#EV-0840) ([arxiv.org/html/2307.02028v3](https://arxiv.org/html/2307.02028v3)), [EV-0844](../evidence/EHRSHOT.md#EV-0844) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md)) · [finding page](../findings/EHRSHOT-L003.md)
-
-#### EHRSHOT-L005 · STARR-OMOP fills unknown times with midnight: 16% of events sat at 00:00:00 under OMOP_MEDS 0.6.0 { #EHRSHOT-L005 }
-
-<span class="sev sev-high">high</span> · scope: etl · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-STARR-OMOP stores an unknown time of day as 00:00:00 rather than a null datetime. In the raw EHRSHOT tables 74% of condition start times, 58% of visit starts and 45% of observations are exactly midnight (OMOP_MEDS issue). Kept at midnight, these events sort before everything else of that day and are visible to a same-day prediction. OMOP_MEDS 0.7.0 with midnight_is_unknown_time=auto reduces events at 00:00:00 from 16.1% to 1.9% and puts 15.6% at 23:59:59.
-
-**Mitigation.** Build with midnight_is_unknown_time=auto (not the default). For any task predicting within a day, check the share of input events at 00:00:00.
-
-Problems: [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`time:date-only`](../problems/time/date-only.md) [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) · Evidence: [EV-0847](../evidence/EHRSHOT.md#EV-0847) ([rvandewater/OMOP_MEDS#54](https://github.com/rvandewater/OMOP_MEDS/issues/54)), [EV-0844](../evidence/EHRSHOT.md#EV-0844) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md)), [EV-0848](../evidence/EHRSHOT.md#EV-0848) ([rvandewater/OMOP_MEDS@5115be6: docs/convert/times.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/times.md)) · [finding page](../findings/EHRSHOT-L005.md)
-
-#### EHRSHOT-L002 · Every patient's dates are shifted by one random offset into 2100-2200; real calendar time is not recoverable { #EHRSHOT-L002 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-All dates within a patient's timeline are jittered by the same random amount, to a random year between 2100 and 2200 (paper, Appendix C.5). Intervals within a patient are kept; calendar year, season, weekday alignment across patients and secular trends are not available. Temporal (by-year) splits and comparisons across patients by date are not possible.
-
-**Mitigation.** Use only within-patient intervals. Do not build features from absolute dates, and do not split by time.
-
-Problems: [`time:date-shifted`](../problems/time/date-shifted.md) [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) · Evidence: [EV-0840](../evidence/EHRSHOT.md#EV-0840) ([arxiv.org/html/2307.02028v3](https://arxiv.org/html/2307.02028v3)), [EV-0842](../evidence/EHRSHOT.md#EV-0842) ([redivis.com/datasets/53gc-8rhx41kgt](https://redivis.com/datasets/53gc-8rhx41kgt)) · [finding page](../findings/EHRSHOT-L002.md)
-
-#### EHRSHOT-L004 · Billing rows without a visit that copy a visit-linked billing row keep their original date under OMOP_MEDS 0.7.0 { #EHRSHOT-L004 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · inferred · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-An open OMOP_MEDS issue reports that the billing guard cannot move billing rows that have no visit_occurrence_id. Of 150,562 such rows in EHRSHOT v3.2, 53,763 are copies (same person, time and code) of a row that has a visit; the copy stays on the original date while the linked row moves to the visit end. The FEMR version behind the EHRSHOT release dropped such copies.
-
-**Mitigation.** Leave a blackout after admission for diagnosis-based inputs, or drop the visit-less copies before use.
-
-Problems: [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`etl:known-bug`](../problems/etl/known-bug.md) · Evidence: [EV-0845](../evidence/EHRSHOT.md#EV-0845) ([rvandewater/OMOP_MEDS#122](https://github.com/rvandewater/OMOP_MEDS/issues/122)), [EV-0846](../evidence/EHRSHOT.md#EV-0846) ([rvandewater/OMOP_MEDS@5115be6: docs/convert/record-type.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/record-type.md)) · [finding page](../findings/EHRSHOT-L004.md)
-
-#### EHRSHOT-L006 · The official splits come from a hash split of the whole Stanford database, shared with the released foundation models { #EHRSHOT-L006 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-EHRSHOT's train/val/test assignment follows a hash-based 70/15/15 split of the full Stanford database, from which the benchmark patients were drawn so that the three splits are about equal in size. The maintainers state that person IDs are unchanged from the source database. A model pretrained on the Stanford data with the same split (the paper's CLMBR-T-base was trained on 2.57M patients) therefore has not seen the test patients, whereas a random re-split, as in MEDS-DEV's EHRShot-OMOP, breaks that guarantee for such models.
-
-**Mitigation.** Use the official splits when evaluating Stanford-pretrained models (CLMBR, MOTOR). State which split is used; results on the random EHRShot-OMOP split are not comparable with the official benchmark.
-
-Problems: [`leakage:split`](../problems/leakage/split.md) · Evidence: [EV-0841](../evidence/EHRSHOT.md#EV-0841) ([som-shahlab/ehrshot-benchmark#27](https://github.com/som-shahlab/ehrshot-benchmark/issues/27)), [EV-0840](../evidence/EHRSHOT.md#EV-0840) ([arxiv.org/html/2307.02028v3](https://arxiv.org/html/2307.02028v3)), [EV-0844](../evidence/EHRSHOT.md#EV-0844) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md)) · [finding page](../findings/EHRSHOT-L006.md)
-
-#### EHRSHOT-L007 · Visit and lab codes on the day of a label: EHRSHOT's own labelers skip same-day readmissions and predict one minute before a result { #EHRSHOT-L007 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-The EHRSHOT labelers encode two leakage guards. The readmission labeler ignores patients readmitted on the day of discharge 'b/c of data leakage', because the prediction is made at 23:59 on the discharge day and same-day events are already visible. The lab labelers predict one minute before the result. A task definition that does not copy these rules sees the outcome among the inputs.
-
-**Mitigation.** Keep a gap between the prediction time and the label window, as the official labelers do.
-
-Problems: [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) [`time:ties-ordering`](../problems/time/ties-ordering.md) · Evidence: [EV-0849](../evidence/EHRSHOT.md#EV-0849) ([som-shahlab/ehrshot-benchmark@a7cfb52: ehrshot/labelers/ehrshot.py](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/labelers/ehrshot.py)), [EV-0850](../evidence/EHRSHOT.md#EV-0850) ([som-shahlab/ehrshot-benchmark@a7cfb52: README.md](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/README.md)) · [finding page](../findings/EHRSHOT-L007.md)
-
-### Missing data
-
-#### EHRSHOT-M006 · Deaths: 680 death rows, date-only; in-hospital death cannot be separated from death after discharge { #EHRSHOT-M006 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-The OMOP release has 680 death rows. Deaths carry a date without a time, so they are placed at the end of the day (23:59 in the official release, 23:59:59 by OMOP_MEDS), after a discharge on the same day. MEDS-DEV does not list mortality/in_icu tasks on EHRShot-OMOP (fewer than 11 positives, and date-only deaths fall after the ICU discharge). The source of deaths (hospital record only, or linked registry) is not documented in the sources read.
-
-**Mitigation.** Use fixed-horizon mortality in days. Do not define in-hospital or in-ICU death by ordering death against discharge.
-
-Problems: [`leakage:death-source`](../problems/leakage/death-source.md) [`missing:death-followup`](../problems/missing/death-followup.md) [`time:date-only`](../problems/time/date-only.md) · Evidence: [EV-0842](../evidence/EHRSHOT.md#EV-0842) ([redivis.com/datasets/53gc-8rhx41kgt](https://redivis.com/datasets/53gc-8rhx41kgt)), [EV-0844](../evidence/EHRSHOT.md#EV-0844) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md)) · [finding page](../findings/EHRSHOT-M006.md)
-
-#### EHRSHOT-M001 · No clinical text and no images; the 14 chest X-ray labels cannot be recomputed { #EHRSHOT-M001 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-The release contains no note text or images. The chest X-ray findings task uses labels produced by running the CheXpert labeler on radiology reports that are not released; only the label files are available. The OMOP release has a note table (2,099,909 rows) without usable text.
-
-Problems: [`missing:modality`](../problems/missing/modality.md) [`meds-dev:task-support`](../problems/meds-dev/task-support.md) · Evidence: [EV-0855](../evidence/EHRSHOT.md#EV-0855) ([som-shahlab/ehrshot-website@8980032: content/docs/intro/dataset.md](https://github.com/som-shahlab/ehrshot-website/blob/8980032dde43264aa8dd1ec2cf60752a1c660a00/content/docs/intro/dataset.md)), [EV-0856](../evidence/EHRSHOT.md#EV-0856) ([Medical-Event-Data-Standard/MEDS-DEV#393](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/393)), [EV-0842](../evidence/EHRSHOT.md#EV-0842) ([redivis.com/datasets/53gc-8rhx41kgt](https://redivis.com/datasets/53gc-8rhx41kgt)) · [finding page](../findings/EHRSHOT-M001.md)
-
-#### EHRSHOT-M002 · Free-text values are removed; only the 100 most frequent categorical strings are kept { #EHRSHOT-M002 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-During de-identification all free text is removed and categorical values are kept only for the 100 most frequent strings, which cover about 65% of categorical values; the rest are blanked. A missing text value therefore does not mean the result was absent.
-
-**Mitigation.** Do not treat an empty text_value as 'no result'.
-
-Problems: [`missing:censored-values`](../problems/missing/censored-values.md) [`coding:free-text`](../problems/coding/free-text.md) · Evidence: [EV-0840](../evidence/EHRSHOT.md#EV-0840) ([arxiv.org/html/2307.02028v3](https://arxiv.org/html/2307.02028v3)) · [finding page](../findings/EHRSHOT-M002.md)
-
-#### EHRSHOT-M003 · Adults aged 19-88 only; children and patients 89 or older are excluded { #EHRSHOT-M003 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-Patients aged 18 or younger and 89 or older are removed, as are patients with fewer than 10 events. Paediatric tasks and tasks on the very old cannot be studied. The paper words the bound two ways (under 19 or over 88; &lt;= 18 or >= 89), which agree.
-
-Problems: [`missing:partial-cohort`](../problems/missing/partial-cohort.md) [`time:age-capped`](../problems/time/age-capped.md) · Evidence: [EV-0840](../evidence/EHRSHOT.md#EV-0840) ([arxiv.org/html/2307.02028v3](https://arxiv.org/html/2307.02028v3)) · [finding page](../findings/EHRSHOT-M003.md)
-
-#### EHRSHOT-M005 · About half of the events have no visit_id, and visits overlap and nest { #EHRSHOT-M005 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-The maintainers state that visit_id is messy: about half of the events have none, and visits overlap or are nested, an artefact of the Epic Clarity to OMOP mapping. The official labelers therefore identify stays from omop_table and code, not from visit_id. The MEDS release drops visit_id altogether.
-
-**Mitigation.** Do not attribute events to a stay through visit_id; use time containment and state the rule.
-
-Problems: [`missing:linkage`](../problems/missing/linkage.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) · Evidence: [EV-0858](../evidence/EHRSHOT.md#EV-0858) ([som-shahlab/ehrshot-benchmark#11](https://github.com/som-shahlab/ehrshot-benchmark/issues/11)), [EV-0851](../evidence/EHRSHOT.md#EV-0851) ([som-shahlab/ehrshot-benchmark@a7cfb52: ehrshot/scripts/convert_to_meds.py](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/scripts/convert_to_meds.py)) · [finding page](../findings/EHRSHOT-M005.md)
-
-#### EHRSHOT-M004 · 437 of the 6,739 patients have no label in any task { #EHRSHOT-M004 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-Only 6,302 patients have at least one label. The maintainers explain that the labelers were redone during the release process and the 437 patients without labels were left in the data.
-
-Problems: [`missing:partial-cohort`](../problems/missing/partial-cohort.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-0857](../evidence/EHRSHOT.md#EV-0857) ([som-shahlab/ehrshot-benchmark#26](https://github.com/som-shahlab/ehrshot-benchmark/issues/26)) · [finding page](../findings/EHRSHOT-M004.md)
-
-#### EHRSHOT-M007 · Flowsheet observations are removed by the FEMR Stanford pipeline { #EHRSHOT-M007 }
-
-<span class="sev sev-low">low</span> · scope: dataset · inferred · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-FEMR's Stanford pipeline removes events coded STANFORD_OBS/Flowsheet because 'flowsheets in STARR-OMOP have known timing bugs, making them unsuitable for use as either features or labels'. Whether the pinned FEMR version (0.1.16) used for the EHRSHOT release already contained this step was not checked.
-
-Problems: [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-0859](../evidence/EHRSHOT.md#EV-0859) ([som-shahlab/femr@a67aad8: src/femr/post_etl_pipelines/stanford.py](https://github.com/som-shahlab/femr/blob/a67aad87c44c4ec9581c65d079287b27ceb391fc/src/femr/post_etl_pipelines/stanford.py)) · [finding page](../findings/EHRSHOT-M007.md)
-
-#### EHRSHOT-M008 · Consecutive duplicate codes on a day and valueless copies of valued codes are removed { #EHRSHOT-M008 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-The release removes duplicate codes that occur sequentially on the same day, and codes without a value on the same day as an identical code with a value. Event counts per day therefore understate repeated orders or repeated documentation.
-
-Problems: [`missing:sampling-aggregation`](../problems/missing/sampling-aggregation.md) · Evidence: [EV-0840](../evidence/EHRSHOT.md#EV-0840) ([arxiv.org/html/2307.02028v3](https://arxiv.org/html/2307.02028v3)), [EV-0859](../evidence/EHRSHOT.md#EV-0859) ([som-shahlab/femr@a67aad8: src/femr/post_etl_pipelines/stanford.py](https://github.com/som-shahlab/femr/blob/a67aad87c44c4ec9581c65d079287b27ceb391fc/src/femr/post_etl_pipelines/stanford.py)) · [finding page](../findings/EHRSHOT-M008.md)
-
-### Time and structure
-
-#### EHRSHOT-T003 · The official MEDS release has no visit end and no discharge events { #EHRSHOT-T003 }
-
-<span class="sev sev-high">high</span> · scope: etl · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-convert_to_meds.py writes only subject_id, time (the event start), code, numeric_value, text_value, unit and omop_table; the FEMR event's end and visit_id are dropped. Visits are a single event at their start, so hospital and ICU discharge cannot be located. MEDS-DEV leaves hospital_discharge and icu_discharge undefined for EHRShot and marks all discharge-based tasks as not definable there.
-
-**Mitigation.** For discharge-based tasks use the EHRSHOT-OMOP tables (MEDS-DEV EHRShot-OMOP) or the original FEMR/CSV release, which keeps start and end.
-
-Problems: [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) [`meds-dev:task-support`](../problems/meds-dev/task-support.md) · Evidence: [EV-0851](../evidence/EHRSHOT.md#EV-0851) ([som-shahlab/ehrshot-benchmark@a7cfb52: ehrshot/scripts/convert_to_meds.py](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/scripts/convert_to_meds.py)), [EV-0852](../evidence/EHRSHOT.md#EV-0852) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot/README.md)) · [finding page](../findings/EHRSHOT-T003.md)
-
-#### EHRSHOT-T004 · Most Visit/IP rows are same-day encounters, not hospital stays { #EHRSHOT-T004 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-MEDS-DEV reports that about three quarters (about 80% in the OMOP tables) of Visit/IP visits are same-day inpatient appointments such as imaging or anaesthesia. The EHRSHOT labelers take only Visit/IP rows from visit_occurrence and drop visits whose start equals their end. Counting every Visit/IP as an admission gives cohorts 2.2-4.3 times EHRSHOT's and a 30-day readmission prevalence of 56% against EHRSHOT's 13%.
-
-**Mitigation.** Require a minimum stay length (or start != end) before treating Visit/IP as a hospital admission. MEDS-DEV does not list hospital-stay tasks for either entry for this reason.
-
-Problems: [`structure:stay-definition`](../problems/structure/stay-definition.md) [`meds-dev:predicates`](../problems/meds-dev/predicates.md) · Evidence: [EV-0852](../evidence/EHRSHOT.md#EV-0852) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot/README.md)), [EV-0844](../evidence/EHRSHOT.md#EV-0844) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md)), [EV-0853](../evidence/EHRSHOT.md#EV-0853) ([som-shahlab/ehrshot-benchmark@a7cfb52: ehrshot/labelers/omop.py](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/labelers/omop.py)) · [finding page](../findings/EHRSHOT-T004.md)
-
-#### EHRSHOT-T001 · Events without a time of day are at 23:59:00 in the official MEDS release and at 23:59:59 in OMOP_MEDS builds { #EHRSHOT-T001 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-The FEMR Stanford pipeline moves every event at exactly 00:00:00 to 23:59:00 of the same day (move_to_day_end); OMOP_MEDS places date-only events at 23:59:59. About 13% of events in the official release sit at 23:59, and 15.6% of the EHRShot-OMOP build at 23:59:59. These are placeholders: the events are ordered after all timed events of their day, whatever their real time.
-
-**Mitigation.** Never read 23:59 as a real time. Tasks with sub-day horizons should not rely on diagnoses, medication orders or visit rows, which are date-only in STARR.
-
-Problems: [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`time:date-only`](../problems/time/date-only.md) [`time:ties-ordering`](../problems/time/ties-ordering.md) · Evidence: [EV-0843](../evidence/EHRSHOT.md#EV-0843) ([som-shahlab/femr@a67aad8: src/femr/transforms/stanford.py](https://github.com/som-shahlab/femr/blob/a67aad87c44c4ec9581c65d079287b27ceb391fc/src/femr/transforms/stanford.py)), [EV-0840](../evidence/EHRSHOT.md#EV-0840) ([arxiv.org/html/2307.02028v3](https://arxiv.org/html/2307.02028v3)), [EV-0847](../evidence/EHRSHOT.md#EV-0847) ([rvandewater/OMOP_MEDS#54](https://github.com/rvandewater/OMOP_MEDS/issues/54)), [EV-0844](../evidence/EHRSHOT.md#EV-0844) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md)) · [finding page](../findings/EHRSHOT-T001.md)
-
-#### EHRSHOT-T002 · Visit start times in the official release are the time of the visit's first same-day event, not the admission time { #EHRSHOT-T002 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-FEMR sets each visit's start to the start of the first non-visit event linked to that visit on the same day (move_visit_start_to_first_event_start). Its docstring says STARR-OMOP uses the hospital admission time when present and the effective date otherwise, and that only about 10% of visits had a time other than 00:00:00 in a 2022 extract. Admission times in EHRSHOT are therefore mostly derived, not recorded.
-
-**Mitigation.** Treat admission times as approximate; avoid tasks whose window is hours from admission.
-
-Problems: [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) · Evidence: [EV-0843](../evidence/EHRSHOT.md#EV-0843) ([som-shahlab/femr@a67aad8: src/femr/transforms/stanford.py](https://github.com/som-shahlab/femr/blob/a67aad87c44c4ec9581c65d079287b27ceb391fc/src/femr/transforms/stanford.py)), [EV-0840](../evidence/EHRSHOT.md#EV-0840) ([arxiv.org/html/2307.02028v3](https://arxiv.org/html/2307.02028v3)) · [finding page](../findings/EHRSHOT-T002.md)
-
-#### EHRSHOT-T005 · In the raw OMOP tables half of the inpatient visits end before they start once date-only ends are placed naively { #EHRSHOT-T005 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-With OMOP_MEDS 0.6.0, 53% of Visit//IP visits ended before their start and 21% at it, because a date-only end and a timed start were resolved differently. With 0.7.0 and the auto midnight rule none ends before its start and 3.3% end at it; the median inpatient visit is 22 hours.
-
-Problems: [`time:date-only`](../problems/time/date-only.md) [`quality:known-errors`](../problems/quality/known-errors.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-0844](../evidence/EHRSHOT.md#EV-0844) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md)), [EV-0848](../evidence/EHRSHOT.md#EV-0848) ([rvandewater/OMOP_MEDS@5115be6: docs/convert/times.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/times.md)) · [finding page](../findings/EHRSHOT-T005.md)
-
-#### EHRSHOT-T007 · The end of a patient's record is the last event; there is no observation-period event in the MEDS release { #EHRSHOT-T007 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-The labelers take the patient's last event start as the end of the timeline. Time-horizon labelers apply censoring by default, but the new-diagnosis labeler sets censoring off, so a patient whose record ends inside the 365-day window is a negative. The OMOP release has an observation_period table (3,415 rows for 6,731 persons), which OMOP_MEDS turns into events.
-
-**Mitigation.** Require follow-up covering the horizon, or state that censored patients count as negatives.
-
-Problems: [`missing:death-followup`](../problems/missing/death-followup.md) [`missing:informative`](../problems/missing/informative.md) · Evidence: [EV-0854](../evidence/EHRSHOT.md#EV-0854) ([som-shahlab/ehrshot-benchmark@a7cfb52: ehrshot/labelers/core.py](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/labelers/core.py)), [EV-0849](../evidence/EHRSHOT.md#EV-0849) ([som-shahlab/ehrshot-benchmark@a7cfb52: ehrshot/labelers/ehrshot.py](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/labelers/ehrshot.py)), [EV-0842](../evidence/EHRSHOT.md#EV-0842) ([redivis.com/datasets/53gc-8rhx41kgt](https://redivis.com/datasets/53gc-8rhx41kgt)) · [finding page](../findings/EHRSHOT-T007.md)
-
-#### EHRSHOT-T006 · Events before birth are moved to after birth in the official release { #EHRSHOT-T006 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-The paper and FEMR's move_pre_birth move any event recorded before a patient's birth to after the time of birth. Such events exist in the source (the step would not be needed otherwise); the EHRSHOT-OMOP tables are not transformed this way.
-
-Problems: [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-0840](../evidence/EHRSHOT.md#EV-0840) ([arxiv.org/html/2307.02028v3](https://arxiv.org/html/2307.02028v3)), [EV-0843](../evidence/EHRSHOT.md#EV-0843) ([som-shahlab/femr@a67aad8: src/femr/transforms/stanford.py](https://github.com/som-shahlab/femr/blob/a67aad87c44c4ec9581c65d079287b27ceb391fc/src/femr/transforms/stanford.py)) · [finding page](../findings/EHRSHOT-T006.md)
-
-### Coding systems, units and values
-
-#### EHRSHOT-C001 · LOINC 6690-2 (leukocytes) holds erythrocyte-scale values; MEDS-DEV uses LOINC 20584-9 for white cells { #EHRSHOT-C001 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-MEDS-DEV found that LOINC/6690-2 carries values on the erythrocyte scale (MIL/uL) in EHRSHOT and defines the WBC predicate on LOINC/20584-9 instead.
-
-**Mitigation.** Do not use LOINC/6690-2 for leukocyte thresholds without checking units.
-
-Problems: [`coding:value-conventions`](../problems/coding/value-conventions.md) [`missing:mixed-units`](../problems/missing/mixed-units.md) [`meds-dev:predicates`](../problems/meds-dev/predicates.md) · Evidence: [EV-0860](../evidence/EHRSHOT.md#EV-0860) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot/predicates.yaml)), [EV-0852](../evidence/EHRSHOT.md#EV-0852) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot/README.md)) · [finding page](../findings/EHRSHOT-C001.md)
-
-#### EHRSHOT-C002 · Glucose values are in mg/dL even under LOINC codes defined as moles per volume { #EHRSHOT-C002 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-MEDS-DEV notes that glucose results are in mg/dL also for LOINC codes whose definition is a molar concentration, and sets the hypoglycaemia threshold in mg/dL (70.2). The EHRSHOT labeler converts by unit string instead, and skips results without a unit.
-
-Problems: [`missing:mixed-units`](../problems/missing/mixed-units.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-0860](../evidence/EHRSHOT.md#EV-0860) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot/predicates.yaml)), [EV-0849](../evidence/EHRSHOT.md#EV-0849) ([som-shahlab/ehrshot-benchmark@a7cfb52: ehrshot/labelers/ehrshot.py](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/labelers/ehrshot.py)) · [finding page](../findings/EHRSHOT-C002.md)
-
-#### EHRSHOT-C005 · Codes are OMOP vocabulary codes plus Stanford-local vocabularies; codes.parquet has no descriptions { #EHRSHOT-C005 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-Codes are written as '&lt;vocabulary>/&lt;code>' (LOINC/..., SNOMED/..., Visit/IP) and include Stanford-local vocabularies (STANFORD_*) and CARE_SITE/&lt;id>. The conversion script writes an empty description for every code; an open issue reports that the released codes.parquet describes only STANFORD_* codes and one LOINC code. Diagnoses are found through SNOMED hierarchies, which the MEDS release does not ship.
-
-**Mitigation.** Take code descriptions and hierarchies from an OMOP vocabulary download (Athena).
-
-Problems: [`coding:local-ids`](../problems/coding/local-ids.md) [`coding:standard-vocab`](../problems/coding/standard-vocab.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) · Evidence: [EV-0851](../evidence/EHRSHOT.md#EV-0851) ([som-shahlab/ehrshot-benchmark@a7cfb52: ehrshot/scripts/convert_to_meds.py](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/scripts/convert_to_meds.py)), [EV-0861](../evidence/EHRSHOT.md#EV-0861) ([som-shahlab/ehrshot-benchmark#32](https://github.com/som-shahlab/ehrshot-benchmark/issues/32)), [EV-0852](../evidence/EHRSHOT.md#EV-0852) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot/README.md)) · [finding page](../findings/EHRSHOT-C005.md)
-
-#### EHRSHOT-C006 · Birth and death use pre-MEDS codes in the official release: SNOMED/3950001 and Condition Type/OMOP4822053 { #EHRSHOT-C006 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-The official MEDS release predates MEDS_BIRTH and MEDS_DEATH: birth is SNOMED/3950001 and death is Condition Type/OMOP4822053. Tools that look for the MEDS birth code fail; an open issue reports a tokenizer expecting another birth code. OMOP_MEDS builds emit MEDS_BIRTH and MEDS_DEATH.
-
-Problems: [`coding:value-conventions`](../problems/coding/value-conventions.md) [`meds-dev:predicates`](../problems/meds-dev/predicates.md) · Evidence: [EV-0860](../evidence/EHRSHOT.md#EV-0860) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot/predicates.yaml)), [EV-0862](../evidence/EHRSHOT.md#EV-0862) ([som-shahlab/ehrshot-benchmark#35](https://github.com/som-shahlab/ehrshot-benchmark/issues/35)), [EV-0844](../evidence/EHRSHOT.md#EV-0844) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md)) · [finding page](../findings/EHRSHOT-C006.md)
+Task listings and predicates in MEDS-DEV for this dataset.
 
 #### EHRSHOT-C007 · ICU stays are identified by care-site codes in the MEDS release and by a visit_detail concept in the OMOP release { #EHRSHOT-C007 }
 
@@ -735,72 +710,6 @@ Problems: [`coding:local-ids`](../problems/coding/local-ids.md) [`structure:stay
 For potassium, glucose and haemoglobin the official labelers skip results whose unit is missing. ACES predicates cannot test the unit, so MEDS-DEV's lab tasks add 0.1-1.3% label times relative to EHRSHOT for three of the five lab tasks; thrombocytopenia and hyponatraemia labels are reproduced exactly.
 
 Problems: [`missing:units`](../problems/missing/units.md) [`meds-dev:task-support`](../problems/meds-dev/task-support.md) · Evidence: [EV-0852](../evidence/EHRSHOT.md#EV-0852) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot/README.md)), [EV-0849](../evidence/EHRSHOT.md#EV-0849) ([som-shahlab/ehrshot-benchmark@a7cfb52: ehrshot/labelers/ehrshot.py](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/labelers/ehrshot.py)) · [finding page](../findings/EHRSHOT-C003.md)
-
-#### EHRSHOT-C004 · The official hyperkalaemia labeler converts mg/dL potassium with the glucose factor 18 { #EHRSHOT-C004 }
-
-<span class="sev sev-low">low</span> · scope: dataset · inferred · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-HyperkalemiaInstantLabValueLabeler divides values with unit mg/dl by 18, the glucose conversion factor (potassium would need about 3.9). How many potassium results carry that unit was not checked (no data access), so the effect on labels is unknown.
-
-Problems: [`quality:known-errors`](../problems/quality/known-errors.md) [`missing:mixed-units`](../problems/missing/mixed-units.md) · Evidence: [EV-0849](../evidence/EHRSHOT.md#EV-0849) ([som-shahlab/ehrshot-benchmark@a7cfb52: ehrshot/labelers/ehrshot.py](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/labelers/ehrshot.py)) · [finding page](../findings/EHRSHOT-C004.md)
-
-#### EHRSHOT-C008 · Three lab codes used on the MEDS release are absent from the OMOP build { #EHRSHOT-C008 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-Sodium LOINC/39791-9 and glucose LOINC/14749-6 exist in the official MEDS release but not after the OMOP conversion, and LOINC/1959-6 (bicarbonate) is absent as well. The two releases contain different data for the same patients.
-
-Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-0844](../evidence/EHRSHOT.md#EV-0844) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md)) · [finding page](../findings/EHRSHOT-C008.md)
-
-### Data quality
-
-#### EHRSHOT-Q003 · The Redivis page says OMOP CDM v5.4; the tables follow CDM 5.3 { #EHRSHOT-Q003 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-Redivis describes the OMOP release as OMOP CDM v5.4. MEDS-DEV reports that cdm_source says v5.3.1 and that the tables use the 5.3 column names, and builds with OMOP_VERSION=5.3. A converter run with the wrong version silently yields nulls for renamed columns.
-
-**Mitigation.** Set the OMOP version to 5.3 explicitly.
-
-Problems: [`quality:documentation-drift`](../problems/quality/documentation-drift.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0844](../evidence/EHRSHOT.md#EV-0844) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md)) · [finding page](../findings/EHRSHOT-Q003.md)
-
-#### EHRSHOT-Q001 · Readmission prediction time is documented two ways: day of admission (paper, website) and day of discharge (README, code) { #EHRSHOT-Q001 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-The paper (Appendix C.3) and the website's benchmark page say 30-day readmission is predicted at 11:59pm on the day of admission; the repository README and the labeler predict at the end of the day of discharge.
-
-Problems: [`quality:documentation-drift`](../problems/quality/documentation-drift.md) · Evidence: [EV-0850](../evidence/EHRSHOT.md#EV-0850) ([som-shahlab/ehrshot-benchmark@a7cfb52: README.md](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/README.md)), [EV-0849](../evidence/EHRSHOT.md#EV-0849) ([som-shahlab/ehrshot-benchmark@a7cfb52: ehrshot/labelers/ehrshot.py](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/labelers/ehrshot.py)) · [finding page](../findings/EHRSHOT-Q001.md)
-
-#### EHRSHOT-Q002 · Label counts differ between the paper, the website and the repository { #EHRSHOT-Q002 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-The README states that its label counts are slightly different from those in the paper 'due to dataset updates pre-release'. Use the counts of the release in hand, not the paper's tables.
-
-Problems: [`quality:documentation-drift`](../problems/quality/documentation-drift.md) [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-0850](../evidence/EHRSHOT.md#EV-0850) ([som-shahlab/ehrshot-benchmark@a7cfb52: README.md](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/README.md)), [EV-0864](../evidence/EHRSHOT.md#EV-0864) ([som-shahlab/ehrshot-website@8980032: content/docs/intro/benchmark.md](https://github.com/som-shahlab/ehrshot-website/blob/8980032dde43264aa8dd1ec2cf60752a1c660a00/content/docs/intro/benchmark.md)) · [finding page](../findings/EHRSHOT-Q002.md)
-
-### ETL particulars
-
-#### EHRSHOT-E006 · EHRSHOT_OMOP_MEDS.zip was made with meds_etl 0.3.8, which has neither a billing guard nor a midnight rule { #EHRSHOT-E006 }
-
-<span class="sev sev-high">high</span> · scope: etl · inferred · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-The Redivis file list says EHRSHOT_OMOP_MEDS.zip is MEDS 0.3.3 produced by MEDS-ETL 0.3.8 (meds_etl_omop). That converter keeps datetimes at midnight, prefers source concepts, and does not move billing codes; it stores visit ends as a column. It is a third MEDS variant next to the official release and OMOP_MEDS builds.
-
-**Mitigation.** Prefer the official MEDS release or an OMOP_MEDS >= 0.7.0 build over this file for prediction tasks.
-
-Problems: [`etl:version-drift`](../problems/etl/version-drift.md) [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) · Evidence: [EV-0842](../evidence/EHRSHOT.md#EV-0842) ([redivis.com/datasets/53gc-8rhx41kgt](https://redivis.com/datasets/53gc-8rhx41kgt)), [EV-0847](../evidence/EHRSHOT.md#EV-0847) ([rvandewater/OMOP_MEDS#54](https://github.com/rvandewater/OMOP_MEDS/issues/54)) · [finding page](../findings/EHRSHOT-E006.md)
-
-#### EHRSHOT-E001 · The official MEDS release keeps raw numeric values; FEMR-era features were discretised by the models, not the data { #EHRSHOT-E001 }
-
-<span class="sev sev-info">info</span> · scope: etl · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-The maintainers confirm that the MEDS version keeps raw numeric values without decile discretisation.
-
-Problems: [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-0868](../evidence/EHRSHOT.md#EV-0868) ([som-shahlab/ehrshot-benchmark#34](https://github.com/som-shahlab/ehrshot-benchmark/issues/34)) · [finding page](../findings/EHRSHOT-E001.md)
-
-### MEDS-DEV status
 
 #### EHRSHOT-S001 · MEDS-DEV EHRShot uses the official MEDS release; discharge-based benchmark tasks are not definable on it { #EHRSHOT-S001 }
 
@@ -844,45 +753,142 @@ An open MEDS-DEV issue proposes tasks whose labels are supplied by the dataset, 
 
 Problems: [`meds-dev:task-support`](../problems/meds-dev/task-support.md) [`quality:documentation-drift`](../problems/quality/documentation-drift.md) · Evidence: [EV-0856](../evidence/EHRSHOT.md#EV-0856) ([Medical-Event-Data-Standard/MEDS-DEV#393](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/393)), [EV-0871](../evidence/EHRSHOT.md#EV-0871) ([Medical-Event-Data-Standard/MEDS-DEV#411](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/411)) · [finding page](../findings/EHRSHOT-S005.md)
 
-### Identity and versions
+## MEDS ETL
 
-#### EHRSHOT-I001 · Three releases share a name but not their content: FEMR/CSV, MEDS, and full OMOP tables { #EHRSHOT-I001 }
+| | |
+|---|---|
+| Repository | [github.com/som-shahlab/ehrshot-benchmark](https://github.com/som-shahlab/ehrshot-benchmark) |
+| Version read | EHRSHOT => MEDS ETL 1.0 (no repository releases) |
+| Commit read | `a7cfb5298f99504740387bad8b55b9c9fa4578a3` |
+| Builds on | FEMR 0.1.16 extract of STARR-OMOP; MEDS 0.3.3 |
 
-<span class="sev sev-high">high</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+The official MEDS release is a conversion of the FEMR release, after FEMR's Stanford transforms (billing codes to visit end, midnight to 23:59, visit start to first event).
 
-Redivis ships the original FEMR release (EHRSHOT_ASSETS.zip), a MEDS conversion of it with 'the same exact data', and the full OMOP tables, which have the same patients but different data: untransformed, with more tables and 6,731 persons against 6,739 patients. Two further files are MEDS conversions of the OMOP tables by meds_etl 0.3.8. Results on one are not results on another.
+**Tables mapped:** FEMR events (subject_id, time, code, numeric_value, text_value, unit, omop_table); official splits; benchmark labels
 
-**Mitigation.** Name the release file and the conversion (FEMR, ETL 1.0, meds_etl 0.3.8, OMOP_MEDS x.y) in every report.
+**Tables not mapped:** event end times; visit_id; code descriptions; OMOP tables outside the FEMR extract
 
-Problems: [`identity:version-change`](../problems/identity/version-change.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-0850](../evidence/EHRSHOT.md#EV-0850) ([som-shahlab/ehrshot-benchmark@a7cfb52: README.md](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/README.md)), [EV-0842](../evidence/EHRSHOT.md#EV-0842) ([redivis.com/datasets/53gc-8rhx41kgt](https://redivis.com/datasets/53gc-8rhx41kgt)), [EV-0844](../evidence/EHRSHOT.md#EV-0844) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md)) · [finding page](../findings/EHRSHOT-I001.md)
+**Other MEDS routes:**
 
-#### EHRSHOT-I002 · Seven Redivis versions (v1.0-v3.2) without public release notes { #EHRSHOT-I002 }
+- [OMOP_MEDS 0.7.0 on the EHRSHOT-OMOP tables (MEDS-DEV EHRShot-OMOP)](https://github.com/rvandewater/OMOP_MEDS): OMOP_VERSION=5.3, midnight_is_unknown_time=auto, billing guard on, random splits
+- [meds_etl 0.3.8 (EHRSHOT_OMOP_MEDS.zip on Redivis)](https://github.com/Medical-Event-Data-Standard/meds_etl): No billing guard, midnight kept
 
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+ETLs and releases in the graph: [OMOP_MEDS](../etls.md#OMOP_MEDS), [meds_etl](../etls.md#meds_etl), [ehrshot-benchmark](../etls.md#ehrshot-benchmark).
 
-The Redivis API lists v1.0 (2024-05-07), v2.0, v2.1, v2.2, v3.0, v3.1 and v3.2 (2025-01-22). No change notes are exposed publicly, so what changed between versions could not be established. Splits were added in June 2024 according to an issue.
+### Findings about the ETL
 
-**Mitigation.** Record the Redivis version tag used.
+Behaviour of the MEDS ETL at the release that was read. Problems that the ETL has since fixed are removed from this page and listed under [resolved ETL issues](../sources/resolved.md).
 
-Problems: [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-0865](../evidence/EHRSHOT.md#EV-0865) ([redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions](https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions)), [EV-0866](../evidence/EHRSHOT.md#EV-0866) ([som-shahlab/ehrshot-benchmark#2](https://github.com/som-shahlab/ehrshot-benchmark/issues/2)) · [finding page](../findings/EHRSHOT-I002.md)
+#### EHRSHOT-L005 · STARR-OMOP fills unknown times with midnight: 16% of events sat at 00:00:00 under OMOP_MEDS 0.6.0 { #EHRSHOT-L005 }
 
-#### EHRSHOT-I004 · Person IDs are the source database's IDs; the same patients may appear in INSPECT and MedAlign { #EHRSHOT-I004 }
+<span class="sev sev-high">high</span> · scope: etl · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
 
-<span class="sev sev-low">low</span> · scope: dataset · inferred · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+STARR-OMOP stores an unknown time of day as 00:00:00 rather than a null datetime. In the raw EHRSHOT tables 74% of condition start times, 58% of visit starts and 45% of observations are exactly midnight (OMOP_MEDS issue). Kept at midnight, these events sort before everything else of that day and are visible to a same-day prediction. OMOP_MEDS 0.7.0 with midnight_is_unknown_time=auto reduces events at 00:00:00 from 16.1% to 1.9% and puts 15.6% at 23:59:59.
 
-The maintainers state that person IDs are unchanged from the Stanford source database. INSPECT and MedAlign are drawn from the same STARR-OMOP source. No source read states whether the cohorts overlap or whether IDs are shared across the three releases, so overlap is a possibility, not an established fact.
+**Mitigation.** Build with midnight_is_unknown_time=auto (not the default). For any task predicting within a day, check the share of input events at 00:00:00.
 
-**Mitigation.** When combining Stanford releases for training and testing, check subject overlap first.
+Problems: [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`time:date-only`](../problems/time/date-only.md) [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) · Evidence: [EV-0847](../evidence/EHRSHOT.md#EV-0847) ([rvandewater/OMOP_MEDS#54](https://github.com/rvandewater/OMOP_MEDS/issues/54)), [EV-0844](../evidence/EHRSHOT.md#EV-0844) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md)), [EV-0848](../evidence/EHRSHOT.md#EV-0848) ([rvandewater/OMOP_MEDS@5115be6: docs/convert/times.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/times.md)) · [finding page](../findings/EHRSHOT-L005.md)
 
-Problems: [`leakage:split`](../problems/leakage/split.md) [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) · Evidence: [EV-0841](../evidence/EHRSHOT.md#EV-0841) ([som-shahlab/ehrshot-benchmark#27](https://github.com/som-shahlab/ehrshot-benchmark/issues/27)), [EV-0842](../evidence/EHRSHOT.md#EV-0842) ([redivis.com/datasets/53gc-8rhx41kgt](https://redivis.com/datasets/53gc-8rhx41kgt)) · [finding page](../findings/EHRSHOT-I004.md)
+#### EHRSHOT-L004 · Billing rows without a visit that copy a visit-linked billing row keep their original date under OMOP_MEDS 0.7.0 { #EHRSHOT-L004 }
 
-#### EHRSHOT-I003 · Access needs a signed licence and CITI training; data may not be sent to non-HIPAA-compliant APIs { #EHRSHOT-I003 }
+<span class="sev sev-medium">medium</span> · scope: etl · inferred · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
 
-<span class="sev sev-info">info</span> · scope: dataset · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+An open OMOP_MEDS issue reports that the billing guard cannot move billing rows that have no visit_occurrence_id. Of 150,562 such rows in EHRSHOT v3.2, 53,763 are copies (same person, time and code) of a row that has a visit; the copy stays on the original date while the linked row moves to the visit end. The FEMR version behind the EHRSHOT release dropped such copies.
 
-Access requires a verified institutional email, the EHRSHOT data set licence, a research description and CITI training. The licence (modelled on PhysioNet 1.5.0) runs for 3 years, forbids sharing access, and asks that code for publications be shared. The Redivis usage text says that sending EHRSHOT data over a non-HIPAA-compliant API violates the agreement.
+**Mitigation.** Leave a blackout after admission for diagnosis-based inputs, or drop the visit-less copies before use.
 
-Problems: [`identity:access`](../problems/identity/access.md) · Evidence: [EV-0842](../evidence/EHRSHOT.md#EV-0842) ([redivis.com/datasets/53gc-8rhx41kgt](https://redivis.com/datasets/53gc-8rhx41kgt)), [EV-0867](../evidence/EHRSHOT.md#EV-0867) ([shahlab.stanford.edu/doku.php?id=ehrshot_license](https://shahlab.stanford.edu/doku.php?id=ehrshot_license)) · [finding page](../findings/EHRSHOT-I003.md)
+Problems: [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`etl:known-bug`](../problems/etl/known-bug.md) · Evidence: [EV-0845](../evidence/EHRSHOT.md#EV-0845) ([rvandewater/OMOP_MEDS#122](https://github.com/rvandewater/OMOP_MEDS/issues/122)), [EV-0846](../evidence/EHRSHOT.md#EV-0846) ([rvandewater/OMOP_MEDS@5115be6: docs/convert/record-type.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/record-type.md)) · [finding page](../findings/EHRSHOT-L004.md)
+
+#### EHRSHOT-T003 · The official MEDS release has no visit end and no discharge events { #EHRSHOT-T003 }
+
+<span class="sev sev-high">high</span> · scope: etl · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+convert_to_meds.py writes only subject_id, time (the event start), code, numeric_value, text_value, unit and omop_table; the FEMR event's end and visit_id are dropped. Visits are a single event at their start, so hospital and ICU discharge cannot be located. MEDS-DEV leaves hospital_discharge and icu_discharge undefined for EHRShot and marks all discharge-based tasks as not definable there.
+
+**Mitigation.** For discharge-based tasks use the EHRSHOT-OMOP tables (MEDS-DEV EHRShot-OMOP) or the original FEMR/CSV release, which keeps start and end.
+
+Problems: [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) [`meds-dev:task-support`](../problems/meds-dev/task-support.md) · Evidence: [EV-0851](../evidence/EHRSHOT.md#EV-0851) ([som-shahlab/ehrshot-benchmark@a7cfb52: ehrshot/scripts/convert_to_meds.py](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/scripts/convert_to_meds.py)), [EV-0852](../evidence/EHRSHOT.md#EV-0852) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot/README.md)) · [finding page](../findings/EHRSHOT-T003.md)
+
+#### EHRSHOT-T005 · In the raw OMOP tables half of the inpatient visits end before they start once date-only ends are placed naively { #EHRSHOT-T005 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+With OMOP_MEDS 0.6.0, 53% of Visit//IP visits ended before their start and 21% at it, because a date-only end and a timed start were resolved differently. With 0.7.0 and the auto midnight rule none ends before its start and 3.3% end at it; the median inpatient visit is 22 hours.
+
+Problems: [`time:date-only`](../problems/time/date-only.md) [`quality:known-errors`](../problems/quality/known-errors.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-0844](../evidence/EHRSHOT.md#EV-0844) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md)), [EV-0848](../evidence/EHRSHOT.md#EV-0848) ([rvandewater/OMOP_MEDS@5115be6: docs/convert/times.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/times.md)) · [finding page](../findings/EHRSHOT-T005.md)
+
+#### EHRSHOT-C005 · Codes are OMOP vocabulary codes plus Stanford-local vocabularies; codes.parquet has no descriptions { #EHRSHOT-C005 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+Codes are written as '&lt;vocabulary>/&lt;code>' (LOINC/..., SNOMED/..., Visit/IP) and include Stanford-local vocabularies (STANFORD_*) and CARE_SITE/&lt;id>. The conversion script writes an empty description for every code; an open issue reports that the released codes.parquet describes only STANFORD_* codes and one LOINC code. Diagnoses are found through SNOMED hierarchies, which the MEDS release does not ship.
+
+**Mitigation.** Take code descriptions and hierarchies from an OMOP vocabulary download (Athena).
+
+Problems: [`coding:local-ids`](../problems/coding/local-ids.md) [`coding:standard-vocab`](../problems/coding/standard-vocab.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) · Evidence: [EV-0851](../evidence/EHRSHOT.md#EV-0851) ([som-shahlab/ehrshot-benchmark@a7cfb52: ehrshot/scripts/convert_to_meds.py](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/scripts/convert_to_meds.py)), [EV-0861](../evidence/EHRSHOT.md#EV-0861) ([som-shahlab/ehrshot-benchmark#32](https://github.com/som-shahlab/ehrshot-benchmark/issues/32)), [EV-0852](../evidence/EHRSHOT.md#EV-0852) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot/README.md)) · [finding page](../findings/EHRSHOT-C005.md)
+
+#### EHRSHOT-C006 · Birth and death use pre-MEDS codes in the official release: SNOMED/3950001 and Condition Type/OMOP4822053 { #EHRSHOT-C006 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+The official MEDS release predates MEDS_BIRTH and MEDS_DEATH: birth is SNOMED/3950001 and death is Condition Type/OMOP4822053. Tools that look for the MEDS birth code fail; an open issue reports a tokenizer expecting another birth code. OMOP_MEDS builds emit MEDS_BIRTH and MEDS_DEATH.
+
+Problems: [`coding:value-conventions`](../problems/coding/value-conventions.md) [`meds-dev:predicates`](../problems/meds-dev/predicates.md) · Evidence: [EV-0860](../evidence/EHRSHOT.md#EV-0860) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot/predicates.yaml)), [EV-0862](../evidence/EHRSHOT.md#EV-0862) ([som-shahlab/ehrshot-benchmark#35](https://github.com/som-shahlab/ehrshot-benchmark/issues/35)), [EV-0844](../evidence/EHRSHOT.md#EV-0844) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md)) · [finding page](../findings/EHRSHOT-C006.md)
+
+#### EHRSHOT-E006 · EHRSHOT_OMOP_MEDS.zip was made with meds_etl 0.3.8, which has neither a billing guard nor a midnight rule { #EHRSHOT-E006 }
+
+<span class="sev sev-high">high</span> · scope: etl · inferred · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+The Redivis file list says EHRSHOT_OMOP_MEDS.zip is MEDS 0.3.3 produced by MEDS-ETL 0.3.8 (meds_etl_omop). That converter keeps datetimes at midnight, prefers source concepts, and does not move billing codes; it stores visit ends as a column. It is a third MEDS variant next to the official release and OMOP_MEDS builds.
+
+**Mitigation.** Prefer the official MEDS release or an OMOP_MEDS >= 0.7.0 build over this file for prediction tasks.
+
+Problems: [`etl:version-drift`](../problems/etl/version-drift.md) [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) · Evidence: [EV-0842](../evidence/EHRSHOT.md#EV-0842) ([redivis.com/datasets/53gc-8rhx41kgt](https://redivis.com/datasets/53gc-8rhx41kgt)), [EV-0847](../evidence/EHRSHOT.md#EV-0847) ([rvandewater/OMOP_MEDS#54](https://github.com/rvandewater/OMOP_MEDS/issues/54)) · [finding page](../findings/EHRSHOT-E006.md)
+
+#### EHRSHOT-E001 · The official MEDS release keeps raw numeric values; FEMR-era features were discretised by the models, not the data { #EHRSHOT-E001 }
+
+<span class="sev sev-info">info</span> · scope: etl · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+The maintainers confirm that the MEDS version keeps raw numeric values without decile discretisation.
+
+Problems: [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-0868](../evidence/EHRSHOT.md#EV-0868) ([som-shahlab/ehrshot-benchmark#34](https://github.com/som-shahlab/ehrshot-benchmark/issues/34)) · [finding page](../findings/EHRSHOT-E001.md)
+
+## Identity
+
+| | |
+|---|---|
+| Host | Redivis (Stanford Shah Lab) |
+| Landing page | [redivis.com/datasets/53gc-8rhx41kgt](https://redivis.com/datasets/53gc-8rhx41kgt) |
+| Access | Verified institutional email, EHRSHOT Data Set License 1.0, research description, CITI training; 7-10 business days; no redistribution |
+| Licence | EHRSHOT Data Set License 1.0 (credentialed; modelled on PhysioNet 1.5.0); benchmark code Apache 2.0 |
+| Latest version | v3.2 |
+| Released | 2025-01-22 |
+| Version checked at | [redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions](https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions) |
+| DOI | [10.57761/0gv9-nd83](https://doi.org/10.57761/0gv9-nd83) |
+| Population | Adults aged 19-88 with at least 10 events, selected per task from about 3.67M STARR-OMOP patients |
+| Sites | Stanford Medicine (Stanford Health Care and Lucile Packard Children's Hospital records in STARR-OMOP), single centre |
+| Years | Not recoverable (dates shifted to 2100-2200); source years not stated in the sources read |
+| Sizes (as publicly reported) | patients: 6739; events: 41661637; visits: 921499; tasks: 15; omop person rows: 6731; omop measurement rows: 40242868; omop death rows: 680 (ehrshot-benchmark README (patients, events, visits); Redivis table overview (OMOP row counts)) |
+
+### Versions
+
+| Version | Date | What changed | Source | Findings checked against it |
+|---|---|---|---|---|
+| <a id="version-v3.2"></a>v3.2 (latest) | 2025-01-22 |  |  | 44 |
+| <a id="version-v1.0"></a>v1.0 | 2024-05-07 | First Redivis version (creation date from the API; no public notes) | [source](https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions) |  |
+| <a id="version-v2.0"></a>v2.0 | 2024-06-01 | No public notes; splits were released in June 2024 per ehrshot-benchmark #2 | [source](https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions) |  |
+| <a id="version-v2.1"></a>v2.1 | 2024-06-28 | No public notes | [source](https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions) |  |
+| <a id="version-v2.2"></a>v2.2 | 2024-10-09 | No public notes | [source](https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions) |  |
+| <a id="version-v3.0"></a>v3.0 | 2024-12-11 | No public notes | [source](https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions) |  |
+| <a id="version-v3.1"></a>v3.1 | 2024-12-17 | No public notes | [source](https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions) |  |
+
+## Structure and time
+
+Person-level longitudinal timelines (median 7.8 years) with overlapping visits. Dates are shifted per patient into 2100-2200. Events without a time of day are at 23:59:00 (official release) or 23:59:59 (OMOP_MEDS). Visits have only a start event in the official MEDS release; the OMOP tables have visit_occurrence and visit_detail with ends.
+
+## Coding systems and units
+
+OMOP vocabularies as '&lt;vocab>/&lt;code>': SNOMED, LOINC, RxNorm, CPT4, ICD9CM/ICD10CM (source codes), Visit, Stanford-local STANFORD_* vocabularies, CARE_SITE/&lt;id>.
 
 ## Tables and components
 

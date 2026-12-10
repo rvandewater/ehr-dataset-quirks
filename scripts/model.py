@@ -125,6 +125,26 @@ class Model:
             if raw:
                 self.unnormalized.append(did)
                 self.profiles[did], self.findings[did], self.support[did] = {}, [], {}
+        # Findings fixed upstream are pruned from pages and graph; references to them are dropped.
+        self.resolved = [f for d in self.datasets for f in self.findings[d["id"]] if f.get("status") == "resolved"]
+        gone = {f["id"] for f in self.resolved}
+        if gone:
+            for d in self.datasets:
+                did = d["id"]
+                self.findings[did] = [f for f in self.findings[did] if f["id"] not in gone]
+                for f in self.findings[did]:
+                    if f.get("related"):
+                        f["related"] = [r for r in f["related"] if r["id"] not in gone]
+                for c in self.support[did].get("capabilities") or []:
+                    if c.get("findings"):
+                        c["findings"] = [x for x in c["findings"] if x not in gone]
+                for it in self.profiles[did].get("issue_log") or []:
+                    if it.get("findings"):
+                        it["findings"] = [x for x in it["findings"] if x not in gone]
+            self.links = [ln for ln in self.links if not ({ln.get("from"), ln.get("to")} & gone)]
+            for step in self.checklist.get("steps") or []:
+                if step.get("findings"):
+                    step["findings"] = [x for x in step["findings"] if x not in gone]
         self.all_findings = [f for d in self.datasets for f in self.findings[d["id"]]]
         self.finding_by_id = {f["id"]: f for f in self.all_findings}
         self.date = max([f["date_checked"] for f in self.all_findings] or [str(self.registry.get("enumerated_on", ""))])

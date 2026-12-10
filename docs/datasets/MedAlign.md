@@ -52,145 +52,13 @@ tags:
 
 The high-severity findings: each can silently invalidate a common task or a cross-dataset comparison.
 
-- [MedAlign-L001](../findings/MedAlign-L001.md): MedAlign is a test-only benchmark: no training split, and the README says not to train or fine-tune on it
-- [MedAlign-L002](../findings/MedAlign-L002.md): Records were chosen by retrieval against the instructions, so the cohort is selected on the questions
-- [MedAlign-M001](../findings/MedAlign-M001.md): 275 patients: too few for any prediction benchmark
+- [MedAlign-L001](../findings/MedAlign-L001.md) (data): MedAlign is a test-only benchmark: no training split, and the README says not to train or fine-tune on it
+- [MedAlign-L002](../findings/MedAlign-L002.md) (data): Records were chosen by retrieval against the instructions, so the cohort is selected on the questions
+- [MedAlign-M001](../findings/MedAlign-M001.md) (data): 275 patients: too few for any prediction benchmark
 
-## Identity
+## Problems in the data
 
-| | |
-|---|---|
-| Host | Redivis (Stanford Shah Lab) |
-| Landing page | [redivis.com/datasets/48nr-frxd97exb](https://redivis.com/datasets/48nr-frxd97exb) |
-| Access | MedAlign Data Set License 1.0, CITI training, DUA; 7-10 business days; no non-HIPAA-compliant APIs |
-| Licence | MedAlign Data Set License 1.0 |
-| Latest version | v1.3 |
-| Released | 2025-03-30 |
-| Version checked at | [redivis.com/api/v1/datasets/shahlab.medalign:48nr/versions](https://redivis.com/api/v1/datasets/shahlab.medalign:48nr/versions) |
-| DOI | [10.57761/5b7c-pm72](https://doi.org/10.57761/5b7c-pm72) |
-| Population | 275 patients retrieved for clinician instructions from a 77,200-patient subsample; 90+ removed |
-| Sites | Stanford Medicine |
-| Years | Not recoverable (dates jittered) |
-| Sizes (as publicly reported) | patients: 275; instructions: 983; reference responses: 303; notes: 46252; note types: 128; measurement rows: 248889; visit occurrence rows: 29252; death rows: 4 (README (instructions, responses, notes); Redivis table overview (row counts)) |
-
-### Versions
-
-| Version | Date | What changed | Source | Findings checked against it |
-|---|---|---|---|---|
-| <a id="version-v1.3"></a>v1.3 (latest) | 2025-03-30 |  |  | 20 |
-| <a id="version-v1.0"></a>v1.0 | 2024-12-06 | No public notes (creation date from the Redivis API) | [source](https://redivis.com/api/v1/datasets/shahlab.medalign:48nr/versions) |  |
-| <a id="version-v1.1"></a>v1.1 | 2025-01-22 | No public notes (creation date from the Redivis API) | [source](https://redivis.com/api/v1/datasets/shahlab.medalign:48nr/versions) |  |
-| <a id="version-v1.2"></a>v1.2 | 2025-02-15 | No public notes (creation date from the Redivis API) | [source](https://redivis.com/api/v1/datasets/shahlab.medalign:48nr/versions) |  |
-
-## Structure and time
-
-Person-level OMOP record; dates jittered per patient; each instruction is anchored at the record's last timestamp.
-
-## Coding systems and units
-
-OMOP vocabularies (STARR-OMOP); not verified per table.
-
-## MEDS ETL
-
-| | |
-|---|---|
-
-
-No dedicated MEDS ETL. A MEDS folder ships on Redivis (converter undocumented). The benchmark code renders OMOP as XML.
-
-**Other MEDS routes:**
-
-- [OMOP_MEDS](https://github.com/rvandewater/OMOP_MEDS): Generic OMOP route; does not emit note text
-- [meds_etl (meds_etl_omop)](https://github.com/Medical-Event-Data-Standard/meds_etl): Emits note_text as text value; superseded
-
-ETLs and releases in the graph: [OMOP_MEDS](../etls.md#OMOP_MEDS), [meds_etl](../etls.md#meds_etl).
-
-## MEDS-DEV status
-
-This dataset has no entry in `src/MEDS_DEV/datasets` at MEDS-DEV commit `ec07466`.
-
-## Defining tasks on this dataset
-
-What an author of an ACES task needs to know before defining or porting a task here. Code patterns are those given in the public ETL configuration and in the MEDS-DEV `predicates.yaml`; none was read from data. See the [porting checklist](../porting-checklist.md) for the order in which to check things.
-
-Patterns read from ETL release none (no MEDS-DEV entry).
-
-### Anchor events
-
-| Capability | Status | Code pattern | What to know | Findings | Evidence |
-|---|---|---|---|---|---|
-| [Hospital admission event](../capabilities/hospital_admission.md) | <span class="sev sev-info">unknown</span> |  | visit_occurrence has 29,252 rows; STARR visit types need local rules (see INSPECT). | [MedAlign-T001](../findings/MedAlign-T001.md) | [EV-0907](../evidence/MedAlign.md#EV-0907) |
-| [Hospital discharge event](../capabilities/hospital_discharge.md) | <span class="sev sev-info">unknown</span> |  | No MEDS-DEV predicates; not assessed on data. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
-| [ICU admission event](../capabilities/icu_admission.md) | <span class="sev sev-info">unknown</span> |  | visit_detail has 3,507 rows; ICU concept not verified. |  | [EV-0907](../evidence/MedAlign.md#EV-0907) |
-| [ICU discharge event](../capabilities/icu_discharge.md) | <span class="sev sev-info">unknown</span> |  | No MEDS-DEV predicates; not assessed on data. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
-| [Emergency department visit events](../capabilities/ed_visit.md) | <span class="sev sev-info">unknown</span> |  | No MEDS-DEV predicates; not assessed on data. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
-| [Death event](../capabilities/death.md) | <span class="sev sev-high">not possible</span> |  | 4 death rows. | [MedAlign-T002](../findings/MedAlign-T002.md) | [EV-0907](../evidence/MedAlign.md#EV-0907) |
-| [Birth event](../capabilities/birth.md) | <span class="sev sev-medium">caveat</span> | `MEDS_BIRTH` | From the person table via any OMOP converter; dates shifted. *(inferred)* | [MedAlign-L005](../findings/MedAlign-L005.md) | [EV-0880](../evidence/INSPECT.md#EV-0880) |
-| [Surgery or anaesthesia events](../capabilities/surgery.md) | <span class="sev sev-info">unknown</span> |  | No MEDS-DEV predicates; not assessed on data. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
-
-### Outcomes and follow-up
-
-| Capability | Status | Code pattern | What to know | Findings | Evidence |
-|---|---|---|---|---|---|
-| [In-hospital death identifiable](../capabilities/in_hospital_death.md) | <span class="sev sev-high">not possible</span> |  | 4 death rows. | [MedAlign-T002](../findings/MedAlign-T002.md) | [EV-0907](../evidence/MedAlign.md#EV-0907) |
-| [Death after discharge recorded](../capabilities/post_discharge_death.md) | <span class="sev sev-high">not possible</span> |  | 4 death rows. | [MedAlign-T002](../findings/MedAlign-T002.md) | [EV-0907](../evidence/MedAlign.md#EV-0907) |
-| [Readmissions linkable with real intervals](../capabilities/readmission_linkage.md) | <span class="sev sev-info">unknown</span> |  | No MEDS-DEV predicates; not assessed on data. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
-| [History before the index stay](../capabilities/longitudinal_history.md) | <span class="sev sev-ok">supported</span> |  | Full longitudinal records; median about 78k tokens. | [MedAlign-M005](../findings/MedAlign-M005.md) | [EV-0908](../evidence/MedAlign.md#EV-0908) |
-
-### Code families
-
-| Capability | Status | Code pattern | What to know | Findings | Evidence |
-|---|---|---|---|---|---|
-| [Diagnosis codes present](../capabilities/diagnosis_codes.md) | <span class="sev sev-medium">caveat</span> |  | condition_occurrence 60,427 rows; vocabulary not verified. *(inferred)* |  | [EV-0907](../evidence/MedAlign.md#EV-0907) |
-| [Diagnosis codes carry a meaningful time](../capabilities/diagnosis_codes_timestamped.md) | <span class="sev sev-medium">caveat</span> |  | STARR billing diagnoses are date-only and placed at visit start. *(inferred)* | [MedAlign-T001](../findings/MedAlign-T001.md) | [EV-0848](../evidence/EHRSHOT.md#EV-0848) |
-| [Procedure codes present](../capabilities/procedure_codes.md) | <span class="sev sev-medium">caveat</span> |  | procedure_occurrence 40,731 rows. *(inferred)* |  | [EV-0907](../evidence/MedAlign.md#EV-0907) |
-| [Discharge disposition](../capabilities/discharge_disposition.md) | <span class="sev sev-info">unknown</span> |  | No MEDS-DEV predicates; not assessed on data. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
-| [DRG or billing summary codes](../capabilities/drg.md) | <span class="sev sev-info">unknown</span> |  | No MEDS-DEV predicates; not assessed on data. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
-
-### Structure and time
-
-| Capability | Status | Code pattern | What to know | Findings | Evidence |
-|---|---|---|---|---|---|
-| [Subject is a person](../capabilities/subject_is_person.md) | <span class="sev sev-ok">supported</span> |  | 275 persons. |  | [EV-0907](../evidence/MedAlign.md#EV-0907) |
-| [Absolute timestamps](../capabilities/absolute_time.md) | <span class="sev sev-high">not possible</span> |  | Dates jittered per patient. | [MedAlign-L005](../findings/MedAlign-L005.md) | [EV-0907](../evidence/MedAlign.md#EV-0907) |
-| [Real time of day](../capabilities/time_of_day_resolution.md) | <span class="sev sev-medium">caveat</span> |  | Mixed; STARR fills unknown times with midnight. *(inferred)* | [MedAlign-T001](../findings/MedAlign-T001.md) | [EV-0848](../evidence/EHRSHOT.md#EV-0848) |
-| [End of record and censoring](../capabilities/end_of_record.md) | <span class="sev sev-medium">caveat</span> |  | Time anchor = last timestamp; observation_period has only 37 rows. | [MedAlign-L003](../findings/MedAlign-L003.md) [MedAlign-T002](../findings/MedAlign-T002.md) | [EV-0908](../evidence/MedAlign.md#EV-0908) [EV-0907](../evidence/MedAlign.md#EV-0907) |
-
-### Measurements
-
-| Capability | Status | Code pattern | What to know | Findings | Evidence |
-|---|---|---|---|---|---|
-| [Creatinine](../capabilities/creatinine.md) | <span class="sev sev-info">unknown</span> |  | measurement has 248,889 rows; codes and units not assessed. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
-| [Potassium](../capabilities/potassium.md) | <span class="sev sev-info">unknown</span> |  | measurement has 248,889 rows; codes and units not assessed. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
-| [Sodium](../capabilities/sodium.md) | <span class="sev sev-info">unknown</span> |  | measurement has 248,889 rows; codes and units not assessed. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
-| [Glucose](../capabilities/glucose.md) | <span class="sev sev-info">unknown</span> |  | measurement has 248,889 rows; codes and units not assessed. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
-| [Hemoglobin](../capabilities/hemoglobin.md) | <span class="sev sev-info">unknown</span> |  | measurement has 248,889 rows; codes and units not assessed. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
-| [Platelets](../capabilities/platelets.md) | <span class="sev sev-info">unknown</span> |  | measurement has 248,889 rows; codes and units not assessed. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
-| [White blood cell count](../capabilities/wbc.md) | <span class="sev sev-info">unknown</span> |  | measurement has 248,889 rows; codes and units not assessed. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
-| [Bicarbonate](../capabilities/bicarbonate.md) | <span class="sev sev-info">unknown</span> |  | measurement has 248,889 rows; codes and units not assessed. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
-| [Mean arterial pressure](../capabilities/map.md) | <span class="sev sev-info">unknown</span> |  | measurement has 248,889 rows; codes and units not assessed. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
-| [Oxygen saturation (SpO2)](../capabilities/spo2.md) | <span class="sev sev-info">unknown</span> |  | measurement has 248,889 rows; codes and units not assessed. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
-
-### Task-author notes
-
-| Capability | Status | Code pattern | What to know | Findings | Evidence |
-|---|---|---|---|---|---|
-| [Code families that leak labels](../capabilities/label_leak_families.md) | <span class="sev sev-medium">caveat</span> |  | Cohort chosen by retrieval; whole record is context; possible overlap with Stanford pretraining data. | [MedAlign-L002](../findings/MedAlign-L002.md) [MedAlign-L003](../findings/MedAlign-L003.md) [MedAlign-L004](../findings/MedAlign-L004.md) | [EV-0908](../evidence/MedAlign.md#EV-0908) |
-| [Cohort size and prevalence caveats](../capabilities/cohort_size_caveats.md) | <span class="sev sev-high">not possible</span> |  | 275 patients, test-only. | [MedAlign-M001](../findings/MedAlign-M001.md) [MedAlign-L001](../findings/MedAlign-L001.md) | [EV-0907](../evidence/MedAlign.md#EV-0907) |
-
-This dataset has no MEDS-DEV entry at commit `ec07466`, so no predicates are defined for it there.
-
-### Leakage to rule out before trusting a label
-
-- [MedAlign-L001](../findings/MedAlign-L001.md) <span class="sev sev-high">high</span> MedAlign is a test-only benchmark: no training split, and the README says not to train or fine-tune on it
-- [MedAlign-L002](../findings/MedAlign-L002.md) <span class="sev sev-high">high</span> Records were chosen by retrieval against the instructions, so the cohort is selected on the questions
-- [MedAlign-L003](../findings/MedAlign-L003.md) <span class="sev sev-medium">medium</span> The 'time anchor' of each record is its most recent timestamp; questions are asked at the end of the record
-- [MedAlign-L004](../findings/MedAlign-L004.md) <span class="sev sev-medium">medium</span> Same STARR-OMOP source as EHRSHOT and INSPECT and as Stanford-pretrained models; overlap is undocumented
-- [MedAlign-L005](../findings/MedAlign-L005.md) <span class="sev sev-medium">medium</span> Dates are jittered per patient; intervals are preserved
-- [MedAlign-L006](../findings/MedAlign-L006.md) <span class="sev sev-medium">medium</span> Note text is de-identified by hiding in plain sight: names and identifiers are replaced with realistic surrogates
-- [MedAlign-T001](../findings/MedAlign-T001.md) <span class="sev sev-medium">medium</span> STARR-OMOP conventions apply: unknown times stored as midnight, billing diagnoses at visit start
-
-## Findings
+Properties of the source dataset itself. Every MEDS build inherits them, whichever ETL produced it, so check them when defining or porting a task.
 
 ### Information leakage
 
@@ -350,14 +218,6 @@ An example instruction in the paper concerns a paediatric patient, and Redivis l
 
 Problems: [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-0908](../evidence/MedAlign.md#EV-0908) ([arxiv.org/abs/2308.14089v2](https://arxiv.org/abs/2308.14089v2)), [EV-0907](../evidence/MedAlign.md#EV-0907) ([redivis.com/datasets/48nr-frxd97exb](https://redivis.com/datasets/48nr-frxd97exb)) · [finding page](../findings/MedAlign-S002.md)
 
-#### MedAlign-S001 · No MEDS-DEV entry; a MEDS folder exists on Redivis but its ETL is undocumented { #MedAlign-S001 }
-
-<span class="sev sev-info">info</span> · scope: meds-dev · verified · version v1.3 (Redivis)
-
-MEDS-DEV has no MedAlign dataset. Redivis lists a 'MEDS' file table with 2 files; which converter and version made them is not stated in any source read. OMOP_MEDS documents Redivis exports of STARR data in general.
-
-Problems: [`meds-dev:task-support`](../problems/meds-dev/task-support.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-0911](../evidence/MedAlign.md#EV-0911) ([github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf87...](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets)), [EV-0907](../evidence/MedAlign.md#EV-0907) ([redivis.com/datasets/48nr-frxd97exb](https://redivis.com/datasets/48nr-frxd97exb)), [EV-0912](../evidence/MedAlign.md#EV-0912) ([rvandewater/OMOP_MEDS@5115be6: docs/convert/redivis.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/redivis.md)) · [finding page](../findings/MedAlign-S001.md)
-
 ### Identity and versions
 
 #### MedAlign-I002 · Access via Redivis with the MedAlign Data Set License 1.0 and CITI; no use with non-HIPAA-compliant APIs { #MedAlign-I002 }
@@ -375,6 +235,152 @@ Problems: [`identity:access`](../problems/identity/access.md) · Evidence: [EV-0
 Versions: v1.0 2024-12-06, v1.1 2025-01-22, v1.2 2025-02-15, v1.3 2025-03-30. No change notes are public. The instruction file is named medalign_instructions_responses_v1_2.zip under v1.3.
 
 Problems: [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-0910](../evidence/MedAlign.md#EV-0910) ([redivis.com/api/v1/datasets/shahlab.medalign:48nr/versions](https://redivis.com/api/v1/datasets/shahlab.medalign:48nr/versions)), [EV-0907](../evidence/MedAlign.md#EV-0907) ([redivis.com/datasets/48nr-frxd97exb](https://redivis.com/datasets/48nr-frxd97exb)) · [finding page](../findings/MedAlign-I001.md)
+
+## Defining tasks on this dataset
+
+What an author of an ACES task needs to know before defining or porting a task here. Code patterns are those given in the public ETL configuration and in the MEDS-DEV `predicates.yaml`; none was read from data. See the [porting checklist](../porting-checklist.md) for the order in which to check things.
+
+Patterns read from ETL release none (no MEDS-DEV entry).
+
+### Anchor events
+
+| Capability | Status | Code pattern | What to know | Findings | Evidence |
+|---|---|---|---|---|---|
+| [Hospital admission event](../capabilities/hospital_admission.md) | <span class="sev sev-info">unknown</span> |  | visit_occurrence has 29,252 rows; STARR visit types need local rules (see INSPECT). | [MedAlign-T001](../findings/MedAlign-T001.md) | [EV-0907](../evidence/MedAlign.md#EV-0907) |
+| [Hospital discharge event](../capabilities/hospital_discharge.md) | <span class="sev sev-info">unknown</span> |  | No MEDS-DEV predicates; not assessed on data. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
+| [ICU admission event](../capabilities/icu_admission.md) | <span class="sev sev-info">unknown</span> |  | visit_detail has 3,507 rows; ICU concept not verified. |  | [EV-0907](../evidence/MedAlign.md#EV-0907) |
+| [ICU discharge event](../capabilities/icu_discharge.md) | <span class="sev sev-info">unknown</span> |  | No MEDS-DEV predicates; not assessed on data. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
+| [Emergency department visit events](../capabilities/ed_visit.md) | <span class="sev sev-info">unknown</span> |  | No MEDS-DEV predicates; not assessed on data. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
+| [Death event](../capabilities/death.md) | <span class="sev sev-high">not possible</span> |  | 4 death rows. | [MedAlign-T002](../findings/MedAlign-T002.md) | [EV-0907](../evidence/MedAlign.md#EV-0907) |
+| [Birth event](../capabilities/birth.md) | <span class="sev sev-medium">caveat</span> | `MEDS_BIRTH` | From the person table via any OMOP converter; dates shifted. *(inferred)* | [MedAlign-L005](../findings/MedAlign-L005.md) | [EV-0880](../evidence/INSPECT.md#EV-0880) |
+| [Surgery or anaesthesia events](../capabilities/surgery.md) | <span class="sev sev-info">unknown</span> |  | No MEDS-DEV predicates; not assessed on data. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
+
+### Outcomes and follow-up
+
+| Capability | Status | Code pattern | What to know | Findings | Evidence |
+|---|---|---|---|---|---|
+| [In-hospital death identifiable](../capabilities/in_hospital_death.md) | <span class="sev sev-high">not possible</span> |  | 4 death rows. | [MedAlign-T002](../findings/MedAlign-T002.md) | [EV-0907](../evidence/MedAlign.md#EV-0907) |
+| [Death after discharge recorded](../capabilities/post_discharge_death.md) | <span class="sev sev-high">not possible</span> |  | 4 death rows. | [MedAlign-T002](../findings/MedAlign-T002.md) | [EV-0907](../evidence/MedAlign.md#EV-0907) |
+| [Readmissions linkable with real intervals](../capabilities/readmission_linkage.md) | <span class="sev sev-info">unknown</span> |  | No MEDS-DEV predicates; not assessed on data. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
+| [History before the index stay](../capabilities/longitudinal_history.md) | <span class="sev sev-ok">supported</span> |  | Full longitudinal records; median about 78k tokens. | [MedAlign-M005](../findings/MedAlign-M005.md) | [EV-0908](../evidence/MedAlign.md#EV-0908) |
+
+### Code families
+
+| Capability | Status | Code pattern | What to know | Findings | Evidence |
+|---|---|---|---|---|---|
+| [Diagnosis codes present](../capabilities/diagnosis_codes.md) | <span class="sev sev-medium">caveat</span> |  | condition_occurrence 60,427 rows; vocabulary not verified. *(inferred)* |  | [EV-0907](../evidence/MedAlign.md#EV-0907) |
+| [Diagnosis codes carry a meaningful time](../capabilities/diagnosis_codes_timestamped.md) | <span class="sev sev-medium">caveat</span> |  | STARR billing diagnoses are date-only and placed at visit start. *(inferred)* | [MedAlign-T001](../findings/MedAlign-T001.md) | [EV-0848](../evidence/EHRSHOT.md#EV-0848) |
+| [Procedure codes present](../capabilities/procedure_codes.md) | <span class="sev sev-medium">caveat</span> |  | procedure_occurrence 40,731 rows. *(inferred)* |  | [EV-0907](../evidence/MedAlign.md#EV-0907) |
+| [Discharge disposition](../capabilities/discharge_disposition.md) | <span class="sev sev-info">unknown</span> |  | No MEDS-DEV predicates; not assessed on data. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
+| [DRG or billing summary codes](../capabilities/drg.md) | <span class="sev sev-info">unknown</span> |  | No MEDS-DEV predicates; not assessed on data. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
+
+### Structure and time
+
+| Capability | Status | Code pattern | What to know | Findings | Evidence |
+|---|---|---|---|---|---|
+| [Subject is a person](../capabilities/subject_is_person.md) | <span class="sev sev-ok">supported</span> |  | 275 persons. |  | [EV-0907](../evidence/MedAlign.md#EV-0907) |
+| [Absolute timestamps](../capabilities/absolute_time.md) | <span class="sev sev-high">not possible</span> |  | Dates jittered per patient. | [MedAlign-L005](../findings/MedAlign-L005.md) | [EV-0907](../evidence/MedAlign.md#EV-0907) |
+| [Real time of day](../capabilities/time_of_day_resolution.md) | <span class="sev sev-medium">caveat</span> |  | Mixed; STARR fills unknown times with midnight. *(inferred)* | [MedAlign-T001](../findings/MedAlign-T001.md) | [EV-0848](../evidence/EHRSHOT.md#EV-0848) |
+| [End of record and censoring](../capabilities/end_of_record.md) | <span class="sev sev-medium">caveat</span> |  | Time anchor = last timestamp; observation_period has only 37 rows. | [MedAlign-L003](../findings/MedAlign-L003.md) [MedAlign-T002](../findings/MedAlign-T002.md) | [EV-0908](../evidence/MedAlign.md#EV-0908) [EV-0907](../evidence/MedAlign.md#EV-0907) |
+
+### Measurements
+
+| Capability | Status | Code pattern | What to know | Findings | Evidence |
+|---|---|---|---|---|---|
+| [Creatinine](../capabilities/creatinine.md) | <span class="sev sev-info">unknown</span> |  | measurement has 248,889 rows; codes and units not assessed. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
+| [Potassium](../capabilities/potassium.md) | <span class="sev sev-info">unknown</span> |  | measurement has 248,889 rows; codes and units not assessed. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
+| [Sodium](../capabilities/sodium.md) | <span class="sev sev-info">unknown</span> |  | measurement has 248,889 rows; codes and units not assessed. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
+| [Glucose](../capabilities/glucose.md) | <span class="sev sev-info">unknown</span> |  | measurement has 248,889 rows; codes and units not assessed. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
+| [Hemoglobin](../capabilities/hemoglobin.md) | <span class="sev sev-info">unknown</span> |  | measurement has 248,889 rows; codes and units not assessed. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
+| [Platelets](../capabilities/platelets.md) | <span class="sev sev-info">unknown</span> |  | measurement has 248,889 rows; codes and units not assessed. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
+| [White blood cell count](../capabilities/wbc.md) | <span class="sev sev-info">unknown</span> |  | measurement has 248,889 rows; codes and units not assessed. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
+| [Bicarbonate](../capabilities/bicarbonate.md) | <span class="sev sev-info">unknown</span> |  | measurement has 248,889 rows; codes and units not assessed. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
+| [Mean arterial pressure](../capabilities/map.md) | <span class="sev sev-info">unknown</span> |  | measurement has 248,889 rows; codes and units not assessed. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
+| [Oxygen saturation (SpO2)](../capabilities/spo2.md) | <span class="sev sev-info">unknown</span> |  | measurement has 248,889 rows; codes and units not assessed. |  | [EV-0911](../evidence/MedAlign.md#EV-0911) |
+
+### Task-author notes
+
+| Capability | Status | Code pattern | What to know | Findings | Evidence |
+|---|---|---|---|---|---|
+| [Code families that leak labels](../capabilities/label_leak_families.md) | <span class="sev sev-medium">caveat</span> |  | Cohort chosen by retrieval; whole record is context; possible overlap with Stanford pretraining data. | [MedAlign-L002](../findings/MedAlign-L002.md) [MedAlign-L003](../findings/MedAlign-L003.md) [MedAlign-L004](../findings/MedAlign-L004.md) | [EV-0908](../evidence/MedAlign.md#EV-0908) |
+| [Cohort size and prevalence caveats](../capabilities/cohort_size_caveats.md) | <span class="sev sev-high">not possible</span> |  | 275 patients, test-only. | [MedAlign-M001](../findings/MedAlign-M001.md) [MedAlign-L001](../findings/MedAlign-L001.md) | [EV-0907](../evidence/MedAlign.md#EV-0907) |
+
+This dataset has no MEDS-DEV entry at commit `ec07466`, so no predicates are defined for it there.
+
+### Leakage to rule out before trusting a label
+
+- [MedAlign-L001](../findings/MedAlign-L001.md) <span class="sev sev-high">high</span> MedAlign is a test-only benchmark: no training split, and the README says not to train or fine-tune on it
+- [MedAlign-L002](../findings/MedAlign-L002.md) <span class="sev sev-high">high</span> Records were chosen by retrieval against the instructions, so the cohort is selected on the questions
+- [MedAlign-L003](../findings/MedAlign-L003.md) <span class="sev sev-medium">medium</span> The 'time anchor' of each record is its most recent timestamp; questions are asked at the end of the record
+- [MedAlign-L004](../findings/MedAlign-L004.md) <span class="sev sev-medium">medium</span> Same STARR-OMOP source as EHRSHOT and INSPECT and as Stanford-pretrained models; overlap is undocumented
+- [MedAlign-L005](../findings/MedAlign-L005.md) <span class="sev sev-medium">medium</span> Dates are jittered per patient; intervals are preserved
+- [MedAlign-L006](../findings/MedAlign-L006.md) <span class="sev sev-medium">medium</span> Note text is de-identified by hiding in plain sight: names and identifiers are replaced with realistic surrogates
+- [MedAlign-T001](../findings/MedAlign-T001.md) <span class="sev sev-medium">medium</span> STARR-OMOP conventions apply: unknown times stored as midnight, billing diagnoses at visit start
+
+## MEDS-DEV status
+
+This dataset has no entry in `src/MEDS_DEV/datasets` at MEDS-DEV commit `ec07466`.
+
+### Findings about the MEDS-DEV entry
+
+Task listings and predicates in MEDS-DEV for this dataset.
+
+#### MedAlign-S001 · No MEDS-DEV entry; a MEDS folder exists on Redivis but its ETL is undocumented { #MedAlign-S001 }
+
+<span class="sev sev-info">info</span> · scope: meds-dev · verified · version v1.3 (Redivis)
+
+MEDS-DEV has no MedAlign dataset. Redivis lists a 'MEDS' file table with 2 files; which converter and version made them is not stated in any source read. OMOP_MEDS documents Redivis exports of STARR data in general.
+
+Problems: [`meds-dev:task-support`](../problems/meds-dev/task-support.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-0911](../evidence/MedAlign.md#EV-0911) ([github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf87...](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets)), [EV-0907](../evidence/MedAlign.md#EV-0907) ([redivis.com/datasets/48nr-frxd97exb](https://redivis.com/datasets/48nr-frxd97exb)), [EV-0912](../evidence/MedAlign.md#EV-0912) ([rvandewater/OMOP_MEDS@5115be6: docs/convert/redivis.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/redivis.md)) · [finding page](../findings/MedAlign-S001.md)
+
+## MEDS ETL
+
+| | |
+|---|---|
+
+
+No dedicated MEDS ETL. A MEDS folder ships on Redivis (converter undocumented). The benchmark code renders OMOP as XML.
+
+**Other MEDS routes:**
+
+- [OMOP_MEDS](https://github.com/rvandewater/OMOP_MEDS): Generic OMOP route; does not emit note text
+- [meds_etl (meds_etl_omop)](https://github.com/Medical-Event-Data-Standard/meds_etl): Emits note_text as text value; superseded
+
+ETLs and releases in the graph: [OMOP_MEDS](../etls.md#OMOP_MEDS), [meds_etl](../etls.md#meds_etl).
+
+## Identity
+
+| | |
+|---|---|
+| Host | Redivis (Stanford Shah Lab) |
+| Landing page | [redivis.com/datasets/48nr-frxd97exb](https://redivis.com/datasets/48nr-frxd97exb) |
+| Access | MedAlign Data Set License 1.0, CITI training, DUA; 7-10 business days; no non-HIPAA-compliant APIs |
+| Licence | MedAlign Data Set License 1.0 |
+| Latest version | v1.3 |
+| Released | 2025-03-30 |
+| Version checked at | [redivis.com/api/v1/datasets/shahlab.medalign:48nr/versions](https://redivis.com/api/v1/datasets/shahlab.medalign:48nr/versions) |
+| DOI | [10.57761/5b7c-pm72](https://doi.org/10.57761/5b7c-pm72) |
+| Population | 275 patients retrieved for clinician instructions from a 77,200-patient subsample; 90+ removed |
+| Sites | Stanford Medicine |
+| Years | Not recoverable (dates jittered) |
+| Sizes (as publicly reported) | patients: 275; instructions: 983; reference responses: 303; notes: 46252; note types: 128; measurement rows: 248889; visit occurrence rows: 29252; death rows: 4 (README (instructions, responses, notes); Redivis table overview (row counts)) |
+
+### Versions
+
+| Version | Date | What changed | Source | Findings checked against it |
+|---|---|---|---|---|
+| <a id="version-v1.3"></a>v1.3 (latest) | 2025-03-30 |  |  | 20 |
+| <a id="version-v1.0"></a>v1.0 | 2024-12-06 | No public notes (creation date from the Redivis API) | [source](https://redivis.com/api/v1/datasets/shahlab.medalign:48nr/versions) |  |
+| <a id="version-v1.1"></a>v1.1 | 2025-01-22 | No public notes (creation date from the Redivis API) | [source](https://redivis.com/api/v1/datasets/shahlab.medalign:48nr/versions) |  |
+| <a id="version-v1.2"></a>v1.2 | 2025-02-15 | No public notes (creation date from the Redivis API) | [source](https://redivis.com/api/v1/datasets/shahlab.medalign:48nr/versions) |  |
+
+## Structure and time
+
+Person-level OMOP record; dates jittered per patient; each instruction is anchored at the record's last timestamp.
+
+## Coding systems and units
+
+OMOP vocabularies (STARR-OMOP); not verified per table.
 
 ## Tables and components
 

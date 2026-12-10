@@ -52,72 +52,190 @@ tags:
 
 The high-severity findings: each can silently invalidate a common task or a cross-dataset comparison.
 
-- [K-MIMIC-L001](../findings/K-MIMIC-L001.md): 11-19% of bedside and laboratory events are timestamped after hospital discharge
-- [K-MIMIC-L002](../findings/K-MIMIC-L002.md): Every deceased subject has events after the death time
-- [K-MIMIC-L003](../findings/K-MIMIC-L003.md): 26 admissions flagged as in-hospital deaths have no death time and look alive in MEDS
-- [K-MIMIC-L005](../findings/K-MIMIC-L005.md): Only in-hospital deaths are recorded; 82 of 88 death times fall after ICU discharge
-- [K-MIMIC-T001](../findings/K-MIMIC-T001.md): One hospital admission and one ICU stay per subject
-- [K-MIMIC-C001](../findings/K-MIMIC-C001.md): Diagnoses are KCD-8 with only 17 distinct codes; the rest are pooled as Others
-- [K-MIMIC-Q001](../findings/K-MIMIC-Q001.md): The data are GAN-generated (EHR-safe) from SNUH ICU records as 30 hourly frames per admission
-- [K-MIMIC-E001](../findings/K-MIMIC-E001.md): The ji-ch01 conversion stamps diagnoses at admission time, leaking discharge diagnoses
+- [K-MIMIC-L001](../findings/K-MIMIC-L001.md) (data): 11-19% of bedside and laboratory events are timestamped after hospital discharge
+- [K-MIMIC-L002](../findings/K-MIMIC-L002.md) (data): Every deceased subject has events after the death time
+- [K-MIMIC-L003](../findings/K-MIMIC-L003.md) (data): 26 admissions flagged as in-hospital deaths have no death time and look alive in MEDS
+- [K-MIMIC-L005](../findings/K-MIMIC-L005.md) (data): Only in-hospital deaths are recorded; 82 of 88 death times fall after ICU discharge
+- [K-MIMIC-T001](../findings/K-MIMIC-T001.md) (data): One hospital admission and one ICU stay per subject
+- [K-MIMIC-C001](../findings/K-MIMIC-C001.md) (data): Diagnoses are KCD-8 with only 17 distinct codes; the rest are pooled as Others
+- [K-MIMIC-Q001](../findings/K-MIMIC-Q001.md) (data): The data are GAN-generated (EHR-safe) from SNUH ICU records as 30 hourly frames per admission
+- [K-MIMIC-E001](../findings/K-MIMIC-E001.md) (ETL): The ji-ch01 conversion stamps diagnoses at admission time, leaking discharge diagnoses
 
-## Identity
+## Problems in the data
 
-| | |
-|---|---|
-| Host | KHDP (Korean Health Data Platform) |
-| Landing page | [khdp.net/database/data-search-detail/SYN-ICU](https://khdp.net/database/data-search-detail/SYN-ICU) |
-| Access | Open per the landing page ('Freely available'); the ETL README and MEDS-DEV PR describe registration and approval |
-| Licence | CC-BY-4.0 |
-| Latest version | 2.0.0 |
-| Released | 2025-11-25 |
-| Version checked at | [khdp.net/database/data-search-detail/SYN-ICU](https://khdp.net/database/data-search-detail/SYN-ICU) |
-| DOI | [10.23421/2025.0723](https://doi.org/10.23421/2025.0723) |
-| Population | Synthetic ICU stays; landing page says 1,000 ICU stay cases, ETLs report 1,328 subjects (one admission and one ICU stay each). |
-| Sites | Generated from Seoul National University Hospital ICU records (K-MIMIC format), Republic of Korea. |
-| Years | Not stated; dates shifted to future years |
-| Sizes (as publicly reported) | 1,328 subjects; 1,572,953 MEDS events and 288 codes with K_MIMIC_MEDS; 88 timed deaths. ([source](https://github.com/rvandewater/K_MIMIC_MEDS/pull/1)) |
+Properties of the source dataset itself. Every MEDS build inherits them, whichever ETL produced it, so check them when defining or porting a task.
 
-### Versions
+### Information leakage
 
-| Version | Date | What changed | Source | Findings checked against it |
-|---|---|---|---|---|
-| <a id="version-2.0.0"></a>2.0.0 (latest) | 2025-11-25 |  |  | 4 |
-| <a id="version-1.0.0"></a>1.0.0 | 2025-09-03 | First version (DOI 10.23421/2025.0714). | [source](https://khdp.net/database/data-search-detail/SYN-ICU?version=1.0.0) |  |
-| <a id="version-unspecified-SYN-ICU-release-as-read-by-the-ETLs"></a>unspecified (SYN-ICU release as read by the ETLs) |  | Label used here for facts measured by the ETL authors on their download; neither ETL records the KHDP version. | [source](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md) | 21 |
+#### K-MIMIC-L001 · 11-19% of bedside and laboratory events are timestamped after hospital discharge { #K-MIMIC-L001 }
 
-## Structure and time
+<span class="sev sev-high">high</span> · scope: dataset · verified · version unspecified (SYN-ICU release as read by the ETLs)
 
-MIMIC-IV-like layout: patients, admissions, transfers, icustays, diagnoses_icd, procedures_icd, labevents, emar and emar_detail, chartevents, inputevents, outputevents, procedureevents and two dictionaries, shipped as one Excel workbook per table with a syn_ prefix. One admission and one ICU stay per subject. **Dates are in the far future (shifted-style); birth is known by year only.** Generated as 30 hourly frames per admission (5 pre-ICU, 20 ICU, 5 post-ICU). Events can fall after discharge and after death.
+In the release, 15.5% of chart events, 10.7% of lab events, 14.7% of eMAR records, 16.1% of output events, 19.1% of input events and 18.6% of procedure events fall after the admission's discharge time (median delay about 6 h, maximum about 26 h); 31% of ICU events fall after the ICU stay's outtime. K_MIMIC_MEDS keeps them as recorded. Whole-stay features include post-discharge values, and windows that end at discharge or death can see later events.
 
-## Coding systems and units
+**Mitigation.** Drop each subject's events after HOSPITAL_DISCHARGE (or after ICU_DISCHARGE for ICU-scoped tasks) before tensorising; the ETL README gives a polars snippet.
 
-Diagnoses: KCD-8 (Korean ICD-10 derivative), undotted, 17 codes plus Others. ICD procedures: labelled ICD9CM, only dotted codes are ICD-9-CM. Labs and chart items: local item ids; labs also carry Korean EDI codes. Units include Korean and non-ASCII spellings. Medications: local medication ids in eMAR.
+Problems: [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) [`quality:synthetic-fidelity`](../problems/quality/synthetic-fidelity.md) · Evidence: [EV-1640](../evidence/K-MIMIC.md#EV-1640) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L120-L138](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L120-L138)), [EV-1641](../evidence/K-MIMIC.md#EV-1641) ([rvandewater/K_MIMIC_MEDS@de3f383: src/K_MIMIC_MEDS/configs/event_configs.yaml#L22-L25](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L22-L25)) · [finding page](../findings/K-MIMIC-L001.md)
 
-## MEDS ETL
+#### K-MIMIC-L002 · Every deceased subject has events after the death time { #K-MIMIC-L002 }
 
-| | |
-|---|---|
-| Repository | [github.com/rvandewater/K_MIMIC_MEDS](https://github.com/rvandewater/K_MIMIC_MEDS) |
-| Version read | HEAD (no release) |
-| Commit read | `de3f383b69c0570c63aaf433cf97d7d447581931` |
-| Builds on | MEDS-Extract 0.9 (MESSY config plus an xlsx-to-parquet pre-stage) |
+<span class="sev sev-high">high</span> · scope: dataset · verified · version unspecified (SYN-ICU release as read by the ETLs)
 
-Keeps the source as recorded and filters nothing. Diagnoses and ICD procedures at discharge; lab results at storetime with a separate specimen event at charttime; death from deathtime, else dod. No tag, no PyPI package as of 2026-12-09.
+All 88 subjects with a death time have events after MEDS_DEATH: 8,842 of their 123,676 timed events (7.1%). Death always precedes the hospital discharge time, so post-death events include charted values, labs and the discharge event itself. A model can learn that data continue after the label time, and input windows that extend past death carry values from a period when the patient is recorded as dead.
 
-**Tables mapped:** syn_patients; syn_admissions; syn_transfers; syn_icustays; syn_diagnoses_icd; syn_procedures_icd; syn_labevents; syn_emar; syn_emar_detail; syn_chartevents; syn_procedureevents; syn_inputevents; syn_outputevents; syn_d_items; syn_d_labitems
+**Mitigation.** Truncate each subject at MEDS_DEATH; never use windows that extend past the death time.
 
-**Tables not mapped:** columns only: hospital_expire_flag, icu_expire_flag, procedureevents.value, storetime of chart/input/output events
+Problems: [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) [`leakage:death-source`](../problems/leakage/death-source.md) [`quality:synthetic-fidelity`](../problems/quality/synthetic-fidelity.md) · Evidence: [EV-1642](../evidence/K-MIMIC.md#EV-1642) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L140-L143](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L140-L143)) · [finding page](../findings/K-MIMIC-L002.md)
 
-**Other MEDS routes:**
+#### K-MIMIC-L003 · 26 admissions flagged as in-hospital deaths have no death time and look alive in MEDS { #K-MIMIC-L003 }
 
-- 
+<span class="sev sev-high">high</span> · scope: dataset · verified · version unspecified (SYN-ICU release as read by the ETLs)
 
-ETLs and releases in the graph: [K_MIMIC_MEDS](../etls.md#K_MIMIC_MEDS), [K-MIMIC-MEDS](../etls.md#K-MIMIC-MEDS).
+hospital_expire_flag is 1 for 114 admissions, but only 88 have a deathtime (and dod); icu_expire_flag is 1 for those 88. K_MIMIC_MEDS emits MEDS_DEATH only from recorded times and does not extract the flags, so 26 flagged subjects end with a HOSPITAL_DISCHARGE event and count as survivors. MEDS-DEV PR #372 overrides the death predicate to or(MEDS_DEATH, HOSPITAL_DISCHARGE//Died), which recovers 23 of the 26; three remain unlabelled.
 
-## MEDS-DEV status
+**Mitigation.** Use a death predicate that also matches HOSPITAL_DISCHARGE//Died, and state it.
 
-This dataset has no entry in `src/MEDS_DEV/datasets` at MEDS-DEV commit `ec07466`.
+Problems: [`leakage:death-source`](../problems/leakage/death-source.md) [`missing:death-followup`](../problems/missing/death-followup.md) [`quality:synthetic-fidelity`](../problems/quality/synthetic-fidelity.md) · Evidence: [EV-1643](../evidence/K-MIMIC.md#EV-1643) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L145-L152](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L145-L152)), [EV-1644](../evidence/K-MIMIC.md#EV-1644) ([Medical-Event-Data-Standard/MEDS-DEV#372](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/372)) · [finding page](../findings/K-MIMIC-L003.md)
+
+#### K-MIMIC-L005 · Only in-hospital deaths are recorded; 82 of 88 death times fall after ICU discharge { #K-MIMIC-L005 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version unspecified (SYN-ICU release as read by the ETLs)
+
+There are no deaths after discharge, so post-discharge and long-horizon mortality cannot be labelled (28-, 90- and 365-day horizons equal the 7-day one). 82 of the 88 death times fall after the ICU discharge although before the hospital discharge, so in-ICU mortality has fewer than 10 positives. The ji-ch01 benchmark found the same: 2 positives for ICU mortality at 24 h.
+
+Problems: [`missing:death-followup`](../problems/missing/death-followup.md) [`leakage:death-source`](../problems/leakage/death-source.md) [`quality:synthetic-fidelity`](../problems/quality/synthetic-fidelity.md) · Evidence: [EV-1646](../evidence/K-MIMIC.md#EV-1646) ([Medical-Event-Data-Standard/MEDS-DEV@16184f8: src/MEDS_DEV/datasets/K-MIMIC/README.md#L73-L85](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/README.md#L73-L85)), [EV-1639](../evidence/K-MIMIC.md#EV-1639) ([ji-ch01/K-MIMIC-MEDS@61fb383: README.md](https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/README.md)) · [finding page](../findings/K-MIMIC-L005.md)
+
+### Missing data
+
+#### K-MIMIC-M001 · Several columns are empty in the release: admission location, language, ethnicity, input rate { #K-MIMIC-M001 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version unspecified (SYN-ICU release as read by the ETLs)
+
+admission_location, language, ethnicity and inputevents.rate are empty, so HOSPITAL_ADMISSION codes end in //UNK and no LANGUAGE// or RACE// events appear. A nationality column (Korean or foreign) exists. Reference ranges use the literal string 'nan' for none.
+
+Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) · Evidence: [EV-1667](../evidence/K-MIMIC.md#EV-1667) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L104-L108](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L104-L108)), [EV-1668](../evidence/K-MIMIC.md#EV-1668) ([rvandewater/K_MIMIC_MEDS@de3f383: src/K_MIMIC_MEDS/configs/event_configs.yaml#L98-L146](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L98-L146)) · [finding page](../findings/K-MIMIC-M001.md)
+
+### Time and structure
+
+#### K-MIMIC-T001 · One hospital admission and one ICU stay per subject { #K-MIMIC-T001 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version unspecified (SYN-ICU release as read by the ETLs)
+
+Each of the 1,328 subjects has exactly one admission and one ICU stay. There is no history before the stay and nothing after it, so readmission, new-diagnosis and disease-progression tasks have no positive labels, and icu_transfer has no negatives (everyone has an ICU stay). The cohort is ICU patients only.
+
+Problems: [`structure:stay-definition`](../problems/structure/stay-definition.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-1647](../evidence/K-MIMIC.md#EV-1647) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L190-L195](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L190-L195)), [EV-1648](../evidence/K-MIMIC.md#EV-1648) ([Medical-Event-Data-Standard/MEDS-DEV@16184f8: src/MEDS_DEV/datasets/K-MIMIC/README.md#L75-L94](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/README.md#L75-L94)) · [finding page](../findings/K-MIMIC-T001.md)
+
+#### K-MIMIC-T002 · Dates are shifted into the far future; pandas nanosecond timestamps overflow { #K-MIMIC-T002 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version unspecified (SYN-ICU release as read by the ETLs)
+
+Timestamps are de-identified-style future dates. The ji-ch01 README reports years from 2795 and that 74% of events have a year above 2262, the limit of nanosecond datetimes, so microsecond precision is required. anchor_year equals the admission year in this release. Absolute dates, seasons and calendar years have no meaning.
+
+**Mitigation.** Use datetime64[us] (polars/pyarrow default); never cast to pandas datetime64[ns].
+
+Problems: [`time:date-shifted`](../problems/time/date-shifted.md) · Evidence: [EV-1639](../evidence/K-MIMIC.md#EV-1639) ([ji-ch01/K-MIMIC-MEDS@61fb383: README.md](https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/README.md)), [EV-1649](../evidence/K-MIMIC.md#EV-1649) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L196-L197](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L196-L197)) · [finding page](../findings/K-MIMIC-T002.md)
+
+#### K-MIMIC-T003 · Birth is known by year only, and 79 subjects have no birth event { #K-MIMIC-T003 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version unspecified (SYN-ICU release as read by the ETLs)
+
+MEDS_BIRTH is 1 January of anchor_year - anchor_age. 79 subjects have no anchor_age and so no MEDS_BIRTH; age criteria in tasks silently drop or mishandle them. Age is exact only to the year.
+
+Problems: [`time:resolution`](../problems/time/resolution.md) [`missing:concept-absent`](../problems/missing/concept-absent.md) · Evidence: [EV-1649](../evidence/K-MIMIC.md#EV-1649) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L196-L197](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L196-L197)), [EV-1650](../evidence/K-MIMIC.md#EV-1650) ([rvandewater/K_MIMIC_MEDS@de3f383: src/K_MIMIC_MEDS/configs/event_configs.yaml#L63-L67](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L63-L67)), [EV-1639](../evidence/K-MIMIC.md#EV-1639) ([ji-ch01/K-MIMIC-MEDS@61fb383: README.md](https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/README.md)) · [finding page](../findings/K-MIMIC-T003.md)
+
+### Coding systems, units and values
+
+#### K-MIMIC-C001 · Diagnoses are KCD-8 with only 17 distinct codes; the rest are pooled as Others { #K-MIMIC-C001 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version unspecified (SYN-ICU release as read by the ETLs)
+
+Diagnoses use KCD (Korean Classification of Diseases, an ICD-10 derivative), written undotted with the version label as a code part (DIAGNOSIS//KCD8//I251). The release keeps 17 diagnosis codes and pools everything else as DIAGNOSIS//KCD8//Others. Only 12 MEDS-DEV disease groups can be defined; 169 tasks need a diagnosis outside the 17 codes. KCD-8 has no N18.6, so end-stage renal disease is matched by N18.5.
+
+Problems: [`coding:local-ids`](../problems/coding/local-ids.md) [`missing:concept-absent`](../problems/missing/concept-absent.md) [`quality:synthetic-fidelity`](../problems/quality/synthetic-fidelity.md) · Evidence: [EV-1644](../evidence/K-MIMIC.md#EV-1644) ([Medical-Event-Data-Standard/MEDS-DEV#372](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/372)), [EV-1662](../evidence/K-MIMIC.md#EV-1662) ([rvandewater/K_MIMIC_MEDS@de3f383: src/K_MIMIC_MEDS/configs/event_configs.yaml#L188-L200](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L188-L200)) · [finding page](../findings/K-MIMIC-C001.md)
+
+#### K-MIMIC-C002 · Item ids are opaque local codes; labs carry Korean EDI codes and almost nothing matches MIMIC-IV { #K-MIMIC-C002 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version unspecified (SYN-ICU release as read by the ETLs)
+
+Chart and lab item ids are local (for example 001L3041 for serum creatinine). Lab items carry a Korean EDI (insurance) code, kept as edi_code in codes.parquet. The ji-ch01 ablation found 0 of 204 codes matching MIMIC-IV by item id, 3 by English label and 11 through a hand-made crosswalk, of which only 3 are anchored by a standard on both sides. Predicates must be chosen per item and checked against units and distributions.
+
+Problems: [`coding:local-ids`](../problems/coding/local-ids.md) [`coding:standard-vocab`](../problems/coding/standard-vocab.md) · Evidence: [EV-1644](../evidence/K-MIMIC.md#EV-1644) ([Medical-Event-Data-Standard/MEDS-DEV#372](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/372)), [EV-1639](../evidence/K-MIMIC.md#EV-1639) ([ji-ch01/K-MIMIC-MEDS@61fb383: README.md](https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/README.md)), [EV-1663](../evidence/K-MIMIC.md#EV-1663) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L83-L86](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L83-L86)) · [finding page](../findings/K-MIMIC-C002.md)
+
+#### K-MIMIC-C003 · Every ICD procedure is labelled ICD9CM, but only the dotted codes are; Excel dropped leading zeros { #K-MIMIC-C003 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version unspecified (SYN-ICU release as read by the ETLs)
+
+syn_procedures_icd labels all rows ICD9CM. Only the dotted codes are ICD-9-CM procedure codes; undotted, letter-first codes are something else and get no parent. The workbook stores dotted codes as numbers, so a leading zero is lost (03.31 becomes 3.31; K_MIMIC_MEDS restores it) and a lost trailing zero (96.70 vs 96.7) cannot be recovered. ji-ch01 emits them under PROCEDURE_ICD//KCD8//.
+
+Problems: [`coding:local-ids`](../problems/coding/local-ids.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-1664](../evidence/K-MIMIC.md#EV-1664) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L100-L103](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L100-L103)), [EV-1665](../evidence/K-MIMIC.md#EV-1665) ([rvandewater/K_MIMIC_MEDS@de3f383: src/K_MIMIC_MEDS/configs/event_configs.yaml#L203-L227](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L203-L227)), [EV-1639](../evidence/K-MIMIC.md#EV-1639) ([ji-ch01/K-MIMIC-MEDS@61fb383: README.md](https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/README.md)) · [finding page](../findings/K-MIMIC-C003.md)
+
+### Data quality
+
+#### K-MIMIC-Q001 · The data are GAN-generated (EHR-safe) from SNUH ICU records as 30 hourly frames per admission { #K-MIMIC-Q001 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 2.0.0
+
+Synthetic K-MIMIC was generated with EHR-safe, a GAN-based model, from K-MIMIC-format ICU records of Seoul National University Hospital. Source data were preprocessed by outlier removal (below the 0.1th or above the 99.9th percentile), imputation and hourly aggregation. The model outputs 30 one-hour frames per admission: 5 before ICU admission, 20 during the ICU stay and 5 after ICU discharge. A stay is therefore a fixed-size sample of time frames, not a full record, and imputed values cannot be told from measured ones.
+
+**Mitigation.** Use for pipeline and transfer tests; do not interpret event density, length of stay or prevalence clinically.
+
+Problems: [`quality:synthetic-fidelity`](../problems/quality/synthetic-fidelity.md) [`time:resolution`](../problems/time/resolution.md) · Evidence: [EV-1632](../evidence/K-MIMIC.md#EV-1632) ([khdp.net/database/data-search-detail/SYN-ICU](https://khdp.net/database/data-search-detail/SYN-ICU)) · [finding page](../findings/K-MIMIC-Q001.md)
+
+#### K-MIMIC-Q002 · Some glucose results look like mmol/L values recorded under mg/dL { #K-MIMIC-Q002 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version unspecified (SYN-ICU release as read by the ETLs)
+
+MEDS-DEV PR #372 found that the 25-26 hypoglycaemia positives come from fewer than 10 subjects and are all below 20 mg/dL, typical of mmol/L values; it does not list the hypoglycaemia tasks for that reason. About a fifth of the severe thrombocytopenia positives are platelet counts of 0. Units also use Korean or non-ASCII spellings (for example a unit with the character for 'times' per minute).
+
+Problems: [`quality:known-errors`](../problems/quality/known-errors.md) [`missing:mixed-units`](../problems/missing/mixed-units.md) · Evidence: [EV-1666](../evidence/K-MIMIC.md#EV-1666) ([Medical-Event-Data-Standard/MEDS-DEV@16184f8: src/MEDS_DEV/datasets/K-MIMIC/README.md#L65-L80](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/README.md#L65-L80)), [EV-1639](../evidence/K-MIMIC.md#EV-1639) ([ji-ch01/K-MIMIC-MEDS@61fb383: README.md](https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/README.md)) · [finding page](../findings/K-MIMIC-Q002.md)
+
+### ETL particulars
+
+#### K-MIMIC-E003 · The two READMEs disagree on whether source identifiers are integers or UUID strings { #K-MIMIC-E003 }
+
+<span class="sev sev-low">low</span> · scope: dataset · inferred · version unspecified (SYN-ICU release as read by the ETLs)
+
+ji-ch01 states 'K-MIMIC uses UUID strings for all identifiers' and hashes them. K_MIMIC_MEDS states subject_id and stay_id are integers in this release and hadm_id is a 30-character hex string. The ETLs may have been written against different releases (see I001); neither states the version.
+
+Problems: [`quality:documentation-drift`](../problems/quality/documentation-drift.md) [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-1639](../evidence/K-MIMIC.md#EV-1639) ([ji-ch01/K-MIMIC-MEDS@61fb383: README.md](https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/README.md)), [EV-1659](../evidence/K-MIMIC.md#EV-1659) ([rvandewater/K_MIMIC_MEDS@de3f383: src/K_MIMIC_MEDS/configs/event_configs.yaml#L26-L27](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L26-L27)), [EV-1660](../evidence/K-MIMIC.md#EV-1660) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L210-L211](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L210-L211)) · [finding page](../findings/K-MIMIC-E003.md)
+
+### MEDS-DEV status
+
+#### K-MIMIC-S002 · Small cohort: 1,328 subjects and 88 timed deaths make every estimate fragile { #K-MIMIC-S002 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version unspecified (SYN-ICU release as read by the ETLs)
+
+The ji-ch01 benchmark had 81 positives of 957 for 24-hour in-hospital mortality, with 6 positives in tuning and 8 in held-out; AUROC confidence intervals span 0.63-0.96 and a transformer ranged 0.552-0.606 across seeds. Results on this dataset should be reported with intervals and not ranked.
+
+Problems: [`meds-dev:task-support`](../problems/meds-dev/task-support.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-1639](../evidence/K-MIMIC.md#EV-1639) ([ji-ch01/K-MIMIC-MEDS@61fb383: README.md](https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/README.md)) · [finding page](../findings/K-MIMIC-S002.md)
+
+### Identity and versions
+
+#### K-MIMIC-I001 · KHDP lists Synthetic K-MIMIC at version 2.0.0 (2025-11-25); the ETLs do not say which version they read { #K-MIMIC-I001 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 2.0.0
+
+The KHDP page shows version 1.0.0 (2025-09-03, DOI 10.23421/2025.0714) and 2.0.0 (2025-11-25, DOI 10.23421/2025.0723). The description text is identical for both versions and no change log is shown. Neither ETL records the source version: K_MIMIC_MEDS stamps dataset_version as 'SYN-ICU:&lt;package version>'. Results cannot be tied to a release unless the user notes which files were downloaded.
+
+**Mitigation.** Record the KHDP version and download date with any result.
+
+Problems: [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-1632](../evidence/K-MIMIC.md#EV-1632) ([khdp.net/database/data-search-detail/SYN-ICU](https://khdp.net/database/data-search-detail/SYN-ICU)), [EV-1633](../evidence/K-MIMIC.md#EV-1633) ([khdp.net/database/data-search-detail/SYN-ICU?version=1.0.0](https://khdp.net/database/data-search-detail/SYN-ICU?version=1.0.0)), [EV-1634](../evidence/K-MIMIC.md#EV-1634) ([rvandewater/K_MIMIC_MEDS@de3f383: src/K_MIMIC_MEDS/configs/event_configs.yaml#L400](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L400)), [EV-1635](../evidence/K-MIMIC.md#EV-1635) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L38-L39](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L38-L39)) · [finding page](../findings/K-MIMIC-I001.md)
+
+#### K-MIMIC-I003 · The landing page describes 1,000 ICU stays and 9 tables; the ETLs read 15 workbooks with 1,328 subjects { #K-MIMIC-I003 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · inferred · version 2.0.0
+
+The KHDP description says the dataset 'includes 1,000 synthetic ICU stay cases' and lists admissions, patients, d_labitems, diagnoses_icd, labevents, d_items, icustays, chartevents and outputevents. Both ETLs read 15 Excel workbooks, including transfers, emar, emar_detail, inputevents, procedureevents and procedures_icd, and report 1,328 subjects. The page text was not updated between versions, so it probably describes an earlier release; the documentation of the extra tables is not on the landing page.
+
+Problems: [`identity:version-change`](../problems/identity/version-change.md) [`quality:documentation-drift`](../problems/quality/documentation-drift.md) · Evidence: [EV-1632](../evidence/K-MIMIC.md#EV-1632) ([khdp.net/database/data-search-detail/SYN-ICU](https://khdp.net/database/data-search-detail/SYN-ICU)), [EV-1638](../evidence/K-MIMIC.md#EV-1638) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L35-L36](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L35-L36)), [EV-1639](../evidence/K-MIMIC.md#EV-1639) ([ji-ch01/K-MIMIC-MEDS@61fb383: README.md](https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/README.md)) · [finding page](../findings/K-MIMIC-I003.md)
+
+#### K-MIMIC-I002 · The landing page says open CC BY 4.0 access; the ETL README and MEDS-DEV PR say approval is needed { #K-MIMIC-I002 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version 2.0.0
+
+The KHDP page labels the dataset 'Open / Freely available', licence CC-BY-4.0, and states that anyone can access the files under the licence. The K_MIMIC_MEDS README says the data are distributed 'after registration and approval', and the open MEDS-DEV PR sets access_policy to public_with_approval. The sources disagree; the landing page is the publisher's statement. There is no download API, so files are fetched by hand.
+
+Problems: [`identity:access`](../problems/identity/access.md) · Evidence: [EV-1632](../evidence/K-MIMIC.md#EV-1632) ([khdp.net/database/data-search-detail/SYN-ICU](https://khdp.net/database/data-search-detail/SYN-ICU)), [EV-1636](../evidence/K-MIMIC.md#EV-1636) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L44-L49](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L44-L49)), [EV-1637](../evidence/K-MIMIC.md#EV-1637) ([Medical-Event-Data-Standard/MEDS-DEV@16184f8: src/MEDS_DEV/datasets/K-MIMIC/dataset.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/dataset.yaml)) · [finding page](../findings/K-MIMIC-I002.md)
 
 ## Defining tasks on this dataset
 
@@ -199,47 +317,46 @@ This dataset has no MEDS-DEV entry at commit `ec07466`, so no predicates are def
 - [K-MIMIC-T004](../findings/K-MIMIC-T004.md) <span class="sev sev-medium">medium</span> Diagnoses and ICD procedures are timed at hospital discharge (K_MIMIC_MEDS)
 - [K-MIMIC-E001](../findings/K-MIMIC-E001.md) <span class="sev sev-high">high</span> The ji-ch01 conversion stamps diagnoses at admission time, leaking discharge diagnoses
 
-## Findings
+## MEDS-DEV status
 
-### Information leakage
+This dataset has no entry in `src/MEDS_DEV/datasets` at MEDS-DEV commit `ec07466`.
 
-#### K-MIMIC-L001 · 11-19% of bedside and laboratory events are timestamped after hospital discharge { #K-MIMIC-L001 }
+### Findings about the MEDS-DEV entry
 
-<span class="sev sev-high">high</span> · scope: dataset · verified · version unspecified (SYN-ICU release as read by the ETLs)
+Task listings and predicates in MEDS-DEV for this dataset.
 
-In the release, 15.5% of chart events, 10.7% of lab events, 14.7% of eMAR records, 16.1% of output events, 19.1% of input events and 18.6% of procedure events fall after the admission's discharge time (median delay about 6 h, maximum about 26 h); 31% of ICU events fall after the ICU stay's outtime. K_MIMIC_MEDS keeps them as recorded. Whole-stay features include post-discharge values, and windows that end at discharge or death can see later events.
+#### K-MIMIC-S001 · K-MIMIC is not in MEDS-DEV: PR #372 is open and proposes 36 tasks with a whole-cohort cut-off { #K-MIMIC-S001 }
 
-**Mitigation.** Drop each subject's events after HOSPITAL_DISCHARGE (or after ICU_DISCHARGE for ICU-scoped tasks) before tensorising; the ETL README gives a polars snippet.
+<span class="sev sev-medium">medium</span> · scope: meds-dev · verified · version unspecified (SYN-ICU release as read by the ETLs)
 
-Problems: [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) [`quality:synthetic-fidelity`](../problems/quality/synthetic-fidelity.md) · Evidence: [EV-1640](../evidence/K-MIMIC.md#EV-1640) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L120-L138](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L120-L138)), [EV-1641](../evidence/K-MIMIC.md#EV-1641) ([rvandewater/K_MIMIC_MEDS@de3f383: src/K_MIMIC_MEDS/configs/event_configs.yaml#L22-L25](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L22-L25)) · [finding page](../findings/K-MIMIC-L001.md)
+MEDS-DEV at ec07466 has no K-MIMIC entry. Open PR #372 proposes listing it on 36 of 84 definable tasks, using at least 10 positives and 10 negatives on the whole release ('provisional cut-off'), not per split as the rule applied to merged datasets requires. With 1,328 subjects, several proposed tasks have 10-19 positives. Task listings, predicates and the dataset name may change before merge.
 
-#### K-MIMIC-L002 · Every deceased subject has events after the death time { #K-MIMIC-L002 }
+Problems: [`meds-dev:task-support`](../problems/meds-dev/task-support.md) · Evidence: [EV-1644](../evidence/K-MIMIC.md#EV-1644) ([Medical-Event-Data-Standard/MEDS-DEV#372](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/372)), [EV-0911](../evidence/MedAlign.md#EV-0911) ([github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf87...](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets)), [EV-1670](../evidence/K-MIMIC.md#EV-1670) ([Medical-Event-Data-Standard/MEDS-DEV@16184f8: src/MEDS_DEV/datasets/K-MIMIC/README.md#L17-L66](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/README.md#L17-L66)) · [finding page](../findings/K-MIMIC-S001.md)
 
-<span class="sev sev-high">high</span> · scope: dataset · verified · version unspecified (SYN-ICU release as read by the ETLs)
+## MEDS ETL
 
-All 88 subjects with a death time have events after MEDS_DEATH: 8,842 of their 123,676 timed events (7.1%). Death always precedes the hospital discharge time, so post-death events include charted values, labs and the discharge event itself. A model can learn that data continue after the label time, and input windows that extend past death carry values from a period when the patient is recorded as dead.
+| | |
+|---|---|
+| Repository | [github.com/rvandewater/K_MIMIC_MEDS](https://github.com/rvandewater/K_MIMIC_MEDS) |
+| Version read | HEAD (no release) |
+| Commit read | `de3f383b69c0570c63aaf433cf97d7d447581931` |
+| Builds on | MEDS-Extract 0.9 (MESSY config plus an xlsx-to-parquet pre-stage) |
 
-**Mitigation.** Truncate each subject at MEDS_DEATH; never use windows that extend past the death time.
+Keeps the source as recorded and filters nothing. Diagnoses and ICD procedures at discharge; lab results at storetime with a separate specimen event at charttime; death from deathtime, else dod. No tag, no PyPI package as of 2026-12-09.
 
-Problems: [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) [`leakage:death-source`](../problems/leakage/death-source.md) [`quality:synthetic-fidelity`](../problems/quality/synthetic-fidelity.md) · Evidence: [EV-1642](../evidence/K-MIMIC.md#EV-1642) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L140-L143](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L140-L143)) · [finding page](../findings/K-MIMIC-L002.md)
+**Tables mapped:** syn_patients; syn_admissions; syn_transfers; syn_icustays; syn_diagnoses_icd; syn_procedures_icd; syn_labevents; syn_emar; syn_emar_detail; syn_chartevents; syn_procedureevents; syn_inputevents; syn_outputevents; syn_d_items; syn_d_labitems
 
-#### K-MIMIC-L003 · 26 admissions flagged as in-hospital deaths have no death time and look alive in MEDS { #K-MIMIC-L003 }
+**Tables not mapped:** columns only: hospital_expire_flag, icu_expire_flag, procedureevents.value, storetime of chart/input/output events
 
-<span class="sev sev-high">high</span> · scope: dataset · verified · version unspecified (SYN-ICU release as read by the ETLs)
+**Other MEDS routes:**
 
-hospital_expire_flag is 1 for 114 admissions, but only 88 have a deathtime (and dod); icu_expire_flag is 1 for those 88. K_MIMIC_MEDS emits MEDS_DEATH only from recorded times and does not extract the flags, so 26 flagged subjects end with a HOSPITAL_DISCHARGE event and count as survivors. MEDS-DEV PR #372 overrides the death predicate to or(MEDS_DEATH, HOSPITAL_DISCHARGE//Died), which recovers 23 of the 26; three remain unlabelled.
+- 
 
-**Mitigation.** Use a death predicate that also matches HOSPITAL_DISCHARGE//Died, and state it.
+ETLs and releases in the graph: [K_MIMIC_MEDS](../etls.md#K_MIMIC_MEDS), [K-MIMIC-MEDS](../etls.md#K-MIMIC-MEDS).
 
-Problems: [`leakage:death-source`](../problems/leakage/death-source.md) [`missing:death-followup`](../problems/missing/death-followup.md) [`quality:synthetic-fidelity`](../problems/quality/synthetic-fidelity.md) · Evidence: [EV-1643](../evidence/K-MIMIC.md#EV-1643) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L145-L152](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L145-L152)), [EV-1644](../evidence/K-MIMIC.md#EV-1644) ([Medical-Event-Data-Standard/MEDS-DEV#372](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/372)) · [finding page](../findings/K-MIMIC-L003.md)
+### Findings about the ETL
 
-#### K-MIMIC-L005 · Only in-hospital deaths are recorded; 82 of 88 death times fall after ICU discharge { #K-MIMIC-L005 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version unspecified (SYN-ICU release as read by the ETLs)
-
-There are no deaths after discharge, so post-discharge and long-horizon mortality cannot be labelled (28-, 90- and 365-day horizons equal the 7-day one). 82 of the 88 death times fall after the ICU discharge although before the hospital discharge, so in-ICU mortality has fewer than 10 positives. The ji-ch01 benchmark found the same: 2 positives for ICU mortality at 24 h.
-
-Problems: [`missing:death-followup`](../problems/missing/death-followup.md) [`leakage:death-source`](../problems/leakage/death-source.md) [`quality:synthetic-fidelity`](../problems/quality/synthetic-fidelity.md) · Evidence: [EV-1646](../evidence/K-MIMIC.md#EV-1646) ([Medical-Event-Data-Standard/MEDS-DEV@16184f8: src/MEDS_DEV/datasets/K-MIMIC/README.md#L73-L85](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/README.md#L73-L85)), [EV-1639](../evidence/K-MIMIC.md#EV-1639) ([ji-ch01/K-MIMIC-MEDS@61fb383: README.md](https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/README.md)) · [finding page](../findings/K-MIMIC-L005.md)
+Behaviour of the MEDS ETL at the release that was read. Problems that the ETL has since fixed are removed from this page and listed under [resolved ETL issues](../sources/resolved.md).
 
 #### K-MIMIC-L004 · The discharge location carries the outcome: HOSPITAL_DISCHARGE//Died { #K-MIMIC-L004 }
 
@@ -249,16 +366,6 @@ The discharge event code includes discharge_location, and one of its values is '
 
 Problems: [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) [`leakage:death-source`](../problems/leakage/death-source.md) · Evidence: [EV-1645](../evidence/K-MIMIC.md#EV-1645) ([rvandewater/K_MIMIC_MEDS@de3f383: src/K_MIMIC_MEDS/configs/event_configs.yaml#L152-L154](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L152-L154)), [EV-1644](../evidence/K-MIMIC.md#EV-1644) ([Medical-Event-Data-Standard/MEDS-DEV#372](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/372)) · [finding page](../findings/K-MIMIC-L004.md)
 
-### Missing data
-
-#### K-MIMIC-M001 · Several columns are empty in the release: admission location, language, ethnicity, input rate { #K-MIMIC-M001 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version unspecified (SYN-ICU release as read by the ETLs)
-
-admission_location, language, ethnicity and inputevents.rate are empty, so HOSPITAL_ADMISSION codes end in //UNK and no LANGUAGE// or RACE// events appear. A nationality column (Korean or foreign) exists. Reference ranges use the literal string 'nan' for none.
-
-Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) · Evidence: [EV-1667](../evidence/K-MIMIC.md#EV-1667) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L104-L108](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L104-L108)), [EV-1668](../evidence/K-MIMIC.md#EV-1668) ([rvandewater/K_MIMIC_MEDS@de3f383: src/K_MIMIC_MEDS/configs/event_configs.yaml#L98-L146](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L98-L146)) · [finding page](../findings/K-MIMIC-M001.md)
-
 #### K-MIMIC-M002 · Mortality flags, procedure values and store times of ICU tables are not extracted by K_MIMIC_MEDS { #K-MIMIC-M002 }
 
 <span class="sev sev-low">low</span> · scope: etl · verified · version unspecified (SYN-ICU release as read by the ETLs)
@@ -267,34 +374,6 @@ Not extracted: hospital_expire_flag and icu_expire_flag, procedureevents.value, 
 
 Problems: [`missing:etl-dropped`](../problems/missing/etl-dropped.md) · Evidence: [EV-1669](../evidence/K-MIMIC.md#EV-1669) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L109-L111](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L109-L111)) · [finding page](../findings/K-MIMIC-M002.md)
 
-### Time and structure
-
-#### K-MIMIC-T001 · One hospital admission and one ICU stay per subject { #K-MIMIC-T001 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version unspecified (SYN-ICU release as read by the ETLs)
-
-Each of the 1,328 subjects has exactly one admission and one ICU stay. There is no history before the stay and nothing after it, so readmission, new-diagnosis and disease-progression tasks have no positive labels, and icu_transfer has no negatives (everyone has an ICU stay). The cohort is ICU patients only.
-
-Problems: [`structure:stay-definition`](../problems/structure/stay-definition.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-1647](../evidence/K-MIMIC.md#EV-1647) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L190-L195](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L190-L195)), [EV-1648](../evidence/K-MIMIC.md#EV-1648) ([Medical-Event-Data-Standard/MEDS-DEV@16184f8: src/MEDS_DEV/datasets/K-MIMIC/README.md#L75-L94](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/README.md#L75-L94)) · [finding page](../findings/K-MIMIC-T001.md)
-
-#### K-MIMIC-T002 · Dates are shifted into the far future; pandas nanosecond timestamps overflow { #K-MIMIC-T002 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version unspecified (SYN-ICU release as read by the ETLs)
-
-Timestamps are de-identified-style future dates. The ji-ch01 README reports years from 2795 and that 74% of events have a year above 2262, the limit of nanosecond datetimes, so microsecond precision is required. anchor_year equals the admission year in this release. Absolute dates, seasons and calendar years have no meaning.
-
-**Mitigation.** Use datetime64[us] (polars/pyarrow default); never cast to pandas datetime64[ns].
-
-Problems: [`time:date-shifted`](../problems/time/date-shifted.md) · Evidence: [EV-1639](../evidence/K-MIMIC.md#EV-1639) ([ji-ch01/K-MIMIC-MEDS@61fb383: README.md](https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/README.md)), [EV-1649](../evidence/K-MIMIC.md#EV-1649) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L196-L197](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L196-L197)) · [finding page](../findings/K-MIMIC-T002.md)
-
-#### K-MIMIC-T003 · Birth is known by year only, and 79 subjects have no birth event { #K-MIMIC-T003 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version unspecified (SYN-ICU release as read by the ETLs)
-
-MEDS_BIRTH is 1 January of anchor_year - anchor_age. 79 subjects have no anchor_age and so no MEDS_BIRTH; age criteria in tasks silently drop or mishandle them. Age is exact only to the year.
-
-Problems: [`time:resolution`](../problems/time/resolution.md) [`missing:concept-absent`](../problems/missing/concept-absent.md) · Evidence: [EV-1649](../evidence/K-MIMIC.md#EV-1649) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L196-L197](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L196-L197)), [EV-1650](../evidence/K-MIMIC.md#EV-1650) ([rvandewater/K_MIMIC_MEDS@de3f383: src/K_MIMIC_MEDS/configs/event_configs.yaml#L63-L67](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L63-L67)), [EV-1639](../evidence/K-MIMIC.md#EV-1639) ([ji-ch01/K-MIMIC-MEDS@61fb383: README.md](https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/README.md)) · [finding page](../findings/K-MIMIC-T003.md)
-
 #### K-MIMIC-T004 · Diagnoses and ICD procedures are timed at hospital discharge (K_MIMIC_MEDS) { #K-MIMIC-T004 }
 
 <span class="sev sev-medium">medium</span> · scope: etl · verified · version unspecified (SYN-ICU release as read by the ETLs)
@@ -302,54 +381,6 @@ Problems: [`time:resolution`](../problems/time/resolution.md) [`missing:concept-
 Diagnoses have no time in the source and ICD procedures only a date. K_MIMIC_MEDS places both at the hospital discharge time, as MIMIC-IV-MEDS does. No diagnosis is available as an input during the stay, and ICU-stay phenotyping labels get no positives because the codes come after ICU discharge.
 
 Problems: [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1651](../evidence/K-MIMIC.md#EV-1651) ([rvandewater/K_MIMIC_MEDS@de3f383: src/K_MIMIC_MEDS/configs/event_configs.yaml#L179-L218](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L179-L218)), [EV-1652](../evidence/K-MIMIC.md#EV-1652) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L90-L92](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L90-L92)), [EV-1653](../evidence/K-MIMIC.md#EV-1653) ([Medical-Event-Data-Standard/MEDS-DEV@16184f8: src/MEDS_DEV/datasets/K-MIMIC/README.md#L95-L96](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/README.md#L95-L96)) · [finding page](../findings/K-MIMIC-T004.md)
-
-### Coding systems, units and values
-
-#### K-MIMIC-C001 · Diagnoses are KCD-8 with only 17 distinct codes; the rest are pooled as Others { #K-MIMIC-C001 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version unspecified (SYN-ICU release as read by the ETLs)
-
-Diagnoses use KCD (Korean Classification of Diseases, an ICD-10 derivative), written undotted with the version label as a code part (DIAGNOSIS//KCD8//I251). The release keeps 17 diagnosis codes and pools everything else as DIAGNOSIS//KCD8//Others. Only 12 MEDS-DEV disease groups can be defined; 169 tasks need a diagnosis outside the 17 codes. KCD-8 has no N18.6, so end-stage renal disease is matched by N18.5.
-
-Problems: [`coding:local-ids`](../problems/coding/local-ids.md) [`missing:concept-absent`](../problems/missing/concept-absent.md) [`quality:synthetic-fidelity`](../problems/quality/synthetic-fidelity.md) · Evidence: [EV-1644](../evidence/K-MIMIC.md#EV-1644) ([Medical-Event-Data-Standard/MEDS-DEV#372](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/372)), [EV-1662](../evidence/K-MIMIC.md#EV-1662) ([rvandewater/K_MIMIC_MEDS@de3f383: src/K_MIMIC_MEDS/configs/event_configs.yaml#L188-L200](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L188-L200)) · [finding page](../findings/K-MIMIC-C001.md)
-
-#### K-MIMIC-C002 · Item ids are opaque local codes; labs carry Korean EDI codes and almost nothing matches MIMIC-IV { #K-MIMIC-C002 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version unspecified (SYN-ICU release as read by the ETLs)
-
-Chart and lab item ids are local (for example 001L3041 for serum creatinine). Lab items carry a Korean EDI (insurance) code, kept as edi_code in codes.parquet. The ji-ch01 ablation found 0 of 204 codes matching MIMIC-IV by item id, 3 by English label and 11 through a hand-made crosswalk, of which only 3 are anchored by a standard on both sides. Predicates must be chosen per item and checked against units and distributions.
-
-Problems: [`coding:local-ids`](../problems/coding/local-ids.md) [`coding:standard-vocab`](../problems/coding/standard-vocab.md) · Evidence: [EV-1644](../evidence/K-MIMIC.md#EV-1644) ([Medical-Event-Data-Standard/MEDS-DEV#372](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/372)), [EV-1639](../evidence/K-MIMIC.md#EV-1639) ([ji-ch01/K-MIMIC-MEDS@61fb383: README.md](https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/README.md)), [EV-1663](../evidence/K-MIMIC.md#EV-1663) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L83-L86](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L83-L86)) · [finding page](../findings/K-MIMIC-C002.md)
-
-#### K-MIMIC-C003 · Every ICD procedure is labelled ICD9CM, but only the dotted codes are; Excel dropped leading zeros { #K-MIMIC-C003 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version unspecified (SYN-ICU release as read by the ETLs)
-
-syn_procedures_icd labels all rows ICD9CM. Only the dotted codes are ICD-9-CM procedure codes; undotted, letter-first codes are something else and get no parent. The workbook stores dotted codes as numbers, so a leading zero is lost (03.31 becomes 3.31; K_MIMIC_MEDS restores it) and a lost trailing zero (96.70 vs 96.7) cannot be recovered. ji-ch01 emits them under PROCEDURE_ICD//KCD8//.
-
-Problems: [`coding:local-ids`](../problems/coding/local-ids.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-1664](../evidence/K-MIMIC.md#EV-1664) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L100-L103](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L100-L103)), [EV-1665](../evidence/K-MIMIC.md#EV-1665) ([rvandewater/K_MIMIC_MEDS@de3f383: src/K_MIMIC_MEDS/configs/event_configs.yaml#L203-L227](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L203-L227)), [EV-1639](../evidence/K-MIMIC.md#EV-1639) ([ji-ch01/K-MIMIC-MEDS@61fb383: README.md](https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/README.md)) · [finding page](../findings/K-MIMIC-C003.md)
-
-### Data quality
-
-#### K-MIMIC-Q001 · The data are GAN-generated (EHR-safe) from SNUH ICU records as 30 hourly frames per admission { #K-MIMIC-Q001 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 2.0.0
-
-Synthetic K-MIMIC was generated with EHR-safe, a GAN-based model, from K-MIMIC-format ICU records of Seoul National University Hospital. Source data were preprocessed by outlier removal (below the 0.1th or above the 99.9th percentile), imputation and hourly aggregation. The model outputs 30 one-hour frames per admission: 5 before ICU admission, 20 during the ICU stay and 5 after ICU discharge. A stay is therefore a fixed-size sample of time frames, not a full record, and imputed values cannot be told from measured ones.
-
-**Mitigation.** Use for pipeline and transfer tests; do not interpret event density, length of stay or prevalence clinically.
-
-Problems: [`quality:synthetic-fidelity`](../problems/quality/synthetic-fidelity.md) [`time:resolution`](../problems/time/resolution.md) · Evidence: [EV-1632](../evidence/K-MIMIC.md#EV-1632) ([khdp.net/database/data-search-detail/SYN-ICU](https://khdp.net/database/data-search-detail/SYN-ICU)) · [finding page](../findings/K-MIMIC-Q001.md)
-
-#### K-MIMIC-Q002 · Some glucose results look like mmol/L values recorded under mg/dL { #K-MIMIC-Q002 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version unspecified (SYN-ICU release as read by the ETLs)
-
-MEDS-DEV PR #372 found that the 25-26 hypoglycaemia positives come from fewer than 10 subjects and are all below 20 mg/dL, typical of mmol/L values; it does not list the hypoglycaemia tasks for that reason. About a fifth of the severe thrombocytopenia positives are platelet counts of 0. Units also use Korean or non-ASCII spellings (for example a unit with the character for 'times' per minute).
-
-Problems: [`quality:known-errors`](../problems/quality/known-errors.md) [`missing:mixed-units`](../problems/missing/mixed-units.md) · Evidence: [EV-1666](../evidence/K-MIMIC.md#EV-1666) ([Medical-Event-Data-Standard/MEDS-DEV@16184f8: src/MEDS_DEV/datasets/K-MIMIC/README.md#L65-L80](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/README.md#L65-L80)), [EV-1639](../evidence/K-MIMIC.md#EV-1639) ([ji-ch01/K-MIMIC-MEDS@61fb383: README.md](https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/README.md)) · [finding page](../findings/K-MIMIC-Q002.md)
-
-### ETL particulars
 
 #### K-MIMIC-E001 · The ji-ch01 conversion stamps diagnoses at admission time, leaking discharge diagnoses { #K-MIMIC-E001 }
 
@@ -377,59 +408,38 @@ rvandewater/K_MIMIC_MEDS has no tag or release and K-MIMIC-MEDS is not on PyPI (
 
 Problems: [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-1644](../evidence/K-MIMIC.md#EV-1644) ([Medical-Event-Data-Standard/MEDS-DEV#372](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/372)), [EV-1657](../evidence/K-MIMIC.md#EV-1657) ([rvandewater/K_MIMIC_MEDS#1](https://github.com/rvandewater/K_MIMIC_MEDS/pull/1)), [EV-1661](../evidence/K-MIMIC.md#EV-1661) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L28-L33](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L28-L33)) · [finding page](../findings/K-MIMIC-E004.md)
 
-#### K-MIMIC-E003 · The two READMEs disagree on whether source identifiers are integers or UUID strings { #K-MIMIC-E003 }
+## Identity
 
-<span class="sev sev-low">low</span> · scope: dataset · inferred · version unspecified (SYN-ICU release as read by the ETLs)
+| | |
+|---|---|
+| Host | KHDP (Korean Health Data Platform) |
+| Landing page | [khdp.net/database/data-search-detail/SYN-ICU](https://khdp.net/database/data-search-detail/SYN-ICU) |
+| Access | Open per the landing page ('Freely available'); the ETL README and MEDS-DEV PR describe registration and approval |
+| Licence | CC-BY-4.0 |
+| Latest version | 2.0.0 |
+| Released | 2025-11-25 |
+| Version checked at | [khdp.net/database/data-search-detail/SYN-ICU](https://khdp.net/database/data-search-detail/SYN-ICU) |
+| DOI | [10.23421/2025.0723](https://doi.org/10.23421/2025.0723) |
+| Population | Synthetic ICU stays; landing page says 1,000 ICU stay cases, ETLs report 1,328 subjects (one admission and one ICU stay each). |
+| Sites | Generated from Seoul National University Hospital ICU records (K-MIMIC format), Republic of Korea. |
+| Years | Not stated; dates shifted to future years |
+| Sizes (as publicly reported) | 1,328 subjects; 1,572,953 MEDS events and 288 codes with K_MIMIC_MEDS; 88 timed deaths. ([source](https://github.com/rvandewater/K_MIMIC_MEDS/pull/1)) |
 
-ji-ch01 states 'K-MIMIC uses UUID strings for all identifiers' and hashes them. K_MIMIC_MEDS states subject_id and stay_id are integers in this release and hadm_id is a 30-character hex string. The ETLs may have been written against different releases (see I001); neither states the version.
+### Versions
 
-Problems: [`quality:documentation-drift`](../problems/quality/documentation-drift.md) [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-1639](../evidence/K-MIMIC.md#EV-1639) ([ji-ch01/K-MIMIC-MEDS@61fb383: README.md](https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/README.md)), [EV-1659](../evidence/K-MIMIC.md#EV-1659) ([rvandewater/K_MIMIC_MEDS@de3f383: src/K_MIMIC_MEDS/configs/event_configs.yaml#L26-L27](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L26-L27)), [EV-1660](../evidence/K-MIMIC.md#EV-1660) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L210-L211](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L210-L211)) · [finding page](../findings/K-MIMIC-E003.md)
+| Version | Date | What changed | Source | Findings checked against it |
+|---|---|---|---|---|
+| <a id="version-2.0.0"></a>2.0.0 (latest) | 2025-11-25 |  |  | 4 |
+| <a id="version-1.0.0"></a>1.0.0 | 2025-09-03 | First version (DOI 10.23421/2025.0714). | [source](https://khdp.net/database/data-search-detail/SYN-ICU?version=1.0.0) |  |
+| <a id="version-unspecified-SYN-ICU-release-as-read-by-the-ETLs"></a>unspecified (SYN-ICU release as read by the ETLs) |  | Label used here for facts measured by the ETL authors on their download; neither ETL records the KHDP version. | [source](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md) | 21 |
 
-### MEDS-DEV status
+## Structure and time
 
-#### K-MIMIC-S001 · K-MIMIC is not in MEDS-DEV: PR #372 is open and proposes 36 tasks with a whole-cohort cut-off { #K-MIMIC-S001 }
+MIMIC-IV-like layout: patients, admissions, transfers, icustays, diagnoses_icd, procedures_icd, labevents, emar and emar_detail, chartevents, inputevents, outputevents, procedureevents and two dictionaries, shipped as one Excel workbook per table with a syn_ prefix. One admission and one ICU stay per subject. **Dates are in the far future (shifted-style); birth is known by year only.** Generated as 30 hourly frames per admission (5 pre-ICU, 20 ICU, 5 post-ICU). Events can fall after discharge and after death.
 
-<span class="sev sev-medium">medium</span> · scope: meds-dev · verified · version unspecified (SYN-ICU release as read by the ETLs)
+## Coding systems and units
 
-MEDS-DEV at ec07466 has no K-MIMIC entry. Open PR #372 proposes listing it on 36 of 84 definable tasks, using at least 10 positives and 10 negatives on the whole release ('provisional cut-off'), not per split as the rule applied to merged datasets requires. With 1,328 subjects, several proposed tasks have 10-19 positives. Task listings, predicates and the dataset name may change before merge.
-
-Problems: [`meds-dev:task-support`](../problems/meds-dev/task-support.md) · Evidence: [EV-1644](../evidence/K-MIMIC.md#EV-1644) ([Medical-Event-Data-Standard/MEDS-DEV#372](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/372)), [EV-0911](../evidence/MedAlign.md#EV-0911) ([github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf87...](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets)), [EV-1670](../evidence/K-MIMIC.md#EV-1670) ([Medical-Event-Data-Standard/MEDS-DEV@16184f8: src/MEDS_DEV/datasets/K-MIMIC/README.md#L17-L66](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/README.md#L17-L66)) · [finding page](../findings/K-MIMIC-S001.md)
-
-#### K-MIMIC-S002 · Small cohort: 1,328 subjects and 88 timed deaths make every estimate fragile { #K-MIMIC-S002 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version unspecified (SYN-ICU release as read by the ETLs)
-
-The ji-ch01 benchmark had 81 positives of 957 for 24-hour in-hospital mortality, with 6 positives in tuning and 8 in held-out; AUROC confidence intervals span 0.63-0.96 and a transformer ranged 0.552-0.606 across seeds. Results on this dataset should be reported with intervals and not ranked.
-
-Problems: [`meds-dev:task-support`](../problems/meds-dev/task-support.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-1639](../evidence/K-MIMIC.md#EV-1639) ([ji-ch01/K-MIMIC-MEDS@61fb383: README.md](https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/README.md)) · [finding page](../findings/K-MIMIC-S002.md)
-
-### Identity and versions
-
-#### K-MIMIC-I001 · KHDP lists Synthetic K-MIMIC at version 2.0.0 (2025-11-25); the ETLs do not say which version they read { #K-MIMIC-I001 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 2.0.0
-
-The KHDP page shows version 1.0.0 (2025-09-03, DOI 10.23421/2025.0714) and 2.0.0 (2025-11-25, DOI 10.23421/2025.0723). The description text is identical for both versions and no change log is shown. Neither ETL records the source version: K_MIMIC_MEDS stamps dataset_version as 'SYN-ICU:&lt;package version>'. Results cannot be tied to a release unless the user notes which files were downloaded.
-
-**Mitigation.** Record the KHDP version and download date with any result.
-
-Problems: [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-1632](../evidence/K-MIMIC.md#EV-1632) ([khdp.net/database/data-search-detail/SYN-ICU](https://khdp.net/database/data-search-detail/SYN-ICU)), [EV-1633](../evidence/K-MIMIC.md#EV-1633) ([khdp.net/database/data-search-detail/SYN-ICU?version=1.0.0](https://khdp.net/database/data-search-detail/SYN-ICU?version=1.0.0)), [EV-1634](../evidence/K-MIMIC.md#EV-1634) ([rvandewater/K_MIMIC_MEDS@de3f383: src/K_MIMIC_MEDS/configs/event_configs.yaml#L400](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/src/K_MIMIC_MEDS/configs/event_configs.yaml#L400)), [EV-1635](../evidence/K-MIMIC.md#EV-1635) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L38-L39](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L38-L39)) · [finding page](../findings/K-MIMIC-I001.md)
-
-#### K-MIMIC-I003 · The landing page describes 1,000 ICU stays and 9 tables; the ETLs read 15 workbooks with 1,328 subjects { #K-MIMIC-I003 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · inferred · version 2.0.0
-
-The KHDP description says the dataset 'includes 1,000 synthetic ICU stay cases' and lists admissions, patients, d_labitems, diagnoses_icd, labevents, d_items, icustays, chartevents and outputevents. Both ETLs read 15 Excel workbooks, including transfers, emar, emar_detail, inputevents, procedureevents and procedures_icd, and report 1,328 subjects. The page text was not updated between versions, so it probably describes an earlier release; the documentation of the extra tables is not on the landing page.
-
-Problems: [`identity:version-change`](../problems/identity/version-change.md) [`quality:documentation-drift`](../problems/quality/documentation-drift.md) · Evidence: [EV-1632](../evidence/K-MIMIC.md#EV-1632) ([khdp.net/database/data-search-detail/SYN-ICU](https://khdp.net/database/data-search-detail/SYN-ICU)), [EV-1638](../evidence/K-MIMIC.md#EV-1638) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L35-L36](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L35-L36)), [EV-1639](../evidence/K-MIMIC.md#EV-1639) ([ji-ch01/K-MIMIC-MEDS@61fb383: README.md](https://github.com/ji-ch01/K-MIMIC-MEDS/blob/61fb3831dc5bd8e3aedb62a692c57a56b1c93833/README.md)) · [finding page](../findings/K-MIMIC-I003.md)
-
-#### K-MIMIC-I002 · The landing page says open CC BY 4.0 access; the ETL README and MEDS-DEV PR say approval is needed { #K-MIMIC-I002 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version 2.0.0
-
-The KHDP page labels the dataset 'Open / Freely available', licence CC-BY-4.0, and states that anyone can access the files under the licence. The K_MIMIC_MEDS README says the data are distributed 'after registration and approval', and the open MEDS-DEV PR sets access_policy to public_with_approval. The sources disagree; the landing page is the publisher's statement. There is no download API, so files are fetched by hand.
-
-Problems: [`identity:access`](../problems/identity/access.md) · Evidence: [EV-1632](../evidence/K-MIMIC.md#EV-1632) ([khdp.net/database/data-search-detail/SYN-ICU](https://khdp.net/database/data-search-detail/SYN-ICU)), [EV-1636](../evidence/K-MIMIC.md#EV-1636) ([rvandewater/K_MIMIC_MEDS@de3f383: README.md#L44-L49](https://github.com/rvandewater/K_MIMIC_MEDS/blob/de3f383b69c0570c63aaf433cf97d7d447581931/README.md#L44-L49)), [EV-1637](../evidence/K-MIMIC.md#EV-1637) ([Medical-Event-Data-Standard/MEDS-DEV@16184f8: src/MEDS_DEV/datasets/K-MIMIC/dataset.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/16184f8121586f871fc0d1f147bbcf55a46c721c/src/MEDS_DEV/datasets/K-MIMIC/dataset.yaml)) · [finding page](../findings/K-MIMIC-I002.md)
+Diagnoses: KCD-8 (Korean ICD-10 derivative), undotted, 17 codes plus Others. ICD procedures: labelled ICD9CM, only dotted codes are ICD-9-CM. Labs and chart items: local item ids; labs also carry Korean EDI codes. Units include Korean and non-ASCII spellings. Medications: local medication ids in eMAR.
 
 ## Tables and components
 

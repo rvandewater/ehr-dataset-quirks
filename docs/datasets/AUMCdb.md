@@ -66,88 +66,442 @@ tags:
 
 The high-severity findings: each can silently invalidate a common task or a cross-dataset comparison.
 
-- [AUMCdb-L001](../findings/AUMCdb-L001.md): dateofdeath comes from other hospital systems, often date-only, and does not coincide with the ICU discharge of patients who died in the ICU
-- [AUMCdb-L002](../findings/AUMCdb-L002.md): The ICU discharge code spells out death (ICU_DISCHARGE//Overleden), so discharge-time tasks can read the outcome from the input
-- [AUMCdb-L003](../findings/AUMCdb-L003.md): Deaths after leaving the hospital are recorded only when they happened to become known; long-horizon mortality is under-ascertained
-- [AUMCdb-L005](../findings/AUMCdb-L005.md): There is no hospital stay: MEDS-DEV's hospital_admission and hospital_discharge predicates are the ICU admission and discharge
-- [AUMCdb-M001](../findings/AUMCdb-M001.md): No ICD or other diagnosis codes: only one primary (sometimes a secondary) reason for admission as APACHE/NICE list items
-- [AUMCdb-M002](../findings/AUMCdb-M002.md): No comorbidities, medical history or premorbid status
-- [AUMCdb-M003](../findings/AUMCdb-M003.md): No microbiology results; cultures exist only as orders in procedureorderitems
-- [AUMCdb-M007](../findings/AUMCdb-M007.md): ICU and medium care only: no ward, emergency department, operating room or post-ICU data, apart from pre-ICU lab results
-- [AUMCdb-M010](../findings/AUMCdb-M010.md): The ETL drops numericitems.tag, so base excess loses its minus sign and censored lab values ('&lt;') become plain numbers
-- [AUMCdb-T001](../findings/AUMCdb-T001.md): All times are millisecond offsets from the patient's first ICU admission; there are no calendar dates or clock times
-- [AUMCdb-T002](../findings/AUMCdb-T002.md): The ETL invents timestamps: every patient's first admission is placed at 1 January 2003 or 2010, 00:00
-- [AUMCdb-T008](../findings/AUMCdb-T008.md): Device data are hourly, nurse-validated values for earlier patients and unvalidated 1-minute values for later ones
-- [AUMCdb-C001](../findings/AUMCdb-C001.md): Only local item ids with Dutch names; the public dictionary translates 472 of 4,985 items and maps 387 to LOINC, ATC or SNOMED
-- [AUMCdb-C003](../findings/AUMCdb-C003.md): One clinical concept is spread over several items: manual versus interfaced entry, lab versus blood-gas analyser, renamed items
-- [AUMCdb-S003](../findings/AUMCdb-S003.md): Hospital readmission equals ICU readmission, and 'same hospital stay' readmission is ill-defined on AUMCdb
-- [AUMCdb-S004](../findings/AUMCdb-S004.md): Lab predicates cover only some item variants: sodium and potassium miss the blood-gas items, haemoglobin_3 is defined but unused
+- [AUMCdb-L001](../findings/AUMCdb-L001.md) (data): dateofdeath comes from other hospital systems, often date-only, and does not coincide with the ICU discharge of patients who died in the ICU
+- [AUMCdb-L003](../findings/AUMCdb-L003.md) (data): Deaths after leaving the hospital are recorded only when they happened to become known; long-horizon mortality is under-ascertained
+- [AUMCdb-M001](../findings/AUMCdb-M001.md) (data): No ICD or other diagnosis codes: only one primary (sometimes a secondary) reason for admission as APACHE/NICE list items
+- [AUMCdb-M002](../findings/AUMCdb-M002.md) (data): No comorbidities, medical history or premorbid status
+- [AUMCdb-M003](../findings/AUMCdb-M003.md) (data): No microbiology results; cultures exist only as orders in procedureorderitems
+- [AUMCdb-M007](../findings/AUMCdb-M007.md) (data): ICU and medium care only: no ward, emergency department, operating room or post-ICU data, apart from pre-ICU lab results
+- [AUMCdb-T001](../findings/AUMCdb-T001.md) (data): All times are millisecond offsets from the patient's first ICU admission; there are no calendar dates or clock times
+- [AUMCdb-T008](../findings/AUMCdb-T008.md) (data): Device data are hourly, nurse-validated values for earlier patients and unvalidated 1-minute values for later ones
+- [AUMCdb-C001](../findings/AUMCdb-C001.md) (data): Only local item ids with Dutch names; the public dictionary translates 472 of 4,985 items and maps 387 to LOINC, ATC or SNOMED
+- [AUMCdb-C003](../findings/AUMCdb-C003.md) (data): One clinical concept is spread over several items: manual versus interfaced entry, lab versus blood-gas analyser, renamed items
+- [AUMCdb-L005](../findings/AUMCdb-L005.md) (MEDS-DEV): There is no hospital stay: MEDS-DEV's hospital_admission and hospital_discharge predicates are the ICU admission and discharge
+- [AUMCdb-S003](../findings/AUMCdb-S003.md) (MEDS-DEV): Hospital readmission equals ICU readmission, and 'same hospital stay' readmission is ill-defined on AUMCdb
+- [AUMCdb-S004](../findings/AUMCdb-S004.md) (MEDS-DEV): Lab predicates cover only some item variants: sodium and potassium miss the blood-gas items, haemoglobin_3 is defined but unused
+- [AUMCdb-L002](../findings/AUMCdb-L002.md) (ETL): The ICU discharge code spells out death (ICU_DISCHARGE//Overleden), so discharge-time tasks can read the outcome from the input
+- [AUMCdb-M010](../findings/AUMCdb-M010.md) (ETL): The ETL drops numericitems.tag, so base excess loses its minus sign and censored lab values ('&lt;') become plain numbers
+- [AUMCdb-T002](../findings/AUMCdb-T002.md) (ETL): The ETL invents timestamps: every patient's first admission is placed at 1 January 2003 or 2010, 00:00
 
-## Identity
+## Problems in the data
 
-| | |
-|---|---|
-| Host | DANS Data Station Life Sciences |
-| Landing page | [lifesciences.datastations.nl/dataset.xhtml?persistentId=doi:10.17026/dans-22u...](https://lifesciences.datastations.nl/dataset.xhtml?persistentId=doi:10.17026/dans-22u-f8vd) |
-| Access | Restricted files; personal approval through the AmsterdamUMCdb access portal (institutional email, CITI Data or Specimens Only Research completion report, practising intensivist as reference, End User License accepted by applicant and reference), then file request at DANS |
-| Licence | DANS Licence (as named on the DANS record) plus the AmsterdamUMCdb End User License (lawful, non-commercial scientific research) |
-| Latest version | 1.0.2 (publicly downloadable; titled 'version Rembrandt' at DANS, DANS record version 3.4). An OMOP release 1.5.0 exists for collaborators only. |
-| Released | 2020-02-29 |
-| Version checked at | [lifesciences.datastations.nl/api/datasets/:persistentId/versions?persistentId...](https://lifesciences.datastations.nl/api/datasets/:persistentId/versions?persistentId=doi:10.17026/dans-22u-f8vd) |
-| DOI | [10.17026/dans-22u-f8vd](https://doi.org/10.17026/dans-22u-f8vd) |
-| Population | Adult patients admitted to the intensive care unit or medium care (high-dependency) unit of a mixed medical-surgical department. |
-| Sites | One academic centre, Amsterdam UMC, the Netherlands (project page: location AMC; up to 32 ICU beds and 12 high-dependency beds). |
-| Years | 2003-2016 |
-| Sizes (as publicly reported) | 23,106 admissions of 20,109 patients; almost 1.0 billion clinical observations; nearly 5.0 million medication records (numericitems 977,625,612 rows per ricu) ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC8132908/)) |
+Properties of the source dataset itself. Every MEDS build inherits them, whichever ETL produced it, so check them when defining or porting a task.
 
-### Versions
+### Information leakage
 
-| Version | Date | What changed | Source | Findings checked against it |
-|---|---|---|---|---|
-| <a id="version-1.0.2-publicly-downloadable-titled-version-Rembrandt-at-DANS-DANS-record-version-3.4-.-An-OMOP-release-1.5.0-exists-for-collaborators-only."></a>1.0.2 (publicly downloadable; titled 'version Rembrandt' at DANS, DANS record version 3.4). An OMOP release 1.5.0 exists for collaborators only. (latest) | 2020-02-29 |  |  |  |
-| <a id="version-Van-Gogh-announced-not-released"></a>Van Gogh (announced, not released) |  | Forthcoming two-site release (AMC and VUmc), 2002-2023, OMOP CDM, provisionally about 65,000 patients and 74,000 admissions; a 'Van Gogh 2026.01' build was used at the ESICM datathon in January 2026. | [source](https://amsterdammedicaldatascience.nl/) |  |
-| <a id="version-DANS-record-3.4-data-unchanged-1.0.2"></a>DANS record 3.4 (data unchanged, 1.0.2) | 2026-11-30 | Dataset renamed 'AmsterdamUMCdb - version Rembrandt' with improved metadata; data files unchanged (dated 2023-12-12 after the migration to the Data Station). | [source](https://lifesciences.datastations.nl/api/datasets/:persistentId/versions?persistentId=doi:10.17026/dans-22u-f8vd) |  |
-| <a id="version-1.5.0-Rembrandt-OMOP"></a>1.5.0 (Rembrandt OMOP) | 2024-05-10 | Same admissions converted to OMOP CDM 5.4 with AMSTEL; vocabulary mapping coverage above 95%; minor quasi-identifiers removed. Available only to collaborators and datathon participants, not at DANS. | [source](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/CHANGELOG.md) |  |
-| <a id="version-1.0.2"></a>1.0.2 | 2020-02-29 | Additional quasi-identifiers removed; IC patients wrongly labelled MC in admissions.location fixed; temperature values corrected (Fahrenheit-to-Celsius conversion error). | [source](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/changelog) | 75 |
-| <a id="version-1.0.1"></a>1.0.1 | 2020-01-19 | Outlier suppression against re-identification; 'length' columns renamed heightgroup and heightsource; CSV export format changed. | [source](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/changelog) |  |
-| <a id="version-1.0"></a>1.0 | 2019-11-19 | First public release. | [source](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/changelog) |  |
+#### AUMCdb-L001 · dateofdeath comes from other hospital systems, often date-only, and does not coincide with the ICU discharge of patients who died in the ICU { #AUMCdb-L001 }
 
-## Structure and time
+<span class="sev sev-high">high</span> · scope: dataset · inferred · version 1.0.2
 
-Seven tables: admissions (one row per ICU/MCU admission, keyed by admissionid, with patientid and admissioncount) and six item tables keyed by admissionid. De-identification was risk-based (k-anonymity and l-diversity over quasi-identifiers): 265 admissions of 60 patients were deleted, weight, height and/or diagnosis fields suppressed for 415 patients, free text and imaging removed. There is **no date shifting because there are no dates**: every time is a millisecond offset from the patient's first ICU admission (admittedat = 0), also for later admissions; the admission year is released only as `2003-2009` or `2010-2016`. Age (`18-39` ... `80+`), weight and height are bands. Observations carry measuredat, registeredat and updatedat; lab results before the first admission have negative offsets. dateofdeath comes from other hospital systems and is partly date-only. Device data are stored at up to one value per minute, but for earlier patients only hourly nurse-validated values were archived.
+dateofdeath is documented independently of dischargedat: its origin 'includes other hospital systems', for which only a date and no time was required, so for patients who died in the ICU the two values differ, in either direction. The ETL places MEDS_DEATH at dateofdeath 'as recorded' and ICU_DISCHARGE at dischargedat. A task that labels death inside a window ending at the first of discharge or death (the MEDS-DEV in-ICU and in-hospital mortality tasks) labels a patient who died in the ICU as a survivor whenever MEDS_DEATH falls after ICU_DISCHARGE. ricu and YAIB work around this (death within 72 h of discharge; destination 'Overleden' and death within 24 h). How many deaths are affected is not published; MEDS-DEV documents the same failure for MIMIC-IV and INSPECT.
 
-## Coding systems and units
+**Mitigation.** Define ICU death as ICU_DISCHARGE//Overleden (optionally with death within 24-72 h), not as MEDS_DEATH before discharge.
 
-Local integer itemids with Dutch item names, Dutch categorical values and Dutch category names; no ICD, DRG, CPT or RxNorm. AmsterdamUMC publishes an item dictionary (4,985 items; 472 with an English name; 387 mapped: 169 LOINC, 210 ATC, 8 SNOMED CT) and, for the OMOP release, a concept dictionary. Units are in a text column per row (European conventions: mmol/l, µmol/l, 10^9/l, mmHg; some kPa), with placeholders 'Geen'/'None' for 436 numeric items and a few mislabelled units; a `tag` column carries the minus sign or '&lt;' comparator of some lab values. Drug records carry per-row dose, dose-time, rate and administered units. Files are Windows-1252 encoded.
+Problems: [`leakage:death-source`](../problems/leakage/death-source.md) [`time:date-only`](../problems/time/date-only.md) [`meds-dev:predicates`](../problems/meds-dev/predicates.md) · Evidence: [EV-0452](../evidence/AUMCdb.md#EV-0452) ([AmsterdamUMC/AmsterdamUMCdb#61](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/61)), [EV-0453](../evidence/AUMCdb.md#EV-0453) ([AmsterdamUMC/AmsterdamUMCdb#10](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/10)), [EV-0454](../evidence/AUMCdb.md#EV-0454) ([AmsterdamUMC/AmsterdamUMCdb#56](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/56)), [EV-0455](../evidence/AUMCdb.md#EV-0455) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L174-L195](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L174-L195)), [EV-0456](../evidence/AUMCdb.md#EV-0456) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/mortality/in_icu/first_24h.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/in_icu/first_24h.yaml)), [EV-0457](../evidence/AUMCdb.md#EV-0457) ([eth-mds/ricu@c0efac7: R/callback-itm.R#L754-L765](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/R/callback-itm.R#L754-L765)), [EV-0458](../evidence/AUMCdb.md#EV-0458) ([rvandewater/YAIB-cohorts@74ac699: ricu-extensions/callbacks/callback-icu-mortality.R#L2-L14](https://github.com/rvandewater/YAIB-cohorts/blob/74ac699f5d4117613f9c48bdc4e0852099c42e19/ricu-extensions/callbacks/callback-icu-mortality.R#L2-L14)), [EV-0459](../evidence/AUMCdb.md#EV-0459) ([Medical-Event-Data-Standard/MEDS-DEV#475](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/475)), [EV-0040](../evidence/MIMIC-IV.md#EV-0040) ([Medical-Event-Data-Standard/MEDS-DEV#429](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/429)) · [finding page](../findings/AUMCdb-L001.md)
 
-## MEDS ETL
+#### AUMCdb-L003 · Deaths after leaving the hospital are recorded only when they happened to become known; long-horizon mortality is under-ascertained { #AUMCdb-L003 }
 
-| | |
-|---|---|
-| Repository | [github.com/prockenschaub/AUMCdb_MEDS](https://github.com/prockenschaub/AUMCdb_MEDS) |
-| Version read | 0.4.0 |
-| Commit read | `515520c2d7ab667c96e4ad05f0d118473a7d9bff` |
-| Released | 2026-11-27 |
-| Builds on | MEDS-Extract >= 0.9.2, &lt; 0.10 (single MESSY config, no Python); suMEDS >= 0.6.11 post-stages; output MEDS 0.4.1 |
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.0.2
 
-Commit read is the default-branch head, one commit after tag 0.4.0 (98fa3bc); that commit only regenerates the summary statistics. subject_id = patientid; admissionid is written as icustay_id. Timestamps = 1 January of the admission's year group (2003 or 2010) + offset. MEDS_BIRTH is imputed from the age band (80+ becomes 79.5 years); MEDS_DEATH at dateofdeath; GENDER static; all three from the first admission only. ICU_ADMISSION//{location}//{urgency}//{origin}//{specialty} at admittedat; ICU_DISCHARGE//{destination} at dischargedat (destination 'Overleden' = died in unit); weight and height bands as codes without values. numericitems become MEASURE//{item}//{unit} with numeric_value at measuredat; listitems MEASURE//{item}//{islabresult}//{value}; freetextitems MEASURE//{item}//{islabresult} with text_value; procedureorderitems PROCEDURE//{category}//{item} at registeredat; processitems PROCESS//START|END//{item}; drugitems DRUG//START (with action), DRUG//RATE, DRUG//DOSE at start and DRUG//END at stop. Codes use Dutch item names, not itemids; missing components become UNK; rows with measuredat = -1899 are dropped. Not mapped: numericitems.tag (sign and comparator), registeredat/updatedat and the validation flag (registeredby), fluidin/fluidout, administered dose, dose time unit and per-kg flag, solution columns, lengthofstay. 0.4.0 differs from 0.3.0 (pinned by MEDS-DEV) in 436 MEASURE code strings for placeholder units. Releases before 0.1.0 mis-decoded the Windows-1252 files; statistics before 0.3.0 came from a partial copy of numericitems.
+Deaths in the ICU or in the hospital are reliable. Deaths elsewhere were 'never reliably documented': they were entered when known (billing care paths that usually close within a year, missed outpatient appointments), without linkage to the national population register, and many patients of this tertiary centre were transferred to other hospitals. There is no per-patient follow-up end. The maintainers advise against non-ICU mortality for benchmarking and call 28/30-day mortality possibly acceptable. The paper reports 2,288 deaths at unit discharge and 4,730 within one year of discharge; the full MEDS build has a death event for 6,241 of 20,109 subjects. MEDS-DEV nevertheless lists AUMCdb for 90-day and 365-day mortality tasks, where missing deaths become negative labels.
 
-**Tables mapped:** admissions; numericitems; listitems; freetextitems; procedureorderitems; processitems; drugitems
+**Mitigation.** Restrict to ICU mortality or at most 28-30 days; report longer horizons as lower bounds.
 
-**Other MEDS routes:**
+Problems: [`leakage:death-source`](../problems/leakage/death-source.md) [`missing:death-followup`](../problems/missing/death-followup.md) · Evidence: [EV-0461](../evidence/AUMCdb.md#EV-0461) ([AmsterdamUMC/AmsterdamUMCdb#105](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/105)), [EV-0462](../evidence/AUMCdb.md#EV-0462) ([AmsterdamUMC/AmsterdamUMCdb#48](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/48)), [EV-0424](../evidence/AUMCdb.md#EV-0424) ([pmc.ncbi.nlm.nih.gov/articles/PMC8132908](https://pmc.ncbi.nlm.nih.gov/articles/PMC8132908/)), [EV-0437](../evidence/AUMCdb.md#EV-0437) ([prockenschaub/AUMCdb_MEDS@515520c: tests/regression/full_summary_stats.json](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/tests/regression/full_summary_stats.json)) · [finding page](../findings/AUMCdb-L003.md)
 
-- [AMSTEL (OMOP CDM 5.4 conversion by AmsterdamUMC)](https://github.com/AmsterdamUMC/AMSTEL): Official ETL behind release 1.5.0; an OMOP-to-MEDS route would need the collaborator-only OMOP data. Repository not read in this session beyond references to it.
-- [ricu / YAIB-cohorts](https://github.com/eth-mds/ricu): Not MEDS: R harmonisation of AUMCdb 1.0.2 into concept time series, used by YAIB; has an open bug for later admissions.
+#### AUMCdb-L004 · Some deaths are dated before the first admission (269 rows) and some patients have measurements after their date of death { #AUMCdb-L004 }
 
-ETLs and releases in the graph: [AUMCdb_MEDS](../etls.md#AUMCdb_MEDS).
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
 
-## MEDS-DEV status
+A user counted 269 admissions rows with a negative dateofdeath; the maintainer called it a data error, mostly from short admissions combined with date-only registries, plus some entry errors. Another user found lab measurements after dateofdeath. In MEDS the death event can therefore precede the ICU admission or lie inside the data, and cohort rules such as 'no death before the trigger' silently drop or mislabel these patients.
 
-ETL version used by MEDS-DEV: AUMCdb-MEDS==0.3.0
+Problems: [`leakage:death-source`](../problems/leakage/death-source.md) [`quality:known-errors`](../problems/quality/known-errors.md) [`time:date-only`](../problems/time/date-only.md) · Evidence: [EV-0453](../evidence/AUMCdb.md#EV-0453) ([AmsterdamUMC/AmsterdamUMCdb#10](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/10)), [EV-0452](../evidence/AUMCdb.md#EV-0452) ([AmsterdamUMC/AmsterdamUMCdb#61](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/61)) · [finding page](../findings/AUMCdb-L004.md)
 
-Support is recorded per task file in metadata.supported_datasets (35 of 252 task files at this commit); the dataset README still names only mortality/in_icu/first_24h. predicates.yaml defines icu_admission and icu_discharge by regex and aliases hospital_admission and hospital_discharge to the same regexes; death comes from the tasks (MEDS_DEATH). Lab predicates use native units with converted thresholds and cover only some item variants (sodium, potassium and haemoglobin miss the blood-gas items; hemoglobin_3 is defined but unused); the glucose threshold is in mg/dL on a mmol/l code but unused; bicarbonate predicates are commented out. No diagnosis, lab_* or SpO2 predicates. The AUMCdb listings were not re-run in the 2026-11 task audit nor in the check for at least 10 positives and negatives per split. No demo build.
+#### AUMCdb-L008 · Laboratory values enter the MEDS timeline at measuredat, which the maintainers describe as before the result could be known { #AUMCdb-L008 }
 
-Task counts and the list of tasks are in the next section.
+<span class="sev sev-medium">medium</span> · scope: dataset · inferred · version 1.0.2
+
+For lab results the maintainer states that results may be received later but 'measuredat should be before the patient actually died', that is, measuredat refers to the sample rather than to the availability of the result; the wiki adds that for automatic lab results registeredat equals measuredat, so the release has no separate result time. In MEDS a lab value is therefore visible at the time the sample was taken. For prediction times shortly after a blood draw (first-24h windows, next-result tasks) the model can see values a clinician did not yet have.
+
+Problems: [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) · Evidence: [EV-0452](../evidence/AUMCdb.md#EV-0452) ([AmsterdamUMC/AmsterdamUMCdb#61](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/61)), [EV-0433](../evidence/AUMCdb.md#EV-0433) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/numericitems](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/numericitems)), [EV-0441](../evidence/AUMCdb.md#EV-0441) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L270-L330](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L270-L330)) · [finding page](../findings/AUMCdb-L008.md)
+
+#### AUMCdb-L009 · Admission diagnoses and severity-score items are registry forms inside listitems/numericitems and can be filled in or revised later { #AUMCdb-L009 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · inferred · version 1.0.2
+
+The reason for admission exists only as APACHE II/IV, NICE (Dutch national ICU registry) and local diagnosis items in listitems, and score inputs such as 'NICE ... 24uur' items summarise the first 24 hours. The maintainers' SQL picks, per admission, the entry with the most recent measuredat ('most recent session/form time'), which shows that these forms are entered more than once. The ETL emits every entry as a MEASURE code at its measuredat. When exactly the forms are stamped relative to admission is not documented, so for early prediction windows these codes may carry information compiled later (diagnosis after work-up, worst values of the first day).
+
+**Mitigation.** Mask APACHE/NICE/diagnosis items, or use them only for windows of at least 24 h, unless the raw registeredat confirms early entry.
+
+Problems: [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) · Evidence: [EV-0465](../evidence/AUMCdb.md#EV-0465) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: amsterdamumcdb/sql/diagnosis/legacy/reason_for_admission.sql](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/amsterdamumcdb/sql/diagnosis/legacy/reason_for_admission.sql)), [EV-0466](../evidence/AUMCdb.md#EV-0466) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: amsterdamumcdb/sql/common/legacy/gcs.sql](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/amsterdamumcdb/sql/common/legacy/gcs.sql)), [EV-0467](../evidence/AUMCdb.md#EV-0467) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/listitems](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/listitems)), [EV-0431](../evidence/AUMCdb.md#EV-0431) ([AmsterdamUMC/AmsterdamUMCdb#80](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/80)), [EV-0442](../evidence/AUMCdb.md#EV-0442) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L332-L377](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L332-L377)) · [finding page](../findings/AUMCdb-L009.md)
+
+#### AUMCdb-L007 · Discharge destinations other than death are released as numbers without a key, to limit re-identification { #AUMCdb-L007 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.0.2
+
+Apart from 'Overleden', admissions.destination holds numeric codes for departments; the maintainers do not publish their meaning. Discharge to home, ward, another hospital or palliative care cannot be told apart, so discharge-disposition tasks are not possible and the ICU_DISCHARGE//{number} codes are opaque categorical tokens.
+
+Problems: [`missing:censored-values`](../problems/missing/censored-values.md) [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) [`coding:local-ids`](../problems/coding/local-ids.md) · Evidence: [EV-0464](../evidence/AUMCdb.md#EV-0464) ([AmsterdamUMC/AmsterdamUMCdb#64](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/64)) · [finding page](../findings/AUMCdb-L007.md)
+
+#### AUMCdb-L010 · Code-status items (policy I, II, III: full code, DNR/DNI, palliative) are ordinary list items and strongly outcome-related { #AUMCdb-L010 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.0.2
+
+Treatment limitations are documented in the list item 'Beleid' (itemid 10673) with values I (full code), II (do not resuscitate / do not intubate) and III (palliative care); not every patient with a limitation has such an order. In MEDS these are MEASURE codes with the value in the code. They are legitimate inputs but near-deterministic for mortality once set to III, and other datasets do not expose an equivalent, which affects cross-dataset comparisons.
+
+Problems: [`missing:informative`](../problems/missing/informative.md) [`coding:free-text`](../problems/coding/free-text.md) · Evidence: [EV-0468](../evidence/AUMCdb.md#EV-0468) ([AmsterdamUMC/AmsterdamUMCdb#90](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/90)) · [finding page](../findings/AUMCdb-L010.md)
+
+#### AUMCdb-L012 · De-identification removed whole admissions and suppressed fields for outliers, so rare presentations are selectively missing { #AUMCdb-L012 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.0.2
+
+To reach the k-anonymity and l-diversity targets, 265 admissions (1.13%) of 60 patients were deleted and weight, height and/or diagnosis fields were suppressed for 415 patients (1.80%); 1.0.1 added outlier suppression 'based on presumed background knowledge'. The removed records are by construction the unusual ones (rare combinations of quasi-identifiers), so missingness of these fields and absence of extreme cases is not random.
+
+Problems: [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) [`missing:informative`](../problems/missing/informative.md) [`missing:censored-values`](../problems/missing/censored-values.md) · Evidence: [EV-0424](../evidence/AUMCdb.md#EV-0424) ([pmc.ncbi.nlm.nih.gov/articles/PMC8132908](https://pmc.ncbi.nlm.nih.gov/articles/PMC8132908/)), [EV-0423](../evidence/AUMCdb.md#EV-0423) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/changelog](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/changelog)) · [finding page](../findings/AUMCdb-L012.md)
+
+### Missing data
+
+#### AUMCdb-M001 · No ICD or other diagnosis codes: only one primary (sometimes a secondary) reason for admission as APACHE/NICE list items { #AUMCdb-M001 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.0.2
+
+The release has no ICD-9/10, DRG or problem-list codes. The reason for ICU admission is available as APACHE II/IV, NICE and local diagnosis-group items in listitems, with Dutch labels, one primary diagnosis per admission, suppressed for some patients. All diagnosis-based MEDS-DEV tasks (new diagnosis, disease progression, phenotyping) are impossible; MEDS-DEV added no diagnosis-group predicates for AUMCdb.
+
+Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) [`coding:standard-vocab`](../problems/coding/standard-vocab.md) · Evidence: [EV-0469](../evidence/AUMCdb.md#EV-0469) ([AmsterdamUMC/AmsterdamUMCdb#14](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/14)), [EV-0470](../evidence/AUMCdb.md#EV-0470) ([AmsterdamUMC/AmsterdamUMCdb#33](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/33)), [EV-0432](../evidence/AUMCdb.md#EV-0432) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions)), [EV-0471](../evidence/AUMCdb.md#EV-0471) ([Medical-Event-Data-Standard/MEDS-DEV#375](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/375)) · [finding page](../findings/AUMCdb-M001.md)
+
+#### AUMCdb-M002 · No comorbidities, medical history or premorbid status { #AUMCdb-M002 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.0.2
+
+Chronic conditions (diabetes, heart failure, end-stage renal disease and so on) are not released, because of the de-identification strategy. The maintainers suggest proxies (antidiabetic drugs, pre-ICU creatinine, a dialysis shunt item with 142 records). Comorbidity scores such as Charlson or Elixhauser cannot be computed.
+
+Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) · Evidence: [EV-0472](../evidence/AUMCdb.md#EV-0472) ([AmsterdamUMC/AmsterdamUMCdb#77](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/77)), [EV-0473](../evidence/AUMCdb.md#EV-0473) ([AmsterdamUMC/AmsterdamUMCdb#51](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/51)), [EV-0474](../evidence/AUMCdb.md#EV-0474) ([AmsterdamUMC/AmsterdamUMCdb#21](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/21)), [EV-0475](../evidence/AUMCdb.md#EV-0475) ([AmsterdamUMC/AmsterdamUMCdb#22](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/22)), [EV-0470](../evidence/AUMCdb.md#EV-0470) ([AmsterdamUMC/AmsterdamUMCdb#33](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/33)) · [finding page](../findings/AUMCdb-M002.md)
+
+#### AUMCdb-M003 · No microbiology results; cultures exist only as orders in procedureorderitems { #AUMCdb-M003 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.0.2
+
+Culture results are stored as free text in the source and were not released. What exists are orders to draw cultures (blood, catheter tip, wound, ascites and others) in procedureorderitems, several of which are routine surveillance cultures. Sepsis-3 'suspected infection' has to be approximated from culture orders plus antibiotics; ricu's sampling concept does exactly this.
+
+Problems: [`missing:modality`](../problems/missing/modality.md) · Evidence: [EV-0476](../evidence/AUMCdb.md#EV-0476) ([AmsterdamUMC/AmsterdamUMCdb#57](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/57)), [EV-0477](../evidence/AUMCdb.md#EV-0477) ([AmsterdamUMC/AmsterdamUMCdb#20](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/20)), [EV-0161](../evidence/MIMIC-IV.md#EV-0161) ([eth-mds/ricu@c0efac7: inst/extdata/config/concept-dict.json](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/concept-dict.json)) · [finding page](../findings/AUMCdb-M003.md)
+
+#### AUMCdb-M007 · ICU and medium care only: no ward, emergency department, operating room or post-ICU data, apart from pre-ICU lab results { #AUMCdb-M007 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.0.2
+
+The data cover the time in the ICU/MCU. Nothing is recorded from the ward before or after, from surgery, or from other hospitals; admissions.origin names where the patient came from (in Dutch). MEDS-DEV notes that AUMCdb has no ward-to-ICU transfers, so ICU-transfer tasks do not apply. The only pre-ICU data are lab results (T006).
+
+Problems: [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-0443](../evidence/AUMCdb.md#EV-0443) ([AmsterdamUMC/AmsterdamUMCdb#96](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/96)), [EV-0419](../evidence/AUMCdb.md#EV-0419) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: README.md](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/README.md)), [EV-0471](../evidence/AUMCdb.md#EV-0471) ([Medical-Event-Data-Standard/MEDS-DEV#375](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/375)), [EV-0439](../evidence/AUMCdb.md#EV-0439) ([USM-CHU-FGuyon/BlendedICU@5d3a68f: amsterdam_preprocessing/flat_and_labels.py#L41-L103](https://github.com/USM-CHU-FGuyon/BlendedICU/blob/5d3a68f381634a9581636ddcf36238cb153c02d5/amsterdam_preprocessing/flat_and_labels.py#L41-L103)) · [finding page](../findings/AUMCdb-M007.md)
+
+#### AUMCdb-M004 · No clinical notes, reports or imaging; freetextitems holds only short text-valued lab results { #AUMCdb-M004 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
+
+All free-text fields and imaging were removed for anonymisation. freetextitems contains observations whose value is text, currently only free-text lab results, with staff references removed; user comments on numeric items may read 'Opmerking verwijderd' (comment removed). The ETL passes freetextitems.value as text_value and does not map the comment columns.
+
+Problems: [`missing:modality`](../problems/missing/modality.md) [`coding:free-text`](../problems/coding/free-text.md) · Evidence: [EV-0424](../evidence/AUMCdb.md#EV-0424) ([pmc.ncbi.nlm.nih.gov/articles/PMC8132908](https://pmc.ncbi.nlm.nih.gov/articles/PMC8132908/)), [EV-0478](../evidence/AUMCdb.md#EV-0478) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/freetextitems](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/freetextitems)), [EV-0433](../evidence/AUMCdb.md#EV-0433) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/numericitems](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/numericitems)), [EV-0442](../evidence/AUMCdb.md#EV-0442) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L332-L377](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L332-L377)) · [finding page](../findings/AUMCdb-M004.md)
+
+#### AUMCdb-M006 · No ethnicity, race or socio-economic variables { #AUMCdb-M006 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
+
+Dutch law restricts documenting ethnicity, so it is absent; language is recorded for some patients but unreliably and is not part of the release description. Fairness analyses by race/ethnicity cannot be run; sex and age band are the only demographic attributes.
+
+Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) · Evidence: [EV-0481](../evidence/AUMCdb.md#EV-0481) ([AmsterdamUMC/AmsterdamUMCdb#26](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/26)) · [finding page](../findings/AUMCdb-M006.md)
+
+#### AUMCdb-M012 · 436 numeric items record the placeholders 'Geen' or 'None' as unit (146 M values), including SpO2, respiratory rate and FiO2 { #AUMCdb-M012 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
+
+In 1.0.2 the unit column of 436 numericitems items is the placeholder 'Geen' (Dutch for none) or 'None', covering 146 million of 984 million numeric values. Up to ETL 0.3.0 these became codes ending in //Geen or //None. Since 0.4.0 the 57 items for which AmsterdamUMC's OMOP concept dictionary documents a unit end in that unit (115.6 M values, for example MEASURE//Saturatie (Monitor)//%) and the other 379 items (30.6 M values) end in //UNK with a null unit.
+
+Problems: [`missing:units`](../problems/missing/units.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-0421](../evidence/AUMCdb.md#EV-0421) ([prockenschaub/AUMCdb_MEDS@515520c: README.md](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md)), [EV-0488](../evidence/AUMCdb.md#EV-0488) ([prockenschaub/AUMCdb_MEDS@515520c: README.md#breaking-changes](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md#breaking-changes)), [EV-0489](../evidence/AUMCdb.md#EV-0489) ([prockenschaub/AUMCdb_MEDS#30](https://github.com/prockenschaub/AUMCdb_MEDS/pull/30)), [EV-0447](../evidence/AUMCdb.md#EV-0447) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: amsterdamumcdb/dictionary/legacy/dictionary.csv](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/amsterdamumcdb/dictionary/legacy/dictionary.csv)) · [finding page](../findings/AUMCdb-M012.md)
+
+#### AUMCdb-M014 · GCS exists only as eye, motor and verbal components in several item variants with different value codings; there is no total { #AUMCdb-M014 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
+
+Glasgow Coma Scale is documented per component in listitems under at least six item families (bedside items, APACHE items, NICE admission and 24-hour items), each with its own valueid offsets, and the verbal item has a value for intubated patients. A total has to be computed; the maintainers' SQL also prioritises entries by the registering staff group. ricu has no total-GCS item for AUMCdb. A MEDS predicate on a single 'GCS' code cannot work.
+
+Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-0466](../evidence/AUMCdb.md#EV-0466) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: amsterdamumcdb/sql/common/legacy/gcs.sql](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/amsterdamumcdb/sql/common/legacy/gcs.sql)), [EV-0492](../evidence/AUMCdb.md#EV-0492) ([AmsterdamUMC/AmsterdamUMCdb#11](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/11)), [EV-0161](../evidence/MIMIC-IV.md#EV-0161) ([eth-mds/ricu@c0efac7: inst/extdata/config/concept-dict.json](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/concept-dict.json)) · [finding page](../findings/AUMCdb-M014.md)
+
+#### AUMCdb-M016 · Arterial and venous blood gases share item ids; the specimen source is a separate free-text item { #AUMCdb-M016 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
+
+Blood-gas values (pO2, saturation and so on) do not say whether the sample was arterial or venous. The source of the specimen is the free-text item 11646 ('Afname (bloed)') recorded at the same measuredat, which has to be joined. In MEDS this is a text_value on a separate MEASURE event at the same timestamp; no code distinguishes arterial from venous samples.
+
+Problems: [`missing:linkage`](../problems/missing/linkage.md) [`coding:free-text`](../problems/coding/free-text.md) · Evidence: [EV-0496](../evidence/AUMCdb.md#EV-0496) ([AmsterdamUMC/AmsterdamUMCdb#99](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/99)), [EV-0419](../evidence/AUMCdb.md#EV-0419) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: README.md](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/README.md)) · [finding page](../findings/AUMCdb-M016.md)
+
+#### AUMCdb-M005 · No waveforms and no ECG data; the highest resolution is one value per minute { #AUMCdb-M005 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.0.2
+
+The database contains no high-frequency waveform or ECG recordings; device data are at most one value per minute. For ECG questions the maintainers point to derived ST-segment values.
+
+Problems: [`missing:modality`](../problems/missing/modality.md) [`time:resolution`](../problems/time/resolution.md) · Evidence: [EV-0479](../evidence/AUMCdb.md#EV-0479) ([AmsterdamUMC/AmsterdamUMCdb#29](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/29)), [EV-0480](../evidence/AUMCdb.md#EV-0480) ([AmsterdamUMC/AmsterdamUMCdb#109](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/109)), [EV-0424](../evidence/AUMCdb.md#EV-0424) ([pmc.ncbi.nlm.nih.gov/articles/PMC8132908](https://pmc.ncbi.nlm.nih.gov/articles/PMC8132908/)) · [finding page](../findings/AUMCdb-M005.md)
+
+#### AUMCdb-M009 · Gender is missing for some patients: the full build has a mapped gender code for 19,643 of 20,109 subjects { #AUMCdb-M009 }
+
+<span class="sev sev-low">low</span> · scope: dataset · inferred · version 1.0.2
+
+The ETL writes a static GENDER//Man, GENDER//Vrouw or GENDER//UNK code from the first admission. The committed statistics of the full build count 19,643 subjects under the OMOP Gender parents that the enrichment attaches to Man and Vrouw, out of 20,109 subjects, which implies an unknown gender for the remaining 466. BlendedICU likewise fills missing gender with 'unknown'.
+
+Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) · Evidence: [EV-0437](../evidence/AUMCdb.md#EV-0437) ([prockenschaub/AUMCdb_MEDS@515520c: tests/regression/full_summary_stats.json](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/tests/regression/full_summary_stats.json)), [EV-0455](../evidence/AUMCdb.md#EV-0455) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L174-L195](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L174-L195)), [EV-0439](../evidence/AUMCdb.md#EV-0439) ([USM-CHU-FGuyon/BlendedICU@5d3a68f: amsterdam_preprocessing/flat_and_labels.py#L41-L103](https://github.com/USM-CHU-FGuyon/BlendedICU/blob/5d3a68f381634a9581636ddcf36238cb153c02d5/amsterdam_preprocessing/flat_and_labels.py#L41-L103)) · [finding page](../findings/AUMCdb-M009.md)
+
+#### AUMCdb-M013 · Some items carry a wrong unit label: creatinine 6836 and total bilirubin 6813 say µmol but are µmol/l { #AUMCdb-M013 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.0.2
+
+The manually entered creatinine item 6836 ('Kreatinine') is documented as µmol and bilirubin 6813 ('Bili Totaal') as umol; the maintainers confirm both are µmol/l like their lab-interfaced counterparts. Because the ETL puts the unit in the code, the same analyte in the same true unit is split over codes that look like different units, and unit-based harmonisation will treat them as different.
+
+Problems: [`missing:mixed-units`](../problems/missing/mixed-units.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-0490](../evidence/AUMCdb.md#EV-0490) ([AmsterdamUMC/AmsterdamUMCdb#5](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/5)), [EV-0491](../evidence/AUMCdb.md#EV-0491) ([AmsterdamUMC/AmsterdamUMCdb#68](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/68)), [EV-0447](../evidence/AUMCdb.md#EV-0447) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: amsterdamumcdb/dictionary/legacy/dictionary.csv](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/amsterdamumcdb/dictionary/legacy/dictionary.csv)) · [finding page](../findings/AUMCdb-M013.md)
+
+#### AUMCdb-M015 · Mechanical ventilation, lines and renal replacement are intervals in processitems; MEDS gets separate START and END events { #AUMCdb-M015 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.0.2
+
+processitems holds start and stop times of catheters, drains, tubes and continuous processes such as invasive ventilation ('Beademen'), non-invasive ventilation and renal replacement therapy. The ETL emits PROCESS//START//{item} at start and PROCESS//END//{item} at stop. ricu defines ventilation from three processitems items and has no AUMC source for its generic vent_start/vent_end concepts. Ventilation status at a time point must be derived by pairing the two events; ventilator modes and settings are separate list and numeric items, where '(Set)' in the name marks a setting rather than a measurement.
+
+Problems: [`coding:value-conventions`](../problems/coding/value-conventions.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0493](../evidence/AUMCdb.md#EV-0493) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/processitems](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/processitems)), [EV-0494](../evidence/AUMCdb.md#EV-0494) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L379-L439](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L379-L439)), [EV-0161](../evidence/MIMIC-IV.md#EV-0161) ([eth-mds/ricu@c0efac7: inst/extdata/config/concept-dict.json](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/concept-dict.json)), [EV-0495](../evidence/AUMCdb.md#EV-0495) ([AmsterdamUMC/AmsterdamUMCdb#60](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/60)) · [finding page](../findings/AUMCdb-M015.md)
+
+#### AUMCdb-M008 · Adults only; the youngest age band is 18-39 { #AUMCdb-M008 }
+
+<span class="sev sev-info">info</span> · scope: dataset · verified · version 1.0.2
+
+The release is described as adult patients; the age bands start at 18-39. There are no paediatric or neonatal patients.
+
+Problems: [`missing:partial-cohort`](../problems/missing/partial-cohort.md) [`time:age-capped`](../problems/time/age-capped.md) · Evidence: [EV-0417](../evidence/AUMCdb.md#EV-0417) ([lifesciences.datastations.nl/dataset.xhtml?persistentId=doi:10.17026/dans-22u...](https://lifesciences.datastations.nl/dataset.xhtml?persistentId=doi:10.17026/dans-22u-f8vd)), [EV-0424](../evidence/AUMCdb.md#EV-0424) ([pmc.ncbi.nlm.nih.gov/articles/PMC8132908](https://pmc.ncbi.nlm.nih.gov/articles/PMC8132908/)) · [finding page](../findings/AUMCdb-M008.md)
+
+#### AUMCdb-M017 · Practice-specific gaps: no vasopressin (terlipressin only), few cardiac and psychiatric admissions, no comprehensive DNR flag { #AUMCdb-M017 }
+
+<span class="sev sev-info">info</span> · scope: dataset · verified · version 1.0.2
+
+Some concepts are absent because of local practice rather than data loss: the unit did not use vasopressin; myocardial infarction patients mostly go to a separate cardiac care unit; primary psychiatric admissions are rare. A missing drug or diagnosis here is a true zero for this centre but makes cohorts defined on those concepts incomparable with US datasets.
+
+Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-0430](../evidence/AUMCdb.md#EV-0430) ([AmsterdamUMC/AmsterdamUMCdb#91](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/91)), [EV-0431](../evidence/AUMCdb.md#EV-0431) ([AmsterdamUMC/AmsterdamUMCdb#80](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/80)), [EV-0497](../evidence/AUMCdb.md#EV-0497) ([AmsterdamUMC/AmsterdamUMCdb#55](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/55)) · [finding page](../findings/AUMCdb-M017.md)
+
+### Time and structure
+
+#### AUMCdb-T001 · All times are millisecond offsets from the patient's first ICU admission; there are no calendar dates or clock times { #AUMCdb-T001 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.0.2
+
+Every time column (admittedat, dischargedat, dateofdeath, measuredat, registeredat, updatedat, start, stop) is the number of milliseconds since the patient's first ICU/MCU admission, whose admittedat is 0. No date, weekday, time of day or season can be recovered, so day/night, weekend, seasonal and calendar-drift features that work on MIMIC or HiRID have no meaning here. Unlike eICU, offsets of a later admission are still relative to the FIRST admission, not to that admission.
+
+**Mitigation.** Use only time differences; never calendar or time-of-day features.
+
+Problems: [`time:relative-time`](../problems/time/relative-time.md) [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) · Evidence: [EV-0432](../evidence/AUMCdb.md#EV-0432) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions)), [EV-0433](../evidence/AUMCdb.md#EV-0433) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/numericitems](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/numericitems)), [EV-0434](../evidence/AUMCdb.md#EV-0434) ([eth-mds/ricu#20](https://github.com/eth-mds/ricu/issues/20)) · [finding page](../findings/AUMCdb-T001.md)
+
+#### AUMCdb-T008 · Device data are hourly, nurse-validated values for earlier patients and unvalidated 1-minute values for later ones { #AUMCdb-T008 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.0.2
+
+Monitor, ventilator and other device values were captured every minute, but originally only values validated by a nurse (at least hourly on the ICU, two-hourly on the MCU, plus important changes) were archived; later everything was kept. The maintainers describe 'two sets of patients: those with hourly validated data ... and those with the complete minute data'. In the public dictionary, heart rate has 37.7 million values of which 2.2 million are validated and mean arterial pressure 33.4 million of which 2.1 million are validated; in the full MEDS build, 926 million of 1,030 million measurements fall in the 2010-2016 pseudo-year. Sampling density is thus a strong proxy for admission period, and extremes between validations are missing for earlier patients. A row is validated when registeredby is not NULL; the ETL keeps all rows and drops registeredby, so the two regimes cannot be separated in MEDS.
+
+**Mitigation.** Resample to a common grid (for example hourly) or restrict to validated rows from the raw tables before comparing periods or datasets.
+
+Problems: [`missing:sampling-aggregation`](../problems/missing/sampling-aggregation.md) [`quality:source-system-change`](../problems/quality/source-system-change.md) [`time:resolution`](../problems/time/resolution.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) · Evidence: [EV-0445](../evidence/AUMCdb.md#EV-0445) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: tables/numericitems.ipynb](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/tables/numericitems.ipynb)), [EV-0446](../evidence/AUMCdb.md#EV-0446) ([AmsterdamUMC/AmsterdamUMCdb#106](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/106)), [EV-0447](../evidence/AUMCdb.md#EV-0447) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: amsterdamumcdb/dictionary/legacy/dictionary.csv](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/amsterdamumcdb/dictionary/legacy/dictionary.csv)), [EV-0448](../evidence/AUMCdb.md#EV-0448) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: amsterdamumcdb/sql/common/legacy/mean_abp.sql](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/amsterdamumcdb/sql/common/legacy/mean_abp.sql)), [EV-0437](../evidence/AUMCdb.md#EV-0437) ([prockenschaub/AUMCdb_MEDS@515520c: tests/regression/full_summary_stats.json](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/tests/regression/full_summary_stats.json)), [EV-0420](../evidence/AUMCdb.md#EV-0420) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: CHANGELOG.md](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/CHANGELOG.md)) · [finding page](../findings/AUMCdb-T008.md)
+
+#### AUMCdb-T004 · Weight and height are bands with a source flag; the ETL writes them as categorical codes without a numeric value { #AUMCdb-T004 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
+
+admissions.weightgroup (59-, 60-69, ..., 110+ kg) and heightgroup (159-, 160-169, ..., 190+ cm) are categories, each with a source column (measured, estimated, reported, in Dutch). The paper reports that weight, height and/or diagnosis fields were suppressed for 415 patients. The ETL emits WEIGHT_AT_ADMISSION//{source}//{band} and HEIGHT_AT_ADMISSION//{source}//{band} at the admission time with no numeric_value, so BMI and weight-normalised doses or urine output can only be approximated (ricu substitutes 50 to 120 kg and 150 to 200 cm per band).
+
+Problems: [`missing:censored-values`](../problems/missing/censored-values.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0432](../evidence/AUMCdb.md#EV-0432) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions)), [EV-0440](../evidence/AUMCdb.md#EV-0440) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L199-L239](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L199-L239)), [EV-0161](../evidence/MIMIC-IV.md#EV-0161) ([eth-mds/ricu@c0efac7: inst/extdata/config/concept-dict.json](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/concept-dict.json)), [EV-0424](../evidence/AUMCdb.md#EV-0424) ([pmc.ncbi.nlm.nih.gov/articles/PMC8132908](https://pmc.ncbi.nlm.nih.gov/articles/PMC8132908/)) · [finding page](../findings/AUMCdb-T004.md)
+
+#### AUMCdb-T006 · Laboratory results from before the first ICU admission are included with negative offsets, up to years earlier { #AUMCdb-T006 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
+
+The only pre-ICU data are laboratory results that were stored in the ICU system, with negative measuredat, 'up to years before the admission'. The ETL keeps them, so they appear before the first ICU_ADMISSION event (in pseudo-years 2002 and 2009: 7,718 and 11,478 subjects have events there in the committed statistics). Their presence depends on whether the patient was already known to the hospital laboratory, which is informative, and input windows that start at 'null' include them while windows starting at admission do not.
+
+Problems: [`time:relative-time`](../problems/time/relative-time.md) [`missing:informative`](../problems/missing/informative.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-0443](../evidence/AUMCdb.md#EV-0443) ([AmsterdamUMC/AmsterdamUMCdb#96](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/96)), [EV-0433](../evidence/AUMCdb.md#EV-0433) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/numericitems](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/numericitems)), [EV-0437](../evidence/AUMCdb.md#EV-0437) ([prockenschaub/AUMCdb_MEDS@515520c: tests/regression/full_summary_stats.json](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/tests/regression/full_summary_stats.json)) · [finding page](../findings/AUMCdb-T006.md)
+
+#### AUMCdb-T009 · Medium care data are incomplete for 2003-2009: the MCU initially did not use the ICU's electronic system { #AUMCdb-T009 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
+
+admissions.location is IC, MC, IC&MC or MC&IC, the order giving the patient's path. The maintainer explains that the Medium Care unit initially did not use the ICU's system (MetaVision), so that information 'is not available for all patients in the period from 2003-2009'; combined locations increase after 2010. Medium-care stays and step-down transfers are therefore under-recorded in the earlier year group.
+
+Problems: [`quality:source-system-change`](../problems/quality/source-system-change.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) · Evidence: [EV-0449](../evidence/AUMCdb.md#EV-0449) ([AmsterdamUMC/AmsterdamUMCdb#58](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/58)), [EV-0432](../evidence/AUMCdb.md#EV-0432) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions)) · [finding page](../findings/AUMCdb-T009.md)
+
+#### AUMCdb-T011 · A subject is a patient; one patient can have several ICU/MCU admissions and there is no hospital-stay identifier { #AUMCdb-T011 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
+
+patientid identifies the person, admissionid one ICU or MCU admission, and admissioncount numbers a patient's admissions. Later admissions can belong 'to the same or another hospitalization', and nothing in the release says which. The ETL uses patientid as subject_id and, since 0.3.0, writes admissionid as an icustay_id column on every event except birth, gender and death; there is no hadm_id. Hospital-level stay definitions (same-stay readmission, hospital length of stay) cannot be built.
+
+Problems: [`structure:stay-definition`](../problems/structure/stay-definition.md) [`missing:linkage`](../problems/missing/linkage.md) · Evidence: [EV-0432](../evidence/AUMCdb.md#EV-0432) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions)), [EV-0421](../evidence/AUMCdb.md#EV-0421) ([prockenschaub/AUMCdb_MEDS@515520c: README.md](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md)), [EV-0450](../evidence/AUMCdb.md#EV-0450) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L74-L137](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L74-L137)), [EV-0451](../evidence/AUMCdb.md#EV-0451) ([prockenschaub/AUMCdb_MEDS#21](https://github.com/prockenschaub/AUMCdb_MEDS/pull/21)) · [finding page](../findings/AUMCdb-T011.md)
+
+#### AUMCdb-T012 · Hourly nurse validation puts many values exactly on the hour; categorical device states are logged hourly or per minute { #AUMCdb-T012 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.0.2
+
+Because nurses mostly validated on the hour, validated values cluster at whole hours, and a change in a categorical device state (for example ventilator mode) may only appear at the next validation rather than when it happened. The logging frequency of the same item varies between patients from once a minute to once an hour.
+
+Problems: [`time:resolution`](../problems/time/resolution.md) [`time:ties-ordering`](../problems/time/ties-ordering.md) · Evidence: [EV-0446](../evidence/AUMCdb.md#EV-0446) ([AmsterdamUMC/AmsterdamUMCdb#106](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/106)) · [finding page](../findings/AUMCdb-T012.md)
+
+#### AUMCdb-T010 · The first and last years are partial: 713 admissions in 2003 and 339 in 2016, against 1,400 to 2,500 in other years { #AUMCdb-T010 }
+
+<span class="sev sev-info">info</span> · scope: dataset · verified · version 1.0.2
+
+A maintainer posted the admissions per calendar year of the original database: 713 (2003), 1,450, 1,368, 1,461, 1,386, 1,475, 1,909 (2009), 2,092, 1,971, 2,369, 2,539, 2,558, 1,925 (2015) and 339 (2016). The released data only say which of the two year groups an admission belongs to; the 2010-2016 group holds more admissions and, because of minute-level storage, most of the measurements.
+
+Problems: [`time:date-shifted`](../problems/time/date-shifted.md) [`quality:source-system-change`](../problems/quality/source-system-change.md) · Evidence: [EV-0429](../evidence/AUMCdb.md#EV-0429) ([AmsterdamUMC/AmsterdamUMCdb#19](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/19)) · [finding page](../findings/AUMCdb-T010.md)
+
+### Coding systems, units and values
+
+#### AUMCdb-C001 · Only local item ids with Dutch names; the public dictionary translates 472 of 4,985 items and maps 387 to LOINC, ATC or SNOMED { #AUMCdb-C001 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.0.2
+
+Items are identified by a local itemid and a Dutch name; values of list items and categories (ordercategory, specialty, origin) are Dutch too. The legacy dictionary published by AmsterdamUMC holds 4,985 items, of which 472 have an English name and 387 a vocabulary code (169 LOINC, 210 ATC, 8 SNOMED CT). The ETL builds codes from the Dutch item NAME (not the itemid), adds the dictionary's English name to the description and the vocabulary code as parent code; in the full build 14% of observed codes have a vocabulary parent, covering 44% of measurements. There is no RxNorm and no ICD.
+
+**Mitigation.** Use the dictionary's item_en and vocabulary columns (via codes.parquet description and parent_codes) for mapping.
+
+Problems: [`coding:local-ids`](../problems/coding/local-ids.md) [`coding:standard-vocab`](../problems/coding/standard-vocab.md) [`coding:free-text`](../problems/coding/free-text.md) · Evidence: [EV-0421](../evidence/AUMCdb.md#EV-0421) ([prockenschaub/AUMCdb_MEDS@515520c: README.md](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md)), [EV-0498](../evidence/AUMCdb.md#EV-0498) ([AmsterdamUMC/AmsterdamUMCdb#52](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/52)), [EV-0437](../evidence/AUMCdb.md#EV-0437) ([prockenschaub/AUMCdb_MEDS@515520c: tests/regression/full_summary_stats.json](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/tests/regression/full_summary_stats.json)), [EV-0420](../evidence/AUMCdb.md#EV-0420) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: CHANGELOG.md](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/CHANGELOG.md)), [EV-0499](../evidence/AUMCdb.md#EV-0499) ([rvandewater/alignEHR#8](https://github.com/rvandewater/alignEHR/issues/8)) · [finding page](../findings/AUMCdb-C001.md)
+
+#### AUMCdb-C003 · One clinical concept is spread over several items: manual versus interfaced entry, lab versus blood-gas analyser, renamed items { #AUMCdb-C003 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.0.2
+
+Lab devices were interfaced over time, so item ids below about 9600 are manually entered results and higher ids are automatically stored ones; chemistry-lab and point-of-care (blood gas, 'Astrup', 'onv.ISE', 'v.Bgs') measurements of the same analyte have separate ids; some names differ only by a stray space. For sodium the dictionary counts 226,219 values for the lab item 'Natrium (bloed)' but 527,724 for the blood-gas item 'Na (onv.ISE) (bloed)'. Because the ETL codes by item name and unit, each variant is its own MEDS code; a predicate or feature on one code sees a fraction of the measurements, and which fraction changes over the years.
+
+**Mitigation.** Group item variants per analyte (maintainers' SQL, ricu concept dictionary) before defining features or labels.
+
+Problems: [`coding:local-ids`](../problems/coding/local-ids.md) [`quality:source-system-change`](../problems/quality/source-system-change.md) [`meds-dev:predicates`](../problems/meds-dev/predicates.md) · Evidence: [EV-0490](../evidence/AUMCdb.md#EV-0490) ([AmsterdamUMC/AmsterdamUMCdb#5](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/5)), [EV-0503](../evidence/AUMCdb.md#EV-0503) ([AmsterdamUMC/AmsterdamUMCdb#59](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/59)), [EV-0504](../evidence/AUMCdb.md#EV-0504) ([AmsterdamUMC/AmsterdamUMCdb#50](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/50)), [EV-0505](../evidence/AUMCdb.md#EV-0505) ([AmsterdamUMC/AmsterdamUMCdb#18](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/18)), [EV-0447](../evidence/AUMCdb.md#EV-0447) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: amsterdamumcdb/dictionary/legacy/dictionary.csv](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/amsterdamumcdb/dictionary/legacy/dictionary.csv)) · [finding page](../findings/AUMCdb-C003.md)
+
+#### AUMCdb-C004 · Units follow Dutch laboratory practice (mmol/l, µmol/l, kPa in places); thresholds from US datasets must be converted { #AUMCdb-C004 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
+
+Glucose, haemoglobin, sodium and potassium are in mmol/l, creatinine and bilirubin in µmol/l, cell counts in 10^9/l; the maintainers' SQL also converts some pressures from kPa to mmHg. ricu converts with fixed factors (creatinine x 0.011309 to mg/dL, haemoglobin x 1.611344 to g/dL, glucose x 18.016 to mg/dL, bilirubin x 0.058467 to mg/dL). The MEDS-DEV predicates keep native units and convert the thresholds instead (creatinine > 115 µmol/l for 1.3 mg/dL, haemoglobin &lt; 8 mmol/l for 13 g/dL).
+
+Problems: [`coding:value-conventions`](../problems/coding/value-conventions.md) [`missing:mixed-units`](../problems/missing/mixed-units.md) · Evidence: [EV-0161](../evidence/MIMIC-IV.md#EV-0161) ([eth-mds/ricu@c0efac7: inst/extdata/config/concept-dict.json](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/concept-dict.json)), [EV-0460](../evidence/AUMCdb.md#EV-0460) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/AUMCdb/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/AUMCdb/predicates.yaml)), [EV-0420](../evidence/AUMCdb.md#EV-0420) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: CHANGELOG.md](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/CHANGELOG.md)) · [finding page](../findings/AUMCdb-C004.md)
+
+#### AUMCdb-C007 · Drug records have no fixed unit per drug; dose and rate units vary per row and become part of the code { #AUMCdb-C007 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
+
+drugitems rows carry their own doseunit, doserateunit, rateunit and administeredunit; the dictionary has no unit for drug items. The ETL emits DRUG//DOSE//{ordercategory}//{item}//{doseunit} and DRUG//RATE//...//{rateunit}, so one drug appears under several codes (the full build had 196 groups of codes differing only in unit: 186 dose, 10 rate), and also under several order categories (insulin appears in syringe-pump, injection, infusion and non-IV categories). rate is a volume per time and is 0 for boluses. Since 0.3.0 codes.parquet links the unit variants through a unit-free parent code.
+
+Problems: [`missing:mixed-units`](../problems/missing/mixed-units.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-0487](../evidence/AUMCdb.md#EV-0487) ([AmsterdamUMC/AmsterdamUMCdb#84](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/84)), [EV-0484](../evidence/AUMCdb.md#EV-0484) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/drugitems](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/drugitems)), [EV-0421](../evidence/AUMCdb.md#EV-0421) ([prockenschaub/AUMCdb_MEDS@515520c: README.md](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md)), [EV-0482](../evidence/AUMCdb.md#EV-0482) ([AmsterdamUMC/AmsterdamUMCdb#12](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/12)), [EV-0483](../evidence/AUMCdb.md#EV-0483) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L441-L522](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L441-L522)) · [finding page](../findings/AUMCdb-C007.md)
+
+#### AUMCdb-C008 · Implausible values are left in on purpose: user entry errors were not cleaned 'for authenticity' { #AUMCdb-C008 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
+
+The maintainers confirm user errors remain: fluid administrations above 500 litres under the item 'X nader te bepalen', FiO2 entries between 1 and 20 that are probably oxygen flow, temperatures entered without a decimal separator (above 100), and different values for duplicate lab items at the same timestamp. The ETL passes values through unchanged; the full build has a numeric mean of 103.6 with standard deviation 20,432 over all numeric values.
+
+**Mitigation.** Apply plausibility ranges (the dictionary has expected_min_value / expected_max_value columns) before use.
+
+Problems: [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-0508](../evidence/AUMCdb.md#EV-0508) ([AmsterdamUMC/AmsterdamUMCdb#97](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/97)), [EV-0491](../evidence/AUMCdb.md#EV-0491) ([AmsterdamUMC/AmsterdamUMCdb#68](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/68)), [EV-0509](../evidence/AUMCdb.md#EV-0509) ([AmsterdamUMC/AmsterdamUMCdb#38](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/38)), [EV-0503](../evidence/AUMCdb.md#EV-0503) ([AmsterdamUMC/AmsterdamUMCdb#59](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/59)), [EV-0437](../evidence/AUMCdb.md#EV-0437) ([prockenschaub/AUMCdb_MEDS@515520c: tests/regression/full_summary_stats.json](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/tests/regression/full_summary_stats.json)) · [finding page](../findings/AUMCdb-C008.md)
+
+#### AUMCdb-C005 · Blood oxygen saturation from the analyser is a fraction, the monitor's SpO2 a percentage; they are different items { #AUMCdb-C005 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.0.2
+
+'Saturatie (Monitor)' (itemid 6709) is pulse oximetry in percent, recorded with the placeholder unit 'None'; 'O2-Saturatie (bloed)' (12311) is the blood-gas saturation, which ricu multiplies by 100 to obtain percent. BlendedICU initially confused the two and now maps them to separate variables. In MEDS they are separate codes with different scales.
+
+Problems: [`coding:value-conventions`](../problems/coding/value-conventions.md) [`missing:mixed-units`](../problems/missing/mixed-units.md) · Evidence: [EV-0161](../evidence/MIMIC-IV.md#EV-0161) ([eth-mds/ricu@c0efac7: inst/extdata/config/concept-dict.json](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/concept-dict.json)), [EV-0506](../evidence/AUMCdb.md#EV-0506) ([eth-mds/ricu#16](https://github.com/eth-mds/ricu/issues/16)), [EV-0507](../evidence/AUMCdb.md#EV-0507) ([USM-CHU-FGuyon/BlendedICU#12](https://github.com/USM-CHU-FGuyon/BlendedICU/issues/12)) · [finding page](../findings/AUMCdb-C005.md)
+
+#### AUMCdb-C009 · The dictionary's vocabulary mappings contain errors, for example CK-MB in IU/l mapped to a mass-concentration LOINC code { #AUMCdb-C009 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.0.2
+
+An open issue reports that itemid 6824 (CK-MB, unit IE/L, an enzymatic activity) is mapped to LOINC 13969-1 (mass/volume) instead of 32673-6. The ETL copies the dictionary's LOINC, ATC and SNOMED codes into parent_codes without checking them, so mapping errors propagate to any cross-dataset alignment through parent codes.
+
+Problems: [`coding:standard-vocab`](../problems/coding/standard-vocab.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-0510](../evidence/AUMCdb.md#EV-0510) ([AmsterdamUMC/AmsterdamUMCdb#137](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/137)), [EV-0421](../evidence/AUMCdb.md#EV-0421) ([prockenschaub/AUMCdb_MEDS@515520c: README.md](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md)) · [finding page](../findings/AUMCdb-C009.md)
+
+#### AUMCdb-C010 · Vasopressor and other weight-based dose rates need the banded weight; doses are mostly not weight-based { #AUMCdb-C010 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.0.2
+
+drugitems.doserateperkg says whether a dose rate is per kilogram; the documentation notes most adult ICU dose rates are NOT weight-based. To compare with datasets reporting mcg/kg/min, ricu divides by a weight taken from the weight band midpoint, adding up to about 10 kg of error per patient. The ETL exports neither doserateperkg nor a numeric weight.
+
+Problems: [`coding:value-conventions`](../problems/coding/value-conventions.md) [`missing:censored-values`](../problems/missing/censored-values.md) · Evidence: [EV-0484](../evidence/AUMCdb.md#EV-0484) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/drugitems](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/drugitems)), [EV-0486](../evidence/AUMCdb.md#EV-0486) ([eth-mds/ricu@c0efac7: R/callback-itm.R#L558-L578](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/R/callback-itm.R#L558-L578)), [EV-0161](../evidence/MIMIC-IV.md#EV-0161) ([eth-mds/ricu@c0efac7: inst/extdata/config/concept-dict.json](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/concept-dict.json)) · [finding page](../findings/AUMCdb-C010.md)
+
+### Data quality
+
+#### AUMCdb-Q001 · ricu (and cohorts built with it) computes times of second and later ICU stays relative to the first admission (open bug) { #AUMCdb-Q001 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
+
+ricu loads AUMCdb with the same routine as eICU and treats offsets as relative to the current stay, but AUMCdb offsets are relative to the first admission. For later admissions of a patient, stay-relative times are therefore too large by the gap since the first admission. The issue has been open since 2022 with an unmerged fix, so published ricu- or YAIB-based AUMCdb cohorts that include readmissions may have misplaced data; a MEDS build is not affected because it keeps patient-level times.
+
+Problems: [`time:relative-time`](../problems/time/relative-time.md) [`quality:known-errors`](../problems/quality/known-errors.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) · Evidence: [EV-0434](../evidence/AUMCdb.md#EV-0434) ([eth-mds/ricu#20](https://github.com/eth-mds/ricu/issues/20)), [EV-0524](../evidence/AUMCdb.md#EV-0524) ([rvandewater/YAIB-cohorts@74ac699: README.md](https://github.com/rvandewater/YAIB-cohorts/blob/74ac699f5d4117613f9c48bdc4e0852099c42e19/README.md)) · [finding page](../findings/AUMCdb-Q001.md)
+
+### ETL particulars
+
+#### AUMCdb-E009 · Procedure and task orders are stamped at registeredat, the only time the table has { #AUMCdb-E009 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.0.2
+
+procedureorderitems has no execution time, only registeredat (when the order or task record was stored) and the registering user group. The ETL emits PROCEDURE//{ordercategoryname}//{item} at registeredat. An order to draw a culture or make a chest X-ray marks the order record, not the sampling or the result.
+
+Problems: [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0518](../evidence/AUMCdb.md#EV-0518) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/procedureorderitems](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/procedureorderitems)), [EV-0494](../evidence/AUMCdb.md#EV-0494) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L379-L439](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L379-L439)) · [finding page](../findings/AUMCdb-E009.md)
+
+### Identity and versions
+
+#### AUMCdb-I002 · An OMOP CDM 5.4 release (1.5.0, May 2024) exists but is not publicly downloadable; the MEDS ETL reads legacy 1.0.2 { #AUMCdb-I002 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
+
+The code repository calls 1.5.0 (database changelog date 2024-05-10) the current version: the same 23,106 admissions converted to OMOP CDM 5.4 with the AMSTEL ETL, with vocabulary mapping coverage above 95% and some minor quasi-identifiers removed. The project page states that this 'Rembrandt OMOP' version is 'for now available only to close collaborators' (it was used on BigQuery for datathons). DANS holds only the legacy seven-table release, which is what AUMCdb_MEDS converts. Documentation in the repository README now describes the OMOP tables first, so table and column names there do not match the files a DANS user receives; the legacy tables are documented in the wiki.
+
+Problems: [`identity:version-change`](../problems/identity/version-change.md) [`coding:standard-vocab`](../problems/coding/standard-vocab.md) · Evidence: [EV-0419](../evidence/AUMCdb.md#EV-0419) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: README.md](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/README.md)), [EV-0420](../evidence/AUMCdb.md#EV-0420) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: CHANGELOG.md](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/CHANGELOG.md)), [EV-0418](../evidence/AUMCdb.md#EV-0418) ([amsterdammedicaldatascience.nl](https://amsterdammedicaldatascience.nl/)), [EV-0421](../evidence/AUMCdb.md#EV-0421) ([prockenschaub/AUMCdb_MEDS@515520c: README.md](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md)) · [finding page](../findings/AUMCdb-I002.md)
+
+#### AUMCdb-I004 · Releases 1.0.1 and 1.0.2 changed data: temperature conversion fix, IC/MC relabelling, outlier and quasi-identifier suppression { #AUMCdb-I004 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.0.2
+
+Version 1.0 (2019-11-19) was followed by 1.0.1 (2020-01-19: outlier suppression against re-identification, columns renamed from 'length' to heightgroup/heightsource, CSV export format changed) and 1.0.2 (2020-02-29: more quasi-identifiers removed, ICU patients wrongly labelled MC in admissions.location corrected, and an error in temperature values from a Fahrenheit-to-Celsius conversion fixed). Results obtained on 1.0 or 1.0.1 are not directly comparable to 1.0.2.
+
+Problems: [`identity:version-change`](../problems/identity/version-change.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-0423](../evidence/AUMCdb.md#EV-0423) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/changelog](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/changelog)), [EV-0420](../evidence/AUMCdb.md#EV-0420) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: CHANGELOG.md](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/CHANGELOG.md)) · [finding page](../findings/AUMCdb-I004.md)
+
+#### AUMCdb-I001 · Hosted at DANS Data Station Life Sciences; renamed 'AmsterdamUMCdb - version Rembrandt' on 2026-11-30, data still 1.0.2 { #AUMCdb-I001 }
+
+<span class="sev sev-info">info</span> · scope: dataset · verified · version 1.0.2
+
+The legacy release is distributed by the DANS Data Station Life Sciences under DOI 10.17026/dans-22u-f8vd. On 2026-11-30 DANS published dataset version 3.4 with the note 'Renamed version of AmsterdamUMCdb v1.0.2 with improved metadata': the title is now 'AmsterdamUMCdb - version Rembrandt' and 'AmsterdamUMCdb - version 1.0.2' is the alternative title. The DANS version numbers (2.0 to 3.4, 2023-12 to 2026-11) count metadata updates, not data releases; the seven data files carry the date 2023-12-12 and the content is database version 1.0.2 of March 2020.
+
+**Mitigation.** Cite the database version (1.0.2), not the DANS metadata version (V3).
+
+Problems: [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-0416](../evidence/AUMCdb.md#EV-0416) ([lifesciences.datastations.nl/api/datasets/:persistentId/versions?persistentId...](https://lifesciences.datastations.nl/api/datasets/:persistentId/versions?persistentId=doi:10.17026/dans-22u-f8vd)), [EV-0417](../evidence/AUMCdb.md#EV-0417) ([lifesciences.datastations.nl/dataset.xhtml?persistentId=doi:10.17026/dans-22u...](https://lifesciences.datastations.nl/dataset.xhtml?persistentId=doi:10.17026/dans-22u-f8vd)), [EV-0418](../evidence/AUMCdb.md#EV-0418) ([amsterdammedicaldatascience.nl](https://amsterdammedicaldatascience.nl/)) · [finding page](../findings/AUMCdb-I001.md)
+
+#### AUMCdb-I003 · A new two-site release ('Van Gogh', 2002-2023, OMOP) is announced but not released as of 2026-12-08 { #AUMCdb-I003 }
+
+<span class="sev sev-info">info</span> · scope: dataset · verified · version 1.0.2
+
+The project page announces 'Van Gogh' as the next version, 'in preparation': both Amsterdam UMC locations (AMC and VUmc), 2002-2023, in the OMOP CDM, with provisional figures of about 65,000 adult patients and about 74,000 admissions. A 'version Van Gogh 2026.01' was provided on BigQuery to participants of the ESICM datathon in January 2026. The changelog says support for legacy versions (&lt;= 1.0.2) will be dropped after the release of v2.0.0. A MEDS ETL for the legacy tables will not read an OMOP release.
+
+Problems: [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-0418](../evidence/AUMCdb.md#EV-0418) ([amsterdammedicaldatascience.nl](https://amsterdammedicaldatascience.nl/)), [EV-0422](../evidence/AUMCdb.md#EV-0422) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: datathons/2026-01-esicm-datathon-colab/README.md](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/datathons/2026-01-esicm-datathon-colab/README.md)), [EV-0420](../evidence/AUMCdb.md#EV-0420) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: CHANGELOG.md](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/CHANGELOG.md)) · [finding page](../findings/AUMCdb-I003.md)
+
+#### AUMCdb-I005 · Publicly reported size: 23,106 admissions of 20,109 patients, about 1 billion observations; one wiki sentence says 23,172 { #AUMCdb-I005 }
+
+<span class="sev sev-info">info</span> · scope: dataset · verified · version 1.0.2
+
+The paper, the repository README and the project page report 23,106 ICU/MCU admissions of 20,109 patients (2003-2016), almost 1.0 billion clinical observations and nearly 5 million medication records; 18,386 admissions are ICU and 4,720 medium care. The wiki home page's version paragraph says 23,172 admissions while its facts section on the same page says 23,106. ricu records the table sizes of 1.0.2: admissions 23,106 rows, numericitems 977,625,612, listitems 30,744,065, drugitems 4,907,269, procedureorderitems 2,188,626, freetextitems 651,248, processitems 256,715. numericitems.csv alone is about 80 GB.
+
+Problems: [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-0424](../evidence/AUMCdb.md#EV-0424) ([pmc.ncbi.nlm.nih.gov/articles/PMC8132908](https://pmc.ncbi.nlm.nih.gov/articles/PMC8132908/)), [EV-0425](../evidence/AUMCdb.md#EV-0425) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki)), [EV-0426](../evidence/AUMCdb.md#EV-0426) ([eth-mds/ricu@c0efac7: inst/extdata/config/data-sources.json#L9062](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/data-sources.json#L9062)), [EV-0421](../evidence/AUMCdb.md#EV-0421) ([prockenschaub/AUMCdb_MEDS@515520c: README.md](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md)) · [finding page](../findings/AUMCdb-I005.md)
+
+#### AUMCdb-I006 · Access needs an approved portal request: institutional email, CITI DSOR course, a practising intensivist as reference, and a EULA { #AUMCdb-I006 }
+
+<span class="sev sev-info">info</span> · scope: dataset · verified · version 1.0.2
+
+Access is personal. The applicant applies in the AmsterdamUMCdb access portal with an institutional email address, the verification link of a CITI 'Data or Specimens Only Research' completion report, and a reference who is a practising intensivist; applicant and reference each accept the End User License, which covers lawful non-commercial scientific research. After approval the files are requested at DANS from an account with the same email address. The DANS record names the 'DANS Licence'. The data cannot be redistributed, there is no open demo subset, and MEDS-DEV therefore has no CI build for this dataset.
+
+Problems: [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-0418](../evidence/AUMCdb.md#EV-0418) ([amsterdammedicaldatascience.nl](https://amsterdammedicaldatascience.nl/)), [EV-0427](../evidence/AUMCdb.md#EV-0427) ([access.amsterdammedicaldatascience.nl](https://access.amsterdammedicaldatascience.nl/)), [EV-0416](../evidence/AUMCdb.md#EV-0416) ([lifesciences.datastations.nl/api/datasets/:persistentId/versions?persistentId...](https://lifesciences.datastations.nl/api/datasets/:persistentId/versions?persistentId=doi:10.17026/dans-22u-f8vd)), [EV-0428](../evidence/AUMCdb.md#EV-0428) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/AUMCdb/dataset.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/AUMCdb/dataset.yaml)) · [finding page](../findings/AUMCdb-I006.md)
+
+#### AUMCdb-I007 · Single-centre data from one mixed medical-surgical ICU and its medium care unit in Amsterdam; the documents disagree on the site name { #AUMCdb-I007 }
+
+<span class="sev sev-info">info</span> · scope: dataset · verified · version 1.0.2
+
+All data come from the patient data management system of one Department of Intensive Care: up to 32 ICU beds and up to 12 high-dependency (medium care) beds, adults only. The 2026 project page says the Rembrandt versions hold patients 'at location AMC'. In a 2020 issue a user assumed the data came from VUmc; the maintainer answered that the project originated from intensivists from VUmc and that publications deliberately do not emphasise the distinction between the locations. External validation on AUMCdb is validation on one Dutch academic centre with Dutch practice patterns (for example terlipressin instead of vasopressin, a separate cardiac care unit outside the database).
+
+Problems: [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-0424](../evidence/AUMCdb.md#EV-0424) ([pmc.ncbi.nlm.nih.gov/articles/PMC8132908](https://pmc.ncbi.nlm.nih.gov/articles/PMC8132908/)), [EV-0418](../evidence/AUMCdb.md#EV-0418) ([amsterdammedicaldatascience.nl](https://amsterdammedicaldatascience.nl/)), [EV-0429](../evidence/AUMCdb.md#EV-0429) ([AmsterdamUMC/AmsterdamUMCdb#19](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/19)), [EV-0430](../evidence/AUMCdb.md#EV-0430) ([AmsterdamUMC/AmsterdamUMCdb#91](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/91)), [EV-0431](../evidence/AUMCdb.md#EV-0431) ([AmsterdamUMC/AmsterdamUMCdb#80](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/80)) · [finding page](../findings/AUMCdb-I007.md)
 
 ## Defining tasks on this dataset
 
@@ -310,39 +664,17 @@ How the MEDS-DEV entry defines the standard predicates (MEDS-DEV commit `ec07466
 - [AUMCdb-L009](../findings/AUMCdb-L009.md) <span class="sev sev-medium">medium</span> Admission diagnoses and severity-score items are registry forms inside listitems/numericitems and can be filled in or revised later
 - [AUMCdb-T001](../findings/AUMCdb-T001.md) <span class="sev sev-high">high</span> All times are millisecond offsets from the patient's first ICU admission; there are no calendar dates or clock times
 
-## Findings
+## MEDS-DEV status
 
-### Information leakage
+ETL version used by MEDS-DEV: AUMCdb-MEDS==0.3.0
 
-#### AUMCdb-L001 · dateofdeath comes from other hospital systems, often date-only, and does not coincide with the ICU discharge of patients who died in the ICU { #AUMCdb-L001 }
+Support is recorded per task file in metadata.supported_datasets (35 of 252 task files at this commit); the dataset README still names only mortality/in_icu/first_24h. predicates.yaml defines icu_admission and icu_discharge by regex and aliases hospital_admission and hospital_discharge to the same regexes; death comes from the tasks (MEDS_DEATH). Lab predicates use native units with converted thresholds and cover only some item variants (sodium, potassium and haemoglobin miss the blood-gas items; hemoglobin_3 is defined but unused); the glucose threshold is in mg/dL on a mmol/l code but unused; bicarbonate predicates are commented out. No diagnosis, lab_* or SpO2 predicates. The AUMCdb listings were not re-run in the 2026-11 task audit nor in the check for at least 10 positives and negatives per split. No demo build.
 
-<span class="sev sev-high">high</span> · scope: dataset · inferred · version 1.0.2
+Task counts and the list of tasks are in the next section.
 
-dateofdeath is documented independently of dischargedat: its origin 'includes other hospital systems', for which only a date and no time was required, so for patients who died in the ICU the two values differ, in either direction. The ETL places MEDS_DEATH at dateofdeath 'as recorded' and ICU_DISCHARGE at dischargedat. A task that labels death inside a window ending at the first of discharge or death (the MEDS-DEV in-ICU and in-hospital mortality tasks) labels a patient who died in the ICU as a survivor whenever MEDS_DEATH falls after ICU_DISCHARGE. ricu and YAIB work around this (death within 72 h of discharge; destination 'Overleden' and death within 24 h). How many deaths are affected is not published; MEDS-DEV documents the same failure for MIMIC-IV and INSPECT.
+### Findings about the MEDS-DEV entry
 
-**Mitigation.** Define ICU death as ICU_DISCHARGE//Overleden (optionally with death within 24-72 h), not as MEDS_DEATH before discharge.
-
-Problems: [`leakage:death-source`](../problems/leakage/death-source.md) [`time:date-only`](../problems/time/date-only.md) [`meds-dev:predicates`](../problems/meds-dev/predicates.md) · Evidence: [EV-0452](../evidence/AUMCdb.md#EV-0452) ([AmsterdamUMC/AmsterdamUMCdb#61](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/61)), [EV-0453](../evidence/AUMCdb.md#EV-0453) ([AmsterdamUMC/AmsterdamUMCdb#10](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/10)), [EV-0454](../evidence/AUMCdb.md#EV-0454) ([AmsterdamUMC/AmsterdamUMCdb#56](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/56)), [EV-0455](../evidence/AUMCdb.md#EV-0455) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L174-L195](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L174-L195)), [EV-0456](../evidence/AUMCdb.md#EV-0456) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/mortality/in_icu/first_24h.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/in_icu/first_24h.yaml)), [EV-0457](../evidence/AUMCdb.md#EV-0457) ([eth-mds/ricu@c0efac7: R/callback-itm.R#L754-L765](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/R/callback-itm.R#L754-L765)), [EV-0458](../evidence/AUMCdb.md#EV-0458) ([rvandewater/YAIB-cohorts@74ac699: ricu-extensions/callbacks/callback-icu-mortality.R#L2-L14](https://github.com/rvandewater/YAIB-cohorts/blob/74ac699f5d4117613f9c48bdc4e0852099c42e19/ricu-extensions/callbacks/callback-icu-mortality.R#L2-L14)), [EV-0459](../evidence/AUMCdb.md#EV-0459) ([Medical-Event-Data-Standard/MEDS-DEV#475](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/475)), [EV-0040](../evidence/MIMIC-IV.md#EV-0040) ([Medical-Event-Data-Standard/MEDS-DEV#429](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/429)) · [finding page](../findings/AUMCdb-L001.md)
-
-#### AUMCdb-L002 · The ICU discharge code spells out death (ICU_DISCHARGE//Overleden), so discharge-time tasks can read the outcome from the input { #AUMCdb-L002 }
-
-<span class="sev sev-high">high</span> · scope: etl · inferred · version 1.0.2
-
-admissions.destination is 'Overleden' (deceased) when the patient died during the ICU/MCU admission, and the ETL puts it into the code of the discharge event. MEDS-DEV tasks that predict at ICU discharge (readmission, post-discharge mortality) include events at the trigger time in the input and exclude a discharge only if a MEDS_DEATH event lies at or before it. Because MEDS_DEATH can be stamped after the discharge of a patient who died in the unit (L001), such stays are not excluded: the discharge code then reveals a positive label for post-discharge mortality and a certain negative for readmission. BlendedICU uses the same field as its mortality label.
-
-**Mitigation.** Exclude discharges with code ICU_DISCHARGE//Overleden from discharge-triggered cohorts, or mask the destination component.
-
-Problems: [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0432](../evidence/AUMCdb.md#EV-0432) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions)), [EV-0440](../evidence/AUMCdb.md#EV-0440) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L199-L239](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L199-L239)), [EV-0037](../evidence/MIMIC-IV.md#EV-0037) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/mortality/post_discharge/32d.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/post_discharge/32d.yaml)), [EV-0390](../evidence/eICU.md#EV-0390) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/readmission/icu/30d.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/readmission/icu/30d.yaml)), [EV-0460](../evidence/AUMCdb.md#EV-0460) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/AUMCdb/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/AUMCdb/predicates.yaml)), [EV-0439](../evidence/AUMCdb.md#EV-0439) ([USM-CHU-FGuyon/BlendedICU@5d3a68f: amsterdam_preprocessing/flat_and_labels.py#L41-L103](https://github.com/USM-CHU-FGuyon/BlendedICU/blob/5d3a68f381634a9581636ddcf36238cb153c02d5/amsterdam_preprocessing/flat_and_labels.py#L41-L103)) · [finding page](../findings/AUMCdb-L002.md)
-
-#### AUMCdb-L003 · Deaths after leaving the hospital are recorded only when they happened to become known; long-horizon mortality is under-ascertained { #AUMCdb-L003 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.0.2
-
-Deaths in the ICU or in the hospital are reliable. Deaths elsewhere were 'never reliably documented': they were entered when known (billing care paths that usually close within a year, missed outpatient appointments), without linkage to the national population register, and many patients of this tertiary centre were transferred to other hospitals. There is no per-patient follow-up end. The maintainers advise against non-ICU mortality for benchmarking and call 28/30-day mortality possibly acceptable. The paper reports 2,288 deaths at unit discharge and 4,730 within one year of discharge; the full MEDS build has a death event for 6,241 of 20,109 subjects. MEDS-DEV nevertheless lists AUMCdb for 90-day and 365-day mortality tasks, where missing deaths become negative labels.
-
-**Mitigation.** Restrict to ICU mortality or at most 28-30 days; report longer horizons as lower bounds.
-
-Problems: [`leakage:death-source`](../problems/leakage/death-source.md) [`missing:death-followup`](../problems/missing/death-followup.md) · Evidence: [EV-0461](../evidence/AUMCdb.md#EV-0461) ([AmsterdamUMC/AmsterdamUMCdb#105](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/105)), [EV-0462](../evidence/AUMCdb.md#EV-0462) ([AmsterdamUMC/AmsterdamUMCdb#48](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/48)), [EV-0424](../evidence/AUMCdb.md#EV-0424) ([pmc.ncbi.nlm.nih.gov/articles/PMC8132908](https://pmc.ncbi.nlm.nih.gov/articles/PMC8132908/)), [EV-0437](../evidence/AUMCdb.md#EV-0437) ([prockenschaub/AUMCdb_MEDS@515520c: tests/regression/full_summary_stats.json](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/tests/regression/full_summary_stats.json)) · [finding page](../findings/AUMCdb-L003.md)
+Task listings and predicates in MEDS-DEV for this dataset.
 
 #### AUMCdb-L005 · There is no hospital stay: MEDS-DEV's hospital_admission and hospital_discharge predicates are the ICU admission and discharge { #AUMCdb-L005 }
 
@@ -353,496 +685,6 @@ The database documents only the ICU/MCU stay; the maintainers state that in-hosp
 **Mitigation.** Report these tasks as ICU-stay tasks for AUMCdb, or leave AUMCdb out of hospital-level comparisons.
 
 Problems: [`meds-dev:predicates`](../problems/meds-dev/predicates.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-0460](../evidence/AUMCdb.md#EV-0460) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/AUMCdb/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/AUMCdb/predicates.yaml)), [EV-0454](../evidence/AUMCdb.md#EV-0454) ([AmsterdamUMC/AmsterdamUMCdb#56](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/56)), [EV-0041](../evidence/MIMIC-IV.md#EV-0041) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/mortality/in_hospital/first_24h.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/in_hospital/first_24h.yaml)), [EV-0463](../evidence/AUMCdb.md#EV-0463) ([Medical-Event-Data-Standard/MEDS-DEV#28](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/28)) · [finding page](../findings/AUMCdb-L005.md)
-
-#### AUMCdb-L004 · Some deaths are dated before the first admission (269 rows) and some patients have measurements after their date of death { #AUMCdb-L004 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
-
-A user counted 269 admissions rows with a negative dateofdeath; the maintainer called it a data error, mostly from short admissions combined with date-only registries, plus some entry errors. Another user found lab measurements after dateofdeath. In MEDS the death event can therefore precede the ICU admission or lie inside the data, and cohort rules such as 'no death before the trigger' silently drop or mislabel these patients.
-
-Problems: [`leakage:death-source`](../problems/leakage/death-source.md) [`quality:known-errors`](../problems/quality/known-errors.md) [`time:date-only`](../problems/time/date-only.md) · Evidence: [EV-0453](../evidence/AUMCdb.md#EV-0453) ([AmsterdamUMC/AmsterdamUMCdb#10](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/10)), [EV-0452](../evidence/AUMCdb.md#EV-0452) ([AmsterdamUMC/AmsterdamUMCdb#61](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/61)) · [finding page](../findings/AUMCdb-L004.md)
-
-#### AUMCdb-L006 · The admission code contains 'location' (IC, MC, IC&MC, MC&IC), which describes the whole stay including a later transfer { #AUMCdb-L006 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · inferred · version 1.0.2
-
-admissions.location names the unit or the sequence of units of the admission; 'MC&IC' means the patient started on medium care and moved to intensive care. The ETL builds the ICU_ADMISSION code from location, urgency, origin and specialty and stamps it at the admission time. A model therefore sees at admission whether the stay will include a step-up to the ICU or a step-down to medium care, which is information from the future and correlates with survival and length of stay.
-
-**Mitigation.** Collapse the location component to the first unit before modelling.
-
-Problems: [`leakage:future-info-static`](../problems/leakage/future-info-static.md) [`leakage:outcome-in-static`](../problems/leakage/outcome-in-static.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0440](../evidence/AUMCdb.md#EV-0440) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L199-L239](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L199-L239)), [EV-0449](../evidence/AUMCdb.md#EV-0449) ([AmsterdamUMC/AmsterdamUMCdb#58](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/58)), [EV-0432](../evidence/AUMCdb.md#EV-0432) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions)) · [finding page](../findings/AUMCdb-L006.md)
-
-#### AUMCdb-L008 · Laboratory values enter the MEDS timeline at measuredat, which the maintainers describe as before the result could be known { #AUMCdb-L008 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · inferred · version 1.0.2
-
-For lab results the maintainer states that results may be received later but 'measuredat should be before the patient actually died', that is, measuredat refers to the sample rather than to the availability of the result; the wiki adds that for automatic lab results registeredat equals measuredat, so the release has no separate result time. In MEDS a lab value is therefore visible at the time the sample was taken. For prediction times shortly after a blood draw (first-24h windows, next-result tasks) the model can see values a clinician did not yet have.
-
-Problems: [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) · Evidence: [EV-0452](../evidence/AUMCdb.md#EV-0452) ([AmsterdamUMC/AmsterdamUMCdb#61](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/61)), [EV-0433](../evidence/AUMCdb.md#EV-0433) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/numericitems](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/numericitems)), [EV-0441](../evidence/AUMCdb.md#EV-0441) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L270-L330](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L270-L330)) · [finding page](../findings/AUMCdb-L008.md)
-
-#### AUMCdb-L009 · Admission diagnoses and severity-score items are registry forms inside listitems/numericitems and can be filled in or revised later { #AUMCdb-L009 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · inferred · version 1.0.2
-
-The reason for admission exists only as APACHE II/IV, NICE (Dutch national ICU registry) and local diagnosis items in listitems, and score inputs such as 'NICE ... 24uur' items summarise the first 24 hours. The maintainers' SQL picks, per admission, the entry with the most recent measuredat ('most recent session/form time'), which shows that these forms are entered more than once. The ETL emits every entry as a MEASURE code at its measuredat. When exactly the forms are stamped relative to admission is not documented, so for early prediction windows these codes may carry information compiled later (diagnosis after work-up, worst values of the first day).
-
-**Mitigation.** Mask APACHE/NICE/diagnosis items, or use them only for windows of at least 24 h, unless the raw registeredat confirms early entry.
-
-Problems: [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) · Evidence: [EV-0465](../evidence/AUMCdb.md#EV-0465) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: amsterdamumcdb/sql/diagnosis/legacy/reason_for_admission.sql](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/amsterdamumcdb/sql/diagnosis/legacy/reason_for_admission.sql)), [EV-0466](../evidence/AUMCdb.md#EV-0466) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: amsterdamumcdb/sql/common/legacy/gcs.sql](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/amsterdamumcdb/sql/common/legacy/gcs.sql)), [EV-0467](../evidence/AUMCdb.md#EV-0467) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/listitems](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/listitems)), [EV-0431](../evidence/AUMCdb.md#EV-0431) ([AmsterdamUMC/AmsterdamUMCdb#80](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/80)), [EV-0442](../evidence/AUMCdb.md#EV-0442) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L332-L377](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L332-L377)) · [finding page](../findings/AUMCdb-L009.md)
-
-#### AUMCdb-L007 · Discharge destinations other than death are released as numbers without a key, to limit re-identification { #AUMCdb-L007 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.0.2
-
-Apart from 'Overleden', admissions.destination holds numeric codes for departments; the maintainers do not publish their meaning. Discharge to home, ward, another hospital or palliative care cannot be told apart, so discharge-disposition tasks are not possible and the ICU_DISCHARGE//{number} codes are opaque categorical tokens.
-
-Problems: [`missing:censored-values`](../problems/missing/censored-values.md) [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) [`coding:local-ids`](../problems/coding/local-ids.md) · Evidence: [EV-0464](../evidence/AUMCdb.md#EV-0464) ([AmsterdamUMC/AmsterdamUMCdb#64](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/64)) · [finding page](../findings/AUMCdb-L007.md)
-
-#### AUMCdb-L010 · Code-status items (policy I, II, III: full code, DNR/DNI, palliative) are ordinary list items and strongly outcome-related { #AUMCdb-L010 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.0.2
-
-Treatment limitations are documented in the list item 'Beleid' (itemid 10673) with values I (full code), II (do not resuscitate / do not intubate) and III (palliative care); not every patient with a limitation has such an order. In MEDS these are MEASURE codes with the value in the code. They are legitimate inputs but near-deterministic for mortality once set to III, and other datasets do not expose an equivalent, which affects cross-dataset comparisons.
-
-Problems: [`missing:informative`](../problems/missing/informative.md) [`coding:free-text`](../problems/coding/free-text.md) · Evidence: [EV-0468](../evidence/AUMCdb.md#EV-0468) ([AmsterdamUMC/AmsterdamUMCdb#90](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/90)) · [finding page](../findings/AUMCdb-L010.md)
-
-#### AUMCdb-L012 · De-identification removed whole admissions and suppressed fields for outliers, so rare presentations are selectively missing { #AUMCdb-L012 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.0.2
-
-To reach the k-anonymity and l-diversity targets, 265 admissions (1.13%) of 60 patients were deleted and weight, height and/or diagnosis fields were suppressed for 415 patients (1.80%); 1.0.1 added outlier suppression 'based on presumed background knowledge'. The removed records are by construction the unusual ones (rare combinations of quasi-identifiers), so missingness of these fields and absence of extreme cases is not random.
-
-Problems: [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) [`missing:informative`](../problems/missing/informative.md) [`missing:censored-values`](../problems/missing/censored-values.md) · Evidence: [EV-0424](../evidence/AUMCdb.md#EV-0424) ([pmc.ncbi.nlm.nih.gov/articles/PMC8132908](https://pmc.ncbi.nlm.nih.gov/articles/PMC8132908/)), [EV-0423](../evidence/AUMCdb.md#EV-0423) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/changelog](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/changelog)) · [finding page](../findings/AUMCdb-L012.md)
-
-#### AUMCdb-L011 · The admissions row holds outcomes (lengthofstay, dischargedat, destination, dateofdeath); the ETL does not emit them at admission { #AUMCdb-L011 }
-
-<span class="sev sev-info">info</span> · scope: etl · verified · version 1.0.2
-
-In the source, one admissions row combines admission-time fields with outcomes. The ETL emits destination only in the discharge event at dischargedat, death at dateofdeath, and does not map lengthofstay at all; only location, urgency, origin and specialty go into the admission-time code (see L006 for location). Users who join the raw admissions table as static features would leak the outcome; the MEDS output avoids that for these four columns.
-
-Problems: [`leakage:outcome-in-static`](../problems/leakage/outcome-in-static.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0432](../evidence/AUMCdb.md#EV-0432) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions)), [EV-0440](../evidence/AUMCdb.md#EV-0440) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L199-L239](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L199-L239)) · [finding page](../findings/AUMCdb-L011.md)
-
-### Missing data
-
-#### AUMCdb-M001 · No ICD or other diagnosis codes: only one primary (sometimes a secondary) reason for admission as APACHE/NICE list items { #AUMCdb-M001 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.0.2
-
-The release has no ICD-9/10, DRG or problem-list codes. The reason for ICU admission is available as APACHE II/IV, NICE and local diagnosis-group items in listitems, with Dutch labels, one primary diagnosis per admission, suppressed for some patients. All diagnosis-based MEDS-DEV tasks (new diagnosis, disease progression, phenotyping) are impossible; MEDS-DEV added no diagnosis-group predicates for AUMCdb.
-
-Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) [`coding:standard-vocab`](../problems/coding/standard-vocab.md) · Evidence: [EV-0469](../evidence/AUMCdb.md#EV-0469) ([AmsterdamUMC/AmsterdamUMCdb#14](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/14)), [EV-0470](../evidence/AUMCdb.md#EV-0470) ([AmsterdamUMC/AmsterdamUMCdb#33](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/33)), [EV-0432](../evidence/AUMCdb.md#EV-0432) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions)), [EV-0471](../evidence/AUMCdb.md#EV-0471) ([Medical-Event-Data-Standard/MEDS-DEV#375](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/375)) · [finding page](../findings/AUMCdb-M001.md)
-
-#### AUMCdb-M002 · No comorbidities, medical history or premorbid status { #AUMCdb-M002 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.0.2
-
-Chronic conditions (diabetes, heart failure, end-stage renal disease and so on) are not released, because of the de-identification strategy. The maintainers suggest proxies (antidiabetic drugs, pre-ICU creatinine, a dialysis shunt item with 142 records). Comorbidity scores such as Charlson or Elixhauser cannot be computed.
-
-Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) · Evidence: [EV-0472](../evidence/AUMCdb.md#EV-0472) ([AmsterdamUMC/AmsterdamUMCdb#77](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/77)), [EV-0473](../evidence/AUMCdb.md#EV-0473) ([AmsterdamUMC/AmsterdamUMCdb#51](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/51)), [EV-0474](../evidence/AUMCdb.md#EV-0474) ([AmsterdamUMC/AmsterdamUMCdb#21](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/21)), [EV-0475](../evidence/AUMCdb.md#EV-0475) ([AmsterdamUMC/AmsterdamUMCdb#22](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/22)), [EV-0470](../evidence/AUMCdb.md#EV-0470) ([AmsterdamUMC/AmsterdamUMCdb#33](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/33)) · [finding page](../findings/AUMCdb-M002.md)
-
-#### AUMCdb-M003 · No microbiology results; cultures exist only as orders in procedureorderitems { #AUMCdb-M003 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.0.2
-
-Culture results are stored as free text in the source and were not released. What exists are orders to draw cultures (blood, catheter tip, wound, ascites and others) in procedureorderitems, several of which are routine surveillance cultures. Sepsis-3 'suspected infection' has to be approximated from culture orders plus antibiotics; ricu's sampling concept does exactly this.
-
-Problems: [`missing:modality`](../problems/missing/modality.md) · Evidence: [EV-0476](../evidence/AUMCdb.md#EV-0476) ([AmsterdamUMC/AmsterdamUMCdb#57](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/57)), [EV-0477](../evidence/AUMCdb.md#EV-0477) ([AmsterdamUMC/AmsterdamUMCdb#20](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/20)), [EV-0161](../evidence/MIMIC-IV.md#EV-0161) ([eth-mds/ricu@c0efac7: inst/extdata/config/concept-dict.json](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/concept-dict.json)) · [finding page](../findings/AUMCdb-M003.md)
-
-#### AUMCdb-M007 · ICU and medium care only: no ward, emergency department, operating room or post-ICU data, apart from pre-ICU lab results { #AUMCdb-M007 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.0.2
-
-The data cover the time in the ICU/MCU. Nothing is recorded from the ward before or after, from surgery, or from other hospitals; admissions.origin names where the patient came from (in Dutch). MEDS-DEV notes that AUMCdb has no ward-to-ICU transfers, so ICU-transfer tasks do not apply. The only pre-ICU data are lab results (T006).
-
-Problems: [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-0443](../evidence/AUMCdb.md#EV-0443) ([AmsterdamUMC/AmsterdamUMCdb#96](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/96)), [EV-0419](../evidence/AUMCdb.md#EV-0419) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: README.md](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/README.md)), [EV-0471](../evidence/AUMCdb.md#EV-0471) ([Medical-Event-Data-Standard/MEDS-DEV#375](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/375)), [EV-0439](../evidence/AUMCdb.md#EV-0439) ([USM-CHU-FGuyon/BlendedICU@5d3a68f: amsterdam_preprocessing/flat_and_labels.py#L41-L103](https://github.com/USM-CHU-FGuyon/BlendedICU/blob/5d3a68f381634a9581636ddcf36238cb153c02d5/amsterdam_preprocessing/flat_and_labels.py#L41-L103)) · [finding page](../findings/AUMCdb-M007.md)
-
-#### AUMCdb-M010 · The ETL drops numericitems.tag, so base excess loses its minus sign and censored lab values ('&lt;') become plain numbers { #AUMCdb-M010 }
-
-<span class="sev sev-high">high</span> · scope: etl · inferred · version 1.0.2
-
-numericitems.tag modifies value: '-' marks a negative value (base excess is stored unsigned with tag '-') and '&lt;' marks a value below the reported limit. The ETL reads value only. In the MEDS output base-excess values are therefore all non-negative, and below-detection results are indistinguishable from exact results. ricu applies the sign with a dedicated callback.
-
-**Mitigation.** Until fixed, rebuild base excess (itemids 6807, 9994) from raw with the tag applied.
-
-Problems: [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) [`missing:censored-values`](../problems/missing/censored-values.md) [`etl:known-bug`](../problems/etl/known-bug.md) · Evidence: [EV-0433](../evidence/AUMCdb.md#EV-0433) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/numericitems](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/numericitems)), [EV-0482](../evidence/AUMCdb.md#EV-0482) ([AmsterdamUMC/AmsterdamUMCdb#12](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/12)), [EV-0457](../evidence/AUMCdb.md#EV-0457) ([eth-mds/ricu@c0efac7: R/callback-itm.R#L754-L765](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/R/callback-itm.R#L754-L765)), [EV-0441](../evidence/AUMCdb.md#EV-0441) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L270-L330](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L270-L330)) · [finding page](../findings/AUMCdb-M010.md)
-
-#### AUMCdb-M004 · No clinical notes, reports or imaging; freetextitems holds only short text-valued lab results { #AUMCdb-M004 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
-
-All free-text fields and imaging were removed for anonymisation. freetextitems contains observations whose value is text, currently only free-text lab results, with staff references removed; user comments on numeric items may read 'Opmerking verwijderd' (comment removed). The ETL passes freetextitems.value as text_value and does not map the comment columns.
-
-Problems: [`missing:modality`](../problems/missing/modality.md) [`coding:free-text`](../problems/coding/free-text.md) · Evidence: [EV-0424](../evidence/AUMCdb.md#EV-0424) ([pmc.ncbi.nlm.nih.gov/articles/PMC8132908](https://pmc.ncbi.nlm.nih.gov/articles/PMC8132908/)), [EV-0478](../evidence/AUMCdb.md#EV-0478) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/freetextitems](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/freetextitems)), [EV-0433](../evidence/AUMCdb.md#EV-0433) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/numericitems](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/numericitems)), [EV-0442](../evidence/AUMCdb.md#EV-0442) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L332-L377](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L332-L377)) · [finding page](../findings/AUMCdb-M004.md)
-
-#### AUMCdb-M006 · No ethnicity, race or socio-economic variables { #AUMCdb-M006 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
-
-Dutch law restricts documenting ethnicity, so it is absent; language is recorded for some patients but unreliably and is not part of the release description. Fairness analyses by race/ethnicity cannot be run; sex and age band are the only demographic attributes.
-
-Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) · Evidence: [EV-0481](../evidence/AUMCdb.md#EV-0481) ([AmsterdamUMC/AmsterdamUMCdb#26](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/26)) · [finding page](../findings/AUMCdb-M006.md)
-
-#### AUMCdb-M011 · Many source columns are not in the MEDS output: fluid in/out, administered dose, dose time unit, per-kg flag, solution, validation fields { #AUMCdb-M011 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · inferred · version 1.0.2
-
-From drugitems the ETL maps item, ordercategory, action, start, stop, rate/rateunit and dose/doseunit. It does not map administered and administeredunit (the dose actually given), doserateunit (so 'mg' and 'mg per hour' doses share one code), doserateperkg, fluidin, solution fields, isadditive, isconditional, iscontinuous, duration and orderid. From numericitems it drops fluidout, tag, comment, registeredat/by and updatedat/by. Fluid balance, as the maintainers compute it from fluidin and fluidout, and weight-normalised vasopressor rates, as ricu computes them from doserateperkg and doserateunit, cannot be reproduced from the MEDS data.
-
-Problems: [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-0483](../evidence/AUMCdb.md#EV-0483) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L441-L522](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L441-L522)), [EV-0484](../evidence/AUMCdb.md#EV-0484) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/drugitems](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/drugitems)), [EV-0485](../evidence/AUMCdb.md#EV-0485) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: amsterdamumcdb/sql/functions/legacy/get_fluidbalance.sql](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/amsterdamumcdb/sql/functions/legacy/get_fluidbalance.sql)), [EV-0486](../evidence/AUMCdb.md#EV-0486) ([eth-mds/ricu@c0efac7: R/callback-itm.R#L558-L578](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/R/callback-itm.R#L558-L578)), [EV-0487](../evidence/AUMCdb.md#EV-0487) ([AmsterdamUMC/AmsterdamUMCdb#84](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/84)) · [finding page](../findings/AUMCdb-M011.md)
-
-#### AUMCdb-M012 · 436 numeric items record the placeholders 'Geen' or 'None' as unit (146 M values), including SpO2, respiratory rate and FiO2 { #AUMCdb-M012 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
-
-In 1.0.2 the unit column of 436 numericitems items is the placeholder 'Geen' (Dutch for none) or 'None', covering 146 million of 984 million numeric values. Up to ETL 0.3.0 these became codes ending in //Geen or //None. Since 0.4.0 the 57 items for which AmsterdamUMC's OMOP concept dictionary documents a unit end in that unit (115.6 M values, for example MEASURE//Saturatie (Monitor)//%) and the other 379 items (30.6 M values) end in //UNK with a null unit.
-
-Problems: [`missing:units`](../problems/missing/units.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-0421](../evidence/AUMCdb.md#EV-0421) ([prockenschaub/AUMCdb_MEDS@515520c: README.md](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md)), [EV-0488](../evidence/AUMCdb.md#EV-0488) ([prockenschaub/AUMCdb_MEDS@515520c: README.md#breaking-changes](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md#breaking-changes)), [EV-0489](../evidence/AUMCdb.md#EV-0489) ([prockenschaub/AUMCdb_MEDS#30](https://github.com/prockenschaub/AUMCdb_MEDS/pull/30)), [EV-0447](../evidence/AUMCdb.md#EV-0447) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: amsterdamumcdb/dictionary/legacy/dictionary.csv](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/amsterdamumcdb/dictionary/legacy/dictionary.csv)) · [finding page](../findings/AUMCdb-M012.md)
-
-#### AUMCdb-M014 · GCS exists only as eye, motor and verbal components in several item variants with different value codings; there is no total { #AUMCdb-M014 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
-
-Glasgow Coma Scale is documented per component in listitems under at least six item families (bedside items, APACHE items, NICE admission and 24-hour items), each with its own valueid offsets, and the verbal item has a value for intubated patients. A total has to be computed; the maintainers' SQL also prioritises entries by the registering staff group. ricu has no total-GCS item for AUMCdb. A MEDS predicate on a single 'GCS' code cannot work.
-
-Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-0466](../evidence/AUMCdb.md#EV-0466) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: amsterdamumcdb/sql/common/legacy/gcs.sql](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/amsterdamumcdb/sql/common/legacy/gcs.sql)), [EV-0492](../evidence/AUMCdb.md#EV-0492) ([AmsterdamUMC/AmsterdamUMCdb#11](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/11)), [EV-0161](../evidence/MIMIC-IV.md#EV-0161) ([eth-mds/ricu@c0efac7: inst/extdata/config/concept-dict.json](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/concept-dict.json)) · [finding page](../findings/AUMCdb-M014.md)
-
-#### AUMCdb-M016 · Arterial and venous blood gases share item ids; the specimen source is a separate free-text item { #AUMCdb-M016 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
-
-Blood-gas values (pO2, saturation and so on) do not say whether the sample was arterial or venous. The source of the specimen is the free-text item 11646 ('Afname (bloed)') recorded at the same measuredat, which has to be joined. In MEDS this is a text_value on a separate MEASURE event at the same timestamp; no code distinguishes arterial from venous samples.
-
-Problems: [`missing:linkage`](../problems/missing/linkage.md) [`coding:free-text`](../problems/coding/free-text.md) · Evidence: [EV-0496](../evidence/AUMCdb.md#EV-0496) ([AmsterdamUMC/AmsterdamUMCdb#99](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/99)), [EV-0419](../evidence/AUMCdb.md#EV-0419) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: README.md](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/README.md)) · [finding page](../findings/AUMCdb-M016.md)
-
-#### AUMCdb-M005 · No waveforms and no ECG data; the highest resolution is one value per minute { #AUMCdb-M005 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.0.2
-
-The database contains no high-frequency waveform or ECG recordings; device data are at most one value per minute. For ECG questions the maintainers point to derived ST-segment values.
-
-Problems: [`missing:modality`](../problems/missing/modality.md) [`time:resolution`](../problems/time/resolution.md) · Evidence: [EV-0479](../evidence/AUMCdb.md#EV-0479) ([AmsterdamUMC/AmsterdamUMCdb#29](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/29)), [EV-0480](../evidence/AUMCdb.md#EV-0480) ([AmsterdamUMC/AmsterdamUMCdb#109](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/109)), [EV-0424](../evidence/AUMCdb.md#EV-0424) ([pmc.ncbi.nlm.nih.gov/articles/PMC8132908](https://pmc.ncbi.nlm.nih.gov/articles/PMC8132908/)) · [finding page](../findings/AUMCdb-M005.md)
-
-#### AUMCdb-M009 · Gender is missing for some patients: the full build has a mapped gender code for 19,643 of 20,109 subjects { #AUMCdb-M009 }
-
-<span class="sev sev-low">low</span> · scope: dataset · inferred · version 1.0.2
-
-The ETL writes a static GENDER//Man, GENDER//Vrouw or GENDER//UNK code from the first admission. The committed statistics of the full build count 19,643 subjects under the OMOP Gender parents that the enrichment attaches to Man and Vrouw, out of 20,109 subjects, which implies an unknown gender for the remaining 466. BlendedICU likewise fills missing gender with 'unknown'.
-
-Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) · Evidence: [EV-0437](../evidence/AUMCdb.md#EV-0437) ([prockenschaub/AUMCdb_MEDS@515520c: tests/regression/full_summary_stats.json](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/tests/regression/full_summary_stats.json)), [EV-0455](../evidence/AUMCdb.md#EV-0455) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L174-L195](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L174-L195)), [EV-0439](../evidence/AUMCdb.md#EV-0439) ([USM-CHU-FGuyon/BlendedICU@5d3a68f: amsterdam_preprocessing/flat_and_labels.py#L41-L103](https://github.com/USM-CHU-FGuyon/BlendedICU/blob/5d3a68f381634a9581636ddcf36238cb153c02d5/amsterdam_preprocessing/flat_and_labels.py#L41-L103)) · [finding page](../findings/AUMCdb-M009.md)
-
-#### AUMCdb-M013 · Some items carry a wrong unit label: creatinine 6836 and total bilirubin 6813 say µmol but are µmol/l { #AUMCdb-M013 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.0.2
-
-The manually entered creatinine item 6836 ('Kreatinine') is documented as µmol and bilirubin 6813 ('Bili Totaal') as umol; the maintainers confirm both are µmol/l like their lab-interfaced counterparts. Because the ETL puts the unit in the code, the same analyte in the same true unit is split over codes that look like different units, and unit-based harmonisation will treat them as different.
-
-Problems: [`missing:mixed-units`](../problems/missing/mixed-units.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-0490](../evidence/AUMCdb.md#EV-0490) ([AmsterdamUMC/AmsterdamUMCdb#5](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/5)), [EV-0491](../evidence/AUMCdb.md#EV-0491) ([AmsterdamUMC/AmsterdamUMCdb#68](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/68)), [EV-0447](../evidence/AUMCdb.md#EV-0447) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: amsterdamumcdb/dictionary/legacy/dictionary.csv](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/amsterdamumcdb/dictionary/legacy/dictionary.csv)) · [finding page](../findings/AUMCdb-M013.md)
-
-#### AUMCdb-M015 · Mechanical ventilation, lines and renal replacement are intervals in processitems; MEDS gets separate START and END events { #AUMCdb-M015 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.0.2
-
-processitems holds start and stop times of catheters, drains, tubes and continuous processes such as invasive ventilation ('Beademen'), non-invasive ventilation and renal replacement therapy. The ETL emits PROCESS//START//{item} at start and PROCESS//END//{item} at stop. ricu defines ventilation from three processitems items and has no AUMC source for its generic vent_start/vent_end concepts. Ventilation status at a time point must be derived by pairing the two events; ventilator modes and settings are separate list and numeric items, where '(Set)' in the name marks a setting rather than a measurement.
-
-Problems: [`coding:value-conventions`](../problems/coding/value-conventions.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0493](../evidence/AUMCdb.md#EV-0493) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/processitems](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/processitems)), [EV-0494](../evidence/AUMCdb.md#EV-0494) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L379-L439](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L379-L439)), [EV-0161](../evidence/MIMIC-IV.md#EV-0161) ([eth-mds/ricu@c0efac7: inst/extdata/config/concept-dict.json](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/concept-dict.json)), [EV-0495](../evidence/AUMCdb.md#EV-0495) ([AmsterdamUMC/AmsterdamUMCdb#60](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/60)) · [finding page](../findings/AUMCdb-M015.md)
-
-#### AUMCdb-M008 · Adults only; the youngest age band is 18-39 { #AUMCdb-M008 }
-
-<span class="sev sev-info">info</span> · scope: dataset · verified · version 1.0.2
-
-The release is described as adult patients; the age bands start at 18-39. There are no paediatric or neonatal patients.
-
-Problems: [`missing:partial-cohort`](../problems/missing/partial-cohort.md) [`time:age-capped`](../problems/time/age-capped.md) · Evidence: [EV-0417](../evidence/AUMCdb.md#EV-0417) ([lifesciences.datastations.nl/dataset.xhtml?persistentId=doi:10.17026/dans-22u...](https://lifesciences.datastations.nl/dataset.xhtml?persistentId=doi:10.17026/dans-22u-f8vd)), [EV-0424](../evidence/AUMCdb.md#EV-0424) ([pmc.ncbi.nlm.nih.gov/articles/PMC8132908](https://pmc.ncbi.nlm.nih.gov/articles/PMC8132908/)) · [finding page](../findings/AUMCdb-M008.md)
-
-#### AUMCdb-M017 · Practice-specific gaps: no vasopressin (terlipressin only), few cardiac and psychiatric admissions, no comprehensive DNR flag { #AUMCdb-M017 }
-
-<span class="sev sev-info">info</span> · scope: dataset · verified · version 1.0.2
-
-Some concepts are absent because of local practice rather than data loss: the unit did not use vasopressin; myocardial infarction patients mostly go to a separate cardiac care unit; primary psychiatric admissions are rare. A missing drug or diagnosis here is a true zero for this centre but makes cohorts defined on those concepts incomparable with US datasets.
-
-Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-0430](../evidence/AUMCdb.md#EV-0430) ([AmsterdamUMC/AmsterdamUMCdb#91](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/91)), [EV-0431](../evidence/AUMCdb.md#EV-0431) ([AmsterdamUMC/AmsterdamUMCdb#80](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/80)), [EV-0497](../evidence/AUMCdb.md#EV-0497) ([AmsterdamUMC/AmsterdamUMCdb#55](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/55)) · [finding page](../findings/AUMCdb-M017.md)
-
-### Time and structure
-
-#### AUMCdb-T001 · All times are millisecond offsets from the patient's first ICU admission; there are no calendar dates or clock times { #AUMCdb-T001 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.0.2
-
-Every time column (admittedat, dischargedat, dateofdeath, measuredat, registeredat, updatedat, start, stop) is the number of milliseconds since the patient's first ICU/MCU admission, whose admittedat is 0. No date, weekday, time of day or season can be recovered, so day/night, weekend, seasonal and calendar-drift features that work on MIMIC or HiRID have no meaning here. Unlike eICU, offsets of a later admission are still relative to the FIRST admission, not to that admission.
-
-**Mitigation.** Use only time differences; never calendar or time-of-day features.
-
-Problems: [`time:relative-time`](../problems/time/relative-time.md) [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) · Evidence: [EV-0432](../evidence/AUMCdb.md#EV-0432) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions)), [EV-0433](../evidence/AUMCdb.md#EV-0433) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/numericitems](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/numericitems)), [EV-0434](../evidence/AUMCdb.md#EV-0434) ([eth-mds/ricu#20](https://github.com/eth-mds/ricu/issues/20)) · [finding page](../findings/AUMCdb-T001.md)
-
-#### AUMCdb-T002 · The ETL invents timestamps: every patient's first admission is placed at 1 January 2003 or 2010, 00:00 { #AUMCdb-T002 }
-
-<span class="sev sev-high">high</span> · scope: etl · verified · version 1.0.2
-
-The only calendar information is admissionyeargroup (2003-2009 or 2010-2016). The ETL builds a timestamp as 1 January of the first year of the group plus the offset, so all first admissions of a year group start at the same instant and the MEDS calendar years are artefacts: the committed full-build statistics show 53.5 million measurements in 'year' 2003 and 926 million in 'year' 2010, and events up to 2017. Models or baselines that use absolute time, time of day, or that split or censor by calendar date will learn artefacts; a temporal split is impossible beyond the two year groups.
-
-**Mitigation.** Treat time as relative to ICU_ADMISSION; drop absolute-time features.
-
-Problems: [`time:relative-time`](../problems/time/relative-time.md) [`etl:design-choice`](../problems/etl/design-choice.md) [`time:date-shifted`](../problems/time/date-shifted.md) · Evidence: [EV-0435](../evidence/AUMCdb.md#EV-0435) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L1-L26](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L1-L26)), [EV-0436](../evidence/AUMCdb.md#EV-0436) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L139-L162](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L139-L162)), [EV-0437](../evidence/AUMCdb.md#EV-0437) ([prockenschaub/AUMCdb_MEDS@515520c: tests/regression/full_summary_stats.json](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/tests/regression/full_summary_stats.json)), [EV-0424](../evidence/AUMCdb.md#EV-0424) ([pmc.ncbi.nlm.nih.gov/articles/PMC8132908](https://pmc.ncbi.nlm.nih.gov/articles/PMC8132908/)) · [finding page](../findings/AUMCdb-T002.md)
-
-#### AUMCdb-T008 · Device data are hourly, nurse-validated values for earlier patients and unvalidated 1-minute values for later ones { #AUMCdb-T008 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.0.2
-
-Monitor, ventilator and other device values were captured every minute, but originally only values validated by a nurse (at least hourly on the ICU, two-hourly on the MCU, plus important changes) were archived; later everything was kept. The maintainers describe 'two sets of patients: those with hourly validated data ... and those with the complete minute data'. In the public dictionary, heart rate has 37.7 million values of which 2.2 million are validated and mean arterial pressure 33.4 million of which 2.1 million are validated; in the full MEDS build, 926 million of 1,030 million measurements fall in the 2010-2016 pseudo-year. Sampling density is thus a strong proxy for admission period, and extremes between validations are missing for earlier patients. A row is validated when registeredby is not NULL; the ETL keeps all rows and drops registeredby, so the two regimes cannot be separated in MEDS.
-
-**Mitigation.** Resample to a common grid (for example hourly) or restrict to validated rows from the raw tables before comparing periods or datasets.
-
-Problems: [`missing:sampling-aggregation`](../problems/missing/sampling-aggregation.md) [`quality:source-system-change`](../problems/quality/source-system-change.md) [`time:resolution`](../problems/time/resolution.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) · Evidence: [EV-0445](../evidence/AUMCdb.md#EV-0445) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: tables/numericitems.ipynb](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/tables/numericitems.ipynb)), [EV-0446](../evidence/AUMCdb.md#EV-0446) ([AmsterdamUMC/AmsterdamUMCdb#106](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/106)), [EV-0447](../evidence/AUMCdb.md#EV-0447) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: amsterdamumcdb/dictionary/legacy/dictionary.csv](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/amsterdamumcdb/dictionary/legacy/dictionary.csv)), [EV-0448](../evidence/AUMCdb.md#EV-0448) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: amsterdamumcdb/sql/common/legacy/mean_abp.sql](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/amsterdamumcdb/sql/common/legacy/mean_abp.sql)), [EV-0437](../evidence/AUMCdb.md#EV-0437) ([prockenschaub/AUMCdb_MEDS@515520c: tests/regression/full_summary_stats.json](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/tests/regression/full_summary_stats.json)), [EV-0420](../evidence/AUMCdb.md#EV-0420) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: CHANGELOG.md](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/CHANGELOG.md)) · [finding page](../findings/AUMCdb-T008.md)
-
-#### AUMCdb-T003 · Age is only a band (18-39, 40-49, ..., 80+); the ETL imputes MEDS_BIRTH from the band, giving 12 distinct birth instants { #AUMCdb-T003 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version 1.0.2
-
-admissions.agegroup is categorical. The ETL takes the integer midpoint of the band, subtracts half a year and places MEDS_BIRTH that long before the pseudo-origin, so there are only six ages per year group: the committed statistics show 12 birth years and an age distribution with p1 28.5, median 64.5 and p99 79.6 years. For the open band 80+ the ETL uses 79.5 years, which lies below the band (ricu uses 90, BlendedICU the lower bound 80). Age is therefore a 6-level categorical variable with an arbitrary numeric coding that differs between harmonisation tools, and the birth is derived from the first admission only.
-
-**Mitigation.** Treat age as categorical; do not compare numeric age across tools.
-
-Problems: [`time:age-capped`](../problems/time/age-capped.md) [`missing:censored-values`](../problems/missing/censored-values.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0432](../evidence/AUMCdb.md#EV-0432) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions)), [EV-0436](../evidence/AUMCdb.md#EV-0436) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L139-L162](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L139-L162)), [EV-0437](../evidence/AUMCdb.md#EV-0437) ([prockenschaub/AUMCdb_MEDS@515520c: tests/regression/full_summary_stats.json](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/tests/regression/full_summary_stats.json)), [EV-0438](../evidence/AUMCdb.md#EV-0438) ([rvandewater/alignEHR#54](https://github.com/rvandewater/alignEHR/issues/54)), [EV-0161](../evidence/MIMIC-IV.md#EV-0161) ([eth-mds/ricu@c0efac7: inst/extdata/config/concept-dict.json](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/concept-dict.json)), [EV-0439](../evidence/AUMCdb.md#EV-0439) ([USM-CHU-FGuyon/BlendedICU@5d3a68f: amsterdam_preprocessing/flat_and_labels.py#L41-L103](https://github.com/USM-CHU-FGuyon/BlendedICU/blob/5d3a68f381634a9581636ddcf36238cb153c02d5/amsterdam_preprocessing/flat_and_labels.py#L41-L103)) · [finding page](../findings/AUMCdb-T003.md)
-
-#### AUMCdb-T004 · Weight and height are bands with a source flag; the ETL writes them as categorical codes without a numeric value { #AUMCdb-T004 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
-
-admissions.weightgroup (59-, 60-69, ..., 110+ kg) and heightgroup (159-, 160-169, ..., 190+ cm) are categories, each with a source column (measured, estimated, reported, in Dutch). The paper reports that weight, height and/or diagnosis fields were suppressed for 415 patients. The ETL emits WEIGHT_AT_ADMISSION//{source}//{band} and HEIGHT_AT_ADMISSION//{source}//{band} at the admission time with no numeric_value, so BMI and weight-normalised doses or urine output can only be approximated (ricu substitutes 50 to 120 kg and 150 to 200 cm per band).
-
-Problems: [`missing:censored-values`](../problems/missing/censored-values.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0432](../evidence/AUMCdb.md#EV-0432) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions)), [EV-0440](../evidence/AUMCdb.md#EV-0440) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L199-L239](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L199-L239)), [EV-0161](../evidence/MIMIC-IV.md#EV-0161) ([eth-mds/ricu@c0efac7: inst/extdata/config/concept-dict.json](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/concept-dict.json)), [EV-0424](../evidence/AUMCdb.md#EV-0424) ([pmc.ncbi.nlm.nih.gov/articles/PMC8132908](https://pmc.ncbi.nlm.nih.gov/articles/PMC8132908/)) · [finding page](../findings/AUMCdb-T004.md)
-
-#### AUMCdb-T005 · Observations have three times (measuredat, registeredat, updatedat); the ETL uses measuredat only and drops the other two { #AUMCdb-T005 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version 1.0.2
-
-numericitems, listitems and freetextitems carry measuredat (time associated with the observation), registeredat (time stored in the database) and updatedat (time last updated), plus registeredby/updatedby user groups. The ETL timestamps every observation at measuredat. Anything charted or corrected after the fact (manual entries, scores, admission forms) therefore appears in MEDS at the time it refers to, not at the time it became known, and the columns that would let a user check this are not in the MEDS output.
-
-**Mitigation.** For strict as-of-time evaluation, rebuild from raw with max(measuredat, registeredat).
-
-Problems: [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0433](../evidence/AUMCdb.md#EV-0433) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/numericitems](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/numericitems)), [EV-0441](../evidence/AUMCdb.md#EV-0441) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L270-L330](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L270-L330)), [EV-0442](../evidence/AUMCdb.md#EV-0442) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L332-L377](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L332-L377)) · [finding page](../findings/AUMCdb-T005.md)
-
-#### AUMCdb-T006 · Laboratory results from before the first ICU admission are included with negative offsets, up to years earlier { #AUMCdb-T006 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
-
-The only pre-ICU data are laboratory results that were stored in the ICU system, with negative measuredat, 'up to years before the admission'. The ETL keeps them, so they appear before the first ICU_ADMISSION event (in pseudo-years 2002 and 2009: 7,718 and 11,478 subjects have events there in the committed statistics). Their presence depends on whether the patient was already known to the hospital laboratory, which is informative, and input windows that start at 'null' include them while windows starting at admission do not.
-
-Problems: [`time:relative-time`](../problems/time/relative-time.md) [`missing:informative`](../problems/missing/informative.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-0443](../evidence/AUMCdb.md#EV-0443) ([AmsterdamUMC/AmsterdamUMCdb#96](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/96)), [EV-0433](../evidence/AUMCdb.md#EV-0433) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/numericitems](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/numericitems)), [EV-0437](../evidence/AUMCdb.md#EV-0437) ([prockenschaub/AUMCdb_MEDS@515520c: tests/regression/full_summary_stats.json](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/tests/regression/full_summary_stats.json)) · [finding page](../findings/AUMCdb-T006.md)
-
-#### AUMCdb-T009 · Medium care data are incomplete for 2003-2009: the MCU initially did not use the ICU's electronic system { #AUMCdb-T009 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
-
-admissions.location is IC, MC, IC&MC or MC&IC, the order giving the patient's path. The maintainer explains that the Medium Care unit initially did not use the ICU's system (MetaVision), so that information 'is not available for all patients in the period from 2003-2009'; combined locations increase after 2010. Medium-care stays and step-down transfers are therefore under-recorded in the earlier year group.
-
-Problems: [`quality:source-system-change`](../problems/quality/source-system-change.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) · Evidence: [EV-0449](../evidence/AUMCdb.md#EV-0449) ([AmsterdamUMC/AmsterdamUMCdb#58](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/58)), [EV-0432](../evidence/AUMCdb.md#EV-0432) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions)) · [finding page](../findings/AUMCdb-T009.md)
-
-#### AUMCdb-T011 · A subject is a patient; one patient can have several ICU/MCU admissions and there is no hospital-stay identifier { #AUMCdb-T011 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
-
-patientid identifies the person, admissionid one ICU or MCU admission, and admissioncount numbers a patient's admissions. Later admissions can belong 'to the same or another hospitalization', and nothing in the release says which. The ETL uses patientid as subject_id and, since 0.3.0, writes admissionid as an icustay_id column on every event except birth, gender and death; there is no hadm_id. Hospital-level stay definitions (same-stay readmission, hospital length of stay) cannot be built.
-
-Problems: [`structure:stay-definition`](../problems/structure/stay-definition.md) [`missing:linkage`](../problems/missing/linkage.md) · Evidence: [EV-0432](../evidence/AUMCdb.md#EV-0432) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions)), [EV-0421](../evidence/AUMCdb.md#EV-0421) ([prockenschaub/AUMCdb_MEDS@515520c: README.md](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md)), [EV-0450](../evidence/AUMCdb.md#EV-0450) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L74-L137](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L74-L137)), [EV-0451](../evidence/AUMCdb.md#EV-0451) ([prockenschaub/AUMCdb_MEDS#21](https://github.com/prockenschaub/AUMCdb_MEDS/pull/21)) · [finding page](../findings/AUMCdb-T011.md)
-
-#### AUMCdb-T007 · Rows with measuredat = -1899 are dropped by the ETL as a sentinel that would leak future information { #AUMCdb-T007 }
-
-<span class="sev sev-low">low</span> · scope: etl · verified · version 1.0.2
-
-The ETL sets the time of numericitems, listitems and freetextitems rows to null when measuredat equals -1899, and MEDS-Extract drops rows with a null time. The config comment says the old pre-MEDS step filtered them 'because they leak information from the future'. The dataset documentation does not describe this value; the number of affected rows is not published.
-
-Problems: [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`etl:design-choice`](../problems/etl/design-choice.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) · Evidence: [EV-0444](../evidence/AUMCdb.md#EV-0444) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L241-L268](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L241-L268)), [EV-0441](../evidence/AUMCdb.md#EV-0441) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L270-L330](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L270-L330)) · [finding page](../findings/AUMCdb-T007.md)
-
-#### AUMCdb-T012 · Hourly nurse validation puts many values exactly on the hour; categorical device states are logged hourly or per minute { #AUMCdb-T012 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.0.2
-
-Because nurses mostly validated on the hour, validated values cluster at whole hours, and a change in a categorical device state (for example ventilator mode) may only appear at the next validation rather than when it happened. The logging frequency of the same item varies between patients from once a minute to once an hour.
-
-Problems: [`time:resolution`](../problems/time/resolution.md) [`time:ties-ordering`](../problems/time/ties-ordering.md) · Evidence: [EV-0446](../evidence/AUMCdb.md#EV-0446) ([AmsterdamUMC/AmsterdamUMCdb#106](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/106)) · [finding page](../findings/AUMCdb-T012.md)
-
-#### AUMCdb-T010 · The first and last years are partial: 713 admissions in 2003 and 339 in 2016, against 1,400 to 2,500 in other years { #AUMCdb-T010 }
-
-<span class="sev sev-info">info</span> · scope: dataset · verified · version 1.0.2
-
-A maintainer posted the admissions per calendar year of the original database: 713 (2003), 1,450, 1,368, 1,461, 1,386, 1,475, 1,909 (2009), 2,092, 1,971, 2,369, 2,539, 2,558, 1,925 (2015) and 339 (2016). The released data only say which of the two year groups an admission belongs to; the 2010-2016 group holds more admissions and, because of minute-level storage, most of the measurements.
-
-Problems: [`time:date-shifted`](../problems/time/date-shifted.md) [`quality:source-system-change`](../problems/quality/source-system-change.md) · Evidence: [EV-0429](../evidence/AUMCdb.md#EV-0429) ([AmsterdamUMC/AmsterdamUMCdb#19](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/19)) · [finding page](../findings/AUMCdb-T010.md)
-
-### Coding systems, units and values
-
-#### AUMCdb-C001 · Only local item ids with Dutch names; the public dictionary translates 472 of 4,985 items and maps 387 to LOINC, ATC or SNOMED { #AUMCdb-C001 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.0.2
-
-Items are identified by a local itemid and a Dutch name; values of list items and categories (ordercategory, specialty, origin) are Dutch too. The legacy dictionary published by AmsterdamUMC holds 4,985 items, of which 472 have an English name and 387 a vocabulary code (169 LOINC, 210 ATC, 8 SNOMED CT). The ETL builds codes from the Dutch item NAME (not the itemid), adds the dictionary's English name to the description and the vocabulary code as parent code; in the full build 14% of observed codes have a vocabulary parent, covering 44% of measurements. There is no RxNorm and no ICD.
-
-**Mitigation.** Use the dictionary's item_en and vocabulary columns (via codes.parquet description and parent_codes) for mapping.
-
-Problems: [`coding:local-ids`](../problems/coding/local-ids.md) [`coding:standard-vocab`](../problems/coding/standard-vocab.md) [`coding:free-text`](../problems/coding/free-text.md) · Evidence: [EV-0421](../evidence/AUMCdb.md#EV-0421) ([prockenschaub/AUMCdb_MEDS@515520c: README.md](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md)), [EV-0498](../evidence/AUMCdb.md#EV-0498) ([AmsterdamUMC/AmsterdamUMCdb#52](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/52)), [EV-0437](../evidence/AUMCdb.md#EV-0437) ([prockenschaub/AUMCdb_MEDS@515520c: tests/regression/full_summary_stats.json](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/tests/regression/full_summary_stats.json)), [EV-0420](../evidence/AUMCdb.md#EV-0420) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: CHANGELOG.md](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/CHANGELOG.md)), [EV-0499](../evidence/AUMCdb.md#EV-0499) ([rvandewater/alignEHR#8](https://github.com/rvandewater/alignEHR/issues/8)) · [finding page](../findings/AUMCdb-C001.md)
-
-#### AUMCdb-C003 · One clinical concept is spread over several items: manual versus interfaced entry, lab versus blood-gas analyser, renamed items { #AUMCdb-C003 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.0.2
-
-Lab devices were interfaced over time, so item ids below about 9600 are manually entered results and higher ids are automatically stored ones; chemistry-lab and point-of-care (blood gas, 'Astrup', 'onv.ISE', 'v.Bgs') measurements of the same analyte have separate ids; some names differ only by a stray space. For sodium the dictionary counts 226,219 values for the lab item 'Natrium (bloed)' but 527,724 for the blood-gas item 'Na (onv.ISE) (bloed)'. Because the ETL codes by item name and unit, each variant is its own MEDS code; a predicate or feature on one code sees a fraction of the measurements, and which fraction changes over the years.
-
-**Mitigation.** Group item variants per analyte (maintainers' SQL, ricu concept dictionary) before defining features or labels.
-
-Problems: [`coding:local-ids`](../problems/coding/local-ids.md) [`quality:source-system-change`](../problems/quality/source-system-change.md) [`meds-dev:predicates`](../problems/meds-dev/predicates.md) · Evidence: [EV-0490](../evidence/AUMCdb.md#EV-0490) ([AmsterdamUMC/AmsterdamUMCdb#5](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/5)), [EV-0503](../evidence/AUMCdb.md#EV-0503) ([AmsterdamUMC/AmsterdamUMCdb#59](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/59)), [EV-0504](../evidence/AUMCdb.md#EV-0504) ([AmsterdamUMC/AmsterdamUMCdb#50](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/50)), [EV-0505](../evidence/AUMCdb.md#EV-0505) ([AmsterdamUMC/AmsterdamUMCdb#18](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/18)), [EV-0447](../evidence/AUMCdb.md#EV-0447) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: amsterdamumcdb/dictionary/legacy/dictionary.csv](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/amsterdamumcdb/dictionary/legacy/dictionary.csv)) · [finding page](../findings/AUMCdb-C003.md)
-
-#### AUMCdb-C002 · Six of the seven CSVs are Windows-1252; ETL releases before 0.1.0 read them as lossy UTF-8 and corrupted about 6% of codes { #AUMCdb-C002 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version 1.0.2
-
-Item names, units and values contain non-ASCII characters (°C, µmol/l, ë) and the files are Windows-1252, as the official loader declares; only admissions.csv is plain ASCII. The old pre-MEDS step read with 'utf8-lossy', replacing those characters with U+FFFD: on a 2,000-patient subset 644 of 10,004 codes (443,666 events) were affected. The config-only ETL (0.1.0 and later) declares cp1252 per source. Codes with these characters differ between old and new builds, and MEDS-DEV predicates written against the old output (creatinine in µmol/l) matched no event until fixed in November 2026. ricu reads the files as latin1.
-
-Problems: [`etl:known-bug`](../problems/etl/known-bug.md) [`coding:free-text`](../problems/coding/free-text.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-0500](../evidence/AUMCdb.md#EV-0500) ([prockenschaub/AUMCdb_MEDS#9](https://github.com/prockenschaub/AUMCdb_MEDS/issues/9)), [EV-0501](../evidence/AUMCdb.md#EV-0501) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: setup-amsterdamumcdb/postgres/postgres-load-data-csv.sql#L7](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/setup-amsterdamumcdb/postgres/postgres-load-data-csv.sql#L7)), [EV-0450](../evidence/AUMCdb.md#EV-0450) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L74-L137](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L74-L137)), [EV-0393](../evidence/eICU.md#EV-0393) ([Medical-Event-Data-Standard/MEDS-DEV#387](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/387)), [EV-0502](../evidence/AUMCdb.md#EV-0502) ([eth-mds/ricu@c0efac7: R/setup-import.R#L138-L140](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/R/setup-import.R#L138-L140)) · [finding page](../findings/AUMCdb-C002.md)
-
-#### AUMCdb-C004 · Units follow Dutch laboratory practice (mmol/l, µmol/l, kPa in places); thresholds from US datasets must be converted { #AUMCdb-C004 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
-
-Glucose, haemoglobin, sodium and potassium are in mmol/l, creatinine and bilirubin in µmol/l, cell counts in 10^9/l; the maintainers' SQL also converts some pressures from kPa to mmHg. ricu converts with fixed factors (creatinine x 0.011309 to mg/dL, haemoglobin x 1.611344 to g/dL, glucose x 18.016 to mg/dL, bilirubin x 0.058467 to mg/dL). The MEDS-DEV predicates keep native units and convert the thresholds instead (creatinine > 115 µmol/l for 1.3 mg/dL, haemoglobin &lt; 8 mmol/l for 13 g/dL).
-
-Problems: [`coding:value-conventions`](../problems/coding/value-conventions.md) [`missing:mixed-units`](../problems/missing/mixed-units.md) · Evidence: [EV-0161](../evidence/MIMIC-IV.md#EV-0161) ([eth-mds/ricu@c0efac7: inst/extdata/config/concept-dict.json](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/concept-dict.json)), [EV-0460](../evidence/AUMCdb.md#EV-0460) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/AUMCdb/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/AUMCdb/predicates.yaml)), [EV-0420](../evidence/AUMCdb.md#EV-0420) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: CHANGELOG.md](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/CHANGELOG.md)) · [finding page](../findings/AUMCdb-C004.md)
-
-#### AUMCdb-C007 · Drug records have no fixed unit per drug; dose and rate units vary per row and become part of the code { #AUMCdb-C007 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
-
-drugitems rows carry their own doseunit, doserateunit, rateunit and administeredunit; the dictionary has no unit for drug items. The ETL emits DRUG//DOSE//{ordercategory}//{item}//{doseunit} and DRUG//RATE//...//{rateunit}, so one drug appears under several codes (the full build had 196 groups of codes differing only in unit: 186 dose, 10 rate), and also under several order categories (insulin appears in syringe-pump, injection, infusion and non-IV categories). rate is a volume per time and is 0 for boluses. Since 0.3.0 codes.parquet links the unit variants through a unit-free parent code.
-
-Problems: [`missing:mixed-units`](../problems/missing/mixed-units.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-0487](../evidence/AUMCdb.md#EV-0487) ([AmsterdamUMC/AmsterdamUMCdb#84](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/84)), [EV-0484](../evidence/AUMCdb.md#EV-0484) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/drugitems](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/drugitems)), [EV-0421](../evidence/AUMCdb.md#EV-0421) ([prockenschaub/AUMCdb_MEDS@515520c: README.md](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md)), [EV-0482](../evidence/AUMCdb.md#EV-0482) ([AmsterdamUMC/AmsterdamUMCdb#12](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/12)), [EV-0483](../evidence/AUMCdb.md#EV-0483) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L441-L522](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L441-L522)) · [finding page](../findings/AUMCdb-C007.md)
-
-#### AUMCdb-C008 · Implausible values are left in on purpose: user entry errors were not cleaned 'for authenticity' { #AUMCdb-C008 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
-
-The maintainers confirm user errors remain: fluid administrations above 500 litres under the item 'X nader te bepalen', FiO2 entries between 1 and 20 that are probably oxygen flow, temperatures entered without a decimal separator (above 100), and different values for duplicate lab items at the same timestamp. The ETL passes values through unchanged; the full build has a numeric mean of 103.6 with standard deviation 20,432 over all numeric values.
-
-**Mitigation.** Apply plausibility ranges (the dictionary has expected_min_value / expected_max_value columns) before use.
-
-Problems: [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-0508](../evidence/AUMCdb.md#EV-0508) ([AmsterdamUMC/AmsterdamUMCdb#97](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/97)), [EV-0491](../evidence/AUMCdb.md#EV-0491) ([AmsterdamUMC/AmsterdamUMCdb#68](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/68)), [EV-0509](../evidence/AUMCdb.md#EV-0509) ([AmsterdamUMC/AmsterdamUMCdb#38](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/38)), [EV-0503](../evidence/AUMCdb.md#EV-0503) ([AmsterdamUMC/AmsterdamUMCdb#59](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/59)), [EV-0437](../evidence/AUMCdb.md#EV-0437) ([prockenschaub/AUMCdb_MEDS@515520c: tests/regression/full_summary_stats.json](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/tests/regression/full_summary_stats.json)) · [finding page](../findings/AUMCdb-C008.md)
-
-#### AUMCdb-C005 · Blood oxygen saturation from the analyser is a fraction, the monitor's SpO2 a percentage; they are different items { #AUMCdb-C005 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.0.2
-
-'Saturatie (Monitor)' (itemid 6709) is pulse oximetry in percent, recorded with the placeholder unit 'None'; 'O2-Saturatie (bloed)' (12311) is the blood-gas saturation, which ricu multiplies by 100 to obtain percent. BlendedICU initially confused the two and now maps them to separate variables. In MEDS they are separate codes with different scales.
-
-Problems: [`coding:value-conventions`](../problems/coding/value-conventions.md) [`missing:mixed-units`](../problems/missing/mixed-units.md) · Evidence: [EV-0161](../evidence/MIMIC-IV.md#EV-0161) ([eth-mds/ricu@c0efac7: inst/extdata/config/concept-dict.json](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/concept-dict.json)), [EV-0506](../evidence/AUMCdb.md#EV-0506) ([eth-mds/ricu#16](https://github.com/eth-mds/ricu/issues/16)), [EV-0507](../evidence/AUMCdb.md#EV-0507) ([USM-CHU-FGuyon/BlendedICU#12](https://github.com/USM-CHU-FGuyon/BlendedICU/issues/12)) · [finding page](../findings/AUMCdb-C005.md)
-
-#### AUMCdb-C006 · Categorical values are part of the code: list items become MEASURE//{item}//{islabresult}//{value} with Dutch value text { #AUMCdb-C006 }
-
-<span class="sev sev-low">low</span> · scope: etl · verified · version 1.0.2
-
-listitems rows have a Dutch text value chosen from a list (heart rhythm, ventilator mode, APACHE diagnosis). The ETL concatenates item, lab flag and value into the code and writes no numeric or text value, so each item-value pair is a separate code (the item dictionary has 4,509 listitems rows). freetextitems keep the item in the code and the text in text_value. Ordinal scales such as RASS or GCS components are therefore not numeric in MEDS.
-
-Problems: [`coding:free-text`](../problems/coding/free-text.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0442](../evidence/AUMCdb.md#EV-0442) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L332-L377](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L332-L377)), [EV-0447](../evidence/AUMCdb.md#EV-0447) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: amsterdamumcdb/dictionary/legacy/dictionary.csv](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/amsterdamumcdb/dictionary/legacy/dictionary.csv)), [EV-0457](../evidence/AUMCdb.md#EV-0457) ([eth-mds/ricu@c0efac7: R/callback-itm.R#L754-L765](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/R/callback-itm.R#L754-L765)) · [finding page](../findings/AUMCdb-C006.md)
-
-#### AUMCdb-C009 · The dictionary's vocabulary mappings contain errors, for example CK-MB in IU/l mapped to a mass-concentration LOINC code { #AUMCdb-C009 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.0.2
-
-An open issue reports that itemid 6824 (CK-MB, unit IE/L, an enzymatic activity) is mapped to LOINC 13969-1 (mass/volume) instead of 32673-6. The ETL copies the dictionary's LOINC, ATC and SNOMED codes into parent_codes without checking them, so mapping errors propagate to any cross-dataset alignment through parent codes.
-
-Problems: [`coding:standard-vocab`](../problems/coding/standard-vocab.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-0510](../evidence/AUMCdb.md#EV-0510) ([AmsterdamUMC/AmsterdamUMCdb#137](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/137)), [EV-0421](../evidence/AUMCdb.md#EV-0421) ([prockenschaub/AUMCdb_MEDS@515520c: README.md](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md)) · [finding page](../findings/AUMCdb-C009.md)
-
-#### AUMCdb-C010 · Vasopressor and other weight-based dose rates need the banded weight; doses are mostly not weight-based { #AUMCdb-C010 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.0.2
-
-drugitems.doserateperkg says whether a dose rate is per kilogram; the documentation notes most adult ICU dose rates are NOT weight-based. To compare with datasets reporting mcg/kg/min, ricu divides by a weight taken from the weight band midpoint, adding up to about 10 kg of error per patient. The ETL exports neither doserateperkg nor a numeric weight.
-
-Problems: [`coding:value-conventions`](../problems/coding/value-conventions.md) [`missing:censored-values`](../problems/missing/censored-values.md) · Evidence: [EV-0484](../evidence/AUMCdb.md#EV-0484) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/drugitems](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/drugitems)), [EV-0486](../evidence/AUMCdb.md#EV-0486) ([eth-mds/ricu@c0efac7: R/callback-itm.R#L558-L578](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/R/callback-itm.R#L558-L578)), [EV-0161](../evidence/MIMIC-IV.md#EV-0161) ([eth-mds/ricu@c0efac7: inst/extdata/config/concept-dict.json](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/concept-dict.json)) · [finding page](../findings/AUMCdb-C010.md)
-
-### Data quality
-
-#### AUMCdb-Q001 · ricu (and cohorts built with it) computes times of second and later ICU stays relative to the first admission (open bug) { #AUMCdb-Q001 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
-
-ricu loads AUMCdb with the same routine as eICU and treats offsets as relative to the current stay, but AUMCdb offsets are relative to the first admission. For later admissions of a patient, stay-relative times are therefore too large by the gap since the first admission. The issue has been open since 2022 with an unmerged fix, so published ricu- or YAIB-based AUMCdb cohorts that include readmissions may have misplaced data; a MEDS build is not affected because it keeps patient-level times.
-
-Problems: [`time:relative-time`](../problems/time/relative-time.md) [`quality:known-errors`](../problems/quality/known-errors.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) · Evidence: [EV-0434](../evidence/AUMCdb.md#EV-0434) ([eth-mds/ricu#20](https://github.com/eth-mds/ricu/issues/20)), [EV-0524](../evidence/AUMCdb.md#EV-0524) ([rvandewater/YAIB-cohorts@74ac699: README.md](https://github.com/rvandewater/YAIB-cohorts/blob/74ac699f5d4117613f9c48bdc4e0852099c42e19/README.md)) · [finding page](../findings/AUMCdb-Q001.md)
-
-### ETL particulars
-
-#### AUMCdb-E002 · ETL 0.4.0 renames 436 MEASURE codes (placeholder units); MEDS-DEV still pins 0.3.0 { #AUMCdb-E002 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version 1.0.2
-
-Between 0.3.0 (2026-11-20) and 0.4.0 (2026-11-27) the only data change is that codes of items recorded with the placeholder unit 'Geen' or 'None' now end in the documented unit or in UNK: 436 code strings, 146 M events, same rows. Tokenisers, vocabularies and models built on a 0.3.0 build do not match a 0.4.0 build for these codes (SpO2, respiratory rate, FiO2 among them). The MEDS-DEV predicates use only codes with real units and are, by reading, not affected, but an open MEDS-DEV PR notes that its audit ran on a 0.4.0 build while the pin is 0.3.0.
-
-Problems: [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-0488](../evidence/AUMCdb.md#EV-0488) ([prockenschaub/AUMCdb_MEDS@515520c: README.md#breaking-changes](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md#breaking-changes)), [EV-0513](../evidence/AUMCdb.md#EV-0513) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/AUMCdb/requirements.txt](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/AUMCdb/requirements.txt)), [EV-0031](../evidence/MIMIC-IV.md#EV-0031) ([Medical-Event-Data-Standard/MEDS-DEV#484](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/484)), [EV-0460](../evidence/AUMCdb.md#EV-0460) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/AUMCdb/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/AUMCdb/predicates.yaml)) · [finding page](../findings/AUMCdb-E002.md)
-
-#### AUMCdb-E003 · ETL 0.3.0 added icustay_id, stripped units in codes, changed parent-code spelling and rebuilt the baseline on the complete data { #AUMCdb-E003 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version 1.0.2
-
-0.3.0 added the icustay_id column (which also keeps rows that are identical except for their admission: 33,763 more rows), strips whitespace from the unit in codes and writes UNK for a blank unit, spells vocabulary parents VOCABULARY//CODE, adds unit-free stem rows to codes.parquet and deletes intermediate stage outputs. Its committed summary statistics were the first built from the complete release: the previous baseline came from a local copy holding about 15% of numericitems (141.6 M of 977.4 M measurements). Statistics or results derived from builds before 0.3.0 by the maintainers' environment may rest on that partial copy.
-
-Problems: [`etl:version-drift`](../problems/etl/version-drift.md) [`etl:known-bug`](../problems/etl/known-bug.md) · Evidence: [EV-0488](../evidence/AUMCdb.md#EV-0488) ([prockenschaub/AUMCdb_MEDS@515520c: README.md#breaking-changes](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md#breaking-changes)), [EV-0514](../evidence/AUMCdb.md#EV-0514) ([rvandewater/alignEHR#18](https://github.com/rvandewater/alignEHR/issues/18)), [EV-0451](../evidence/AUMCdb.md#EV-0451) ([prockenschaub/AUMCdb_MEDS#21](https://github.com/prockenschaub/AUMCdb_MEDS/pull/21)) · [finding page](../findings/AUMCdb-E003.md)
-
-#### AUMCdb-E004 · Timestamps are anchored on each admission's own year group, which is only correct while no patient spans both groups { #AUMCdb-E004 }
-
-<span class="sev sev-low">low</span> · scope: etl · verified · version 1.0.2
-
-Offsets are relative to the patient's first admission, but the ETL adds them to 1 January of the year group of the admission the row belongs to. The README states that in 1.0.2 no patient's later admissions fall in a different year group from the first, so the result equals anchoring on the first admission. In a release where a patient spanned both groups, that patient's later events would be shifted by seven years.
-
-Problems: [`etl:design-choice`](../problems/etl/design-choice.md) [`time:relative-time`](../problems/time/relative-time.md) · Evidence: [EV-0421](../evidence/AUMCdb.md#EV-0421) ([prockenschaub/AUMCdb_MEDS@515520c: README.md](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md)), [EV-0515](../evidence/AUMCdb.md#EV-0515) ([prockenschaub/AUMCdb_MEDS#8](https://github.com/prockenschaub/AUMCdb_MEDS/pull/8)) · [finding page](../findings/AUMCdb-E004.md)
-
-#### AUMCdb-E006 · Missing code components are written as UNK rather than dropping the row { #AUMCdb-E006 }
-
-<span class="sev sev-low">low</span> · scope: etl · verified · version 1.0.2
-
-Every interpolated component (item, unit, ordercategory, action, location, origin and so on) is coalesced to 'UNK', keeping the pre-0.7 MEDS-Extract behaviour; a code such as MEASURE//{item}//UNK means the unit was missing, blank or an undocumented placeholder. Rows are dropped only for a null time.
-
-Problems: [`etl:design-choice`](../problems/etl/design-choice.md) [`missing:units`](../problems/missing/units.md) · Evidence: [EV-0450](../evidence/AUMCdb.md#EV-0450) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L74-L137](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L74-L137)), [EV-0421](../evidence/AUMCdb.md#EV-0421) ([prockenschaub/AUMCdb_MEDS@515520c: README.md](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md)) · [finding page](../findings/AUMCdb-E006.md)
-
-#### AUMCdb-E007 · Open ETL issue: DRUG//START codes carry the action, DRUG//END codes do not, so starts and ends do not pair by code { #AUMCdb-E007 }
-
-<span class="sev sev-low">low</span> · scope: etl · verified · version 1.0.2
-
-DRUG//START//{ordercategory}//{item}//{action} includes the administration row's action (new bag or syringe, pause, restart, stop and so on, in Dutch) while DRUG//END//{ordercategory}//{item} does not. Consumers must drop the last component of START codes to pair them; the action multiplies START codes per drug. No fix is released as of 0.4.0.
-
-Problems: [`etl:known-bug`](../problems/etl/known-bug.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0516](../evidence/AUMCdb.md#EV-0516) ([prockenschaub/AUMCdb_MEDS#28](https://github.com/prockenschaub/AUMCdb_MEDS/issues/28)), [EV-0483](../evidence/AUMCdb.md#EV-0483) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L441-L522](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L441-L522)) · [finding page](../findings/AUMCdb-E007.md)
-
-#### AUMCdb-E009 · Procedure and task orders are stamped at registeredat, the only time the table has { #AUMCdb-E009 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.0.2
-
-procedureorderitems has no execution time, only registeredat (when the order or task record was stored) and the registering user group. The ETL emits PROCEDURE//{ordercategoryname}//{item} at registeredat. An order to draw a culture or make a chest X-ray marks the order record, not the sampling or the result.
-
-Problems: [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0518](../evidence/AUMCdb.md#EV-0518) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/procedureorderitems](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/procedureorderitems)), [EV-0494](../evidence/AUMCdb.md#EV-0494) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L379-L439](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L379-L439)) · [finding page](../findings/AUMCdb-E009.md)
-
-#### AUMCdb-E001 · The ETL is a single MEDS-Extract config with no Python; it maps all seven tables to ten code families { #AUMCdb-E001 }
-
-<span class="sev sev-info">info</span> · scope: etl · verified · version 1.0.2
-
-AUMCdb_MEDS 0.4.0 (2026-11-27) consists of one MESSY config run by MEDS-Extract (>= 0.9.2) followed by suMEDS post-stages (>= 0.6.11) that add unit parents, UCUM unit spellings and LOINC/Gender metadata. Codes are MEDS_BIRTH, MEDS_DEATH, GENDER, ICU_ADMISSION, ICU_DISCHARGE, WEIGHT_AT_ADMISSION, HEIGHT_AT_ADMISSION, MEASURE (numeric, list, free text), PROCEDURE, PROCESS START/END and DRUG START/RATE/DOSE/END. The full build has 20,109 subjects, 1.03 billion measurements, 14,613 observed codes and a subject-level split of 16,087 / 2,011 / 2,011 (train / tuning / held_out). The README's setup text still names suMEDS 0.6.2 while pyproject requires 0.6.11.
-
-Problems: [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0421](../evidence/AUMCdb.md#EV-0421) ([prockenschaub/AUMCdb_MEDS@515520c: README.md](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md)), [EV-0511](../evidence/AUMCdb.md#EV-0511) ([prockenschaub/AUMCdb_MEDS@515520c: pyproject.toml](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/pyproject.toml)), [EV-0437](../evidence/AUMCdb.md#EV-0437) ([prockenschaub/AUMCdb_MEDS@515520c: tests/regression/full_summary_stats.json](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/tests/regression/full_summary_stats.json)), [EV-0512](../evidence/AUMCdb.md#EV-0512) ([github.com/prockenschaub/AUMCdb_MEDS/releases/tag/0.4.0](https://github.com/prockenschaub/AUMCdb_MEDS/releases/tag/0.4.0)) · [finding page](../findings/AUMCdb-E001.md)
-
-#### AUMCdb-E005 · Birth, gender and death are emitted once per patient, from the row of the first admission; gender is static { #AUMCdb-E005 }
-
-<span class="sev sev-info">info</span> · scope: etl · verified · version 1.0.2
-
-The three patient-level events are produced only where admissioncount == 1. Gender has a null time; birth is imputed (T003); death uses dateofdeath of the first admission's row. These events carry no icustay_id. A missing dateofdeath yields a null time and no death event.
-
-Problems: [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0455](../evidence/AUMCdb.md#EV-0455) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L174-L195](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L174-L195)), [EV-0421](../evidence/AUMCdb.md#EV-0421) ([prockenschaub/AUMCdb_MEDS@515520c: README.md](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md)) · [finding page](../findings/AUMCdb-E005.md)
-
-#### AUMCdb-E008 · Open ETL issue: one item (2 events) has no description because the public dictionary row contains a U+FFFD character { #AUMCdb-E008 }
-
-<span class="sev sev-info">info</span> · scope: etl · verified · version 1.0.2
-
-In the full 0.3.0 build 2 of 17,681 codes lack a description: the dictionary's name for itemid 18123 contains a replacement character, so the join on item name misses it. The defect is in the published dictionary file.
-
-Problems: [`etl:known-bug`](../problems/etl/known-bug.md) [`coding:free-text`](../problems/coding/free-text.md) · Evidence: [EV-0517](../evidence/AUMCdb.md#EV-0517) ([prockenschaub/AUMCdb_MEDS#29](https://github.com/prockenschaub/AUMCdb_MEDS/issues/29)) · [finding page](../findings/AUMCdb-E008.md)
-
-### MEDS-DEV status
 
 #### AUMCdb-S003 · Hospital readmission equals ICU readmission, and 'same hospital stay' readmission is ill-defined on AUMCdb { #AUMCdb-S003 }
 
@@ -902,65 +744,231 @@ AUMCdb has no diagnosis-group predicates (no ICD codes), no ward-to-ICU transfer
 
 Problems: [`meds-dev:task-support`](../problems/meds-dev/task-support.md) · Evidence: [EV-0471](../evidence/AUMCdb.md#EV-0471) ([Medical-Event-Data-Standard/MEDS-DEV#375](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/375)), [EV-0460](../evidence/AUMCdb.md#EV-0460) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/AUMCdb/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/AUMCdb/predicates.yaml)) · [finding page](../findings/AUMCdb-S006.md)
 
-### Identity and versions
+## MEDS ETL
 
-#### AUMCdb-I002 · An OMOP CDM 5.4 release (1.5.0, May 2024) exists but is not publicly downloadable; the MEDS ETL reads legacy 1.0.2 { #AUMCdb-I002 }
+| | |
+|---|---|
+| Repository | [github.com/prockenschaub/AUMCdb_MEDS](https://github.com/prockenschaub/AUMCdb_MEDS) |
+| Version read | 0.4.0 |
+| Commit read | `515520c2d7ab667c96e4ad05f0d118473a7d9bff` |
+| Released | 2026-11-27 |
+| Builds on | MEDS-Extract >= 0.9.2, &lt; 0.10 (single MESSY config, no Python); suMEDS >= 0.6.11 post-stages; output MEDS 0.4.1 |
 
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.2
+Commit read is the default-branch head, one commit after tag 0.4.0 (98fa3bc); that commit only regenerates the summary statistics. subject_id = patientid; admissionid is written as icustay_id. Timestamps = 1 January of the admission's year group (2003 or 2010) + offset. MEDS_BIRTH is imputed from the age band (80+ becomes 79.5 years); MEDS_DEATH at dateofdeath; GENDER static; all three from the first admission only. ICU_ADMISSION//{location}//{urgency}//{origin}//{specialty} at admittedat; ICU_DISCHARGE//{destination} at dischargedat (destination 'Overleden' = died in unit); weight and height bands as codes without values. numericitems become MEASURE//{item}//{unit} with numeric_value at measuredat; listitems MEASURE//{item}//{islabresult}//{value}; freetextitems MEASURE//{item}//{islabresult} with text_value; procedureorderitems PROCEDURE//{category}//{item} at registeredat; processitems PROCESS//START|END//{item}; drugitems DRUG//START (with action), DRUG//RATE, DRUG//DOSE at start and DRUG//END at stop. Codes use Dutch item names, not itemids; missing components become UNK; rows with measuredat = -1899 are dropped. Not mapped: numericitems.tag (sign and comparator), registeredat/updatedat and the validation flag (registeredby), fluidin/fluidout, administered dose, dose time unit and per-kg flag, solution columns, lengthofstay. 0.4.0 differs from 0.3.0 (pinned by MEDS-DEV) in 436 MEASURE code strings for placeholder units. Releases before 0.1.0 mis-decoded the Windows-1252 files; statistics before 0.3.0 came from a partial copy of numericitems.
 
-The code repository calls 1.5.0 (database changelog date 2024-05-10) the current version: the same 23,106 admissions converted to OMOP CDM 5.4 with the AMSTEL ETL, with vocabulary mapping coverage above 95% and some minor quasi-identifiers removed. The project page states that this 'Rembrandt OMOP' version is 'for now available only to close collaborators' (it was used on BigQuery for datathons). DANS holds only the legacy seven-table release, which is what AUMCdb_MEDS converts. Documentation in the repository README now describes the OMOP tables first, so table and column names there do not match the files a DANS user receives; the legacy tables are documented in the wiki.
+**Tables mapped:** admissions; numericitems; listitems; freetextitems; procedureorderitems; processitems; drugitems
 
-Problems: [`identity:version-change`](../problems/identity/version-change.md) [`coding:standard-vocab`](../problems/coding/standard-vocab.md) · Evidence: [EV-0419](../evidence/AUMCdb.md#EV-0419) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: README.md](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/README.md)), [EV-0420](../evidence/AUMCdb.md#EV-0420) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: CHANGELOG.md](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/CHANGELOG.md)), [EV-0418](../evidence/AUMCdb.md#EV-0418) ([amsterdammedicaldatascience.nl](https://amsterdammedicaldatascience.nl/)), [EV-0421](../evidence/AUMCdb.md#EV-0421) ([prockenschaub/AUMCdb_MEDS@515520c: README.md](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md)) · [finding page](../findings/AUMCdb-I002.md)
+**Other MEDS routes:**
 
-#### AUMCdb-I004 · Releases 1.0.1 and 1.0.2 changed data: temperature conversion fix, IC/MC relabelling, outlier and quasi-identifier suppression { #AUMCdb-I004 }
+- [AMSTEL (OMOP CDM 5.4 conversion by AmsterdamUMC)](https://github.com/AmsterdamUMC/AMSTEL): Official ETL behind release 1.5.0; an OMOP-to-MEDS route would need the collaborator-only OMOP data. Repository not read in this session beyond references to it.
+- [ricu / YAIB-cohorts](https://github.com/eth-mds/ricu): Not MEDS: R harmonisation of AUMCdb 1.0.2 into concept time series, used by YAIB; has an open bug for later admissions.
 
-<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.0.2
+ETLs and releases in the graph: [AUMCdb_MEDS](../etls.md#AUMCdb_MEDS).
 
-Version 1.0 (2019-11-19) was followed by 1.0.1 (2020-01-19: outlier suppression against re-identification, columns renamed from 'length' to heightgroup/heightsource, CSV export format changed) and 1.0.2 (2020-02-29: more quasi-identifiers removed, ICU patients wrongly labelled MC in admissions.location corrected, and an error in temperature values from a Fahrenheit-to-Celsius conversion fixed). Results obtained on 1.0 or 1.0.1 are not directly comparable to 1.0.2.
+### Findings about the ETL
 
-Problems: [`identity:version-change`](../problems/identity/version-change.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-0423](../evidence/AUMCdb.md#EV-0423) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/changelog](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/changelog)), [EV-0420](../evidence/AUMCdb.md#EV-0420) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: CHANGELOG.md](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/CHANGELOG.md)) · [finding page](../findings/AUMCdb-I004.md)
+Behaviour of the MEDS ETL at the release that was read. Problems that the ETL has since fixed are removed from this page and listed under [resolved ETL issues](../sources/resolved.md).
 
-#### AUMCdb-I001 · Hosted at DANS Data Station Life Sciences; renamed 'AmsterdamUMCdb - version Rembrandt' on 2026-11-30, data still 1.0.2 { #AUMCdb-I001 }
+#### AUMCdb-L002 · The ICU discharge code spells out death (ICU_DISCHARGE//Overleden), so discharge-time tasks can read the outcome from the input { #AUMCdb-L002 }
 
-<span class="sev sev-info">info</span> · scope: dataset · verified · version 1.0.2
+<span class="sev sev-high">high</span> · scope: etl · inferred · version 1.0.2
 
-The legacy release is distributed by the DANS Data Station Life Sciences under DOI 10.17026/dans-22u-f8vd. On 2026-11-30 DANS published dataset version 3.4 with the note 'Renamed version of AmsterdamUMCdb v1.0.2 with improved metadata': the title is now 'AmsterdamUMCdb - version Rembrandt' and 'AmsterdamUMCdb - version 1.0.2' is the alternative title. The DANS version numbers (2.0 to 3.4, 2023-12 to 2026-11) count metadata updates, not data releases; the seven data files carry the date 2023-12-12 and the content is database version 1.0.2 of March 2020.
+admissions.destination is 'Overleden' (deceased) when the patient died during the ICU/MCU admission, and the ETL puts it into the code of the discharge event. MEDS-DEV tasks that predict at ICU discharge (readmission, post-discharge mortality) include events at the trigger time in the input and exclude a discharge only if a MEDS_DEATH event lies at or before it. Because MEDS_DEATH can be stamped after the discharge of a patient who died in the unit (L001), such stays are not excluded: the discharge code then reveals a positive label for post-discharge mortality and a certain negative for readmission. BlendedICU uses the same field as its mortality label.
 
-**Mitigation.** Cite the database version (1.0.2), not the DANS metadata version (V3).
+**Mitigation.** Exclude discharges with code ICU_DISCHARGE//Overleden from discharge-triggered cohorts, or mask the destination component.
 
-Problems: [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-0416](../evidence/AUMCdb.md#EV-0416) ([lifesciences.datastations.nl/api/datasets/:persistentId/versions?persistentId...](https://lifesciences.datastations.nl/api/datasets/:persistentId/versions?persistentId=doi:10.17026/dans-22u-f8vd)), [EV-0417](../evidence/AUMCdb.md#EV-0417) ([lifesciences.datastations.nl/dataset.xhtml?persistentId=doi:10.17026/dans-22u...](https://lifesciences.datastations.nl/dataset.xhtml?persistentId=doi:10.17026/dans-22u-f8vd)), [EV-0418](../evidence/AUMCdb.md#EV-0418) ([amsterdammedicaldatascience.nl](https://amsterdammedicaldatascience.nl/)) · [finding page](../findings/AUMCdb-I001.md)
+Problems: [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0432](../evidence/AUMCdb.md#EV-0432) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions)), [EV-0440](../evidence/AUMCdb.md#EV-0440) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L199-L239](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L199-L239)), [EV-0037](../evidence/MIMIC-IV.md#EV-0037) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/mortality/post_discharge/32d.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/post_discharge/32d.yaml)), [EV-0390](../evidence/eICU.md#EV-0390) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/readmission/icu/30d.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/readmission/icu/30d.yaml)), [EV-0460](../evidence/AUMCdb.md#EV-0460) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/AUMCdb/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/AUMCdb/predicates.yaml)), [EV-0439](../evidence/AUMCdb.md#EV-0439) ([USM-CHU-FGuyon/BlendedICU@5d3a68f: amsterdam_preprocessing/flat_and_labels.py#L41-L103](https://github.com/USM-CHU-FGuyon/BlendedICU/blob/5d3a68f381634a9581636ddcf36238cb153c02d5/amsterdam_preprocessing/flat_and_labels.py#L41-L103)) · [finding page](../findings/AUMCdb-L002.md)
 
-#### AUMCdb-I003 · A new two-site release ('Van Gogh', 2002-2023, OMOP) is announced but not released as of 2026-12-08 { #AUMCdb-I003 }
+#### AUMCdb-L006 · The admission code contains 'location' (IC, MC, IC&MC, MC&IC), which describes the whole stay including a later transfer { #AUMCdb-L006 }
 
-<span class="sev sev-info">info</span> · scope: dataset · verified · version 1.0.2
+<span class="sev sev-medium">medium</span> · scope: etl · inferred · version 1.0.2
 
-The project page announces 'Van Gogh' as the next version, 'in preparation': both Amsterdam UMC locations (AMC and VUmc), 2002-2023, in the OMOP CDM, with provisional figures of about 65,000 adult patients and about 74,000 admissions. A 'version Van Gogh 2026.01' was provided on BigQuery to participants of the ESICM datathon in January 2026. The changelog says support for legacy versions (&lt;= 1.0.2) will be dropped after the release of v2.0.0. A MEDS ETL for the legacy tables will not read an OMOP release.
+admissions.location names the unit or the sequence of units of the admission; 'MC&IC' means the patient started on medium care and moved to intensive care. The ETL builds the ICU_ADMISSION code from location, urgency, origin and specialty and stamps it at the admission time. A model therefore sees at admission whether the stay will include a step-up to the ICU or a step-down to medium care, which is information from the future and correlates with survival and length of stay.
 
-Problems: [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-0418](../evidence/AUMCdb.md#EV-0418) ([amsterdammedicaldatascience.nl](https://amsterdammedicaldatascience.nl/)), [EV-0422](../evidence/AUMCdb.md#EV-0422) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: datathons/2026-01-esicm-datathon-colab/README.md](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/datathons/2026-01-esicm-datathon-colab/README.md)), [EV-0420](../evidence/AUMCdb.md#EV-0420) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: CHANGELOG.md](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/CHANGELOG.md)) · [finding page](../findings/AUMCdb-I003.md)
+**Mitigation.** Collapse the location component to the first unit before modelling.
 
-#### AUMCdb-I005 · Publicly reported size: 23,106 admissions of 20,109 patients, about 1 billion observations; one wiki sentence says 23,172 { #AUMCdb-I005 }
+Problems: [`leakage:future-info-static`](../problems/leakage/future-info-static.md) [`leakage:outcome-in-static`](../problems/leakage/outcome-in-static.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0440](../evidence/AUMCdb.md#EV-0440) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L199-L239](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L199-L239)), [EV-0449](../evidence/AUMCdb.md#EV-0449) ([AmsterdamUMC/AmsterdamUMCdb#58](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/58)), [EV-0432](../evidence/AUMCdb.md#EV-0432) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions)) · [finding page](../findings/AUMCdb-L006.md)
 
-<span class="sev sev-info">info</span> · scope: dataset · verified · version 1.0.2
+#### AUMCdb-L011 · The admissions row holds outcomes (lengthofstay, dischargedat, destination, dateofdeath); the ETL does not emit them at admission { #AUMCdb-L011 }
 
-The paper, the repository README and the project page report 23,106 ICU/MCU admissions of 20,109 patients (2003-2016), almost 1.0 billion clinical observations and nearly 5 million medication records; 18,386 admissions are ICU and 4,720 medium care. The wiki home page's version paragraph says 23,172 admissions while its facts section on the same page says 23,106. ricu records the table sizes of 1.0.2: admissions 23,106 rows, numericitems 977,625,612, listitems 30,744,065, drugitems 4,907,269, procedureorderitems 2,188,626, freetextitems 651,248, processitems 256,715. numericitems.csv alone is about 80 GB.
+<span class="sev sev-info">info</span> · scope: etl · verified · version 1.0.2
 
-Problems: [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-0424](../evidence/AUMCdb.md#EV-0424) ([pmc.ncbi.nlm.nih.gov/articles/PMC8132908](https://pmc.ncbi.nlm.nih.gov/articles/PMC8132908/)), [EV-0425](../evidence/AUMCdb.md#EV-0425) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki)), [EV-0426](../evidence/AUMCdb.md#EV-0426) ([eth-mds/ricu@c0efac7: inst/extdata/config/data-sources.json#L9062](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/data-sources.json#L9062)), [EV-0421](../evidence/AUMCdb.md#EV-0421) ([prockenschaub/AUMCdb_MEDS@515520c: README.md](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md)) · [finding page](../findings/AUMCdb-I005.md)
+In the source, one admissions row combines admission-time fields with outcomes. The ETL emits destination only in the discharge event at dischargedat, death at dateofdeath, and does not map lengthofstay at all; only location, urgency, origin and specialty go into the admission-time code (see L006 for location). Users who join the raw admissions table as static features would leak the outcome; the MEDS output avoids that for these four columns.
 
-#### AUMCdb-I006 · Access needs an approved portal request: institutional email, CITI DSOR course, a practising intensivist as reference, and a EULA { #AUMCdb-I006 }
+Problems: [`leakage:outcome-in-static`](../problems/leakage/outcome-in-static.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0432](../evidence/AUMCdb.md#EV-0432) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions)), [EV-0440](../evidence/AUMCdb.md#EV-0440) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L199-L239](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L199-L239)) · [finding page](../findings/AUMCdb-L011.md)
 
-<span class="sev sev-info">info</span> · scope: dataset · verified · version 1.0.2
+#### AUMCdb-M010 · The ETL drops numericitems.tag, so base excess loses its minus sign and censored lab values ('&lt;') become plain numbers { #AUMCdb-M010 }
 
-Access is personal. The applicant applies in the AmsterdamUMCdb access portal with an institutional email address, the verification link of a CITI 'Data or Specimens Only Research' completion report, and a reference who is a practising intensivist; applicant and reference each accept the End User License, which covers lawful non-commercial scientific research. After approval the files are requested at DANS from an account with the same email address. The DANS record names the 'DANS Licence'. The data cannot be redistributed, there is no open demo subset, and MEDS-DEV therefore has no CI build for this dataset.
+<span class="sev sev-high">high</span> · scope: etl · inferred · version 1.0.2
 
-Problems: [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-0418](../evidence/AUMCdb.md#EV-0418) ([amsterdammedicaldatascience.nl](https://amsterdammedicaldatascience.nl/)), [EV-0427](../evidence/AUMCdb.md#EV-0427) ([access.amsterdammedicaldatascience.nl](https://access.amsterdammedicaldatascience.nl/)), [EV-0416](../evidence/AUMCdb.md#EV-0416) ([lifesciences.datastations.nl/api/datasets/:persistentId/versions?persistentId...](https://lifesciences.datastations.nl/api/datasets/:persistentId/versions?persistentId=doi:10.17026/dans-22u-f8vd)), [EV-0428](../evidence/AUMCdb.md#EV-0428) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/AUMCdb/dataset.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/AUMCdb/dataset.yaml)) · [finding page](../findings/AUMCdb-I006.md)
+numericitems.tag modifies value: '-' marks a negative value (base excess is stored unsigned with tag '-') and '&lt;' marks a value below the reported limit. The ETL reads value only. In the MEDS output base-excess values are therefore all non-negative, and below-detection results are indistinguishable from exact results. ricu applies the sign with a dedicated callback.
 
-#### AUMCdb-I007 · Single-centre data from one mixed medical-surgical ICU and its medium care unit in Amsterdam; the documents disagree on the site name { #AUMCdb-I007 }
+**Mitigation.** Until fixed, rebuild base excess (itemids 6807, 9994) from raw with the tag applied.
 
-<span class="sev sev-info">info</span> · scope: dataset · verified · version 1.0.2
+Problems: [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) [`missing:censored-values`](../problems/missing/censored-values.md) [`etl:known-bug`](../problems/etl/known-bug.md) · Evidence: [EV-0433](../evidence/AUMCdb.md#EV-0433) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/numericitems](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/numericitems)), [EV-0482](../evidence/AUMCdb.md#EV-0482) ([AmsterdamUMC/AmsterdamUMCdb#12](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/12)), [EV-0457](../evidence/AUMCdb.md#EV-0457) ([eth-mds/ricu@c0efac7: R/callback-itm.R#L754-L765](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/R/callback-itm.R#L754-L765)), [EV-0441](../evidence/AUMCdb.md#EV-0441) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L270-L330](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L270-L330)) · [finding page](../findings/AUMCdb-M010.md)
 
-All data come from the patient data management system of one Department of Intensive Care: up to 32 ICU beds and up to 12 high-dependency (medium care) beds, adults only. The 2026 project page says the Rembrandt versions hold patients 'at location AMC'. In a 2020 issue a user assumed the data came from VUmc; the maintainer answered that the project originated from intensivists from VUmc and that publications deliberately do not emphasise the distinction between the locations. External validation on AUMCdb is validation on one Dutch academic centre with Dutch practice patterns (for example terlipressin instead of vasopressin, a separate cardiac care unit outside the database).
+#### AUMCdb-M011 · Many source columns are not in the MEDS output: fluid in/out, administered dose, dose time unit, per-kg flag, solution, validation fields { #AUMCdb-M011 }
 
-Problems: [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-0424](../evidence/AUMCdb.md#EV-0424) ([pmc.ncbi.nlm.nih.gov/articles/PMC8132908](https://pmc.ncbi.nlm.nih.gov/articles/PMC8132908/)), [EV-0418](../evidence/AUMCdb.md#EV-0418) ([amsterdammedicaldatascience.nl](https://amsterdammedicaldatascience.nl/)), [EV-0429](../evidence/AUMCdb.md#EV-0429) ([AmsterdamUMC/AmsterdamUMCdb#19](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/19)), [EV-0430](../evidence/AUMCdb.md#EV-0430) ([AmsterdamUMC/AmsterdamUMCdb#91](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/91)), [EV-0431](../evidence/AUMCdb.md#EV-0431) ([AmsterdamUMC/AmsterdamUMCdb#80](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/80)) · [finding page](../findings/AUMCdb-I007.md)
+<span class="sev sev-medium">medium</span> · scope: etl · inferred · version 1.0.2
+
+From drugitems the ETL maps item, ordercategory, action, start, stop, rate/rateunit and dose/doseunit. It does not map administered and administeredunit (the dose actually given), doserateunit (so 'mg' and 'mg per hour' doses share one code), doserateperkg, fluidin, solution fields, isadditive, isconditional, iscontinuous, duration and orderid. From numericitems it drops fluidout, tag, comment, registeredat/by and updatedat/by. Fluid balance, as the maintainers compute it from fluidin and fluidout, and weight-normalised vasopressor rates, as ricu computes them from doserateperkg and doserateunit, cannot be reproduced from the MEDS data.
+
+Problems: [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-0483](../evidence/AUMCdb.md#EV-0483) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L441-L522](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L441-L522)), [EV-0484](../evidence/AUMCdb.md#EV-0484) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/drugitems](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/drugitems)), [EV-0485](../evidence/AUMCdb.md#EV-0485) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: amsterdamumcdb/sql/functions/legacy/get_fluidbalance.sql](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/amsterdamumcdb/sql/functions/legacy/get_fluidbalance.sql)), [EV-0486](../evidence/AUMCdb.md#EV-0486) ([eth-mds/ricu@c0efac7: R/callback-itm.R#L558-L578](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/R/callback-itm.R#L558-L578)), [EV-0487](../evidence/AUMCdb.md#EV-0487) ([AmsterdamUMC/AmsterdamUMCdb#84](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/84)) · [finding page](../findings/AUMCdb-M011.md)
+
+#### AUMCdb-T002 · The ETL invents timestamps: every patient's first admission is placed at 1 January 2003 or 2010, 00:00 { #AUMCdb-T002 }
+
+<span class="sev sev-high">high</span> · scope: etl · verified · version 1.0.2
+
+The only calendar information is admissionyeargroup (2003-2009 or 2010-2016). The ETL builds a timestamp as 1 January of the first year of the group plus the offset, so all first admissions of a year group start at the same instant and the MEDS calendar years are artefacts: the committed full-build statistics show 53.5 million measurements in 'year' 2003 and 926 million in 'year' 2010, and events up to 2017. Models or baselines that use absolute time, time of day, or that split or censor by calendar date will learn artefacts; a temporal split is impossible beyond the two year groups.
+
+**Mitigation.** Treat time as relative to ICU_ADMISSION; drop absolute-time features.
+
+Problems: [`time:relative-time`](../problems/time/relative-time.md) [`etl:design-choice`](../problems/etl/design-choice.md) [`time:date-shifted`](../problems/time/date-shifted.md) · Evidence: [EV-0435](../evidence/AUMCdb.md#EV-0435) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L1-L26](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L1-L26)), [EV-0436](../evidence/AUMCdb.md#EV-0436) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L139-L162](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L139-L162)), [EV-0437](../evidence/AUMCdb.md#EV-0437) ([prockenschaub/AUMCdb_MEDS@515520c: tests/regression/full_summary_stats.json](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/tests/regression/full_summary_stats.json)), [EV-0424](../evidence/AUMCdb.md#EV-0424) ([pmc.ncbi.nlm.nih.gov/articles/PMC8132908](https://pmc.ncbi.nlm.nih.gov/articles/PMC8132908/)) · [finding page](../findings/AUMCdb-T002.md)
+
+#### AUMCdb-T003 · Age is only a band (18-39, 40-49, ..., 80+); the ETL imputes MEDS_BIRTH from the band, giving 12 distinct birth instants { #AUMCdb-T003 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · verified · version 1.0.2
+
+admissions.agegroup is categorical. The ETL takes the integer midpoint of the band, subtracts half a year and places MEDS_BIRTH that long before the pseudo-origin, so there are only six ages per year group: the committed statistics show 12 birth years and an age distribution with p1 28.5, median 64.5 and p99 79.6 years. For the open band 80+ the ETL uses 79.5 years, which lies below the band (ricu uses 90, BlendedICU the lower bound 80). Age is therefore a 6-level categorical variable with an arbitrary numeric coding that differs between harmonisation tools, and the birth is derived from the first admission only.
+
+**Mitigation.** Treat age as categorical; do not compare numeric age across tools.
+
+Problems: [`time:age-capped`](../problems/time/age-capped.md) [`missing:censored-values`](../problems/missing/censored-values.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0432](../evidence/AUMCdb.md#EV-0432) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/admissions)), [EV-0436](../evidence/AUMCdb.md#EV-0436) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L139-L162](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L139-L162)), [EV-0437](../evidence/AUMCdb.md#EV-0437) ([prockenschaub/AUMCdb_MEDS@515520c: tests/regression/full_summary_stats.json](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/tests/regression/full_summary_stats.json)), [EV-0438](../evidence/AUMCdb.md#EV-0438) ([rvandewater/alignEHR#54](https://github.com/rvandewater/alignEHR/issues/54)), [EV-0161](../evidence/MIMIC-IV.md#EV-0161) ([eth-mds/ricu@c0efac7: inst/extdata/config/concept-dict.json](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/concept-dict.json)), [EV-0439](../evidence/AUMCdb.md#EV-0439) ([USM-CHU-FGuyon/BlendedICU@5d3a68f: amsterdam_preprocessing/flat_and_labels.py#L41-L103](https://github.com/USM-CHU-FGuyon/BlendedICU/blob/5d3a68f381634a9581636ddcf36238cb153c02d5/amsterdam_preprocessing/flat_and_labels.py#L41-L103)) · [finding page](../findings/AUMCdb-T003.md)
+
+#### AUMCdb-T005 · Observations have three times (measuredat, registeredat, updatedat); the ETL uses measuredat only and drops the other two { #AUMCdb-T005 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · verified · version 1.0.2
+
+numericitems, listitems and freetextitems carry measuredat (time associated with the observation), registeredat (time stored in the database) and updatedat (time last updated), plus registeredby/updatedby user groups. The ETL timestamps every observation at measuredat. Anything charted or corrected after the fact (manual entries, scores, admission forms) therefore appears in MEDS at the time it refers to, not at the time it became known, and the columns that would let a user check this are not in the MEDS output.
+
+**Mitigation.** For strict as-of-time evaluation, rebuild from raw with max(measuredat, registeredat).
+
+Problems: [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0433](../evidence/AUMCdb.md#EV-0433) ([github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/numericitems](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/numericitems)), [EV-0441](../evidence/AUMCdb.md#EV-0441) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L270-L330](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L270-L330)), [EV-0442](../evidence/AUMCdb.md#EV-0442) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L332-L377](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L332-L377)) · [finding page](../findings/AUMCdb-T005.md)
+
+#### AUMCdb-T007 · Rows with measuredat = -1899 are dropped by the ETL as a sentinel that would leak future information { #AUMCdb-T007 }
+
+<span class="sev sev-low">low</span> · scope: etl · verified · version 1.0.2
+
+The ETL sets the time of numericitems, listitems and freetextitems rows to null when measuredat equals -1899, and MEDS-Extract drops rows with a null time. The config comment says the old pre-MEDS step filtered them 'because they leak information from the future'. The dataset documentation does not describe this value; the number of affected rows is not published.
+
+Problems: [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`etl:design-choice`](../problems/etl/design-choice.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) · Evidence: [EV-0444](../evidence/AUMCdb.md#EV-0444) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L241-L268](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L241-L268)), [EV-0441](../evidence/AUMCdb.md#EV-0441) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L270-L330](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L270-L330)) · [finding page](../findings/AUMCdb-T007.md)
+
+#### AUMCdb-C002 · Six of the seven CSVs are Windows-1252; ETL releases before 0.1.0 read them as lossy UTF-8 and corrupted about 6% of codes { #AUMCdb-C002 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · verified · version 1.0.2
+
+Item names, units and values contain non-ASCII characters (°C, µmol/l, ë) and the files are Windows-1252, as the official loader declares; only admissions.csv is plain ASCII. The old pre-MEDS step read with 'utf8-lossy', replacing those characters with U+FFFD: on a 2,000-patient subset 644 of 10,004 codes (443,666 events) were affected. The config-only ETL (0.1.0 and later) declares cp1252 per source. Codes with these characters differ between old and new builds, and MEDS-DEV predicates written against the old output (creatinine in µmol/l) matched no event until fixed in November 2026. ricu reads the files as latin1.
+
+Problems: [`etl:known-bug`](../problems/etl/known-bug.md) [`coding:free-text`](../problems/coding/free-text.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-0500](../evidence/AUMCdb.md#EV-0500) ([prockenschaub/AUMCdb_MEDS#9](https://github.com/prockenschaub/AUMCdb_MEDS/issues/9)), [EV-0501](../evidence/AUMCdb.md#EV-0501) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: setup-amsterdamumcdb/postgres/postgres-load-data-csv.sql#L7](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/setup-amsterdamumcdb/postgres/postgres-load-data-csv.sql#L7)), [EV-0450](../evidence/AUMCdb.md#EV-0450) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L74-L137](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L74-L137)), [EV-0393](../evidence/eICU.md#EV-0393) ([Medical-Event-Data-Standard/MEDS-DEV#387](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/387)), [EV-0502](../evidence/AUMCdb.md#EV-0502) ([eth-mds/ricu@c0efac7: R/setup-import.R#L138-L140](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/R/setup-import.R#L138-L140)) · [finding page](../findings/AUMCdb-C002.md)
+
+#### AUMCdb-C006 · Categorical values are part of the code: list items become MEASURE//{item}//{islabresult}//{value} with Dutch value text { #AUMCdb-C006 }
+
+<span class="sev sev-low">low</span> · scope: etl · verified · version 1.0.2
+
+listitems rows have a Dutch text value chosen from a list (heart rhythm, ventilator mode, APACHE diagnosis). The ETL concatenates item, lab flag and value into the code and writes no numeric or text value, so each item-value pair is a separate code (the item dictionary has 4,509 listitems rows). freetextitems keep the item in the code and the text in text_value. Ordinal scales such as RASS or GCS components are therefore not numeric in MEDS.
+
+Problems: [`coding:free-text`](../problems/coding/free-text.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0442](../evidence/AUMCdb.md#EV-0442) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L332-L377](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L332-L377)), [EV-0447](../evidence/AUMCdb.md#EV-0447) ([AmsterdamUMC/AmsterdamUMCdb@5422b94: amsterdamumcdb/dictionary/legacy/dictionary.csv](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/amsterdamumcdb/dictionary/legacy/dictionary.csv)), [EV-0457](../evidence/AUMCdb.md#EV-0457) ([eth-mds/ricu@c0efac7: R/callback-itm.R#L754-L765](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/R/callback-itm.R#L754-L765)) · [finding page](../findings/AUMCdb-C006.md)
+
+#### AUMCdb-E002 · ETL 0.4.0 renames 436 MEASURE codes (placeholder units); MEDS-DEV still pins 0.3.0 { #AUMCdb-E002 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · verified · version 1.0.2
+
+Between 0.3.0 (2026-11-20) and 0.4.0 (2026-11-27) the only data change is that codes of items recorded with the placeholder unit 'Geen' or 'None' now end in the documented unit or in UNK: 436 code strings, 146 M events, same rows. Tokenisers, vocabularies and models built on a 0.3.0 build do not match a 0.4.0 build for these codes (SpO2, respiratory rate, FiO2 among them). The MEDS-DEV predicates use only codes with real units and are, by reading, not affected, but an open MEDS-DEV PR notes that its audit ran on a 0.4.0 build while the pin is 0.3.0.
+
+Problems: [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-0488](../evidence/AUMCdb.md#EV-0488) ([prockenschaub/AUMCdb_MEDS@515520c: README.md#breaking-changes](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md#breaking-changes)), [EV-0513](../evidence/AUMCdb.md#EV-0513) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/AUMCdb/requirements.txt](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/AUMCdb/requirements.txt)), [EV-0031](../evidence/MIMIC-IV.md#EV-0031) ([Medical-Event-Data-Standard/MEDS-DEV#484](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/484)), [EV-0460](../evidence/AUMCdb.md#EV-0460) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/AUMCdb/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/AUMCdb/predicates.yaml)) · [finding page](../findings/AUMCdb-E002.md)
+
+#### AUMCdb-E003 · ETL 0.3.0 added icustay_id, stripped units in codes, changed parent-code spelling and rebuilt the baseline on the complete data { #AUMCdb-E003 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · verified · version 1.0.2
+
+0.3.0 added the icustay_id column (which also keeps rows that are identical except for their admission: 33,763 more rows), strips whitespace from the unit in codes and writes UNK for a blank unit, spells vocabulary parents VOCABULARY//CODE, adds unit-free stem rows to codes.parquet and deletes intermediate stage outputs. Its committed summary statistics were the first built from the complete release: the previous baseline came from a local copy holding about 15% of numericitems (141.6 M of 977.4 M measurements). Statistics or results derived from builds before 0.3.0 by the maintainers' environment may rest on that partial copy.
+
+Problems: [`etl:version-drift`](../problems/etl/version-drift.md) [`etl:known-bug`](../problems/etl/known-bug.md) · Evidence: [EV-0488](../evidence/AUMCdb.md#EV-0488) ([prockenschaub/AUMCdb_MEDS@515520c: README.md#breaking-changes](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md#breaking-changes)), [EV-0514](../evidence/AUMCdb.md#EV-0514) ([rvandewater/alignEHR#18](https://github.com/rvandewater/alignEHR/issues/18)), [EV-0451](../evidence/AUMCdb.md#EV-0451) ([prockenschaub/AUMCdb_MEDS#21](https://github.com/prockenschaub/AUMCdb_MEDS/pull/21)) · [finding page](../findings/AUMCdb-E003.md)
+
+#### AUMCdb-E004 · Timestamps are anchored on each admission's own year group, which is only correct while no patient spans both groups { #AUMCdb-E004 }
+
+<span class="sev sev-low">low</span> · scope: etl · verified · version 1.0.2
+
+Offsets are relative to the patient's first admission, but the ETL adds them to 1 January of the year group of the admission the row belongs to. The README states that in 1.0.2 no patient's later admissions fall in a different year group from the first, so the result equals anchoring on the first admission. In a release where a patient spanned both groups, that patient's later events would be shifted by seven years.
+
+Problems: [`etl:design-choice`](../problems/etl/design-choice.md) [`time:relative-time`](../problems/time/relative-time.md) · Evidence: [EV-0421](../evidence/AUMCdb.md#EV-0421) ([prockenschaub/AUMCdb_MEDS@515520c: README.md](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md)), [EV-0515](../evidence/AUMCdb.md#EV-0515) ([prockenschaub/AUMCdb_MEDS#8](https://github.com/prockenschaub/AUMCdb_MEDS/pull/8)) · [finding page](../findings/AUMCdb-E004.md)
+
+#### AUMCdb-E006 · Missing code components are written as UNK rather than dropping the row { #AUMCdb-E006 }
+
+<span class="sev sev-low">low</span> · scope: etl · verified · version 1.0.2
+
+Every interpolated component (item, unit, ordercategory, action, location, origin and so on) is coalesced to 'UNK', keeping the pre-0.7 MEDS-Extract behaviour; a code such as MEASURE//{item}//UNK means the unit was missing, blank or an undocumented placeholder. Rows are dropped only for a null time.
+
+Problems: [`etl:design-choice`](../problems/etl/design-choice.md) [`missing:units`](../problems/missing/units.md) · Evidence: [EV-0450](../evidence/AUMCdb.md#EV-0450) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L74-L137](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L74-L137)), [EV-0421](../evidence/AUMCdb.md#EV-0421) ([prockenschaub/AUMCdb_MEDS@515520c: README.md](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md)) · [finding page](../findings/AUMCdb-E006.md)
+
+#### AUMCdb-E007 · Open ETL issue: DRUG//START codes carry the action, DRUG//END codes do not, so starts and ends do not pair by code { #AUMCdb-E007 }
+
+<span class="sev sev-low">low</span> · scope: etl · verified · version 1.0.2
+
+DRUG//START//{ordercategory}//{item}//{action} includes the administration row's action (new bag or syringe, pause, restart, stop and so on, in Dutch) while DRUG//END//{ordercategory}//{item} does not. Consumers must drop the last component of START codes to pair them; the action multiplies START codes per drug. No fix is released as of 0.4.0.
+
+Problems: [`etl:known-bug`](../problems/etl/known-bug.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0516](../evidence/AUMCdb.md#EV-0516) ([prockenschaub/AUMCdb_MEDS#28](https://github.com/prockenschaub/AUMCdb_MEDS/issues/28)), [EV-0483](../evidence/AUMCdb.md#EV-0483) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L441-L522](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L441-L522)) · [finding page](../findings/AUMCdb-E007.md)
+
+#### AUMCdb-E001 · The ETL is a single MEDS-Extract config with no Python; it maps all seven tables to ten code families { #AUMCdb-E001 }
+
+<span class="sev sev-info">info</span> · scope: etl · verified · version 1.0.2
+
+AUMCdb_MEDS 0.4.0 (2026-11-27) consists of one MESSY config run by MEDS-Extract (>= 0.9.2) followed by suMEDS post-stages (>= 0.6.11) that add unit parents, UCUM unit spellings and LOINC/Gender metadata. Codes are MEDS_BIRTH, MEDS_DEATH, GENDER, ICU_ADMISSION, ICU_DISCHARGE, WEIGHT_AT_ADMISSION, HEIGHT_AT_ADMISSION, MEASURE (numeric, list, free text), PROCEDURE, PROCESS START/END and DRUG START/RATE/DOSE/END. The full build has 20,109 subjects, 1.03 billion measurements, 14,613 observed codes and a subject-level split of 16,087 / 2,011 / 2,011 (train / tuning / held_out). The README's setup text still names suMEDS 0.6.2 while pyproject requires 0.6.11.
+
+Problems: [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0421](../evidence/AUMCdb.md#EV-0421) ([prockenschaub/AUMCdb_MEDS@515520c: README.md](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md)), [EV-0511](../evidence/AUMCdb.md#EV-0511) ([prockenschaub/AUMCdb_MEDS@515520c: pyproject.toml](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/pyproject.toml)), [EV-0437](../evidence/AUMCdb.md#EV-0437) ([prockenschaub/AUMCdb_MEDS@515520c: tests/regression/full_summary_stats.json](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/tests/regression/full_summary_stats.json)), [EV-0512](../evidence/AUMCdb.md#EV-0512) ([github.com/prockenschaub/AUMCdb_MEDS/releases/tag/0.4.0](https://github.com/prockenschaub/AUMCdb_MEDS/releases/tag/0.4.0)) · [finding page](../findings/AUMCdb-E001.md)
+
+#### AUMCdb-E005 · Birth, gender and death are emitted once per patient, from the row of the first admission; gender is static { #AUMCdb-E005 }
+
+<span class="sev sev-info">info</span> · scope: etl · verified · version 1.0.2
+
+The three patient-level events are produced only where admissioncount == 1. Gender has a null time; birth is imputed (T003); death uses dateofdeath of the first admission's row. These events carry no icustay_id. A missing dateofdeath yields a null time and no death event.
+
+Problems: [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0455](../evidence/AUMCdb.md#EV-0455) ([prockenschaub/AUMCdb_MEDS@515520c: src/AUMCdb_MEDS/configs/messy.yaml#L174-L195](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/src/AUMCdb_MEDS/configs/messy.yaml#L174-L195)), [EV-0421](../evidence/AUMCdb.md#EV-0421) ([prockenschaub/AUMCdb_MEDS@515520c: README.md](https://github.com/prockenschaub/AUMCdb_MEDS/blob/515520c2d7ab667c96e4ad05f0d118473a7d9bff/README.md)) · [finding page](../findings/AUMCdb-E005.md)
+
+#### AUMCdb-E008 · Open ETL issue: one item (2 events) has no description because the public dictionary row contains a U+FFFD character { #AUMCdb-E008 }
+
+<span class="sev sev-info">info</span> · scope: etl · verified · version 1.0.2
+
+In the full 0.3.0 build 2 of 17,681 codes lack a description: the dictionary's name for itemid 18123 contains a replacement character, so the join on item name misses it. The defect is in the published dictionary file.
+
+Problems: [`etl:known-bug`](../problems/etl/known-bug.md) [`coding:free-text`](../problems/coding/free-text.md) · Evidence: [EV-0517](../evidence/AUMCdb.md#EV-0517) ([prockenschaub/AUMCdb_MEDS#29](https://github.com/prockenschaub/AUMCdb_MEDS/issues/29)) · [finding page](../findings/AUMCdb-E008.md)
+
+## Identity
+
+| | |
+|---|---|
+| Host | DANS Data Station Life Sciences |
+| Landing page | [lifesciences.datastations.nl/dataset.xhtml?persistentId=doi:10.17026/dans-22u...](https://lifesciences.datastations.nl/dataset.xhtml?persistentId=doi:10.17026/dans-22u-f8vd) |
+| Access | Restricted files; personal approval through the AmsterdamUMCdb access portal (institutional email, CITI Data or Specimens Only Research completion report, practising intensivist as reference, End User License accepted by applicant and reference), then file request at DANS |
+| Licence | DANS Licence (as named on the DANS record) plus the AmsterdamUMCdb End User License (lawful, non-commercial scientific research) |
+| Latest version | 1.0.2 (publicly downloadable; titled 'version Rembrandt' at DANS, DANS record version 3.4). An OMOP release 1.5.0 exists for collaborators only. |
+| Released | 2020-02-29 |
+| Version checked at | [lifesciences.datastations.nl/api/datasets/:persistentId/versions?persistentId...](https://lifesciences.datastations.nl/api/datasets/:persistentId/versions?persistentId=doi:10.17026/dans-22u-f8vd) |
+| DOI | [10.17026/dans-22u-f8vd](https://doi.org/10.17026/dans-22u-f8vd) |
+| Population | Adult patients admitted to the intensive care unit or medium care (high-dependency) unit of a mixed medical-surgical department. |
+| Sites | One academic centre, Amsterdam UMC, the Netherlands (project page: location AMC; up to 32 ICU beds and 12 high-dependency beds). |
+| Years | 2003-2016 |
+| Sizes (as publicly reported) | 23,106 admissions of 20,109 patients; almost 1.0 billion clinical observations; nearly 5.0 million medication records (numericitems 977,625,612 rows per ricu) ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC8132908/)) |
+
+### Versions
+
+| Version | Date | What changed | Source | Findings checked against it |
+|---|---|---|---|---|
+| <a id="version-1.0.2-publicly-downloadable-titled-version-Rembrandt-at-DANS-DANS-record-version-3.4-.-An-OMOP-release-1.5.0-exists-for-collaborators-only."></a>1.0.2 (publicly downloadable; titled 'version Rembrandt' at DANS, DANS record version 3.4). An OMOP release 1.5.0 exists for collaborators only. (latest) | 2020-02-29 |  |  |  |
+| <a id="version-Van-Gogh-announced-not-released"></a>Van Gogh (announced, not released) |  | Forthcoming two-site release (AMC and VUmc), 2002-2023, OMOP CDM, provisionally about 65,000 patients and 74,000 admissions; a 'Van Gogh 2026.01' build was used at the ESICM datathon in January 2026. | [source](https://amsterdammedicaldatascience.nl/) |  |
+| <a id="version-DANS-record-3.4-data-unchanged-1.0.2"></a>DANS record 3.4 (data unchanged, 1.0.2) | 2026-11-30 | Dataset renamed 'AmsterdamUMCdb - version Rembrandt' with improved metadata; data files unchanged (dated 2023-12-12 after the migration to the Data Station). | [source](https://lifesciences.datastations.nl/api/datasets/:persistentId/versions?persistentId=doi:10.17026/dans-22u-f8vd) |  |
+| <a id="version-1.5.0-Rembrandt-OMOP"></a>1.5.0 (Rembrandt OMOP) | 2024-05-10 | Same admissions converted to OMOP CDM 5.4 with AMSTEL; vocabulary mapping coverage above 95%; minor quasi-identifiers removed. Available only to collaborators and datathon participants, not at DANS. | [source](https://github.com/AmsterdamUMC/AmsterdamUMCdb/blob/5422b94dbaba6c1d9b7c301f059c425ca1fc13ce/CHANGELOG.md) |  |
+| <a id="version-1.0.2"></a>1.0.2 | 2020-02-29 | Additional quasi-identifiers removed; IC patients wrongly labelled MC in admissions.location fixed; temperature values corrected (Fahrenheit-to-Celsius conversion error). | [source](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/changelog) | 75 |
+| <a id="version-1.0.1"></a>1.0.1 | 2020-01-19 | Outlier suppression against re-identification; 'length' columns renamed heightgroup and heightsource; CSV export format changed. | [source](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/changelog) |  |
+| <a id="version-1.0"></a>1.0 | 2019-11-19 | First public release. | [source](https://github.com/AmsterdamUMC/AmsterdamUMCdb/wiki/changelog) |  |
+
+## Structure and time
+
+Seven tables: admissions (one row per ICU/MCU admission, keyed by admissionid, with patientid and admissioncount) and six item tables keyed by admissionid. De-identification was risk-based (k-anonymity and l-diversity over quasi-identifiers): 265 admissions of 60 patients were deleted, weight, height and/or diagnosis fields suppressed for 415 patients, free text and imaging removed. There is **no date shifting because there are no dates**: every time is a millisecond offset from the patient's first ICU admission (admittedat = 0), also for later admissions; the admission year is released only as `2003-2009` or `2010-2016`. Age (`18-39` ... `80+`), weight and height are bands. Observations carry measuredat, registeredat and updatedat; lab results before the first admission have negative offsets. dateofdeath comes from other hospital systems and is partly date-only. Device data are stored at up to one value per minute, but for earlier patients only hourly nurse-validated values were archived.
+
+## Coding systems and units
+
+Local integer itemids with Dutch item names, Dutch categorical values and Dutch category names; no ICD, DRG, CPT or RxNorm. AmsterdamUMC publishes an item dictionary (4,985 items; 472 with an English name; 387 mapped: 169 LOINC, 210 ATC, 8 SNOMED CT) and, for the OMOP release, a concept dictionary. Units are in a text column per row (European conventions: mmol/l, µmol/l, 10^9/l, mmHg; some kPa), with placeholders 'Geen'/'None' for 436 numeric items and a few mislabelled units; a `tag` column carries the minus sign or '&lt;' comparator of some lab values. Drug records carry per-row dose, dose-time, rate and administered units. Files are Windows-1252 encoded.
 
 ## Tables and components
 

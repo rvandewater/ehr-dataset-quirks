@@ -188,6 +188,7 @@ nav = [
       { "eICU-CRD" = "evidence/eICU.md" },
     ] },
     { "Coverage and gaps" = "sources/coverage.md" },
+    { "Resolved ETL issues" = "sources/resolved.md" },
     { "Issue log" = "sources/issue-log.md" },
     { "Sources read" = "sources/sources.md" },
   ] },

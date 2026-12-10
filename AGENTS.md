@@ -126,6 +126,9 @@ evidence.
 3. If wrong, correct the statement or delete the finding (IDs are not reused). If sources disagree, keep both and
    use `contradicted_by`.
 4. If the ETL changed, do not rewrite history: set `etl_fixed_in` and state in which release the behaviour holds.
+   If the ETL's (or MEDS-DEV's) current default branch has fixed it, set `status: resolved`, `resolved_by` (PR,
+   commit or release URLs) and `resolved_note`. Resolved findings are pruned from the pages and the graph and
+   listed on `sources/resolved` (`docs/api/resolved.json`), so the site describes what is still wrong.
 5. Verification against data is allowed only on data you are entitled to use, with aggregate output only, and
    the result is recorded as a statement about what was found, never as rows.
 

@@ -65,76 +65,198 @@ tags:
 
 The high-severity findings: each can silently invalidate a common task or a cross-dataset comparison.
 
-- [CDSL-L001](../findings/CDSL-L001.md): Death is known only as discharge destination 'Death': in-hospital deaths, no follow-up after discharge
-- [CDSL-L002](../findings/CDSL-L002.md): Death is stamped at 00:00 of the discharge date: before the ICU discharge and before the last day's events
-- [CDSL-L003](../findings/CDSL-L003.md): Hourly ICU decompensation on CDSL reaches AUROC 0.994 through day-stamped medication ends and the midnight death
-- [CDSL-L004](../findings/CDSL-L004.md): In the pinned ETL 0.2.0, MECHANICAL_VENTILATION and INPATIENT_DIAGNOSIS sit at hospital admission and reveal the stay's course
-- [CDSL-L005](../findings/CDSL-L005.md): Coded diagnoses, procedures and neoplasms have no time; stamped at discharge since 0.2.0 (1970-01-01 before)
-- [CDSL-M001](../findings/CDSL-M001.md): One hospital stay per subject: no readmissions, no prior history, no outpatient data
-- [CDSL-M002](../findings/CDSL-M002.md): Vital-sign zeros mean 'not measured': most VITAL values are 0
-- [CDSL-T002](../findings/CDSL-T002.md): Hospital admission and discharge are dates only and sit at 00:00; ED, ICU, vital and imaging events have a time of day
-- [CDSL-T003](../findings/CDSL-T003.md): Medication start and end are dates stamped at 00:00, before the day's other events
-- [CDSL-T004](../findings/CDSL-T004.md): Lab time is the time of the request, and a time of day exists only for emergency labs
-- [CDSL-E001](../findings/CDSL-E001.md): MEDS-DEV pins CDSL-MEDS 0.2.0; the latest release is 0.4.0 and the two differ in leak-relevant ways
-- [CDSL-S003](../findings/CDSL-S003.md): Sub-day tasks remain listed for CDSL although admission, discharge, death and medications are day-stamped at 00:00
+- [CDSL-L001](../findings/CDSL-L001.md) (data): Death is known only as discharge destination 'Death': in-hospital deaths, no follow-up after discharge
+- [CDSL-L002](../findings/CDSL-L002.md) (data): Death is stamped at 00:00 of the discharge date: before the ICU discharge and before the last day's events
+- [CDSL-M001](../findings/CDSL-M001.md) (data): One hospital stay per subject: no readmissions, no prior history, no outpatient data
+- [CDSL-M002](../findings/CDSL-M002.md) (data): Vital-sign zeros mean 'not measured': most VITAL values are 0
+- [CDSL-T002](../findings/CDSL-T002.md) (data): Hospital admission and discharge are dates only and sit at 00:00; ED, ICU, vital and imaging events have a time of day
+- [CDSL-T004](../findings/CDSL-T004.md) (data): Lab time is the time of the request, and a time of day exists only for emergency labs
+- [CDSL-L003](../findings/CDSL-L003.md) (MEDS-DEV): Hourly ICU decompensation on CDSL reaches AUROC 0.994 through day-stamped medication ends and the midnight death
+- [CDSL-E001](../findings/CDSL-E001.md) (MEDS-DEV): MEDS-DEV pins CDSL-MEDS 0.2.0; the latest release is 0.4.0 and the two differ in leak-relevant ways
+- [CDSL-S003](../findings/CDSL-S003.md) (MEDS-DEV): Sub-day tasks remain listed for CDSL although admission, discharge, death and medications are day-stamped at 00:00
+- [CDSL-L004](../findings/CDSL-L004.md) (ETL): In the pinned ETL 0.2.0, MECHANICAL_VENTILATION and INPATIENT_DIAGNOSIS sit at hospital admission and reveal the stay's course
+- [CDSL-L005](../findings/CDSL-L005.md) (ETL): Coded diagnoses, procedures and neoplasms have no time; stamped at discharge since 0.2.0 (1970-01-01 before)
+- [CDSL-T003](../findings/CDSL-T003.md) (ETL): Medication start and end are dates stamped at 00:00, before the day's other events
 
-## Identity
+## Problems in the data
 
-| | |
-|---|---|
-| Host | PhysioNet |
-| Landing page | [physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/) |
-| Access | PhysioNet contributor review: credentialed account, CITI Data or Specimens Only Research training, PhysioNet Contributor Review Health Data Use Agreement 1.5.0, and approval of each study by the HM Hospitales Data Science Commission |
-| Licence | PhysioNet Contributor Review Health Data License 1.5.0 |
-| Latest version | 1.0.0 |
-| Released | 2024-10-25 |
-| Version checked at | [physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/) |
-| DOI | [10.13026/1176-6c44](https://doi.org/10.13026/1176-6c44) |
-| Population | Patients hospitalised with confirmed or suspected COVID-19 (all ages present; median age 69). |
-| Sites | HM Hospitales, a private hospital network in Spain (number of hospitals not stated on the landing page). |
-| Years | 2019-12-26 to 2021-02-13 (dates shifted per patient_id; stays fall in 2100-2194 in a MEDS build) |
-| Sizes (as publicly reported) | 4,479 episodes; 224,146 vital-sign rows; 115,649 medication records; 786,984 lab tests; 1,444,764 images (4,608 X-rays, 1,440,156 CT slices) of 1,859 patients. A full MEDS build (ETL 0.4.0) has 3,993,747 measurements, 5,623 codes with events and 550 subjects with a death. ([source](https://physionet.org/content/covid-data-shared-learning/1.0.0/)) |
+Properties of the source dataset itself. Every MEDS build inherits them, whichever ETL produced it, so check them when defining or porting a task.
 
-### Versions
+### Information leakage
 
-| Version | Date | What changed | Source | Findings checked against it |
-|---|---|---|---|---|
-| <a id="version-1.0.0"></a>1.0.0 (latest) | 2024-10-25 |  |  | 43 |
-| <a id="version-alpha-Covid-Data-Save-Lives-HM-Hospitales-website"></a>alpha ('Covid Data Save Lives', HM Hospitales website) | 2020-04 | Early versions distributed by HM Hospitales on request from April 2020 (first version 2,310 episodes per the authors' blog post); code for V2 and V3 is in theonesp/covidhm-code. Not on PhysioNet. | [source](https://physionet.org/content/covid-data-shared-learning/1.0.0/) |  |
+#### CDSL-L001 · Death is known only as discharge destination 'Death': in-hospital deaths, no follow-up after discharge { #CDSL-L001 }
 
-## Structure and time
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.0.0
 
-patient_01 (one row per patient_id = admission: age, sex, admission and discharge dates, discharge destination, ICU in/out, ED visit date/time with first and last ED vitals, mechanical-ventilation flag, previous-admission columns), diagnosis_er_02 and diagnosis_hosp_03 (one row of ICD-10 diagnosis, ICD-10-PCS procedure, ICD-O-3 neoplasm slots and POA flags; no times), vital_signs_04 (date + time), medication_05 (course start and end dates), lab_06 (request date; time only for emergency requests), a DICOM metadata table (study date + time per image) and dictionary tables. Dates are shifted by one random offset per patient_id, keeping time of day and day of week. Hospital admission and discharge are dates; ICU times have a time of day. Age is whole years at admission; no birth date. No event after discharge.
+'CDSL records death only as the hospital discharge destination Death.' There is no death date other than the discharge date and no information after discharge: 'a subject without [MEDS_DEATH] has no recorded in-hospital death rather than known survival'. 550 subjects die. Fixed-horizon mortality (28/90/365 days) and any post-discharge outcome cannot be labelled; MEDS-DEV removed CDSL from those tasks ('records deaths after discharge for 0 days'). Patients discharged to another facility or to palliative care are counted as survivors.
 
-## Coding systems and units
+**Mitigation.** Use only in-hospital mortality; state that survival means 'discharged alive from this stay'.
 
-Diagnoses: 'ICD-10' (dictionary shipped is ICD-10-CM FY2021; Spanish CIE-10-ES), dotted, without a COVID-19 code; procedures ICD-10-PCS (Spanish edition); neoplasms ICD-O-3 morphology. Medications: ATC5 and ATC7 identifiers with Spanish names and commercial names. Labs: local item strings ('ABBREV -- name') with unit strings, no LOINC. Vitals: fixed columns without units. Free-text categories for inpatient/ED diagnosis, ED department and discharge destination. Three files are Latin-1 encoded.
+Problems: [`leakage:death-source`](../problems/leakage/death-source.md) [`missing:death-followup`](../problems/missing/death-followup.md) · Evidence: [EV-1177](../evidence/CDSL.md#EV-1177) ([rvandewater/CDSL_MEDS@0993df8: README.md#L324-L333](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L324-L333)), [EV-1178](../evidence/CDSL.md#EV-1178) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L82-L98](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L82-L98)), [EV-1179](../evidence/CDSL.md#EV-1179) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/mortality/fixed_horizon/28d_after_first_24h_of_icu.yaml#L13](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/fixed_horizon/28d_after_first_24h_of_icu.yaml#L13)), [EV-0405](../evidence/eICU.md#EV-0405) ([Medical-Event-Data-Standard/MEDS-DEV#404](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/404)) · [finding page](../findings/CDSL-L001.md)
 
-## MEDS ETL
+#### CDSL-L002 · Death is stamped at 00:00 of the discharge date: before the ICU discharge and before the last day's events { #CDSL-L002 }
 
-| | |
-|---|---|
-| Repository | [github.com/rvandewater/CDSL_MEDS](https://github.com/rvandewater/CDSL_MEDS) |
-| Version read | 0.4.0 |
-| Commit read | `0993df872a24e15c64864ffcb0a905aafbabc65b` |
-| Released | 2026-12-02 |
-| Builds on | MEDS-Extract >= 0.9 (config-only MESSY spec, meds-extract-run spec=CDSL) with suMEDS post-stages and a cdsl_describe_slot_codes post-stage |
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.0.0
 
-subject_id = patient_id (one admission). patient_01: HOSPITAL_ADMISSION, HOSPITAL_DISCHARGE//{destination}, MEDS_DEATH (0.3.0+, discharge to Death), ICU_ADMISSION, ICU_DISCHARGE, AGE_AT_ADMISSION, MEDS_BIRTH (0.4.0+, admission minus age), SEX//{sex} at admission, INPATIENT_DIAGNOSIS//{text} and MECHANICAL_VENTILATION at discharge (at admission up to 0.2.0), EMERGENCY_DEPARTMENT_VISIT, EMERGENCY_DEPARTMENT//{dept}, EMERGENCY_DIAGNOSIS//{text} and first/last ED VITAL//... at ED times. DIAGNOSIS//ICD//10CM//, PROCEDURE//ICD//10PCS//, NEOPLASM//ICDO//3// at hospital discharge. VITAL//{SYSTOLIC_BLOOD_PRESSURE, DIASTOLIC_BLOOD_PRESSURE, TEMPERATURE, HEART_RATE, OXYGEN_SATURATION, BLOOD_GLUCOSE, URINE_OUTPUT} with zeros kept. MEDICATION//START|END//ATC5//{atc5}//ATC7//{atc7} at the course dates. LAB//{item}//{unit} at request date/time. IMAGING//{modality}//{description}//{body part} per image row. No static events. Missing times drop the event. Zenodo DOI of the ETL: 10.5281/zenodo.23676595.
+The death time is the hospital discharge date at midnight. 'A patient who dies in the ICU is recorded as dead at midnight and discharged from the ICU hours later'; vitals, labs and imaging of the day of death follow the death event. For hourly or sub-day tasks, the hours between the midnight death stamp and the real death are labelled as after death or 'counted as alive' depending on the window, and death-within-24h labels are shifted by up to a day. MEDS-DEV relies on this ('for most ICU deaths that falls before the ICU discharge, so the in-ICU target window still sees it').
 
-**Tables mapped:** patient_01; diagnosis_er_02; diagnosis_hosp_03; vital_signs_04; medication_05; lab_06; CDSL-1.0.0-dicom-metadata; atc7 (code descriptions); icd10_codes_dict (code descriptions)
+Problems: [`leakage:death-source`](../problems/leakage/death-source.md) [`time:date-only`](../problems/time/date-only.md) [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) [`time:ties-ordering`](../problems/time/ties-ordering.md) · Evidence: [EV-1168](../evidence/CDSL.md#EV-1168) ([rvandewater/CDSL_MEDS#32](https://github.com/rvandewater/CDSL_MEDS/issues/32)), [EV-1180](../evidence/CDSL.md#EV-1180) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/CDSL/README.md#L49-L51](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/README.md#L49-L51)) · [finding page](../findings/CDSL-L002.md)
 
-**Tables not mapped:** IMAGES/ (JPG files); atc5 description table
+### Missing data
 
-ETLs and releases in the graph: [CDSL_MEDS](../etls.md#CDSL_MEDS).
+#### CDSL-M001 · One hospital stay per subject: no readmissions, no prior history, no outpatient data { #CDSL-M001 }
 
-## MEDS-DEV status
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.0.0
 
-ETL version used by MEDS-DEV: CDSL-MEDS==0.2.0 (requirements.txt); latest ETL release is 0.4.0
+Each subject is one COVID-19 hospitalisation with a median clinical record of 7.4 days. Earlier admissions exist only as two columns (ant_admission_date_in, ant_diag_inpat) that the ETL does not extract. Readmission, post-discharge and new-diagnosis tasks cannot be defined, and there is no pre-admission history to exclude prevalent disease. All MEDS-DEV readmission, new_diagnosis and disease_progression tasks are unlisted or never listed for CDSL.
 
-23 task YAMLs list CDSL at ec07466 (the dataset README names two). 14 task files carry an 'Unlisted' comment naming CDSL (PR #419: 15 tasks) and three fixed-horizon mortality tasks carry an audit comment removing it. predicates.yaml (written for 0.2.0) defines hospital_admission, hospital_discharge, icu_admission, icu_discharge, death (= HOSPITAL_DISCHARGE//Death), birth (= AGE_AT_ADMISSION &lt; 18), creatinine, sodium, bicarbonate, hemoglobin, wbc, platelets and ICD-10-CM diagnosis groups; no map, potassium, glucose or SpO2 predicate. No demo build.
+Problems: [`missing:linkage`](../problems/missing/linkage.md) [`missing:death-followup`](../problems/missing/death-followup.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) · Evidence: [EV-1162](../evidence/CDSL.md#EV-1162) ([rvandewater/CDSL_MEDS@0993df8: README.md#L322-L323](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L322-L323)), [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1163](../evidence/CDSL.md#EV-1163) ([rvandewater/CDSL_MEDS@0a3a15e: tests/regression/full_summary_stats.json](https://github.com/rvandewater/CDSL_MEDS/blob/0a3a15ed09818cf979cd95a445252042fd66f260/tests/regression/full_summary_stats.json)), [EV-0608](../evidence/HiRID.md#EV-0608) ([github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf87...](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks)) · [finding page](../findings/CDSL-M001.md)
 
-Task counts and the list of tasks are in the next section.
+#### CDSL-M002 · Vital-sign zeros mean 'not measured': most VITAL values are 0 { #CDSL-M002 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.0.0
+
+In vital_signs_04 no value is blank; unmeasured fields are 0. In a full build 59% of heart-rate, 71% of systolic and diastolic pressure, 49% of temperature and 50% of SpO2 values are 0, VITAL//BLOOD_GLUCOSE is 0 in all but 100 of 232,105 values and VITAL//URINE_OUTPUT is always 0. The ETL keeps the zeros 'because the release defines no missing-value sentinel'. Unfiltered, they corrupt means, trigger any 'low value' label (hypotension, hypoxaemia, bradycardia) and encode measurement patterns.
+
+**Mitigation.** Drop VITAL events with numeric_value == 0 before any use.
+
+Problems: [`coding:value-conventions`](../problems/coding/value-conventions.md) [`missing:informative`](../problems/missing/informative.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-1194](../evidence/CDSL.md#EV-1194) ([rvandewater/CDSL_MEDS#26](https://github.com/rvandewater/CDSL_MEDS/issues/26)), [EV-1195](../evidence/CDSL.md#EV-1195) ([rvandewater/CDSL_MEDS@0993df8: README.md#L340-L341](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L340-L341)), [EV-1163](../evidence/CDSL.md#EV-1163) ([rvandewater/CDSL_MEDS@0a3a15e: tests/regression/full_summary_stats.json](https://github.com/rvandewater/CDSL_MEDS/blob/0a3a15ed09818cf979cd95a445252042fd66f260/tests/regression/full_summary_stats.json)) · [finding page](../findings/CDSL-M002.md)
+
+#### CDSL-M003 · No units for vital signs, age, urine output or medication dose; only labs carry a unit { #CDSL-M003 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.0
+
+Neither the files nor the PhysioNet page give units for vital signs or doses. From value distributions the maintainer infers /min, mmHg, degrees Celsius, % and mg/dL, which is not documentation. Lab units come from lab_06.ud_result and are part of the code (LAB//&lt;item>//&lt;unit>, UNK when blank).
+
+Problems: [`missing:units`](../problems/missing/units.md) · Evidence: [EV-1194](../evidence/CDSL.md#EV-1194) ([rvandewater/CDSL_MEDS#26](https://github.com/rvandewater/CDSL_MEDS/issues/26)), [EV-1196](../evidence/CDSL.md#EV-1196) ([rvandewater/CDSL_MEDS@0993df8: README.md#L178-L186](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L178-L186)) · [finding page](../findings/CDSL-M003.md)
+
+#### CDSL-M004 · No mean arterial pressure, respiratory rate, GCS, weight or height; SpO2 has an unextracted Spanish free-text observation { #CDSL-M004 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.0
+
+vital_signs_04 has only maximum and minimum blood pressure, temperature, heart rate, oxygen saturation and blood glucose. There is no MAP (MEDS-DEV: hypotension task 'not supported: CDSL records systolic and diastolic blood pressure but no mean arterial pressure'), no respiratory rate, consciousness score, weight, height or oxygen flow/FiO2 as a coded field; sat_02_ing_obs, the Spanish observation on the saturation measurement (which may hold the oxygen support), is not extracted. Severity scores cannot be computed.
+
+Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`coding:free-text`](../problems/coding/free-text.md) · Evidence: [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1197](../evidence/CDSL.md#EV-1197) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/CDSL/README.md#L31-L33](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/README.md#L31-L33)), [EV-1198](../evidence/CDSL.md#EV-1198) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L643-L684](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L643-L684)) · [finding page](../findings/CDSL-M004.md)
+
+#### CDSL-M005 · Mechanical ventilation is a yes/no flag for the stay: no start, stop or mode { #CDSL-M005 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.0
+
+mechvent records 'whether the patient was on mechanical ventilation during their stay'. 'The release has no ventilation start time.' Ventilation cannot be an in-stay input or a timed outcome; from 0.3.0 the MECHANICAL_VENTILATION event sits at hospital discharge, where it is only usable as a stay-level label. ICD-10-PCS procedure codes are likewise untimed.
+
+Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) · Evidence: [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1199](../evidence/CDSL.md#EV-1199) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L184-L195](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L184-L195)) · [finding page](../findings/CDSL-M005.md)
+
+#### CDSL-M006 · ICU stay is one in/out pair per subject although patients can have several ICU admissions { #CDSL-M006 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · inferred · version 1.0.0
+
+patient_01 has icu_date_in, icu_date_out, icu_days and icu_n_ing ('number of times the patient was admitted to the ICU during their hospital stay'). The ETL emits one ICU_ADMISSION and one ICU_DISCHARGE from the date pair and does not extract icu_days or icu_n_ing, so for patients with repeated ICU admissions it is undocumented which interval the pair covers, and ICU readmission is invisible. No ICU type or location is given. 8.0% of stays have an ICU admission.
+
+Problems: [`structure:stay-definition`](../problems/structure/stay-definition.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) · Evidence: [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1200](../evidence/CDSL.md#EV-1200) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L100-L114](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L100-L114)), [EV-0307](../evidence/eICU.md#EV-0307) ([Medical-Event-Data-Standard/MEDS-DEV#481](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481)) · [finding page](../findings/CDSL-M006.md)
+
+#### CDSL-M008 · ED data are summarised: first and last ED vitals only, and only for the ED visit that led to admission { #CDSL-M008 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.0.0
+
+patient_01 holds the ED visit 'that led to admission' with the first and last vital signs taken in the ED. The ETL emits them as VITAL//... events at the ED date plus the first/last assessment time, with the same codes as inpatient vitals, so their origin is not distinguishable, and the 'last' ED values are selected with knowledge of when the ED stay ended. ED visits not followed by admission are not in the dataset.
+
+Problems: [`missing:sampling-aggregation`](../problems/missing/sampling-aggregation.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1203](../evidence/CDSL.md#EV-1203) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L197-L308](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L197-L308)) · [finding page](../findings/CDSL-M008.md)
+
+### Time and structure
+
+#### CDSL-T002 · Hospital admission and discharge are dates only and sit at 00:00; ED, ICU, vital and imaging events have a time of day { #CDSL-T002 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.0.0
+
+MEDS-DEV documents that HOSPITAL_ADMISSION and HOSPITAL_DISCHARGE//&lt;destination> 'are recorded to the day and placed at midnight', while ICU_ADMISSION and ICU_DISCHARGE 'carry a time of day'. The ETL parses the source value as given and adds no end-of-day convention. The admission stamp therefore precedes the same-day ED visit, ED vitals and ED labs, and the discharge stamp precedes everything recorded on the discharge day. 'First 24 h after admission' is the admission calendar day, and length of stay is a whole number of days.
+
+**Mitigation.** Treat hospital admission/discharge as day-granular: use whole-day windows and expect ED and discharge-day events outside [admission, discharge].
+
+Problems: [`time:date-only`](../problems/time/date-only.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) [`time:ties-ordering`](../problems/time/ties-ordering.md) · Evidence: [EV-1165](../evidence/CDSL.md#EV-1165) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/CDSL/README.md#L46-L48](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/README.md#L46-L48)), [EV-1166](../evidence/CDSL.md#EV-1166) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/CDSL/predicates.yaml#L8-L17](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L8-L17)), [EV-1167](../evidence/CDSL.md#EV-1167) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L64-L80](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L64-L80)), [EV-1168](../evidence/CDSL.md#EV-1168) ([rvandewater/CDSL_MEDS#32](https://github.com/rvandewater/CDSL_MEDS/issues/32)) · [finding page](../findings/CDSL-T002.md)
+
+#### CDSL-T004 · Lab time is the time of the request, and a time of day exists only for emergency labs { #CDSL-T004 }
+
+<span class="sev sev-high">high</span> · scope: dataset · inferred · version 1.0.0
+
+lab_06 has 'lab_date - date of request to the laboratory' and 'time_lab - time of request to the laboratory (only for emergency)'. The ETL stamps LAB//&lt;item>//&lt;unit> at lab_date plus time_lab. Results are therefore visible at the moment the test was requested, before they existed, and inpatient results have no real clock time. How rows without a time_lab are stamped (midnight or dropped by the lenient parse) could not be checked from public sources. There is no result or validation time.
+
+Problems: [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) [`time:date-only`](../problems/time/date-only.md) [`time:resolution`](../problems/time/resolution.md) · Evidence: [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1170](../evidence/CDSL.md#EV-1170) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L617-L641](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L617-L641)), [EV-1171](../evidence/CDSL.md#EV-1171) ([rvandewater/CDSL_MEDS@0993df8: README.md#L131-L136](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L131-L136)) · [finding page](../findings/CDSL-T004.md)
+
+#### CDSL-T001 · Dates are shifted per patient_id into the far future; time of day and weekday are kept { #CDSL-T001 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.0
+
+'Dates were randomly shifted using a single date shift for each patient_id while preserving the time of day and day of the week ... two patients admitted in 2150 were not necessarily admitted in the same actual year.' In a full MEDS build the stays fall in the years 2100 to 2194. Pandemic wave, season and calendar year cannot be recovered, a temporal split is impossible, and ordering across subjects is meaningless. The ETL emits dates as supplied.
+
+Problems: [`time:date-shifted`](../problems/time/date-shifted.md) · Evidence: [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1163](../evidence/CDSL.md#EV-1163) ([rvandewater/CDSL_MEDS@0a3a15e: tests/regression/full_summary_stats.json](https://github.com/rvandewater/CDSL_MEDS/blob/0a3a15ed09818cf979cd95a445252042fd66f260/tests/regression/full_summary_stats.json)), [EV-1164](../evidence/CDSL.md#EV-1164) ([rvandewater/CDSL_MEDS@0993df8: README.md#L305-L306](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L305-L306)) · [finding page](../findings/CDSL-T001.md)
+
+### Coding systems, units and values
+
+#### CDSL-C001 · 'ICD-10' diagnoses are treated as ICD-10-CM / CIE-10-ES; no COVID-19 code; ICD-O morphology codes appear in diagnosis slots { #CDSL-C001 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.0
+
+The documentation says only 'ICD-10'; the shipped dictionary is the US ICD-10-CM FY2021 order file and Spain codes with CIE-10-ES, so the ETL writes DIAGNOSIS//ICD//10CM//&lt;dotted code> (DIAGNOSIS_ICD10//&lt;code> before 0.2.0). The landing page warns that COVID-19 'was not included in the ICD-10 version available at the time', so U07.1 cannot identify cases; COVID status is the free-text INPATIENT_DIAGNOSIS//&lt;diag_inpat>. Some diagnosis slots hold ICD-O-3 morphology codes (MMMM/B) under the diagnosis prefix. Procedures are ICD-10-PCS (Spanish edition) and neoplasms ICD-O-3.
+
+Problems: [`coding:standard-vocab`](../problems/coding/standard-vocab.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-1204](../evidence/CDSL.md#EV-1204) ([rvandewater/CDSL_MEDS@0993df8: README.md#L208-L216](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L208-L216)), [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-0393](../evidence/eICU.md#EV-0393) ([Medical-Event-Data-Standard/MEDS-DEV#387](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/387)) · [finding page](../findings/CDSL-C001.md)
+
+#### CDSL-C003 · Lab codes are local item strings with the unit in the code; one analyte has several items { #CDSL-C003 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.0
+
+Labs are LAB//&lt;item_lab>//&lt;unit>, where the item is a local 'ABBREV -- English name' string and the unit is the row's ud_result (UNK when blank; UNKNOWN before 0.2.0). There is no LOINC. The same analyte appears under several items: MEDS-DEV lists two creatinine codes (serum, POC), four sodium, four blood-gas bicarbonate, two haemoglobin, two WBC and two platelet codes, and bicarbonate/total CO2 exist only in blood-gas panels. Units use non-ASCII spellings (x10e3/µL). numeric_value is val_result; free-text results are in text_value.
+
+Problems: [`coding:local-ids`](../problems/coding/local-ids.md) [`meds-dev:predicates`](../problems/meds-dev/predicates.md) · Evidence: [EV-1206](../evidence/CDSL.md#EV-1206) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/CDSL/predicates.yaml#L31-L177](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L31-L177)), [EV-1170](../evidence/CDSL.md#EV-1170) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L617-L641](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L617-L641)), [EV-1207](../evidence/CDSL.md#EV-1207) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/CDSL/README.md#L56-L57](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/README.md#L56-L57)) · [finding page](../findings/CDSL-C003.md)
+
+#### CDSL-C004 · Medications are ATC5 plus ATC7 codes with Spanish names; a course, not an administration { #CDSL-C004 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.0
+
+medication_05 rows are courses ('all the medications administered ... during hospital admission', 115,649 records) with ATC5 and ATC7 identifiers, a Spanish commercial name and an average daily dose. Codes are MEDICATION//START//ATC5//&lt;atc5>//ATC7//&lt;atc7> and MEDICATION//END//... (ATC7 UNKNOWN when missing); descriptions are the Spanish ATC names from the release. There are no individual administrations, routes or dose units. Up to 0.1.0 the codes were MEDICATION//ATC5//... and MEDICATION_END//ATC5//....
+
+Problems: [`coding:standard-vocab`](../problems/coding/standard-vocab.md) [`coding:free-text`](../problems/coding/free-text.md) [`missing:sampling-aggregation`](../problems/missing/sampling-aggregation.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1169](../evidence/CDSL.md#EV-1169) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L582-L615](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L582-L615)), [EV-1208](../evidence/CDSL.md#EV-1208) ([rvandewater/CDSL_MEDS@0993df8: README.md#L456-L469](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L456-L469)) · [finding page](../findings/CDSL-C004.md)
+
+#### CDSL-C005 · Spanish text and Latin-1 files: three tables are not UTF-8 { #CDSL-C005 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.0.0
+
+atc7.csv, medication_05.csv and vital_signs_04.csv are Latin-1 encoded; the others are UTF-8. Reading them as UTF-8 fails and automatic detection decodes them as cp1252. The ETL declares the codecs since MEDS-Extract 0.8 (earlier releases staged a transcoded copy through a custom runner). Content is mostly translated to English, but drug commercial names, ATC descriptions and saturation observations are Spanish; 'ER Admission Diagnosis translation' is an open issue in the authors' repository since 2020.
+
+Problems: [`coding:free-text`](../problems/coding/free-text.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-1209](../evidence/CDSL.md#EV-1209) ([rvandewater/CDSL_MEDS@0993df8: README.md#L102-L108](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L102-L108)), [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1158](../evidence/CDSL.md#EV-1158) ([github.com/theonesp/covidhm-code](https://github.com/theonesp/covidhm-code)), [EV-1210](../evidence/CDSL.md#EV-1210) ([Medical-Event-Data-Standard/MEDS-DEV#341](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/341)) · [finding page](../findings/CDSL-C005.md)
+
+### Identity and versions
+
+#### CDSL-I001 · One PhysioNet release (1.0.0, 2024-10-25); earlier 'Covid Data Save Lives' versions were distributed by HM Hospitales { #CDSL-I001 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.0
+
+PhysioNet lists only version 1.0.0, published Oct. 25, 2024 (version DOI 10.13026/1176-6c44, latest-version DOI 10.13026/85z8-jq92). Its release notes name a 'CDSL alpha release' made available on the HM Hospitales website 'under the name Covid Data Saves Lives'; the first instance dates from April 2020 (2,310 hospitalisation episodes per the authors' blog post), and the authors' code repository has folders for V2 and V3 ('including Physionet's version'). Papers that used the HM Hospitales downloads (2020-2021) therefore describe smaller cohorts with a different, non-relational file layout and are not comparable with 1.0.0.
+
+Problems: [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1158](../evidence/CDSL.md#EV-1158) ([github.com/theonesp/covidhm-code](https://github.com/theonesp/covidhm-code)), [EV-1159](../evidence/CDSL.md#EV-1159) ([communities.springernature.com/posts/covid-data-for-shared-learning-cdsl-from...](https://communities.springernature.com/posts/covid-data-for-shared-learning-cdsl-from-pandemic-response-to-a-lasting-research-resource)) · [finding page](../findings/CDSL-I001.md)
+
+#### CDSL-I002 · Contributor-review access: credentialing, CITI training, DUA and per-project approval by HM Hospitales { #CDSL-I002 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.0
+
+Access policy on PhysioNet: 'Only credentialed users who sign the DUA can access the files. In addition, users must have individual studies reviewed by the contributor.' Requests 'will be assessed by the HM Hospitales Data Science Commission and, where appropriate, reviewed by the HM Hospitales Clinical Research Ethics Committee'. Licence: PhysioNet Contributor Review Health Data License 1.5.0; required training: CITI Data or Specimens Only Research. Access is thus tied to an approved study, which limits reuse for benchmarks.
+
+Problems: [`identity:access`](../problems/identity/access.md) · Evidence: [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1160](../evidence/CDSL.md#EV-1160) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/CDSL/README.md#L10-L20](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/README.md#L10-L20)) · [finding page](../findings/CDSL-I002.md)
+
+#### CDSL-I003 · patient_id is a hospitalisation episode, not a person: the same person may appear as several subjects { #CDSL-I003 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · inferred · version 1.0.0
+
+The landing page calls patient_id 'a unique admission identifier', the data descriptor speaks of '4,479 hospitalization episodes, represented by distinct patient_id values', and patient_01 has columns for 'the date of any previous admissions for the patient'. The ETL uses patient_id as MEDS subject_id ('One admission per subject'). No public source says whether two episodes of one person can both be in the cohort; if they are, they are separate subjects with independent date shifts and can fall in different splits.
+
+Problems: [`structure:stay-definition`](../problems/structure/stay-definition.md) [`leakage:split`](../problems/leakage/split.md) [`missing:linkage`](../problems/missing/linkage.md) · Evidence: [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1161](../evidence/CDSL.md#EV-1161) ([nature.com/articles/s41597-026-08184-1](https://www.nature.com/articles/s41597-026-08184-1)), [EV-1162](../evidence/CDSL.md#EV-1162) ([rvandewater/CDSL_MEDS@0993df8: README.md#L322-L323](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L322-L323)) · [finding page](../findings/CDSL-I003.md)
+
+#### CDSL-I004 · Cohort is COVID-19 only: confirmed or suspected cases hospitalised in one private Spanish hospital group, Dec 2019 to Feb 2021 { #CDSL-I004 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.0
+
+CDSL holds 4,479 patients 'hospitalized with confirmed or suspected COVID-19 in the Spanish HM Hospitales group from 2019-12-26 to 2021-02-13'. Inclusion is defined by the disease and by hospital admission, so every outcome rate is conditional on COVID-19 admission in a private network during the first pandemic waves: 550 of 4,479 stays (12.3%) end in death and 8.0% have an ICU admission. Suspected cases are included, and the landing page notes that COVID-19 'was not included in the ICD-10 version available at the time', so the cohort cannot be re-derived from the coded diagnoses.
+
+Problems: [`leakage:cohort-selection`](../problems/leakage/cohort-selection.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1163](../evidence/CDSL.md#EV-1163) ([rvandewater/CDSL_MEDS@0a3a15e: tests/regression/full_summary_stats.json](https://github.com/rvandewater/CDSL_MEDS/blob/0a3a15ed09818cf979cd95a445252042fd66f260/tests/regression/full_summary_stats.json)), [EV-0307](../evidence/eICU.md#EV-0307) ([Medical-Event-Data-Standard/MEDS-DEV#481](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481)) · [finding page](../findings/CDSL-I004.md)
 
 ## Defining tasks on this dataset
 
@@ -465,27 +587,17 @@ How the MEDS-DEV entry defines the standard predicates (MEDS-DEV commit `ec07466
 - [CDSL-I003](../findings/CDSL-I003.md) <span class="sev sev-medium">medium</span> patient_id is a hospitalisation episode, not a person: the same person may appear as several subjects
 - [CDSL-I004](../findings/CDSL-I004.md) <span class="sev sev-medium">medium</span> Cohort is COVID-19 only: confirmed or suspected cases hospitalised in one private Spanish hospital group, Dec 2019 to Feb 2021
 
-## Findings
+## MEDS-DEV status
 
-### Information leakage
+ETL version used by MEDS-DEV: CDSL-MEDS==0.2.0 (requirements.txt); latest ETL release is 0.4.0
 
-#### CDSL-L001 · Death is known only as discharge destination 'Death': in-hospital deaths, no follow-up after discharge { #CDSL-L001 }
+23 task YAMLs list CDSL at ec07466 (the dataset README names two). 14 task files carry an 'Unlisted' comment naming CDSL (PR #419: 15 tasks) and three fixed-horizon mortality tasks carry an audit comment removing it. predicates.yaml (written for 0.2.0) defines hospital_admission, hospital_discharge, icu_admission, icu_discharge, death (= HOSPITAL_DISCHARGE//Death), birth (= AGE_AT_ADMISSION &lt; 18), creatinine, sodium, bicarbonate, hemoglobin, wbc, platelets and ICD-10-CM diagnosis groups; no map, potassium, glucose or SpO2 predicate. No demo build.
 
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.0.0
+Task counts and the list of tasks are in the next section.
 
-'CDSL records death only as the hospital discharge destination Death.' There is no death date other than the discharge date and no information after discharge: 'a subject without [MEDS_DEATH] has no recorded in-hospital death rather than known survival'. 550 subjects die. Fixed-horizon mortality (28/90/365 days) and any post-discharge outcome cannot be labelled; MEDS-DEV removed CDSL from those tasks ('records deaths after discharge for 0 days'). Patients discharged to another facility or to palliative care are counted as survivors.
+### Findings about the MEDS-DEV entry
 
-**Mitigation.** Use only in-hospital mortality; state that survival means 'discharged alive from this stay'.
-
-Problems: [`leakage:death-source`](../problems/leakage/death-source.md) [`missing:death-followup`](../problems/missing/death-followup.md) · Evidence: [EV-1177](../evidence/CDSL.md#EV-1177) ([rvandewater/CDSL_MEDS@0993df8: README.md#L324-L333](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L324-L333)), [EV-1178](../evidence/CDSL.md#EV-1178) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L82-L98](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L82-L98)), [EV-1179](../evidence/CDSL.md#EV-1179) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/mortality/fixed_horizon/28d_after_first_24h_of_icu.yaml#L13](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/fixed_horizon/28d_after_first_24h_of_icu.yaml#L13)), [EV-0405](../evidence/eICU.md#EV-0405) ([Medical-Event-Data-Standard/MEDS-DEV#404](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/404)) · [finding page](../findings/CDSL-L001.md)
-
-#### CDSL-L002 · Death is stamped at 00:00 of the discharge date: before the ICU discharge and before the last day's events { #CDSL-L002 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.0.0
-
-The death time is the hospital discharge date at midnight. 'A patient who dies in the ICU is recorded as dead at midnight and discharged from the ICU hours later'; vitals, labs and imaging of the day of death follow the death event. For hourly or sub-day tasks, the hours between the midnight death stamp and the real death are labelled as after death or 'counted as alive' depending on the window, and death-within-24h labels are shifted by up to a day. MEDS-DEV relies on this ('for most ICU deaths that falls before the ICU discharge, so the in-ICU target window still sees it').
-
-Problems: [`leakage:death-source`](../problems/leakage/death-source.md) [`time:date-only`](../problems/time/date-only.md) [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) [`time:ties-ordering`](../problems/time/ties-ordering.md) · Evidence: [EV-1168](../evidence/CDSL.md#EV-1168) ([rvandewater/CDSL_MEDS#32](https://github.com/rvandewater/CDSL_MEDS/issues/32)), [EV-1180](../evidence/CDSL.md#EV-1180) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/CDSL/README.md#L49-L51](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/README.md#L49-L51)) · [finding page](../findings/CDSL-L002.md)
+Task listings and predicates in MEDS-DEV for this dataset.
 
 #### CDSL-L003 · Hourly ICU decompensation on CDSL reaches AUROC 0.994 through day-stamped medication ends and the midnight death { #CDSL-L003 }
 
@@ -495,226 +607,6 @@ An accepted MEDS-DEV result for mortality/decompensation/icu_hourly_24h on CDSL 
 
 Problems: [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) [`meds-dev:task-support`](../problems/meds-dev/task-support.md) · Evidence: [EV-0166](../evidence/MIMIC-IV.md#EV-0166) ([Medical-Event-Data-Standard/MEDS-DEV#449](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/449)), [EV-1168](../evidence/CDSL.md#EV-1168) ([rvandewater/CDSL_MEDS#32](https://github.com/rvandewater/CDSL_MEDS/issues/32)), [EV-1181](../evidence/CDSL.md#EV-1181) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/mortality/decompensation/icu_hourly_24h.yaml#L14-L16](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/decompensation/icu_hourly_24h.yaml#L14-L16)) · [finding page](../findings/CDSL-L003.md)
 
-#### CDSL-L004 · In the pinned ETL 0.2.0, MECHANICAL_VENTILATION and INPATIENT_DIAGNOSIS sit at hospital admission and reveal the stay's course { #CDSL-L004 }
-
-<span class="sev sev-high">high</span> · scope: etl · verified · version 1.0.0
-
-patient_01.mechvent ('whether the patient was on mechanical ventilation during their stay') and diag_inpat (the COVID-related diagnosis of the admission) are stay-level summaries without a time. Up to 0.2.0 the ETL placed both at hospital admission, so every in-stay prediction saw them; both were top SHAP features of a task predicted 24 h into the stay. 0.3.0 moved them to hospital discharge. MEDS-DEV still pins 0.2.0, so builds made from the pin leak ventilation status into the in-hospital mortality, ICU-transfer and length-of-stay tasks.
-
-**Mitigation.** Build with CDSL-MEDS >= 0.3.0, or drop MECHANICAL_VENTILATION and ^INPATIENT_DIAGNOSIS// from inputs when using a 0.2.0 build.
-
-Problems: [`leakage:outcome-in-static`](../problems/leakage/outcome-in-static.md) [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`etl:known-bug`](../problems/etl/known-bug.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-1182](../evidence/CDSL.md#EV-1182) ([rvandewater/CDSL_MEDS@20c64a4: src/CDSL_MEDS/event_configs.yaml#L116-L159](https://github.com/rvandewater/CDSL_MEDS/blob/20c64a46450146f94165947e4ff84b180993eb68/src/CDSL_MEDS/event_configs.yaml#L116-L159)), [EV-1183](../evidence/CDSL.md#EV-1183) ([rvandewater/CDSL_MEDS#28](https://github.com/rvandewater/CDSL_MEDS/issues/28)), [EV-1184](../evidence/CDSL.md#EV-1184) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L145-L195](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L145-L195)), [EV-1185](../evidence/CDSL.md#EV-1185) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/CDSL/requirements.txt](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/requirements.txt)), [EV-0031](../evidence/MIMIC-IV.md#EV-0031) ([Medical-Event-Data-Standard/MEDS-DEV#484](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/484)) · [finding page](../findings/CDSL-L004.md)
-
-#### CDSL-L005 · Coded diagnoses, procedures and neoplasms have no time; stamped at discharge since 0.2.0 (1970-01-01 before) { #CDSL-L005 }
-
-<span class="sev sev-high">high</span> · scope: etl · verified · version 1.0.0
-
-diagnosis_er_02 and diagnosis_hosp_03 hold one row of ICD-10 diagnosis, ICD-10-PCS procedure and ICD-O-3 neoplasm slots per stay, without timestamps. Up to 0.1.0 the ETL stamped all of them at 1970-01-01 00:00, i.e. in the history of every prediction (including ventilation procedure codes). Since 0.2.0 they are at the hospital discharge time, tied with HOSPITAL_DISCHARGE and MEDS_DEATH at midnight. ED diagnoses and procedures are also at hospital discharge, later than they were known. Procedures cannot be used as in-stay inputs or timed outcomes.
-
-**Mitigation.** Never use a build older than 0.2.0; exclude ^(DIAGNOSIS|PROCEDURE|NEOPLASM)// at the discharge timestamp for at-discharge prediction.
-
-Problems: [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`time:ties-ordering`](../problems/time/ties-ordering.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-1186](../evidence/CDSL.md#EV-1186) ([rvandewater/CDSL_MEDS#16](https://github.com/rvandewater/CDSL_MEDS/issues/16)), [EV-1187](../evidence/CDSL.md#EV-1187) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L310-L580](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L310-L580)), [EV-1188](../evidence/CDSL.md#EV-1188) ([rvandewater/CDSL_MEDS@0993df8: README.md#L307-L315](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L307-L315)) · [finding page](../findings/CDSL-L005.md)
-
-#### CDSL-L006 · HOSPITAL_DISCHARGE code carries the destination (including Death); with 0.3.0+ a death is two events { #CDSL-L006 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version 1.0.0
-
-The discharge event is HOSPITAL_DISCHARGE//&lt;destin_discharge> (UNKNOWN when missing), so the outcome is part of the code. From 0.3.0 a discharge to 'Death' also yields MEDS_DEATH at the same time. A predicate that counts both HOSPITAL_DISCHARGE//Death and MEDS_DEATH counts each death twice; MEDS-DEV's CDSL predicates (written for 0.2.0) define death as HOSPITAL_DISCHARGE//Death only.
-
-Problems: [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) [`leakage:death-source`](../problems/leakage/death-source.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-1189](../evidence/CDSL.md#EV-1189) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L73-L98](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L73-L98)), [EV-1190](../evidence/CDSL.md#EV-1190) ([rvandewater/CDSL_MEDS@0993df8: README.md#L419-L434](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L419-L434)), [EV-1191](../evidence/CDSL.md#EV-1191) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/CDSL/predicates.yaml#L18-L21](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L18-L21)) · [finding page](../findings/CDSL-L006.md)
-
-#### CDSL-L007 · The medication start event carries the course's average daily dose, a quantity known only when the course ends { #CDSL-L007 }
-
-<span class="sev sev-low">low</span> · scope: etl · inferred · version 1.0.0
-
-MEDICATION//START//ATC5//&lt;atc5>//ATC7//&lt;atc7> has numeric_value = daily_avrg_dose ('average daily dose administered') and the commercial name as text. An average over the whole course is not known on the start date, so the value at the start event contains information from the rest of the course (for example a short, truncated course). No unit is given for the dose. How HM Hospitales computed the average is not documented.
-
-Problems: [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`missing:units`](../problems/missing/units.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1192](../evidence/CDSL.md#EV-1192) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L586-L591](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L586-L591)), [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1193](../evidence/CDSL.md#EV-1193) ([rvandewater/CDSL_MEDS@0993df8: README.md#L178-L181](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L178-L181)) · [finding page](../findings/CDSL-L007.md)
-
-### Missing data
-
-#### CDSL-M001 · One hospital stay per subject: no readmissions, no prior history, no outpatient data { #CDSL-M001 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.0.0
-
-Each subject is one COVID-19 hospitalisation with a median clinical record of 7.4 days. Earlier admissions exist only as two columns (ant_admission_date_in, ant_diag_inpat) that the ETL does not extract. Readmission, post-discharge and new-diagnosis tasks cannot be defined, and there is no pre-admission history to exclude prevalent disease. All MEDS-DEV readmission, new_diagnosis and disease_progression tasks are unlisted or never listed for CDSL.
-
-Problems: [`missing:linkage`](../problems/missing/linkage.md) [`missing:death-followup`](../problems/missing/death-followup.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) · Evidence: [EV-1162](../evidence/CDSL.md#EV-1162) ([rvandewater/CDSL_MEDS@0993df8: README.md#L322-L323](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L322-L323)), [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1163](../evidence/CDSL.md#EV-1163) ([rvandewater/CDSL_MEDS@0a3a15e: tests/regression/full_summary_stats.json](https://github.com/rvandewater/CDSL_MEDS/blob/0a3a15ed09818cf979cd95a445252042fd66f260/tests/regression/full_summary_stats.json)), [EV-0608](../evidence/HiRID.md#EV-0608) ([github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf87...](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks)) · [finding page](../findings/CDSL-M001.md)
-
-#### CDSL-M002 · Vital-sign zeros mean 'not measured': most VITAL values are 0 { #CDSL-M002 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.0.0
-
-In vital_signs_04 no value is blank; unmeasured fields are 0. In a full build 59% of heart-rate, 71% of systolic and diastolic pressure, 49% of temperature and 50% of SpO2 values are 0, VITAL//BLOOD_GLUCOSE is 0 in all but 100 of 232,105 values and VITAL//URINE_OUTPUT is always 0. The ETL keeps the zeros 'because the release defines no missing-value sentinel'. Unfiltered, they corrupt means, trigger any 'low value' label (hypotension, hypoxaemia, bradycardia) and encode measurement patterns.
-
-**Mitigation.** Drop VITAL events with numeric_value == 0 before any use.
-
-Problems: [`coding:value-conventions`](../problems/coding/value-conventions.md) [`missing:informative`](../problems/missing/informative.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-1194](../evidence/CDSL.md#EV-1194) ([rvandewater/CDSL_MEDS#26](https://github.com/rvandewater/CDSL_MEDS/issues/26)), [EV-1195](../evidence/CDSL.md#EV-1195) ([rvandewater/CDSL_MEDS@0993df8: README.md#L340-L341](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L340-L341)), [EV-1163](../evidence/CDSL.md#EV-1163) ([rvandewater/CDSL_MEDS@0a3a15e: tests/regression/full_summary_stats.json](https://github.com/rvandewater/CDSL_MEDS/blob/0a3a15ed09818cf979cd95a445252042fd66f260/tests/regression/full_summary_stats.json)) · [finding page](../findings/CDSL-M002.md)
-
-#### CDSL-M003 · No units for vital signs, age, urine output or medication dose; only labs carry a unit { #CDSL-M003 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.0
-
-Neither the files nor the PhysioNet page give units for vital signs or doses. From value distributions the maintainer infers /min, mmHg, degrees Celsius, % and mg/dL, which is not documentation. Lab units come from lab_06.ud_result and are part of the code (LAB//&lt;item>//&lt;unit>, UNK when blank).
-
-Problems: [`missing:units`](../problems/missing/units.md) · Evidence: [EV-1194](../evidence/CDSL.md#EV-1194) ([rvandewater/CDSL_MEDS#26](https://github.com/rvandewater/CDSL_MEDS/issues/26)), [EV-1196](../evidence/CDSL.md#EV-1196) ([rvandewater/CDSL_MEDS@0993df8: README.md#L178-L186](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L178-L186)) · [finding page](../findings/CDSL-M003.md)
-
-#### CDSL-M004 · No mean arterial pressure, respiratory rate, GCS, weight or height; SpO2 has an unextracted Spanish free-text observation { #CDSL-M004 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.0
-
-vital_signs_04 has only maximum and minimum blood pressure, temperature, heart rate, oxygen saturation and blood glucose. There is no MAP (MEDS-DEV: hypotension task 'not supported: CDSL records systolic and diastolic blood pressure but no mean arterial pressure'), no respiratory rate, consciousness score, weight, height or oxygen flow/FiO2 as a coded field; sat_02_ing_obs, the Spanish observation on the saturation measurement (which may hold the oxygen support), is not extracted. Severity scores cannot be computed.
-
-Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`coding:free-text`](../problems/coding/free-text.md) · Evidence: [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1197](../evidence/CDSL.md#EV-1197) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/CDSL/README.md#L31-L33](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/README.md#L31-L33)), [EV-1198](../evidence/CDSL.md#EV-1198) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L643-L684](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L643-L684)) · [finding page](../findings/CDSL-M004.md)
-
-#### CDSL-M005 · Mechanical ventilation is a yes/no flag for the stay: no start, stop or mode { #CDSL-M005 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.0
-
-mechvent records 'whether the patient was on mechanical ventilation during their stay'. 'The release has no ventilation start time.' Ventilation cannot be an in-stay input or a timed outcome; from 0.3.0 the MECHANICAL_VENTILATION event sits at hospital discharge, where it is only usable as a stay-level label. ICD-10-PCS procedure codes are likewise untimed.
-
-Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) · Evidence: [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1199](../evidence/CDSL.md#EV-1199) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L184-L195](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L184-L195)) · [finding page](../findings/CDSL-M005.md)
-
-#### CDSL-M006 · ICU stay is one in/out pair per subject although patients can have several ICU admissions { #CDSL-M006 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · inferred · version 1.0.0
-
-patient_01 has icu_date_in, icu_date_out, icu_days and icu_n_ing ('number of times the patient was admitted to the ICU during their hospital stay'). The ETL emits one ICU_ADMISSION and one ICU_DISCHARGE from the date pair and does not extract icu_days or icu_n_ing, so for patients with repeated ICU admissions it is undocumented which interval the pair covers, and ICU readmission is invisible. No ICU type or location is given. 8.0% of stays have an ICU admission.
-
-Problems: [`structure:stay-definition`](../problems/structure/stay-definition.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) · Evidence: [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1200](../evidence/CDSL.md#EV-1200) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L100-L114](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L100-L114)), [EV-0307](../evidence/eICU.md#EV-0307) ([Medical-Event-Data-Standard/MEDS-DEV#481](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481)) · [finding page](../findings/CDSL-M006.md)
-
-#### CDSL-M007 · Columns the ETL does not extract: present-on-admission flags, ED destination, previous admissions, ICU counts, lab request id { #CDSL-M007 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version 1.0.0
-
-Not mapped: the POA indicators of diagnosis_hosp_03 (poad_*; 'have no MEDS mapping'), destin_emerg, ant_admission_date_in, ant_diag_inpat, icu_days, icu_n_ing, sat_02_ing_obs, lab_number (inpatient vs emergency request) and the atc5 description table. The IMAGES tree is never downloaded. The POA flags would be the only way to separate comorbidities from in-hospital complications.
-
-Problems: [`missing:etl-dropped`](../problems/missing/etl-dropped.md) · Evidence: [EV-1201](../evidence/CDSL.md#EV-1201) ([rvandewater/CDSL_MEDS@0993df8: README.md#L342-L343](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L342-L343)), [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1202](../evidence/CDSL.md#EV-1202) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L702-L709](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L702-L709)) · [finding page](../findings/CDSL-M007.md)
-
-#### CDSL-M008 · ED data are summarised: first and last ED vitals only, and only for the ED visit that led to admission { #CDSL-M008 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.0.0
-
-patient_01 holds the ED visit 'that led to admission' with the first and last vital signs taken in the ED. The ETL emits them as VITAL//... events at the ED date plus the first/last assessment time, with the same codes as inpatient vitals, so their origin is not distinguishable, and the 'last' ED values are selected with knowledge of when the ED stay ended. ED visits not followed by admission are not in the dataset.
-
-Problems: [`missing:sampling-aggregation`](../problems/missing/sampling-aggregation.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1203](../evidence/CDSL.md#EV-1203) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L197-L308](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L197-L308)) · [finding page](../findings/CDSL-M008.md)
-
-### Time and structure
-
-#### CDSL-T002 · Hospital admission and discharge are dates only and sit at 00:00; ED, ICU, vital and imaging events have a time of day { #CDSL-T002 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version 1.0.0
-
-MEDS-DEV documents that HOSPITAL_ADMISSION and HOSPITAL_DISCHARGE//&lt;destination> 'are recorded to the day and placed at midnight', while ICU_ADMISSION and ICU_DISCHARGE 'carry a time of day'. The ETL parses the source value as given and adds no end-of-day convention. The admission stamp therefore precedes the same-day ED visit, ED vitals and ED labs, and the discharge stamp precedes everything recorded on the discharge day. 'First 24 h after admission' is the admission calendar day, and length of stay is a whole number of days.
-
-**Mitigation.** Treat hospital admission/discharge as day-granular: use whole-day windows and expect ED and discharge-day events outside [admission, discharge].
-
-Problems: [`time:date-only`](../problems/time/date-only.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) [`time:ties-ordering`](../problems/time/ties-ordering.md) · Evidence: [EV-1165](../evidence/CDSL.md#EV-1165) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/CDSL/README.md#L46-L48](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/README.md#L46-L48)), [EV-1166](../evidence/CDSL.md#EV-1166) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/CDSL/predicates.yaml#L8-L17](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L8-L17)), [EV-1167](../evidence/CDSL.md#EV-1167) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L64-L80](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L64-L80)), [EV-1168](../evidence/CDSL.md#EV-1168) ([rvandewater/CDSL_MEDS#32](https://github.com/rvandewater/CDSL_MEDS/issues/32)) · [finding page](../findings/CDSL-T002.md)
-
-#### CDSL-T003 · Medication start and end are dates stamped at 00:00, before the day's other events { #CDSL-T003 }
-
-<span class="sev sev-high">high</span> · scope: etl · verified · version 1.0.0
-
-medication_05 gives 'the date when the administration of the drug started' and ended. In a 0.4.0 build all 115,649 MEDICATION//START and all 115,649 MEDICATION//END stamps are at exactly 00:00:00. An order that started or stopped late in the day is visible to every prediction made earlier that day, so sub-day tasks see the future: medication ends pile up at 00:00 of the day before and the day of death, and 16 of the top 20 features of an audited hourly decompensation model were MEDICATION//END codes. The ETL has not adopted an end-of-day convention (issue open).
-
-**Mitigation.** Shift MEDICATION//START and //END events to the end of their day (or drop MEDICATION//END) before any task with sub-day prediction times.
-
-Problems: [`time:date-only`](../problems/time/date-only.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1168](../evidence/CDSL.md#EV-1168) ([rvandewater/CDSL_MEDS#32](https://github.com/rvandewater/CDSL_MEDS/issues/32)), [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1169](../evidence/CDSL.md#EV-1169) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L582-L615](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L582-L615)) · [finding page](../findings/CDSL-T003.md)
-
-#### CDSL-T004 · Lab time is the time of the request, and a time of day exists only for emergency labs { #CDSL-T004 }
-
-<span class="sev sev-high">high</span> · scope: dataset · inferred · version 1.0.0
-
-lab_06 has 'lab_date - date of request to the laboratory' and 'time_lab - time of request to the laboratory (only for emergency)'. The ETL stamps LAB//&lt;item>//&lt;unit> at lab_date plus time_lab. Results are therefore visible at the moment the test was requested, before they existed, and inpatient results have no real clock time. How rows without a time_lab are stamped (midnight or dropped by the lenient parse) could not be checked from public sources. There is no result or validation time.
-
-Problems: [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) [`time:date-only`](../problems/time/date-only.md) [`time:resolution`](../problems/time/resolution.md) · Evidence: [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1170](../evidence/CDSL.md#EV-1170) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L617-L641](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L617-L641)), [EV-1171](../evidence/CDSL.md#EV-1171) ([rvandewater/CDSL_MEDS@0993df8: README.md#L131-L136](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L131-L136)) · [finding page](../findings/CDSL-T004.md)
-
-#### CDSL-T001 · Dates are shifted per patient_id into the far future; time of day and weekday are kept { #CDSL-T001 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.0
-
-'Dates were randomly shifted using a single date shift for each patient_id while preserving the time of day and day of the week ... two patients admitted in 2150 were not necessarily admitted in the same actual year.' In a full MEDS build the stays fall in the years 2100 to 2194. Pandemic wave, season and calendar year cannot be recovered, a temporal split is impossible, and ordering across subjects is meaningless. The ETL emits dates as supplied.
-
-Problems: [`time:date-shifted`](../problems/time/date-shifted.md) · Evidence: [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1163](../evidence/CDSL.md#EV-1163) ([rvandewater/CDSL_MEDS@0a3a15e: tests/regression/full_summary_stats.json](https://github.com/rvandewater/CDSL_MEDS/blob/0a3a15ed09818cf979cd95a445252042fd66f260/tests/regression/full_summary_stats.json)), [EV-1164](../evidence/CDSL.md#EV-1164) ([rvandewater/CDSL_MEDS@0993df8: README.md#L305-L306](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L305-L306)) · [finding page](../findings/CDSL-T001.md)
-
-#### CDSL-T005 · Age is whole years at admission; MEDS_BIRTH (0.4.0) is a pseudo-date up to a year off, and age appears capped at 90 { #CDSL-T005 }
-
-<span class="sev sev-low">low</span> · scope: etl · inferred · version 1.0.0
-
-The release has no birth date, only patient_01.age in whole years. The ETL emits AGE_AT_ADMISSION (numeric) at admission and, from 0.4.0, MEDS_BIRTH at admission minus age x 365.25 days, 'so the true birth can be up to a year later'. The committed statistics give age quantiles p95 = p99 = 90.0, consistent with HIPAA-style top-coding at 90, which no public document states. In 0.2.0 (the MEDS-DEV pin) there is no MEDS_BIRTH, and MEDS-DEV defines 'birth' as AGE_AT_ADMISSION below 18.
-
-Problems: [`time:age-capped`](../problems/time/age-capped.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-1172](../evidence/CDSL.md#EV-1172) ([rvandewater/CDSL_MEDS@0993df8: README.md#L334-L339](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L334-L339)), [EV-1173](../evidence/CDSL.md#EV-1173) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L126-L135](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L126-L135)), [EV-1163](../evidence/CDSL.md#EV-1163) ([rvandewater/CDSL_MEDS@0a3a15e: tests/regression/full_summary_stats.json](https://github.com/rvandewater/CDSL_MEDS/blob/0a3a15ed09818cf979cd95a445252042fd66f260/tests/regression/full_summary_stats.json)), [EV-1174](../evidence/CDSL.md#EV-1174) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/CDSL/predicates.yaml#L22-L29](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L22-L29)) · [finding page](../findings/CDSL-T005.md)
-
-#### CDSL-T006 · A subject's record spans decades in 0.4.0 because of the MEDS_BIRTH pseudo-event { #CDSL-T006 }
-
-<span class="sev sev-low">low</span> · scope: etl · verified · version 1.0.0
-
-Since 0.4.0 every subject has one event decades before the stay. The committed statistics show a median first-to-last span of about 25,200 days (69 years) against a median clinical follow-up of 7.4 days. 'Anything that read a subject's first event, or the span from their first to their last, as the stay must use HOSPITAL_ADMISSION instead.' Tokenisers that encode time gaps see one huge gap per subject.
-
-Problems: [`etl:version-drift`](../problems/etl/version-drift.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1175](../evidence/CDSL.md#EV-1175) ([rvandewater/CDSL_MEDS@0993df8: README.md#L411-L417](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L411-L417)), [EV-1163](../evidence/CDSL.md#EV-1163) ([rvandewater/CDSL_MEDS@0a3a15e: tests/regression/full_summary_stats.json](https://github.com/rvandewater/CDSL_MEDS/blob/0a3a15ed09818cf979cd95a445252042fd66f260/tests/regression/full_summary_stats.json)) · [finding page](../findings/CDSL-T006.md)
-
-#### CDSL-T007 · No static events: sex and age are timed at hospital admission { #CDSL-T007 }
-
-<span class="sev sev-info">info</span> · scope: etl · verified · version 1.0.0
-
-SEX//&lt;sex> and AGE_AT_ADMISSION are emitted at the admission timestamp, not as static (null-time) rows; a full build has 0 static measurements. Because admission sits at 00:00 they precede the ED events of that day. Models that read demographics from static rows find none.
-
-Problems: [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1176](../evidence/CDSL.md#EV-1176) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L116-L143](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L116-L143)), [EV-1163](../evidence/CDSL.md#EV-1163) ([rvandewater/CDSL_MEDS@0a3a15e: tests/regression/full_summary_stats.json](https://github.com/rvandewater/CDSL_MEDS/blob/0a3a15ed09818cf979cd95a445252042fd66f260/tests/regression/full_summary_stats.json)) · [finding page](../findings/CDSL-T007.md)
-
-### Coding systems, units and values
-
-#### CDSL-C001 · 'ICD-10' diagnoses are treated as ICD-10-CM / CIE-10-ES; no COVID-19 code; ICD-O morphology codes appear in diagnosis slots { #CDSL-C001 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.0
-
-The documentation says only 'ICD-10'; the shipped dictionary is the US ICD-10-CM FY2021 order file and Spain codes with CIE-10-ES, so the ETL writes DIAGNOSIS//ICD//10CM//&lt;dotted code> (DIAGNOSIS_ICD10//&lt;code> before 0.2.0). The landing page warns that COVID-19 'was not included in the ICD-10 version available at the time', so U07.1 cannot identify cases; COVID status is the free-text INPATIENT_DIAGNOSIS//&lt;diag_inpat>. Some diagnosis slots hold ICD-O-3 morphology codes (MMMM/B) under the diagnosis prefix. Procedures are ICD-10-PCS (Spanish edition) and neoplasms ICD-O-3.
-
-Problems: [`coding:standard-vocab`](../problems/coding/standard-vocab.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-1204](../evidence/CDSL.md#EV-1204) ([rvandewater/CDSL_MEDS@0993df8: README.md#L208-L216](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L208-L216)), [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-0393](../evidence/eICU.md#EV-0393) ([Medical-Event-Data-Standard/MEDS-DEV#387](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/387)) · [finding page](../findings/CDSL-C001.md)
-
-#### CDSL-C003 · Lab codes are local item strings with the unit in the code; one analyte has several items { #CDSL-C003 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.0
-
-Labs are LAB//&lt;item_lab>//&lt;unit>, where the item is a local 'ABBREV -- English name' string and the unit is the row's ud_result (UNK when blank; UNKNOWN before 0.2.0). There is no LOINC. The same analyte appears under several items: MEDS-DEV lists two creatinine codes (serum, POC), four sodium, four blood-gas bicarbonate, two haemoglobin, two WBC and two platelet codes, and bicarbonate/total CO2 exist only in blood-gas panels. Units use non-ASCII spellings (x10e3/µL). numeric_value is val_result; free-text results are in text_value.
-
-Problems: [`coding:local-ids`](../problems/coding/local-ids.md) [`meds-dev:predicates`](../problems/meds-dev/predicates.md) · Evidence: [EV-1206](../evidence/CDSL.md#EV-1206) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/CDSL/predicates.yaml#L31-L177](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L31-L177)), [EV-1170](../evidence/CDSL.md#EV-1170) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L617-L641](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L617-L641)), [EV-1207](../evidence/CDSL.md#EV-1207) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/CDSL/README.md#L56-L57](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/README.md#L56-L57)) · [finding page](../findings/CDSL-C003.md)
-
-#### CDSL-C004 · Medications are ATC5 plus ATC7 codes with Spanish names; a course, not an administration { #CDSL-C004 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.0
-
-medication_05 rows are courses ('all the medications administered ... during hospital admission', 115,649 records) with ATC5 and ATC7 identifiers, a Spanish commercial name and an average daily dose. Codes are MEDICATION//START//ATC5//&lt;atc5>//ATC7//&lt;atc7> and MEDICATION//END//... (ATC7 UNKNOWN when missing); descriptions are the Spanish ATC names from the release. There are no individual administrations, routes or dose units. Up to 0.1.0 the codes were MEDICATION//ATC5//... and MEDICATION_END//ATC5//....
-
-Problems: [`coding:standard-vocab`](../problems/coding/standard-vocab.md) [`coding:free-text`](../problems/coding/free-text.md) [`missing:sampling-aggregation`](../problems/missing/sampling-aggregation.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1169](../evidence/CDSL.md#EV-1169) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L582-L615](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L582-L615)), [EV-1208](../evidence/CDSL.md#EV-1208) ([rvandewater/CDSL_MEDS@0993df8: README.md#L456-L469](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L456-L469)) · [finding page](../findings/CDSL-C004.md)
-
-#### CDSL-C006 · Imaging metadata: one IMAGING event per image file, so a CT study yields hundreds of identical events { #CDSL-C006 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · inferred · version 1.0.0
-
-The DICOM metadata table has one row per JPG (image_id), 1,444,764 images in total (4,608 X-rays, 1,440,156 CT slices) for 1,859 patients. The ETL emits IMAGING//&lt;modality>//&lt;study description>//&lt;body part> per row at StudyDate + StudyTime with study_id and image_id columns. About a third of all measurements in the MEDS build are therefore CT-slice rows of a few codes (7 codes cover 50% of measurements), which dominates event counts and sequence lengths for imaged patients. Images themselves are not used.
-
-**Mitigation.** Deduplicate IMAGING events per study_id before modelling.
-
-Problems: [`etl:design-choice`](../problems/etl/design-choice.md) [`missing:modality`](../problems/missing/modality.md) · Evidence: [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1211](../evidence/CDSL.md#EV-1211) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L686-L700](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L686-L700)), [EV-1163](../evidence/CDSL.md#EV-1163) ([rvandewater/CDSL_MEDS@0a3a15e: tests/regression/full_summary_stats.json](https://github.com/rvandewater/CDSL_MEDS/blob/0a3a15ed09818cf979cd95a445252042fd66f260/tests/regression/full_summary_stats.json)) · [finding page](../findings/CDSL-C006.md)
-
-#### CDSL-C002 · Diagnoses come in wide slot tables: ED (12 diagnoses, 5 procedures) and inpatient (19, 20, 6 neoplasms), with duplicates across both { #CDSL-C002 }
-
-<span class="sev sev-low">low</span> · scope: etl · inferred · version 1.0.0
-
-One event is emitted per populated slot (dia_ppal, dia_02..; proc_01..; neo_01..). The principal diagnosis is not marked in MEDS (no rank column), the ED and inpatient tables use the same code prefix so a diagnosis present in both appears twice at the same discharge timestamp, and the POA flag is dropped. The source of a code (ED vs inpatient coding) is not recoverable from the event.
-
-Problems: [`etl:design-choice`](../problems/etl/design-choice.md) [`time:ties-ordering`](../problems/time/ties-ordering.md) · Evidence: [EV-1187](../evidence/CDSL.md#EV-1187) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L310-L580](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L310-L580)), [EV-1205](../evidence/CDSL.md#EV-1205) ([rvandewater/CDSL_MEDS@0993df8: README.md#L110-L126](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L110-L126)) · [finding page](../findings/CDSL-C002.md)
-
-#### CDSL-C005 · Spanish text and Latin-1 files: three tables are not UTF-8 { #CDSL-C005 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.0.0
-
-atc7.csv, medication_05.csv and vital_signs_04.csv are Latin-1 encoded; the others are UTF-8. Reading them as UTF-8 fails and automatic detection decodes them as cp1252. The ETL declares the codecs since MEDS-Extract 0.8 (earlier releases staged a transcoded copy through a custom runner). Content is mostly translated to English, but drug commercial names, ATC descriptions and saturation observations are Spanish; 'ER Admission Diagnosis translation' is an open issue in the authors' repository since 2020.
-
-Problems: [`coding:free-text`](../problems/coding/free-text.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-1209](../evidence/CDSL.md#EV-1209) ([rvandewater/CDSL_MEDS@0993df8: README.md#L102-L108](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L102-L108)), [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1158](../evidence/CDSL.md#EV-1158) ([github.com/theonesp/covidhm-code](https://github.com/theonesp/covidhm-code)), [EV-1210](../evidence/CDSL.md#EV-1210) ([Medical-Event-Data-Standard/MEDS-DEV#341](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/341)) · [finding page](../findings/CDSL-C005.md)
-
-### ETL particulars
-
 #### CDSL-E001 · MEDS-DEV pins CDSL-MEDS 0.2.0; the latest release is 0.4.0 and the two differ in leak-relevant ways { #CDSL-E001 }
 
 <span class="sev sev-high">high</span> · scope: meds-dev · verified · version 1.0.0
@@ -723,14 +615,6 @@ Differences of 0.4.0 against the pinned 0.2.0: (1) MECHANICAL_VENTILATION and IN
 
 Problems: [`etl:version-drift`](../problems/etl/version-drift.md) [`meds-dev:predicates`](../problems/meds-dev/predicates.md) · Evidence: [EV-1185](../evidence/CDSL.md#EV-1185) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/CDSL/requirements.txt](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/requirements.txt)), [EV-1212](../evidence/CDSL.md#EV-1212) ([github.com/rvandewater/CDSL_MEDS/releases](https://github.com/rvandewater/CDSL_MEDS/releases)), [EV-1213](../evidence/CDSL.md#EV-1213) ([rvandewater/CDSL_MEDS@0993df8: README.md#L406-L434](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L406-L434)), [EV-0031](../evidence/MIMIC-IV.md#EV-0031) ([Medical-Event-Data-Standard/MEDS-DEV#484](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/484)) · [finding page](../findings/CDSL-E001.md)
 
-#### CDSL-E002 · ETL release history: codes and timestamps changed in 0.2.0 and 0.3.0 { #CDSL-E002 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version 1.0.0
-
-0.2.0 (2026-11-20/21): DIAGNOSIS_ICD10// to DIAGNOSIS//ICD//10CM//, PROCEDURE_ICD10PCS// to PROCEDURE//ICD//10PCS//, NEOPLASM_ICDO3// to NEOPLASM//ICDO//3//; coded events moved from 1970-01-01 to discharge; MEDICATION//ATC5// to MEDICATION//START//ATC5// and MEDICATION_END// to MEDICATION//END//; LAB//&lt;item>//UNKNOWN to //UNK with stripped units; UCUM units and stem rows in codes.parquet. 0.3.0: stay-level summaries moved to discharge, MEDS_DEATH added. 0.4.0: MEDS_BIRTH added. Results from builds before 0.2.0 are invalid for in-stay prediction.
-
-Problems: [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-1214](../evidence/CDSL.md#EV-1214) ([rvandewater/CDSL_MEDS@0993df8: README.md#L406-L503](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L406-L503)), [EV-0393](../evidence/eICU.md#EV-0393) ([Medical-Event-Data-Standard/MEDS-DEV#387](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/387)) · [finding page](../findings/CDSL-E002.md)
-
 #### CDSL-E003 · MEDS-DEV defines 'birth' as AGE_AT_ADMISSION below 18 and 'death' as HOSPITAL_DISCHARGE//Death { #CDSL-E003 }
 
 <span class="sev sev-medium">medium</span> · scope: meds-dev · verified · version 1.0.0
@@ -738,32 +622,6 @@ Problems: [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [
 Because 0.2.0 has neither MEDS_BIRTH nor MEDS_DEATH, the CDSL predicates override both: birth matches AGE_AT_ADMISSION with value &lt; 18 (so the tasks' 'no birth in the last 18 years' filter excludes exactly the minors), and death is the discharge-to-Death code at midnight. Tasks or tools that look for MEDS_BIRTH/MEDS_DEATH directly, or compute age from birth, find nothing in a pinned build.
 
 Problems: [`meds-dev:predicates`](../problems/meds-dev/predicates.md) [`leakage:death-source`](../problems/leakage/death-source.md) · Evidence: [EV-1215](../evidence/CDSL.md#EV-1215) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/CDSL/predicates.yaml#L18-L29](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L18-L29)), [EV-1216](../evidence/CDSL.md#EV-1216) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/CDSL/README.md#L49-L55](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/README.md#L49-L55)) · [finding page](../findings/CDSL-E003.md)
-
-#### CDSL-E005 · Events with a missing time are dropped silently; missing destination or ATC7 become UNKNOWN { #CDSL-E005 }
-
-<span class="sev sev-low">low</span> · scope: etl · verified · version 1.0.0
-
-All timestamps are parsed leniently: 'a row with a missing time produces no event'. A stay without a discharge date would lose its discharge, death and all coded diagnoses (none in 1.0.0 per the README). A missing discharge destination or ATC7 code becomes UNKNOWN in the code and a missing lab unit UNK.
-
-Problems: [`etl:design-choice`](../problems/etl/design-choice.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) · Evidence: [EV-1171](../evidence/CDSL.md#EV-1171) ([rvandewater/CDSL_MEDS@0993df8: README.md#L131-L136](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L131-L136)), [EV-1217](../evidence/CDSL.md#EV-1217) ([rvandewater/CDSL_MEDS@0993df8: README.md#L332-L333](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L332-L333)) · [finding page](../findings/CDSL-E005.md)
-
-#### CDSL-E004 · The ETL draws a random split over 4,479 subjects: 448 held-out subjects { #CDSL-E004 }
-
-<span class="sev sev-info">info</span> · scope: etl · inferred · version 1.0.0
-
-No split is shipped with the dataset. MEDS-Extract assigns 3,583 train, 448 tuning and 448 held-out subjects. With 12% mortality and 8% ICU admission, ICU-conditioned tasks have a few dozen held-out samples.
-
-Problems: [`leakage:split`](../problems/leakage/split.md) · Evidence: [EV-1163](../evidence/CDSL.md#EV-1163) ([rvandewater/CDSL_MEDS@0a3a15e: tests/regression/full_summary_stats.json](https://github.com/rvandewater/CDSL_MEDS/blob/0a3a15ed09818cf979cd95a445252042fd66f260/tests/regression/full_summary_stats.json)) · [finding page](../findings/CDSL-E004.md)
-
-#### CDSL-E006 · subject_id is the admission id; the ETL has no hadm_id-style stay column { #CDSL-E006 }
-
-<span class="sev sev-info">info</span> · scope: etl · verified · version 1.0.0
-
-Because a subject is one admission, no stay identifier is emitted on events (the mapping document mentions an inpatient_stay_id that the 0.4.0 config does not write). Source row ids (lab_id, medication_id, vital_sign_id, study_id, image_id) are kept as extra columns, 'so repeated identical measurements are not collapsed'.
-
-Problems: [`structure:stay-definition`](../problems/structure/stay-definition.md) [`quality:documentation-drift`](../problems/quality/documentation-drift.md) · Evidence: [EV-1218](../evidence/CDSL.md#EV-1218) ([rvandewater/CDSL_MEDS@0993df8: docs/MEDS_ETL_MAPPING.md#L6-L11](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/docs/MEDS_ETL_MAPPING.md#L6-L11)), [EV-1219](../evidence/CDSL.md#EV-1219) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L27-L37](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L27-L37)) · [finding page](../findings/CDSL-E006.md)
-
-### MEDS-DEV status
 
 #### CDSL-S003 · Sub-day tasks remain listed for CDSL although admission, discharge, death and medications are day-stamped at 00:00 { #CDSL-S003 }
 
@@ -805,39 +663,187 @@ The 2026-11 audit removed CDSL from mortality/fixed_horizon 28d, 90d and 365d ('
 
 Problems: [`meds-dev:task-support`](../problems/meds-dev/task-support.md) [`missing:death-followup`](../problems/missing/death-followup.md) · Evidence: [EV-1179](../evidence/CDSL.md#EV-1179) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/mortality/fixed_horizon/28d_after_first_24h_of_icu.yaml#L13](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/fixed_horizon/28d_after_first_24h_of_icu.yaml#L13)), [EV-0405](../evidence/eICU.md#EV-0405) ([Medical-Event-Data-Standard/MEDS-DEV#404](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/404)), [EV-0608](../evidence/HiRID.md#EV-0608) ([github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf87...](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks)) · [finding page](../findings/CDSL-S005.md)
 
-### Identity and versions
+## MEDS ETL
 
-#### CDSL-I001 · One PhysioNet release (1.0.0, 2024-10-25); earlier 'Covid Data Save Lives' versions were distributed by HM Hospitales { #CDSL-I001 }
+| | |
+|---|---|
+| Repository | [github.com/rvandewater/CDSL_MEDS](https://github.com/rvandewater/CDSL_MEDS) |
+| Version read | 0.4.0 |
+| Commit read | `0993df872a24e15c64864ffcb0a905aafbabc65b` |
+| Released | 2026-12-02 |
+| Builds on | MEDS-Extract >= 0.9 (config-only MESSY spec, meds-extract-run spec=CDSL) with suMEDS post-stages and a cdsl_describe_slot_codes post-stage |
 
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.0
+subject_id = patient_id (one admission). patient_01: HOSPITAL_ADMISSION, HOSPITAL_DISCHARGE//{destination}, MEDS_DEATH (0.3.0+, discharge to Death), ICU_ADMISSION, ICU_DISCHARGE, AGE_AT_ADMISSION, MEDS_BIRTH (0.4.0+, admission minus age), SEX//{sex} at admission, INPATIENT_DIAGNOSIS//{text} and MECHANICAL_VENTILATION at discharge (at admission up to 0.2.0), EMERGENCY_DEPARTMENT_VISIT, EMERGENCY_DEPARTMENT//{dept}, EMERGENCY_DIAGNOSIS//{text} and first/last ED VITAL//... at ED times. DIAGNOSIS//ICD//10CM//, PROCEDURE//ICD//10PCS//, NEOPLASM//ICDO//3// at hospital discharge. VITAL//{SYSTOLIC_BLOOD_PRESSURE, DIASTOLIC_BLOOD_PRESSURE, TEMPERATURE, HEART_RATE, OXYGEN_SATURATION, BLOOD_GLUCOSE, URINE_OUTPUT} with zeros kept. MEDICATION//START|END//ATC5//{atc5}//ATC7//{atc7} at the course dates. LAB//{item}//{unit} at request date/time. IMAGING//{modality}//{description}//{body part} per image row. No static events. Missing times drop the event. Zenodo DOI of the ETL: 10.5281/zenodo.23676595.
 
-PhysioNet lists only version 1.0.0, published Oct. 25, 2024 (version DOI 10.13026/1176-6c44, latest-version DOI 10.13026/85z8-jq92). Its release notes name a 'CDSL alpha release' made available on the HM Hospitales website 'under the name Covid Data Saves Lives'; the first instance dates from April 2020 (2,310 hospitalisation episodes per the authors' blog post), and the authors' code repository has folders for V2 and V3 ('including Physionet's version'). Papers that used the HM Hospitales downloads (2020-2021) therefore describe smaller cohorts with a different, non-relational file layout and are not comparable with 1.0.0.
+**Tables mapped:** patient_01; diagnosis_er_02; diagnosis_hosp_03; vital_signs_04; medication_05; lab_06; CDSL-1.0.0-dicom-metadata; atc7 (code descriptions); icd10_codes_dict (code descriptions)
 
-Problems: [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1158](../evidence/CDSL.md#EV-1158) ([github.com/theonesp/covidhm-code](https://github.com/theonesp/covidhm-code)), [EV-1159](../evidence/CDSL.md#EV-1159) ([communities.springernature.com/posts/covid-data-for-shared-learning-cdsl-from...](https://communities.springernature.com/posts/covid-data-for-shared-learning-cdsl-from-pandemic-response-to-a-lasting-research-resource)) · [finding page](../findings/CDSL-I001.md)
+**Tables not mapped:** IMAGES/ (JPG files); atc5 description table
 
-#### CDSL-I002 · Contributor-review access: credentialing, CITI training, DUA and per-project approval by HM Hospitales { #CDSL-I002 }
+ETLs and releases in the graph: [CDSL_MEDS](../etls.md#CDSL_MEDS).
 
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.0
+### Findings about the ETL
 
-Access policy on PhysioNet: 'Only credentialed users who sign the DUA can access the files. In addition, users must have individual studies reviewed by the contributor.' Requests 'will be assessed by the HM Hospitales Data Science Commission and, where appropriate, reviewed by the HM Hospitales Clinical Research Ethics Committee'. Licence: PhysioNet Contributor Review Health Data License 1.5.0; required training: CITI Data or Specimens Only Research. Access is thus tied to an approved study, which limits reuse for benchmarks.
+Behaviour of the MEDS ETL at the release that was read. Problems that the ETL has since fixed are removed from this page and listed under [resolved ETL issues](../sources/resolved.md).
 
-Problems: [`identity:access`](../problems/identity/access.md) · Evidence: [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1160](../evidence/CDSL.md#EV-1160) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/CDSL/README.md#L10-L20](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/README.md#L10-L20)) · [finding page](../findings/CDSL-I002.md)
+#### CDSL-L004 · In the pinned ETL 0.2.0, MECHANICAL_VENTILATION and INPATIENT_DIAGNOSIS sit at hospital admission and reveal the stay's course { #CDSL-L004 }
 
-#### CDSL-I003 · patient_id is a hospitalisation episode, not a person: the same person may appear as several subjects { #CDSL-I003 }
+<span class="sev sev-high">high</span> · scope: etl · verified · version 1.0.0
 
-<span class="sev sev-medium">medium</span> · scope: dataset · inferred · version 1.0.0
+patient_01.mechvent ('whether the patient was on mechanical ventilation during their stay') and diag_inpat (the COVID-related diagnosis of the admission) are stay-level summaries without a time. Up to 0.2.0 the ETL placed both at hospital admission, so every in-stay prediction saw them; both were top SHAP features of a task predicted 24 h into the stay. 0.3.0 moved them to hospital discharge. MEDS-DEV still pins 0.2.0, so builds made from the pin leak ventilation status into the in-hospital mortality, ICU-transfer and length-of-stay tasks.
 
-The landing page calls patient_id 'a unique admission identifier', the data descriptor speaks of '4,479 hospitalization episodes, represented by distinct patient_id values', and patient_01 has columns for 'the date of any previous admissions for the patient'. The ETL uses patient_id as MEDS subject_id ('One admission per subject'). No public source says whether two episodes of one person can both be in the cohort; if they are, they are separate subjects with independent date shifts and can fall in different splits.
+**Mitigation.** Build with CDSL-MEDS >= 0.3.0, or drop MECHANICAL_VENTILATION and ^INPATIENT_DIAGNOSIS// from inputs when using a 0.2.0 build.
 
-Problems: [`structure:stay-definition`](../problems/structure/stay-definition.md) [`leakage:split`](../problems/leakage/split.md) [`missing:linkage`](../problems/missing/linkage.md) · Evidence: [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1161](../evidence/CDSL.md#EV-1161) ([nature.com/articles/s41597-026-08184-1](https://www.nature.com/articles/s41597-026-08184-1)), [EV-1162](../evidence/CDSL.md#EV-1162) ([rvandewater/CDSL_MEDS@0993df8: README.md#L322-L323](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L322-L323)) · [finding page](../findings/CDSL-I003.md)
+Problems: [`leakage:outcome-in-static`](../problems/leakage/outcome-in-static.md) [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`etl:known-bug`](../problems/etl/known-bug.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-1182](../evidence/CDSL.md#EV-1182) ([rvandewater/CDSL_MEDS@20c64a4: src/CDSL_MEDS/event_configs.yaml#L116-L159](https://github.com/rvandewater/CDSL_MEDS/blob/20c64a46450146f94165947e4ff84b180993eb68/src/CDSL_MEDS/event_configs.yaml#L116-L159)), [EV-1183](../evidence/CDSL.md#EV-1183) ([rvandewater/CDSL_MEDS#28](https://github.com/rvandewater/CDSL_MEDS/issues/28)), [EV-1184](../evidence/CDSL.md#EV-1184) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L145-L195](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L145-L195)), [EV-1185](../evidence/CDSL.md#EV-1185) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/CDSL/requirements.txt](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/requirements.txt)), [EV-0031](../evidence/MIMIC-IV.md#EV-0031) ([Medical-Event-Data-Standard/MEDS-DEV#484](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/484)) · [finding page](../findings/CDSL-L004.md)
 
-#### CDSL-I004 · Cohort is COVID-19 only: confirmed or suspected cases hospitalised in one private Spanish hospital group, Dec 2019 to Feb 2021 { #CDSL-I004 }
+#### CDSL-L005 · Coded diagnoses, procedures and neoplasms have no time; stamped at discharge since 0.2.0 (1970-01-01 before) { #CDSL-L005 }
 
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version 1.0.0
+<span class="sev sev-high">high</span> · scope: etl · verified · version 1.0.0
 
-CDSL holds 4,479 patients 'hospitalized with confirmed or suspected COVID-19 in the Spanish HM Hospitales group from 2019-12-26 to 2021-02-13'. Inclusion is defined by the disease and by hospital admission, so every outcome rate is conditional on COVID-19 admission in a private network during the first pandemic waves: 550 of 4,479 stays (12.3%) end in death and 8.0% have an ICU admission. Suspected cases are included, and the landing page notes that COVID-19 'was not included in the ICD-10 version available at the time', so the cohort cannot be re-derived from the coded diagnoses.
+diagnosis_er_02 and diagnosis_hosp_03 hold one row of ICD-10 diagnosis, ICD-10-PCS procedure and ICD-O-3 neoplasm slots per stay, without timestamps. Up to 0.1.0 the ETL stamped all of them at 1970-01-01 00:00, i.e. in the history of every prediction (including ventilation procedure codes). Since 0.2.0 they are at the hospital discharge time, tied with HOSPITAL_DISCHARGE and MEDS_DEATH at midnight. ED diagnoses and procedures are also at hospital discharge, later than they were known. Procedures cannot be used as in-stay inputs or timed outcomes.
 
-Problems: [`leakage:cohort-selection`](../problems/leakage/cohort-selection.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1163](../evidence/CDSL.md#EV-1163) ([rvandewater/CDSL_MEDS@0a3a15e: tests/regression/full_summary_stats.json](https://github.com/rvandewater/CDSL_MEDS/blob/0a3a15ed09818cf979cd95a445252042fd66f260/tests/regression/full_summary_stats.json)), [EV-0307](../evidence/eICU.md#EV-0307) ([Medical-Event-Data-Standard/MEDS-DEV#481](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481)) · [finding page](../findings/CDSL-I004.md)
+**Mitigation.** Never use a build older than 0.2.0; exclude ^(DIAGNOSIS|PROCEDURE|NEOPLASM)// at the discharge timestamp for at-discharge prediction.
+
+Problems: [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`time:ties-ordering`](../problems/time/ties-ordering.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-1186](../evidence/CDSL.md#EV-1186) ([rvandewater/CDSL_MEDS#16](https://github.com/rvandewater/CDSL_MEDS/issues/16)), [EV-1187](../evidence/CDSL.md#EV-1187) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L310-L580](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L310-L580)), [EV-1188](../evidence/CDSL.md#EV-1188) ([rvandewater/CDSL_MEDS@0993df8: README.md#L307-L315](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L307-L315)) · [finding page](../findings/CDSL-L005.md)
+
+#### CDSL-L006 · HOSPITAL_DISCHARGE code carries the destination (including Death); with 0.3.0+ a death is two events { #CDSL-L006 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · verified · version 1.0.0
+
+The discharge event is HOSPITAL_DISCHARGE//&lt;destin_discharge> (UNKNOWN when missing), so the outcome is part of the code. From 0.3.0 a discharge to 'Death' also yields MEDS_DEATH at the same time. A predicate that counts both HOSPITAL_DISCHARGE//Death and MEDS_DEATH counts each death twice; MEDS-DEV's CDSL predicates (written for 0.2.0) define death as HOSPITAL_DISCHARGE//Death only.
+
+Problems: [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) [`leakage:death-source`](../problems/leakage/death-source.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-1189](../evidence/CDSL.md#EV-1189) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L73-L98](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L73-L98)), [EV-1190](../evidence/CDSL.md#EV-1190) ([rvandewater/CDSL_MEDS@0993df8: README.md#L419-L434](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L419-L434)), [EV-1191](../evidence/CDSL.md#EV-1191) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/CDSL/predicates.yaml#L18-L21](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L18-L21)) · [finding page](../findings/CDSL-L006.md)
+
+#### CDSL-L007 · The medication start event carries the course's average daily dose, a quantity known only when the course ends { #CDSL-L007 }
+
+<span class="sev sev-low">low</span> · scope: etl · inferred · version 1.0.0
+
+MEDICATION//START//ATC5//&lt;atc5>//ATC7//&lt;atc7> has numeric_value = daily_avrg_dose ('average daily dose administered') and the commercial name as text. An average over the whole course is not known on the start date, so the value at the start event contains information from the rest of the course (for example a short, truncated course). No unit is given for the dose. How HM Hospitales computed the average is not documented.
+
+Problems: [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`missing:units`](../problems/missing/units.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1192](../evidence/CDSL.md#EV-1192) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L586-L591](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L586-L591)), [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1193](../evidence/CDSL.md#EV-1193) ([rvandewater/CDSL_MEDS@0993df8: README.md#L178-L181](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L178-L181)) · [finding page](../findings/CDSL-L007.md)
+
+#### CDSL-M007 · Columns the ETL does not extract: present-on-admission flags, ED destination, previous admissions, ICU counts, lab request id { #CDSL-M007 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · verified · version 1.0.0
+
+Not mapped: the POA indicators of diagnosis_hosp_03 (poad_*; 'have no MEDS mapping'), destin_emerg, ant_admission_date_in, ant_diag_inpat, icu_days, icu_n_ing, sat_02_ing_obs, lab_number (inpatient vs emergency request) and the atc5 description table. The IMAGES tree is never downloaded. The POA flags would be the only way to separate comorbidities from in-hospital complications.
+
+Problems: [`missing:etl-dropped`](../problems/missing/etl-dropped.md) · Evidence: [EV-1201](../evidence/CDSL.md#EV-1201) ([rvandewater/CDSL_MEDS@0993df8: README.md#L342-L343](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L342-L343)), [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1202](../evidence/CDSL.md#EV-1202) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L702-L709](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L702-L709)) · [finding page](../findings/CDSL-M007.md)
+
+#### CDSL-T003 · Medication start and end are dates stamped at 00:00, before the day's other events { #CDSL-T003 }
+
+<span class="sev sev-high">high</span> · scope: etl · verified · version 1.0.0
+
+medication_05 gives 'the date when the administration of the drug started' and ended. In a 0.4.0 build all 115,649 MEDICATION//START and all 115,649 MEDICATION//END stamps are at exactly 00:00:00. An order that started or stopped late in the day is visible to every prediction made earlier that day, so sub-day tasks see the future: medication ends pile up at 00:00 of the day before and the day of death, and 16 of the top 20 features of an audited hourly decompensation model were MEDICATION//END codes. The ETL has not adopted an end-of-day convention (issue open).
+
+**Mitigation.** Shift MEDICATION//START and //END events to the end of their day (or drop MEDICATION//END) before any task with sub-day prediction times.
+
+Problems: [`time:date-only`](../problems/time/date-only.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1168](../evidence/CDSL.md#EV-1168) ([rvandewater/CDSL_MEDS#32](https://github.com/rvandewater/CDSL_MEDS/issues/32)), [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1169](../evidence/CDSL.md#EV-1169) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L582-L615](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L582-L615)) · [finding page](../findings/CDSL-T003.md)
+
+#### CDSL-T005 · Age is whole years at admission; MEDS_BIRTH (0.4.0) is a pseudo-date up to a year off, and age appears capped at 90 { #CDSL-T005 }
+
+<span class="sev sev-low">low</span> · scope: etl · inferred · version 1.0.0
+
+The release has no birth date, only patient_01.age in whole years. The ETL emits AGE_AT_ADMISSION (numeric) at admission and, from 0.4.0, MEDS_BIRTH at admission minus age x 365.25 days, 'so the true birth can be up to a year later'. The committed statistics give age quantiles p95 = p99 = 90.0, consistent with HIPAA-style top-coding at 90, which no public document states. In 0.2.0 (the MEDS-DEV pin) there is no MEDS_BIRTH, and MEDS-DEV defines 'birth' as AGE_AT_ADMISSION below 18.
+
+Problems: [`time:age-capped`](../problems/time/age-capped.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-1172](../evidence/CDSL.md#EV-1172) ([rvandewater/CDSL_MEDS@0993df8: README.md#L334-L339](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L334-L339)), [EV-1173](../evidence/CDSL.md#EV-1173) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L126-L135](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L126-L135)), [EV-1163](../evidence/CDSL.md#EV-1163) ([rvandewater/CDSL_MEDS@0a3a15e: tests/regression/full_summary_stats.json](https://github.com/rvandewater/CDSL_MEDS/blob/0a3a15ed09818cf979cd95a445252042fd66f260/tests/regression/full_summary_stats.json)), [EV-1174](../evidence/CDSL.md#EV-1174) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/CDSL/predicates.yaml#L22-L29](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L22-L29)) · [finding page](../findings/CDSL-T005.md)
+
+#### CDSL-T006 · A subject's record spans decades in 0.4.0 because of the MEDS_BIRTH pseudo-event { #CDSL-T006 }
+
+<span class="sev sev-low">low</span> · scope: etl · verified · version 1.0.0
+
+Since 0.4.0 every subject has one event decades before the stay. The committed statistics show a median first-to-last span of about 25,200 days (69 years) against a median clinical follow-up of 7.4 days. 'Anything that read a subject's first event, or the span from their first to their last, as the stay must use HOSPITAL_ADMISSION instead.' Tokenisers that encode time gaps see one huge gap per subject.
+
+Problems: [`etl:version-drift`](../problems/etl/version-drift.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1175](../evidence/CDSL.md#EV-1175) ([rvandewater/CDSL_MEDS@0993df8: README.md#L411-L417](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L411-L417)), [EV-1163](../evidence/CDSL.md#EV-1163) ([rvandewater/CDSL_MEDS@0a3a15e: tests/regression/full_summary_stats.json](https://github.com/rvandewater/CDSL_MEDS/blob/0a3a15ed09818cf979cd95a445252042fd66f260/tests/regression/full_summary_stats.json)) · [finding page](../findings/CDSL-T006.md)
+
+#### CDSL-T007 · No static events: sex and age are timed at hospital admission { #CDSL-T007 }
+
+<span class="sev sev-info">info</span> · scope: etl · verified · version 1.0.0
+
+SEX//&lt;sex> and AGE_AT_ADMISSION are emitted at the admission timestamp, not as static (null-time) rows; a full build has 0 static measurements. Because admission sits at 00:00 they precede the ED events of that day. Models that read demographics from static rows find none.
+
+Problems: [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1176](../evidence/CDSL.md#EV-1176) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L116-L143](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L116-L143)), [EV-1163](../evidence/CDSL.md#EV-1163) ([rvandewater/CDSL_MEDS@0a3a15e: tests/regression/full_summary_stats.json](https://github.com/rvandewater/CDSL_MEDS/blob/0a3a15ed09818cf979cd95a445252042fd66f260/tests/regression/full_summary_stats.json)) · [finding page](../findings/CDSL-T007.md)
+
+#### CDSL-C006 · Imaging metadata: one IMAGING event per image file, so a CT study yields hundreds of identical events { #CDSL-C006 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · inferred · version 1.0.0
+
+The DICOM metadata table has one row per JPG (image_id), 1,444,764 images in total (4,608 X-rays, 1,440,156 CT slices) for 1,859 patients. The ETL emits IMAGING//&lt;modality>//&lt;study description>//&lt;body part> per row at StudyDate + StudyTime with study_id and image_id columns. About a third of all measurements in the MEDS build are therefore CT-slice rows of a few codes (7 codes cover 50% of measurements), which dominates event counts and sequence lengths for imaged patients. Images themselves are not used.
+
+**Mitigation.** Deduplicate IMAGING events per study_id before modelling.
+
+Problems: [`etl:design-choice`](../problems/etl/design-choice.md) [`missing:modality`](../problems/missing/modality.md) · Evidence: [EV-1157](../evidence/CDSL.md#EV-1157) ([physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/)), [EV-1211](../evidence/CDSL.md#EV-1211) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L686-L700](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L686-L700)), [EV-1163](../evidence/CDSL.md#EV-1163) ([rvandewater/CDSL_MEDS@0a3a15e: tests/regression/full_summary_stats.json](https://github.com/rvandewater/CDSL_MEDS/blob/0a3a15ed09818cf979cd95a445252042fd66f260/tests/regression/full_summary_stats.json)) · [finding page](../findings/CDSL-C006.md)
+
+#### CDSL-C002 · Diagnoses come in wide slot tables: ED (12 diagnoses, 5 procedures) and inpatient (19, 20, 6 neoplasms), with duplicates across both { #CDSL-C002 }
+
+<span class="sev sev-low">low</span> · scope: etl · inferred · version 1.0.0
+
+One event is emitted per populated slot (dia_ppal, dia_02..; proc_01..; neo_01..). The principal diagnosis is not marked in MEDS (no rank column), the ED and inpatient tables use the same code prefix so a diagnosis present in both appears twice at the same discharge timestamp, and the POA flag is dropped. The source of a code (ED vs inpatient coding) is not recoverable from the event.
+
+Problems: [`etl:design-choice`](../problems/etl/design-choice.md) [`time:ties-ordering`](../problems/time/ties-ordering.md) · Evidence: [EV-1187](../evidence/CDSL.md#EV-1187) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L310-L580](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L310-L580)), [EV-1205](../evidence/CDSL.md#EV-1205) ([rvandewater/CDSL_MEDS@0993df8: README.md#L110-L126](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L110-L126)) · [finding page](../findings/CDSL-C002.md)
+
+#### CDSL-E002 · ETL release history: codes and timestamps changed in 0.2.0 and 0.3.0 { #CDSL-E002 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · verified · version 1.0.0
+
+0.2.0 (2026-11-20/21): DIAGNOSIS_ICD10// to DIAGNOSIS//ICD//10CM//, PROCEDURE_ICD10PCS// to PROCEDURE//ICD//10PCS//, NEOPLASM_ICDO3// to NEOPLASM//ICDO//3//; coded events moved from 1970-01-01 to discharge; MEDICATION//ATC5// to MEDICATION//START//ATC5// and MEDICATION_END// to MEDICATION//END//; LAB//&lt;item>//UNKNOWN to //UNK with stripped units; UCUM units and stem rows in codes.parquet. 0.3.0: stay-level summaries moved to discharge, MEDS_DEATH added. 0.4.0: MEDS_BIRTH added. Results from builds before 0.2.0 are invalid for in-stay prediction.
+
+Problems: [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-1214](../evidence/CDSL.md#EV-1214) ([rvandewater/CDSL_MEDS@0993df8: README.md#L406-L503](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L406-L503)), [EV-0393](../evidence/eICU.md#EV-0393) ([Medical-Event-Data-Standard/MEDS-DEV#387](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/387)) · [finding page](../findings/CDSL-E002.md)
+
+#### CDSL-E005 · Events with a missing time are dropped silently; missing destination or ATC7 become UNKNOWN { #CDSL-E005 }
+
+<span class="sev sev-low">low</span> · scope: etl · verified · version 1.0.0
+
+All timestamps are parsed leniently: 'a row with a missing time produces no event'. A stay without a discharge date would lose its discharge, death and all coded diagnoses (none in 1.0.0 per the README). A missing discharge destination or ATC7 code becomes UNKNOWN in the code and a missing lab unit UNK.
+
+Problems: [`etl:design-choice`](../problems/etl/design-choice.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) · Evidence: [EV-1171](../evidence/CDSL.md#EV-1171) ([rvandewater/CDSL_MEDS@0993df8: README.md#L131-L136](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L131-L136)), [EV-1217](../evidence/CDSL.md#EV-1217) ([rvandewater/CDSL_MEDS@0993df8: README.md#L332-L333](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/README.md#L332-L333)) · [finding page](../findings/CDSL-E005.md)
+
+#### CDSL-E004 · The ETL draws a random split over 4,479 subjects: 448 held-out subjects { #CDSL-E004 }
+
+<span class="sev sev-info">info</span> · scope: etl · inferred · version 1.0.0
+
+No split is shipped with the dataset. MEDS-Extract assigns 3,583 train, 448 tuning and 448 held-out subjects. With 12% mortality and 8% ICU admission, ICU-conditioned tasks have a few dozen held-out samples.
+
+Problems: [`leakage:split`](../problems/leakage/split.md) · Evidence: [EV-1163](../evidence/CDSL.md#EV-1163) ([rvandewater/CDSL_MEDS@0a3a15e: tests/regression/full_summary_stats.json](https://github.com/rvandewater/CDSL_MEDS/blob/0a3a15ed09818cf979cd95a445252042fd66f260/tests/regression/full_summary_stats.json)) · [finding page](../findings/CDSL-E004.md)
+
+#### CDSL-E006 · subject_id is the admission id; the ETL has no hadm_id-style stay column { #CDSL-E006 }
+
+<span class="sev sev-info">info</span> · scope: etl · verified · version 1.0.0
+
+Because a subject is one admission, no stay identifier is emitted on events (the mapping document mentions an inpatient_stay_id that the 0.4.0 config does not write). Source row ids (lab_id, medication_id, vital_sign_id, study_id, image_id) are kept as extra columns, 'so repeated identical measurements are not collapsed'.
+
+Problems: [`structure:stay-definition`](../problems/structure/stay-definition.md) [`quality:documentation-drift`](../problems/quality/documentation-drift.md) · Evidence: [EV-1218](../evidence/CDSL.md#EV-1218) ([rvandewater/CDSL_MEDS@0993df8: docs/MEDS_ETL_MAPPING.md#L6-L11](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/docs/MEDS_ETL_MAPPING.md#L6-L11)), [EV-1219](../evidence/CDSL.md#EV-1219) ([rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L27-L37](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L27-L37)) · [finding page](../findings/CDSL-E006.md)
+
+## Identity
+
+| | |
+|---|---|
+| Host | PhysioNet |
+| Landing page | [physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/) |
+| Access | PhysioNet contributor review: credentialed account, CITI Data or Specimens Only Research training, PhysioNet Contributor Review Health Data Use Agreement 1.5.0, and approval of each study by the HM Hospitales Data Science Commission |
+| Licence | PhysioNet Contributor Review Health Data License 1.5.0 |
+| Latest version | 1.0.0 |
+| Released | 2024-10-25 |
+| Version checked at | [physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/) |
+| DOI | [10.13026/1176-6c44](https://doi.org/10.13026/1176-6c44) |
+| Population | Patients hospitalised with confirmed or suspected COVID-19 (all ages present; median age 69). |
+| Sites | HM Hospitales, a private hospital network in Spain (number of hospitals not stated on the landing page). |
+| Years | 2019-12-26 to 2021-02-13 (dates shifted per patient_id; stays fall in 2100-2194 in a MEDS build) |
+| Sizes (as publicly reported) | 4,479 episodes; 224,146 vital-sign rows; 115,649 medication records; 786,984 lab tests; 1,444,764 images (4,608 X-rays, 1,440,156 CT slices) of 1,859 patients. A full MEDS build (ETL 0.4.0) has 3,993,747 measurements, 5,623 codes with events and 550 subjects with a death. ([source](https://physionet.org/content/covid-data-shared-learning/1.0.0/)) |
+
+### Versions
+
+| Version | Date | What changed | Source | Findings checked against it |
+|---|---|---|---|---|
+| <a id="version-1.0.0"></a>1.0.0 (latest) | 2024-10-25 |  |  | 43 |
+| <a id="version-alpha-Covid-Data-Save-Lives-HM-Hospitales-website"></a>alpha ('Covid Data Save Lives', HM Hospitales website) | 2020-04 | Early versions distributed by HM Hospitales on request from April 2020 (first version 2,310 episodes per the authors' blog post); code for V2 and V3 is in theonesp/covidhm-code. Not on PhysioNet. | [source](https://physionet.org/content/covid-data-shared-learning/1.0.0/) |  |
+
+## Structure and time
+
+patient_01 (one row per patient_id = admission: age, sex, admission and discharge dates, discharge destination, ICU in/out, ED visit date/time with first and last ED vitals, mechanical-ventilation flag, previous-admission columns), diagnosis_er_02 and diagnosis_hosp_03 (one row of ICD-10 diagnosis, ICD-10-PCS procedure, ICD-O-3 neoplasm slots and POA flags; no times), vital_signs_04 (date + time), medication_05 (course start and end dates), lab_06 (request date; time only for emergency requests), a DICOM metadata table (study date + time per image) and dictionary tables. Dates are shifted by one random offset per patient_id, keeping time of day and day of week. Hospital admission and discharge are dates; ICU times have a time of day. Age is whole years at admission; no birth date. No event after discharge.
+
+## Coding systems and units
+
+Diagnoses: 'ICD-10' (dictionary shipped is ICD-10-CM FY2021; Spanish CIE-10-ES), dotted, without a COVID-19 code; procedures ICD-10-PCS (Spanish edition); neoplasms ICD-O-3 morphology. Medications: ATC5 and ATC7 identifiers with Spanish names and commercial names. Labs: local item strings ('ABBREV -- name') with unit strings, no LOINC. Vitals: fixed columns without units. Free-text categories for inpatient/ED diagnosis, ED department and discharge destination. Three files are Latin-1 encoded.
 
 ## Tables and components
 

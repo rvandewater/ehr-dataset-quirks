@@ -60,89 +60,23 @@ tags:
 
 The high-severity findings: each can silently invalidate a common task or a cross-dataset comparison.
 
-- [MEDS-DEV-L001](../findings/MEDS-DEV-L001.md): In-hospital mortality tasks miss deaths stamped after the discharge that ends the stay
-- [MEDS-DEV-L002](../findings/MEDS-DEV-L002.md): 'death' defaults to MEDS_DEATH, but datasets may override it and its meaning differs by dataset
-- [MEDS-DEV-L003](../findings/MEDS-DEV-L003.md): With date-only deaths, post-discharge mortality counts in-hospital deaths and the dead stay in discharge cohorts
-- [MEDS-DEV-L004](../findings/MEDS-DEV-L004.md): The phenotyping tasks were removed on 8 December 2026 because their label lay before the prediction time
-- [MEDS-DEV-L005](../findings/MEDS-DEV-L005.md): ICU-transfer tasks on ICU-only databases measure a timestamp artefact (AUROC up to 0.999)
-- [MEDS-DEV-L007](../findings/MEDS-DEV-L007.md): Splits are per subject, so they protect against leakage only when a subject is a person
-- [MEDS-DEV-M001](../findings/MEDS-DEV-M001.md): Record-end censoring is not modelled: a fixed-horizon window that runs past the end of the record gives a negative label
-- [MEDS-DEV-M004](../findings/MEDS-DEV-M004.md): Tasks that need follow-up the dataset lacks can still be listed: only zero-day death follow-up was audited
-- [MEDS-DEV-T001](../findings/MEDS-DEV-T001.md): ACES merges all rows of a subject at one timestamp into a single event, so order within a timestamp does not exist
-- [MEDS-DEV-T003](../findings/MEDS-DEV-T003.md): prediction_time is inclusive: a prediction at a discharge timestamp may use everything stamped at that timestamp
-- [MEDS-DEV-T005](../findings/MEDS-DEV-T005.md): Static (null-time) rows are dropped by ACES unless used as patient_demographics, but every model sample can read them
-- [MEDS-DEV-C001](../findings/MEDS-DEV-C001.md): Derived predicates are evaluated per timestamp after aggregation: and() can join different rows
-- [MEDS-DEV-C002](../findings/MEDS-DEV-C002.md): Range-only predicates (code: null) do not work: the 2025 abnormal-lab tasks gave all-negative labels
-- [MEDS-DEV-C004](../findings/MEDS-DEV-C004.md): Lab thresholds live in each dataset's predicates, in that dataset's units; the task file's numbers are guidance only
-- [MEDS-DEV-C005](../findings/MEDS-DEV-C005.md): Lab predicates are exact code strings that embed item and unit, so an ETL rename silently empties them
-- [MEDS-DEV-S005](../findings/MEDS-DEV-S005.md): Hospital predicates are aliased to ICU events in ICU-only datasets, so 'hospital' tasks become ICU tasks
-- [MEDS-DEV-S006](../findings/MEDS-DEV-S006.md): Predicate files are written for one pinned ETL release, but nothing checks which release built the data
-
-## Identity
-
-| | |
-|---|---|
-| Host | GitHub (Medical-Event-Data-Standard, justin13601, mmcdermott) |
-| Landing page | [github.com/Medical-Event-Data-Standard/MEDS-DEV](https://github.com/Medical-Event-Data-Standard/MEDS-DEV) |
-| Access | Open-source code; the benchmark's datasets each have their own access rules |
-| Licence | MEDS-DEV and MEDS-Extract carry a LICENSE file (MEDS-Extract: MIT per its CITATION.cff); others not checked |
-| Latest version | MEDS-DEV 0.2.0 (main read at ec07466) |
-| Released | 2026-11-09 |
-| Version checked at | [github.com/Medical-Event-Data-Standard/MEDS-DEV/releases](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/releases) |
-| Population | n/a |
-| Sites | n/a |
-| Years | n/a |
-| Sizes (as publicly reported) | 252 task files and 19 dataset folders at commit ec07466 (counted in the clone) ([source](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV)) |
-
-### Versions
-
-| Version | Date | What changed | Source | Findings checked against it |
-|---|---|---|---|---|
-| <a id="version-MEDS-DEV-0.2.0-main-read-at-ec07466"></a>MEDS-DEV 0.2.0 (main read at ec07466) (latest) | 2026-11-09 |  |  |  |
-| <a id="version-ACES-0.8.2"></a>ACES 0.8.2 | 2026-11-20 | Version pinned by MEDS-DEV (es-aces==0.8.2); read at commit 0634ed5. Restores MEDS_BIRTH rows dropped in 0.8.0 and 0.8.1. Also used for findings about earlier ACES behaviour, which name the affected versions in their text. | [source](https://github.com/justin13601/ACES/releases/tag/0.8.2) | 17 |
-| <a id="version-MEDS-0.4.1"></a>MEDS 0.4.1 | 2025-11-05 | Latest release of the meds schema package and the version pinned by MEDS-DEV; repository read at commit 9300f35 (2026-11-13). | [source](https://github.com/Medical-Event-Data-Standard/meds/releases/tag/0.4.1) | 4 |
-| <a id="version-MEDS-DEV-ec07466"></a>MEDS-DEV ec07466 | 2026-12-08 | MEDS-DEV main at commit ec07466, after release 0.2.0 (2026-11-09). 252 task files, 19 dataset folders; phenotyping tasks removed (PR #477) and the 10-per-split listing rule applied (PR #419). | [source](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/commit/ec074667122d11295a34cf8743fd713b45f00a81) | 27 |
-| <a id="version-MEDS-Extract-0.9.2"></a>MEDS-Extract 0.9.2 | 2026-11-20 | Tag 0.9.2 of mmcdermott/MEDS_extract, read at commit 1ba1191. | [source](https://github.com/mmcdermott/MEDS_extract/releases/tag/0.9.2) | 3 |
-| <a id="version-meds_etl-0.3.11-commit-319ed76"></a>meds_etl 0.3.11 (commit 319ed76) | 2025-07-07 | Latest release 0.3.11 (2025-07-07); source read at main commit 319ed76 (2026-11-28), which is ahead of that release. | [source](https://github.com/Medical-Event-Data-Standard/meds_etl/releases) | 1 |
-| <a id="version-MEDS-DEV-0.2.0"></a>MEDS-DEV 0.2.0 | 2026-11-09 | Latest tagged MEDS-DEV release; not used as a dataset_version. | [source](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/releases) |  |
-| <a id="version-MEDS-DEV-0.1.0"></a>MEDS-DEV 0.1.0 | 2026-11-02 | Earlier release. | [source](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/releases) |  |
-| <a id="version-MEDS-DEV-0.0.14"></a>MEDS-DEV 0.0.14 | 2025-03-13 | Last release of the 2025 series. | [source](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/releases) |  |
-| <a id="version-ACES-0.8.1"></a>ACES 0.8.1 | 2026-11-19 | Never-closing event-bound windows dropped; 1-microsecond tie fix. | [source](https://github.com/justin13601/ACES/releases/tag/0.8.1) |  |
-| <a id="version-ACES-0.8.0"></a>ACES 0.8.0 | 2026-11-18 | Chronological window bounds; MEDS_BIRTH rows dropped (reverted in 0.8.2); trigger every/until; descendants_of. | [source](https://github.com/justin13601/ACES/releases/tag/0.8.0) |  |
-| <a id="version-ACES-0.7.4"></a>ACES 0.7.4 | 2026-11-09 | Fix for window-offset mutation across repeated queries. | [source](https://github.com/justin13601/ACES/releases/tag/0.7.4) |  |
-| <a id="version-ACES-0.7.3"></a>ACES 0.7.3 | 2026-04-21 | Version MEDS-DEV pinned from 2026-10-26 until the 0.8 series. | [source](https://github.com/justin13601/ACES/releases) |  |
-| <a id="version-MEDS-0.4.0"></a>MEDS 0.4.0 | 2025-05-03 | Earlier schema release. | [source](https://github.com/Medical-Event-Data-Standard/meds/releases) |  |
-| <a id="version-MEDS-Transforms-0.7.4"></a>MEDS-Transforms 0.7.4 | 2026-12-01 | Latest release of mmcdermott/MEDS_transforms; listed only, not read in depth. | [source](https://github.com/mmcdermott/MEDS_transforms/releases) |  |
-| <a id="version-meds-eval-0.1.1"></a>meds-eval 0.1.1 |  | Version pinned by MEDS-DEV; repository README read at commit 9dfe25c (2026-12-04). | [source](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/pyproject.toml#L35) |  |
-
-## Structure and time
-
-MEDS: one row per measurement with subject_id, time (microsecond timestamp, null for static rows), code and numeric_value (float32); rows of a subject are contiguous and sorted by time, with no rule for equal times. Splits are per subject (train, tuning, held_out). ACES: rows are aggregated to one event per (subject, timestamp); windows have inclusive or exclusive bounds; labels are binary; prediction_time is the inclusive end of the usable data.
-
-## Coding systems and units
-
-MEDS prescribes only MEDS_BIRTH and MEDS_DEATH (alone or as a prefix); all other codes are chosen by each ETL, usually as //-separated strings that may embed item identifiers and units. There is no unit field.
-
-## MEDS ETL
-
-| | |
-|---|---|
-| Repository | [github.com/justin13601/ACES](https://github.com/justin13601/ACES) |
-| Version read | ACES 0.8.2 |
-| Commit read | `0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943` |
-| Released | 2026-11-20 |
-| Builds on | polars; meds >=0.4,&lt;0.6 |
-
-The 'ETL' of this entry is the tool chain: ACES for task extraction, MEDS-Extract 0.9.2 and meds_etl (main 319ed76) for conversion, meds 0.4.1 for the schema. MEDS-Transforms was not read in depth.
-
-**Other MEDS routes:**
-
-- [MEDS-Extract 0.9.2](https://github.com/mmcdermott/MEDS_extract): Converter framework used by most MEDS-DEV dataset ETLs; read at commit 1ba1191.
-- [meds_etl 0.3.11](https://github.com/Medical-Event-Data-Standard/meds_etl): Older converter collection (OMOP and others); read at main 319ed76.
-
-## MEDS-DEV status
-
-This dataset has no entry in `src/MEDS_DEV/datasets` at MEDS-DEV commit `ec07466`.
+- [MEDS-DEV-L001](../findings/MEDS-DEV-L001.md) (MEDS-DEV): In-hospital mortality tasks miss deaths stamped after the discharge that ends the stay
+- [MEDS-DEV-L002](../findings/MEDS-DEV-L002.md) (MEDS-DEV): 'death' defaults to MEDS_DEATH, but datasets may override it and its meaning differs by dataset
+- [MEDS-DEV-L003](../findings/MEDS-DEV-L003.md) (MEDS-DEV): With date-only deaths, post-discharge mortality counts in-hospital deaths and the dead stay in discharge cohorts
+- [MEDS-DEV-L004](../findings/MEDS-DEV-L004.md) (MEDS-DEV): The phenotyping tasks were removed on 8 December 2026 because their label lay before the prediction time
+- [MEDS-DEV-L005](../findings/MEDS-DEV-L005.md) (MEDS-DEV): ICU-transfer tasks on ICU-only databases measure a timestamp artefact (AUROC up to 0.999)
+- [MEDS-DEV-L007](../findings/MEDS-DEV-L007.md) (MEDS-DEV): Splits are per subject, so they protect against leakage only when a subject is a person
+- [MEDS-DEV-M001](../findings/MEDS-DEV-M001.md) (MEDS-DEV): Record-end censoring is not modelled: a fixed-horizon window that runs past the end of the record gives a negative label
+- [MEDS-DEV-M004](../findings/MEDS-DEV-M004.md) (MEDS-DEV): Tasks that need follow-up the dataset lacks can still be listed: only zero-day death follow-up was audited
+- [MEDS-DEV-T001](../findings/MEDS-DEV-T001.md) (MEDS-DEV): ACES merges all rows of a subject at one timestamp into a single event, so order within a timestamp does not exist
+- [MEDS-DEV-T003](../findings/MEDS-DEV-T003.md) (MEDS-DEV): prediction_time is inclusive: a prediction at a discharge timestamp may use everything stamped at that timestamp
+- [MEDS-DEV-T005](../findings/MEDS-DEV-T005.md) (MEDS-DEV): Static (null-time) rows are dropped by ACES unless used as patient_demographics, but every model sample can read them
+- [MEDS-DEV-C001](../findings/MEDS-DEV-C001.md) (MEDS-DEV): Derived predicates are evaluated per timestamp after aggregation: and() can join different rows
+- [MEDS-DEV-C002](../findings/MEDS-DEV-C002.md) (MEDS-DEV): Range-only predicates (code: null) do not work: the 2025 abnormal-lab tasks gave all-negative labels
+- [MEDS-DEV-C004](../findings/MEDS-DEV-C004.md) (MEDS-DEV): Lab thresholds live in each dataset's predicates, in that dataset's units; the task file's numbers are guidance only
+- [MEDS-DEV-C005](../findings/MEDS-DEV-C005.md) (MEDS-DEV): Lab predicates are exact code strings that embed item and unit, so an ETL rename silently empties them
+- [MEDS-DEV-S005](../findings/MEDS-DEV-S005.md) (MEDS-DEV): Hospital predicates are aliased to ICU events in ICU-only datasets, so 'hospital' tasks become ICU tasks
+- [MEDS-DEV-S006](../findings/MEDS-DEV-S006.md) (MEDS-DEV): Predicate files are written for one pinned ETL release, but nothing checks which release built the data
 
 ## Defining tasks on this dataset
 
@@ -170,9 +104,13 @@ This dataset has no MEDS-DEV entry at commit `ec07466`, so no predicates are def
 - [MEDS-DEV-E003](../findings/MEDS-DEV-E003.md) <span class="sev sev-medium">medium</span> MEDS-Extract's default split is a random 80/10/10 draw of subject IDs with seed 1
 - [MEDS-DEV-S014](../findings/MEDS-DEV-S014.md) <span class="sev sev-medium">medium</span> The 2026-11 audit restricted sex-specific outcomes and redefined 'new' diagnoses; earlier results differ
 
-## Findings
+## MEDS-DEV status
 
-### Information leakage
+This dataset has no entry in `src/MEDS_DEV/datasets` at MEDS-DEV commit `ec07466`.
+
+### Findings about the MEDS-DEV entry
+
+Task listings and predicates in MEDS-DEV for this dataset.
 
 #### MEDS-DEV-L001 · In-hospital mortality tasks miss deaths stamped after the discharge that ends the stay { #MEDS-DEV-L001 }
 
@@ -234,8 +172,6 @@ Until the November 2026 audit, 59 new-diagnosis and disease-progression tasks ke
 
 Problems: [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) [`leakage:death-source`](../problems/leakage/death-source.md) [`missing:informative`](../problems/missing/informative.md) · Evidence: [EV-0405](../evidence/eICU.md#EV-0405) ([Medical-Event-Data-Standard/MEDS-DEV#404](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/404)), [EV-1503](../evidence/MEDS-DEV.md#EV-1503) ([Medical-Event-Data-Standard/MEDS-DEV#398](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/398)) · [finding page](../findings/MEDS-DEV-L006.md)
 
-### Missing data
-
 #### MEDS-DEV-M001 · Record-end censoring is not modelled: a fixed-horizon window that runs past the end of the record gives a negative label { #MEDS-DEV-M001 }
 
 <span class="sev sev-high">high</span> · scope: meds-dev · verified · version ACES 0.8.2
@@ -278,8 +214,6 @@ A window that ends at an event (end: start -> discharge_or_death) has no realisa
 
 Problems: [`etl:known-bug`](../problems/etl/known-bug.md) [`missing:informative`](../problems/missing/informative.md) · Evidence: [EV-1516](../evidence/MEDS-DEV.md#EV-1516) ([justin13601/ACES#232](https://github.com/justin13601/ACES/issues/232)), [EV-1517](../evidence/MEDS-DEV.md#EV-1517) ([github.com/justin13601/ACES/releases/tag/0.8.1](https://github.com/justin13601/ACES/releases/tag/0.8.1)) · [finding page](../findings/MEDS-DEV-M005.md)
 
-### Time and structure
-
 #### MEDS-DEV-T001 · ACES merges all rows of a subject at one timestamp into a single event, so order within a timestamp does not exist { #MEDS-DEV-T001 }
 
 <span class="sev sev-high">high</span> · scope: meds-dev · verified · version ACES 0.8.2
@@ -309,16 +243,6 @@ In MEDS a null time marks a static measurement. ACES removes all null-timestamp 
 **Mitigation.** Read the ETL's static event definitions and confirm that every null-time code is known before the first prediction time.
 
 Problems: [`leakage:outcome-in-static`](../problems/leakage/outcome-in-static.md) [`leakage:future-info-static`](../problems/leakage/future-info-static.md) · Evidence: [EV-1479](../evidence/MEDS-DEV.md#EV-1479) ([Medical-Event-Data-Standard/meds@9300f35: README.md#L96-L102](https://github.com/Medical-Event-Data-Standard/meds/blob/9300f35f0ee06cb60edd67d2c21f9e2dfa46d90b/README.md#L96-L102)), [EV-1480](../evidence/MEDS-DEV.md#EV-1480) ([justin13601/ACES@0634ed5: src/aces/query.py#L243-L249](https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/query.py#L243-L249)), [EV-1481](../evidence/MEDS-DEV.md#EV-1481) ([justin13601/ACES@0634ed5: README.md#L318-L320](https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/README.md#L318-L320)), [EV-1482](../evidence/MEDS-DEV.md#EV-1482) ([justin13601/ACES#168](https://github.com/justin13601/ACES/issues/168)) · [finding page](../findings/MEDS-DEV-T005.md)
-
-#### MEDS-DEV-T002 · MEDS only requires sorting by time; the order of rows with equal timestamps depends on the ETL tool { #MEDS-DEV-T002 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · inferred · version MEDS 0.4.1
-
-The MEDS standard requires a subject's rows to be contiguous and sorted by time and says nothing about rows with equal times (a proposal to encode sorting rules in the schema is open). The converters differ: MEDS-Extract concatenates the per-table event files in configuration order and sorts stably by subject and time, so ties follow the order of the event configuration, not of the source rows; meds_etl sorts by subject, time and code, so ties are in alphabetical code order. Sequence models that read rows in file order therefore see a tool-dependent order within a timestamp, which carries no clinical meaning and can differ between two builds of one dataset.
-
-**Mitigation.** Treat rows that share a timestamp as an unordered set.
-
-Problems: [`time:ties-ordering`](../problems/time/ties-ordering.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1471](../evidence/MEDS-DEV.md#EV-1471) ([Medical-Event-Data-Standard/meds@9300f35: README.md#L506-L510](https://github.com/Medical-Event-Data-Standard/meds/blob/9300f35f0ee06cb60edd67d2c21f9e2dfa46d90b/README.md#L506-L510)), [EV-1472](../evidence/MEDS-DEV.md#EV-1472) ([Medical-Event-Data-Standard/meds#94](https://github.com/Medical-Event-Data-Standard/meds/issues/94)), [EV-1473](../evidence/MEDS-DEV.md#EV-1473) ([mmcdermott/MEDS_extract#105](https://github.com/mmcdermott/MEDS_extract/issues/105)), [EV-1474](../evidence/MEDS-DEV.md#EV-1474) ([mmcdermott/MEDS_extract@1ba1191: src/MEDS_extract/merge_to_MEDS_cohort/merge_to_MEDS_cohort.py#L330-L354](https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/src/MEDS_extract/merge_to_MEDS_cohort/merge_to_MEDS_cohort.py#L330-L354)), [EV-1475](../evidence/MEDS-DEV.md#EV-1475) ([Medical-Event-Data-Standard/meds_etl@319ed76: src/meds_etl/unsorted.py#L237](https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/unsorted.py#L237)) · [finding page](../findings/MEDS-DEV-T002.md)
 
 #### MEDS-DEV-T004 · Events at exactly the prediction timestamp count as input, never as outcome, in the standard window pattern { #MEDS-DEV-T004 }
 
@@ -375,8 +299,6 @@ Problems: [`time:resolution`](../problems/time/resolution.md) · Evidence: [EV-1
 A temporal window of size zero (end: start + 0d) is merged away when ACES builds its window tree: constraints on it are ignored and a row is extracted anyway, and a zero-length label window fails with a ColumnNotFoundError. The report was made against es-aces 0.7.3 and is still open, with a fix proposed in an open pull request. A task that wants to test 'what is stamped at exactly this instant' cannot rely on a zero-length window.
 
 Problems: [`etl:known-bug`](../problems/etl/known-bug.md) [`time:ties-ordering`](../problems/time/ties-ordering.md) · Evidence: [EV-1494](../evidence/MEDS-DEV.md#EV-1494) ([justin13601/ACES#212](https://github.com/justin13601/ACES/issues/212)), [EV-1495](../evidence/MEDS-DEV.md#EV-1495) ([justin13601/ACES#242](https://github.com/justin13601/ACES/pull/242)) · [finding page](../findings/MEDS-DEV-T011.md)
-
-### Coding systems, units and values
 
 #### MEDS-DEV-C001 · Derived predicates are evaluated per timestamp after aggregation: and() can join different rows { #MEDS-DEV-C001 }
 
@@ -450,40 +372,6 @@ With ACES 0.6.1 a predicate that combined a regex code with value_min returned t
 
 Problems: [`etl:known-bug`](../problems/etl/known-bug.md) · Evidence: [EV-1536](../evidence/MEDS-DEV.md#EV-1536) ([justin13601/ACES#156](https://github.com/justin13601/ACES/issues/156)), [EV-1537](../evidence/MEDS-DEV.md#EV-1537) ([justin13601/ACES#165](https://github.com/justin13601/ACES/pull/165)) · [finding page](../findings/MEDS-DEV-C007.md)
 
-### ETL particulars
-
-#### MEDS-DEV-E002 · MEDS-Extract drops rows whose code has a null component or whose time cannot be parsed leniently { #MEDS-DEV-E002 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version MEDS-Extract 0.9.2
-
-In MEDS-Extract 0.7 and later a code built from several columns is null when any component is null, and the row is dropped unless the configuration coalesces the component (for example a missing unit to 'UNK'). Timestamp formats are strict by default (extraction aborts on a mismatch); with the lenient form an unparsable time becomes null and the row is dropped, since a non-static event may not have a null time. Both drops are logged as warnings, not written to the data. Whether lab results without a unit exist in a MEDS build is therefore a per-ETL configuration choice.
-
-Problems: [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`missing:units`](../problems/missing/units.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1572](../evidence/MEDS-DEV.md#EV-1572) ([mmcdermott/MEDS_extract@1ba1191: README.md#L802-L809](https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/README.md#L802-L809)), [EV-1573](../evidence/MEDS-DEV.md#EV-1573) ([mmcdermott/MEDS_extract@1ba1191: README.md#L889-L895](https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/README.md#L889-L895)), [EV-1574](../evidence/MEDS-DEV.md#EV-1574) ([mmcdermott/MEDS_extract@1ba1191: README.md#L30-L38](https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/README.md#L30-L38)) · [finding page](../findings/MEDS-DEV-E002.md)
-
-#### MEDS-DEV-E003 · MEDS-Extract's default split is a random 80/10/10 draw of subject IDs with seed 1 { #MEDS-DEV-E003 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · inferred · version MEDS-Extract 0.9.2
-
-Unless an ETL passes external splits, MEDS-Extract shuffles the subject IDs with seed 1 and assigns 80% to train, 10% to tuning and 10% to held_out. The split ignores time, site and any official split of the source benchmark, and it is a function of the whole subject list, so adding or removing subjects in a new source or ETL version reassigns everyone. Held-out sets from two builds are not the same patients. Overlapping external splits are accepted without error and duplicate a subject's events across shards (open bug).
-
-Problems: [`leakage:split`](../problems/leakage/split.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1575](../evidence/MEDS-DEV.md#EV-1575) ([mmcdermott/MEDS_extract@1ba1191: src/MEDS_extract/split_and_shard_subjects/split_and_shard_subjects.py#L19-L24](https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/src/MEDS_extract/split_and_shard_subjects/split_and_shard_subjects.py#L19-L24)), [EV-1576](../evidence/MEDS-DEV.md#EV-1576) ([mmcdermott/MEDS_extract@1ba1191: src/MEDS_extract/split_and_shard_subjects/split_and_shard_subjects.py#L121-L122](https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/src/MEDS_extract/split_and_shard_subjects/split_and_shard_subjects.py#L121-L122)), [EV-1577](../evidence/MEDS-DEV.md#EV-1577) ([mmcdermott/MEDS_extract#223](https://github.com/mmcdermott/MEDS_extract/issues/223)), [EV-1578](../evidence/MEDS-DEV.md#EV-1578) ([mmcdermott/MEDS_transforms#404](https://github.com/mmcdermott/MEDS_transforms/issues/404)) · [finding page](../findings/MEDS-DEV-E003.md)
-
-#### MEDS-DEV-E004 · meds_etl's OMOP converter places date-only times at 23:59:59 and writes no subject splits { #MEDS-DEV-E004 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · inferred · version meds_etl 0.3.11 (commit 319ed76)
-
-In meds_etl's OMOP converter every event time is parsed with an end-of-day rule: a value that has only a date becomes 23:59:59 of that day. Date-only conditions, procedures, deaths and visit ends therefore sit at the last second of the day, after the timed events of that day, and tie with each other; rows are then sorted by subject, time and code. A discharge recorded with a time earlier that day precedes a date-only death of the same day. The converter's source contains no code that writes subject_splits.parquet, so splits must come from elsewhere.
-
-Problems: [`time:date-only`](../problems/time/date-only.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`time:ties-ordering`](../problems/time/ties-ordering.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1579](../evidence/MEDS-DEV.md#EV-1579) ([Medical-Event-Data-Standard/meds_etl@319ed76: src/meds_etl/omop.py#L119-L138](https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py#L119-L138)), [EV-1580](../evidence/MEDS-DEV.md#EV-1580) ([Medical-Event-Data-Standard/meds_etl@319ed76: src/meds_etl/omop.py#L188-L196](https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py#L188-L196)), [EV-1475](../evidence/MEDS-DEV.md#EV-1475) ([Medical-Event-Data-Standard/meds_etl@319ed76: src/meds_etl/unsorted.py#L237](https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/unsorted.py#L237)) · [finding page](../findings/MEDS-DEV-E004.md)
-
-#### MEDS-DEV-E005 · MEDS has no field for units: they sit in the code string, a row column or code metadata, depending on the ETL { #MEDS-DEV-E005 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version MEDS 0.4.1
-
-MEDS 0.4.1 defines no unit field. ETLs record the unit of numeric_value in the code string (for example LAB//50912//mg/dL), in a row-level column under varying names, or in an extra column of codes.parquet. A November 2026 proposal reports that across 14 MEDS datasets the share of numeric events whose unit can be found anywhere ranges from 1% to 99%. ACES can filter on a unit only when it is in the code or named through other_cols, so whether a threshold predicate is unit-safe depends on the ETL's choice.
-
-Problems: [`missing:units`](../problems/missing/units.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-1581](../evidence/MEDS-DEV.md#EV-1581) ([Medical-Event-Data-Standard/meds#112](https://github.com/Medical-Event-Data-Standard/meds/issues/112)), [EV-1582](../evidence/MEDS-DEV.md#EV-1582) ([justin13601/ACES@0634ed5: docs/source/configuration.md#L81-L84](https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/docs/source/configuration.md#L81-L84)) · [finding page](../findings/MEDS-DEV-E005.md)
-
 #### MEDS-DEV-E006 · The end of a subject's record is just its last event; MEDS has no end-of-observation marker { #MEDS-DEV-E006 }
 
 <span class="sev sev-medium">medium</span> · scope: meds-dev · verified · version MEDS 0.4.1
@@ -491,16 +379,6 @@ Problems: [`missing:units`](../problems/missing/units.md) [`coding:value-convent
 MEDS defines no start-of-record or end-of-record code; a 2025 proposal to add one was closed with the decision to leave it to downstream developers. ACES's _RECORD_END is the subject's last timestamp. A task cannot tell 'no more data because the patient was no longer observed' from 'observed, nothing happened', nor a data cut-off from a death or discharge, unless the ETL emits its own marker.
 
 Problems: [`missing:death-followup`](../problems/missing/death-followup.md) [`missing:informative`](../problems/missing/informative.md) · Evidence: [EV-1583](../evidence/MEDS-DEV.md#EV-1583) ([Medical-Event-Data-Standard/meds#56](https://github.com/Medical-Event-Data-Standard/meds/issues/56)), [EV-1584](../evidence/MEDS-DEV.md#EV-1584) ([justin13601/ACES@0634ed5: src/aces/predicates.py#L1035-L1042](https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/src/aces/predicates.py#L1035-L1042)) · [finding page](../findings/MEDS-DEV-E006.md)
-
-#### MEDS-DEV-E001 · MEDS-Extract removes byte-identical event rows, so repeated identical measurements become one event { #MEDS-DEV-E001 }
-
-<span class="sev sev-low">low</span> · scope: etl · verified · version MEDS-Extract 0.9.2
-
-MEDS-Extract de-duplicates by default (unique_by: '*' in merge_to_MEDS_cohort): two source rows that give the same subject, time, code and values in every extracted column collapse into one event. A table that records the same value twice at one timestamp yields one event, which lowers the counts ACES sees. What counts as identical depends on the extracted columns: release 0.7 added a source_block provenance column, after which otherwise identical events from two source tables were no longer merged (reported on a MIMIC-IV plus MIMIC-IV-ED pipeline). Event counts can thus differ between ETL versions built on different MEDS-Extract releases.
-
-Problems: [`etl:design-choice`](../problems/etl/design-choice.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-1569](../evidence/MEDS-DEV.md#EV-1569) ([mmcdermott/MEDS_extract@1ba1191: README.md#L265-L272](https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/README.md#L265-L272)), [EV-1474](../evidence/MEDS-DEV.md#EV-1474) ([mmcdermott/MEDS_extract@1ba1191: src/MEDS_extract/merge_to_MEDS_cohort/merge_to_MEDS_cohort.py#L330-L354](https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/src/MEDS_extract/merge_to_MEDS_cohort/merge_to_MEDS_cohort.py#L330-L354)), [EV-1570](../evidence/MEDS-DEV.md#EV-1570) ([mmcdermott/MEDS_extract#299](https://github.com/mmcdermott/MEDS_extract/issues/299)), [EV-1571](../evidence/MEDS-DEV.md#EV-1571) ([mmcdermott/MEDS_extract#324](https://github.com/mmcdermott/MEDS_extract/issues/324)) · [finding page](../findings/MEDS-DEV-E001.md)
-
-### MEDS-DEV status
 
 #### MEDS-DEV-S005 · Hospital predicates are aliased to ICU events in ICU-only datasets, so 'hospital' tasks become ICU tasks { #MEDS-DEV-S005 }
 
@@ -616,8 +494,6 @@ src/MEDS_DEV/tasks/README.md says the label appears 'in the boolean_label column
 
 Problems: [`quality:documentation-drift`](../problems/quality/documentation-drift.md) · Evidence: [EV-1561](../evidence/MEDS-DEV.md#EV-1561) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/README.md#L12-L15](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/README.md#L12-L15)) · [finding page](../findings/MEDS-DEV-S010.md)
 
-### Identity and versions
-
 #### MEDS-DEV-I001 · MEDS-DEV at commit ec07466: 252 task files, 19 dataset folders, ACES 0.8.2 and meds 0.4.1 pinned { #MEDS-DEV-I001 }
 
 <span class="sev sev-info">info</span> · scope: meds-dev · verified · version MEDS-DEV ec07466
@@ -625,6 +501,122 @@ Problems: [`quality:documentation-drift`](../problems/quality/documentation-drif
 This entry describes MEDS-DEV at commit ec07466 (8 December 2026, after release 0.2.0 of 9 November 2026). The repository holds 252 ACES task files under src/MEDS_DEV/tasks and 19 dataset folders, each with a predicates.yaml and a requirements.txt that pins one ETL release. It pins meds==0.4.1, es-aces==0.8.2 and meds-eval==0.1.1, supports only binary classification, and reports AUROC as its primary metric. Task definitions, predicate files and listings changed almost daily in November and December 2026, so any statement about MEDS-DEV needs the commit it was read at.
 
 Problems: [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-1464](../evidence/MEDS-DEV.md#EV-1464) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: pyproject.toml#L35](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/pyproject.toml#L35)), [EV-1465](../evidence/MEDS-DEV.md#EV-1465) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: README.md#L146-L147](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/README.md#L146-L147)), [EV-1466](../evidence/MEDS-DEV.md#EV-1466) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: README.md#L309-L310](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/README.md#L309-L310)), [EV-1467](../evidence/MEDS-DEV.md#EV-1467) ([github.com/Medical-Event-Data-Standard/MEDS-DEV/releases](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/releases)) · [finding page](../findings/MEDS-DEV-I001.md)
+
+## MEDS ETL
+
+| | |
+|---|---|
+| Repository | [github.com/justin13601/ACES](https://github.com/justin13601/ACES) |
+| Version read | ACES 0.8.2 |
+| Commit read | `0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943` |
+| Released | 2026-11-20 |
+| Builds on | polars; meds >=0.4,&lt;0.6 |
+
+The 'ETL' of this entry is the tool chain: ACES for task extraction, MEDS-Extract 0.9.2 and meds_etl (main 319ed76) for conversion, meds 0.4.1 for the schema. MEDS-Transforms was not read in depth.
+
+**Other MEDS routes:**
+
+- [MEDS-Extract 0.9.2](https://github.com/mmcdermott/MEDS_extract): Converter framework used by most MEDS-DEV dataset ETLs; read at commit 1ba1191.
+- [meds_etl 0.3.11](https://github.com/Medical-Event-Data-Standard/meds_etl): Older converter collection (OMOP and others); read at main 319ed76.
+
+### Findings about the ETL
+
+Behaviour of the MEDS ETL at the release that was read. Problems that the ETL has since fixed are removed from this page and listed under [resolved ETL issues](../sources/resolved.md).
+
+#### MEDS-DEV-T002 · MEDS only requires sorting by time; the order of rows with equal timestamps depends on the ETL tool { #MEDS-DEV-T002 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · inferred · version MEDS 0.4.1
+
+The MEDS standard requires a subject's rows to be contiguous and sorted by time and says nothing about rows with equal times (a proposal to encode sorting rules in the schema is open). The converters differ: MEDS-Extract concatenates the per-table event files in configuration order and sorts stably by subject and time, so ties follow the order of the event configuration, not of the source rows; meds_etl sorts by subject, time and code, so ties are in alphabetical code order. Sequence models that read rows in file order therefore see a tool-dependent order within a timestamp, which carries no clinical meaning and can differ between two builds of one dataset.
+
+**Mitigation.** Treat rows that share a timestamp as an unordered set.
+
+Problems: [`time:ties-ordering`](../problems/time/ties-ordering.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1471](../evidence/MEDS-DEV.md#EV-1471) ([Medical-Event-Data-Standard/meds@9300f35: README.md#L506-L510](https://github.com/Medical-Event-Data-Standard/meds/blob/9300f35f0ee06cb60edd67d2c21f9e2dfa46d90b/README.md#L506-L510)), [EV-1472](../evidence/MEDS-DEV.md#EV-1472) ([Medical-Event-Data-Standard/meds#94](https://github.com/Medical-Event-Data-Standard/meds/issues/94)), [EV-1473](../evidence/MEDS-DEV.md#EV-1473) ([mmcdermott/MEDS_extract#105](https://github.com/mmcdermott/MEDS_extract/issues/105)), [EV-1474](../evidence/MEDS-DEV.md#EV-1474) ([mmcdermott/MEDS_extract@1ba1191: src/MEDS_extract/merge_to_MEDS_cohort/merge_to_MEDS_cohort.py#L330-L354](https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/src/MEDS_extract/merge_to_MEDS_cohort/merge_to_MEDS_cohort.py#L330-L354)), [EV-1475](../evidence/MEDS-DEV.md#EV-1475) ([Medical-Event-Data-Standard/meds_etl@319ed76: src/meds_etl/unsorted.py#L237](https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/unsorted.py#L237)) · [finding page](../findings/MEDS-DEV-T002.md)
+
+#### MEDS-DEV-E002 · MEDS-Extract drops rows whose code has a null component or whose time cannot be parsed leniently { #MEDS-DEV-E002 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · verified · version MEDS-Extract 0.9.2
+
+In MEDS-Extract 0.7 and later a code built from several columns is null when any component is null, and the row is dropped unless the configuration coalesces the component (for example a missing unit to 'UNK'). Timestamp formats are strict by default (extraction aborts on a mismatch); with the lenient form an unparsable time becomes null and the row is dropped, since a non-static event may not have a null time. Both drops are logged as warnings, not written to the data. Whether lab results without a unit exist in a MEDS build is therefore a per-ETL configuration choice.
+
+Problems: [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`missing:units`](../problems/missing/units.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1572](../evidence/MEDS-DEV.md#EV-1572) ([mmcdermott/MEDS_extract@1ba1191: README.md#L802-L809](https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/README.md#L802-L809)), [EV-1573](../evidence/MEDS-DEV.md#EV-1573) ([mmcdermott/MEDS_extract@1ba1191: README.md#L889-L895](https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/README.md#L889-L895)), [EV-1574](../evidence/MEDS-DEV.md#EV-1574) ([mmcdermott/MEDS_extract@1ba1191: README.md#L30-L38](https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/README.md#L30-L38)) · [finding page](../findings/MEDS-DEV-E002.md)
+
+#### MEDS-DEV-E003 · MEDS-Extract's default split is a random 80/10/10 draw of subject IDs with seed 1 { #MEDS-DEV-E003 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · inferred · version MEDS-Extract 0.9.2
+
+Unless an ETL passes external splits, MEDS-Extract shuffles the subject IDs with seed 1 and assigns 80% to train, 10% to tuning and 10% to held_out. The split ignores time, site and any official split of the source benchmark, and it is a function of the whole subject list, so adding or removing subjects in a new source or ETL version reassigns everyone. Held-out sets from two builds are not the same patients. Overlapping external splits are accepted without error and duplicate a subject's events across shards (open bug).
+
+Problems: [`leakage:split`](../problems/leakage/split.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1575](../evidence/MEDS-DEV.md#EV-1575) ([mmcdermott/MEDS_extract@1ba1191: src/MEDS_extract/split_and_shard_subjects/split_and_shard_subjects.py#L19-L24](https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/src/MEDS_extract/split_and_shard_subjects/split_and_shard_subjects.py#L19-L24)), [EV-1576](../evidence/MEDS-DEV.md#EV-1576) ([mmcdermott/MEDS_extract@1ba1191: src/MEDS_extract/split_and_shard_subjects/split_and_shard_subjects.py#L121-L122](https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/src/MEDS_extract/split_and_shard_subjects/split_and_shard_subjects.py#L121-L122)), [EV-1577](../evidence/MEDS-DEV.md#EV-1577) ([mmcdermott/MEDS_extract#223](https://github.com/mmcdermott/MEDS_extract/issues/223)), [EV-1578](../evidence/MEDS-DEV.md#EV-1578) ([mmcdermott/MEDS_transforms#404](https://github.com/mmcdermott/MEDS_transforms/issues/404)) · [finding page](../findings/MEDS-DEV-E003.md)
+
+#### MEDS-DEV-E004 · meds_etl's OMOP converter places date-only times at 23:59:59 and writes no subject splits { #MEDS-DEV-E004 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · inferred · version meds_etl 0.3.11 (commit 319ed76)
+
+In meds_etl's OMOP converter every event time is parsed with an end-of-day rule: a value that has only a date becomes 23:59:59 of that day. Date-only conditions, procedures, deaths and visit ends therefore sit at the last second of the day, after the timed events of that day, and tie with each other; rows are then sorted by subject, time and code. A discharge recorded with a time earlier that day precedes a date-only death of the same day. The converter's source contains no code that writes subject_splits.parquet, so splits must come from elsewhere.
+
+Problems: [`time:date-only`](../problems/time/date-only.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`time:ties-ordering`](../problems/time/ties-ordering.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1579](../evidence/MEDS-DEV.md#EV-1579) ([Medical-Event-Data-Standard/meds_etl@319ed76: src/meds_etl/omop.py#L119-L138](https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py#L119-L138)), [EV-1580](../evidence/MEDS-DEV.md#EV-1580) ([Medical-Event-Data-Standard/meds_etl@319ed76: src/meds_etl/omop.py#L188-L196](https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py#L188-L196)), [EV-1475](../evidence/MEDS-DEV.md#EV-1475) ([Medical-Event-Data-Standard/meds_etl@319ed76: src/meds_etl/unsorted.py#L237](https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/unsorted.py#L237)) · [finding page](../findings/MEDS-DEV-E004.md)
+
+#### MEDS-DEV-E005 · MEDS has no field for units: they sit in the code string, a row column or code metadata, depending on the ETL { #MEDS-DEV-E005 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · verified · version MEDS 0.4.1
+
+MEDS 0.4.1 defines no unit field. ETLs record the unit of numeric_value in the code string (for example LAB//50912//mg/dL), in a row-level column under varying names, or in an extra column of codes.parquet. A November 2026 proposal reports that across 14 MEDS datasets the share of numeric events whose unit can be found anywhere ranges from 1% to 99%. ACES can filter on a unit only when it is in the code or named through other_cols, so whether a threshold predicate is unit-safe depends on the ETL's choice.
+
+Problems: [`missing:units`](../problems/missing/units.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-1581](../evidence/MEDS-DEV.md#EV-1581) ([Medical-Event-Data-Standard/meds#112](https://github.com/Medical-Event-Data-Standard/meds/issues/112)), [EV-1582](../evidence/MEDS-DEV.md#EV-1582) ([justin13601/ACES@0634ed5: docs/source/configuration.md#L81-L84](https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/docs/source/configuration.md#L81-L84)) · [finding page](../findings/MEDS-DEV-E005.md)
+
+#### MEDS-DEV-E001 · MEDS-Extract removes byte-identical event rows, so repeated identical measurements become one event { #MEDS-DEV-E001 }
+
+<span class="sev sev-low">low</span> · scope: etl · verified · version MEDS-Extract 0.9.2
+
+MEDS-Extract de-duplicates by default (unique_by: '*' in merge_to_MEDS_cohort): two source rows that give the same subject, time, code and values in every extracted column collapse into one event. A table that records the same value twice at one timestamp yields one event, which lowers the counts ACES sees. What counts as identical depends on the extracted columns: release 0.7 added a source_block provenance column, after which otherwise identical events from two source tables were no longer merged (reported on a MIMIC-IV plus MIMIC-IV-ED pipeline). Event counts can thus differ between ETL versions built on different MEDS-Extract releases.
+
+Problems: [`etl:design-choice`](../problems/etl/design-choice.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-1569](../evidence/MEDS-DEV.md#EV-1569) ([mmcdermott/MEDS_extract@1ba1191: README.md#L265-L272](https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/README.md#L265-L272)), [EV-1474](../evidence/MEDS-DEV.md#EV-1474) ([mmcdermott/MEDS_extract@1ba1191: src/MEDS_extract/merge_to_MEDS_cohort/merge_to_MEDS_cohort.py#L330-L354](https://github.com/mmcdermott/MEDS_extract/blob/1ba119132acdf582994b59b02c95510b24db3e07/src/MEDS_extract/merge_to_MEDS_cohort/merge_to_MEDS_cohort.py#L330-L354)), [EV-1570](../evidence/MEDS-DEV.md#EV-1570) ([mmcdermott/MEDS_extract#299](https://github.com/mmcdermott/MEDS_extract/issues/299)), [EV-1571](../evidence/MEDS-DEV.md#EV-1571) ([mmcdermott/MEDS_extract#324](https://github.com/mmcdermott/MEDS_extract/issues/324)) · [finding page](../findings/MEDS-DEV-E001.md)
+
+## Identity
+
+| | |
+|---|---|
+| Host | GitHub (Medical-Event-Data-Standard, justin13601, mmcdermott) |
+| Landing page | [github.com/Medical-Event-Data-Standard/MEDS-DEV](https://github.com/Medical-Event-Data-Standard/MEDS-DEV) |
+| Access | Open-source code; the benchmark's datasets each have their own access rules |
+| Licence | MEDS-DEV and MEDS-Extract carry a LICENSE file (MEDS-Extract: MIT per its CITATION.cff); others not checked |
+| Latest version | MEDS-DEV 0.2.0 (main read at ec07466) |
+| Released | 2026-11-09 |
+| Version checked at | [github.com/Medical-Event-Data-Standard/MEDS-DEV/releases](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/releases) |
+| Population | n/a |
+| Sites | n/a |
+| Years | n/a |
+| Sizes (as publicly reported) | 252 task files and 19 dataset folders at commit ec07466 (counted in the clone) ([source](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV)) |
+
+### Versions
+
+| Version | Date | What changed | Source | Findings checked against it |
+|---|---|---|---|---|
+| <a id="version-MEDS-DEV-0.2.0-main-read-at-ec07466"></a>MEDS-DEV 0.2.0 (main read at ec07466) (latest) | 2026-11-09 |  |  |  |
+| <a id="version-ACES-0.8.2"></a>ACES 0.8.2 | 2026-11-20 | Version pinned by MEDS-DEV (es-aces==0.8.2); read at commit 0634ed5. Restores MEDS_BIRTH rows dropped in 0.8.0 and 0.8.1. Also used for findings about earlier ACES behaviour, which name the affected versions in their text. | [source](https://github.com/justin13601/ACES/releases/tag/0.8.2) | 17 |
+| <a id="version-MEDS-0.4.1"></a>MEDS 0.4.1 | 2025-11-05 | Latest release of the meds schema package and the version pinned by MEDS-DEV; repository read at commit 9300f35 (2026-11-13). | [source](https://github.com/Medical-Event-Data-Standard/meds/releases/tag/0.4.1) | 4 |
+| <a id="version-MEDS-DEV-ec07466"></a>MEDS-DEV ec07466 | 2026-12-08 | MEDS-DEV main at commit ec07466, after release 0.2.0 (2026-11-09). 252 task files, 19 dataset folders; phenotyping tasks removed (PR #477) and the 10-per-split listing rule applied (PR #419). | [source](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/commit/ec074667122d11295a34cf8743fd713b45f00a81) | 27 |
+| <a id="version-MEDS-Extract-0.9.2"></a>MEDS-Extract 0.9.2 | 2026-11-20 | Tag 0.9.2 of mmcdermott/MEDS_extract, read at commit 1ba1191. | [source](https://github.com/mmcdermott/MEDS_extract/releases/tag/0.9.2) | 3 |
+| <a id="version-meds_etl-0.3.11-commit-319ed76"></a>meds_etl 0.3.11 (commit 319ed76) | 2025-07-07 | Latest release 0.3.11 (2025-07-07); source read at main commit 319ed76 (2026-11-28), which is ahead of that release. | [source](https://github.com/Medical-Event-Data-Standard/meds_etl/releases) | 1 |
+| <a id="version-MEDS-DEV-0.2.0"></a>MEDS-DEV 0.2.0 | 2026-11-09 | Latest tagged MEDS-DEV release; not used as a dataset_version. | [source](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/releases) |  |
+| <a id="version-MEDS-DEV-0.1.0"></a>MEDS-DEV 0.1.0 | 2026-11-02 | Earlier release. | [source](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/releases) |  |
+| <a id="version-MEDS-DEV-0.0.14"></a>MEDS-DEV 0.0.14 | 2025-03-13 | Last release of the 2025 series. | [source](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/releases) |  |
+| <a id="version-ACES-0.8.1"></a>ACES 0.8.1 | 2026-11-19 | Never-closing event-bound windows dropped; 1-microsecond tie fix. | [source](https://github.com/justin13601/ACES/releases/tag/0.8.1) |  |
+| <a id="version-ACES-0.8.0"></a>ACES 0.8.0 | 2026-11-18 | Chronological window bounds; MEDS_BIRTH rows dropped (reverted in 0.8.2); trigger every/until; descendants_of. | [source](https://github.com/justin13601/ACES/releases/tag/0.8.0) |  |
+| <a id="version-ACES-0.7.4"></a>ACES 0.7.4 | 2026-11-09 | Fix for window-offset mutation across repeated queries. | [source](https://github.com/justin13601/ACES/releases/tag/0.7.4) |  |
+| <a id="version-ACES-0.7.3"></a>ACES 0.7.3 | 2026-04-21 | Version MEDS-DEV pinned from 2026-10-26 until the 0.8 series. | [source](https://github.com/justin13601/ACES/releases) |  |
+| <a id="version-MEDS-0.4.0"></a>MEDS 0.4.0 | 2025-05-03 | Earlier schema release. | [source](https://github.com/Medical-Event-Data-Standard/meds/releases) |  |
+| <a id="version-MEDS-Transforms-0.7.4"></a>MEDS-Transforms 0.7.4 | 2026-12-01 | Latest release of mmcdermott/MEDS_transforms; listed only, not read in depth. | [source](https://github.com/mmcdermott/MEDS_transforms/releases) |  |
+| <a id="version-meds-eval-0.1.1"></a>meds-eval 0.1.1 |  | Version pinned by MEDS-DEV; repository README read at commit 9dfe25c (2026-12-04). | [source](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/pyproject.toml#L35) |  |
+
+## Structure and time
+
+MEDS: one row per measurement with subject_id, time (microsecond timestamp, null for static rows), code and numeric_value (float32); rows of a subject are contiguous and sorted by time, with no rule for equal times. Splits are per subject (train, tuning, held_out). ACES: rows are aggregated to one event per (subject, timestamp); windows have inclusive or exclusive bounds; labels are binary; prediction_time is the inclusive end of the usable data.
+
+## Coding systems and units
+
+MEDS prescribes only MEDS_BIRTH and MEDS_DEATH (alone or as a prefix); all other codes are chosen by each ETL, usually as //-separated strings that may embed item identifiers and units. There is no unit field.
 
 ## Tables and components
 

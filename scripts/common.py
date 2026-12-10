@@ -42,6 +42,9 @@ CATEGORY = {
     "I": "Identity and versions",
 }
 CATEGORY_ORDER = ["L", "M", "T", "C", "Q", "E", "S", "I"]
+# Where a finding lives: the source data, the MEDS ETL, or the MEDS-DEV entry. Data problems come first.
+SCOPE_ORDER = ["dataset", "meds-dev", "etl"]
+SCOPE_LABEL = {"dataset": "data", "meds-dev": "MEDS-DEV", "etl": "ETL"}
 SEVERITY_ORDER = {"high": 0, "medium": 1, "low": 2, "info": 3}
 STATUS_ORDER = {"not-possible": 0, "supported-with-caveat": 1, "unknown": 2, "supported": 3}
 EVIDENCE_TYPES = ["docs", "code", "issue", "pr", "discussion", "paper", "release-notes", "landing-page"]

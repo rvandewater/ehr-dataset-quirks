@@ -80,6 +80,9 @@ Given an ACES task configuration and a target dataset, look up, in this order:
 | `related` | Other findings: same_as = the same problem in another dataset; related_to = any other close relation. Edges are symmetric. |
 | `verification` (required) | verified: stated in a source that was opened; inferred: concluded from reading code or configuration, not stated; unverified: reported second-hand or could not be confirmed. One of: `verified`, `inferred`, `unverified`. |
 | `date_checked` (required) |  |
+| `status` | resolved: the ETL or MEDS-DEV has fixed the problem at its current default branch. Resolved findings are left out of the pages and the graph and listed on sources/resolved. One of: `open`, `resolved`. |
+| `resolved_by` | Pull requests, commits or releases that fixed the problem. |
+| `resolved_note` | What was fixed and since when. |
 
 ## Rules for using the records
 

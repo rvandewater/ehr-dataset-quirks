@@ -62,76 +62,179 @@ tags:
 
 The high-severity findings: each can silently invalidate a common task or a cross-dataset comparison.
 
-- [INSPECT-L001](../findings/INSPECT-L001.md): The CT study time, the benchmark's prediction time, is not in the EHR; only a date-only billing code CPT4/71275 is
-- [INSPECT-L002](../findings/INSPECT-L002.md): With the billing guard, the CTPA billing code moves to the visit end: 32% of triggers sit at hospital discharge
-- [INSPECT-L003](../findings/INSPECT-L003.md): PE labels come from an NLP model on report impressions; the paper shifts PE prediction 24 h before the CT to avoid feature leakage
-- [INSPECT-L005](../findings/INSPECT-L005.md): Stanford's MEDS release keeps unknown times at midnight and does not move billing diagnoses
-- [INSPECT-T001](../findings/INSPECT-T001.md): Deaths are date-only: 67% of deaths within 32 days of discharge fall on the discharge date
-- [INSPECT-T002](../findings/INSPECT-T002.md): Stanford's MEDS release has no discharge events
-- [INSPECT-T003](../findings/INSPECT-T003.md): Hospital admissions need Stanford-local visit strings; Visit/IP alone is not a stay
+- [INSPECT-L001](../findings/INSPECT-L001.md) (data): The CT study time, the benchmark's prediction time, is not in the EHR; only a date-only billing code CPT4/71275 is
+- [INSPECT-L003](../findings/INSPECT-L003.md) (data): PE labels come from an NLP model on report impressions; the paper shifts PE prediction 24 h before the CT to avoid feature leakage
+- [INSPECT-T001](../findings/INSPECT-T001.md) (data): Deaths are date-only: 67% of deaths within 32 days of discharge fall on the discharge date
+- [INSPECT-L002](../findings/INSPECT-L002.md) (MEDS-DEV): With the billing guard, the CTPA billing code moves to the visit end: 32% of triggers sit at hospital discharge
+- [INSPECT-T003](../findings/INSPECT-T003.md) (MEDS-DEV): Hospital admissions need Stanford-local visit strings; Visit/IP alone is not a stay
+- [INSPECT-L005](../findings/INSPECT-L005.md) (ETL): Stanford's MEDS release keeps unknown times at midnight and does not move billing diagnoses
+- [INSPECT-T002](../findings/INSPECT-T002.md) (ETL): Stanford's MEDS release has no discharge events
 
-## Identity
+## Problems in the data
 
-| | |
-|---|---|
-| Host | Redivis (EHR); Stanford AIMI (images, impressions, cohort and mapping files) |
-| Landing page | [redivis.com/datasets/dzc6-9jyt6gapt](https://redivis.com/datasets/dzc6-9jyt6gapt) |
-| Access | INSPECT Data Set License 1.0, CITI training, verified institutional email (Redivis); separate AIMI agreement for images |
-| Licence | INSPECT Data Set License 1.0 (non-commercial research) |
-| Latest version | v1.2 |
-| Released | 2025-04-18 |
-| Version checked at | [redivis.com/api/v1/datasets/shahlab.inspect_ehr:dzc6/versions](https://redivis.com/api/v1/datasets/shahlab.inspect_ehr:dzc6/versions) |
-| DOI | [10.57761/ak51-d519 (Redivis EHR); 10.71718/tme3-kj32 (AIMI dataset)](https://doi.org/10.57761/ak51-d519 (Redivis EHR); 10.71718/tme3-kj32 (AIMI dataset)) |
-| Population | Adults (18 to 89) with a CTPA study, random sample of studies 2000-2021 |
-| Sites | Stanford Medicine (Stanford Health Care, Stanford Children's) |
-| Years | 2000-2021 (source period per paper; released dates are shifted) |
-| Sizes (as publicly reported) | patients paper: 19402; ctpa studies: 23248; omop person rows: 19390; omop death rows: 3148; omop measurement rows: 161127516; omop visit occurrence rows: 4256308 (Paper (patients, studies); Redivis table overview (row counts)) |
+Properties of the source dataset itself. Every MEDS build inherits them, whichever ETL produced it, so check them when defining or porting a task.
 
-### Versions
+### Information leakage
 
-| Version | Date | What changed | Source | Findings checked against it |
-|---|---|---|---|---|
-| <a id="version-v1.2"></a>v1.2 (latest) | 2025-04-18 |  |  | 28 |
-| <a id="version-v1.0"></a>v1.0 | 2024-06-19 | No public notes (creation date from the Redivis API) | [source](https://redivis.com/api/v1/datasets/shahlab.inspect_ehr:dzc6/versions) |  |
-| <a id="version-v1.1"></a>v1.1 | 2025-01-22 | No public notes (creation date from the Redivis API) | [source](https://redivis.com/api/v1/datasets/shahlab.inspect_ehr:dzc6/versions) |  |
+#### INSPECT-L001 · The CT study time, the benchmark's prediction time, is not in the EHR; only a date-only billing code CPT4/71275 is { #INSPECT-L001 }
 
-## Structure and time
+<span class="sev sev-high">high</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
 
-Person-level OMOP record with overlapping visits and visit_detail segments; dates shifted per patient; unknown times stored as midnight in the source; CT study times only in the AIMI mapping file.
+INSPECT's tasks predict at the time of the CTPA study, which comes from the cohort file distributed with the images. The CT acquisition date cannot be released; the ordering datetime used in the paper is in a study-mapping file on AIMI. In the Redivis EHR the timed CTPA order rows have concept 0 and are dropped by meds_etl; what remains is the billing code CPT4/71275, date-only, usually twice per study, for about 80% of subjects. MEDS-DEV's after_ctpa tasks therefore predict at the start of the CT day and skip that day.
 
-## Coding systems and units
+**Mitigation.** For exact reproduction join the official study-mapping/cohort file and use its prediction times. With the billing code, predict before the CT day and exclude that day from the inputs.
 
-ICD10CM, ICD9CM, CPT4, LOINC, RxNorm, SNOMED, Visit, Stanford-local STANFORD_* vocabularies.
+Problems: [`time:date-only`](../problems/time/date-only.md) [`missing:linkage`](../problems/missing/linkage.md) [`meds-dev:task-support`](../problems/meds-dev/task-support.md) · Evidence: [EV-0875](../evidence/INSPECT.md#EV-0875) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT/README.md)), [EV-0876](../evidence/INSPECT.md#EV-0876) ([som-shahlab/INSPECT_public#13](https://github.com/som-shahlab/INSPECT_public/issues/13)), [EV-0856](../evidence/EHRSHOT.md#EV-0856) ([Medical-Event-Data-Standard/MEDS-DEV#393](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/393)) · [finding page](../findings/INSPECT-L001.md)
 
-## MEDS ETL
+#### INSPECT-L003 · PE labels come from an NLP model on report impressions; the paper shifts PE prediction 24 h before the CT to avoid feature leakage { #INSPECT-L003 }
 
-| | |
-|---|---|
-| Repository | [github.com/Medical-Event-Data-Standard/meds_etl](https://github.com/Medical-Event-Data-Standard/meds_etl) |
-| Version read | 0.3.9.dev11+gba0eec1 as stated by MEDS-DEV; code read at main |
-| Commit read | `319ed765ff2b9b9dddd43bfc5693501cb1d738bb` |
-| Builds on | MEDS 0.3.3 |
+<span class="sev sev-high">high</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
 
-Stanford's MEDS release is not built by MEDS-DEV. Rows with concept 0 and no fallback are dropped; no splits file; visit end only as an 'end' column.
+The pulmonary-embolism label is the output of a Clinical Longformer classifier on radiology impression sections (threshold 0.5), not a manual annotation. For the EHR modality the paper moves the PE prediction time to 24 hours before the CTPA 'to avoid feature leakage'. The Redivis note table has no text, so the label cannot be rebuilt from the EHR, and diagnosis codes for PE recorded around the scan reveal it.
 
-**Tables mapped:** person; visit_occurrence; visit_detail; condition_occurrence; procedure_occurrence; drug_exposure; measurement; observation; death; note; device_exposure
+**Mitigation.** Use the official label file for PE; never derive a PE label from codes at or after the scan and call it INSPECT's.
 
-**Tables not mapped:** observation_period; condition_era; drug_era; payer_plan_period; provider/care_site/location
+Problems: [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) [`missing:modality`](../problems/missing/modality.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-0878](../evidence/INSPECT.md#EV-0878) ([arxiv.org/abs/2311.10798v1](https://arxiv.org/abs/2311.10798v1)), [EV-0875](../evidence/INSPECT.md#EV-0875) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT/README.md)) · [finding page](../findings/INSPECT-L003.md)
 
-**Other MEDS routes:**
+#### INSPECT-L006 · Dates are shifted per patient (2100-2200 style); image, report and EHR are linked only through mapping files { #INSPECT-L006 }
 
-- [OMOP_MEDS 0.7.0 (MEDS-DEV INSPECT-OMOP)](https://github.com/rvandewater/OMOP_MEDS): prefer_source=true, midnight_is_unknown_time=auto, billing guard on
-- [FEMR 0.0.20 (original benchmark code)](https://github.com/som-shahlab/INSPECT_public): Needs a FEMR extract; newer tutorial at som-shahlab/tte-pretraining
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
 
-ETLs and releases in the graph: [OMOP_MEDS](../etls.md#OMOP_MEDS), [meds_etl](../etls.md#meds_etl).
+Each patient's dates are shifted by a random amount, so calendar time is unusable and CT, report and EHR cannot be aligned by date across releases. Linkage relies on files published later on AIMI (study_mapping, splits), whose absence was reported in several issues; one issue reported inconsistent IDs between images and reports in an early release.
 
-## MEDS-DEV status
+Problems: [`time:date-shifted`](../problems/time/date-shifted.md) [`missing:linkage`](../problems/missing/linkage.md) [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) · Evidence: [EV-0878](../evidence/INSPECT.md#EV-0878) ([arxiv.org/abs/2311.10798v1](https://arxiv.org/abs/2311.10798v1)), [EV-0881](../evidence/INSPECT.md#EV-0881) ([som-shahlab/INSPECT_public#10](https://github.com/som-shahlab/INSPECT_public/issues/10)), [EV-0882](../evidence/INSPECT.md#EV-0882) ([som-shahlab/INSPECT_public#6](https://github.com/som-shahlab/INSPECT_public/issues/6)), [EV-0883](../evidence/INSPECT.md#EV-0883) ([som-shahlab/INSPECT_public#3](https://github.com/som-shahlab/INSPECT_public/issues/3)) · [finding page](../findings/INSPECT-L006.md)
 
-ETL version used by MEDS-DEV: INSPECT: Stanford's meds_etl release (not built); INSPECT-OMOP: OMOP_MEDS 0.7.0
+#### INSPECT-L007 · Official splits are per patient and exclude RSPECT/RadFusion overlap; INSPECT-OMOP uses random splits { #INSPECT-L007 }
 
-Counted from supported_datasets; READMEs say 69 and 179.
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
 
-Task counts and the list of tasks are in the next section.
+The paper splits 80/5/15 by patient and keeps studies overlapping with RSPECT and RadFusion out of opposite splits. Stanford's MEDS release has no subject_splits.parquet; the official split is in the cohort/splits file on AIMI. MEDS-DEV's INSPECT-OMOP draws random 80/10/10 splits.
+
+**Mitigation.** Use the official splits when combining with imaging models pretrained on RSPECT/RadFusion.
+
+Problems: [`leakage:split`](../problems/leakage/split.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) · Evidence: [EV-0878](../evidence/INSPECT.md#EV-0878) ([arxiv.org/abs/2311.10798v1](https://arxiv.org/abs/2311.10798v1)), [EV-0875](../evidence/INSPECT.md#EV-0875) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT/README.md)), [EV-0877](../evidence/INSPECT.md#EV-0877) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md)), [EV-0884](../evidence/INSPECT.md#EV-0884) ([som-shahlab/INSPECT_public#7](https://github.com/som-shahlab/INSPECT_public/issues/7)) · [finding page](../findings/INSPECT-L007.md)
+
+### Missing data
+
+#### INSPECT-M001 · The note table has 9.7 million rows and no text; only report impressions are released, with the images { #INSPECT-M001 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
+
+Redivis states that all clinical note text is redacted. The released text is the radiology impression section, distributed with the images on AIMI, not the full report.
+
+Problems: [`missing:modality`](../problems/missing/modality.md) · Evidence: [EV-0886](../evidence/INSPECT.md#EV-0886) ([redivis.com/datasets/dzc6-9jyt6gapt](https://redivis.com/datasets/dzc6-9jyt6gapt)), [EV-0878](../evidence/INSPECT.md#EV-0878) ([arxiv.org/abs/2311.10798v1](https://arxiv.org/abs/2311.10798v1)) · [finding page](../findings/INSPECT-M001.md)
+
+#### INSPECT-M002 · Pulmonary-hypertension labels: source codes were not released, so the public code reads labels from the cohort file { #INSPECT-M002 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
+
+The paper defines 12-month PH by 29 ICD codes. In the public code the source-code labeler is commented out ('we aren't currently releasing source codes due to PHI issues') and labels come from the cohort file. MEDS-DEV rebuilds PH from ICD10CM I27.x and ICD9CM 416.x; including I27.82 changes prevalence from 9.1% to 12.0%, and about two thirds of positives had an earlier diagnosis.
+
+**Mitigation.** Exclude patients with a prior PH code if the task is meant as incident PH.
+
+Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) [`meds-dev:predicates`](../problems/meds-dev/predicates.md) · Evidence: [EV-0879](../evidence/INSPECT.md#EV-0879) ([som-shahlab/INSPECT_public@01f5830: ehr/2_generate_labels_and_features.py](https://github.com/som-shahlab/INSPECT_public/blob/01f58306a08453619afac6ab7ca5e158be697d07/ehr/2_generate_labels_and_features.py)), [EV-0887](../evidence/INSPECT.md#EV-0887) ([som-shahlab/INSPECT_public#19](https://github.com/som-shahlab/INSPECT_public/issues/19)), [EV-0875](../evidence/INSPECT.md#EV-0875) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT/README.md)) · [finding page](../findings/INSPECT-M002.md)
+
+#### INSPECT-M005 · The cohort is a random sample of CTPA studies from one centre, selected on having an impression { #INSPECT-M005 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
+
+From about 156,000 CTPA cases (2000-2021; the paper gives 155,950 and 155,590) 26,475 were sampled and reduced to 23,248 studies of 19,402 patients with a usable impression. Every patient has had a CTPA, so the population is one of suspected PE, at Stanford Health Care and Stanford Children's.
+
+**Mitigation.** Treat general tasks (ICU, labs, readmission) on INSPECT as tasks on CTPA patients.
+
+Problems: [`leakage:cohort-selection`](../problems/leakage/cohort-selection.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-0878](../evidence/INSPECT.md#EV-0878) ([arxiv.org/abs/2311.10798v1](https://arxiv.org/abs/2311.10798v1)), [EV-0888](../evidence/INSPECT.md#EV-0888) ([som-shahlab/INSPECT_public@01f5830: cohort/2.%20Define%20Cohort.py](https://github.com/som-shahlab/INSPECT_public/blob/01f58306a08453619afac6ab7ca5e158be697d07/cohort/2.%20Define%20Cohort.py)) · [finding page](../findings/INSPECT-M005.md)
+
+#### INSPECT-M003 · Adults only, age capped: under 18 and 90 or older removed { #INSPECT-M003 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
+
+Minors are removed; the paper says patients over 89 are removed and Redivis says 90 or older.
+
+Problems: [`missing:partial-cohort`](../problems/missing/partial-cohort.md) [`time:age-capped`](../problems/time/age-capped.md) · Evidence: [EV-0878](../evidence/INSPECT.md#EV-0878) ([arxiv.org/abs/2311.10798v1](https://arxiv.org/abs/2311.10798v1)), [EV-0886](../evidence/INSPECT.md#EV-0886) ([redivis.com/datasets/dzc6-9jyt6gapt](https://redivis.com/datasets/dzc6-9jyt6gapt)) · [finding page](../findings/INSPECT-M003.md)
+
+#### INSPECT-M004 · HIV results and provider names are redacted { #INSPECT-M004 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
+
+Redivis lists redaction of HIV results and of provider names. Absence of an HIV result is not evidence of no test.
+
+Problems: [`missing:censored-values`](../problems/missing/censored-values.md) · Evidence: [EV-0886](../evidence/INSPECT.md#EV-0886) ([redivis.com/datasets/dzc6-9jyt6gapt](https://redivis.com/datasets/dzc6-9jyt6gapt)) · [finding page](../findings/INSPECT-M004.md)
+
+#### INSPECT-M006 · Not all studies are contrast-enhanced CTPA { #INSPECT-M006 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
+
+A maintainer explains that scans were found through 'CTPA' and 'PE' strings in procedure_source_value and that about 65.9% (15,325 of 23,248) of study descriptions mention contrast.
+
+Problems: [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-0889](../evidence/INSPECT.md#EV-0889) ([som-shahlab/INSPECT_public#12](https://github.com/som-shahlab/INSPECT_public/issues/12)) · [finding page](../findings/INSPECT-M006.md)
+
+### Time and structure
+
+#### INSPECT-T001 · Deaths are date-only: 67% of deaths within 32 days of discharge fall on the discharge date { #INSPECT-T001 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
+
+Deaths have no time and are placed at 23:59:59, after a same-day discharge. In INSPECT-OMOP 44% of all deaths are on a discharge date, and in-hospital mortality computed by ordering is 0.1-0.3%. MEDS-DEV does not list in-hospital, in-ICU, post-discharge or readmission-or-death tasks; an open PR proposes counting deaths up to 24 h after discharge. The paper describes mortality as in-hospital mortality events provided by STARR-OMOP, so deaths outside the hospital may be missing.
+
+**Mitigation.** Use day-granular fixed-horizon mortality; state that out-of-hospital death capture is undocumented.
+
+Problems: [`time:date-only`](../problems/time/date-only.md) [`leakage:death-source`](../problems/leakage/death-source.md) [`missing:death-followup`](../problems/missing/death-followup.md) · Evidence: [EV-0877](../evidence/INSPECT.md#EV-0877) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md)), [EV-0459](../evidence/AUMCdb.md#EV-0459) ([Medical-Event-Data-Standard/MEDS-DEV#475](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/475)), [EV-0878](../evidence/INSPECT.md#EV-0878) ([arxiv.org/abs/2311.10798v1](https://arxiv.org/abs/2311.10798v1)) · [finding page](../findings/INSPECT-T001.md)
+
+#### INSPECT-T004 · ICU stays come as several visit_detail segments; visit_detail source concepts are always 0 { #INSPECT-T004 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
+
+ICU is visit_detail concept 32037 (Visit/OMOP4822460). 15% of subjects have an ICU stay, median 48 h; a stay can consist of several segments, and visit_detail_source_concept_id is always 0. A similar place-of-service concept is excluded by MEDS-DEV.
+
+Problems: [`structure:stay-definition`](../problems/structure/stay-definition.md) [`coding:local-ids`](../problems/coding/local-ids.md) · Evidence: [EV-0877](../evidence/INSPECT.md#EV-0877) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md)), [EV-0885](../evidence/INSPECT.md#EV-0885) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT/predicates.yaml)) · [finding page](../findings/INSPECT-T004.md)
+
+### Coding systems, units and values
+
+#### INSPECT-C001 · Lab predicates need INSPECT-specific exclusions (WBC 6690-2 partly per uL, haemoglobin and bicarbonate codes) { #INSPECT-C001 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
+
+MEDS-DEV excludes LOINC/6690-2 for white cells because values are partly per microlitre, uses LOINC/20584-9, and excludes LOINC/20509-6 and 5794-3 for haemoglobin and LOINC/22735-5 and pCO2 codes for bicarbonate. The same LOINC code does not carry the same unit as in EHRSHOT in every case.
+
+Problems: [`missing:mixed-units`](../problems/missing/mixed-units.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) [`meds-dev:predicates`](../problems/meds-dev/predicates.md) · Evidence: [EV-0885](../evidence/INSPECT.md#EV-0885) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT/predicates.yaml)) · [finding page](../findings/INSPECT-C001.md)
+
+### Data quality
+
+#### INSPECT-Q001 · Three patient counts: 19,402 (paper), 19,438 (AIMI page), 19,390 (Redivis) { #INSPECT-Q001 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
+
+The paper and website give 19,402 patients, the AIMI page 19,438, and the Redivis person table has 19,390 rows. The AIMI page also says its first release has 20,078 CT scans and 21,266 impressions pending PHI review, against 23,248 studies.
+
+**Mitigation.** Report the counts of the files actually used.
+
+Problems: [`quality:documentation-drift`](../problems/quality/documentation-drift.md) [`identity:version-change`](../problems/identity/version-change.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-0878](../evidence/INSPECT.md#EV-0878) ([arxiv.org/abs/2311.10798v1](https://arxiv.org/abs/2311.10798v1)), [EV-0894](../evidence/INSPECT.md#EV-0894) ([aimi.stanford.edu/datasets/inspect-Multimodal-Dataset-for-Pulmonary-Embolism-...](https://aimi.stanford.edu/datasets/inspect-Multimodal-Dataset-for-Pulmonary-Embolism-Diagnosis-and-Prognosis)), [EV-0886](../evidence/INSPECT.md#EV-0886) ([redivis.com/datasets/dzc6-9jyt6gapt](https://redivis.com/datasets/dzc6-9jyt6gapt)) · [finding page](../findings/INSPECT-Q001.md)
+
+#### INSPECT-Q002 · The DOI on the AIMI page and in MEDS-DEV belongs to another dataset { #INSPECT-Q002 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
+
+10.71718/aqrb-et67, given on the AIMI INSPECT page and in MEDS-DEV's INSPECT entry, is registered at DataCite as 'LERA: Lower Extremity Radiographs'. INSPECT's AIMI DOI is 10.71718/tme3-kj32; the Redivis EHR has 10.57761/ak51-d519.
+
+Problems: [`quality:documentation-drift`](../problems/quality/documentation-drift.md) · Evidence: [EV-0895](../evidence/INSPECT.md#EV-0895) ([api.datacite.org/dois/10.71718/aqrb-et67](https://api.datacite.org/dois/10.71718/aqrb-et67)), [EV-0896](../evidence/INSPECT.md#EV-0896) ([api.datacite.org/dois/10.71718/tme3-kj32](https://api.datacite.org/dois/10.71718/tme3-kj32)), [EV-0897](../evidence/INSPECT.md#EV-0897) ([api.datacite.org/dois/10.57761/ak51-d519](https://api.datacite.org/dois/10.57761/ak51-d519)), [EV-0898](../evidence/INSPECT.md#EV-0898) ([Medical-Event-Data-Standard/MEDS-DEV#410](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/410)) · [finding page](../findings/INSPECT-Q002.md)
+
+#### INSPECT-Q003 · Documentation is thin: website docs are EHRSHOT template text, there is no data dictionary, and the code targets FEMR 0.0.20 { #INSPECT-Q003 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
+
+The inspect-website docs pages still contain EHRSHOT template text; an open issue asks for a data dictionary; the benchmark code expects a FEMR extract and was reported incompatible with the Redivis data.
+
+Problems: [`quality:documentation-drift`](../problems/quality/documentation-drift.md) · Evidence: [EV-0900](../evidence/INSPECT.md#EV-0900) ([som-shahlab/inspect-website@3cb6449: content/docs](https://github.com/som-shahlab/inspect-website/blob/3cb6449aa5a5a75c342a74dc87b7db1ba05527e3/content/docs)), [EV-0901](../evidence/INSPECT.md#EV-0901) ([som-shahlab/INSPECT_public#20](https://github.com/som-shahlab/INSPECT_public/issues/20)), [EV-0881](../evidence/INSPECT.md#EV-0881) ([som-shahlab/INSPECT_public#10](https://github.com/som-shahlab/INSPECT_public/issues/10)), [EV-0902](../evidence/INSPECT.md#EV-0902) ([som-shahlab/INSPECT_public@01f5830: README.md](https://github.com/som-shahlab/INSPECT_public/blob/01f58306a08453619afac6ab7ca5e158be697d07/README.md)) · [finding page](../findings/INSPECT-Q003.md)
+
+### Identity and versions
+
+#### INSPECT-I001 · EHR and images are hosted separately, with separate licences and versions { #INSPECT-I001 }
+
+<span class="sev sev-info">info</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
+
+Images and impressions are on Stanford AIMI; the EHR is on Redivis (v1.0 2024-06-19, v1.1 2025-01-22, v1.2 2025-04-18) under the INSPECT Data Set License 1.0 with CITI training. The Redivis download contains OMOP tables plus MEDS and MEDS-reader folders.
+
+Problems: [`identity:access`](../problems/identity/access.md) [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-0903](../evidence/INSPECT.md#EV-0903) ([redivis.com/api/v1/datasets/shahlab.inspect_ehr:dzc6/versions](https://redivis.com/api/v1/datasets/shahlab.inspect_ehr:dzc6/versions)), [EV-0886](../evidence/INSPECT.md#EV-0886) ([redivis.com/datasets/dzc6-9jyt6gapt](https://redivis.com/datasets/dzc6-9jyt6gapt)), [EV-0904](../evidence/INSPECT.md#EV-0904) ([som-shahlab/INSPECT_public#17](https://github.com/som-shahlab/INSPECT_public/issues/17)) · [finding page](../findings/INSPECT-I001.md)
 
 ## Defining tasks on this dataset
 
@@ -542,19 +645,17 @@ How the MEDS-DEV entry defines the standard predicates (MEDS-DEV commit `ec07466
 - [INSPECT-E001](../findings/INSPECT-E001.md) <span class="sev sev-medium">medium</span> Visit-less billing copies stay on their date under OMOP_MEDS 0.7.0: 190,929 rows in INSPECT v1.2
 - [INSPECT-S003](../findings/INSPECT-S003.md) <span class="sev sev-medium">medium</span> Diagnosis-based prevalences shift between OMOP_MEDS 0.6.0 and 0.7.0
 
-## Findings
+## MEDS-DEV status
 
-### Information leakage
+ETL version used by MEDS-DEV: INSPECT: Stanford's meds_etl release (not built); INSPECT-OMOP: OMOP_MEDS 0.7.0
 
-#### INSPECT-L001 · The CT study time, the benchmark's prediction time, is not in the EHR; only a date-only billing code CPT4/71275 is { #INSPECT-L001 }
+Counted from supported_datasets; READMEs say 69 and 179.
 
-<span class="sev sev-high">high</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
+Task counts and the list of tasks are in the next section.
 
-INSPECT's tasks predict at the time of the CTPA study, which comes from the cohort file distributed with the images. The CT acquisition date cannot be released; the ordering datetime used in the paper is in a study-mapping file on AIMI. In the Redivis EHR the timed CTPA order rows have concept 0 and are dropped by meds_etl; what remains is the billing code CPT4/71275, date-only, usually twice per study, for about 80% of subjects. MEDS-DEV's after_ctpa tasks therefore predict at the start of the CT day and skip that day.
+### Findings about the MEDS-DEV entry
 
-**Mitigation.** For exact reproduction join the official study-mapping/cohort file and use its prediction times. With the billing code, predict before the CT day and exclude that day from the inputs.
-
-Problems: [`time:date-only`](../problems/time/date-only.md) [`missing:linkage`](../problems/missing/linkage.md) [`meds-dev:task-support`](../problems/meds-dev/task-support.md) · Evidence: [EV-0875](../evidence/INSPECT.md#EV-0875) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT/README.md)), [EV-0876](../evidence/INSPECT.md#EV-0876) ([som-shahlab/INSPECT_public#13](https://github.com/som-shahlab/INSPECT_public/issues/13)), [EV-0856](../evidence/EHRSHOT.md#EV-0856) ([Medical-Event-Data-Standard/MEDS-DEV#393](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/393)) · [finding page](../findings/INSPECT-L001.md)
+Task listings and predicates in MEDS-DEV for this dataset.
 
 #### INSPECT-L002 · With the billing guard, the CTPA billing code moves to the visit end: 32% of triggers sit at hospital discharge { #INSPECT-L002 }
 
@@ -566,26 +667,6 @@ In INSPECT-OMOP (OMOP_MEDS 0.7.0, billing_leak_guard on) CPT 71275 is moved to t
 
 Problems: [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`meds-dev:task-support`](../problems/meds-dev/task-support.md) · Evidence: [EV-0877](../evidence/INSPECT.md#EV-0877) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md)) · [finding page](../findings/INSPECT-L002.md)
 
-#### INSPECT-L003 · PE labels come from an NLP model on report impressions; the paper shifts PE prediction 24 h before the CT to avoid feature leakage { #INSPECT-L003 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
-
-The pulmonary-embolism label is the output of a Clinical Longformer classifier on radiology impression sections (threshold 0.5), not a manual annotation. For the EHR modality the paper moves the PE prediction time to 24 hours before the CTPA 'to avoid feature leakage'. The Redivis note table has no text, so the label cannot be rebuilt from the EHR, and diagnosis codes for PE recorded around the scan reveal it.
-
-**Mitigation.** Use the official label file for PE; never derive a PE label from codes at or after the scan and call it INSPECT's.
-
-Problems: [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) [`missing:modality`](../problems/missing/modality.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-0878](../evidence/INSPECT.md#EV-0878) ([arxiv.org/abs/2311.10798v1](https://arxiv.org/abs/2311.10798v1)), [EV-0875](../evidence/INSPECT.md#EV-0875) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT/README.md)) · [finding page](../findings/INSPECT-L003.md)
-
-#### INSPECT-L005 · Stanford's MEDS release keeps unknown times at midnight and does not move billing diagnoses { #INSPECT-L005 }
-
-<span class="sev sev-high">high</span> · scope: etl · verified · version v1.2 (Redivis INSPECT EHR)
-
-The MEDS folders on Redivis were made with meds_etl_omop, which moves a value to 23:59:59 only when it has no time part and keeps STARR's midnight-filled datetimes at 00:00:00. It has no billing-code guard and stores the visit end only in an 'end' column. Under OMOP_MEDS 0.6.0, 18% of INSPECT events were at midnight; with 0.7.0 and the auto rule 1.9% are, and 17.1% sit at 23:59:59.
-
-**Mitigation.** On the meds_etl release, treat same-day events as unordered and do not feed the 'end' column to a model. Prefer an OMOP_MEDS >= 0.7.0 build with midnight_is_unknown_time=auto.
-
-Problems: [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`leakage:future-info-static`](../problems/leakage/future-info-static.md) · Evidence: [EV-0880](../evidence/INSPECT.md#EV-0880) ([Medical-Event-Data-Standard/meds_etl@319ed76: src/meds_etl/omop.py](https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py)), [EV-0847](../evidence/EHRSHOT.md#EV-0847) ([rvandewater/OMOP_MEDS#54](https://github.com/rvandewater/OMOP_MEDS/issues/54)), [EV-0877](../evidence/INSPECT.md#EV-0877) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md)) · [finding page](../findings/INSPECT-L005.md)
-
 #### INSPECT-L004 · Censored cases are dropped by INSPECT and counted as negatives by MEDS-DEV { #INSPECT-L004 }
 
 <span class="sev sev-medium">medium</span> · scope: meds-dev · verified · version v1.2 (Redivis INSPECT EHR)
@@ -593,98 +674,6 @@ Problems: [`time:placeholder-timestamps`](../problems/time/placeholder-timestamp
 INSPECT excludes patients whose follow-up is shorter than the horizon from training and evaluation (labels 'Censored' are skipped; 5-18% per task). ACES cannot express this, so MEDS-DEV labels them negative. Prevalences differ accordingly: readmission 4.6/11.6/14.7% in MEDS-DEV against 3.7/9.4/12.2% in the paper's Table 4, mortality 5.4/11.2/13.5% against 5.2/10.3/12.5%.
 
 Problems: [`missing:death-followup`](../problems/missing/death-followup.md) [`missing:informative`](../problems/missing/informative.md) [`meds-dev:task-support`](../problems/meds-dev/task-support.md) · Evidence: [EV-0875](../evidence/INSPECT.md#EV-0875) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT/README.md)), [EV-0879](../evidence/INSPECT.md#EV-0879) ([som-shahlab/INSPECT_public@01f5830: ehr/2_generate_labels_and_features.py](https://github.com/som-shahlab/INSPECT_public/blob/01f58306a08453619afac6ab7ca5e158be697d07/ehr/2_generate_labels_and_features.py)), [EV-0878](../evidence/INSPECT.md#EV-0878) ([arxiv.org/abs/2311.10798v1](https://arxiv.org/abs/2311.10798v1)) · [finding page](../findings/INSPECT-L004.md)
-
-#### INSPECT-L006 · Dates are shifted per patient (2100-2200 style); image, report and EHR are linked only through mapping files { #INSPECT-L006 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
-
-Each patient's dates are shifted by a random amount, so calendar time is unusable and CT, report and EHR cannot be aligned by date across releases. Linkage relies on files published later on AIMI (study_mapping, splits), whose absence was reported in several issues; one issue reported inconsistent IDs between images and reports in an early release.
-
-Problems: [`time:date-shifted`](../problems/time/date-shifted.md) [`missing:linkage`](../problems/missing/linkage.md) [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) · Evidence: [EV-0878](../evidence/INSPECT.md#EV-0878) ([arxiv.org/abs/2311.10798v1](https://arxiv.org/abs/2311.10798v1)), [EV-0881](../evidence/INSPECT.md#EV-0881) ([som-shahlab/INSPECT_public#10](https://github.com/som-shahlab/INSPECT_public/issues/10)), [EV-0882](../evidence/INSPECT.md#EV-0882) ([som-shahlab/INSPECT_public#6](https://github.com/som-shahlab/INSPECT_public/issues/6)), [EV-0883](../evidence/INSPECT.md#EV-0883) ([som-shahlab/INSPECT_public#3](https://github.com/som-shahlab/INSPECT_public/issues/3)) · [finding page](../findings/INSPECT-L006.md)
-
-#### INSPECT-L007 · Official splits are per patient and exclude RSPECT/RadFusion overlap; INSPECT-OMOP uses random splits { #INSPECT-L007 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
-
-The paper splits 80/5/15 by patient and keeps studies overlapping with RSPECT and RadFusion out of opposite splits. Stanford's MEDS release has no subject_splits.parquet; the official split is in the cohort/splits file on AIMI. MEDS-DEV's INSPECT-OMOP draws random 80/10/10 splits.
-
-**Mitigation.** Use the official splits when combining with imaging models pretrained on RSPECT/RadFusion.
-
-Problems: [`leakage:split`](../problems/leakage/split.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) · Evidence: [EV-0878](../evidence/INSPECT.md#EV-0878) ([arxiv.org/abs/2311.10798v1](https://arxiv.org/abs/2311.10798v1)), [EV-0875](../evidence/INSPECT.md#EV-0875) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT/README.md)), [EV-0877](../evidence/INSPECT.md#EV-0877) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md)), [EV-0884](../evidence/INSPECT.md#EV-0884) ([som-shahlab/INSPECT_public#7](https://github.com/som-shahlab/INSPECT_public/issues/7)) · [finding page](../findings/INSPECT-L007.md)
-
-### Missing data
-
-#### INSPECT-M001 · The note table has 9.7 million rows and no text; only report impressions are released, with the images { #INSPECT-M001 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
-
-Redivis states that all clinical note text is redacted. The released text is the radiology impression section, distributed with the images on AIMI, not the full report.
-
-Problems: [`missing:modality`](../problems/missing/modality.md) · Evidence: [EV-0886](../evidence/INSPECT.md#EV-0886) ([redivis.com/datasets/dzc6-9jyt6gapt](https://redivis.com/datasets/dzc6-9jyt6gapt)), [EV-0878](../evidence/INSPECT.md#EV-0878) ([arxiv.org/abs/2311.10798v1](https://arxiv.org/abs/2311.10798v1)) · [finding page](../findings/INSPECT-M001.md)
-
-#### INSPECT-M002 · Pulmonary-hypertension labels: source codes were not released, so the public code reads labels from the cohort file { #INSPECT-M002 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
-
-The paper defines 12-month PH by 29 ICD codes. In the public code the source-code labeler is commented out ('we aren't currently releasing source codes due to PHI issues') and labels come from the cohort file. MEDS-DEV rebuilds PH from ICD10CM I27.x and ICD9CM 416.x; including I27.82 changes prevalence from 9.1% to 12.0%, and about two thirds of positives had an earlier diagnosis.
-
-**Mitigation.** Exclude patients with a prior PH code if the task is meant as incident PH.
-
-Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) [`meds-dev:predicates`](../problems/meds-dev/predicates.md) · Evidence: [EV-0879](../evidence/INSPECT.md#EV-0879) ([som-shahlab/INSPECT_public@01f5830: ehr/2_generate_labels_and_features.py](https://github.com/som-shahlab/INSPECT_public/blob/01f58306a08453619afac6ab7ca5e158be697d07/ehr/2_generate_labels_and_features.py)), [EV-0887](../evidence/INSPECT.md#EV-0887) ([som-shahlab/INSPECT_public#19](https://github.com/som-shahlab/INSPECT_public/issues/19)), [EV-0875](../evidence/INSPECT.md#EV-0875) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT/README.md)) · [finding page](../findings/INSPECT-M002.md)
-
-#### INSPECT-M005 · The cohort is a random sample of CTPA studies from one centre, selected on having an impression { #INSPECT-M005 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
-
-From about 156,000 CTPA cases (2000-2021; the paper gives 155,950 and 155,590) 26,475 were sampled and reduced to 23,248 studies of 19,402 patients with a usable impression. Every patient has had a CTPA, so the population is one of suspected PE, at Stanford Health Care and Stanford Children's.
-
-**Mitigation.** Treat general tasks (ICU, labs, readmission) on INSPECT as tasks on CTPA patients.
-
-Problems: [`leakage:cohort-selection`](../problems/leakage/cohort-selection.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-0878](../evidence/INSPECT.md#EV-0878) ([arxiv.org/abs/2311.10798v1](https://arxiv.org/abs/2311.10798v1)), [EV-0888](../evidence/INSPECT.md#EV-0888) ([som-shahlab/INSPECT_public@01f5830: cohort/2.%20Define%20Cohort.py](https://github.com/som-shahlab/INSPECT_public/blob/01f58306a08453619afac6ab7ca5e158be697d07/cohort/2.%20Define%20Cohort.py)) · [finding page](../findings/INSPECT-M005.md)
-
-#### INSPECT-M003 · Adults only, age capped: under 18 and 90 or older removed { #INSPECT-M003 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
-
-Minors are removed; the paper says patients over 89 are removed and Redivis says 90 or older.
-
-Problems: [`missing:partial-cohort`](../problems/missing/partial-cohort.md) [`time:age-capped`](../problems/time/age-capped.md) · Evidence: [EV-0878](../evidence/INSPECT.md#EV-0878) ([arxiv.org/abs/2311.10798v1](https://arxiv.org/abs/2311.10798v1)), [EV-0886](../evidence/INSPECT.md#EV-0886) ([redivis.com/datasets/dzc6-9jyt6gapt](https://redivis.com/datasets/dzc6-9jyt6gapt)) · [finding page](../findings/INSPECT-M003.md)
-
-#### INSPECT-M004 · HIV results and provider names are redacted { #INSPECT-M004 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
-
-Redivis lists redaction of HIV results and of provider names. Absence of an HIV result is not evidence of no test.
-
-Problems: [`missing:censored-values`](../problems/missing/censored-values.md) · Evidence: [EV-0886](../evidence/INSPECT.md#EV-0886) ([redivis.com/datasets/dzc6-9jyt6gapt](https://redivis.com/datasets/dzc6-9jyt6gapt)) · [finding page](../findings/INSPECT-M004.md)
-
-#### INSPECT-M006 · Not all studies are contrast-enhanced CTPA { #INSPECT-M006 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
-
-A maintainer explains that scans were found through 'CTPA' and 'PE' strings in procedure_source_value and that about 65.9% (15,325 of 23,248) of study descriptions mention contrast.
-
-Problems: [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-0889](../evidence/INSPECT.md#EV-0889) ([som-shahlab/INSPECT_public#12](https://github.com/som-shahlab/INSPECT_public/issues/12)) · [finding page](../findings/INSPECT-M006.md)
-
-### Time and structure
-
-#### INSPECT-T001 · Deaths are date-only: 67% of deaths within 32 days of discharge fall on the discharge date { #INSPECT-T001 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
-
-Deaths have no time and are placed at 23:59:59, after a same-day discharge. In INSPECT-OMOP 44% of all deaths are on a discharge date, and in-hospital mortality computed by ordering is 0.1-0.3%. MEDS-DEV does not list in-hospital, in-ICU, post-discharge or readmission-or-death tasks; an open PR proposes counting deaths up to 24 h after discharge. The paper describes mortality as in-hospital mortality events provided by STARR-OMOP, so deaths outside the hospital may be missing.
-
-**Mitigation.** Use day-granular fixed-horizon mortality; state that out-of-hospital death capture is undocumented.
-
-Problems: [`time:date-only`](../problems/time/date-only.md) [`leakage:death-source`](../problems/leakage/death-source.md) [`missing:death-followup`](../problems/missing/death-followup.md) · Evidence: [EV-0877](../evidence/INSPECT.md#EV-0877) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md)), [EV-0459](../evidence/AUMCdb.md#EV-0459) ([Medical-Event-Data-Standard/MEDS-DEV#475](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/475)), [EV-0878](../evidence/INSPECT.md#EV-0878) ([arxiv.org/abs/2311.10798v1](https://arxiv.org/abs/2311.10798v1)) · [finding page](../findings/INSPECT-T001.md)
-
-#### INSPECT-T002 · Stanford's MEDS release has no discharge events { #INSPECT-T002 }
-
-<span class="sev sev-high">high</span> · scope: etl · verified · version v1.2 (Redivis INSPECT EHR)
-
-meds_etl writes the visit end only into the 'end' column, and the discharged_to event it can emit is absent from the release, so there is no hospital or ICU discharge event. In INSPECT-OMOP, visit ends exist: 70% of subjects have a hospital stay, median 4.1 days, 8.5% shorter than 24 h.
-
-Problems: [`structure:stay-definition`](../problems/structure/stay-definition.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`meds-dev:task-support`](../problems/meds-dev/task-support.md) · Evidence: [EV-0875](../evidence/INSPECT.md#EV-0875) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT/README.md)), [EV-0880](../evidence/INSPECT.md#EV-0880) ([Medical-Event-Data-Standard/meds_etl@319ed76: src/meds_etl/omop.py](https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py)), [EV-0877](../evidence/INSPECT.md#EV-0877) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md)) · [finding page](../findings/INSPECT-T002.md)
 
 #### INSPECT-T003 · Hospital admissions need Stanford-local visit strings; Visit/IP alone is not a stay { #INSPECT-T003 }
 
@@ -695,80 +684,6 @@ MEDS-DEV identifies admissions with a regular expression on STANFORD_VISIT codes
 **Mitigation.** State the admission definition; results are sensitive to it by a factor of about three.
 
 Problems: [`structure:stay-definition`](../problems/structure/stay-definition.md) [`coding:local-ids`](../problems/coding/local-ids.md) [`meds-dev:predicates`](../problems/meds-dev/predicates.md) · Evidence: [EV-0885](../evidence/INSPECT.md#EV-0885) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT/predicates.yaml)), [EV-0875](../evidence/INSPECT.md#EV-0875) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT/README.md)) · [finding page](../findings/INSPECT-T003.md)
-
-#### INSPECT-T004 · ICU stays come as several visit_detail segments; visit_detail source concepts are always 0 { #INSPECT-T004 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
-
-ICU is visit_detail concept 32037 (Visit/OMOP4822460). 15% of subjects have an ICU stay, median 48 h; a stay can consist of several segments, and visit_detail_source_concept_id is always 0. A similar place-of-service concept is excluded by MEDS-DEV.
-
-Problems: [`structure:stay-definition`](../problems/structure/stay-definition.md) [`coding:local-ids`](../problems/coding/local-ids.md) · Evidence: [EV-0877](../evidence/INSPECT.md#EV-0877) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md)), [EV-0885](../evidence/INSPECT.md#EV-0885) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT/predicates.yaml)) · [finding page](../findings/INSPECT-T004.md)
-
-### Coding systems, units and values
-
-#### INSPECT-C001 · Lab predicates need INSPECT-specific exclusions (WBC 6690-2 partly per uL, haemoglobin and bicarbonate codes) { #INSPECT-C001 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
-
-MEDS-DEV excludes LOINC/6690-2 for white cells because values are partly per microlitre, uses LOINC/20584-9, and excludes LOINC/20509-6 and 5794-3 for haemoglobin and LOINC/22735-5 and pCO2 codes for bicarbonate. The same LOINC code does not carry the same unit as in EHRSHOT in every case.
-
-Problems: [`missing:mixed-units`](../problems/missing/mixed-units.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) [`meds-dev:predicates`](../problems/meds-dev/predicates.md) · Evidence: [EV-0885](../evidence/INSPECT.md#EV-0885) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT/predicates.yaml)) · [finding page](../findings/INSPECT-C001.md)
-
-#### INSPECT-C002 · Codes differ between the two MEDS builds: source codes (ICD) in Stanford's release, standard or source by option in OMOP_MEDS { #INSPECT-C002 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version v1.2 (Redivis INSPECT EHR)
-
-meds_etl prefers source concepts, so Stanford's release has ICD10CM/ICD9CM and STANFORD_* codes as '&lt;vocab>/&lt;code>'. INSPECT-OMOP is built with prefer_source=true and codes '&lt;vocab>//&lt;code>' with //start and //end suffixes. Predicates are not interchangeable.
-
-Problems: [`coding:standard-vocab`](../problems/coding/standard-vocab.md) [`coding:icd-version-mix`](../problems/coding/icd-version-mix.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0880](../evidence/INSPECT.md#EV-0880) ([Medical-Event-Data-Standard/meds_etl@319ed76: src/meds_etl/omop.py](https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py)), [EV-0877](../evidence/INSPECT.md#EV-0877) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md)), [EV-0890](../evidence/INSPECT.md#EV-0890) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT-OMOP/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/predicates.yaml)) · [finding page](../findings/INSPECT-C002.md)
-
-#### INSPECT-C003 · OMOP_MEDS before 0.7.0 dropped categorical results and built some codes from concept IDs on INSPECT { #INSPECT-C003 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version v1.2 (Redivis INSPECT EHR)
-
-On INSPECT with 0.6.0, about 11.1M observation rows and 2.1M measurement rows with only a categorical value lost it, and about 15k drug_exposure, 5k drug_era and 23k condition_era codes ended in a concept ID, some colliding with real SNOMED codes. Both were fixed in 0.7.0.
-
-Problems: [`etl:known-bug`](../problems/etl/known-bug.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-0891](../evidence/INSPECT.md#EV-0891) ([rvandewater/OMOP_MEDS#50](https://github.com/rvandewater/OMOP_MEDS/issues/50)), [EV-0892](../evidence/INSPECT.md#EV-0892) ([rvandewater/OMOP_MEDS#48](https://github.com/rvandewater/OMOP_MEDS/issues/48)), [EV-0893](../evidence/INSPECT.md#EV-0893) ([rvandewater/OMOP_MEDS@5115be6: docs/reference/upgrading.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/upgrading.md)) · [finding page](../findings/INSPECT-C003.md)
-
-### Data quality
-
-#### INSPECT-Q001 · Three patient counts: 19,402 (paper), 19,438 (AIMI page), 19,390 (Redivis) { #INSPECT-Q001 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
-
-The paper and website give 19,402 patients, the AIMI page 19,438, and the Redivis person table has 19,390 rows. The AIMI page also says its first release has 20,078 CT scans and 21,266 impressions pending PHI review, against 23,248 studies.
-
-**Mitigation.** Report the counts of the files actually used.
-
-Problems: [`quality:documentation-drift`](../problems/quality/documentation-drift.md) [`identity:version-change`](../problems/identity/version-change.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-0878](../evidence/INSPECT.md#EV-0878) ([arxiv.org/abs/2311.10798v1](https://arxiv.org/abs/2311.10798v1)), [EV-0894](../evidence/INSPECT.md#EV-0894) ([aimi.stanford.edu/datasets/inspect-Multimodal-Dataset-for-Pulmonary-Embolism-...](https://aimi.stanford.edu/datasets/inspect-Multimodal-Dataset-for-Pulmonary-Embolism-Diagnosis-and-Prognosis)), [EV-0886](../evidence/INSPECT.md#EV-0886) ([redivis.com/datasets/dzc6-9jyt6gapt](https://redivis.com/datasets/dzc6-9jyt6gapt)) · [finding page](../findings/INSPECT-Q001.md)
-
-#### INSPECT-Q002 · The DOI on the AIMI page and in MEDS-DEV belongs to another dataset { #INSPECT-Q002 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
-
-10.71718/aqrb-et67, given on the AIMI INSPECT page and in MEDS-DEV's INSPECT entry, is registered at DataCite as 'LERA: Lower Extremity Radiographs'. INSPECT's AIMI DOI is 10.71718/tme3-kj32; the Redivis EHR has 10.57761/ak51-d519.
-
-Problems: [`quality:documentation-drift`](../problems/quality/documentation-drift.md) · Evidence: [EV-0895](../evidence/INSPECT.md#EV-0895) ([api.datacite.org/dois/10.71718/aqrb-et67](https://api.datacite.org/dois/10.71718/aqrb-et67)), [EV-0896](../evidence/INSPECT.md#EV-0896) ([api.datacite.org/dois/10.71718/tme3-kj32](https://api.datacite.org/dois/10.71718/tme3-kj32)), [EV-0897](../evidence/INSPECT.md#EV-0897) ([api.datacite.org/dois/10.57761/ak51-d519](https://api.datacite.org/dois/10.57761/ak51-d519)), [EV-0898](../evidence/INSPECT.md#EV-0898) ([Medical-Event-Data-Standard/MEDS-DEV#410](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/410)) · [finding page](../findings/INSPECT-Q002.md)
-
-#### INSPECT-Q003 · Documentation is thin: website docs are EHRSHOT template text, there is no data dictionary, and the code targets FEMR 0.0.20 { #INSPECT-Q003 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
-
-The inspect-website docs pages still contain EHRSHOT template text; an open issue asks for a data dictionary; the benchmark code expects a FEMR extract and was reported incompatible with the Redivis data.
-
-Problems: [`quality:documentation-drift`](../problems/quality/documentation-drift.md) · Evidence: [EV-0900](../evidence/INSPECT.md#EV-0900) ([som-shahlab/inspect-website@3cb6449: content/docs](https://github.com/som-shahlab/inspect-website/blob/3cb6449aa5a5a75c342a74dc87b7db1ba05527e3/content/docs)), [EV-0901](../evidence/INSPECT.md#EV-0901) ([som-shahlab/INSPECT_public#20](https://github.com/som-shahlab/INSPECT_public/issues/20)), [EV-0881](../evidence/INSPECT.md#EV-0881) ([som-shahlab/INSPECT_public#10](https://github.com/som-shahlab/INSPECT_public/issues/10)), [EV-0902](../evidence/INSPECT.md#EV-0902) ([som-shahlab/INSPECT_public@01f5830: README.md](https://github.com/som-shahlab/INSPECT_public/blob/01f58306a08453619afac6ab7ca5e158be697d07/README.md)) · [finding page](../findings/INSPECT-Q003.md)
-
-### ETL particulars
-
-#### INSPECT-E001 · Visit-less billing copies stay on their date under OMOP_MEDS 0.7.0: 190,929 rows in INSPECT v1.2 { #INSPECT-E001 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · inferred · version v1.2 (Redivis INSPECT EHR)
-
-Of 524,437 billing rows without a visit, 190,929 copy a visit-linked billing row and are not moved by the guard (open issue, derived from the code).
-
-Problems: [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`etl:known-bug`](../problems/etl/known-bug.md) · Evidence: [EV-0845](../evidence/EHRSHOT.md#EV-0845) ([rvandewater/OMOP_MEDS#122](https://github.com/rvandewater/OMOP_MEDS/issues/122)) · [finding page](../findings/INSPECT-E001.md)
-
-### MEDS-DEV status
 
 #### INSPECT-S002 · INSPECT's own tasks are only approximated in MEDS-DEV; PE diagnosis has no task { #INSPECT-S002 }
 
@@ -796,15 +711,106 @@ Counting supported_datasets in the task files at the commit read gives 68 (INSPE
 
 Problems: [`meds-dev:task-support`](../problems/meds-dev/task-support.md) [`quality:documentation-drift`](../problems/quality/documentation-drift.md) · Evidence: [EV-0877](../evidence/INSPECT.md#EV-0877) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md)), [EV-0875](../evidence/INSPECT.md#EV-0875) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT/README.md)) · [finding page](../findings/INSPECT-S001.md)
 
-### Identity and versions
+## MEDS ETL
 
-#### INSPECT-I001 · EHR and images are hosted separately, with separate licences and versions { #INSPECT-I001 }
+| | |
+|---|---|
+| Repository | [github.com/Medical-Event-Data-Standard/meds_etl](https://github.com/Medical-Event-Data-Standard/meds_etl) |
+| Version read | 0.3.9.dev11+gba0eec1 as stated by MEDS-DEV; code read at main |
+| Commit read | `319ed765ff2b9b9dddd43bfc5693501cb1d738bb` |
+| Builds on | MEDS 0.3.3 |
 
-<span class="sev sev-info">info</span> · scope: dataset · verified · version v1.2 (Redivis INSPECT EHR)
+Stanford's MEDS release is not built by MEDS-DEV. Rows with concept 0 and no fallback are dropped; no splits file; visit end only as an 'end' column.
 
-Images and impressions are on Stanford AIMI; the EHR is on Redivis (v1.0 2024-06-19, v1.1 2025-01-22, v1.2 2025-04-18) under the INSPECT Data Set License 1.0 with CITI training. The Redivis download contains OMOP tables plus MEDS and MEDS-reader folders.
+**Tables mapped:** person; visit_occurrence; visit_detail; condition_occurrence; procedure_occurrence; drug_exposure; measurement; observation; death; note; device_exposure
 
-Problems: [`identity:access`](../problems/identity/access.md) [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-0903](../evidence/INSPECT.md#EV-0903) ([redivis.com/api/v1/datasets/shahlab.inspect_ehr:dzc6/versions](https://redivis.com/api/v1/datasets/shahlab.inspect_ehr:dzc6/versions)), [EV-0886](../evidence/INSPECT.md#EV-0886) ([redivis.com/datasets/dzc6-9jyt6gapt](https://redivis.com/datasets/dzc6-9jyt6gapt)), [EV-0904](../evidence/INSPECT.md#EV-0904) ([som-shahlab/INSPECT_public#17](https://github.com/som-shahlab/INSPECT_public/issues/17)) · [finding page](../findings/INSPECT-I001.md)
+**Tables not mapped:** observation_period; condition_era; drug_era; payer_plan_period; provider/care_site/location
+
+**Other MEDS routes:**
+
+- [OMOP_MEDS 0.7.0 (MEDS-DEV INSPECT-OMOP)](https://github.com/rvandewater/OMOP_MEDS): prefer_source=true, midnight_is_unknown_time=auto, billing guard on
+- [FEMR 0.0.20 (original benchmark code)](https://github.com/som-shahlab/INSPECT_public): Needs a FEMR extract; newer tutorial at som-shahlab/tte-pretraining
+
+ETLs and releases in the graph: [OMOP_MEDS](../etls.md#OMOP_MEDS), [meds_etl](../etls.md#meds_etl).
+
+### Findings about the ETL
+
+Behaviour of the MEDS ETL at the release that was read. Problems that the ETL has since fixed are removed from this page and listed under [resolved ETL issues](../sources/resolved.md).
+
+#### INSPECT-L005 · Stanford's MEDS release keeps unknown times at midnight and does not move billing diagnoses { #INSPECT-L005 }
+
+<span class="sev sev-high">high</span> · scope: etl · verified · version v1.2 (Redivis INSPECT EHR)
+
+The MEDS folders on Redivis were made with meds_etl_omop, which moves a value to 23:59:59 only when it has no time part and keeps STARR's midnight-filled datetimes at 00:00:00. It has no billing-code guard and stores the visit end only in an 'end' column. Under OMOP_MEDS 0.6.0, 18% of INSPECT events were at midnight; with 0.7.0 and the auto rule 1.9% are, and 17.1% sit at 23:59:59.
+
+**Mitigation.** On the meds_etl release, treat same-day events as unordered and do not feed the 'end' column to a model. Prefer an OMOP_MEDS >= 0.7.0 build with midnight_is_unknown_time=auto.
+
+Problems: [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`leakage:future-info-static`](../problems/leakage/future-info-static.md) · Evidence: [EV-0880](../evidence/INSPECT.md#EV-0880) ([Medical-Event-Data-Standard/meds_etl@319ed76: src/meds_etl/omop.py](https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py)), [EV-0847](../evidence/EHRSHOT.md#EV-0847) ([rvandewater/OMOP_MEDS#54](https://github.com/rvandewater/OMOP_MEDS/issues/54)), [EV-0877](../evidence/INSPECT.md#EV-0877) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md)) · [finding page](../findings/INSPECT-L005.md)
+
+#### INSPECT-T002 · Stanford's MEDS release has no discharge events { #INSPECT-T002 }
+
+<span class="sev sev-high">high</span> · scope: etl · verified · version v1.2 (Redivis INSPECT EHR)
+
+meds_etl writes the visit end only into the 'end' column, and the discharged_to event it can emit is absent from the release, so there is no hospital or ICU discharge event. In INSPECT-OMOP, visit ends exist: 70% of subjects have a hospital stay, median 4.1 days, 8.5% shorter than 24 h.
+
+Problems: [`structure:stay-definition`](../problems/structure/stay-definition.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`meds-dev:task-support`](../problems/meds-dev/task-support.md) · Evidence: [EV-0875](../evidence/INSPECT.md#EV-0875) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT/README.md)), [EV-0880](../evidence/INSPECT.md#EV-0880) ([Medical-Event-Data-Standard/meds_etl@319ed76: src/meds_etl/omop.py](https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py)), [EV-0877](../evidence/INSPECT.md#EV-0877) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md)) · [finding page](../findings/INSPECT-T002.md)
+
+#### INSPECT-C002 · Codes differ between the two MEDS builds: source codes (ICD) in Stanford's release, standard or source by option in OMOP_MEDS { #INSPECT-C002 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · verified · version v1.2 (Redivis INSPECT EHR)
+
+meds_etl prefers source concepts, so Stanford's release has ICD10CM/ICD9CM and STANFORD_* codes as '&lt;vocab>/&lt;code>'. INSPECT-OMOP is built with prefer_source=true and codes '&lt;vocab>//&lt;code>' with //start and //end suffixes. Predicates are not interchangeable.
+
+Problems: [`coding:standard-vocab`](../problems/coding/standard-vocab.md) [`coding:icd-version-mix`](../problems/coding/icd-version-mix.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0880](../evidence/INSPECT.md#EV-0880) ([Medical-Event-Data-Standard/meds_etl@319ed76: src/meds_etl/omop.py](https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py)), [EV-0877](../evidence/INSPECT.md#EV-0877) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md)), [EV-0890](../evidence/INSPECT.md#EV-0890) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT-OMOP/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/predicates.yaml)) · [finding page](../findings/INSPECT-C002.md)
+
+#### INSPECT-C003 · OMOP_MEDS before 0.7.0 dropped categorical results and built some codes from concept IDs on INSPECT { #INSPECT-C003 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · verified · version v1.2 (Redivis INSPECT EHR)
+
+On INSPECT with 0.6.0, about 11.1M observation rows and 2.1M measurement rows with only a categorical value lost it, and about 15k drug_exposure, 5k drug_era and 23k condition_era codes ended in a concept ID, some colliding with real SNOMED codes. Both were fixed in 0.7.0.
+
+Problems: [`etl:known-bug`](../problems/etl/known-bug.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-0891](../evidence/INSPECT.md#EV-0891) ([rvandewater/OMOP_MEDS#50](https://github.com/rvandewater/OMOP_MEDS/issues/50)), [EV-0892](../evidence/INSPECT.md#EV-0892) ([rvandewater/OMOP_MEDS#48](https://github.com/rvandewater/OMOP_MEDS/issues/48)), [EV-0893](../evidence/INSPECT.md#EV-0893) ([rvandewater/OMOP_MEDS@5115be6: docs/reference/upgrading.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/upgrading.md)) · [finding page](../findings/INSPECT-C003.md)
+
+#### INSPECT-E001 · Visit-less billing copies stay on their date under OMOP_MEDS 0.7.0: 190,929 rows in INSPECT v1.2 { #INSPECT-E001 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · inferred · version v1.2 (Redivis INSPECT EHR)
+
+Of 524,437 billing rows without a visit, 190,929 copy a visit-linked billing row and are not moved by the guard (open issue, derived from the code).
+
+Problems: [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`etl:known-bug`](../problems/etl/known-bug.md) · Evidence: [EV-0845](../evidence/EHRSHOT.md#EV-0845) ([rvandewater/OMOP_MEDS#122](https://github.com/rvandewater/OMOP_MEDS/issues/122)) · [finding page](../findings/INSPECT-E001.md)
+
+## Identity
+
+| | |
+|---|---|
+| Host | Redivis (EHR); Stanford AIMI (images, impressions, cohort and mapping files) |
+| Landing page | [redivis.com/datasets/dzc6-9jyt6gapt](https://redivis.com/datasets/dzc6-9jyt6gapt) |
+| Access | INSPECT Data Set License 1.0, CITI training, verified institutional email (Redivis); separate AIMI agreement for images |
+| Licence | INSPECT Data Set License 1.0 (non-commercial research) |
+| Latest version | v1.2 |
+| Released | 2025-04-18 |
+| Version checked at | [redivis.com/api/v1/datasets/shahlab.inspect_ehr:dzc6/versions](https://redivis.com/api/v1/datasets/shahlab.inspect_ehr:dzc6/versions) |
+| DOI | [10.57761/ak51-d519 (Redivis EHR); 10.71718/tme3-kj32 (AIMI dataset)](https://doi.org/10.57761/ak51-d519 (Redivis EHR); 10.71718/tme3-kj32 (AIMI dataset)) |
+| Population | Adults (18 to 89) with a CTPA study, random sample of studies 2000-2021 |
+| Sites | Stanford Medicine (Stanford Health Care, Stanford Children's) |
+| Years | 2000-2021 (source period per paper; released dates are shifted) |
+| Sizes (as publicly reported) | patients paper: 19402; ctpa studies: 23248; omop person rows: 19390; omop death rows: 3148; omop measurement rows: 161127516; omop visit occurrence rows: 4256308 (Paper (patients, studies); Redivis table overview (row counts)) |
+
+### Versions
+
+| Version | Date | What changed | Source | Findings checked against it |
+|---|---|---|---|---|
+| <a id="version-v1.2"></a>v1.2 (latest) | 2025-04-18 |  |  | 28 |
+| <a id="version-v1.0"></a>v1.0 | 2024-06-19 | No public notes (creation date from the Redivis API) | [source](https://redivis.com/api/v1/datasets/shahlab.inspect_ehr:dzc6/versions) |  |
+| <a id="version-v1.1"></a>v1.1 | 2025-01-22 | No public notes (creation date from the Redivis API) | [source](https://redivis.com/api/v1/datasets/shahlab.inspect_ehr:dzc6/versions) |  |
+
+## Structure and time
+
+Person-level OMOP record with overlapping visits and visit_detail segments; dates shifted per patient; unknown times stored as midnight in the source; CT study times only in the AIMI mapping file.
+
+## Coding systems and units
+
+ICD10CM, ICD9CM, CPT4, LOINC, RxNorm, SNOMED, Visit, Stanford-local STANFORD_* vocabularies.
 
 ## Tables and components
 

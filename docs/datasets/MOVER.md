@@ -65,73 +65,293 @@ tags:
 
 The high-severity findings: each can silently invalidate a common task or a cross-dataset comparison.
 
-- [MOVER-L001](../findings/MOVER-L001.md): Opt-in spec MOVER_with_billing puts all billing codes and the diagnosis history at each subject's last event
-- [MOVER-M001](../findings/MOVER-M001.md): Only hospital stays that contain a surgery are recorded; a readmission is a later stay with surgery
-- [MOVER-M002](../findings/MOVER-M002.md): Deaths are in-hospital only: a discharge disposition of Expired or Coroner; there is no death date and no registry linkage
-- [MOVER-M003](../findings/MOVER-M003.md): ICU care is recorded only as a yes/no flag per surgery, with no ICU times or ICU-stay identifier
-- [MOVER-M011](../findings/MOVER-M011.md): Follow-up is short: half of the subjects have at most 31 days between first and last event
-- [MOVER-T003](../findings/MOVER-T003.md): Visit diagnoses, complication records and the ICU flag have no time; the ETL places them at the stay's discharge
-- [MOVER-S002](../findings/MOVER-S002.md): Multi-year new-diagnosis tasks are listed although labels only mean 'recorded at a later surgical stay'
+- [MOVER-M001](../findings/MOVER-M001.md) (data): Only hospital stays that contain a surgery are recorded; a readmission is a later stay with surgery
+- [MOVER-M002](../findings/MOVER-M002.md) (data): Deaths are in-hospital only: a discharge disposition of Expired or Coroner; there is no death date and no registry linkage
+- [MOVER-M003](../findings/MOVER-M003.md) (data): ICU care is recorded only as a yes/no flag per surgery, with no ICU times or ICU-stay identifier
+- [MOVER-M011](../findings/MOVER-M011.md) (data): Follow-up is short: half of the subjects have at most 31 days between first and last event
+- [MOVER-T003](../findings/MOVER-T003.md) (data): Visit diagnoses, complication records and the ICU flag have no time; the ETL places them at the stay's discharge
+- [MOVER-S002](../findings/MOVER-S002.md) (MEDS-DEV): Multi-year new-diagnosis tasks are listed although labels only mean 'recorded at a later surgical stay'
+- [MOVER-L001](../findings/MOVER-L001.md) (ETL): Opt-in spec MOVER_with_billing puts all billing codes and the diagnosis history at each subject's last event
 
-## Identity
+## Problems in the data
 
-| | |
-|---|---|
-| Host | University of California, Irvine (mover.ics.uci.edu); listed in the UCI Machine Learning Repository |
-| Landing page | [mover.ics.uci.edu](https://mover.ics.uci.edu/) |
-| Access | Sign the 'UCI-OR Data UCI Agreement' on the download page; credentials are emailed after review. No training requirement. |
-| Licence | UCI-OR Data UCI Agreement (data use agreement; no redistribution, research use only, code contribution if results are openly disseminated) |
-| Latest version | No version numbers. EPIC EMR archive read by the ETL is dated 2024-01-20 (MD5 ad8756e62a8316a896580f6c6946ec2b); flowsheet archive MD5 c4f86c9618d07636ba69f1c27f25025a. |
-| Released | 2024-01-20 |
-| Version checked at | [HowieRosier/MOVER_MEDS@9df0c53: README.md#L128-L167](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L128-L167) |
-| DOI | [10.24432/C5VS5G](https://doi.org/10.24432/C5VS5G) |
-| Population | Adult patients who underwent surgery (hospital visits with a surgery), per the paper and website. |
-| Sites | University of California, Irvine Medical Center, Orange County, California, USA; single centre. |
-| Years | 2015-2022 (SIS 2015-2017, EPIC 2017-2022); dates are shifted |
-| Sizes (as publicly reported) | 58,799 patients and 83,468 surgeries in total (website); EPIC: 39,685 patients, 64,354 surgeries; SIS: 19,114 patients/surgeries (paper). ETL-measured on the EPIC archive: 39,683 patients after id repair, 52,388 stays, 64,357 surgeries, 283,425,646 MEDS events. ([source](https://web.archive.org/web/20261202111341/https://mover.ics.uci.edu/index.html)) |
+Properties of the source dataset itself. Every MEDS build inherits them, whichever ETL produced it, so check them when defining or porting a task.
 
-### Versions
+### Information leakage
 
-| Version | Date | What changed | Source | Findings checked against it |
-|---|---|---|---|---|
-| <a id="version-No-version-numbers.-EPIC-EMR-archive-read-by-the-ETL-is-dated-2024-01-20-MD5-ad8756e62a8316a896580f6c6946ec2b-flowsheet-archive-MD5-c4f86c9618d07636ba69f1c27f25025a."></a>No version numbers. EPIC EMR archive read by the ETL is dated 2024-01-20 (MD5 ad8756e62a8316a896580f6c6946ec2b); flowsheet archive MD5 c4f86c9618d07636ba69f1c27f25025a. (latest) | 2024-01-20 |  |  |  |
-| <a id="version-EPIC_EMR-2024-01-20-ETL-s-label"></a>EPIC_EMR-2024-01-20 (ETL's label) | 2024-01-20 | Date of the newest file in the EPIC EMR archive that MOVER-MEDS 0.1.0 was tested on; MOVER publishes no release notes. | [source](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L128-L167) | 52 |
-| <a id="version-waveform-archives-_v2"></a>waveform archives '_v2' | 2024-04 | Replacement waveform archives on the download server, dated April 2024 according to the ETL authors; presumed (unconfirmed) gain corrections. | [source](https://github.com/HowieRosier/MOVER_MEDS/issues/1) |  |
-| <a id="version-initial-public-release"></a>initial public release | 2023-09-08 | Linked in the UCI Machine Learning Repository on 2023-09-08; paper published 2023-10-17. | [source](https://doi.org/10.24432/C5VS5G) |  |
+#### MOVER-L002 · Raw flowsheets contain outcome items ('OR COMPLICATIONS', 'Disposition'); the ETL removes them { #MOVER-L002 }
 
-## Structure and time
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
 
-EPIC: patient (hashed MRN) -> surgery (hashed LOG_ID, one row per surgery in patient_information, carrying the admission and discharge of its hospital stay). No stay id and no ICU stay. Ten tables: patient information, history, visit, medications, LDA, labs, measurements (flowsheets), post-op complications, procedure events, coding. Dates are shifted by a random number of days per patient; ages are whole years capped at 90. Stay, OR, anesthesia, lab, medication-action and flowsheet times have clock times; medication order dates are date-only; visit diagnoses, complications, ICU flag, history and billing codes have no time. SIS: one id per surgery, nine tables, no outcomes.
+The flowsheet template 'Complication/Disposition' records what happened after the surgery, and MOVER's documentation lists 'complications, and disposition' among the measurements. MOVER-MEDS drops these items and does not read the medication ORDER_STATUS_NM (the order's final state). Anyone converting the raw flowsheets or measurements differently must exclude them.
 
-## Coding systems and units
+Problems: [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1036](../evidence/MOVER.md#EV-1036) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L481-L585](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L481-L585)), [EV-1022](../evidence/MOVER.md#EV-1022) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L587-L597](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L587-L597)), [EV-1021](../evidence/MOVER.md#EV-1021) ([web.archive.org/web/20240723214138/https://mover.ics.uci.edu/documentation.html](https://web.archive.org/web/20240723214138/https://mover.ics.uci.edu/documentation.html)), [EV-1019](../evidence/MOVER.md#EV-1019) ([HowieRosier/MOVER_MEDS#1](https://github.com/HowieRosier/MOVER_MEDS/issues/1)) · [finding page](../findings/MOVER-L002.md)
 
-Visit diagnoses and history: ICD-9-CM (dotted) or name only. Billing (untimed): ICD-10-CM, ICD-10-PCS, CPT-4/HCPCS. Labs: LOINC codes with units as recorded. Medications: local EPIC MEDICATION_ID with name, MAR action, route, dose unit. Procedures: free-text primary procedure name. Flowsheets: EPIC template and display names with units as recorded or absent. Complications: local element/value pairs. ASA class numeric.
+#### MOVER-L003 · ASA class 6 (brain-dead organ donor) is an input at surgery start and implies in-hospital death { #MOVER-L003 }
 
-## MEDS ETL
+<span class="sev sev-low">low</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
 
-| | |
-|---|---|
-| Repository | [github.com/HowieRosier/MOVER_MEDS](https://github.com/HowieRosier/MOVER_MEDS) |
-| Version read | 0.1.0 |
-| Commit read | `9df0c5305a693684e4392c01498932aade85136e` |
-| Released | 2026-12-06 |
-| Builds on | MEDS-Extract (config-only MESSY spec, meds-extract-run spec=MOVER) with two Python pre-stages (side tables with id repair; streaming flowsheet de-duplication), an optional post-stage for the billing spec, and suMEDS post-stages |
+ASA//6 is known at the surgery and sits at its time; 41 stays have such a surgery, and fewer than 20 of them end with a disposition other than Expired/Coroner. For post-surgery mortality tasks these are trivially predictable positives; MEDS-DEV keeps them because fewer than 20 first surgeries are class 6.
 
-HEAD (9df0c53, 2026-12-07) differs from the 0.1.0 tag only in the summary-statistics script and baseline. The repository named in some task descriptions under another owner does not exist; MEDS-DEV links HowieRosier/MOVER_MEDS. The ETL repairs ids in scientific notation, defines stays as patient + admission time, derives births from capped ages, emits MEDS_DEATH from the discharge disposition, places untimed stay-level records at the stay's discharge, places date-only values at 23:59:59, nulls times after 2024-01-20, drops LOG_ID from repeated rows so they merge, and filters flowsheet items. All counts in its README are aggregates with small counts suppressed.
+Problems: [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) · Evidence: [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1024](../evidence/MOVER.md#EV-1024) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/README.md)) · [finding page](../findings/MOVER-L003.md)
 
-**Tables mapped:** patient_information; patient_labs; patient_medications; patient_lda; patient_procedure events; patient_visit; patient_post_op_complications; Epic_flowsheets_cleaned (patient measurements)
+### Missing data
 
-**Tables not mapped:** patient_history (opt-in spec MOVER_with_billing only); patient_coding (opt-in spec MOVER_with_billing only); EPIC_MRN_PAT_ID.csv (crosswalk); EPIC_patient_measurments.tar.gz (same rows as the flowsheet archive); SIS EMR (all nine tables); EPIC and SIS waveforms
+#### MOVER-M001 · Only hospital stays that contain a surgery are recorded; a readmission is a later stay with surgery { #MOVER-M001 }
 
-ETLs and releases in the graph: [MOVER_MEDS](../etls.md#MOVER_MEDS).
+<span class="sev sev-high">high</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
 
-## MEDS-DEV status
+patient_information has one row per surgery with the admission and discharge of its stay, and it is the only source of stays. Admissions without a surgery do not exist in the data, so a 30-day readmission label captures only returns that included another procedure at UCI and counts every other readmission as negative (4.9% positive on MOVER).
 
-ETL version used by MEDS-DEV: MOVER-MEDS==0.1.0 (latest)
+**Mitigation.** Describe the label as 'surgical readmission'; do not compare its prevalence with general-hospital datasets.
 
-84 of 252 task files list MOVER, six of them perioperative tasks anchored on OR_IN/OR_OUT of the first surgery of a stay. No ICU predicates (24 tasks impossible); 63 tasks need diagnosis groups defined only in ICD-10-CM; 83 extractable tasks are unlisted for fewer than 10 positives; post-discharge death tasks are unlisted. Lab predicates use LOINC codes, vital predicates regexes over flowsheet templates. No public demo, so integration tests do not exercise MOVER.
+Problems: [`missing:partial-cohort`](../problems/missing/partial-cohort.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) · Evidence: [EV-1024](../evidence/MOVER.md#EV-1024) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/README.md)), [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1020](../evidence/MOVER.md#EV-1020) ([pmc.ncbi.nlm.nih.gov/articles/PMC10582520](https://pmc.ncbi.nlm.nih.gov/articles/PMC10582520/)) · [finding page](../findings/MOVER-M001.md)
 
-Task counts and the list of tasks are in the next section.
+#### MOVER-M002 · Deaths are in-hospital only: a discharge disposition of Expired or Coroner; there is no death date and no registry linkage { #MOVER-M002 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+MOVER has no death column. The only death information is the hospital discharge disposition, which the ETL turns into MEDS_DEATH at the discharge time when it is 'Expired' or 'Coroner' (431 events, 430 subjects of 39,683). A patient without it is not known to be alive after discharge. Post-discharge mortality and 'readmission or death' cannot be defined; MEDS-DEV does not list MOVER on them.
+
+Problems: [`missing:death-followup`](../problems/missing/death-followup.md) [`leakage:death-source`](../problems/leakage/death-source.md) · Evidence: [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1026](../evidence/MOVER.md#EV-1026) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L241-L290](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L241-L290)), [EV-1027](../evidence/MOVER.md#EV-1027) ([HowieRosier/MOVER_MEDS@9df0c53: tests/regression/full_summary_stats.json](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/tests/regression/full_summary_stats.json)), [EV-1024](../evidence/MOVER.md#EV-1024) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/README.md)) · [finding page](../findings/MOVER-M002.md)
+
+#### MOVER-M003 · ICU care is recorded only as a yes/no flag per surgery, with no ICU times or ICU-stay identifier { #MOVER-M003 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+ICU_ADMIN_FLAG says whether the patient was admitted to an ICU during the visit. There are no ICU admission or discharge times, so ICU length of stay, ICU transfer, in-ICU mortality and any ICU-anchored cohort cannot be built. The ETL emits ICU_ADMISSION_FLAG//Yes|No at the hospital discharge (52,386 events), where it is a label, not an input. The paper reports ICU transfer after 45.3% of surgeries.
+
+Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) · Evidence: [EV-1028](../evidence/MOVER.md#EV-1028) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L278-L301](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L278-L301)), [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1026](../evidence/MOVER.md#EV-1026) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L241-L290](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L241-L290)), [EV-1029](../evidence/MOVER.md#EV-1029) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/predicates.yaml)), [EV-1020](../evidence/MOVER.md#EV-1020) ([pmc.ncbi.nlm.nih.gov/articles/PMC10582520](https://pmc.ncbi.nlm.nih.gov/articles/PMC10582520/)) · [finding page](../findings/MOVER-M003.md)
+
+#### MOVER-M011 · Follow-up is short: half of the subjects have at most 31 days between first and last event { #MOVER-M011 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+In the full build the median time from a subject's first to last event is 31.0 days (quartiles 10.0 and 77.5); 51% are followed for more than 30 days and 9.0% for more than a year. Without the flowsheets the median was 4.4 days. Events after the last discharge are clinic measurements, labs and medications, not outcomes: deaths and diagnoses still come only from surgical stays.
+
+Problems: [`missing:death-followup`](../problems/missing/death-followup.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-1036](../evidence/MOVER.md#EV-1036) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L481-L585](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L481-L585)), [EV-1024](../evidence/MOVER.md#EV-1024) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/README.md)), [EV-1037](../evidence/MOVER.md#EV-1037) ([HowieRosier/MOVER_MEDS#10](https://github.com/HowieRosier/MOVER_MEDS/pull/10)) · [finding page](../findings/MOVER-M011.md)
+
+#### MOVER-M005 · 3,419 surgeries of 1,972 cohort patients have labs, medications or events but no row in patient_information { #MOVER-M005 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+These LOG_IDs appear in patient_labs, patient_medications, patient_lda or patient_procedure events (7.8% of lab rows, 9.1% of medication rows) but not in the table that carries stays and outcomes. Their rows are converted, but there is no HOSPITAL_ADMISSION, HOSPITAL_DISCHARGE, MEDS_DEATH or surgery event for them and their complication records are dropped; 2,270 lie more than a day from every recorded stay (2,393 episodes of 1,779 patients). Such episodes look like outpatient data but are unrecorded surgical encounters, and a death or readmission in them is invisible.
+
+Problems: [`missing:linkage`](../problems/missing/linkage.md) [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-1030](../evidence/MOVER.md#EV-1030) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L716-L782](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L716-L782)), [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)) · [finding page](../findings/MOVER-M005.md)
+
+#### MOVER-M006 · About a tenth of surgeries have no operating-room entry time, so they have no OR_IN / OR_OUT events { #MOVER-M006 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+6,558 of 65,728 patient_information rows (6,402 surgeries) have no IN_OR_DTTM; most appear to be real procedures outside the main OR log (about 95% have medication records). The ETL times their procedure, ASA, patient class, height and weight at the start of anesthesia (1,228 surgeries) or at 23:59:59 of the surgery date capped at the stay's discharge (5,174), marked in text_value. Tasks anchored on OR_IN/OR_OUT skip them, and MEDS-DEV drops stays whose first surgery is of this kind (2.7% of stays with an OR surgery).
+
+Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`time:date-only`](../problems/time/date-only.md) · Evidence: [EV-1031](../evidence/MOVER.md#EV-1031) ([HowieRosier/MOVER_MEDS#3](https://github.com/HowieRosier/MOVER_MEDS/issues/3)), [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1032](../evidence/MOVER.md#EV-1032) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L292-L416](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L292-L416)), [EV-1024](../evidence/MOVER.md#EV-1024) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/README.md)) · [finding page](../findings/MOVER-M006.md)
+
+#### MOVER-M008 · Absence of a complication record is not 'no complication': about 6% of stays have no record and count as negatives { #MOVER-M008 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · inferred · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+A surgery without complications normally has the value 'None' in the 'AN Post-op Complications' element. MEDS-DEV reports that about 6% of stays have no complication record at all; under ACES these are negatives. The records are entered by anesthesia staff (anesthesia post-operative complications), so surgical complications documented elsewhere are not covered. The paper reports the largest complication classes at 1.1% to 1.7%.
+
+Problems: [`missing:informative`](../problems/missing/informative.md) [`missing:concept-absent`](../problems/missing/concept-absent.md) · Evidence: [EV-1024](../evidence/MOVER.md#EV-1024) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/README.md)), [EV-1029](../evidence/MOVER.md#EV-1029) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/predicates.yaml)), [EV-1020](../evidence/MOVER.md#EV-1020) ([pmc.ncbi.nlm.nih.gov/articles/PMC10582520](https://pmc.ncbi.nlm.nih.gov/articles/PMC10582520/)) · [finding page](../findings/MOVER-M008.md)
+
+#### MOVER-M004 · Waveforms are not converted and are undocumented; the host warns of wrong gains in some of them { #MOVER-M004 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+MOVER's headline content, operating-room waveforms (ECG, pulse oximetry, arterial line), is distributed as separate archives of roughly 95-118 GB. The home page warns of known errors 'in particular in relation to the value of the gains of some of the wave forms' with corrections pending. The ETL authors found no documentation of format, sampling rate or case key, and the paper says cases were matched to waveforms by OR and start/end time. MOVER-MEDS leaves waveforms out.
+
+Problems: [`missing:modality`](../problems/missing/modality.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-1015](../evidence/MOVER.md#EV-1015) ([web.archive.org/web/20261202111341/https://mover.ics.uci.edu/index.html](https://web.archive.org/web/20261202111341/https://mover.ics.uci.edu/index.html)), [EV-1019](../evidence/MOVER.md#EV-1019) ([HowieRosier/MOVER_MEDS#1](https://github.com/HowieRosier/MOVER_MEDS/issues/1)), [EV-1020](../evidence/MOVER.md#EV-1020) ([pmc.ncbi.nlm.nih.gov/articles/PMC10582520](https://pmc.ncbi.nlm.nih.gov/articles/PMC10582520/)), [EV-1022](../evidence/MOVER.md#EV-1022) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L587-L597](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L587-L597)) · [finding page](../findings/MOVER-M004.md)
+
+### Time and structure
+
+#### MOVER-T003 · Visit diagnoses, complication records and the ICU flag have no time; the ETL places them at the stay's discharge { #MOVER-T003 }
+
+<span class="sev sev-high">high</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+patient_visit (diagnoses of the visit), patient_post_op_complications and ICU_ADMIN_FLAG carry no timestamp in the release, although MOVER's documentation describes the complications table as including when the complication was observed. MOVER-MEDS puts all three at the discharge of the surgery's hospital stay, so they are never in the input of an in-stay prediction, and any prediction made at or after discharge sees them all at once. The true time of a complication or diagnosis within the stay is unknown.
+
+**Mitigation.** For predictions at discharge use an exclusive window end, or drop ^DIAGNOSIS//, ^POSTOP_COMPLICATION// and ^ICU_ADMISSION_FLAG// from inputs.
+
+Problems: [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) [`quality:documentation-drift`](../problems/quality/documentation-drift.md) · Evidence: [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1033](../evidence/MOVER.md#EV-1033) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L599-L649](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L599-L649)), [EV-1034](../evidence/MOVER.md#EV-1034) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L650-L700](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L650-L700)), [EV-1026](../evidence/MOVER.md#EV-1026) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L241-L290](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L241-L290)), [EV-1021](../evidence/MOVER.md#EV-1021) ([web.archive.org/web/20240723214138/https://mover.ics.uci.edu/documentation.html](https://web.archive.org/web/20240723214138/https://mover.ics.uci.edu/documentation.html)), [EV-1029](../evidence/MOVER.md#EV-1029) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/predicates.yaml)) · [finding page](../findings/MOVER-T003.md)
+
+#### MOVER-T001 · All dates are shifted by a random number of days per patient; the size of the shift is not published { #MOVER-T001 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+The authors shifted every patient's dates by a random number of days, the same for all records of that patient, so intervals within a patient are preserved and calendar dates are not comparable between patients. The paper does not give the range of the shift. Calendar-year effects (for example the pandemic period), temporal splits and weekday or seasonal features are unreliable.
+
+**Mitigation.** Use within-patient intervals only; do not split by date.
+
+Problems: [`time:date-shifted`](../problems/time/date-shifted.md) · Evidence: [EV-1020](../evidence/MOVER.md#EV-1020) ([pmc.ncbi.nlm.nih.gov/articles/PMC10582520](https://pmc.ncbi.nlm.nih.gov/articles/PMC10582520/)), [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)) · [finding page](../findings/MOVER-T001.md)
+
+#### MOVER-T005 · Labs are timed at specimen collection; MOVER has no result time, so results appear before they were known { #MOVER-T005 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+patient_labs gives the collection datetime only. A lab value is therefore visible from the moment the sample was drawn. MEDS-DEV's next-result tasks predict one minute before the collection, and every lab-based input is slightly ahead of what clinicians knew.
+
+Problems: [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) · Evidence: [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1039](../evidence/MOVER.md#EV-1039) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L418-L458](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L418-L458)), [EV-1024](../evidence/MOVER.md#EV-1024) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/README.md)) · [finding page](../findings/MOVER-T005.md)
+
+#### MOVER-T008 · There is no stay identifier: a stay is a patient plus an admission time, and LOG_ID is a surgery { #MOVER-T008 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+MOVER's documentation calls LOG_ID 'a single patient encounter', but it identifies one surgery, and a stay can hold several. The ETL defines a stay as (patient, HOSP_ADMSN_TIME): 52,388 stays for 64,357 surgeries. Stay events are repeated on each surgery row and merged; fewer than 20 stays have rows that disagree on the discharge, and a stay without a discharge time gets no stay events. MEDS events carry operation_id only on surgery and complication events and no hadm_id.
+
+Problems: [`structure:stay-definition`](../problems/structure/stay-definition.md) [`missing:linkage`](../problems/missing/linkage.md) · Evidence: [EV-1028](../evidence/MOVER.md#EV-1028) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L278-L301](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L278-L301)), [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)) · [finding page](../findings/MOVER-T008.md)
+
+#### MOVER-T002 · The BIRTH_DATE column holds an age in whole years capped at 90; birth is derived with half-year uncertainty { #MOVER-T002 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+MOVER has no birth date. BIRTH_DATE is the patient's age in years, capped at 90 by the authors. The ETL sets MEDS_BIRTH to the first admission with an age minus (age + 0.5 years), taking the smallest age where rows differ. Derived ages are uncertain by half a year, and patients at the cap can be arbitrarily older; the build's 99th percentile of age is 90.
+
+Problems: [`time:age-capped`](../problems/time/age-capped.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1020](../evidence/MOVER.md#EV-1020) ([pmc.ncbi.nlm.nih.gov/articles/PMC10582520](https://pmc.ncbi.nlm.nih.gov/articles/PMC10582520/)), [EV-1026](../evidence/MOVER.md#EV-1026) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L241-L290](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L241-L290)), [EV-1027](../evidence/MOVER.md#EV-1027) ([HowieRosier/MOVER_MEDS@9df0c53: tests/regression/full_summary_stats.json](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/tests/regression/full_summary_stats.json)) · [finding page](../findings/MOVER-T002.md)
+
+#### MOVER-T007 · 3,839 line/drain removal times in 2057-2058 are a placeholder; the ETL nulls every time after the release date { #MOVER-T007 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+Removal times with two-digit years 57/58 share one clock time (17:46) and spread over a year like one fixed date shifted per patient; they mark devices still in place and are not documented by MOVER. The ETL treats any time after 2024-01-20 as missing, which also removes a few planned medication order ends more than ten years ahead. Raw-data users must filter them; they would otherwise extend follow-up by decades.
+
+Problems: [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-1030](../evidence/MOVER.md#EV-1030) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L716-L782](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L716-L782)), [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)) · [finding page](../findings/MOVER-T007.md)
+
+### Coding systems, units and values
+
+#### MOVER-C001 · Visit diagnoses are ICD-9-CM although the data are from 2017-2022; ICD-10 exists only in the untimed billing table { #MOVER-C001 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+patient_visit codes are dotted ICD-9-CM (e.g. 428.0; 99.97% ICD-9-like per the ETL authors) and patient_history is 99.9% ICD-9-CM, while patient_coding has ICD-10-CM and ICD-10-PCS. Phenotype definitions written in ICD-10 cannot be applied to the default build: MEDS-DEV leaves 63 tasks' diagnosis groups undefined for MOVER. Rows without a code become DIAGNOSIS//NAME//{dx_name}.
+
+Problems: [`coding:icd-version-mix`](../problems/coding/icd-version-mix.md) [`coding:standard-vocab`](../problems/coding/standard-vocab.md) [`coding:free-text`](../problems/coding/free-text.md) · Evidence: [EV-1038](../evidence/MOVER.md#EV-1038) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L234-L276](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L234-L276)), [EV-1033](../evidence/MOVER.md#EV-1033) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L599-L649](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L599-L649)), [EV-1019](../evidence/MOVER.md#EV-1019) ([HowieRosier/MOVER_MEDS#1](https://github.com/HowieRosier/MOVER_MEDS/issues/1)), [EV-1024](../evidence/MOVER.md#EV-1024) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/README.md)), [EV-1029](../evidence/MOVER.md#EV-1029) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/predicates.yaml)) · [finding page](../findings/MOVER-C001.md)
+
+#### MOVER-C003 · Medications are identified by local EPIC MEDICATION_ID; there is no RxNorm, ATC or NDC { #MOVER-C003 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+Administration codes are MEDICATION_ADMINISTRATION//{MEDICATION_ID}//{MAR action}//{route}//{dose unit} (34,637 codes for 3,960 medications) with the dose as value; the name is in the code description only. The MAR action is part of the code, so 'given' must be separated from other actions by the third segment. Orders are MEDICATION//START|END//{id}.
+
+Problems: [`coding:local-ids`](../problems/coding/local-ids.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-1040](../evidence/MOVER.md#EV-1040) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L460-L533](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L460-L533)), [EV-1042](../evidence/MOVER.md#EV-1042) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L902-L935](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L902-L935)), [EV-1041](../evidence/MOVER.md#EV-1041) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L303-L324](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L303-L324)) · [finding page](../findings/MOVER-C003.md)
+
+#### MOVER-C004 · Procedures are free-text primary procedure names; no procedure codes in the default build { #MOVER-C004 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+The only procedure information in the default build is PRIMARY_PROCEDURE//{PRIMARY_PROCEDURE_NM}, the name of the primary procedure, plus PROCEDURE_EVENT//{display name} events of the anesthesia record. CPT/HCPCS and ICD-10-PCS codes are only in the untimed billing table. Grouping surgeries by type requires text processing.
+
+Problems: [`coding:free-text`](../problems/coding/free-text.md) [`coding:local-ids`](../problems/coding/local-ids.md) · Evidence: [EV-1038](../evidence/MOVER.md#EV-1038) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L234-L276](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L234-L276)), [EV-1032](../evidence/MOVER.md#EV-1032) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L292-L416](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L292-L416)), [EV-1035](../evidence/MOVER.md#EV-1035) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L397-L479](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L397-L479)) · [finding page](../findings/MOVER-C004.md)
+
+#### MOVER-C005 · A flowsheet measurement is coded by template, display name and unit; the same vital sign has many codes { #MOVER-C005 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+Codes are MEASUREMENT//{FLO_NAME}//{FLO_DISPLAY_NAME}//{UNITS}. SpO2 charted on the ward ('Vital Signs') and by the anesthesia machine ('Devices Testing Template', once a minute) are different codes; the ETL authors counted SpO2 under 8 templates. MEDS-DEV's map and spo2 predicates are regexes over all templates. Units are spelled as recorded (ml and mL, cmH20 and cmH2O) or absent (code //UNK): temperature is in Fahrenheit, weight in ounces, height in inches without a unit.
+
+Problems: [`coding:local-ids`](../problems/coding/local-ids.md) [`missing:units`](../problems/missing/units.md) [`missing:mixed-units`](../problems/missing/mixed-units.md) · Evidence: [EV-1036](../evidence/MOVER.md#EV-1036) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L481-L585](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L481-L585)), [EV-1043](../evidence/MOVER.md#EV-1043) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L710-L757](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L710-L757)), [EV-1029](../evidence/MOVER.md#EV-1029) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/predicates.yaml)), [EV-1019](../evidence/MOVER.md#EV-1019) ([HowieRosier/MOVER_MEDS#1](https://github.com/HowieRosier/MOVER_MEDS/issues/1)) · [finding page](../findings/MOVER-C005.md)
+
+#### MOVER-C006 · Height is text in feet and inches and weight is in ounces; MOVER's documentation gives other units { #MOVER-C006 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+patient_information writes HEIGHT as text such as 5' 7 and WEIGHT in ounces (EPIC's unit); the ETL converts to cm and kg and drops unparseable heights (placeholder 9' .999). The ETL authors note that MOVER's pages disagree on the weight unit (grams on one page, ounces or kilograms elsewhere).
+
+Problems: [`coding:value-conventions`](../problems/coding/value-conventions.md) [`quality:documentation-drift`](../problems/quality/documentation-drift.md) [`missing:units`](../problems/missing/units.md) · Evidence: [EV-1030](../evidence/MOVER.md#EV-1030) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L716-L782](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L716-L782)), [EV-1019](../evidence/MOVER.md#EV-1019) ([HowieRosier/MOVER_MEDS#1](https://github.com/HowieRosier/MOVER_MEDS/issues/1)), [EV-1032](../evidence/MOVER.md#EV-1032) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L292-L416](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L292-L416)) · [finding page](../findings/MOVER-C006.md)
+
+### Data quality
+
+#### MOVER-Q001 · A spreadsheet rewrote some hashed ids in scientific notation, splitting patients and orphaning rows { #MOVER-Q001 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+MRN and LOG_ID are 16-character hex strings; those that look like numbers were rewritten as d.ddE+dd in several tables (37 MRN and 69 LOG_ID spellings in the seven tables read). Joined as written, 2 patients split into two subjects each and 16,714 rows of 24 cohort patients (mostly labs and medications) fall outside the cohort. MOVER's crosswalk file is damaged the same way. MOVER-MEDS 0.1.0 repairs all but one spelling; other pipelines must do the same.
+
+Problems: [`quality:known-errors`](../problems/quality/known-errors.md) [`missing:linkage`](../problems/missing/linkage.md) · Evidence: [EV-1044](../evidence/MOVER.md#EV-1044) ([HowieRosier/MOVER_MEDS#4](https://github.com/HowieRosier/MOVER_MEDS/issues/4)), [EV-1030](../evidence/MOVER.md#EV-1030) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L716-L782](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L716-L782)) · [finding page](../findings/MOVER-Q001.md)
+
+#### MOVER-Q002 · Rows are heavily repeated: each record of a stay appears under every surgery of the stay { #MOVER-Q002 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+Labs, medications, lines and procedure events are exported once per LOG_ID of the stay: 29,079,344 lab rows give 10,421,598 distinct lab events. The flowsheet archive has 1,440,918,933 rows of which about 20% of the kept items' rows are distinct, and 39% of patient_coding rows are exact repeats. The LOG_ID on such a row says which surgery it was exported for, not which it belongs to. Counting raw rows inflates frequencies; the ETL drops LOG_ID from these events so duplicates merge.
+
+Problems: [`quality:known-errors`](../problems/quality/known-errors.md) [`missing:linkage`](../problems/missing/linkage.md) · Evidence: [EV-1028](../evidence/MOVER.md#EV-1028) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L278-L301](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L278-L301)), [EV-1036](../evidence/MOVER.md#EV-1036) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L481-L585](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L481-L585)), [EV-1035](../evidence/MOVER.md#EV-1035) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L397-L479](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L397-L479)) · [finding page](../findings/MOVER-Q002.md)
+
+#### MOVER-Q003 · The paper's 1.6% mortality (1,023) counts surgery rows; the build has 431 death events for 430 patients { #MOVER-Q003 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+The ETL authors found that the paper's 1,023 deaths equal the number of patient_information rows (one per surgery) with an Expired or Coroner disposition, not patients or stays. At patient level 430 of 39,683 subjects (1.1%) have an in-hospital death. Fewer than 20 subjects carry a death disposition on two stays, and fewer than 20 stays with a 'Death' complication record end with a living disposition.
+
+Problems: [`quality:documentation-drift`](../problems/quality/documentation-drift.md) [`quality:known-errors`](../problems/quality/known-errors.md) [`leakage:death-source`](../problems/leakage/death-source.md) · Evidence: [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1027](../evidence/MOVER.md#EV-1027) ([HowieRosier/MOVER_MEDS@9df0c53: tests/regression/full_summary_stats.json](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/tests/regression/full_summary_stats.json)) · [finding page](../findings/MOVER-Q003.md)
+
+#### MOVER-Q005 · Measurement artefacts are left in: heart rate 0, FiO2 101, arterial pressures near zero, negative blood pressures { #MOVER-Q005 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+Nothing in the flowsheets was cleaned by MOVER, and the ETL removes no implausible value except negative blood-pressure parts (472,530 placeholders). Arterial-line MAP reads near 0 when the line is zeroed or flushed; MEDS-DEV's map predicates ignore values below 20 mmHg and spo2 ignores 0. Threshold labels on raw values would be dominated by artefacts.
+
+Problems: [`quality:known-errors`](../problems/quality/known-errors.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-1036](../evidence/MOVER.md#EV-1036) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L481-L585](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L481-L585)), [EV-1029](../evidence/MOVER.md#EV-1029) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/predicates.yaml)), [EV-1024](../evidence/MOVER.md#EV-1024) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/README.md)) · [finding page](../findings/MOVER-Q005.md)
+
+#### MOVER-Q004 · MOVER's documentation disagrees with the files in several places { #MOVER-Q004 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+Found by the ETL authors: patient_coding is documented with a LOG_ID but has none (and no time); the ICU column is ICU_ADMIN in the documentation and ICU_ADMIN_FLAG in the file; the complications table is described as giving when a complication was observed but has no time; Epic_flowsheets_cleaned is undocumented and is the raw measurement export with 8 of 27 columns and nothing cleaned; the SIS id is described as a patient but is a surgery.
+
+Problems: [`quality:documentation-drift`](../problems/quality/documentation-drift.md) · Evidence: [EV-1019](../evidence/MOVER.md#EV-1019) ([HowieRosier/MOVER_MEDS#1](https://github.com/HowieRosier/MOVER_MEDS/issues/1)), [EV-1021](../evidence/MOVER.md#EV-1021) ([web.archive.org/web/20240723214138/https://mover.ics.uci.edu/documentation.html](https://web.archive.org/web/20240723214138/https://mover.ics.uci.edu/documentation.html)), [EV-1036](../evidence/MOVER.md#EV-1036) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L481-L585](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L481-L585)), [EV-1023](../evidence/MOVER.md#EV-1023) ([HowieRosier/MOVER_MEDS#6](https://github.com/HowieRosier/MOVER_MEDS/pull/6)) · [finding page](../findings/MOVER-Q004.md)
+
+#### MOVER-Q006 · Events exist outside hospital stays: 1.9% of flowsheet events, outpatient labs and medications { #MOVER-Q006 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+4.9 million flowsheet events lie before, between or after a subject's stays (clinic visits), and labs and medications also occur outside stays. A few (fewer than 20) surgeries have a recorded OR entry after their stay's discharge, and fewer than 20 have OR exit before OR entry. Cohort logic that assumes all events lie between HOSPITAL_ADMISSION and HOSPITAL_DISCHARGE is wrong.
+
+Problems: [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-1036](../evidence/MOVER.md#EV-1036) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L481-L585](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L481-L585)), [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1030](../evidence/MOVER.md#EV-1030) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L716-L782](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L716-L782)) · [finding page](../findings/MOVER-Q006.md)
+
+#### MOVER-Q007 · Timestamps use two layouts, one with two-digit years { #MOVER-Q007 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+patient_information, patient_lda and patient_procedure events write times as %m/%d/%y %H:%M (minute resolution, two-digit year); patient_labs and patient_medications as %Y-%m-%d %H:%M:%S. A lenient parser may guess the century wrongly or silently null rows; the ETL parses strictly and stops on another layout.
+
+Problems: [`time:resolution`](../problems/time/resolution.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-1030](../evidence/MOVER.md#EV-1030) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L716-L782](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L716-L782)) · [finding page](../findings/MOVER-Q007.md)
+
+### Identity and versions
+
+#### MOVER-I002 · MOVER has no version numbers; a release can only be identified by archive checksum and date { #MOVER-I002 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+Neither the website nor the paper numbers releases. The ETL labels the tested EPIC EMR archive 'EPIC_EMR-2024-01-20' after the date of its newest file, records its MD5 and pins its SHA-256, so a different archive fails the download instead of being converted silently. The download server also holds replaced waveform archives next to '_v2' ones from April 2024, and the home page still announces pending corrections, so content can change without a version signal.
+
+**Mitigation.** Record the archive MD5 with every result; compare a build of another archive with the ETL's published counts before use.
+
+Problems: [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-1017](../evidence/MOVER.md#EV-1017) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L128-L167](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L128-L167)), [EV-1018](../evidence/MOVER.md#EV-1018) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L84-L113](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L84-L113)), [EV-1019](../evidence/MOVER.md#EV-1019) ([HowieRosier/MOVER_MEDS#1](https://github.com/HowieRosier/MOVER_MEDS/issues/1)), [EV-1015](../evidence/MOVER.md#EV-1015) ([web.archive.org/web/20261202111341/https://mover.ics.uci.edu/index.html](https://web.archive.org/web/20261202111341/https://mover.ics.uci.edu/index.html)) · [finding page](../findings/MOVER-I002.md)
+
+#### MOVER-I003 · MOVER is two unlinked datasets: EPIC (2017-2022) and SIS (2015-2017); the MEDS ETL and MEDS-DEV cover EPIC only { #MOVER-I003 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+The paper reports 58,799 patients and 83,468 surgeries in total: SIS, 19,114 patients/surgeries from 2015-2017, and EPIC, 39,685 patients and 64,354 surgeries from 2017-2022, recorded in different EHR systems. The two parts share no identifiers and were date-shifted independently, so they cannot be merged or de-duplicated. MOVER-MEDS converts the EPIC EMR tables and EPIC flowsheets only; a separate SIS spec is on hold. Numbers quoted for 'MOVER' as a whole do not describe the MEDS dataset.
+
+Problems: [`quality:source-system-change`](../problems/quality/source-system-change.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) · Evidence: [EV-1020](../evidence/MOVER.md#EV-1020) ([pmc.ncbi.nlm.nih.gov/articles/PMC10582520](https://pmc.ncbi.nlm.nih.gov/articles/PMC10582520/)), [EV-1021](../evidence/MOVER.md#EV-1021) ([web.archive.org/web/20240723214138/https://mover.ics.uci.edu/documentation.html](https://web.archive.org/web/20240723214138/https://mover.ics.uci.edu/documentation.html)), [EV-1022](../evidence/MOVER.md#EV-1022) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L587-L597](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L587-L597)), [EV-1023](../evidence/MOVER.md#EV-1023) ([HowieRosier/MOVER_MEDS#6](https://github.com/HowieRosier/MOVER_MEDS/pull/6)), [EV-1015](../evidence/MOVER.md#EV-1015) ([web.archive.org/web/20261202111341/https://mover.ics.uci.edu/index.html](https://web.archive.org/web/20261202111341/https://mover.ics.uci.edu/index.html)) · [finding page](../findings/MOVER-I003.md)
+
+#### MOVER-I004 · In SIS an id is a surgery, not a patient; SIS has no outcomes and a ventilator table cut at the spreadsheet row limit { #MOVER-I004 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+The paper states that SIS has a single identifier per surgery and that surgeries are not linked to patients, and that SIS has no outcome information. Measured by the ETL authors: 19,114 ids with one row each, events spanning about 2 hours at the median, no death, length of stay, ICU, complications or ASA class; ages are not capped (62 at 100 or over, 436 under 18); patient_ventilator ends at exactly 1,048,575 rows and covers 29% of surgeries. SIS supports within-surgery tasks only.
+
+Problems: [`structure:stay-definition`](../problems/structure/stay-definition.md) [`quality:known-errors`](../problems/quality/known-errors.md) [`missing:concept-absent`](../problems/missing/concept-absent.md) · Evidence: [EV-1020](../evidence/MOVER.md#EV-1020) ([pmc.ncbi.nlm.nih.gov/articles/PMC10582520](https://pmc.ncbi.nlm.nih.gov/articles/PMC10582520/)), [EV-1023](../evidence/MOVER.md#EV-1023) ([HowieRosier/MOVER_MEDS#6](https://github.com/HowieRosier/MOVER_MEDS/pull/6)), [EV-1019](../evidence/MOVER.md#EV-1019) ([HowieRosier/MOVER_MEDS#1](https://github.com/HowieRosier/MOVER_MEDS/issues/1)) · [finding page](../findings/MOVER-I004.md)
+
+#### MOVER-I001 · MOVER is distributed by UC Irvine under its own click-through agreement, not through PhysioNet { #MOVER-I001 }
+
+<span class="sev sev-info">info</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+Access is requested on mover.ics.uci.edu by signing the 'UCI-OR Data UCI Agreement' (name, email, phone, date); download credentials arrive by email. Signers agree not to re-identify, not to redistribute, to use the data for ethical scientific research only and, if they openly disseminate results, to contribute the code behind them to an open repository. No training certificate is required. The UCI Machine Learning Repository lists the dataset under DOI 10.24432/C5VS5G and the site asks users to cite Samad et al. 2023.
+
+Problems: [`identity:access`](../problems/identity/access.md) · Evidence: [EV-1014](../evidence/MOVER.md#EV-1014) ([web.archive.org/web/20240710050600/https://mover.ics.uci.edu/download.html](https://web.archive.org/web/20240710050600/https://mover.ics.uci.edu/download.html)), [EV-1015](../evidence/MOVER.md#EV-1015) ([web.archive.org/web/20261202111341/https://mover.ics.uci.edu/index.html](https://web.archive.org/web/20261202111341/https://mover.ics.uci.edu/index.html)), [EV-1016](../evidence/MOVER.md#EV-1016) ([doi.org/10.24432/C5VS5G](https://doi.org/10.24432/C5VS5G)), [EV-1017](../evidence/MOVER.md#EV-1017) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L128-L167](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L128-L167)) · [finding page](../findings/MOVER-I001.md)
 
 ## Defining tasks on this dataset
 
@@ -420,367 +640,17 @@ How the MEDS-DEV entry defines the standard predicates (MEDS-DEV commit `ec07466
 - [MOVER-T004](../findings/MOVER-T004.md) <span class="sev sev-medium">medium</span> Death, the Expired discharge code, complication 'Death', the ICU flag and diagnoses share one timestamp
 - [MOVER-Q003](../findings/MOVER-Q003.md) <span class="sev sev-medium">medium</span> The paper's 1.6% mortality (1,023) counts surgery rows; the build has 431 death events for 430 patients
 
-## Findings
+## MEDS-DEV status
 
-### Information leakage
+ETL version used by MEDS-DEV: MOVER-MEDS==0.1.0 (latest)
 
-#### MOVER-L001 · Opt-in spec MOVER_with_billing puts all billing codes and the diagnosis history at each subject's last event { #MOVER-L001 }
+84 of 252 task files list MOVER, six of them perioperative tasks anchored on OR_IN/OR_OUT of the first surgery of a stay. No ICU predicates (24 tasks impossible); 63 tasks need diagnosis groups defined only in ICD-10-CM; 83 extractable tasks are unlisted for fewer than 10 positives; post-discharge death tasks are unlisted. Lab predicates use LOINC codes, vital predicates regexes over flowsheet templates. No public demo, so integration tests do not exercise MOVER.
 
-<span class="sev sev-high">high</span> · scope: etl · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+Task counts and the list of tasks are in the next section.
 
-patient_coding and patient_history have no time and no stay. In the opt-in spec every such code (1,499,905 events, e.g. ICD-10-CM D62 or ICD-10-PCS 5A1955Z, ventilation over 96 hours) is stamped at the subject's last event of any kind. A prediction made earlier does not see them, but they describe the whole record, including outcomes of the stay being predicted, so they are usable for phenotypes and labels only. The history contains every visit diagnosis plus many more. MEDS-DEV uses the default spec and no predicate reads them.
+### Findings about the MEDS-DEV entry
 
-**Mitigation.** Never use BILLING// or DIAGNOSIS_HISTORY// events as features; never skip the mover_time_at_last_event post-stage (they would become static).
-
-Problems: [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1035](../evidence/MOVER.md#EV-1035) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L397-L479](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L397-L479)), [EV-1029](../evidence/MOVER.md#EV-1029) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/predicates.yaml)), [EV-1019](../evidence/MOVER.md#EV-1019) ([HowieRosier/MOVER_MEDS#1](https://github.com/HowieRosier/MOVER_MEDS/issues/1)) · [finding page](../findings/MOVER-L001.md)
-
-#### MOVER-L002 · Raw flowsheets contain outcome items ('OR COMPLICATIONS', 'Disposition'); the ETL removes them { #MOVER-L002 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-The flowsheet template 'Complication/Disposition' records what happened after the surgery, and MOVER's documentation lists 'complications, and disposition' among the measurements. MOVER-MEDS drops these items and does not read the medication ORDER_STATUS_NM (the order's final state). Anyone converting the raw flowsheets or measurements differently must exclude them.
-
-Problems: [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1036](../evidence/MOVER.md#EV-1036) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L481-L585](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L481-L585)), [EV-1022](../evidence/MOVER.md#EV-1022) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L587-L597](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L587-L597)), [EV-1021](../evidence/MOVER.md#EV-1021) ([web.archive.org/web/20240723214138/https://mover.ics.uci.edu/documentation.html](https://web.archive.org/web/20240723214138/https://mover.ics.uci.edu/documentation.html)), [EV-1019](../evidence/MOVER.md#EV-1019) ([HowieRosier/MOVER_MEDS#1](https://github.com/HowieRosier/MOVER_MEDS/issues/1)) · [finding page](../findings/MOVER-L002.md)
-
-#### MOVER-L003 · ASA class 6 (brain-dead organ donor) is an input at surgery start and implies in-hospital death { #MOVER-L003 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-ASA//6 is known at the surgery and sits at its time; 41 stays have such a surgery, and fewer than 20 of them end with a disposition other than Expired/Coroner. For post-surgery mortality tasks these are trivially predictable positives; MEDS-DEV keeps them because fewer than 20 first surgeries are class 6.
-
-Problems: [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) · Evidence: [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1024](../evidence/MOVER.md#EV-1024) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/README.md)) · [finding page](../findings/MOVER-L003.md)
-
-#### MOVER-L004 · HOSPITAL_DISCHARGE carries the length of stay as its value and the disposition in its code { #MOVER-L004 }
-
-<span class="sev sev-low">low</span> · scope: etl · inferred · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-The discharge event is HOSPITAL_DISCHARGE//{DISCH_DISP} with LOS (whole days) as numeric_value. Both are at the discharge time, so they do not leak into in-stay predictions, but post-discharge tasks see how the previous stay ended, and an inclusive window end on a length-of-stay or mortality task reads the answer.
-
-Problems: [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1026](../evidence/MOVER.md#EV-1026) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L241-L290](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L241-L290)), [EV-1038](../evidence/MOVER.md#EV-1038) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L234-L276](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L234-L276)), [EV-1030](../evidence/MOVER.md#EV-1030) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L716-L782](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L716-L782)) · [finding page](../findings/MOVER-L004.md)
-
-### Missing data
-
-#### MOVER-M001 · Only hospital stays that contain a surgery are recorded; a readmission is a later stay with surgery { #MOVER-M001 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-patient_information has one row per surgery with the admission and discharge of its stay, and it is the only source of stays. Admissions without a surgery do not exist in the data, so a 30-day readmission label captures only returns that included another procedure at UCI and counts every other readmission as negative (4.9% positive on MOVER).
-
-**Mitigation.** Describe the label as 'surgical readmission'; do not compare its prevalence with general-hospital datasets.
-
-Problems: [`missing:partial-cohort`](../problems/missing/partial-cohort.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) · Evidence: [EV-1024](../evidence/MOVER.md#EV-1024) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/README.md)), [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1020](../evidence/MOVER.md#EV-1020) ([pmc.ncbi.nlm.nih.gov/articles/PMC10582520](https://pmc.ncbi.nlm.nih.gov/articles/PMC10582520/)) · [finding page](../findings/MOVER-M001.md)
-
-#### MOVER-M002 · Deaths are in-hospital only: a discharge disposition of Expired or Coroner; there is no death date and no registry linkage { #MOVER-M002 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-MOVER has no death column. The only death information is the hospital discharge disposition, which the ETL turns into MEDS_DEATH at the discharge time when it is 'Expired' or 'Coroner' (431 events, 430 subjects of 39,683). A patient without it is not known to be alive after discharge. Post-discharge mortality and 'readmission or death' cannot be defined; MEDS-DEV does not list MOVER on them.
-
-Problems: [`missing:death-followup`](../problems/missing/death-followup.md) [`leakage:death-source`](../problems/leakage/death-source.md) · Evidence: [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1026](../evidence/MOVER.md#EV-1026) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L241-L290](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L241-L290)), [EV-1027](../evidence/MOVER.md#EV-1027) ([HowieRosier/MOVER_MEDS@9df0c53: tests/regression/full_summary_stats.json](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/tests/regression/full_summary_stats.json)), [EV-1024](../evidence/MOVER.md#EV-1024) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/README.md)) · [finding page](../findings/MOVER-M002.md)
-
-#### MOVER-M003 · ICU care is recorded only as a yes/no flag per surgery, with no ICU times or ICU-stay identifier { #MOVER-M003 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-ICU_ADMIN_FLAG says whether the patient was admitted to an ICU during the visit. There are no ICU admission or discharge times, so ICU length of stay, ICU transfer, in-ICU mortality and any ICU-anchored cohort cannot be built. The ETL emits ICU_ADMISSION_FLAG//Yes|No at the hospital discharge (52,386 events), where it is a label, not an input. The paper reports ICU transfer after 45.3% of surgeries.
-
-Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) · Evidence: [EV-1028](../evidence/MOVER.md#EV-1028) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L278-L301](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L278-L301)), [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1026](../evidence/MOVER.md#EV-1026) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L241-L290](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L241-L290)), [EV-1029](../evidence/MOVER.md#EV-1029) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/predicates.yaml)), [EV-1020](../evidence/MOVER.md#EV-1020) ([pmc.ncbi.nlm.nih.gov/articles/PMC10582520](https://pmc.ncbi.nlm.nih.gov/articles/PMC10582520/)) · [finding page](../findings/MOVER-M003.md)
-
-#### MOVER-M011 · Follow-up is short: half of the subjects have at most 31 days between first and last event { #MOVER-M011 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-In the full build the median time from a subject's first to last event is 31.0 days (quartiles 10.0 and 77.5); 51% are followed for more than 30 days and 9.0% for more than a year. Without the flowsheets the median was 4.4 days. Events after the last discharge are clinic measurements, labs and medications, not outcomes: deaths and diagnoses still come only from surgical stays.
-
-Problems: [`missing:death-followup`](../problems/missing/death-followup.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-1036](../evidence/MOVER.md#EV-1036) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L481-L585](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L481-L585)), [EV-1024](../evidence/MOVER.md#EV-1024) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/README.md)), [EV-1037](../evidence/MOVER.md#EV-1037) ([HowieRosier/MOVER_MEDS#10](https://github.com/HowieRosier/MOVER_MEDS/pull/10)) · [finding page](../findings/MOVER-M011.md)
-
-#### MOVER-M005 · 3,419 surgeries of 1,972 cohort patients have labs, medications or events but no row in patient_information { #MOVER-M005 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-These LOG_IDs appear in patient_labs, patient_medications, patient_lda or patient_procedure events (7.8% of lab rows, 9.1% of medication rows) but not in the table that carries stays and outcomes. Their rows are converted, but there is no HOSPITAL_ADMISSION, HOSPITAL_DISCHARGE, MEDS_DEATH or surgery event for them and their complication records are dropped; 2,270 lie more than a day from every recorded stay (2,393 episodes of 1,779 patients). Such episodes look like outpatient data but are unrecorded surgical encounters, and a death or readmission in them is invisible.
-
-Problems: [`missing:linkage`](../problems/missing/linkage.md) [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) · Evidence: [EV-1030](../evidence/MOVER.md#EV-1030) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L716-L782](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L716-L782)), [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)) · [finding page](../findings/MOVER-M005.md)
-
-#### MOVER-M006 · About a tenth of surgeries have no operating-room entry time, so they have no OR_IN / OR_OUT events { #MOVER-M006 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-6,558 of 65,728 patient_information rows (6,402 surgeries) have no IN_OR_DTTM; most appear to be real procedures outside the main OR log (about 95% have medication records). The ETL times their procedure, ASA, patient class, height and weight at the start of anesthesia (1,228 surgeries) or at 23:59:59 of the surgery date capped at the stay's discharge (5,174), marked in text_value. Tasks anchored on OR_IN/OR_OUT skip them, and MEDS-DEV drops stays whose first surgery is of this kind (2.7% of stays with an OR surgery).
-
-Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`time:date-only`](../problems/time/date-only.md) · Evidence: [EV-1031](../evidence/MOVER.md#EV-1031) ([HowieRosier/MOVER_MEDS#3](https://github.com/HowieRosier/MOVER_MEDS/issues/3)), [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1032](../evidence/MOVER.md#EV-1032) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L292-L416](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L292-L416)), [EV-1024](../evidence/MOVER.md#EV-1024) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/README.md)) · [finding page](../findings/MOVER-M006.md)
-
-#### MOVER-M007 · 9% of complication rows and 3% of visit-diagnosis rows are dropped because their surgery has no stay with a discharge time { #MOVER-M007 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-The untimed tables are placed through the stay of their surgery. 18,558 of 203,945 complication rows and 6,207 of 203,470 patient_visit rows find none and get no event, nearly all because the surgery is not in patient_information. In addition 15,787 patient_visit rows belong to 4,438 patients who are not in patient_information at all and are excluded with them.
-
-Problems: [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`missing:linkage`](../problems/missing/linkage.md) · Evidence: [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1033](../evidence/MOVER.md#EV-1033) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L599-L649](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L599-L649)), [EV-1034](../evidence/MOVER.md#EV-1034) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L650-L700](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L650-L700)) · [finding page](../findings/MOVER-M007.md)
-
-#### MOVER-M008 · Absence of a complication record is not 'no complication': about 6% of stays have no record and count as negatives { #MOVER-M008 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · inferred · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-A surgery without complications normally has the value 'None' in the 'AN Post-op Complications' element. MEDS-DEV reports that about 6% of stays have no complication record at all; under ACES these are negatives. The records are entered by anesthesia staff (anesthesia post-operative complications), so surgical complications documented elsewhere are not covered. The paper reports the largest complication classes at 1.1% to 1.7%.
-
-Problems: [`missing:informative`](../problems/missing/informative.md) [`missing:concept-absent`](../problems/missing/concept-absent.md) · Evidence: [EV-1024](../evidence/MOVER.md#EV-1024) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/README.md)), [EV-1029](../evidence/MOVER.md#EV-1029) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/predicates.yaml)), [EV-1020](../evidence/MOVER.md#EV-1020) ([pmc.ncbi.nlm.nih.gov/articles/PMC10582520](https://pmc.ncbi.nlm.nih.gov/articles/PMC10582520/)) · [finding page](../findings/MOVER-M008.md)
-
-#### MOVER-M009 · Default build leaves out patient_history and patient_coding, so it has ICD-9 visit diagnoses only and no billing codes { #MOVER-M009 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-Both tables have neither a time nor a stay or surgery reference. patient_coding holds ICD-10-CM, ICD-10-PCS and CPT/HCPCS billing codes; patient_history holds all diagnoses of the patient's record. The default spec excludes them; without them the build has 80,885 ICD-9-CM diagnosis events for 32,299 subjects and no coded procedures. They exist only in the opt-in spec MOVER_with_billing.
-
-Problems: [`missing:table`](../problems/missing/table.md) [`etl:design-choice`](../problems/etl/design-choice.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) · Evidence: [EV-1035](../evidence/MOVER.md#EV-1035) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L397-L479](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L397-L479)), [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1027](../evidence/MOVER.md#EV-1027) ([HowieRosier/MOVER_MEDS@9df0c53: tests/regression/full_summary_stats.json](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/tests/regression/full_summary_stats.json)) · [finding page](../findings/MOVER-M009.md)
-
-#### MOVER-M004 · Waveforms are not converted and are undocumented; the host warns of wrong gains in some of them { #MOVER-M004 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-MOVER's headline content, operating-room waveforms (ECG, pulse oximetry, arterial line), is distributed as separate archives of roughly 95-118 GB. The home page warns of known errors 'in particular in relation to the value of the gains of some of the wave forms' with corrections pending. The ETL authors found no documentation of format, sampling rate or case key, and the paper says cases were matched to waveforms by OR and start/end time. MOVER-MEDS leaves waveforms out.
-
-Problems: [`missing:modality`](../problems/missing/modality.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-1015](../evidence/MOVER.md#EV-1015) ([web.archive.org/web/20261202111341/https://mover.ics.uci.edu/index.html](https://web.archive.org/web/20261202111341/https://mover.ics.uci.edu/index.html)), [EV-1019](../evidence/MOVER.md#EV-1019) ([HowieRosier/MOVER_MEDS#1](https://github.com/HowieRosier/MOVER_MEDS/issues/1)), [EV-1020](../evidence/MOVER.md#EV-1020) ([pmc.ncbi.nlm.nih.gov/articles/PMC10582520](https://pmc.ncbi.nlm.nih.gov/articles/PMC10582520/)), [EV-1022](../evidence/MOVER.md#EV-1022) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L587-L597](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L587-L597)) · [finding page](../findings/MOVER-M004.md)
-
-#### MOVER-M010 · Flowsheet conversion keeps 553 of 1,004 items and drops rare items, free text and computed summaries { #MOVER-M010 }
-
-<span class="sev sev-low">low</span> · scope: etl · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-The flowsheet pre-stage drops 408 items recorded for fewer than 100 surgeries, 37 free-text items, the 'Complication/Disposition' outcome items and EPIC's computed min/max blood-pressure summaries (238 million rows), and 21,746 rare free-text values. RECORD_TYPE (pre-, intra-, post-operative) is not read. A concept missing from the MEDS output may exist in the raw flowsheets.
-
-Problems: [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1036](../evidence/MOVER.md#EV-1036) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L481-L585](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L481-L585)) · [finding page](../findings/MOVER-M010.md)
-
-#### MOVER-M012 · Several source columns are deliberately not extracted (order status, reference range, abnormal flag, encounter type, free text) { #MOVER-M012 }
-
-<span class="sev sev-low">low</span> · scope: etl · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-Not read: ORDER_STATUS_NM (the order's final state), ORDER_CLASS_NM, lab Reference Range and Abnormal Flag, ENC_TYPE, PATIENT_CLASS_GROUP, the free-text columns of patient_lda and NOTE_TEXT of procedure events (filled in 210 of 640,223 rows), Element_Name and CONTEXT_NAME of complications. Lab abnormality must be derived from values with external reference ranges.
-
-Problems: [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1022](../evidence/MOVER.md#EV-1022) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L587-L597](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L587-L597)) · [finding page](../findings/MOVER-M012.md)
-
-### Time and structure
-
-#### MOVER-T003 · Visit diagnoses, complication records and the ICU flag have no time; the ETL places them at the stay's discharge { #MOVER-T003 }
-
-<span class="sev sev-high">high</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-patient_visit (diagnoses of the visit), patient_post_op_complications and ICU_ADMIN_FLAG carry no timestamp in the release, although MOVER's documentation describes the complications table as including when the complication was observed. MOVER-MEDS puts all three at the discharge of the surgery's hospital stay, so they are never in the input of an in-stay prediction, and any prediction made at or after discharge sees them all at once. The true time of a complication or diagnosis within the stay is unknown.
-
-**Mitigation.** For predictions at discharge use an exclusive window end, or drop ^DIAGNOSIS//, ^POSTOP_COMPLICATION// and ^ICU_ADMISSION_FLAG// from inputs.
-
-Problems: [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) [`quality:documentation-drift`](../problems/quality/documentation-drift.md) · Evidence: [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1033](../evidence/MOVER.md#EV-1033) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L599-L649](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L599-L649)), [EV-1034](../evidence/MOVER.md#EV-1034) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L650-L700](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L650-L700)), [EV-1026](../evidence/MOVER.md#EV-1026) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L241-L290](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L241-L290)), [EV-1021](../evidence/MOVER.md#EV-1021) ([web.archive.org/web/20240723214138/https://mover.ics.uci.edu/documentation.html](https://web.archive.org/web/20240723214138/https://mover.ics.uci.edu/documentation.html)), [EV-1029](../evidence/MOVER.md#EV-1029) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/predicates.yaml)) · [finding page](../findings/MOVER-T003.md)
-
-#### MOVER-T001 · All dates are shifted by a random number of days per patient; the size of the shift is not published { #MOVER-T001 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-The authors shifted every patient's dates by a random number of days, the same for all records of that patient, so intervals within a patient are preserved and calendar dates are not comparable between patients. The paper does not give the range of the shift. Calendar-year effects (for example the pandemic period), temporal splits and weekday or seasonal features are unreliable.
-
-**Mitigation.** Use within-patient intervals only; do not split by date.
-
-Problems: [`time:date-shifted`](../problems/time/date-shifted.md) · Evidence: [EV-1020](../evidence/MOVER.md#EV-1020) ([pmc.ncbi.nlm.nih.gov/articles/PMC10582520](https://pmc.ncbi.nlm.nih.gov/articles/PMC10582520/)), [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)) · [finding page](../findings/MOVER-T001.md)
-
-#### MOVER-T004 · Death, the Expired discharge code, complication 'Death', the ICU flag and diagnoses share one timestamp { #MOVER-T004 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · inferred · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-MEDS_DEATH, HOSPITAL_DISCHARGE//Expired (or //Coroner), the stay's POSTOP_COMPLICATION records, ICU_ADMISSION_FLAG and DIAGNOSIS codes are all stamped at HOSP_DISCH_TIME. A window that ends inclusively at the discharge, or a tokenizer that orders same-time events arbitrarily, exposes the outcome. The time of death itself is not recorded: it is the discharge time.
-
-Problems: [`time:ties-ordering`](../problems/time/ties-ordering.md) [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) · Evidence: [EV-1026](../evidence/MOVER.md#EV-1026) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L241-L290](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L241-L290)), [EV-1038](../evidence/MOVER.md#EV-1038) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L234-L276](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L234-L276)), [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)) · [finding page](../findings/MOVER-T004.md)
-
-#### MOVER-T005 · Labs are timed at specimen collection; MOVER has no result time, so results appear before they were known { #MOVER-T005 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-patient_labs gives the collection datetime only. A lab value is therefore visible from the moment the sample was drawn. MEDS-DEV's next-result tasks predict one minute before the collection, and every lab-based input is slightly ahead of what clinicians knew.
-
-Problems: [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) · Evidence: [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1039](../evidence/MOVER.md#EV-1039) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L418-L458](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L418-L458)), [EV-1024](../evidence/MOVER.md#EV-1024) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/README.md)) · [finding page](../findings/MOVER-T005.md)
-
-#### MOVER-T008 · There is no stay identifier: a stay is a patient plus an admission time, and LOG_ID is a surgery { #MOVER-T008 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-MOVER's documentation calls LOG_ID 'a single patient encounter', but it identifies one surgery, and a stay can hold several. The ETL defines a stay as (patient, HOSP_ADMSN_TIME): 52,388 stays for 64,357 surgeries. Stay events are repeated on each surgery row and merged; fewer than 20 stays have rows that disagree on the discharge, and a stay without a discharge time gets no stay events. MEDS events carry operation_id only on surgery and complication events and no hadm_id.
-
-Problems: [`structure:stay-definition`](../problems/structure/stay-definition.md) [`missing:linkage`](../problems/missing/linkage.md) · Evidence: [EV-1028](../evidence/MOVER.md#EV-1028) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L278-L301](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L278-L301)), [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)) · [finding page](../findings/MOVER-T008.md)
-
-#### MOVER-T002 · The BIRTH_DATE column holds an age in whole years capped at 90; birth is derived with half-year uncertainty { #MOVER-T002 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-MOVER has no birth date. BIRTH_DATE is the patient's age in years, capped at 90 by the authors. The ETL sets MEDS_BIRTH to the first admission with an age minus (age + 0.5 years), taking the smallest age where rows differ. Derived ages are uncertain by half a year, and patients at the cap can be arbitrarily older; the build's 99th percentile of age is 90.
-
-Problems: [`time:age-capped`](../problems/time/age-capped.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1020](../evidence/MOVER.md#EV-1020) ([pmc.ncbi.nlm.nih.gov/articles/PMC10582520](https://pmc.ncbi.nlm.nih.gov/articles/PMC10582520/)), [EV-1026](../evidence/MOVER.md#EV-1026) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L241-L290](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L241-L290)), [EV-1027](../evidence/MOVER.md#EV-1027) ([HowieRosier/MOVER_MEDS@9df0c53: tests/regression/full_summary_stats.json](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/tests/regression/full_summary_stats.json)) · [finding page](../findings/MOVER-T002.md)
-
-#### MOVER-T006 · Medication order dates are date-only; LDA times at exactly 00:00 are treated as dates and moved to 23:59:59 { #MOVER-T006 }
-
-<span class="sev sev-low">low</span> · scope: etl · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-ORDERING_DATE, START_DATE and END_DATE are at 00:00:00 in every row; the ETL places order start and end at 23:59:59 of their day (start = later of start and ordering date). Line, drain and airway placements or removals at exactly 00:00 (25,174 of 228,680 placements, 7,423 of 220,151 removals) are moved to the end of the day and marked MOVED_TO_END_OF_DAY; a true midnight cannot be told apart. Administrations (MED_ACTION_TIME) keep their clock time.
-
-Problems: [`time:date-only`](../problems/time/date-only.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1040](../evidence/MOVER.md#EV-1040) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L460-L533](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L460-L533)), [EV-1038](../evidence/MOVER.md#EV-1038) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L234-L276](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L234-L276)) · [finding page](../findings/MOVER-T006.md)
-
-#### MOVER-T007 · 3,839 line/drain removal times in 2057-2058 are a placeholder; the ETL nulls every time after the release date { #MOVER-T007 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-Removal times with two-digit years 57/58 share one clock time (17:46) and spread over a year like one fixed date shifted per patient; they mark devices still in place and are not documented by MOVER. The ETL treats any time after 2024-01-20 as missing, which also removes a few planned medication order ends more than ten years ahead. Raw-data users must filter them; they would otherwise extend follow-up by decades.
-
-Problems: [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-1030](../evidence/MOVER.md#EV-1030) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L716-L782](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L716-L782)), [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)) · [finding page](../findings/MOVER-T007.md)
-
-#### MOVER-T009 · Surgery attributes sit at OR entry; fallback surgeries are stamped at the end of the surgery date or at discharge { #MOVER-T009 }
-
-<span class="sev sev-low">low</span> · scope: etl · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-PRIMARY_PROCEDURE, PATIENT_CLASS, ASA, HEIGHT and WEIGHT are at IN_OR_DTTM. For 5,174 surgeries without OR or anesthesia times they are at 23:59:59 of SURGERY_DATE, or at the stay's discharge when that is earlier (1,914 same-day surgeries), i.e. after the procedure happened; text_value tells which. Counting surgeries before a time point therefore misses fallback-timed surgeries earlier that day.
-
-Problems: [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1032](../evidence/MOVER.md#EV-1032) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L292-L416](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L292-L416)), [EV-1037](../evidence/MOVER.md#EV-1037) ([HowieRosier/MOVER_MEDS#10](https://github.com/HowieRosier/MOVER_MEDS/pull/10)) · [finding page](../findings/MOVER-T009.md)
-
-### Coding systems, units and values
-
-#### MOVER-C001 · Visit diagnoses are ICD-9-CM although the data are from 2017-2022; ICD-10 exists only in the untimed billing table { #MOVER-C001 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-patient_visit codes are dotted ICD-9-CM (e.g. 428.0; 99.97% ICD-9-like per the ETL authors) and patient_history is 99.9% ICD-9-CM, while patient_coding has ICD-10-CM and ICD-10-PCS. Phenotype definitions written in ICD-10 cannot be applied to the default build: MEDS-DEV leaves 63 tasks' diagnosis groups undefined for MOVER. Rows without a code become DIAGNOSIS//NAME//{dx_name}.
-
-Problems: [`coding:icd-version-mix`](../problems/coding/icd-version-mix.md) [`coding:standard-vocab`](../problems/coding/standard-vocab.md) [`coding:free-text`](../problems/coding/free-text.md) · Evidence: [EV-1038](../evidence/MOVER.md#EV-1038) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L234-L276](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L234-L276)), [EV-1033](../evidence/MOVER.md#EV-1033) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L599-L649](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L599-L649)), [EV-1019](../evidence/MOVER.md#EV-1019) ([HowieRosier/MOVER_MEDS#1](https://github.com/HowieRosier/MOVER_MEDS/issues/1)), [EV-1024](../evidence/MOVER.md#EV-1024) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/README.md)), [EV-1029](../evidence/MOVER.md#EV-1029) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/predicates.yaml)) · [finding page](../findings/MOVER-C001.md)
-
-#### MOVER-C002 · Lab codes are LOINC plus the unit as recorded, so one analyte spans several codes and unit spellings { #MOVER-C002 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-All 1,533 lab codes have the shape of LOINC codes. The MEDS code is LAB//{LOINC}//{Measurement Units} with the unit as written, so the same test appears under several codes: creatinine as LAB//2160-0//mg/dL and LAB//38483-4//MG/DL, glucose 2345-7 under both mg/dL and MG/DL, sodium 2951-2 (mmol/L) and 2947-0 (MMOL/L). Non-numeric results (such as '&lt;0.5') have no numeric_value and keep the text.
-
-**Mitigation.** Group by the LOINC parent code (LAB//&lt;LOINC>) and check units per code.
-
-Problems: [`coding:standard-vocab`](../problems/coding/standard-vocab.md) [`missing:mixed-units`](../problems/missing/mixed-units.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-1039](../evidence/MOVER.md#EV-1039) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L418-L458](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L418-L458)), [EV-1041](../evidence/MOVER.md#EV-1041) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L303-L324](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L303-L324)), [EV-1029](../evidence/MOVER.md#EV-1029) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/predicates.yaml)) · [finding page](../findings/MOVER-C002.md)
-
-#### MOVER-C003 · Medications are identified by local EPIC MEDICATION_ID; there is no RxNorm, ATC or NDC { #MOVER-C003 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-Administration codes are MEDICATION_ADMINISTRATION//{MEDICATION_ID}//{MAR action}//{route}//{dose unit} (34,637 codes for 3,960 medications) with the dose as value; the name is in the code description only. The MAR action is part of the code, so 'given' must be separated from other actions by the third segment. Orders are MEDICATION//START|END//{id}.
-
-Problems: [`coding:local-ids`](../problems/coding/local-ids.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-1040](../evidence/MOVER.md#EV-1040) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L460-L533](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L460-L533)), [EV-1042](../evidence/MOVER.md#EV-1042) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L902-L935](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L902-L935)), [EV-1041](../evidence/MOVER.md#EV-1041) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L303-L324](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L303-L324)) · [finding page](../findings/MOVER-C003.md)
-
-#### MOVER-C004 · Procedures are free-text primary procedure names; no procedure codes in the default build { #MOVER-C004 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-The only procedure information in the default build is PRIMARY_PROCEDURE//{PRIMARY_PROCEDURE_NM}, the name of the primary procedure, plus PROCEDURE_EVENT//{display name} events of the anesthesia record. CPT/HCPCS and ICD-10-PCS codes are only in the untimed billing table. Grouping surgeries by type requires text processing.
-
-Problems: [`coding:free-text`](../problems/coding/free-text.md) [`coding:local-ids`](../problems/coding/local-ids.md) · Evidence: [EV-1038](../evidence/MOVER.md#EV-1038) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L234-L276](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L234-L276)), [EV-1032](../evidence/MOVER.md#EV-1032) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L292-L416](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L292-L416)), [EV-1035](../evidence/MOVER.md#EV-1035) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L397-L479](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L397-L479)) · [finding page](../findings/MOVER-C004.md)
-
-#### MOVER-C005 · A flowsheet measurement is coded by template, display name and unit; the same vital sign has many codes { #MOVER-C005 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-Codes are MEASUREMENT//{FLO_NAME}//{FLO_DISPLAY_NAME}//{UNITS}. SpO2 charted on the ward ('Vital Signs') and by the anesthesia machine ('Devices Testing Template', once a minute) are different codes; the ETL authors counted SpO2 under 8 templates. MEDS-DEV's map and spo2 predicates are regexes over all templates. Units are spelled as recorded (ml and mL, cmH20 and cmH2O) or absent (code //UNK): temperature is in Fahrenheit, weight in ounces, height in inches without a unit.
-
-Problems: [`coding:local-ids`](../problems/coding/local-ids.md) [`missing:units`](../problems/missing/units.md) [`missing:mixed-units`](../problems/missing/mixed-units.md) · Evidence: [EV-1036](../evidence/MOVER.md#EV-1036) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L481-L585](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L481-L585)), [EV-1043](../evidence/MOVER.md#EV-1043) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L710-L757](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L710-L757)), [EV-1029](../evidence/MOVER.md#EV-1029) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/predicates.yaml)), [EV-1019](../evidence/MOVER.md#EV-1019) ([HowieRosier/MOVER_MEDS#1](https://github.com/HowieRosier/MOVER_MEDS/issues/1)) · [finding page](../findings/MOVER-C005.md)
-
-#### MOVER-C007 · Complication records are element/value pairs; 'None', 'Administrative' and missing values are not complications { #MOVER-C007 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-Codes are POSTOP_COMPLICATION//{Element_abbr}//{value}. The element 'AN Post-op Complications' holds the category (Airway, Cardiovascular, Respiratory, Neurological, Death, ... or None); other elements name specific complications; the element 'Other' is a free-text note (code POSTOP_COMPLICATION//Other, text in text_value). MEDS-DEV counts any category except None, UNK and Administrative. Matching ^POSTOP_COMPLICATION// naively counts 'None' as a complication.
-
-Problems: [`coding:value-conventions`](../problems/coding/value-conventions.md) [`coding:free-text`](../problems/coding/free-text.md) · Evidence: [EV-1034](../evidence/MOVER.md#EV-1034) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L650-L700](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L650-L700)), [EV-1029](../evidence/MOVER.md#EV-1029) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/predicates.yaml)), [EV-1038](../evidence/MOVER.md#EV-1038) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L234-L276](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L234-L276)) · [finding page](../findings/MOVER-C007.md)
-
-#### MOVER-C006 · Height is text in feet and inches and weight is in ounces; MOVER's documentation gives other units { #MOVER-C006 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-patient_information writes HEIGHT as text such as 5' 7 and WEIGHT in ounces (EPIC's unit); the ETL converts to cm and kg and drops unparseable heights (placeholder 9' .999). The ETL authors note that MOVER's pages disagree on the weight unit (grams on one page, ounces or kilograms elsewhere).
-
-Problems: [`coding:value-conventions`](../problems/coding/value-conventions.md) [`quality:documentation-drift`](../problems/quality/documentation-drift.md) [`missing:units`](../problems/missing/units.md) · Evidence: [EV-1030](../evidence/MOVER.md#EV-1030) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L716-L782](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L716-L782)), [EV-1019](../evidence/MOVER.md#EV-1019) ([HowieRosier/MOVER_MEDS#1](https://github.com/HowieRosier/MOVER_MEDS/issues/1)), [EV-1032](../evidence/MOVER.md#EV-1032) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L292-L416](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L292-L416)) · [finding page](../findings/MOVER-C006.md)
-
-### Data quality
-
-#### MOVER-Q001 · A spreadsheet rewrote some hashed ids in scientific notation, splitting patients and orphaning rows { #MOVER-Q001 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-MRN and LOG_ID are 16-character hex strings; those that look like numbers were rewritten as d.ddE+dd in several tables (37 MRN and 69 LOG_ID spellings in the seven tables read). Joined as written, 2 patients split into two subjects each and 16,714 rows of 24 cohort patients (mostly labs and medications) fall outside the cohort. MOVER's crosswalk file is damaged the same way. MOVER-MEDS 0.1.0 repairs all but one spelling; other pipelines must do the same.
-
-Problems: [`quality:known-errors`](../problems/quality/known-errors.md) [`missing:linkage`](../problems/missing/linkage.md) · Evidence: [EV-1044](../evidence/MOVER.md#EV-1044) ([HowieRosier/MOVER_MEDS#4](https://github.com/HowieRosier/MOVER_MEDS/issues/4)), [EV-1030](../evidence/MOVER.md#EV-1030) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L716-L782](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L716-L782)) · [finding page](../findings/MOVER-Q001.md)
-
-#### MOVER-Q002 · Rows are heavily repeated: each record of a stay appears under every surgery of the stay { #MOVER-Q002 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-Labs, medications, lines and procedure events are exported once per LOG_ID of the stay: 29,079,344 lab rows give 10,421,598 distinct lab events. The flowsheet archive has 1,440,918,933 rows of which about 20% of the kept items' rows are distinct, and 39% of patient_coding rows are exact repeats. The LOG_ID on such a row says which surgery it was exported for, not which it belongs to. Counting raw rows inflates frequencies; the ETL drops LOG_ID from these events so duplicates merge.
-
-Problems: [`quality:known-errors`](../problems/quality/known-errors.md) [`missing:linkage`](../problems/missing/linkage.md) · Evidence: [EV-1028](../evidence/MOVER.md#EV-1028) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L278-L301](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L278-L301)), [EV-1036](../evidence/MOVER.md#EV-1036) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L481-L585](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L481-L585)), [EV-1035](../evidence/MOVER.md#EV-1035) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L397-L479](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L397-L479)) · [finding page](../findings/MOVER-Q002.md)
-
-#### MOVER-Q003 · The paper's 1.6% mortality (1,023) counts surgery rows; the build has 431 death events for 430 patients { #MOVER-Q003 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-The ETL authors found that the paper's 1,023 deaths equal the number of patient_information rows (one per surgery) with an Expired or Coroner disposition, not patients or stays. At patient level 430 of 39,683 subjects (1.1%) have an in-hospital death. Fewer than 20 subjects carry a death disposition on two stays, and fewer than 20 stays with a 'Death' complication record end with a living disposition.
-
-Problems: [`quality:documentation-drift`](../problems/quality/documentation-drift.md) [`quality:known-errors`](../problems/quality/known-errors.md) [`leakage:death-source`](../problems/leakage/death-source.md) · Evidence: [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1027](../evidence/MOVER.md#EV-1027) ([HowieRosier/MOVER_MEDS@9df0c53: tests/regression/full_summary_stats.json](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/tests/regression/full_summary_stats.json)) · [finding page](../findings/MOVER-Q003.md)
-
-#### MOVER-Q005 · Measurement artefacts are left in: heart rate 0, FiO2 101, arterial pressures near zero, negative blood pressures { #MOVER-Q005 }
-
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-Nothing in the flowsheets was cleaned by MOVER, and the ETL removes no implausible value except negative blood-pressure parts (472,530 placeholders). Arterial-line MAP reads near 0 when the line is zeroed or flushed; MEDS-DEV's map predicates ignore values below 20 mmHg and spo2 ignores 0. Threshold labels on raw values would be dominated by artefacts.
-
-Problems: [`quality:known-errors`](../problems/quality/known-errors.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-1036](../evidence/MOVER.md#EV-1036) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L481-L585](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L481-L585)), [EV-1029](../evidence/MOVER.md#EV-1029) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/predicates.yaml)), [EV-1024](../evidence/MOVER.md#EV-1024) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/README.md)) · [finding page](../findings/MOVER-Q005.md)
-
-#### MOVER-Q004 · MOVER's documentation disagrees with the files in several places { #MOVER-Q004 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-Found by the ETL authors: patient_coding is documented with a LOG_ID but has none (and no time); the ICU column is ICU_ADMIN in the documentation and ICU_ADMIN_FLAG in the file; the complications table is described as giving when a complication was observed but has no time; Epic_flowsheets_cleaned is undocumented and is the raw measurement export with 8 of 27 columns and nothing cleaned; the SIS id is described as a patient but is a surgery.
-
-Problems: [`quality:documentation-drift`](../problems/quality/documentation-drift.md) · Evidence: [EV-1019](../evidence/MOVER.md#EV-1019) ([HowieRosier/MOVER_MEDS#1](https://github.com/HowieRosier/MOVER_MEDS/issues/1)), [EV-1021](../evidence/MOVER.md#EV-1021) ([web.archive.org/web/20240723214138/https://mover.ics.uci.edu/documentation.html](https://web.archive.org/web/20240723214138/https://mover.ics.uci.edu/documentation.html)), [EV-1036](../evidence/MOVER.md#EV-1036) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L481-L585](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L481-L585)), [EV-1023](../evidence/MOVER.md#EV-1023) ([HowieRosier/MOVER_MEDS#6](https://github.com/HowieRosier/MOVER_MEDS/pull/6)) · [finding page](../findings/MOVER-Q004.md)
-
-#### MOVER-Q006 · Events exist outside hospital stays: 1.9% of flowsheet events, outpatient labs and medications { #MOVER-Q006 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-4.9 million flowsheet events lie before, between or after a subject's stays (clinic visits), and labs and medications also occur outside stays. A few (fewer than 20) surgeries have a recorded OR entry after their stay's discharge, and fewer than 20 have OR exit before OR entry. Cohort logic that assumes all events lie between HOSPITAL_ADMISSION and HOSPITAL_DISCHARGE is wrong.
-
-Problems: [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-1036](../evidence/MOVER.md#EV-1036) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L481-L585](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L481-L585)), [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1030](../evidence/MOVER.md#EV-1030) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L716-L782](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L716-L782)) · [finding page](../findings/MOVER-Q006.md)
-
-#### MOVER-Q007 · Timestamps use two layouts, one with two-digit years { #MOVER-Q007 }
-
-<span class="sev sev-low">low</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-patient_information, patient_lda and patient_procedure events write times as %m/%d/%y %H:%M (minute resolution, two-digit year); patient_labs and patient_medications as %Y-%m-%d %H:%M:%S. A lenient parser may guess the century wrongly or silently null rows; the ETL parses strictly and stops on another layout.
-
-Problems: [`time:resolution`](../problems/time/resolution.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-1030](../evidence/MOVER.md#EV-1030) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L716-L782](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L716-L782)) · [finding page](../findings/MOVER-Q007.md)
-
-### ETL particulars
-
-#### MOVER-E001 · 0.1.0 is the first ETL release (2026-12-06); earlier development builds stamped 0.1.0 to 0.5.0 with different codes { #MOVER-E001 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-Before the release, development builds wrote versions 0.1.0 to 0.5.0 into metadata/dataset.json. Against development state 0.4 the release adds 257 million flowsheet events, inserts the route into medication administration codes, adds PATIENT_CLASS and events for surgeries without OR time, and renumbers subject_ids (and splits) after the id repair. A build labelled 0.4.0 or 0.5.0 is older than 0.1.0; check for dataset_version 'EPIC_EMR-2024-01-20:0.1.0'.
-
-Problems: [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-1042](../evidence/MOVER.md#EV-1042) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L902-L935](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L902-L935)), [EV-1045](../evidence/MOVER.md#EV-1045) ([github.com/HowieRosier/MOVER_MEDS/releases/tag/0.1.0](https://github.com/HowieRosier/MOVER_MEDS/releases/tag/0.1.0)), [EV-1024](../evidence/MOVER.md#EV-1024) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/README.md)), [EV-1037](../evidence/MOVER.md#EV-1037) ([HowieRosier/MOVER_MEDS#10](https://github.com/HowieRosier/MOVER_MEDS/pull/10)) · [finding page](../findings/MOVER-E001.md)
-
-#### MOVER-E002 · Three specs produce three different datasets under one package: MOVER, MOVER_EMR_only, MOVER_with_billing { #MOVER-E002 }
-
-<span class="sev sev-low">low</span> · scope: etl · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-spec=MOVER (default) converts EMR tables and flowsheets (283.4 million events); MOVER_EMR_only omits the flowsheets (26.5 million events, no vital signs, median follow-up 4.4 days); MOVER_with_billing adds untimed billing and history codes at each subject's last event. Results depend on the spec; MEDS-DEV uses the default.
-
-Problems: [`etl:design-choice`](../problems/etl/design-choice.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-1042](../evidence/MOVER.md#EV-1042) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L902-L935](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L902-L935)), [EV-1035](../evidence/MOVER.md#EV-1035) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L397-L479](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L397-L479)), [EV-1036](../evidence/MOVER.md#EV-1036) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L481-L585](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L481-L585)), [EV-1024](../evidence/MOVER.md#EV-1024) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/README.md)) · [finding page](../findings/MOVER-E002.md)
-
-#### MOVER-E003 · subject_id is the rank of the hashed MRN; there is no public mapping and ids change between ETL versions { #MOVER-E003 }
-
-<span class="sev sev-info">info</span> · scope: etl · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
-
-subject_id is the patient's rank in the sorted list of repaired MRNs of patient_information; the mapping table is deleted after a successful run. The id repair in 0.1.0 changed the number of subjects from 39,685 to 39,683 and renumbered them, so subject ids and split membership of earlier builds do not carry over.
-
-Problems: [`etl:design-choice`](../problems/etl/design-choice.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-1028](../evidence/MOVER.md#EV-1028) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L278-L301](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L278-L301)), [EV-1042](../evidence/MOVER.md#EV-1042) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L902-L935](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L902-L935)) · [finding page](../findings/MOVER-E003.md)
-
-### MEDS-DEV status
+Task listings and predicates in MEDS-DEV for this dataset.
 
 #### MOVER-S002 · Multi-year new-diagnosis tasks are listed although labels only mean 'recorded at a later surgical stay' { #MOVER-S002 }
 
@@ -830,41 +700,177 @@ Each MEDS-DEV lab predicate lists the blood/serum/plasma LOINC codes whose recor
 
 Problems: [`meds-dev:predicates`](../problems/meds-dev/predicates.md) [`coding:standard-vocab`](../problems/coding/standard-vocab.md) · Evidence: [EV-1029](../evidence/MOVER.md#EV-1029) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/predicates.yaml)), [EV-1024](../evidence/MOVER.md#EV-1024) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/README.md)) · [finding page](../findings/MOVER-S006.md)
 
-### Identity and versions
+## MEDS ETL
 
-#### MOVER-I002 · MOVER has no version numbers; a release can only be identified by archive checksum and date { #MOVER-I002 }
+| | |
+|---|---|
+| Repository | [github.com/HowieRosier/MOVER_MEDS](https://github.com/HowieRosier/MOVER_MEDS) |
+| Version read | 0.1.0 |
+| Commit read | `9df0c5305a693684e4392c01498932aade85136e` |
+| Released | 2026-12-06 |
+| Builds on | MEDS-Extract (config-only MESSY spec, meds-extract-run spec=MOVER) with two Python pre-stages (side tables with id repair; streaming flowsheet de-duplication), an optional post-stage for the billing spec, and suMEDS post-stages |
 
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+HEAD (9df0c53, 2026-12-07) differs from the 0.1.0 tag only in the summary-statistics script and baseline. The repository named in some task descriptions under another owner does not exist; MEDS-DEV links HowieRosier/MOVER_MEDS. The ETL repairs ids in scientific notation, defines stays as patient + admission time, derives births from capped ages, emits MEDS_DEATH from the discharge disposition, places untimed stay-level records at the stay's discharge, places date-only values at 23:59:59, nulls times after 2024-01-20, drops LOG_ID from repeated rows so they merge, and filters flowsheet items. All counts in its README are aggregates with small counts suppressed.
 
-Neither the website nor the paper numbers releases. The ETL labels the tested EPIC EMR archive 'EPIC_EMR-2024-01-20' after the date of its newest file, records its MD5 and pins its SHA-256, so a different archive fails the download instead of being converted silently. The download server also holds replaced waveform archives next to '_v2' ones from April 2024, and the home page still announces pending corrections, so content can change without a version signal.
+**Tables mapped:** patient_information; patient_labs; patient_medications; patient_lda; patient_procedure events; patient_visit; patient_post_op_complications; Epic_flowsheets_cleaned (patient measurements)
 
-**Mitigation.** Record the archive MD5 with every result; compare a build of another archive with the ETL's published counts before use.
+**Tables not mapped:** patient_history (opt-in spec MOVER_with_billing only); patient_coding (opt-in spec MOVER_with_billing only); EPIC_MRN_PAT_ID.csv (crosswalk); EPIC_patient_measurments.tar.gz (same rows as the flowsheet archive); SIS EMR (all nine tables); EPIC and SIS waveforms
 
-Problems: [`identity:version-change`](../problems/identity/version-change.md) · Evidence: [EV-1017](../evidence/MOVER.md#EV-1017) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L128-L167](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L128-L167)), [EV-1018](../evidence/MOVER.md#EV-1018) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L84-L113](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L84-L113)), [EV-1019](../evidence/MOVER.md#EV-1019) ([HowieRosier/MOVER_MEDS#1](https://github.com/HowieRosier/MOVER_MEDS/issues/1)), [EV-1015](../evidence/MOVER.md#EV-1015) ([web.archive.org/web/20261202111341/https://mover.ics.uci.edu/index.html](https://web.archive.org/web/20261202111341/https://mover.ics.uci.edu/index.html)) · [finding page](../findings/MOVER-I002.md)
+ETLs and releases in the graph: [MOVER_MEDS](../etls.md#MOVER_MEDS).
 
-#### MOVER-I003 · MOVER is two unlinked datasets: EPIC (2017-2022) and SIS (2015-2017); the MEDS ETL and MEDS-DEV cover EPIC only { #MOVER-I003 }
+### Findings about the ETL
 
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+Behaviour of the MEDS ETL at the release that was read. Problems that the ETL has since fixed are removed from this page and listed under [resolved ETL issues](../sources/resolved.md).
 
-The paper reports 58,799 patients and 83,468 surgeries in total: SIS, 19,114 patients/surgeries from 2015-2017, and EPIC, 39,685 patients and 64,354 surgeries from 2017-2022, recorded in different EHR systems. The two parts share no identifiers and were date-shifted independently, so they cannot be merged or de-duplicated. MOVER-MEDS converts the EPIC EMR tables and EPIC flowsheets only; a separate SIS spec is on hold. Numbers quoted for 'MOVER' as a whole do not describe the MEDS dataset.
+#### MOVER-L001 · Opt-in spec MOVER_with_billing puts all billing codes and the diagnosis history at each subject's last event { #MOVER-L001 }
 
-Problems: [`quality:source-system-change`](../problems/quality/source-system-change.md) [`missing:partial-cohort`](../problems/missing/partial-cohort.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) · Evidence: [EV-1020](../evidence/MOVER.md#EV-1020) ([pmc.ncbi.nlm.nih.gov/articles/PMC10582520](https://pmc.ncbi.nlm.nih.gov/articles/PMC10582520/)), [EV-1021](../evidence/MOVER.md#EV-1021) ([web.archive.org/web/20240723214138/https://mover.ics.uci.edu/documentation.html](https://web.archive.org/web/20240723214138/https://mover.ics.uci.edu/documentation.html)), [EV-1022](../evidence/MOVER.md#EV-1022) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L587-L597](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L587-L597)), [EV-1023](../evidence/MOVER.md#EV-1023) ([HowieRosier/MOVER_MEDS#6](https://github.com/HowieRosier/MOVER_MEDS/pull/6)), [EV-1015](../evidence/MOVER.md#EV-1015) ([web.archive.org/web/20261202111341/https://mover.ics.uci.edu/index.html](https://web.archive.org/web/20261202111341/https://mover.ics.uci.edu/index.html)) · [finding page](../findings/MOVER-I003.md)
+<span class="sev sev-high">high</span> · scope: etl · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
 
-#### MOVER-I004 · In SIS an id is a surgery, not a patient; SIS has no outcomes and a ventilator table cut at the spreadsheet row limit { #MOVER-I004 }
+patient_coding and patient_history have no time and no stay. In the opt-in spec every such code (1,499,905 events, e.g. ICD-10-CM D62 or ICD-10-PCS 5A1955Z, ventilation over 96 hours) is stamped at the subject's last event of any kind. A prediction made earlier does not see them, but they describe the whole record, including outcomes of the stay being predicted, so they are usable for phenotypes and labels only. The history contains every visit diagnosis plus many more. MEDS-DEV uses the default spec and no predicate reads them.
 
-<span class="sev sev-low">low</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+**Mitigation.** Never use BILLING// or DIAGNOSIS_HISTORY// events as features; never skip the mover_time_at_last_event post-stage (they would become static).
 
-The paper states that SIS has a single identifier per surgery and that surgeries are not linked to patients, and that SIS has no outcome information. Measured by the ETL authors: 19,114 ids with one row each, events spanning about 2 hours at the median, no death, length of stay, ICU, complications or ASA class; ages are not capped (62 at 100 or over, 436 under 18); patient_ventilator ends at exactly 1,048,575 rows and covers 29% of surgeries. SIS supports within-surgery tasks only.
+Problems: [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1035](../evidence/MOVER.md#EV-1035) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L397-L479](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L397-L479)), [EV-1029](../evidence/MOVER.md#EV-1029) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/predicates.yaml)), [EV-1019](../evidence/MOVER.md#EV-1019) ([HowieRosier/MOVER_MEDS#1](https://github.com/HowieRosier/MOVER_MEDS/issues/1)) · [finding page](../findings/MOVER-L001.md)
 
-Problems: [`structure:stay-definition`](../problems/structure/stay-definition.md) [`quality:known-errors`](../problems/quality/known-errors.md) [`missing:concept-absent`](../problems/missing/concept-absent.md) · Evidence: [EV-1020](../evidence/MOVER.md#EV-1020) ([pmc.ncbi.nlm.nih.gov/articles/PMC10582520](https://pmc.ncbi.nlm.nih.gov/articles/PMC10582520/)), [EV-1023](../evidence/MOVER.md#EV-1023) ([HowieRosier/MOVER_MEDS#6](https://github.com/HowieRosier/MOVER_MEDS/pull/6)), [EV-1019](../evidence/MOVER.md#EV-1019) ([HowieRosier/MOVER_MEDS#1](https://github.com/HowieRosier/MOVER_MEDS/issues/1)) · [finding page](../findings/MOVER-I004.md)
+#### MOVER-L004 · HOSPITAL_DISCHARGE carries the length of stay as its value and the disposition in its code { #MOVER-L004 }
 
-#### MOVER-I001 · MOVER is distributed by UC Irvine under its own click-through agreement, not through PhysioNet { #MOVER-I001 }
+<span class="sev sev-low">low</span> · scope: etl · inferred · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
 
-<span class="sev sev-info">info</span> · scope: dataset · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+The discharge event is HOSPITAL_DISCHARGE//{DISCH_DISP} with LOS (whole days) as numeric_value. Both are at the discharge time, so they do not leak into in-stay predictions, but post-discharge tasks see how the previous stay ended, and an inclusive window end on a length-of-stay or mortality task reads the answer.
 
-Access is requested on mover.ics.uci.edu by signing the 'UCI-OR Data UCI Agreement' (name, email, phone, date); download credentials arrive by email. Signers agree not to re-identify, not to redistribute, to use the data for ethical scientific research only and, if they openly disseminate results, to contribute the code behind them to an open repository. No training certificate is required. The UCI Machine Learning Repository lists the dataset under DOI 10.24432/C5VS5G and the site asks users to cite Samad et al. 2023.
+Problems: [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1026](../evidence/MOVER.md#EV-1026) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L241-L290](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L241-L290)), [EV-1038](../evidence/MOVER.md#EV-1038) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L234-L276](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L234-L276)), [EV-1030](../evidence/MOVER.md#EV-1030) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L716-L782](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L716-L782)) · [finding page](../findings/MOVER-L004.md)
 
-Problems: [`identity:access`](../problems/identity/access.md) · Evidence: [EV-1014](../evidence/MOVER.md#EV-1014) ([web.archive.org/web/20240710050600/https://mover.ics.uci.edu/download.html](https://web.archive.org/web/20240710050600/https://mover.ics.uci.edu/download.html)), [EV-1015](../evidence/MOVER.md#EV-1015) ([web.archive.org/web/20261202111341/https://mover.ics.uci.edu/index.html](https://web.archive.org/web/20261202111341/https://mover.ics.uci.edu/index.html)), [EV-1016](../evidence/MOVER.md#EV-1016) ([doi.org/10.24432/C5VS5G](https://doi.org/10.24432/C5VS5G)), [EV-1017](../evidence/MOVER.md#EV-1017) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L128-L167](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L128-L167)) · [finding page](../findings/MOVER-I001.md)
+#### MOVER-M007 · 9% of complication rows and 3% of visit-diagnosis rows are dropped because their surgery has no stay with a discharge time { #MOVER-M007 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+The untimed tables are placed through the stay of their surgery. 18,558 of 203,945 complication rows and 6,207 of 203,470 patient_visit rows find none and get no event, nearly all because the surgery is not in patient_information. In addition 15,787 patient_visit rows belong to 4,438 patients who are not in patient_information at all and are excluded with them.
+
+Problems: [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`missing:linkage`](../problems/missing/linkage.md) · Evidence: [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1033](../evidence/MOVER.md#EV-1033) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L599-L649](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L599-L649)), [EV-1034](../evidence/MOVER.md#EV-1034) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L650-L700](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L650-L700)) · [finding page](../findings/MOVER-M007.md)
+
+#### MOVER-M009 · Default build leaves out patient_history and patient_coding, so it has ICD-9 visit diagnoses only and no billing codes { #MOVER-M009 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+Both tables have neither a time nor a stay or surgery reference. patient_coding holds ICD-10-CM, ICD-10-PCS and CPT/HCPCS billing codes; patient_history holds all diagnoses of the patient's record. The default spec excludes them; without them the build has 80,885 ICD-9-CM diagnosis events for 32,299 subjects and no coded procedures. They exist only in the opt-in spec MOVER_with_billing.
+
+Problems: [`missing:table`](../problems/missing/table.md) [`etl:design-choice`](../problems/etl/design-choice.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) · Evidence: [EV-1035](../evidence/MOVER.md#EV-1035) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L397-L479](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L397-L479)), [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1027](../evidence/MOVER.md#EV-1027) ([HowieRosier/MOVER_MEDS@9df0c53: tests/regression/full_summary_stats.json](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/tests/regression/full_summary_stats.json)) · [finding page](../findings/MOVER-M009.md)
+
+#### MOVER-M010 · Flowsheet conversion keeps 553 of 1,004 items and drops rare items, free text and computed summaries { #MOVER-M010 }
+
+<span class="sev sev-low">low</span> · scope: etl · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+The flowsheet pre-stage drops 408 items recorded for fewer than 100 surgeries, 37 free-text items, the 'Complication/Disposition' outcome items and EPIC's computed min/max blood-pressure summaries (238 million rows), and 21,746 rare free-text values. RECORD_TYPE (pre-, intra-, post-operative) is not read. A concept missing from the MEDS output may exist in the raw flowsheets.
+
+Problems: [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1036](../evidence/MOVER.md#EV-1036) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L481-L585](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L481-L585)) · [finding page](../findings/MOVER-M010.md)
+
+#### MOVER-M012 · Several source columns are deliberately not extracted (order status, reference range, abnormal flag, encounter type, free text) { #MOVER-M012 }
+
+<span class="sev sev-low">low</span> · scope: etl · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+Not read: ORDER_STATUS_NM (the order's final state), ORDER_CLASS_NM, lab Reference Range and Abnormal Flag, ENC_TYPE, PATIENT_CLASS_GROUP, the free-text columns of patient_lda and NOTE_TEXT of procedure events (filled in 210 of 640,223 rows), Element_Name and CONTEXT_NAME of complications. Lab abnormality must be derived from values with external reference ranges.
+
+Problems: [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1022](../evidence/MOVER.md#EV-1022) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L587-L597](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L587-L597)) · [finding page](../findings/MOVER-M012.md)
+
+#### MOVER-T004 · Death, the Expired discharge code, complication 'Death', the ICU flag and diagnoses share one timestamp { #MOVER-T004 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · inferred · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+MEDS_DEATH, HOSPITAL_DISCHARGE//Expired (or //Coroner), the stay's POSTOP_COMPLICATION records, ICU_ADMISSION_FLAG and DIAGNOSIS codes are all stamped at HOSP_DISCH_TIME. A window that ends inclusively at the discharge, or a tokenizer that orders same-time events arbitrarily, exposes the outcome. The time of death itself is not recorded: it is the discharge time.
+
+Problems: [`time:ties-ordering`](../problems/time/ties-ordering.md) [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) · Evidence: [EV-1026](../evidence/MOVER.md#EV-1026) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L241-L290](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L241-L290)), [EV-1038](../evidence/MOVER.md#EV-1038) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L234-L276](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L234-L276)), [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)) · [finding page](../findings/MOVER-T004.md)
+
+#### MOVER-T006 · Medication order dates are date-only; LDA times at exactly 00:00 are treated as dates and moved to 23:59:59 { #MOVER-T006 }
+
+<span class="sev sev-low">low</span> · scope: etl · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+ORDERING_DATE, START_DATE and END_DATE are at 00:00:00 in every row; the ETL places order start and end at 23:59:59 of their day (start = later of start and ordering date). Line, drain and airway placements or removals at exactly 00:00 (25,174 of 228,680 placements, 7,423 of 220,151 removals) are moved to the end of the day and marked MOVED_TO_END_OF_DAY; a true midnight cannot be told apart. Administrations (MED_ACTION_TIME) keep their clock time.
+
+Problems: [`time:date-only`](../problems/time/date-only.md) [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1040](../evidence/MOVER.md#EV-1040) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L460-L533](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L460-L533)), [EV-1038](../evidence/MOVER.md#EV-1038) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L234-L276](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L234-L276)) · [finding page](../findings/MOVER-T006.md)
+
+#### MOVER-T009 · Surgery attributes sit at OR entry; fallback surgeries are stamped at the end of the surgery date or at discharge { #MOVER-T009 }
+
+<span class="sev sev-low">low</span> · scope: etl · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+PRIMARY_PROCEDURE, PATIENT_CLASS, ASA, HEIGHT and WEIGHT are at IN_OR_DTTM. For 5,174 surgeries without OR or anesthesia times they are at 23:59:59 of SURGERY_DATE, or at the stay's discharge when that is earlier (1,914 same-day surgeries), i.e. after the procedure happened; text_value tells which. Counting surgeries before a time point therefore misses fallback-timed surgeries earlier that day.
+
+Problems: [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1032](../evidence/MOVER.md#EV-1032) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L292-L416](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L292-L416)), [EV-1037](../evidence/MOVER.md#EV-1037) ([HowieRosier/MOVER_MEDS#10](https://github.com/HowieRosier/MOVER_MEDS/pull/10)) · [finding page](../findings/MOVER-T009.md)
+
+#### MOVER-C002 · Lab codes are LOINC plus the unit as recorded, so one analyte spans several codes and unit spellings { #MOVER-C002 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+All 1,533 lab codes have the shape of LOINC codes. The MEDS code is LAB//{LOINC}//{Measurement Units} with the unit as written, so the same test appears under several codes: creatinine as LAB//2160-0//mg/dL and LAB//38483-4//MG/DL, glucose 2345-7 under both mg/dL and MG/DL, sodium 2951-2 (mmol/L) and 2947-0 (MMOL/L). Non-numeric results (such as '&lt;0.5') have no numeric_value and keep the text.
+
+**Mitigation.** Group by the LOINC parent code (LAB//&lt;LOINC>) and check units per code.
+
+Problems: [`coding:standard-vocab`](../problems/coding/standard-vocab.md) [`missing:mixed-units`](../problems/missing/mixed-units.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-1039](../evidence/MOVER.md#EV-1039) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L418-L458](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L418-L458)), [EV-1041](../evidence/MOVER.md#EV-1041) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L303-L324](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L303-L324)), [EV-1029](../evidence/MOVER.md#EV-1029) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/predicates.yaml)) · [finding page](../findings/MOVER-C002.md)
+
+#### MOVER-C007 · Complication records are element/value pairs; 'None', 'Administrative' and missing values are not complications { #MOVER-C007 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+Codes are POSTOP_COMPLICATION//{Element_abbr}//{value}. The element 'AN Post-op Complications' holds the category (Airway, Cardiovascular, Respiratory, Neurological, Death, ... or None); other elements name specific complications; the element 'Other' is a free-text note (code POSTOP_COMPLICATION//Other, text in text_value). MEDS-DEV counts any category except None, UNK and Administrative. Matching ^POSTOP_COMPLICATION// naively counts 'None' as a complication.
+
+Problems: [`coding:value-conventions`](../problems/coding/value-conventions.md) [`coding:free-text`](../problems/coding/free-text.md) · Evidence: [EV-1034](../evidence/MOVER.md#EV-1034) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L650-L700](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L650-L700)), [EV-1029](../evidence/MOVER.md#EV-1029) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/predicates.yaml)), [EV-1038](../evidence/MOVER.md#EV-1038) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L234-L276](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L234-L276)) · [finding page](../findings/MOVER-C007.md)
+
+#### MOVER-E001 · 0.1.0 is the first ETL release (2026-12-06); earlier development builds stamped 0.1.0 to 0.5.0 with different codes { #MOVER-E001 }
+
+<span class="sev sev-medium">medium</span> · scope: etl · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+Before the release, development builds wrote versions 0.1.0 to 0.5.0 into metadata/dataset.json. Against development state 0.4 the release adds 257 million flowsheet events, inserts the route into medication administration codes, adds PATIENT_CLASS and events for surgeries without OR time, and renumbers subject_ids (and splits) after the id repair. A build labelled 0.4.0 or 0.5.0 is older than 0.1.0; check for dataset_version 'EPIC_EMR-2024-01-20:0.1.0'.
+
+Problems: [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-1042](../evidence/MOVER.md#EV-1042) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L902-L935](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L902-L935)), [EV-1045](../evidence/MOVER.md#EV-1045) ([github.com/HowieRosier/MOVER_MEDS/releases/tag/0.1.0](https://github.com/HowieRosier/MOVER_MEDS/releases/tag/0.1.0)), [EV-1024](../evidence/MOVER.md#EV-1024) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/README.md)), [EV-1037](../evidence/MOVER.md#EV-1037) ([HowieRosier/MOVER_MEDS#10](https://github.com/HowieRosier/MOVER_MEDS/pull/10)) · [finding page](../findings/MOVER-E001.md)
+
+#### MOVER-E002 · Three specs produce three different datasets under one package: MOVER, MOVER_EMR_only, MOVER_with_billing { #MOVER-E002 }
+
+<span class="sev sev-low">low</span> · scope: etl · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+spec=MOVER (default) converts EMR tables and flowsheets (283.4 million events); MOVER_EMR_only omits the flowsheets (26.5 million events, no vital signs, median follow-up 4.4 days); MOVER_with_billing adds untimed billing and history codes at each subject's last event. Results depend on the spec; MEDS-DEV uses the default.
+
+Problems: [`etl:design-choice`](../problems/etl/design-choice.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-1042](../evidence/MOVER.md#EV-1042) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L902-L935](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L902-L935)), [EV-1035](../evidence/MOVER.md#EV-1035) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L397-L479](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L397-L479)), [EV-1036](../evidence/MOVER.md#EV-1036) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L481-L585](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L481-L585)), [EV-1024](../evidence/MOVER.md#EV-1024) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/MOVER/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/MOVER/README.md)) · [finding page](../findings/MOVER-E002.md)
+
+#### MOVER-E003 · subject_id is the rank of the hashed MRN; there is no public mapping and ids change between ETL versions { #MOVER-E003 }
+
+<span class="sev sev-info">info</span> · scope: etl · verified · version EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+
+subject_id is the patient's rank in the sorted list of repaired MRNs of patient_information; the mapping table is deleted after a successful run. The id repair in 0.1.0 changed the number of subjects from 39,685 to 39,683 and renumbered them, so subject ids and split membership of earlier builds do not carry over.
+
+Problems: [`etl:design-choice`](../problems/etl/design-choice.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-1028](../evidence/MOVER.md#EV-1028) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L278-L301](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L278-L301)), [EV-1042](../evidence/MOVER.md#EV-1042) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L902-L935](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L902-L935)) · [finding page](../findings/MOVER-E003.md)
+
+## Identity
+
+| | |
+|---|---|
+| Host | University of California, Irvine (mover.ics.uci.edu); listed in the UCI Machine Learning Repository |
+| Landing page | [mover.ics.uci.edu](https://mover.ics.uci.edu/) |
+| Access | Sign the 'UCI-OR Data UCI Agreement' on the download page; credentials are emailed after review. No training requirement. |
+| Licence | UCI-OR Data UCI Agreement (data use agreement; no redistribution, research use only, code contribution if results are openly disseminated) |
+| Latest version | No version numbers. EPIC EMR archive read by the ETL is dated 2024-01-20 (MD5 ad8756e62a8316a896580f6c6946ec2b); flowsheet archive MD5 c4f86c9618d07636ba69f1c27f25025a. |
+| Released | 2024-01-20 |
+| Version checked at | [HowieRosier/MOVER_MEDS@9df0c53: README.md#L128-L167](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L128-L167) |
+| DOI | [10.24432/C5VS5G](https://doi.org/10.24432/C5VS5G) |
+| Population | Adult patients who underwent surgery (hospital visits with a surgery), per the paper and website. |
+| Sites | University of California, Irvine Medical Center, Orange County, California, USA; single centre. |
+| Years | 2015-2022 (SIS 2015-2017, EPIC 2017-2022); dates are shifted |
+| Sizes (as publicly reported) | 58,799 patients and 83,468 surgeries in total (website); EPIC: 39,685 patients, 64,354 surgeries; SIS: 19,114 patients/surgeries (paper). ETL-measured on the EPIC archive: 39,683 patients after id repair, 52,388 stays, 64,357 surgeries, 283,425,646 MEDS events. ([source](https://web.archive.org/web/20261202111341/https://mover.ics.uci.edu/index.html)) |
+
+### Versions
+
+| Version | Date | What changed | Source | Findings checked against it |
+|---|---|---|---|---|
+| <a id="version-No-version-numbers.-EPIC-EMR-archive-read-by-the-ETL-is-dated-2024-01-20-MD5-ad8756e62a8316a896580f6c6946ec2b-flowsheet-archive-MD5-c4f86c9618d07636ba69f1c27f25025a."></a>No version numbers. EPIC EMR archive read by the ETL is dated 2024-01-20 (MD5 ad8756e62a8316a896580f6c6946ec2b); flowsheet archive MD5 c4f86c9618d07636ba69f1c27f25025a. (latest) | 2024-01-20 |  |  |  |
+| <a id="version-EPIC_EMR-2024-01-20-ETL-s-label"></a>EPIC_EMR-2024-01-20 (ETL's label) | 2024-01-20 | Date of the newest file in the EPIC EMR archive that MOVER-MEDS 0.1.0 was tested on; MOVER publishes no release notes. | [source](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L128-L167) | 52 |
+| <a id="version-waveform-archives-_v2"></a>waveform archives '_v2' | 2024-04 | Replacement waveform archives on the download server, dated April 2024 according to the ETL authors; presumed (unconfirmed) gain corrections. | [source](https://github.com/HowieRosier/MOVER_MEDS/issues/1) |  |
+| <a id="version-initial-public-release"></a>initial public release | 2023-09-08 | Linked in the UCI Machine Learning Repository on 2023-09-08; paper published 2023-10-17. | [source](https://doi.org/10.24432/C5VS5G) |  |
+
+## Structure and time
+
+EPIC: patient (hashed MRN) -> surgery (hashed LOG_ID, one row per surgery in patient_information, carrying the admission and discharge of its hospital stay). No stay id and no ICU stay. Ten tables: patient information, history, visit, medications, LDA, labs, measurements (flowsheets), post-op complications, procedure events, coding. Dates are shifted by a random number of days per patient; ages are whole years capped at 90. Stay, OR, anesthesia, lab, medication-action and flowsheet times have clock times; medication order dates are date-only; visit diagnoses, complications, ICU flag, history and billing codes have no time. SIS: one id per surgery, nine tables, no outcomes.
+
+## Coding systems and units
+
+Visit diagnoses and history: ICD-9-CM (dotted) or name only. Billing (untimed): ICD-10-CM, ICD-10-PCS, CPT-4/HCPCS. Labs: LOINC codes with units as recorded. Medications: local EPIC MEDICATION_ID with name, MAR action, route, dose unit. Procedures: free-text primary procedure name. Flowsheets: EPIC template and display names with units as recorded or absent. Complications: local element/value pairs. ASA class numeric.
 
 ## Tables and components
 
