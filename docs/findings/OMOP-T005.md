@@ -54,11 +54,11 @@ Other datasets with findings under [`missing:etl-dropped`](../problems/missing/e
 - [PIC](../datasets/PICdb.md): [PICdb-M006](PICdb-M006.md) ETL leaves out outcome flags, free-text diagnosis, ward ids, STORETIME and single-valued demographics; [PICdb-T007](PICdb-T007.md) CHARTEVENTS and OUTPUTEVENTS have a STORETIME; the ETL uses CHARTTIME only
 - [Zigong](../datasets/Zigong.md): [Zigong-M002](Zigong-M002.md) About a quarter of nursing-chart rows belong to stays outside the cohort and have no chart time; [Zigong-T007](Zigong-T007.md) Events before admission are kept down to about 24 h; later-than-discharge labs and nursing rows are dropped
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-T003](EHRSHOT-T003.md) The official MEDS release has no visit end and no discharge events; [EHRSHOT-C005](EHRSHOT-C005.md) Codes are OMOP vocabulary codes plus Stanford-local vocabularies; codes.parquet has no descriptions; [EHRSHOT-M007](EHRSHOT-M007.md) Flowsheet observations are removed by the FEMR Stanford pipeline
-- [INSPECT](../datasets/INSPECT.md): [INSPECT-T002](INSPECT-T002.md) Stanford's MEDS release has no discharge events; [INSPECT-C003](INSPECT-C003.md) OMOP_MEDS before 0.7.0 dropped categorical results and built some codes from concept IDs on INSPECT; [INSPECT-L007](INSPECT-L007.md) Official splits are per patient and exclude RSPECT/RadFusion overlap; INSPECT-OMOP uses random splits
+- [INSPECT](../datasets/INSPECT.md): [INSPECT-T002](INSPECT-T002.md) Stanford's MEDS release has no discharge events; [INSPECT-L007](INSPECT-L007.md) Official splits are per patient and exclude RSPECT/RadFusion overlap; INSPECT-OMOP uses random splits
 - [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-T002](Synthetic-SNUH-T002.md) Identical same-day events collapse: events of the same code and value on one date are kept once
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-M002](K-MIMIC-M002.md) Mortality flags, procedure values and store times of ICU tables are not extracted by K_MIMIC_MEDS
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-E002](MEDS-DEV-E002.md) MEDS-Extract drops rows whose code has a null component or whose time cannot be parsed leniently
-- *This dataset*: [OMOP-M001](OMOP-M001.md), [OMOP-M002](OMOP-M002.md), [OMOP-M003](OMOP-M003.md), [OMOP-M004](OMOP-M004.md)
+- *This dataset*: [OMOP-M001](OMOP-M001.md), [OMOP-M002](OMOP-M002.md), [OMOP-M004](OMOP-M004.md)
 
 Other datasets with findings under [`missing:death-followup`](../problems/missing/death-followup.md) (20):
 

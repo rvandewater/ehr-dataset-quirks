@@ -144,7 +144,7 @@ Used by: supports [Synthetic-SNUH-M004](../findings/Synthetic-SNUH-M004.md) (No 
 
 Missing concept_relationship: the ETL now warns and continues instead of raising FileNotFoundError. 'On a synthetic OMOP 5.4 export of 10,000 subjects, that was 60,000 rows from 6 codes, with none of its 48 deaths.'
 
-Used by: supports [Synthetic-SNUH-M004](../findings/Synthetic-SNUH-M004.md) (No concept_relationship table: codes have descriptions but no parent codes); supports [Synthetic-SNUH-E001](../findings/Synthetic-SNUH-E001.md) (Date-only OMOP exports lost every event before OMOP_MEDS PR #43; MEDS-DEV requires 0.7.0)
+Used by: supports [Synthetic-SNUH-M004](../findings/Synthetic-SNUH-M004.md) (No concept_relationship table: codes have descriptions but no parent codes)
 
 ### EV-1602 · MEDS-DEV datasets/Synthetic-SNUH/predicates.yaml { #EV-1602 }
 
@@ -176,7 +176,7 @@ Used by: supports [Synthetic-SNUH-C002](../findings/Synthetic-SNUH-C002.md) (Cod
 
 requirements.txt OMOP_MEDS==0.7.0, 'which includes rvandewater/OMOP_MEDS#43. That PR is needed because the export has dates but no times, and no concept_relationship table.'
 
-Used by: supports [Synthetic-SNUH-E001](../findings/Synthetic-SNUH-E001.md) (Date-only OMOP exports lost every event before OMOP_MEDS PR #43; MEDS-DEV requires 0.7.0)
+Used by: nothing (unreferenced)
 
 ### EV-1606 · OMOP_MEDS docs/reference/time-handling.md { #EV-1606 }
 
@@ -184,7 +184,7 @@ Used by: supports [Synthetic-SNUH-E001](../findings/Synthetic-SNUH-E001.md) (Dat
 
 'These rules are those of 0.7.0; see the 0.6.x rules'.
 
-Used by: supports [Synthetic-SNUH-E001](../findings/Synthetic-SNUH-E001.md) (Date-only OMOP exports lost every event before OMOP_MEDS PR #43; MEDS-DEV requires 0.7.0)
+Used by: nothing (unreferenced)
 
 ### EV-1607 · MEDS-DEV datasets/Synthetic-SNUH/requirements.txt { #EV-1607 }
 
@@ -192,7 +192,7 @@ Used by: supports [Synthetic-SNUH-E001](../findings/Synthetic-SNUH-E001.md) (Dat
 
 OMOP_MEDS==0.7.0
 
-Used by: supports [Synthetic-SNUH-E001](../findings/Synthetic-SNUH-E001.md) (Date-only OMOP exports lost every event before OMOP_MEDS PR #43; MEDS-DEV requires 0.7.0)
+Used by: nothing (unreferenced)
 
 ### EV-1608 · OMOP_MEDS releases (v0.7.0 published 2026-12-03) { #EV-1608 }
 
@@ -200,7 +200,7 @@ Used by: supports [Synthetic-SNUH-E001](../findings/Synthetic-SNUH-E001.md) (Dat
 
 v0.6.0 published 2026-11-25, v0.7.0 2026-12-03; GitHub compare shows the PR #43 merge commit b50e386 is an ancestor of v0.6.0.
 
-Used by: supports [Synthetic-SNUH-E001](../findings/Synthetic-SNUH-E001.md) (Date-only OMOP exports lost every event before OMOP_MEDS PR #43; MEDS-DEV requires 0.7.0)
+Used by: nothing (unreferenced)
 
 ### EV-1609 · MEDS-DEV datasets/Synthetic-SNUH/README.md { #EV-1609 }
 

@@ -94,8 +94,8 @@ Other datasets with findings under [`leakage:late-timestamped-codes`](../problem
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-E006](EHRSHOT-E006.md) EHRSHOT_OMOP_MEDS.zip was made with meds_etl 0.3.8, which has neither a billing guard nor a midnight rule; [EHRSHOT-L003](EHRSHOT-L003.md) Billing diagnoses sit at visit start in STARR-OMOP; the official releases move them to visit end, a plain OMOP conversion does not; [EHRSHOT-L005](EHRSHOT-L005.md) STARR-OMOP fills unknown times with midnight: 16% of events sat at 00:00:00 under OMOP_MEDS 0.6.0; [EHRSHOT-L004](EHRSHOT-L004.md) Billing rows without a visit that copy a visit-linked billing row keep their original date under OMOP_MEDS 0.7.0
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-T001](MedAlign-T001.md) STARR-OMOP conventions apply: unknown times stored as midnight, billing diagnoses at visit start
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E001](K-MIMIC-E001.md) The ji-ch01 conversion stamps diagnoses at admission time, leaking discharge diagnoses
-- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L001](OMOP-L001.md) OMOP sources place billing and discharge diagnoses at visit start; OMOP_MEDS moves them to visit end since 0.7.0; [OMOP-L003](OMOP-L003.md) The CDM has two conventions for an unknown time (00:00:00 or NULL); midnight-filled sources leak unless midnight_is_unknown_time is set; [OMOP-L002](OMOP-L002.md) The billing guard cannot move rows without a visit_occurrence_id
-- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-L004](MEDS-DEV-L004.md) The phenotyping tasks were removed on 8 December 2026 because their label lay before the prediction time; [MEDS-DEV-T003](MEDS-DEV-T003.md) prediction_time is inclusive: a prediction at a discharge timestamp may use everything stamped at that timestamp
+- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L003](OMOP-L003.md) The CDM has two conventions for an unknown time (00:00:00 or NULL); midnight-filled sources leak unless midnight_is_unknown_time is set; [OMOP-L002](OMOP-L002.md) The billing guard cannot move rows without a visit_occurrence_id
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T003](MEDS-DEV-T003.md) prediction_time is inclusive: a prediction at a discharge timestamp may use everything stamped at that timestamp
 - *This dataset*: [INSPECT-L002](INSPECT-L002.md), [INSPECT-E001](INSPECT-E001.md), [INSPECT-S003](INSPECT-S003.md)
 
 Other datasets with findings under [`leakage:future-info-static`](../problems/leakage/future-info-static.md) (11):
@@ -109,7 +109,7 @@ Other datasets with findings under [`leakage:future-info-static`](../problems/le
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-T009](ALOTT-T009.md) Demographics and allergies have no time and become static events, visible from the start of the record
 - [Zigong](../datasets/Zigong.md): [Zigong-L002](Zigong-L002.md) INFECTION_SITE is emitted at hospital admission although infection status comes from diagnosis descriptions
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-L003](MedAlign-L003.md) The 'time anchor' of each record is its most recent timestamp; questions are asked at the end of the record
-- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L004](OMOP-L004.md) meds_etl stores the visit end as an 'end' column on the admission row; [OMOP-L005](OMOP-L005.md) DISCHARGED_TO and visit-level attributes: placed at visit end by OMOP_MEDS, and visit joins can carry future information; [OMOP-L006](OMOP-L006.md) Era tables are derived over whole eras; start events carried end-of-era counts before 0.7.0
+- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L004](OMOP-L004.md) meds_etl stores the visit end as an 'end' column on the admission row
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T005](MEDS-DEV-T005.md) Static (null-time) rows are dropped by ACES unless used as patient_demographics, but every model sample can read them
 
 ## Record

@@ -63,8 +63,8 @@ Other datasets with findings under [`quality:known-errors`](../problems/quality/
 - [Zigong](../datasets/Zigong.md): [Zigong-M001](Zigong-M001.md) No usable mean arterial pressure, FiO2 or pressure-support values: the columns hold only unit strings; [Zigong-M005](Zigong-M005.md) Two blood-gas hemoglobin codes are labelled g/L but hold g/dL values; some TCO2 codes are implausible; [Zigong-Q001](Zigong-Q001.md) Physiologically impossible nursing vitals pass through; only negative sentinels are removed; [Zigong-L009](Zigong-L009.md) Outcome table contradicts itself: alive at follow-up with a death date, follow-up before death
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L003](INSPECT-L003.md) PE labels come from an NLP model on report impressions; the paper shifts PE prediction 24 h before the CT to avoid feature leakage; [INSPECT-M006](INSPECT-M006.md) Not all studies are contrast-enhanced CTPA
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-Q002](K-MIMIC-Q002.md) Some glucose results look like mmol/L values recorded under mg/dL; [K-MIMIC-C003](K-MIMIC-C003.md) Every ICD procedure is labelled ICD9CM, but only the dotted codes are; Excel dropped leading zeros
-- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-Q002](OMOP-Q002.md) meds_etl had a data-loss bug in early versions; [OMOP-Q003](OMOP-Q003.md) All of Us exports deviate from the CDM: extra person columns, partial tables, type inference problems
-- *This dataset*: [EHRSHOT-M004](EHRSHOT-M004.md), [EHRSHOT-M007](EHRSHOT-M007.md), [EHRSHOT-T005](EHRSHOT-T005.md), [EHRSHOT-C004](EHRSHOT-C004.md)
+- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-Q003](OMOP-Q003.md) All of Us exports deviate from the CDM: extra person columns, partial tables, type inference problems
+- *This dataset*: [EHRSHOT-M004](EHRSHOT-M004.md), [EHRSHOT-M007](EHRSHOT-M007.md), [EHRSHOT-C004](EHRSHOT-C004.md)
 
 ## Record
 

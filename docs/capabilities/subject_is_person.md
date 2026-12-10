@@ -196,8 +196,6 @@ Evidence: [EV-1681](../evidence/K-MIMIC.md#EV-1681) ([rvandewater/K_MIMIC_MEDS@d
 
 subject_id = person_id; persons without visits dropped by default.
 
-Limited by: [OMOP-M005](../findings/OMOP-M005.md) Persons without a visit are dropped by default
-
 Evidence: [EV-0921](../evidence/OMOP.md#EV-0921) ([rvandewater/OMOP_MEDS@5115be6: src/OMOP_MEDS/pre_meds_utils.py#L420-L495](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/src/OMOP_MEDS/pre_meds_utils.py#L420-L495))
 
 ## No record

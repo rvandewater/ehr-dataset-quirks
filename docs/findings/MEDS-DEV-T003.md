@@ -45,7 +45,6 @@ Threatens the validity of these MEDS-DEV tasks or task groups on this dataset:
 ## The same problem elsewhere
 
 - Related: [MEDS-DEV-T001](MEDS-DEV-T001.md) ([MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md)) ACES merges all rows of a subject at one timestamp into a single event, so order within a timestamp does not exist
-- Related: [MEDS-DEV-L004](MEDS-DEV-L004.md) ([MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md)) The phenotyping tasks were removed on 8 December 2026 because their label lay before the prediction time
 - Related: [MIMIC-IV-L006](MIMIC-IV-L006.md) ([MIMIC-IV](../datasets/MIMIC-IV.md)) The discharge code contains the disposition (HOSPITAL_DISCHARGE//DIED, //HOSPICE), visible to tasks that predict at discharge
 - Related: [MIMIC-IV-S006](MIMIC-IV-S006.md) ([MIMIC-IV](../datasets/MIMIC-IV.md)) MEDS-DEV removed its phenotyping tasks after MIMIC-IV scored AUROC 1.0: the stay's diagnoses sit at the discharge trigger
 
@@ -88,8 +87,7 @@ Other datasets with findings under [`leakage:late-timestamped-codes`](../problem
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L002](INSPECT-L002.md) With the billing guard, the CTPA billing code moves to the visit end: 32% of triggers sit at hospital discharge; [INSPECT-L005](INSPECT-L005.md) Stanford's MEDS release keeps unknown times at midnight and does not move billing diagnoses; [INSPECT-E001](INSPECT-E001.md) Visit-less billing copies stay on their date under OMOP_MEDS 0.7.0: 190,929 rows in INSPECT v1.2; [INSPECT-S003](INSPECT-S003.md) Diagnosis-based prevalences shift between OMOP_MEDS 0.6.0 and 0.7.0
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-T001](MedAlign-T001.md) STARR-OMOP conventions apply: unknown times stored as midnight, billing diagnoses at visit start
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E001](K-MIMIC-E001.md) The ji-ch01 conversion stamps diagnoses at admission time, leaking discharge diagnoses
-- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L001](OMOP-L001.md) OMOP sources place billing and discharge diagnoses at visit start; OMOP_MEDS moves them to visit end since 0.7.0; [OMOP-L003](OMOP-L003.md) The CDM has two conventions for an unknown time (00:00:00 or NULL); midnight-filled sources leak unless midnight_is_unknown_time is set; [OMOP-L002](OMOP-L002.md) The billing guard cannot move rows without a visit_occurrence_id
-- *This dataset*: [MEDS-DEV-L004](MEDS-DEV-L004.md)
+- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L003](OMOP-L003.md) The CDM has two conventions for an unknown time (00:00:00 or NULL); midnight-filled sources leak unless midnight_is_unknown_time is set; [OMOP-L002](OMOP-L002.md) The billing guard cannot move rows without a visit_occurrence_id
 
 Other datasets with findings under [`time:ties-ordering`](../problems/time/ties-ordering.md) (17):
 

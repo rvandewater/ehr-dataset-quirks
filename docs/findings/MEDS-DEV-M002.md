@@ -52,7 +52,7 @@ Other datasets with findings under [`leakage:cohort-selection`](../problems/leak
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-L001](EHRSHOT-L001.md) The cohort was selected on the benchmark labels: patients were sampled per task for positives and negatives; [EHRSHOT-S004](EHRSHOT-S004.md) Disease-progression and ICU tasks run on a cohort selected for other outcomes, with few positives
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-M005](INSPECT-M005.md) The cohort is a random sample of CTPA studies from one centre, selected on having an impression
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-L002](MedAlign-L002.md) Records were chosen by retrieval against the instructions, so the cohort is selected on the questions
-- *This dataset*: [MEDS-DEV-L005](MEDS-DEV-L005.md), [MEDS-DEV-S014](MEDS-DEV-S014.md)
+- *This dataset*: [MEDS-DEV-S014](MEDS-DEV-S014.md)
 
 Other datasets with findings under [`missing:death-followup`](../problems/missing/death-followup.md) (20):
 

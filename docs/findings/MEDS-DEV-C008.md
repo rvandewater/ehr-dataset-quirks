@@ -64,7 +64,7 @@ Other datasets with findings under [`meds-dev:predicates`](../problems/meds-dev/
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-T003](INSPECT-T003.md) Hospital admissions need Stanford-local visit strings; Visit/IP alone is not a stay; [INSPECT-C001](INSPECT-C001.md) Lab predicates need INSPECT-specific exclusions (WBC 6690-2 partly per uL, haemoglobin and bicarbonate codes); [INSPECT-M002](INSPECT-M002.md) Pulmonary-hypertension labels: source codes were not released, so the public code reads labels from the cohort file
 - [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-C001](Synthetic-SNUH-C001.md) Diagnoses are standard SNOMED concepts, each derived from exactly one KCD-7 source code
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-S001](OMOP-S001.md) MEDS-DEV has no generic OMOP dataset; predicates are per source
-- *This dataset*: [MEDS-DEV-L002](MEDS-DEV-L002.md), [MEDS-DEV-T007](MEDS-DEV-T007.md), [MEDS-DEV-C001](MEDS-DEV-C001.md), [MEDS-DEV-C002](MEDS-DEV-C002.md), [MEDS-DEV-C004](MEDS-DEV-C004.md), [MEDS-DEV-C005](MEDS-DEV-C005.md), [MEDS-DEV-C003](MEDS-DEV-C003.md), [MEDS-DEV-S005](MEDS-DEV-S005.md), [MEDS-DEV-S006](MEDS-DEV-S006.md), [MEDS-DEV-S008](MEDS-DEV-S008.md), [MEDS-DEV-S014](MEDS-DEV-S014.md), [MEDS-DEV-S004](MEDS-DEV-S004.md)
+- *This dataset*: [MEDS-DEV-L002](MEDS-DEV-L002.md), [MEDS-DEV-T007](MEDS-DEV-T007.md), [MEDS-DEV-C001](MEDS-DEV-C001.md), [MEDS-DEV-C004](MEDS-DEV-C004.md), [MEDS-DEV-C005](MEDS-DEV-C005.md), [MEDS-DEV-C003](MEDS-DEV-C003.md), [MEDS-DEV-S005](MEDS-DEV-S005.md), [MEDS-DEV-S006](MEDS-DEV-S006.md), [MEDS-DEV-S008](MEDS-DEV-S008.md), [MEDS-DEV-S014](MEDS-DEV-S014.md), [MEDS-DEV-S004](MEDS-DEV-S004.md)
 
 Other datasets with findings under [`coding:icd-version-mix`](../problems/coding/icd-version-mix.md) (13):
 
@@ -102,7 +102,7 @@ Other datasets with findings under [`coding:standard-vocab`](../problems/coding/
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-C002](INSPECT-C002.md) Codes differ between the two MEDS builds: source codes (ICD) in Stanford's release, standard or source by option in OMOP_MEDS
 - [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-C001](Synthetic-SNUH-C001.md) Diagnoses are standard SNOMED concepts, each derived from exactly one KCD-7 source code; [Synthetic-SNUH-M004](Synthetic-SNUH-M004.md) No concept_relationship table: codes have descriptions but no parent codes
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-C002](K-MIMIC-C002.md) Item ids are opaque local codes; labs carry Korean EDI codes and almost nothing matches MIMIC-IV
-- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C001](OMOP-C001.md) Standard concepts by default in OMOP_MEDS, source concepts in meds_etl: the same data yields different codes; [OMOP-C008](OMOP-C008.md) codes.parquet: custom-concept mappings only in meds_etl; full concept metadata in OMOP_MEDS 0.7.0; [OMOP-I001](OMOP-I001.md) 'OMOP' is a schema, not a dataset: content, vocabularies and conventions are set by each source's ETL
+- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C001](OMOP-C001.md) Standard concepts by default in OMOP_MEDS, source concepts in meds_etl: the same data yields different codes; [OMOP-I001](OMOP-I001.md) 'OMOP' is a schema, not a dataset: content, vocabularies and conventions are set by each source's ETL
 
 ## Record
 

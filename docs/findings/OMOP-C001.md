@@ -61,7 +61,7 @@ Other datasets with findings under [`coding:standard-vocab`](../problems/coding/
 - [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-C001](Synthetic-SNUH-C001.md) Diagnoses are standard SNOMED concepts, each derived from exactly one KCD-7 source code; [Synthetic-SNUH-M004](Synthetic-SNUH-M004.md) No concept_relationship table: codes have descriptions but no parent codes
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-C002](K-MIMIC-C002.md) Item ids are opaque local codes; labs carry Korean EDI codes and almost nothing matches MIMIC-IV
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C008](MEDS-DEV-C008.md) Diagnosis-group predicates are ICD-prefix regexes with a mechanical ICD-9 crosswalk, checked at 90% recall and 80% precision
-- *This dataset*: [OMOP-C008](OMOP-C008.md), [OMOP-I001](OMOP-I001.md)
+- *This dataset*: [OMOP-I001](OMOP-I001.md)
 
 Other datasets with findings under [`coding:icd-version-mix`](../problems/coding/icd-version-mix.md) (13):
 
@@ -100,7 +100,7 @@ Other datasets with findings under [`etl:design-choice`](../problems/etl/design-
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-M004](MedAlign-M004.md) Unlike EHRSHOT and INSPECT, MedAlign includes note text
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E002](K-MIMIC-E002.md) The two MEDS conversions differ in codes, lab timing, units, identifiers and splits; [K-MIMIC-T004](K-MIMIC-T004.md) Diagnoses and ICD procedures are timed at hospital discharge (K_MIMIC_MEDS)
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-E002](MEDS-DEV-E002.md) MEDS-Extract drops rows whose code has a null component or whose time cannot be parsed leniently; [MEDS-DEV-E003](MEDS-DEV-E003.md) MEDS-Extract's default split is a random 80/10/10 draw of subject IDs with seed 1; [MEDS-DEV-E004](MEDS-DEV-E004.md) meds_etl's OMOP converter places date-only times at 23:59:59 and writes no subject splits; [MEDS-DEV-T002](MEDS-DEV-T002.md) MEDS only requires sorting by time; the order of rows with equal timestamps depends on the ETL tool; and 1 more
-- *This dataset*: [OMOP-L008](OMOP-L008.md), [OMOP-M005](OMOP-M005.md), [OMOP-M006](OMOP-M006.md), [OMOP-T004](OMOP-T004.md), [OMOP-T002](OMOP-T002.md), [OMOP-Q001](OMOP-Q001.md)
+- *This dataset*: [OMOP-L008](OMOP-L008.md), [OMOP-M006](OMOP-M006.md), [OMOP-T004](OMOP-T004.md), [OMOP-T002](OMOP-T002.md), [OMOP-Q001](OMOP-Q001.md)
 
 ## Record
 

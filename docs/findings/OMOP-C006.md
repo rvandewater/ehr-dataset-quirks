@@ -60,7 +60,7 @@ Other datasets with findings under [`coding:value-conventions`](../problems/codi
 - [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-C002](Synthetic-SNUH-C002.md) Codes are &lt;vocabulary>//&lt;concept code> with //start and //end suffixes; conditions have only //start
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E002](K-MIMIC-E002.md) The two MEDS conversions differ in codes, lab timing, units, identifiers and splits
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C003](MEDS-DEV-C003.md) Regex predicates are unanchored searches; plain strings must match the whole code; [MEDS-DEV-C006](MEDS-DEV-C006.md) Value thresholds compare the float32 numeric_value; rows without a numeric value can never be abnormal; [MEDS-DEV-E005](MEDS-DEV-E005.md) MEDS has no field for units: they sit in the code string, a row column or code metadata, depending on the ETL; [MEDS-DEV-S009](MEDS-DEV-S009.md) Labels are 'at least one matching event in the window': one abnormal reading is a positive, and LOS tasks are inverted
-- *This dataset*: [OMOP-C004](OMOP-C004.md), [OMOP-C005](OMOP-C005.md)
+- *This dataset*: [OMOP-C004](OMOP-C004.md)
 
 Other datasets with findings under [`missing:informative`](../problems/missing/informative.md) (16):
 
@@ -79,7 +79,7 @@ Other datasets with findings under [`missing:informative`](../problems/missing/i
 - [Zigong](../datasets/Zigong.md): [Zigong-L008](Zigong-L008.md) Follow-up events after discharge reveal vital status; SF-36 answers exist only for contacted survivors
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-T007](EHRSHOT-T007.md) The end of a patient's record is the last event; there is no observation-period event in the MEDS release
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L004](INSPECT-L004.md) Censored cases are dropped by INSPECT and counted as negatives by MEDS-DEV
-- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-M001](MEDS-DEV-M001.md) Record-end censoring is not modelled: a fixed-horizon window that runs past the end of the record gives a negative label; [MEDS-DEV-E006](MEDS-DEV-E006.md) The end of a subject's record is just its last event; MEDS has no end-of-observation marker; [MEDS-DEV-L006](MEDS-DEV-L006.md) Deaths at or before the prediction time were a shortcut in new-diagnosis and progression tasks until the 2026-11 audit; [MEDS-DEV-M003](MEDS-DEV-M003.md) A death inside the target window counts as 'no outcome' for readmission, diagnosis and progression tasks; and 1 more
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-M001](MEDS-DEV-M001.md) Record-end censoring is not modelled: a fixed-horizon window that runs past the end of the record gives a negative label; [MEDS-DEV-E006](MEDS-DEV-E006.md) The end of a subject's record is just its last event; MEDS has no end-of-observation marker; [MEDS-DEV-M003](MEDS-DEV-M003.md) A death inside the target window counts as 'no outcome' for readmission, diagnosis and progression tasks; [MEDS-DEV-M005](MEDS-DEV-M005.md) Stays with no closing event are dropped from event-bound tasks, and before ACES 0.8.1 they produced null rows
 
 ## Record
 

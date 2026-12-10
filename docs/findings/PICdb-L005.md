@@ -40,7 +40,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`leakage:outcome-in-static`](../problems/leakage/outcome-in-static.md) (11):
+Other datasets with findings under [`leakage:outcome-in-static`](../problems/leakage/outcome-in-static.md) (10):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L004](MIMIC-IV-L004.md) DRG events carry APR-DRG severity and risk-of-mortality subclasses as extension columns; [MIMIC-IV-L005](MIMIC-IV-L005.md) The admissions row holds the stay's outcome (deathtime, discharge_location, hospital_expire_flag) next to admission data
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-E006](MIMIC-III-E006.md) No outcome flags are emitted as static or admission-time events; only GENDER is static
@@ -51,7 +51,6 @@ Other datasets with findings under [`leakage:outcome-in-static`](../problems/lea
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-L003](MC-MED-L003.md) HOSPITAL_DISCHARGE carries the discharge disposition in the code (including Expired) and the hospital LOS as value; [MC-MED-L006](MC-MED-L006.md) visits.csv has next-visit outcome and visit-count columns on each row; the ETL does not extract them
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-L003](ALOTT-L003.md) Admission and discharge codes embed admission type, source and discharge destination; reason for visit is in text_value
 - [Zigong](../datasets/Zigong.md): [Zigong-L004](Zigong-L004.md) dtICD.Status_Discharge is 'dead' on every diagnosis of a patient who died; the ETL keeps it as an event column
-- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L005](OMOP-L005.md) DISCHARGED_TO and visit-level attributes: placed at visit end by OMOP_MEDS, and visit joins can carry future information
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T005](MEDS-DEV-T005.md) Static (null-time) rows are dropped by ACES unless used as patient_demographics, but every model sample can read them
 
 ## Record

@@ -55,7 +55,7 @@ Other datasets with findings under [`etl:design-choice`](../problems/etl/design-
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-M004](MedAlign-M004.md) Unlike EHRSHOT and INSPECT, MedAlign includes note text
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E002](K-MIMIC-E002.md) The two MEDS conversions differ in codes, lab timing, units, identifiers and splits; [K-MIMIC-T004](K-MIMIC-T004.md) Diagnoses and ICD procedures are timed at hospital discharge (K_MIMIC_MEDS)
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-E002](MEDS-DEV-E002.md) MEDS-Extract drops rows whose code has a null component or whose time cannot be parsed leniently; [MEDS-DEV-E003](MEDS-DEV-E003.md) MEDS-Extract's default split is a random 80/10/10 draw of subject IDs with seed 1; [MEDS-DEV-E004](MEDS-DEV-E004.md) meds_etl's OMOP converter places date-only times at 23:59:59 and writes no subject splits; [MEDS-DEV-T002](MEDS-DEV-T002.md) MEDS only requires sorting by time; the order of rows with equal timestamps depends on the ETL tool; and 1 more
-- *This dataset*: [OMOP-L008](OMOP-L008.md), [OMOP-M005](OMOP-M005.md), [OMOP-M006](OMOP-M006.md), [OMOP-T004](OMOP-T004.md), [OMOP-T002](OMOP-T002.md), [OMOP-C001](OMOP-C001.md)
+- *This dataset*: [OMOP-L008](OMOP-L008.md), [OMOP-M006](OMOP-M006.md), [OMOP-T004](OMOP-T004.md), [OMOP-T002](OMOP-T002.md), [OMOP-C001](OMOP-C001.md)
 
 Other datasets with findings under [`quality:documentation-drift`](../problems/quality/documentation-drift.md) (15):
 

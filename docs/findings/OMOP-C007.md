@@ -74,7 +74,7 @@ Other datasets with findings under [`coding:local-ids`](../problems/coding/local
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-C005](EHRSHOT-C005.md) Codes are OMOP vocabulary codes plus Stanford-local vocabularies; codes.parquet has no descriptions; [EHRSHOT-C007](EHRSHOT-C007.md) ICU stays are identified by care-site codes in the MEDS release and by a visit_detail concept in the OMOP release
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-T003](INSPECT-T003.md) Hospital admissions need Stanford-local visit strings; Visit/IP alone is not a stay; [INSPECT-T004](INSPECT-T004.md) ICU stays come as several visit_detail segments; visit_detail source concepts are always 0
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-C001](K-MIMIC-C001.md) Diagnoses are KCD-8 with only 17 distinct codes; the rest are pooled as Others; [K-MIMIC-C002](K-MIMIC-C002.md) Item ids are opaque local codes; labs carry Korean EDI codes and almost nothing matches MIMIC-IV; [K-MIMIC-C003](K-MIMIC-C003.md) Every ICD procedure is labelled ICD9CM, but only the dotted codes are; Excel dropped leading zeros
-- *This dataset*: [OMOP-M001](OMOP-M001.md), [OMOP-C002](OMOP-C002.md)
+- *This dataset*: [OMOP-M001](OMOP-M001.md)
 
 ## Record
 

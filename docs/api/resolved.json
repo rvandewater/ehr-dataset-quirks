@@ -95,5 +95,235 @@
    "https://github.com/rvandewater/CDSL_MEDS/pull/29"
   ],
   "resolved_note": "Fixed in CDSL_MEDS 0.3.0. MEDS-DEV still pins 0.2.0 (see MEDS-DEV-S006)."
+ },
+ {
+  "id": "EHRSHOT-T005",
+  "dataset": "EHRSHOT",
+  "title": "In the raw OMOP tables half of the inpatient visits end before they start once date-only ends are placed naively",
+  "statement": "With OMOP_MEDS 0.6.0, 53% of Visit//IP visits ended before their start and 21% at it, because a date-only end and a timed start were resolved differently. With 0.7.0 and the auto midnight rule none ends before its start and 3.3% end at it; the median inpatient visit is 22 hours.",
+  "scope": "etl",
+  "etl_version": "OMOP_MEDS 0.7.0",
+  "resolved_by": [
+   "https://github.com/rvandewater/OMOP_MEDS/pull/103"
+  ],
+  "resolved_note": "OMOP_MEDS 0.7.0 treats a visit end before its start as an unknown time."
+ },
+ {
+  "id": "INSPECT-C003",
+  "dataset": "INSPECT",
+  "title": "OMOP_MEDS before 0.7.0 dropped categorical results and built some codes from concept IDs on INSPECT",
+  "statement": "On INSPECT with 0.6.0, about 11.1M observation rows and 2.1M measurement rows with only a categorical value lost it, and about 15k drug_exposure, 5k drug_era and 23k condition_era codes ended in a concept ID, some colliding with real SNOMED codes. Both were fixed in 0.7.0.",
+  "scope": "etl",
+  "etl_version": "OMOP_MEDS 0.6.0",
+  "resolved_by": [
+   "https://github.com/rvandewater/OMOP_MEDS/pull/59",
+   "https://github.com/rvandewater/OMOP_MEDS/pull/97"
+  ],
+  "resolved_note": "Fixed in OMOP_MEDS 0.7.0, which MEDS-DEV's INSPECT-OMOP entry requires."
+ },
+ {
+  "id": "Synthetic-SNUH-E001",
+  "dataset": "Synthetic-SNUH",
+  "title": "Date-only OMOP exports lost every event before OMOP_MEDS PR #43; MEDS-DEV requires 0.7.0",
+  "statement": "Before PR #43 (merged 2026-11-24) OMOP_MEDS timed events only by *_datetime, so on this export every event was dropped except births and static codes, including all 48 deaths. The fix places such events at the end of their date and is contained in release v0.6.0 (the merge commit precedes that tag). Release 0.7.0 additionally moves visit starts to 00:00. MEDS-DEV pins OMOP_MEDS==0.7.0, which is also the latest release; older OMOP_MEDS versions give an almost empty or differently timed dataset.",
+  "scope": "etl",
+  "etl_version": "OMOP_MEDS v0.7.0 (docs read at commit 5115be6; pinned by MEDS-DEV ec07466)",
+  "resolved_by": [
+   "https://github.com/rvandewater/OMOP_MEDS/pull/43"
+  ],
+  "resolved_note": "Fixed by OMOP_MEDS PR #43 (0.6.0); MEDS-DEV requires 0.7.0."
+ },
+ {
+  "id": "OMOP-L001",
+  "dataset": "OMOP",
+  "title": "OMOP sources place billing and discharge diagnoses at visit start; OMOP_MEDS moves them to visit end since 0.7.0",
+  "statement": "Rows whose type concept marks them as billing, claim or discharge records (188 concept IDs in known_at_visit_end, e.g. 32821 EHR billing record, 32823 EHR discharge record) or whose condition_status is a discharge-type status are moved to max(time, visit end) by billing_leak_guard, on by default from 0.7.0. Earlier versions and meds_etl leave them at the source time, usually the admission date. On the MIMIC-IV OMOP demo every diagnoses_icd row moves; on STARR about half of diagnoses.",
+  "scope": "etl",
+  "etl_version": "OMOP_MEDS 0.7.0",
+  "resolved_by": [
+   "https://github.com/rvandewater/OMOP_MEDS/pull/104"
+  ],
+  "resolved_note": "OMOP_MEDS turns billing_leak_guard on by default (0.7.0). The source property itself stays documented as EHRSHOT-L003 and for meds_etl as OMOP-L004."
+ },
+ {
+  "id": "OMOP-L005",
+  "dataset": "OMOP",
+  "title": "DISCHARGED_TO and visit-level attributes: placed at visit end by OMOP_MEDS, and visit joins can carry future information",
+  "statement": "OMOP_MEDS emits ADMITTED_FROM// at the visit start and DISCHARGED_TO// only at the visit end. Its docs warn that joining events to their visit through visit_occurrence_id brings visit attributes that are known only later, and that the provider specialty is the provider's current specialty, not that at the time.",
+  "scope": "etl",
+  "etl_version": "OMOP_MEDS 0.7.0",
+  "resolved_by": [
+   "https://github.com/rvandewater/OMOP_MEDS/pull/100",
+   "https://github.com/rvandewater/OMOP_MEDS/pull/120"
+  ],
+  "resolved_note": "DISCHARGED_TO sits at the visit end and the risky visit-join columns are off by default in OMOP_MEDS 0.7.0."
+ },
+ {
+  "id": "OMOP-L006",
+  "dataset": "OMOP",
+  "title": "Era tables are derived over whole eras; start events carried end-of-era counts before 0.7.0",
+  "statement": "condition_era and drug_era summarise occurrences over a span that is known only when it ends. Before 0.7.0 the start event carried the occurrence count of the whole era; now the count is on the end event only. Era start events still exist and their existence depends on later records being merged into the era.",
+  "scope": "etl",
+  "etl_version": "OMOP_MEDS 0.6.0",
+  "resolved_by": [
+   "https://github.com/rvandewater/OMOP_MEDS/pull/107"
+  ],
+  "resolved_note": "Era counts are on the era end only since OMOP_MEDS 0.7.0."
+ },
+ {
+  "id": "OMOP-M003",
+  "dataset": "OMOP",
+  "title": "Categorical results were dropped before 0.7.0",
+  "statement": "Until 0.6.0 value_as_concept_id was not written for measurement or observation; rows differing only in a categorical value collapsed as duplicates (about 22% fewer observation events on one export).",
+  "scope": "etl",
+  "etl_version": "OMOP_MEDS 0.6.0",
+  "resolved_by": [
+   "https://github.com/rvandewater/OMOP_MEDS/pull/59"
+  ],
+  "resolved_note": "Categorical results are kept as text_value since OMOP_MEDS 0.7.0."
+ },
+ {
+  "id": "OMOP-M005",
+  "dataset": "OMOP",
+  "title": "Persons without a visit are dropped by default",
+  "statement": "get_patient_link keeps only persons present in visit_occurrence when join_on_visit is true (the default in the function signature); with it off, a warning reports the number of persons without visits.",
+  "scope": "etl",
+  "etl_version": "OMOP_MEDS 0.7.0",
+  "resolved_by": [
+   "https://github.com/rvandewater/OMOP_MEDS/blob/a750148eff50f4016d128d563da009a3c92588a1/src/OMOP_MEDS/stages.py#L121-L122"
+  ],
+  "resolved_note": "Withdrawn as incorrect: the pipeline default is join_on_visit: False (also at v0.6.0), so persons without visits are kept; only the helper function's own signature defaults to True."
+ },
+ {
+  "id": "OMOP-C002",
+  "dataset": "OMOP",
+  "title": "Before 0.7.0 drug, era, device and specimen codes ended in a concept_id and could collide with real codes",
+  "statement": "drug_exposure, device_exposure, specimen and era events used the OMOP concept_id where a concept_code belongs, so 'SNOMED//<id>' could equal the code of an unrelated concept, and RxNorm predicates did not match.",
+  "scope": "etl",
+  "etl_version": "OMOP_MEDS 0.6.0",
+  "resolved_by": [
+   "https://github.com/rvandewater/OMOP_MEDS/pull/58"
+  ],
+  "resolved_note": "Every code is built from concept_code since OMOP_MEDS 0.7.0."
+ },
+ {
+  "id": "OMOP-C005",
+  "dataset": "OMOP",
+  "title": "GENDER//0 when only the standard gender concept is filled (before 0.7.0)",
+  "statement": "Gender was built from gender_source_concept_id whenever the column existed, giving GENDER//0 for every person of the MIMIC-IV OMOP demo. 0.7.0 uses gender_concept_id with fallback; with prefer_source=true a few INSPECT persons still get GENDER//0.",
+  "scope": "etl",
+  "etl_version": "OMOP_MEDS 0.6.0",
+  "resolved_by": [
+   "https://github.com/rvandewater/OMOP_MEDS/pull/70"
+  ],
+  "resolved_note": "Gender code built from the standard gender_concept_id since OMOP_MEDS 0.7.0."
+ },
+ {
+  "id": "OMOP-C008",
+  "dataset": "OMOP",
+  "title": "codes.parquet: custom-concept mappings only in meds_etl; full concept metadata in OMOP_MEDS 0.7.0",
+  "statement": "meds_etl writes code metadata only for custom concepts (concept_id above 2,000,000,000) with their 'Maps to' parents. OMOP_MEDS 0.7.0 adds domain, concept class and standard flag to codes.parquet.",
+  "scope": "etl",
+  "etl_version": "meds_etl 0.3.11 (main at 319ed76)",
+  "resolved_by": [
+   "https://github.com/rvandewater/OMOP_MEDS/pull/96"
+  ],
+  "resolved_note": "OMOP_MEDS 0.7.0 records the source release and full concept attributes in the metadata."
+ },
+ {
+  "id": "OMOP-Q002",
+  "dataset": "OMOP",
+  "title": "meds_etl had a data-loss bug in early versions",
+  "statement": "A pull request of April 2024 fixed a critical bug that lost data by overwriting output files. Conversions made with earlier 0.0.x/0.1.x versions should be redone.",
+  "scope": "etl",
+  "etl_version": "meds_etl before the April 2024 fix",
+  "resolved_by": [
+   "https://github.com/Medical-Event-Data-Standard/meds_etl/pull/17"
+  ],
+  "resolved_note": "Fixed in meds_etl in April 2024; affects only builds with earlier versions."
+ },
+ {
+  "id": "MEDS-DEV-L004",
+  "dataset": "MEDS-DEV",
+  "title": "The phenotyping tasks were removed on 8 December 2026 because their label lay before the prediction time",
+  "statement": "Three tasks (phenotyping/hospital_stay/heart_failure, phenotyping/hospital_stay/septicemia, phenotyping/icu_stay/acute_kidney_failure) predicted at discharge a diagnosis recorded during the stay that had just ended. Their descriptions asked that the stay's diagnosis codes be removed from the inputs, but an ACES task cannot restrict model inputs, so models read the label: 14 results had AUROC of 0.998 or more. An audit found that removing the diagnosis codes still left other channels (past-history codes, discharge dispositions, diagnoses stamped at hospital discharge). The tasks were deleted and their results withdrawn. Any new task whose label window precedes the prediction time has the same problem.",
+  "scope": "meds-dev",
+  "etl_version": "MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1",
+  "resolved_by": [
+   "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/477"
+  ],
+  "resolved_note": "Phenotyping tasks removed; merged into MEDS-DEV dev on 2026-12-08. Results computed on them before that are invalid."
+ },
+ {
+  "id": "MEDS-DEV-L005",
+  "dataset": "MEDS-DEV",
+  "title": "ICU-transfer tasks on ICU-only databases measure a timestamp artefact (AUROC up to 0.999)",
+  "statement": "icu_transfer/in_hospital/first_24h reached AUROC 0.999 on PICdb and 0.996 on eICU. In these databases 99.4% and 99.8% of hospital stays contain an ICU admission; after excluding stays with an ICU admission in the first 24 hours the cohort is almost all positive, and the few negatives are mostly ICU stays stamped just before the hospital admission, which the task's windows miss. Retraining without any ICU marker still gave 0.995 and 0.992. A pull request that removes PICdb, SICdb and eICU from both ICU-transfer tasks is open, so at commit ec07466 PICdb and eICU are still listed for in_hospital/first_24h and all three for next_24h/first_24h.",
+  "scope": "meds-dev",
+  "etl_version": "MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1",
+  "resolved_by": [
+   "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481"
+  ],
+  "resolved_note": "ICU-only databases removed from the ICU-transfer tasks; merged into MEDS-DEV dev on 2026-12-09, not yet on main."
+ },
+ {
+  "id": "MEDS-DEV-L006",
+  "dataset": "MEDS-DEV",
+  "title": "Deaths at or before the prediction time were a shortcut in new-diagnosis and progression tasks until the 2026-11 audit",
+  "statement": "Until the November 2026 audit, 59 new-diagnosis and disease-progression tasks kept patients who had died at or before the prediction time; such patients can never have the outcome, and the death code in the input identified them. On MIMIC-IV progression tasks, removing death codes from the inputs cost up to 0.069 AUROC. The merged fix adds death: (None, 0) to the input window. Deaths inside the target window still count as outcome-free negatives; variants that exclude them are only proposed.",
+  "scope": "meds-dev",
+  "etl_version": "MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1",
+  "resolved_by": [
+   "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/404"
+  ],
+  "resolved_note": "Task audit 2026-11 excluded deaths at or before the prediction time; merged into MEDS-DEV dev on 2026-12-02."
+ },
+ {
+  "id": "MEDS-DEV-T006",
+  "dataset": "MEDS-DEV",
+  "title": "ACES 0.8.0 and 0.8.1 dropped MEDS_BIRTH rows, so age filters kept children; fixed in 0.8.2",
+  "statement": "ACES 0.8.0 removed MEDS_BIRTH rows before predicates were evaluated, to keep them out of _ANY_EVENT. A predicate on MEDS_BIRTH then matched nothing, so the usual child exclusion (no birth in the 18 years before the trigger) kept children, and _RECORD_START moved from the birth date to the first real event. ACES 0.8.2 restored the rows: MEDS_BIRTH matches again and _RECORD_START is the birth date, while _ANY_EVENT still does not count birth rows (before 0.8.0 it did, inflating event-count gates by one). MEDS-DEV pinned 0.8.1 for a short time in November 2026 before 0.8.2; cohorts of age-filtered tasks extracted with 0.8.0 or 0.8.1 must be re-extracted.",
+  "scope": "meds-dev",
+  "etl_version": "ACES 0.8.2 (commit 0634ed5)",
+  "resolved_by": [
+   "https://github.com/justin13601/ACES/releases/tag/0.8.2"
+  ],
+  "resolved_note": "Fixed in ACES 0.8.2, which MEDS-DEV uses; label files made with ACES 0.8.0 or 0.8.1 are affected."
+ },
+ {
+  "id": "MEDS-DEV-T008",
+  "dataset": "MEDS-DEV",
+  "title": "Before ACES 0.8.0, index_timestamp: end on a backward-defined window returned the window start",
+  "statement": "For a window defined backwards from its end (start: end - 24h, end: trigger), ACES before 0.8.0 named the bounds by anchor role, and index_timestamp: end returned the window's start. Every prediction time was shifted earlier by the window length, without an error. ACES 0.8.0 made temporal window bounds chronological. Label files produced with earlier versions from such configs have wrong prediction times.",
+  "scope": "meds-dev",
+  "etl_version": "ACES 0.8.2 (commit 0634ed5)",
+  "resolved_by": [
+   "https://github.com/justin13601/ACES/releases/tag/0.8.0"
+  ],
+  "resolved_note": "Fixed in ACES 0.8.0; label files made with earlier versions are affected."
+ },
+ {
+  "id": "MEDS-DEV-C002",
+  "dataset": "MEDS-DEV",
+  "title": "Range-only predicates (code: null) do not work: the 2025 abnormal-lab tasks gave all-negative labels",
+  "statement": "In March 2025 the abnormal-lab tasks were refactored so that datasets gave only a code and the task gave a code-less value range, joined by and(). ACES does not support predicates with code: null: the null criterion made every row false, and even without that the per-timestamp evaluation would be wrong. On full MIMIC-IV the default creatinine config gave a cohort with no positive rows, and results submitted on these tasks in May 2025 were flagged for permitting 100% accuracy. The task files were reverted in October 2025 to the earlier form in which each dataset repeats code and threshold. The ACES issues remain open.",
+  "scope": "meds-dev",
+  "etl_version": "ACES 0.8.2 (commit 0634ed5)",
+  "resolved_by": [
+   "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/254"
+  ],
+  "resolved_note": "Abnormal-lab tasks reverted to working predicates in October 2025 (MEDS-DEV main). ACES#192 and MEDS-DEV#237 remain open about range-only predicates."
+ },
+ {
+  "id": "MEDS-DEV-C007",
+  "dataset": "MEDS-DEV",
+  "title": "Before February 2025, ACES ignored value ranges on regex and 'any' code predicates",
+  "statement": "With ACES 0.6.1 a predicate that combined a regex code with value_min returned true for every row matching the code: 'the values are not checked for regexes'. The fix ('Values are now checked in other code matching modes') was merged on 17 February 2025. Labels of value-based tasks extracted with older ACES versions from regex or list predicates are all positive wherever the code occurs.",
+  "scope": "meds-dev",
+  "etl_version": "ACES 0.8.2 (commit 0634ed5)",
+  "resolved_by": [
+   "https://github.com/justin13601/ACES/pull/165"
+  ],
+  "resolved_note": "Fixed in ACES in February 2025; label files made with older versions are affected."
  }
 ]

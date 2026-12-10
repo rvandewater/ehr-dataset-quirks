@@ -55,7 +55,7 @@ tags:
     | **Access** | INSPECT Data Set License 1.0, CITI training, verified institutional email (Redivis); separate AIMI agreement for images |
     | **MEDS ETL** | [github.com/Medical-Event-Data-Standard/meds_etl](https://github.com/Medical-Event-Data-Standard/meds_etl), version read 0.3.9.dev11+gba0eec1 as stated by MEDS-DEV; code read at main |
     | **MEDS-DEV entry** | `INSPECT`, `INSPECT-OMOP` |
-    | **Findings** | 28 (7 high, 14 medium, 6 low, 1 info) |
+    | **Findings** | 27 (7 high, 13 medium, 6 low, 1 info) |
     | **Machine-readable** | [`api/datasets/INSPECT.json`](../api/datasets/INSPECT.json) |
 
 ## Read this first
@@ -763,14 +763,6 @@ meds_etl prefers source concepts, so Stanford's release has ICD10CM/ICD9CM and S
 
 Problems: [`coding:standard-vocab`](../problems/coding/standard-vocab.md) [`coding:icd-version-mix`](../problems/coding/icd-version-mix.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0880](../evidence/INSPECT.md#EV-0880) ([Medical-Event-Data-Standard/meds_etl@319ed76: src/meds_etl/omop.py](https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py)), [EV-0877](../evidence/INSPECT.md#EV-0877) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md)), [EV-0890](../evidence/INSPECT.md#EV-0890) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT-OMOP/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/predicates.yaml)) · [finding page](../findings/INSPECT-C002.md)
 
-#### INSPECT-C003 · OMOP_MEDS before 0.7.0 dropped categorical results and built some codes from concept IDs on INSPECT { #INSPECT-C003 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version v1.2 (Redivis INSPECT EHR)
-
-On INSPECT with 0.6.0, about 11.1M observation rows and 2.1M measurement rows with only a categorical value lost it, and about 15k drug_exposure, 5k drug_era and 23k condition_era codes ended in a concept ID, some colliding with real SNOMED codes. Both were fixed in 0.7.0.
-
-Problems: [`etl:known-bug`](../problems/etl/known-bug.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-0891](../evidence/INSPECT.md#EV-0891) ([rvandewater/OMOP_MEDS#50](https://github.com/rvandewater/OMOP_MEDS/issues/50)), [EV-0892](../evidence/INSPECT.md#EV-0892) ([rvandewater/OMOP_MEDS#48](https://github.com/rvandewater/OMOP_MEDS/issues/48)), [EV-0893](../evidence/INSPECT.md#EV-0893) ([rvandewater/OMOP_MEDS@5115be6: docs/reference/upgrading.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/upgrading.md)) · [finding page](../findings/INSPECT-C003.md)
-
 #### INSPECT-E001 · Visit-less billing copies stay on their date under OMOP_MEDS 0.7.0: 190,929 rows in INSPECT v1.2 { #INSPECT-E001 }
 
 <span class="sev sev-medium">medium</span> · scope: etl · inferred · version v1.2 (Redivis INSPECT EHR)
@@ -800,7 +792,7 @@ Problems: [`leakage:late-timestamped-codes`](../problems/leakage/late-timestampe
 
 | Version | Date | What changed | Source | Findings checked against it |
 |---|---|---|---|---|
-| <a id="version-v1.2"></a>v1.2 (latest) | 2025-04-18 |  |  | 28 |
+| <a id="version-v1.2"></a>v1.2 (latest) | 2025-04-18 |  |  | 27 |
 | <a id="version-v1.0"></a>v1.0 | 2024-06-19 | No public notes (creation date from the Redivis API) | [source](https://redivis.com/api/v1/datasets/shahlab.inspect_ehr:dzc6/versions) |  |
 | <a id="version-v1.1"></a>v1.1 | 2025-01-22 | No public notes (creation date from the Redivis API) | [source](https://redivis.com/api/v1/datasets/shahlab.inspect_ehr:dzc6/versions) |  |
 

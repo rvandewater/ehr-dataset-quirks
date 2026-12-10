@@ -14,9 +14,7 @@ tags:
 - leakage:death-source
 - leakage:end-of-stay-timestamp
 - leakage:future-info-static
-- leakage:label-in-codes
 - leakage:late-timestamped-codes
-- leakage:outcome-in-static
 - leakage:split
 - meds-dev:predicates
 - meds-dev:task-support
@@ -27,7 +25,6 @@ tags:
 - missing:linkage
 - missing:mixed-units
 - missing:modality
-- missing:partial-cohort
 - missing:sampling-aggregation
 - missing:table
 - missing:units
@@ -56,7 +53,7 @@ tags:
     | **Access** | Per source |
     | **MEDS ETL** | [github.com/rvandewater/OMOP_MEDS](https://github.com/rvandewater/OMOP_MEDS), version read 0.7.0 |
     | **MEDS-DEV entry** | none |
-    | **Findings** | 36 (8 high, 19 medium, 8 low, 1 info) |
+    | **Findings** | 27 (6 high, 14 medium, 6 low, 1 info) |
     | **Machine-readable** | [`api/datasets/OMOP.json`](../api/datasets/OMOP.json) |
 
 ## Read this first
@@ -64,12 +61,10 @@ tags:
 The high-severity findings: each can silently invalidate a common task or a cross-dataset comparison.
 
 - [OMOP-S002](../findings/OMOP-S002.md) (MEDS-DEV): What an OMOP source means for ACES tasks: which events are timed decides which tasks are valid
-- [OMOP-L001](../findings/OMOP-L001.md) (ETL): OMOP sources place billing and discharge diagnoses at visit start; OMOP_MEDS moves them to visit end since 0.7.0
 - [OMOP-L003](../findings/OMOP-L003.md) (ETL): The CDM has two conventions for an unknown time (00:00:00 or NULL); midnight-filled sources leak unless midnight_is_unknown_time is set
 - [OMOP-L004](../findings/OMOP-L004.md) (ETL): meds_etl stores the visit end as an 'end' column on the admission row
 - [OMOP-L007](../findings/OMOP-L007.md) (ETL): Deaths without a time are placed at 23:59:59, after any same-day discharge
 - [OMOP-C001](../findings/OMOP-C001.md) (ETL): Standard concepts by default in OMOP_MEDS, source concepts in meds_etl: the same data yields different codes
-- [OMOP-C002](../findings/OMOP-C002.md) (ETL): Before 0.7.0 drug, era, device and specimen codes ended in a concept_id and could collide with real codes
 - [OMOP-E002](../findings/OMOP-E002.md) (ETL): OMOP_MEDS changed codes and times in 0.7.0; results from 0.6.x builds are not comparable
 
 ## Problems in the data
@@ -141,16 +136,16 @@ Patterns read from ETL release OMOP_MEDS 0.7.0 (meds_etl 0.3.11 noted where it d
 | Capability | Status | Code pattern | What to know | Findings | Evidence |
 |---|---|---|---|---|---|
 | [Diagnosis codes present](../capabilities/diagnosis_codes.md) | <span class="sev sev-ok">supported</span> | `SNOMED//<code>//start` | SNOMED by default, source vocabulary with prefer_source. | [OMOP-C001](../findings/OMOP-C001.md) | [EV-0926](../evidence/OMOP.md#EV-0926) |
-| [Diagnosis codes carry a meaningful time](../capabilities/diagnosis_codes_timestamped.md) | <span class="sev sev-medium">caveat</span> |  | Billing rows moved to visit end (0.7.0); visit-less rows not; midnight rule optional. | [OMOP-L001](../findings/OMOP-L001.md) [OMOP-L002](../findings/OMOP-L002.md) [OMOP-L003](../findings/OMOP-L003.md) | [EV-0846](../evidence/EHRSHOT.md#EV-0846) |
+| [Diagnosis codes carry a meaningful time](../capabilities/diagnosis_codes_timestamped.md) | <span class="sev sev-medium">caveat</span> |  | Billing rows moved to visit end (0.7.0); visit-less rows not; midnight rule optional. | [OMOP-L002](../findings/OMOP-L002.md) [OMOP-L003](../findings/OMOP-L003.md) | [EV-0846](../evidence/EHRSHOT.md#EV-0846) |
 | [Procedure codes present](../capabilities/procedure_codes.md) | <span class="sev sev-ok">supported</span> | `<vocab>//<code>` | Point event; //end only for CDM 5.4+. |  | [EV-0919](../evidence/OMOP.md#EV-0919) |
-| [Discharge disposition](../capabilities/discharge_disposition.md) | <span class="sev sev-medium">caveat</span> | `DISCHARGED_TO//<vocab>//<code>` | DISCHARGED_TO// at visit end; none for concept 0. | [OMOP-C006](../findings/OMOP-C006.md) [OMOP-L005](../findings/OMOP-L005.md) | [EV-0919](../evidence/OMOP.md#EV-0919) |
+| [Discharge disposition](../capabilities/discharge_disposition.md) | <span class="sev sev-medium">caveat</span> | `DISCHARGED_TO//<vocab>//<code>` | DISCHARGED_TO// at visit end; none for concept 0. | [OMOP-C006](../findings/OMOP-C006.md) | [EV-0919](../evidence/OMOP.md#EV-0919) |
 | [DRG or billing summary codes](../capabilities/drg.md) | <span class="sev sev-high">not possible</span> |  | cost table (where DRG lives in the CDM) is not converted. *(inferred)* | [OMOP-M004](../findings/OMOP-M004.md) | [EV-0873](../evidence/EHRSHOT.md#EV-0873) |
 
 ### Structure and time
 
 | Capability | Status | Code pattern | What to know | Findings | Evidence |
 |---|---|---|---|---|---|
-| [Subject is a person](../capabilities/subject_is_person.md) | <span class="sev sev-ok">supported</span> |  | subject_id = person_id; persons without visits dropped by default. | [OMOP-M005](../findings/OMOP-M005.md) | [EV-0921](../evidence/OMOP.md#EV-0921) |
+| [Subject is a person](../capabilities/subject_is_person.md) | <span class="sev sev-ok">supported</span> |  | subject_id = person_id; persons without visits dropped by default. |  | [EV-0921](../evidence/OMOP.md#EV-0921) |
 | [Absolute timestamps](../capabilities/absolute_time.md) | <span class="sev sev-medium">caveat</span> |  | As in the source; many shared OMOP datasets are date-shifted. *(inferred)* | [OMOP-I001](../findings/OMOP-I001.md) | [EV-0912](../evidence/MedAlign.md#EV-0912) |
 | [Real time of day](../capabilities/time_of_day_resolution.md) | <span class="sev sev-medium">caveat</span> |  | Per column and record type; 23:59:59 and 00:00:00 are placeholders. | [OMOP-T001](../findings/OMOP-T001.md) [OMOP-L003](../findings/OMOP-L003.md) | [EV-0914](../evidence/OMOP.md#EV-0914) |
 | [End of record and censoring](../capabilities/end_of_record.md) | <span class="sev sev-ok">supported</span> |  | Observation-period end events (OMOP_MEDS only). | [OMOP-T005](../findings/OMOP-T005.md) | [EV-0919](../evidence/OMOP.md#EV-0919) |
@@ -174,20 +169,17 @@ Patterns read from ETL release OMOP_MEDS 0.7.0 (meds_etl 0.3.11 noted where it d
 
 | Capability | Status | Code pattern | What to know | Findings | Evidence |
 |---|---|---|---|---|---|
-| [Code families that leak labels](../capabilities/label_leak_families.md) | <span class="sev sev-medium">caveat</span> |  | Billing/discharge-type rows, midnight-filled times, era tables, 'end' column (meds_etl), visit-level attributes. | [OMOP-L001](../findings/OMOP-L001.md) [OMOP-L003](../findings/OMOP-L003.md) [OMOP-L004](../findings/OMOP-L004.md) [OMOP-L006](../findings/OMOP-L006.md) [OMOP-L005](../findings/OMOP-L005.md) | [EV-0846](../evidence/EHRSHOT.md#EV-0846) [EV-0847](../evidence/EHRSHOT.md#EV-0847) |
-| [Cohort size and prevalence caveats](../capabilities/cohort_size_caveats.md) | <span class="sev sev-info">unknown</span> |  | Source-dependent. | [OMOP-M005](../findings/OMOP-M005.md) | [EV-0919](../evidence/OMOP.md#EV-0919) |
+| [Code families that leak labels](../capabilities/label_leak_families.md) | <span class="sev sev-medium">caveat</span> |  | Billing/discharge-type rows, midnight-filled times, era tables, 'end' column (meds_etl), visit-level attributes. | [OMOP-L003](../findings/OMOP-L003.md) [OMOP-L004](../findings/OMOP-L004.md) | [EV-0846](../evidence/EHRSHOT.md#EV-0846) [EV-0847](../evidence/EHRSHOT.md#EV-0847) |
+| [Cohort size and prevalence caveats](../capabilities/cohort_size_caveats.md) | <span class="sev sev-info">unknown</span> |  | Source-dependent. |  | [EV-0919](../evidence/OMOP.md#EV-0919) |
 
 This dataset has no MEDS-DEV entry at commit `ec07466`, so no predicates are defined for it there.
 
 ### Leakage to rule out before trusting a label
 
-- [OMOP-L001](../findings/OMOP-L001.md) <span class="sev sev-high">high</span> OMOP sources place billing and discharge diagnoses at visit start; OMOP_MEDS moves them to visit end since 0.7.0
 - [OMOP-L003](../findings/OMOP-L003.md) <span class="sev sev-high">high</span> The CDM has two conventions for an unknown time (00:00:00 or NULL); midnight-filled sources leak unless midnight_is_unknown_time is set
 - [OMOP-L004](../findings/OMOP-L004.md) <span class="sev sev-high">high</span> meds_etl stores the visit end as an 'end' column on the admission row
 - [OMOP-L007](../findings/OMOP-L007.md) <span class="sev sev-high">high</span> Deaths without a time are placed at 23:59:59, after any same-day discharge
 - [OMOP-L002](../findings/OMOP-L002.md) <span class="sev sev-medium">medium</span> The billing guard cannot move rows without a visit_occurrence_id
-- [OMOP-L005](../findings/OMOP-L005.md) <span class="sev sev-medium">medium</span> DISCHARGED_TO and visit-level attributes: placed at visit end by OMOP_MEDS, and visit joins can carry future information
-- [OMOP-L006](../findings/OMOP-L006.md) <span class="sev sev-medium">medium</span> Era tables are derived over whole eras; start events carried end-of-era counts before 0.7.0
 - [OMOP-L008](../findings/OMOP-L008.md) <span class="sev sev-medium">medium</span> Random splits by default; no split in meds_etl output
 
 ## MEDS-DEV status
@@ -241,16 +233,6 @@ ETLs and releases in the graph: [OMOP_MEDS](../etls.md#OMOP_MEDS), [meds_etl](..
 
 Behaviour of the MEDS ETL at the release that was read. Problems that the ETL has since fixed are removed from this page and listed under [resolved ETL issues](../sources/resolved.md).
 
-#### OMOP-L001 · OMOP sources place billing and discharge diagnoses at visit start; OMOP_MEDS moves them to visit end since 0.7.0 { #OMOP-L001 }
-
-<span class="sev sev-high">high</span> · scope: etl · verified · version OMOP CDM v5.3/v5.4
-
-Rows whose type concept marks them as billing, claim or discharge records (188 concept IDs in known_at_visit_end, e.g. 32821 EHR billing record, 32823 EHR discharge record) or whose condition_status is a discharge-type status are moved to max(time, visit end) by billing_leak_guard, on by default from 0.7.0. Earlier versions and meds_etl leave them at the source time, usually the admission date. On the MIMIC-IV OMOP demo every diagnoses_icd row moves; on STARR about half of diagnoses.
-
-**Mitigation.** Use OMOP_MEDS >= 0.7.0 with the guard on, and check the pre-check report for how many rows moved. With older builds blank diagnoses until discharge.
-
-Problems: [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-0846](../evidence/EHRSHOT.md#EV-0846) ([rvandewater/OMOP_MEDS@5115be6: docs/convert/record-type.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/record-type.md)), [EV-0913](../evidence/OMOP.md#EV-0913) ([rvandewater/OMOP_MEDS@5115be6: src/OMOP_MEDS/configs/pre_MEDS/common.yaml#L17-L23](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/src/OMOP_MEDS/configs/pre_MEDS/common.yaml#L17-L23)), [EV-0893](../evidence/INSPECT.md#EV-0893) ([rvandewater/OMOP_MEDS@5115be6: docs/reference/upgrading.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/upgrading.md)), [EV-0844](../evidence/EHRSHOT.md#EV-0844) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md)) · [finding page](../findings/OMOP-L001.md)
-
 #### OMOP-L003 · The CDM has two conventions for an unknown time (00:00:00 or NULL); midnight-filled sources leak unless midnight_is_unknown_time is set { #OMOP-L003 }
 
 <span class="sev sev-high">high</span> · scope: etl · verified · version OMOP CDM v5.3/v5.4
@@ -289,26 +271,6 @@ Billing rows that are not linked to a visit keep their date. An open issue adds 
 
 Problems: [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) [`etl:known-bug`](../problems/etl/known-bug.md) [`missing:linkage`](../problems/missing/linkage.md) · Evidence: [EV-0846](../evidence/EHRSHOT.md#EV-0846) ([rvandewater/OMOP_MEDS@5115be6: docs/convert/record-type.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/record-type.md)), [EV-0845](../evidence/EHRSHOT.md#EV-0845) ([rvandewater/OMOP_MEDS#122](https://github.com/rvandewater/OMOP_MEDS/issues/122)) · [finding page](../findings/OMOP-L002.md)
 
-#### OMOP-L005 · DISCHARGED_TO and visit-level attributes: placed at visit end by OMOP_MEDS, and visit joins can carry future information { #OMOP-L005 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version OMOP CDM v5.3/v5.4
-
-OMOP_MEDS emits ADMITTED_FROM// at the visit start and DISCHARGED_TO// only at the visit end. Its docs warn that joining events to their visit through visit_occurrence_id brings visit attributes that are known only later, and that the provider specialty is the provider's current specialty, not that at the time.
-
-**Mitigation.** Keep record_type and provider_specialty off (the default) unless needed.
-
-Problems: [`leakage:future-info-static`](../problems/leakage/future-info-static.md) [`leakage:outcome-in-static`](../problems/leakage/outcome-in-static.md) · Evidence: [EV-0874](../evidence/EHRSHOT.md#EV-0874) ([rvandewater/OMOP_MEDS@5115be6: docs/convert/visits.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/visits.md)), [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6: src/OMOP_MEDS/configs/event_configs.yaml](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/src/OMOP_MEDS/configs/event_configs.yaml)) · [finding page](../findings/OMOP-L005.md)
-
-#### OMOP-L006 · Era tables are derived over whole eras; start events carried end-of-era counts before 0.7.0 { #OMOP-L006 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version OMOP CDM v5.3/v5.4
-
-condition_era and drug_era summarise occurrences over a span that is known only when it ends. Before 0.7.0 the start event carried the occurrence count of the whole era; now the count is on the end event only. Era start events still exist and their existence depends on later records being merged into the era.
-
-**Mitigation.** Exclude era codes from model inputs for prediction tasks.
-
-Problems: [`leakage:future-info-static`](../problems/leakage/future-info-static.md) [`etl:known-bug`](../problems/etl/known-bug.md) · Evidence: [EV-0920](../evidence/OMOP.md#EV-0920) ([rvandewater/OMOP_MEDS#91](https://github.com/rvandewater/OMOP_MEDS/issues/91)), [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6: src/OMOP_MEDS/configs/event_configs.yaml](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/src/OMOP_MEDS/configs/event_configs.yaml)), [EV-0893](../evidence/INSPECT.md#EV-0893) ([rvandewater/OMOP_MEDS@5115be6: docs/reference/upgrading.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/upgrading.md)) · [finding page](../findings/OMOP-L006.md)
-
 #### OMOP-L008 · Random splits by default; no split in meds_etl output { #OMOP-L008 }
 
 <span class="sev sev-medium">medium</span> · scope: etl · verified · version OMOP CDM v5.3/v5.4
@@ -332,24 +294,6 @@ Problems: [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`coding:l
 OMOP_MEDS emits a note event with its class, title and note_id but not note_text; the optional nlp_features setting is broken in 0.7.0 (open issue). meds_etl writes note_text as the event's text value.
 
 Problems: [`missing:modality`](../problems/missing/modality.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`etl:known-bug`](../problems/etl/known-bug.md) · Evidence: [EV-0909](../evidence/MedAlign.md#EV-0909) ([rvandewater/OMOP_MEDS@5115be6: docs/convert/notes.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/notes.md)), [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6: src/OMOP_MEDS/configs/event_configs.yaml](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/src/OMOP_MEDS/configs/event_configs.yaml)), [EV-0927](../evidence/OMOP.md#EV-0927) ([rvandewater/OMOP_MEDS#116](https://github.com/rvandewater/OMOP_MEDS/issues/116)), [EV-0918](../evidence/OMOP.md#EV-0918) ([Medical-Event-Data-Standard/meds_etl@319ed76: src/meds_etl/omop.py#L672-L729](https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py#L672-L729)) · [finding page](../findings/OMOP-M002.md)
-
-#### OMOP-M003 · Categorical results were dropped before 0.7.0 { #OMOP-M003 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version OMOP CDM v5.3/v5.4
-
-Until 0.6.0 value_as_concept_id was not written for measurement or observation; rows differing only in a categorical value collapsed as duplicates (about 22% fewer observation events on one export).
-
-Problems: [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`etl:known-bug`](../problems/etl/known-bug.md) · Evidence: [EV-0891](../evidence/INSPECT.md#EV-0891) ([rvandewater/OMOP_MEDS#50](https://github.com/rvandewater/OMOP_MEDS/issues/50)), [EV-0928](../evidence/OMOP.md#EV-0928) ([rvandewater/OMOP_MEDS@5115be6: docs/convert/values.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/values.md)) · [finding page](../findings/OMOP-M003.md)
-
-#### OMOP-M005 · Persons without a visit are dropped by default { #OMOP-M005 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version OMOP CDM v5.3/v5.4
-
-get_patient_link keeps only persons present in visit_occurrence when join_on_visit is true (the default in the function signature); with it off, a warning reports the number of persons without visits.
-
-**Mitigation.** Compare subject counts with the person table after conversion.
-
-Problems: [`missing:partial-cohort`](../problems/missing/partial-cohort.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0921](../evidence/OMOP.md#EV-0921) ([rvandewater/OMOP_MEDS@5115be6: src/OMOP_MEDS/pre_meds_utils.py#L420-L495](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/src/OMOP_MEDS/pre_meds_utils.py#L420-L495)) · [finding page](../findings/OMOP-M005.md)
 
 #### OMOP-M004 · Tables not converted: cost, location, fact_relationship, cohort tables; payer_plan_period, note_nlp and episode are opt-in { #OMOP-M004 }
 
@@ -381,7 +325,7 @@ Problems: [`time:placeholder-timestamps`](../problems/time/placeholder-timestamp
 
 <span class="sev sev-medium">medium</span> · scope: etl · verified · version OMOP CDM v5.3/v5.4
 
-meds_etl parses only two naive formats; strings with a '+00:00' suffix yield null times, and timezone-aware birth_datetime in All of Us exports raises a type error (open issues). OMOP_MEDS treats times as naive and had the same supertype error reported.
+meds_etl parses only two naive formats; strings with a '+00:00' suffix yield null times, and timezone-aware birth_datetime in All of Us exports raises a type error. meds_etl#58 and #63 are open; #61 was closed without a code change, and the formats at HEAD (319ed76) are unchanged. OMOP_MEDS treats times as naive and had the same supertype error reported.
 
 **Mitigation.** Strip time zones to naive local time before conversion and check for null times afterwards.
 
@@ -419,14 +363,6 @@ meds_etl prefers the source concept (e.g. ICD10CM) when non-zero; OMOP_MEDS uses
 
 Problems: [`coding:standard-vocab`](../problems/coding/standard-vocab.md) [`coding:icd-version-mix`](../problems/coding/icd-version-mix.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0929](../evidence/OMOP.md#EV-0929) ([Medical-Event-Data-Standard/meds_etl@319ed76: src/meds_etl/omop.py#L206-L233](https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py#L206-L233)), [EV-0930](../evidence/OMOP.md#EV-0930) ([Medical-Event-Data-Standard/meds_etl#32](https://github.com/Medical-Event-Data-Standard/meds_etl/issues/32)), [EV-0926](../evidence/OMOP.md#EV-0926) ([rvandewater/OMOP_MEDS@5115be6: docs/convert/concepts.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/concepts.md)), [EV-0925](../evidence/OMOP.md#EV-0925) ([rvandewater/OMOP_MEDS@5115be6: docs/reference/meds-etl-omop.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/meds-etl-omop.md)) · [finding page](../findings/OMOP-C001.md)
 
-#### OMOP-C002 · Before 0.7.0 drug, era, device and specimen codes ended in a concept_id and could collide with real codes { #OMOP-C002 }
-
-<span class="sev sev-high">high</span> · scope: etl · verified · version OMOP CDM v5.3/v5.4
-
-drug_exposure, device_exposure, specimen and era events used the OMOP concept_id where a concept_code belongs, so 'SNOMED//&lt;id>' could equal the code of an unrelated concept, and RxNorm predicates did not match.
-
-Problems: [`etl:known-bug`](../problems/etl/known-bug.md) [`coding:local-ids`](../problems/coding/local-ids.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-0892](../evidence/INSPECT.md#EV-0892) ([rvandewater/OMOP_MEDS#48](https://github.com/rvandewater/OMOP_MEDS/issues/48)), [EV-0893](../evidence/INSPECT.md#EV-0893) ([rvandewater/OMOP_MEDS@5115be6: docs/reference/upgrading.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/upgrading.md)) · [finding page](../findings/OMOP-C002.md)
-
 #### OMOP-C003 · Units: a code modifier from unit concept or source value; before 0.7.0 the unit was a concept_id { #OMOP-C003 }
 
 <span class="sev sev-medium">medium</span> · scope: etl · verified · version OMOP CDM v5.3/v5.4
@@ -443,14 +379,6 @@ A result such as '&lt;0.5' is stored as value_as_number with operator concept (e
 
 Problems: [`missing:censored-values`](../problems/missing/censored-values.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-0928](../evidence/OMOP.md#EV-0928) ([rvandewater/OMOP_MEDS@5115be6: docs/convert/values.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/values.md)), [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6: src/OMOP_MEDS/configs/event_configs.yaml](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/src/OMOP_MEDS/configs/event_configs.yaml)) · [finding page](../findings/OMOP-C004.md)
 
-#### OMOP-C005 · GENDER//0 when only the standard gender concept is filled (before 0.7.0) { #OMOP-C005 }
-
-<span class="sev sev-low">low</span> · scope: etl · verified · version OMOP CDM v5.3/v5.4
-
-Gender was built from gender_source_concept_id whenever the column existed, giving GENDER//0 for every person of the MIMIC-IV OMOP demo. 0.7.0 uses gender_concept_id with fallback; with prefer_source=true a few INSPECT persons still get GENDER//0.
-
-Problems: [`etl:known-bug`](../problems/etl/known-bug.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) · Evidence: [EV-0932](../evidence/OMOP.md#EV-0932) ([rvandewater/OMOP_MEDS#67](https://github.com/rvandewater/OMOP_MEDS/issues/67)), [EV-0877](../evidence/INSPECT.md#EV-0877) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md)) · [finding page](../findings/OMOP-C005.md)
-
 #### OMOP-C007 · Care site only as free text on the visit event { #OMOP-C007 }
 
 <span class="sev sev-low">low</span> · scope: etl · verified · version OMOP CDM v5.3/v5.4
@@ -458,14 +386,6 @@ Problems: [`etl:known-bug`](../problems/etl/known-bug.md) [`coding:value-convent
 care_site_name is the text_value of the visit start event; there is no care-site code, and the name can identify the institution. ICU identification therefore depends on source-specific visit_detail concepts.
 
 Problems: [`coding:free-text`](../problems/coding/free-text.md) [`coding:local-ids`](../problems/coding/local-ids.md) · Evidence: [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6: src/OMOP_MEDS/configs/event_configs.yaml](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/src/OMOP_MEDS/configs/event_configs.yaml)), [EV-0874](../evidence/EHRSHOT.md#EV-0874) ([rvandewater/OMOP_MEDS@5115be6: docs/convert/visits.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/visits.md)) · [finding page](../findings/OMOP-C007.md)
-
-#### OMOP-C008 · codes.parquet: custom-concept mappings only in meds_etl; full concept metadata in OMOP_MEDS 0.7.0 { #OMOP-C008 }
-
-<span class="sev sev-low">low</span> · scope: etl · verified · version OMOP CDM v5.3/v5.4
-
-meds_etl writes code metadata only for custom concepts (concept_id above 2,000,000,000) with their 'Maps to' parents. OMOP_MEDS 0.7.0 adds domain, concept class and standard flag to codes.parquet.
-
-Problems: [`coding:standard-vocab`](../problems/coding/standard-vocab.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-0880](../evidence/INSPECT.md#EV-0880) ([Medical-Event-Data-Standard/meds_etl@319ed76: src/meds_etl/omop.py](https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py)), [EV-0873](../evidence/EHRSHOT.md#EV-0873) ([rvandewater/OMOP_MEDS#94](https://github.com/rvandewater/OMOP_MEDS/issues/94)) · [finding page](../findings/OMOP-C008.md)
 
 #### OMOP-Q001 · The CDM version must be set by hand; a wrong version does not fail { #OMOP-Q001 }
 
@@ -476,14 +396,6 @@ OMOP_MEDS defaults to 5.3 when OMOP_VERSION is unset, meds_etl to 5.4. Column re
 **Mitigation.** Read cdm_source and the column names; set the version explicitly.
 
 Problems: [`etl:design-choice`](../problems/etl/design-choice.md) [`quality:documentation-drift`](../problems/quality/documentation-drift.md) · Evidence: [EV-0933](../evidence/OMOP.md#EV-0933) ([rvandewater/OMOP_MEDS@5115be6: docs/convert/omop-versions.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/omop-versions.md)), [EV-0918](../evidence/OMOP.md#EV-0918) ([Medical-Event-Data-Standard/meds_etl@319ed76: src/meds_etl/omop.py#L672-L729](https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py#L672-L729)), [EV-0844](../evidence/EHRSHOT.md#EV-0844) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md)) · [finding page](../findings/OMOP-Q001.md)
-
-#### OMOP-Q002 · meds_etl had a data-loss bug in early versions { #OMOP-Q002 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version OMOP CDM v5.3/v5.4
-
-A pull request of April 2024 fixed a critical bug that lost data by overwriting output files. Conversions made with earlier 0.0.x/0.1.x versions should be redone.
-
-Problems: [`etl:known-bug`](../problems/etl/known-bug.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-0934](../evidence/OMOP.md#EV-0934) ([Medical-Event-Data-Standard/meds_etl#17](https://github.com/Medical-Event-Data-Standard/meds_etl/pull/17)) · [finding page](../findings/OMOP-Q002.md)
 
 #### OMOP-E002 · OMOP_MEDS changed codes and times in 0.7.0; results from 0.6.x builds are not comparable { #OMOP-E002 }
 
@@ -530,7 +442,7 @@ Problems: [`etl:known-bug`](../problems/etl/known-bug.md) · Evidence: [EV-0940]
 | Version | Date | What changed | Source | Findings checked against it |
 |---|---|---|---|---|
 | <a id="version-OMOP-CDM-v5.4-v5.3-also-supported-5.5-configs-exist-in-OMOP_MEDS"></a>OMOP CDM v5.4 (v5.3 also supported; 5.5 configs exist in OMOP_MEDS) (latest) |  |  |  |  |
-| <a id="version-OMOP-CDM-v5.3"></a>OMOP CDM v5.3 |  | Value used for dataset_version in this entry; e.g. discharge_to_concept_id | [source](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/omop-versions.md) | 36 |
+| <a id="version-OMOP-CDM-v5.3"></a>OMOP CDM v5.3 |  | Value used for dataset_version in this entry; e.g. discharge_to_concept_id | [source](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/omop-versions.md) | 27 |
 | <a id="version-OMOP-CDM-v5.4"></a>OMOP CDM v5.4 |  | Value used for dataset_version; renames such as discharged_to_concept_id, procedure end fields | [source](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/omop-versions.md) |  |
 | <a id="version-OMOP_MEDS-0.7.0"></a>OMOP_MEDS 0.7.0 | 2026-12-03 | Billing leak guard on by default, midnight rule, concept_code codes, categorical values, time rules | [source](https://github.com/rvandewater/OMOP_MEDS/releases) |  |
 | <a id="version-OMOP_MEDS-0.6.0"></a>OMOP_MEDS 0.6.0 | 2026-11-25 | Empty datetimes to 23:59:59 | [source](https://github.com/rvandewater/OMOP_MEDS/releases) |  |
@@ -547,16 +459,6 @@ Person-level tables with *_date and *_datetime pairs; unknown time is NULL or 00
 
 Standard concepts (SNOMED, LOINC, RxNorm, ...) plus source concepts and source values; converters choose between them.
 
-## Tables and components
-
-Source tables and components named by findings.
-
-| Table | Findings |
-|---|---|
-| <a id="table-condition_era"></a>`condition_era` | [OMOP-L006](../findings/OMOP-L006.md) |
-| <a id="table-dose_era"></a>`dose_era` | [OMOP-L006](../findings/OMOP-L006.md) |
-| <a id="table-drug_era"></a>`drug_era` | [OMOP-L006](../findings/OMOP-L006.md) |
-
 ## Issue log
 
 Notable issues, pull requests and discussions, newest first.
@@ -565,18 +467,18 @@ Notable issues, pull requests and discussions, newest first.
 |---|---|---|---|---|
 | 2026-12-07 | [rvandewater/OMOP_MEDS#122](https://github.com/rvandewater/OMOP_MEDS/issues/122): Billing rows without a visit that copy a visit-linked billing row stay on their date | open | Visit-less billing copies. | [OMOP-L002](../findings/OMOP-L002.md) |
 | 2026-12-02 | [rvandewater/OMOP_MEDS#116](https://github.com/rvandewater/OMOP_MEDS/issues/116): nlp_features is broken when enabled | open | nlp_features broken. | [OMOP-M002](../findings/OMOP-M002.md) |
-| 2026-11-30 | [rvandewater/OMOP_MEDS#91](https://github.com/rvandewater/OMOP_MEDS/issues/91): Era start events carry occurrence counts only known at era end | closed | Era counts leak. | [OMOP-L006](../findings/OMOP-L006.md) |
+| 2026-11-30 | [rvandewater/OMOP_MEDS#91](https://github.com/rvandewater/OMOP_MEDS/issues/91): Era start events carry occurrence counts only known at era end | closed | Era counts leak. |  |
 | 2026-11-30 | [rvandewater/OMOP_MEDS#94](https://github.com/rvandewater/OMOP_MEDS/issues/94): Tracking: extract more from OMOP tables (survey results) | closed | Field survey and 0.7.0 status. | [OMOP-M004](../findings/OMOP-M004.md) |
-| 2026-11-29 | [rvandewater/OMOP_MEDS#67](https://github.com/rvandewater/OMOP_MEDS/issues/67): Gender code built from gender_source_concept_id: GENDER//0 | closed | GENDER//0. | [OMOP-C005](../findings/OMOP-C005.md) |
+| 2026-11-29 | [rvandewater/OMOP_MEDS#67](https://github.com/rvandewater/OMOP_MEDS/issues/67): Gender code built from gender_source_concept_id: GENDER//0 | closed | GENDER//0. |  |
 | 2026-11-28 | [rvandewater/OMOP_MEDS#54](https://github.com/rvandewater/OMOP_MEDS/issues/54): Midnight-filled datetimes are kept at 00:00:00 and leak same-day events | closed | Midnight-filled times leak; fixed by option in 0.7.0. | [OMOP-L003](../findings/OMOP-L003.md) |
-| 2026-11-28 | [rvandewater/OMOP_MEDS#48](https://github.com/rvandewater/OMOP_MEDS/issues/48): Event codes built from concept_id collide with real codes | closed | concept_id codes collide. | [OMOP-C002](../findings/OMOP-C002.md) |
-| 2026-11-28 | [rvandewater/OMOP_MEDS#50](https://github.com/rvandewater/OMOP_MEDS/issues/50): Categorical results (value_as_concept_id) are dropped | closed | Categorical results dropped. | [OMOP-M003](../findings/OMOP-M003.md) |
+| 2026-11-28 | [rvandewater/OMOP_MEDS#48](https://github.com/rvandewater/OMOP_MEDS/issues/48): Event codes built from concept_id collide with real codes | closed | concept_id codes collide. |  |
+| 2026-11-28 | [rvandewater/OMOP_MEDS#50](https://github.com/rvandewater/OMOP_MEDS/issues/50): Categorical results (value_as_concept_id) are dropped | closed | Categorical results dropped. |  |
 | 2025-05-07 | [Medical-Event-Data-Standard/meds_etl#61](https://github.com/Medical-Event-Data-Standard/meds_etl/issues/61): null times with +00:00 format | closed | Timezone suffix gives null times. | [OMOP-T003](../findings/OMOP-T003.md) |
 | 2025-04-07 | [Medical-Event-Data-Standard/meds_etl#58](https://github.com/Medical-Event-Data-Standard/meds_etl/issues/58): supertype error on datetime columns (All of Us export) | open | All of Us tz-aware error. | [OMOP-T003](../findings/OMOP-T003.md) |
 | 2025-04-04 | [rvandewater/OMOP_MEDS#6](https://github.com/rvandewater/OMOP_MEDS/issues/6): Make config for All of Us | closed | All of Us configuration. | [OMOP-Q003](../findings/OMOP-Q003.md) |
 | 2024-06-19 | [Medical-Event-Data-Standard/meds_etl#32](https://github.com/Medical-Event-Data-Standard/meds_etl/issues/32): source/non-standard codes are intentional | closed | Source codes intentional. | [OMOP-C001](../findings/OMOP-C001.md) |
 | 2024-05-11 | [Medical-Event-Data-Standard/meds_etl#28](https://github.com/Medical-Event-Data-Standard/meds_etl/issues/28): end times in properties leak future information | closed | 'end' column leaks. | [OMOP-L004](../findings/OMOP-L004.md) |
-| 2024-04-04 | [Medical-Event-Data-Standard/meds_etl#17](https://github.com/Medical-Event-Data-Standard/meds_etl/pull/17): Fix critical bug that lost data (PR) | closed | Early data-loss bug. | [OMOP-Q002](../findings/OMOP-Q002.md) |
+| 2024-04-04 | [Medical-Event-Data-Standard/meds_etl#17](https://github.com/Medical-Event-Data-Standard/meds_etl/pull/17): Fix critical bug that lost data (PR) | closed | Early data-loss bug. |  |
 
 ## How to cite
 

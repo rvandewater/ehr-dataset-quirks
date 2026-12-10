@@ -1,6 +1,6 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-09",
+ "last_checked": "2026-12-10",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "schema": "api/evidence.schema.json",
  "count": 1690,
@@ -1968,7 +1968,6 @@
     "AUMCdb-S002",
     "AUMCdb-S006",
     "HiRID-M001",
-    "MEDS-DEV-T006",
     "MEDS-DEV-C008",
     "MEDS-DEV-S002",
     "MEDS-DEV-S008",
@@ -4193,7 +4192,6 @@
     "EHRSHOT-M006",
     "EHRSHOT-T004",
     "EHRSHOT-T001",
-    "EHRSHOT-T005",
     "EHRSHOT-C006",
     "EHRSHOT-C007",
     "EHRSHOT-C008",
@@ -4202,7 +4200,6 @@
     "EHRSHOT-S003",
     "EHRSHOT-S004",
     "EHRSHOT-I001",
-    "OMOP-L001",
     "OMOP-Q001",
     "OMOP-E002",
     "OMOP-S002",
@@ -4240,7 +4237,6 @@
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/EHRSHOT/#EV-0846",
    "supports": [
     "EHRSHOT-L004",
-    "OMOP-L001",
     "OMOP-L002"
    ],
    "contradicts": []
@@ -4278,7 +4274,6 @@
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/EHRSHOT/#EV-0848",
    "supports": [
     "EHRSHOT-L005",
-    "EHRSHOT-T005",
     "MedAlign-T001",
     "OMOP-L003",
     "OMOP-T003",
@@ -4682,8 +4677,7 @@
    "summary": "Fill rates from the survey. Survey and status. PR #96 status. Unconverted tables.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/EHRSHOT/#EV-0873",
    "supports": [
-    "OMOP-M004",
-    "OMOP-C008"
+    "OMOP-M004"
    ],
    "contradicts": []
   },
@@ -4698,7 +4692,6 @@
    "summary": "Observation periods are emitted as events. Visit events and warnings. Visits overlap. Concept 0. Care site.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/EHRSHOT/#EV-0874",
    "supports": [
-    "OMOP-L005",
     "OMOP-T004",
     "OMOP-C006",
     "OMOP-C007"
@@ -6227,7 +6220,6 @@
     "INSPECT-S001",
     "OMOP-L007",
     "OMOP-M006",
-    "OMOP-C005",
     "OMOP-E002",
     "OMOP-S002"
    ],
@@ -6288,8 +6280,7 @@
     "INSPECT-C002",
     "MedAlign-M004",
     "OMOP-L008",
-    "OMOP-M001",
-    "OMOP-C008"
+    "OMOP-M001"
    ],
    "contradicts": []
   },
@@ -6460,10 +6451,7 @@
    "accessed": "2026-12-09",
    "summary": "Counts on INSPECT. Issue with counts.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPECT/#EV-0891",
-   "supports": [
-    "INSPECT-C003",
-    "OMOP-M003"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -6476,10 +6464,7 @@
    "accessed": "2026-12-09",
    "summary": "Counts and collisions on INSPECT. Issue with counts.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPECT/#EV-0892",
-   "supports": [
-    "INSPECT-C003",
-    "OMOP-C002"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -6493,11 +6478,7 @@
    "summary": "0.7.0 changes. 0.7.0: guard on by default (PRs #98, #104). 0.7.0 change. 0.6.x vs 0.7.0. 0.7.0 breaking change. 0.6.x unit. Upgrade notes.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPECT/#EV-0893",
    "supports": [
-    "INSPECT-C003",
-    "OMOP-L001",
-    "OMOP-L006",
     "OMOP-T001",
-    "OMOP-C002",
     "OMOP-C003",
     "OMOP-E002"
    ],
@@ -10083,8 +10064,6 @@
    "summary": "Behaviour changes: chronological temporal window bounds (#209), MEDS_BIRTH rows dropped before predicates are evaluated (#207), _RECORD_START moved to the first event other than MEDS_BIRTH; new descendants_of codes, trigger every/until, regex/any in other_cols, pruning of unmatched events.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MEDS-DEV/#EV-1483",
    "supports": [
-    "MEDS-DEV-T006",
-    "MEDS-DEV-T008",
     "MEDS-DEV-S013"
    ],
    "contradicts": []
@@ -10100,7 +10079,6 @@
    "summary": "'In 0.8.0 and 0.8.1, MEDS_BIRTH rows were dropped completely ... That silently broke the usual ways to exclude children.' Restored in 0.8.2; _ANY_EVENT still does not count birth rows. 'If you ran age-filtered MEDS tasks with 0.8.0 or 0.8.1, re-extract them with 0.8.2.'",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MEDS-DEV/#EV-1484",
    "supports": [
-    "MEDS-DEV-T006",
     "MEDS-DEV-S013"
    ],
    "contradicts": []
@@ -10115,9 +10093,7 @@
    "accessed": "2026-12-09",
    "summary": "_ANY_EVENT, _RECORD_START and _RECORD_END; for MEDS data MEDS_BIRTH rows do not count toward _ANY_EVENT, _RECORD_START is the birth timestamp, and code: MEDS_BIRTH matches them.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MEDS-DEV/#EV-1485",
-   "supports": [
-    "MEDS-DEV-T006"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -10145,9 +10121,7 @@
    "accessed": "2026-12-09",
    "summary": "Closed 2026-11-18. Config with 'start: end - 24h, end: trigger, index_timestamp: end' yielded prediction times at the start of the input window.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MEDS-DEV/#EV-1487",
-   "supports": [
-    "MEDS-DEV-T008"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -10375,9 +10349,7 @@
    "accessed": "2026-12-09",
    "summary": "Lists ALOTT, CDSL, INSPECT-OMOP, INSPIRE, MIMIC-III-CareVue, MIMIC-IV, NWICU, PICdb, eICU; comment 'Audit 2026-11: SICdb removed: its cohort has 42 samples, all positive'.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MEDS-DEV/#EV-1502",
-   "supports": [
-    "MEDS-DEV-L005"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -10391,7 +10363,6 @@
    "summary": "Open. Proposes <task>_followed.yaml (a record after the target window is required) and <task>_death_censored.yaml variants; 'requiring follow-up drops every patient who died'.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MEDS-DEV/#EV-1503",
    "supports": [
-    "MEDS-DEV-L006",
     "MEDS-DEV-M002",
     "MEDS-DEV-M003"
    ],
@@ -10639,8 +10610,7 @@
    "summary": "Open. 'plain predicates are evaluated per-row, then rows are aggregated by (subject_id, timestamp) via sum, and only then are derived predicates evaluated on the aggregated columns.'",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MEDS-DEV/#EV-1519",
    "supports": [
-    "MEDS-DEV-C001",
-    "MEDS-DEV-C002"
+    "MEDS-DEV-C001"
    ],
    "contradicts": []
   },
@@ -10684,9 +10654,7 @@
    "accessed": "2026-12-09",
    "summary": "Open. With range-only predicates (code: null) combined through and(), the creatinine cohort had no positive rows; a contributor explains that after per-timestamp aggregation and(has_lab_X, above_threshold) is true when any lab at that timestamp is above the threshold.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MEDS-DEV/#EV-1522",
-   "supports": [
-    "MEDS-DEV-C002"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -10699,9 +10667,7 @@
    "accessed": "2026-12-09",
    "summary": "Merged. 'The current implementation of ACES neither support null code predicates nor range only predicates, resulting in the current abnormal labs ACES configs to produce incorrect cohorts'.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MEDS-DEV/#EV-1523",
-   "supports": [
-    "MEDS-DEV-C002"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -10714,9 +10680,7 @@
    "accessed": "2026-12-09",
    "summary": "Merged 2025; the refactor that introduced the range-only predicates.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MEDS-DEV/#EV-1524",
-   "supports": [
-    "MEDS-DEV-C002"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -10729,9 +10693,7 @@
    "accessed": "2026-12-09",
    "summary": "Open.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MEDS-DEV/#EV-1525",
-   "supports": [
-    "MEDS-DEV-C002"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -10898,9 +10860,7 @@
    "accessed": "2026-12-09",
    "summary": "Closed 2025-02-17. Reported on ACES 0.6.1 with a synthetic example: four True labels where two were expected.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MEDS-DEV/#EV-1536",
-   "supports": [
-    "MEDS-DEV-C007"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -10913,9 +10873,7 @@
    "accessed": "2026-12-09",
    "summary": "Merged (listed as merged in the pull request list).",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MEDS-DEV/#EV-1537",
-   "supports": [
-    "MEDS-DEV-C007"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -16533,8 +16491,6 @@
     "ALOTT-S006",
     "PICdb-L006",
     "PICdb-S004",
-    "MEDS-DEV-L004",
-    "MEDS-DEV-L005",
     "MEDS-DEV-S011"
    ],
    "contradicts": []
@@ -16562,7 +16518,6 @@
     "MC-MED-L010",
     "ALOTT-L002",
     "ALOTT-S006",
-    "MEDS-DEV-L004",
     "MEDS-DEV-T003"
    ],
    "contradicts": []
@@ -18463,9 +18418,7 @@
    "accessed": "2026-12-09",
    "summary": "known_at_visit_end list.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/OMOP/#EV-0913",
-   "supports": [
-    "OMOP-L001"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -18562,8 +18515,6 @@
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/OMOP/#EV-0919",
    "supports": [
     "OMOP-L007",
-    "OMOP-L005",
-    "OMOP-L006",
     "OMOP-M002",
     "OMOP-M004",
     "OMOP-T001",
@@ -18586,9 +18537,7 @@
    "accessed": "2026-12-09",
    "summary": "Issue.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/OMOP/#EV-0920",
-   "supports": [
-    "OMOP-L006"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -18602,8 +18551,7 @@
    "summary": "Doctest: date-only death at 23:59:59. Semi-join on visit_occurrence. get_patient_link.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/OMOP/#EV-0921",
    "supports": [
-    "OMOP-L007",
-    "OMOP-M005"
+    "OMOP-L007"
    ],
    "contradicts": []
   },
@@ -18711,7 +18659,6 @@
    "summary": "Current handling. Operators and ranges.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/OMOP/#EV-0928",
    "supports": [
-    "OMOP-M003",
     "OMOP-C004"
    ],
    "contradicts": []
@@ -18771,9 +18718,7 @@
    "accessed": "2026-12-09",
    "summary": "Issue.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/OMOP/#EV-0932",
-   "supports": [
-    "OMOP-C005"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -18801,9 +18746,7 @@
    "accessed": "2026-12-09",
    "summary": "PR title and fix.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/OMOP/#EV-0934",
-   "supports": [
-    "OMOP-Q002"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -21605,8 +21548,7 @@
    "summary": "Missing concept_relationship: the ETL now warns and continues instead of raising FileNotFoundError. 'On a synthetic OMOP 5.4 export of 10,000 subjects, that was 60,000 rows from 6 codes, with none of its 48 deaths.'",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/Synthetic-SNUH/#EV-1601",
    "supports": [
-    "Synthetic-SNUH-M004",
-    "Synthetic-SNUH-E001"
+    "Synthetic-SNUH-M004"
    ],
    "contradicts": []
   },
@@ -21665,9 +21607,7 @@
    "accessed": "2026-12-09",
    "summary": "requirements.txt OMOP_MEDS==0.7.0, 'which includes rvandewater/OMOP_MEDS#43. That PR is needed because the export has dates but no times, and no concept_relationship table.'",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/Synthetic-SNUH/#EV-1605",
-   "supports": [
-    "Synthetic-SNUH-E001"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -21680,9 +21620,7 @@
    "accessed": "2026-12-09",
    "summary": "'These rules are those of 0.7.0; see the 0.6.x rules'.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/Synthetic-SNUH/#EV-1606",
-   "supports": [
-    "Synthetic-SNUH-E001"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -21695,9 +21633,7 @@
    "accessed": "2026-12-09",
    "summary": "OMOP_MEDS==0.7.0",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/Synthetic-SNUH/#EV-1607",
-   "supports": [
-    "Synthetic-SNUH-E001"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -21710,9 +21646,7 @@
    "accessed": "2026-12-09",
    "summary": "v0.6.0 published 2026-11-25, v0.7.0 2026-12-03; GitHub compare shows the PR #43 merge commit b50e386 is an ancestor of v0.6.0.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/Synthetic-SNUH/#EV-1608",
-   "supports": [
-    "Synthetic-SNUH-E001"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -24949,7 +24883,6 @@
     "PICdb-L006",
     "PICdb-L007",
     "PICdb-S004",
-    "MEDS-DEV-L005",
     "MEDS-DEV-S005"
    ],
    "contradicts": []
@@ -26457,7 +26390,6 @@
     "MC-MED-S003",
     "CDSL-L001",
     "CDSL-S005",
-    "MEDS-DEV-L006",
     "MEDS-DEV-M004",
     "MEDS-DEV-S007",
     "MEDS-DEV-S014"

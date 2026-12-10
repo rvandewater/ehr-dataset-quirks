@@ -200,7 +200,7 @@ Evidence: [EV-1645](../evidence/K-MIMIC.md#EV-1645) ([rvandewater/K_MIMIC_MEDS@d
 
 DISCHARGED_TO// at visit end; none for concept 0.
 
-Limited by: [OMOP-C006](../findings/OMOP-C006.md) Concept 0 means both 'home' and 'unknown' for admitted-from and discharged-to; [OMOP-L005](../findings/OMOP-L005.md) DISCHARGED_TO and visit-level attributes: placed at visit end by OMOP_MEDS, and visit joins can carry future information
+Limited by: [OMOP-C006](../findings/OMOP-C006.md) Concept 0 means both 'home' and 'unknown' for admitted-from and discharged-to
 
 Evidence: [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6: src/OMOP_MEDS/configs/event_configs.yaml](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/src/OMOP_MEDS/configs/event_configs.yaml))
 

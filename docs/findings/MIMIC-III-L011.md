@@ -72,7 +72,7 @@ Other datasets with findings under [`quality:events-outside-stay`](../problems/q
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T009](MEDS-DEV-T009.md) Repeated triggers (every/until) run to the end of the record when no 'until' event follows
 - *This dataset*: [MIMIC-III-Q001](MIMIC-III-Q001.md)
 
-Other datasets with findings under [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) (17):
+Other datasets with findings under [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) (15):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L006](MIMIC-IV-L006.md) The discharge code contains the disposition (HOSPITAL_DISCHARGE//DIED, //HOSPICE), visible to tasks that predict at discharge; [MIMIC-IV-S006](MIMIC-IV-S006.md) MEDS-DEV removed its phenotyping tasks after MIMIC-IV scored AUROC 1.0: the stay's diagnoses sit at the discharge trigger
 - [eICU-CRD](../datasets/eICU.md): [eICU-S003](eICU-S003.md) ICU-transfer tasks on eICU measure a stamp artefact (AUROC 0.996) and are being withdrawn; [eICU-L003](eICU-L003.md) Discharge status and destination are part of the discharge event codes; [eICU-L007](eICU-L007.md) CAREPLAN_EOL is stamped at the end-of-life discussion time, usually long before it was saved; [eICU-L010](eICU-L010.md) Care-limitation and end-of-life care-plan codes are near-labels for mortality
@@ -89,8 +89,6 @@ Other datasets with findings under [`leakage:label-in-codes`](../problems/leakag
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-L003](EHRSHOT-L003.md) Billing diagnoses sit at visit start in STARR-OMOP; the official releases move them to visit end, a plain OMOP conversion does not; [EHRSHOT-L007](EHRSHOT-L007.md) Visit and lab codes on the day of a label: EHRSHOT's own labelers skip same-day readmissions and predict one minute before a result
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L003](INSPECT-L003.md) PE labels come from an NLP model on report impressions; the paper shifts PE prediction 24 h before the CT to avoid feature leakage; [INSPECT-M002](INSPECT-M002.md) Pulmonary-hypertension labels: source codes were not released, so the public code reads labels from the cohort file
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-L004](K-MIMIC-L004.md) The discharge location carries the outcome: HOSPITAL_DISCHARGE//Died
-- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L001](OMOP-L001.md) OMOP sources place billing and discharge diagnoses at visit start; OMOP_MEDS moves them to visit end since 0.7.0
-- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-L004](MEDS-DEV-L004.md) The phenotyping tasks were removed on 8 December 2026 because their label lay before the prediction time; [MEDS-DEV-L006](MEDS-DEV-L006.md) Deaths at or before the prediction time were a shortcut in new-diagnosis and progression tasks until the 2026-11 audit
 - *This dataset*: [MIMIC-III-L005](MIMIC-III-L005.md), [MIMIC-III-M009](MIMIC-III-M009.md)
 
 Other datasets with findings under [`structure:stay-definition`](../problems/structure/stay-definition.md) (20):

@@ -16,14 +16,14 @@ Ways in which information from after the prediction time, or the label itself, c
 
 | Problem | What it is | Findings | Datasets affected |
 |---|---|---|---|
-| [Codes recorded after the fact](leakage/late-timestamped-codes.md)<br>`leakage:late-timestamped-codes` | Diagnosis, billing, DRG or procedure codes that are assigned after the care they describe but can be used as features. | 39 | 18 |
+| [Codes recorded after the fact](leakage/late-timestamped-codes.md)<br>`leakage:late-timestamped-codes` | Diagnosis, billing, DRG or procedure codes that are assigned after the care they describe but can be used as features. | 37 | 18 |
 | [Events stamped at the end of the stay](leakage/end-of-stay-timestamp.md)<br>`leakage:end-of-stay-timestamp` | Events that the dataset or the ETL places at discharge, at midnight or at the end of the stay and that summarise the stay. | 36 | 18 |
-| [Outcome information in admission-time or static rows](leakage/outcome-in-static.md)<br>`leakage:outcome-in-static` | Death flags, discharge disposition, length of stay or similar outcome fields stored on the admission or patient row. | 17 | 12 |
-| [Label derivable from a code](leakage/label-in-codes.md)<br>`leakage:label-in-codes` | A task label can be read directly from a code that is present at or before the prediction time. | 46 | 18 |
-| [Source and completeness of death information](leakage/death-source.md)<br>`leakage:death-source` | Where death information comes from, whether out-of-hospital deaths are recorded, and until when. | 65 | 20 |
-| [Static fields computed with future information](leakage/future-info-static.md)<br>`leakage:future-info-static` | Demographic or static fields whose value depends on events later than the prediction time. | 15 | 12 |
+| [Outcome information in admission-time or static rows](leakage/outcome-in-static.md)<br>`leakage:outcome-in-static` | Death flags, discharge disposition, length of stay or similar outcome fields stored on the admission or patient row. | 16 | 11 |
+| [Label derivable from a code](leakage/label-in-codes.md)<br>`leakage:label-in-codes` | A task label can be read directly from a code that is present at or before the prediction time. | 43 | 16 |
+| [Source and completeness of death information](leakage/death-source.md)<br>`leakage:death-source` | Where death information comes from, whether out-of-hospital deaths are recorded, and until when. | 64 | 20 |
+| [Static fields computed with future information](leakage/future-info-static.md)<br>`leakage:future-info-static` | Demographic or static fields whose value depends on events later than the prediction time. | 13 | 12 |
 | [Split leakage and patient overlap](leakage/split.md)<br>`leakage:split` | The same person on both sides of a split, through stay-level splits, several IDs per person, or overlap between datasets. | 23 | 13 |
-| [Cohort selected on future information](leakage/cohort-selection.md)<br>`leakage:cohort-selection` | Membership of the released cohort depends on what happened to the patient later. | 14 | 8 |
+| [Cohort selected on future information](leakage/cohort-selection.md)<br>`leakage:cohort-selection` | Membership of the released cohort depends on what happened to the patient later. | 13 | 8 |
 | [De-identification artefacts](leakage/deid-artefact.md)<br>`leakage:deid-artefact` | Artefacts of de-identification that reveal order, calendar period or outcome. | 21 | 11 |
 
 ## [Time representation](time/index.md)
@@ -34,7 +34,7 @@ How time is recorded and altered: date shifting, relative offsets, date-only fie
 |---|---|---|---|
 | [Date shifting](time/date-shifted.md)<br>`time:date-shifted` | Dates are shifted per patient; real calendar time is lost and only intervals within a patient are preserved. | 23 | 16 |
 | [Relative time only](time/relative-time.md)<br>`time:relative-time` | Times are offsets from an admission rather than timestamps; the ETL must invent absolute dates. | 15 | 6 |
-| [Date-only events](time/date-only.md)<br>`time:date-only` | Events recorded with a date but no time of day, and how the ETL places them within the day. | 49 | 17 |
+| [Date-only events](time/date-only.md)<br>`time:date-only` | Events recorded with a date but no time of day, and how the ETL places them within the day. | 47 | 17 |
 | [Placeholder times (midnight, offset zero)](time/placeholder-timestamps.md)<br>`time:placeholder-timestamps` | Timestamps at 00:00:00, or offsets of zero, that stand for "time unknown" inside time columns. | 41 | 19 |
 | [Age capping and age representation](time/age-capped.md)<br>`time:age-capped` | Ages that are top-coded, shifted, binned or otherwise altered, and how birth is represented. | 22 | 17 |
 | [Measurement time versus recording time](time/charttime-vs-storetime.md)<br>`time:charttime-vs-storetime` | The difference between when something happened and when it was entered, validated or resulted. | 32 | 12 |
@@ -55,11 +55,11 @@ What is structurally absent: modalities, tables, concepts, units, raw resolution
 | [Mixed units for one item](missing/mixed-units.md)<br>`missing:mixed-units` | Several units for the same item, or unit conventions that differ between datasets or change over time. | 33 | 16 |
 | [Aggregated or downsampled values](missing/sampling-aggregation.md)<br>`missing:sampling-aggregation` | Values that are medians, averages, validated subsets or downsampled versions of what was measured. | 20 | 14 |
 | [Censored, binned or clipped values](missing/censored-values.md)<br>`missing:censored-values` | Values that are top- or bottom-coded, given with comparators, binned or clipped. | 28 | 15 |
-| [Informative missingness](missing/informative.md)<br>`missing:informative` | Whether something was recorded depends on the patient's state, the unit or the outcome. | 43 | 17 |
-| [Partial cohort](missing/partial-cohort.md)<br>`missing:partial-cohort` | The dataset covers a selected part of the population or of each patient's care. | 81 | 20 |
+| [Informative missingness](missing/informative.md)<br>`missing:informative` | Whether something was recorded depends on the patient's state, the unit or the outcome. | 42 | 17 |
+| [Partial cohort](missing/partial-cohort.md)<br>`missing:partial-cohort` | The dataset covers a selected part of the population or of each patient's care. | 79 | 19 |
 | [Missing or unreliable links](missing/linkage.md)<br>`missing:linkage` | Links between tables, stays or patients that are absent or unreliable. | 44 | 16 |
 | [No or limited follow-up after discharge](missing/death-followup.md)<br>`missing:death-followup` | Post-discharge outcomes (death, readmission elsewhere) are unavailable or limited. | 47 | 21 |
-| [Dropped or unmapped by the ETL](missing/etl-dropped.md)<br>`missing:etl-dropped` | Data that is present in the source but dropped, filtered or left unmapped by the MEDS ETL. | 74 | 19 |
+| [Dropped or unmapped by the ETL](missing/etl-dropped.md)<br>`missing:etl-dropped` | Data that is present in the source but dropped, filtered or left unmapped by the MEDS ETL. | 72 | 19 |
 
 ## [Coding systems, units and values](coding/index.md)
 
@@ -67,11 +67,11 @@ Which vocabularies identify events, how they change within a dataset, and how va
 
 | Problem | What it is | Findings | Datasets affected |
 |---|---|---|---|
-| [Local item identifiers](coding/local-ids.md)<br>`coding:local-ids` | Events identified by local item IDs or names without a standard vocabulary. | 59 | 18 |
+| [Local item identifiers](coding/local-ids.md)<br>`coding:local-ids` | Events identified by local item IDs or names without a standard vocabulary. | 58 | 18 |
 | [ICD versions and national variants](coding/icd-version-mix.md)<br>`coding:icd-version-mix` | Diagnosis and procedure codes in more than one ICD version or in a national variant. | 15 | 14 |
-| [Standard vocabularies](coding/standard-vocab.md)<br>`coding:standard-vocab` | Whether LOINC, SNOMED CT, RxNorm, ATC or OMOP concepts are available, and how completely. | 56 | 20 |
+| [Standard vocabularies](coding/standard-vocab.md)<br>`coding:standard-vocab` | Whether LOINC, SNOMED CT, RxNorm, ATC or OMOP concepts are available, and how completely. | 55 | 20 |
 | [Free text and non-English content used as codes](coding/free-text.md)<br>`coding:free-text` | Free-text or semi-structured fields used as codes, and content in languages other than English. | 40 | 16 |
-| [Value conventions](coding/value-conventions.md)<br>`coding:value-conventions` | Value encodings that need care, such as categorical values as numbers, numbers as text, rates versus amounts. | 95 | 21 |
+| [Value conventions](coding/value-conventions.md)<br>`coding:value-conventions` | Value encodings that need care, such as categorical values as numbers, numbers as text, rates versus amounts. | 94 | 21 |
 
 ## [Data quality](quality/index.md)
 
@@ -79,7 +79,7 @@ Documented errors and changes of source system or practice within the data perio
 
 | Problem | What it is | Findings | Datasets affected |
 |---|---|---|---|
-| [Known data errors](quality/known-errors.md)<br>`quality:known-errors` | Documented data errors such as implausible values, duplicates, inconsistent records. | 102 | 18 |
+| [Known data errors](quality/known-errors.md)<br>`quality:known-errors` | Documented data errors such as implausible values, duplicates, inconsistent records. | 100 | 18 |
 | [Change of source system or practice](quality/source-system-change.md)<br>`quality:source-system-change` | A change of EHR or ICU system, or of recording practice, within the data period. | 19 | 7 |
 | [Limits of synthetic data](quality/synthetic-fidelity.md)<br>`quality:synthetic-fidelity` | What a synthetic dataset's generator does not preserve from real records. | 13 | 2 |
 | [Events outside the stay or after death](quality/events-outside-stay.md)<br>`quality:events-outside-stay` | Events recorded before admission, after discharge or after death. | 24 | 14 |
@@ -99,9 +99,9 @@ Properties of the MEDS ETL rather than of the source data: bugs, design choices 
 
 | Problem | What it is | Findings | Datasets affected |
 |---|---|---|---|
-| [Known ETL bug](etl/known-bug.md)<br>`etl:known-bug` | An open or recently fixed bug in the MEDS ETL that changes its output. | 43 | 14 |
-| [ETL design choice](etl/design-choice.md)<br>`etl:design-choice` | A decision of the ETL that changes what the data mean. | 157 | 20 |
-| [Differences between ETL versions](etl/version-drift.md)<br>`etl:version-drift` | Differences between versions of an ETL, or between the version a benchmark pins and the latest release. | 77 | 21 |
+| [Known ETL bug](etl/known-bug.md)<br>`etl:known-bug` | An open or recently fixed bug in the MEDS ETL that changes its output. | 32 | 13 |
+| [ETL design choice](etl/design-choice.md)<br>`etl:design-choice` | A decision of the ETL that changes what the data mean. | 156 | 20 |
+| [Differences between ETL versions](etl/version-drift.md)<br>`etl:version-drift` | Differences between versions of an ETL, or between the version a benchmark pins and the latest release. | 69 | 20 |
 
 ## [MEDS-DEV status](meds-dev/index.md)
 
@@ -109,8 +109,8 @@ Properties of the dataset's MEDS-DEV entry: which tasks list it and how its pred
 
 | Problem | What it is | Findings | Datasets affected |
 |---|---|---|---|
-| [MEDS-DEV task support](meds-dev/task-support.md)<br>`meds-dev:task-support` | Which MEDS-DEV tasks list the dataset, which do not, and why. | 111 | 21 |
-| [MEDS-DEV predicates](meds-dev/predicates.md)<br>`meds-dev:predicates` | Predicate definitions that are approximate, dataset-specific or risky. | 73 | 19 |
+| [MEDS-DEV task support](meds-dev/task-support.md)<br>`meds-dev:task-support` | Which MEDS-DEV tasks list the dataset, which do not, and why. | 109 | 21 |
+| [MEDS-DEV predicates](meds-dev/predicates.md)<br>`meds-dev:predicates` | Predicate definitions that are approximate, dataset-specific or risky. | 72 | 19 |
 
 ## [Identity and versions](identity/index.md)
 

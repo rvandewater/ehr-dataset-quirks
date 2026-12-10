@@ -28,6 +28,11 @@ findings:
   - {id: OMOP-L003, relation: related_to}
   verification: verified
   date_checked: '2026-12-09'
+  status: resolved
+  resolved_by: ['https://github.com/rvandewater/OMOP_MEDS/pull/104']
+  resolved_note: >-
+    OMOP_MEDS turns billing_leak_guard on by default (0.7.0). The source property itself stays documented as EHRSHOT-L003
+    and for meds_etl as OMOP-L004.
 - id: OMOP-L002
   title: The billing guard cannot move rows without a visit_occurrence_id
   statement: >-
@@ -106,6 +111,10 @@ findings:
   supported_by: [EV-0874, EV-0919]
   verification: verified
   date_checked: '2026-12-09'
+  status: resolved
+  resolved_by: ['https://github.com/rvandewater/OMOP_MEDS/pull/100', 'https://github.com/rvandewater/OMOP_MEDS/pull/120']
+  resolved_note: >-
+    DISCHARGED_TO sits at the visit end and the risky visit-join columns are off by default in OMOP_MEDS 0.7.0.
 - id: OMOP-L006
   title: >-
     Era tables are derived over whole eras; start events carried end-of-era counts before 0.7.0
@@ -125,6 +134,9 @@ findings:
   supported_by: [EV-0920, EV-0919, EV-0893]
   verification: verified
   date_checked: '2026-12-09'
+  status: resolved
+  resolved_by: ['https://github.com/rvandewater/OMOP_MEDS/pull/107']
+  resolved_note: Era counts are on the era end only since OMOP_MEDS 0.7.0.
 - id: OMOP-L007
   title: Deaths without a time are placed at 23:59:59, after any same-day discharge
   statement: >-
@@ -198,8 +210,9 @@ findings:
   title: Timezone-suffixed or timezone-aware datetimes break or null the conversion (All of Us)
   statement: >-
     meds_etl parses only two naive formats; strings with a '+00:00' suffix yield null times, and timezone-aware
-    birth_datetime in All of Us exports raises a type error (open issues). OMOP_MEDS treats times as naive and had
-    the same supertype error reported.
+    birth_datetime in All of Us exports raises a type error. meds_etl#58 and #63 are open; #61 was closed without
+    a code change, and the formats at HEAD (319ed76) are unchanged. OMOP_MEDS treats times as naive and had the
+    same supertype error reported.
   scope: etl
   dataset_version: OMOP CDM v5.3/v5.4
   etl_version: meds_etl 0.3.11 (main at 319ed76)
@@ -210,7 +223,7 @@ findings:
     Strip time zones to naive local time before conversion and check for null times afterwards.
   supported_by: [EV-0923, EV-0924, EV-0848]
   verification: verified
-  date_checked: '2026-12-09'
+  date_checked: '2026-12-10'
 - id: OMOP-T004
   title: Visits overlap and nest; visit_detail is emitted separately
   statement: >-
@@ -287,6 +300,9 @@ findings:
   supported_by: [EV-0891, EV-0928]
   verification: verified
   date_checked: '2026-12-09'
+  status: resolved
+  resolved_by: ['https://github.com/rvandewater/OMOP_MEDS/pull/59']
+  resolved_note: Categorical results are kept as text_value since OMOP_MEDS 0.7.0.
 - id: OMOP-M004
   title: >-
     Tables not converted: cost, location, fact_relationship, cohort tables; payer_plan_period, note_nlp and episode
@@ -318,6 +334,13 @@ findings:
   supported_by: [EV-0921]
   verification: verified
   date_checked: '2026-12-09'
+  status: resolved
+  resolved_by:
+  - >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/a750148eff50f4016d128d563da009a3c92588a1/src/OMOP_MEDS/stages.py#L121-L122
+  resolved_note: >-
+    Withdrawn as incorrect: the pipeline default is join_on_visit: False (also at v0.6.0), so persons without visits
+    are kept; only the helper function's own signature defaults to True.
 - id: OMOP-M006
   title: Duplicate rows are merged
   statement: >-
@@ -364,6 +387,9 @@ findings:
   supported_by: [EV-0892, EV-0893]
   verification: verified
   date_checked: '2026-12-09'
+  status: resolved
+  resolved_by: ['https://github.com/rvandewater/OMOP_MEDS/pull/58']
+  resolved_note: Every code is built from concept_code since OMOP_MEDS 0.7.0.
 - id: OMOP-C003
   title: >-
     Units: a code modifier from unit concept or source value; before 0.7.0 the unit was a concept_id
@@ -411,6 +437,9 @@ findings:
   supported_by: [EV-0932, EV-0877]
   verification: verified
   date_checked: '2026-12-09'
+  status: resolved
+  resolved_by: ['https://github.com/rvandewater/OMOP_MEDS/pull/70']
+  resolved_note: Gender code built from the standard gender_concept_id since OMOP_MEDS 0.7.0.
 - id: OMOP-C006
   title: Concept 0 means both 'home' and 'unknown' for admitted-from and discharged-to
   statement: >-
@@ -453,6 +482,9 @@ findings:
   supported_by: [EV-0880, EV-0873]
   verification: verified
   date_checked: '2026-12-09'
+  status: resolved
+  resolved_by: ['https://github.com/rvandewater/OMOP_MEDS/pull/96']
+  resolved_note: OMOP_MEDS 0.7.0 records the source release and full concept attributes in the metadata.
 - id: OMOP-Q001
   title: The CDM version must be set by hand; a wrong version does not fail
   statement: >-
@@ -482,6 +514,9 @@ findings:
   supported_by: [EV-0934]
   verification: verified
   date_checked: '2026-12-09'
+  status: resolved
+  resolved_by: ['https://github.com/Medical-Event-Data-Standard/meds_etl/pull/17']
+  resolved_note: Fixed in meds_etl in April 2024; affects only builds with earlier versions.
 - id: OMOP-Q003
   title: >-
     All of Us exports deviate from the CDM: extra person columns, partial tables, type inference problems

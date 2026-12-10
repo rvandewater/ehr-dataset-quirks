@@ -76,7 +76,7 @@ Other datasets with findings under [`missing:informative`](../problems/missing/i
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-T007](EHRSHOT-T007.md) The end of a patient's record is the last event; there is no observation-period event in the MEDS release
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L004](INSPECT-L004.md) Censored cases are dropped by INSPECT and counted as negatives by MEDS-DEV
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C006](OMOP-C006.md) Concept 0 means both 'home' and 'unknown' for admitted-from and discharged-to
-- *This dataset*: [MEDS-DEV-L006](MEDS-DEV-L006.md), [MEDS-DEV-M001](MEDS-DEV-M001.md), [MEDS-DEV-M003](MEDS-DEV-M003.md), [MEDS-DEV-M005](MEDS-DEV-M005.md)
+- *This dataset*: [MEDS-DEV-M001](MEDS-DEV-M001.md), [MEDS-DEV-M003](MEDS-DEV-M003.md), [MEDS-DEV-M005](MEDS-DEV-M005.md)
 
 ## Record
 

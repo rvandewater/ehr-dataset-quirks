@@ -58,7 +58,7 @@ Other datasets with findings under [`meds-dev:predicates`](../problems/meds-dev/
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-T003](INSPECT-T003.md) Hospital admissions need Stanford-local visit strings; Visit/IP alone is not a stay; [INSPECT-C001](INSPECT-C001.md) Lab predicates need INSPECT-specific exclusions (WBC 6690-2 partly per uL, haemoglobin and bicarbonate codes); [INSPECT-M002](INSPECT-M002.md) Pulmonary-hypertension labels: source codes were not released, so the public code reads labels from the cohort file
 - [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-C001](Synthetic-SNUH-C001.md) Diagnoses are standard SNOMED concepts, each derived from exactly one KCD-7 source code
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-S001](OMOP-S001.md) MEDS-DEV has no generic OMOP dataset; predicates are per source
-- *This dataset*: [MEDS-DEV-L002](MEDS-DEV-L002.md), [MEDS-DEV-T007](MEDS-DEV-T007.md), [MEDS-DEV-C001](MEDS-DEV-C001.md), [MEDS-DEV-C002](MEDS-DEV-C002.md), [MEDS-DEV-C004](MEDS-DEV-C004.md), [MEDS-DEV-C005](MEDS-DEV-C005.md), [MEDS-DEV-C008](MEDS-DEV-C008.md), [MEDS-DEV-S005](MEDS-DEV-S005.md), [MEDS-DEV-S006](MEDS-DEV-S006.md), [MEDS-DEV-S008](MEDS-DEV-S008.md), [MEDS-DEV-S014](MEDS-DEV-S014.md), [MEDS-DEV-S004](MEDS-DEV-S004.md)
+- *This dataset*: [MEDS-DEV-L002](MEDS-DEV-L002.md), [MEDS-DEV-T007](MEDS-DEV-T007.md), [MEDS-DEV-C001](MEDS-DEV-C001.md), [MEDS-DEV-C004](MEDS-DEV-C004.md), [MEDS-DEV-C005](MEDS-DEV-C005.md), [MEDS-DEV-C008](MEDS-DEV-C008.md), [MEDS-DEV-S005](MEDS-DEV-S005.md), [MEDS-DEV-S006](MEDS-DEV-S006.md), [MEDS-DEV-S008](MEDS-DEV-S008.md), [MEDS-DEV-S014](MEDS-DEV-S014.md), [MEDS-DEV-S004](MEDS-DEV-S004.md)
 
 Other datasets with findings under [`coding:value-conventions`](../problems/coding/value-conventions.md) (20):
 
@@ -81,7 +81,7 @@ Other datasets with findings under [`coding:value-conventions`](../problems/codi
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-C001](MedAlign-C001.md) The paper's EHR format is one XML document per patient; the Redivis release is OMOP tables
 - [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-C002](Synthetic-SNUH-C002.md) Codes are &lt;vocabulary>//&lt;concept code> with //start and //end suffixes; conditions have only //start
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E002](K-MIMIC-E002.md) The two MEDS conversions differ in codes, lab timing, units, identifiers and splits
-- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C006](OMOP-C006.md) Concept 0 means both 'home' and 'unknown' for admitted-from and discharged-to; [OMOP-C004](OMOP-C004.md) Censored results are in value_operator, not in the number; [OMOP-C005](OMOP-C005.md) GENDER//0 when only the standard gender concept is filled (before 0.7.0)
+- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C006](OMOP-C006.md) Concept 0 means both 'home' and 'unknown' for admitted-from and discharged-to; [OMOP-C004](OMOP-C004.md) Censored results are in value_operator, not in the number
 - *This dataset*: [MEDS-DEV-C006](MEDS-DEV-C006.md), [MEDS-DEV-E005](MEDS-DEV-E005.md), [MEDS-DEV-S009](MEDS-DEV-S009.md)
 
 ## Record

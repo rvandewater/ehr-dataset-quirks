@@ -43,7 +43,7 @@ Limits these capabilities for defining tasks on this dataset:
 - Related: [eICU-M006](eICU-M006.md) ([eICU-CRD](../datasets/eICU.md)) APACHE severity scores, predictions and their inputs are not in the MEDS output
 - Related: [eICU-L006](eICU-L006.md) ([eICU-CRD](../datasets/eICU.md)) MEDS_DEATH comes from hospitalDischargeStatus only; contradictory and blank status rows emit no death
 
-Other datasets with findings under [`leakage:outcome-in-static`](../problems/leakage/outcome-in-static.md) (11):
+Other datasets with findings under [`leakage:outcome-in-static`](../problems/leakage/outcome-in-static.md) (10):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L004](MIMIC-IV-L004.md) DRG events carry APR-DRG severity and risk-of-mortality subclasses as extension columns; [MIMIC-IV-L005](MIMIC-IV-L005.md) The admissions row holds the stay's outcome (deathtime, discharge_location, hospital_expire_flag) next to admission data
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-E006](MIMIC-III-E006.md) No outcome flags are emitted as static or admission-time events; only GENDER is static
@@ -54,7 +54,6 @@ Other datasets with findings under [`leakage:outcome-in-static`](../problems/lea
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-L003](ALOTT-L003.md) Admission and discharge codes embed admission type, source and discharge destination; reason for visit is in text_value
 - [PIC](../datasets/PICdb.md): [PICdb-L005](PICdb-L005.md) Source rows carry HOSPITAL_EXPIRE_FLAG and EXPIRE_FLAG; the ETL does not emit them
 - [Zigong](../datasets/Zigong.md): [Zigong-L004](Zigong-L004.md) dtICD.Status_Discharge is 'dead' on every diagnosis of a patient who died; the ETL keeps it as an event column
-- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L005](OMOP-L005.md) DISCHARGED_TO and visit-level attributes: placed at visit end by OMOP_MEDS, and visit joins can carry future information
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T005](MEDS-DEV-T005.md) Static (null-time) rows are dropped by ACES unless used as patient_demographics, but every model sample can read them
 - *This dataset*: [eICU-L012](eICU-L012.md)
 
@@ -73,10 +72,10 @@ Other datasets with findings under [`missing:etl-dropped`](../problems/missing/e
 - [PIC](../datasets/PICdb.md): [PICdb-M006](PICdb-M006.md) ETL leaves out outcome flags, free-text diagnosis, ward ids, STORETIME and single-valued demographics; [PICdb-T007](PICdb-T007.md) CHARTEVENTS and OUTPUTEVENTS have a STORETIME; the ETL uses CHARTTIME only
 - [Zigong](../datasets/Zigong.md): [Zigong-M002](Zigong-M002.md) About a quarter of nursing-chart rows belong to stays outside the cohort and have no chart time; [Zigong-T007](Zigong-T007.md) Events before admission are kept down to about 24 h; later-than-discharge labs and nursing rows are dropped
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-T003](EHRSHOT-T003.md) The official MEDS release has no visit end and no discharge events; [EHRSHOT-C005](EHRSHOT-C005.md) Codes are OMOP vocabulary codes plus Stanford-local vocabularies; codes.parquet has no descriptions; [EHRSHOT-M007](EHRSHOT-M007.md) Flowsheet observations are removed by the FEMR Stanford pipeline
-- [INSPECT](../datasets/INSPECT.md): [INSPECT-T002](INSPECT-T002.md) Stanford's MEDS release has no discharge events; [INSPECT-C003](INSPECT-C003.md) OMOP_MEDS before 0.7.0 dropped categorical results and built some codes from concept IDs on INSPECT; [INSPECT-L007](INSPECT-L007.md) Official splits are per patient and exclude RSPECT/RadFusion overlap; INSPECT-OMOP uses random splits
+- [INSPECT](../datasets/INSPECT.md): [INSPECT-T002](INSPECT-T002.md) Stanford's MEDS release has no discharge events; [INSPECT-L007](INSPECT-L007.md) Official splits are per patient and exclude RSPECT/RadFusion overlap; INSPECT-OMOP uses random splits
 - [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-T002](Synthetic-SNUH-T002.md) Identical same-day events collapse: events of the same code and value on one date are kept once
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-M002](K-MIMIC-M002.md) Mortality flags, procedure values and store times of ICU tables are not extracted by K_MIMIC_MEDS
-- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-M001](OMOP-M001.md) Rows with concept 0 and no source mapping are dropped by meds_etl; OMOP_MEDS emits OMOP_&lt;table>//UNK; [OMOP-M002](OMOP-M002.md) Note text is not emitted by OMOP_MEDS; meds_etl writes it as text_value; [OMOP-M003](OMOP-M003.md) Categorical results were dropped before 0.7.0; [OMOP-T005](OMOP-T005.md) Observation periods are events in OMOP_MEDS and absent from meds_etl; and 1 more
+- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-M001](OMOP-M001.md) Rows with concept 0 and no source mapping are dropped by meds_etl; OMOP_MEDS emits OMOP_&lt;table>//UNK; [OMOP-M002](OMOP-M002.md) Note text is not emitted by OMOP_MEDS; meds_etl writes it as text_value; [OMOP-T005](OMOP-T005.md) Observation periods are events in OMOP_MEDS and absent from meds_etl; [OMOP-M004](OMOP-M004.md) Tables not converted: cost, location, fact_relationship, cohort tables; payer_plan_period, note_nlp and episode are opt-in
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-E002](MEDS-DEV-E002.md) MEDS-Extract drops rows whose code has a null component or whose time cannot be parsed leniently
 - *This dataset*: [eICU-M002](eICU-M002.md), [eICU-M003](eICU-M003.md), [eICU-M007](eICU-M007.md), [eICU-M018](eICU-M018.md), [eICU-M006](eICU-M006.md), [eICU-M008](eICU-M008.md), [eICU-E002](eICU-E002.md)
 

@@ -16,7 +16,7 @@ description: Evidence records for OMOP route (generic).
 
 known_at_visit_end list.
 
-Used by: supports [OMOP-L001](../findings/OMOP-L001.md) (OMOP sources place billing and discharge diagnoses at visit start; OMOP_MEDS moves them to visit end since 0.7.0)
+Used by: nothing (unreferenced)
 
 ### EV-0914 · OMOP_MEDS docs: time handling (v0.7.0) { #EV-0914 }
 
@@ -64,7 +64,7 @@ Used by: supports [OMOP-L004](../findings/OMOP-L004.md) (meds_etl stores the vis
 
 visit_occurrence events (L158-183). Era events (L284-325). death events (L100-107). Event time expressions. person events (L83-95). visit_detail events (L342-371). observation_period (L185-191). note events (L327-336). Optional tables (L379-409). measurement (L133-146). measurement. visit_occurrence text_value. event_configs.yaml.
 
-Used by: supports [OMOP-L007](../findings/OMOP-L007.md) (Deaths without a time are placed at 23:59:59, after any same-day discharge); supports [OMOP-L005](../findings/OMOP-L005.md) (DISCHARGED_TO and visit-level attributes: placed at visit end by OMOP_MEDS, and visit joins can carry future information); supports [OMOP-L006](../findings/OMOP-L006.md) (Era tables are derived over whole eras; start events carried end-of-era counts before 0.7.0); supports [OMOP-M002](../findings/OMOP-M002.md) (Note text is not emitted by OMOP_MEDS; meds_etl writes it as text_value); supports [OMOP-M004](../findings/OMOP-M004.md) (Tables not converted: cost, location, fact_relationship, cohort tables; payer_plan_period, note_nlp and episode are opt-in); supports [OMOP-T001](../findings/OMOP-T001.md) (Time rules of 0.7.0: unknown times go to 23:59:59 for point events and ends, 00:00 for visit and period starts); supports [OMOP-T004](../findings/OMOP-T004.md) (Visits overlap and nest; visit_detail is emitted separately); supports [OMOP-T005](../findings/OMOP-T005.md) (Observation periods are events in OMOP_MEDS and absent from meds_etl); supports [OMOP-T002](../findings/OMOP-T002.md) (meds_etl: person demographics as events at birth; birth from birth_datetime or year/month/day defaulting to 1 January); supports [OMOP-C003](../findings/OMOP-C003.md) (Units: a code modifier from unit concept or source value; before 0.7.0 the unit was a concept_id); supports [OMOP-C004](../findings/OMOP-C004.md) (Censored results are in value_operator, not in the number); supports [OMOP-C007](../findings/OMOP-C007.md) (Care site only as free text on the visit event); [OMOP route (generic)](../datasets/OMOP.md) provides [Hospital admission event](../capabilities/hospital_admission.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Hospital discharge event](../capabilities/hospital_discharge.md); [OMOP route (generic)](../datasets/OMOP.md) provides [ICU admission event](../capabilities/icu_admission.md); [OMOP route (generic)](../datasets/OMOP.md) provides [ICU discharge event](../capabilities/icu_discharge.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Emergency department visit events](../capabilities/ed_visit.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Death event](../capabilities/death.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Birth event](../capabilities/birth.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Surgery or anaesthesia events](../capabilities/surgery.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Readmissions linkable with real intervals](../capabilities/readmission_linkage.md); [OMOP route (generic)](../datasets/OMOP.md) provides [History before the index stay](../capabilities/longitudinal_history.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Procedure codes present](../capabilities/procedure_codes.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Discharge disposition](../capabilities/discharge_disposition.md); [OMOP route (generic)](../datasets/OMOP.md) provides [End of record and censoring](../capabilities/end_of_record.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Creatinine](../capabilities/creatinine.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Potassium](../capabilities/potassium.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Sodium](../capabilities/sodium.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Glucose](../capabilities/glucose.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Hemoglobin](../capabilities/hemoglobin.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Platelets](../capabilities/platelets.md); [OMOP route (generic)](../datasets/OMOP.md) provides [White blood cell count](../capabilities/wbc.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Bicarbonate](../capabilities/bicarbonate.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Mean arterial pressure](../capabilities/map.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Oxygen saturation (SpO2)](../capabilities/spo2.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Cohort size and prevalence caveats](../capabilities/cohort_size_caveats.md)
+Used by: supports [OMOP-L007](../findings/OMOP-L007.md) (Deaths without a time are placed at 23:59:59, after any same-day discharge); supports [OMOP-M002](../findings/OMOP-M002.md) (Note text is not emitted by OMOP_MEDS; meds_etl writes it as text_value); supports [OMOP-M004](../findings/OMOP-M004.md) (Tables not converted: cost, location, fact_relationship, cohort tables; payer_plan_period, note_nlp and episode are opt-in); supports [OMOP-T001](../findings/OMOP-T001.md) (Time rules of 0.7.0: unknown times go to 23:59:59 for point events and ends, 00:00 for visit and period starts); supports [OMOP-T004](../findings/OMOP-T004.md) (Visits overlap and nest; visit_detail is emitted separately); supports [OMOP-T005](../findings/OMOP-T005.md) (Observation periods are events in OMOP_MEDS and absent from meds_etl); supports [OMOP-T002](../findings/OMOP-T002.md) (meds_etl: person demographics as events at birth; birth from birth_datetime or year/month/day defaulting to 1 January); supports [OMOP-C003](../findings/OMOP-C003.md) (Units: a code modifier from unit concept or source value; before 0.7.0 the unit was a concept_id); supports [OMOP-C004](../findings/OMOP-C004.md) (Censored results are in value_operator, not in the number); supports [OMOP-C007](../findings/OMOP-C007.md) (Care site only as free text on the visit event); [OMOP route (generic)](../datasets/OMOP.md) provides [Hospital admission event](../capabilities/hospital_admission.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Hospital discharge event](../capabilities/hospital_discharge.md); [OMOP route (generic)](../datasets/OMOP.md) provides [ICU admission event](../capabilities/icu_admission.md); [OMOP route (generic)](../datasets/OMOP.md) provides [ICU discharge event](../capabilities/icu_discharge.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Emergency department visit events](../capabilities/ed_visit.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Death event](../capabilities/death.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Birth event](../capabilities/birth.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Surgery or anaesthesia events](../capabilities/surgery.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Readmissions linkable with real intervals](../capabilities/readmission_linkage.md); [OMOP route (generic)](../datasets/OMOP.md) provides [History before the index stay](../capabilities/longitudinal_history.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Procedure codes present](../capabilities/procedure_codes.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Discharge disposition](../capabilities/discharge_disposition.md); [OMOP route (generic)](../datasets/OMOP.md) provides [End of record and censoring](../capabilities/end_of_record.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Creatinine](../capabilities/creatinine.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Potassium](../capabilities/potassium.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Sodium](../capabilities/sodium.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Glucose](../capabilities/glucose.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Hemoglobin](../capabilities/hemoglobin.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Platelets](../capabilities/platelets.md); [OMOP route (generic)](../datasets/OMOP.md) provides [White blood cell count](../capabilities/wbc.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Bicarbonate](../capabilities/bicarbonate.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Mean arterial pressure](../capabilities/map.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Oxygen saturation (SpO2)](../capabilities/spo2.md); [OMOP route (generic)](../datasets/OMOP.md) provides [Cohort size and prevalence caveats](../capabilities/cohort_size_caveats.md)
 
 ### EV-0920 · OMOP_MEDS #91: Era start events carry occurrence counts only known at era end { #EV-0920 }
 
@@ -72,7 +72,7 @@ Used by: supports [OMOP-L007](../findings/OMOP-L007.md) (Deaths without a time a
 
 Issue.
 
-Used by: supports [OMOP-L006](../findings/OMOP-L006.md) (Era tables are derived over whole eras; start events carried end-of-era counts before 0.7.0)
+Used by: nothing (unreferenced)
 
 ### EV-0921 · OMOP_MEDS pre_meds_utils.get_patient_link (v0.7.0) { #EV-0921 }
 
@@ -80,7 +80,7 @@ Used by: supports [OMOP-L006](../findings/OMOP-L006.md) (Era tables are derived 
 
 Doctest: date-only death at 23:59:59. Semi-join on visit_occurrence. get_patient_link.
 
-Used by: supports [OMOP-L007](../findings/OMOP-L007.md) (Deaths without a time are placed at 23:59:59, after any same-day discharge); supports [OMOP-M005](../findings/OMOP-M005.md) (Persons without a visit are dropped by default); [OMOP route (generic)](../datasets/OMOP.md) provides [Subject is a person](../capabilities/subject_is_person.md)
+Used by: supports [OMOP-L007](../findings/OMOP-L007.md) (Deaths without a time are placed at 23:59:59, after any same-day discharge); [OMOP route (generic)](../datasets/OMOP.md) provides [Subject is a person](../capabilities/subject_is_person.md)
 
 ### EV-0922 · OMOP_MEDS docs: splits (v0.7.0) { #EV-0922 }
 
@@ -136,7 +136,7 @@ Used by: supports [OMOP-M002](../findings/OMOP-M002.md) (Note text is not emitte
 
 Current handling. Operators and ranges.
 
-Used by: supports [OMOP-M003](../findings/OMOP-M003.md) (Categorical results were dropped before 0.7.0); supports [OMOP-C004](../findings/OMOP-C004.md) (Censored results are in value_operator, not in the number)
+Used by: supports [OMOP-C004](../findings/OMOP-C004.md) (Censored results are in value_operator, not in the number)
 
 ### EV-0929 · meds_etl omop.py: code selection (source concept preferred) { #EV-0929 }
 
@@ -168,7 +168,7 @@ Used by: supports [OMOP-C003](../findings/OMOP-C003.md) (Units: a code modifier 
 
 Issue.
 
-Used by: supports [OMOP-C005](../findings/OMOP-C005.md) (GENDER//0 when only the standard gender concept is filled (before 0.7.0))
+Used by: nothing (unreferenced)
 
 ### EV-0933 · OMOP_MEDS docs: OMOP versions (v0.7.0) { #EV-0933 }
 
@@ -184,7 +184,7 @@ Used by: supports [OMOP-Q001](../findings/OMOP-Q001.md) (The CDM version must be
 
 PR title and fix.
 
-Used by: supports [OMOP-Q002](../findings/OMOP-Q002.md) (meds_etl had a data-loss bug in early versions)
+Used by: nothing (unreferenced)
 
 ### EV-0935 · meds #17: All of Us OMOP export (extra person columns, partial tables) { #EV-0935 }
 

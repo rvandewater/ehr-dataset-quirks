@@ -60,7 +60,6 @@ Other datasets with findings under [`leakage:future-info-static`](../problems/le
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L005](INSPECT-L005.md) Stanford's MEDS release keeps unknown times at midnight and does not move billing diagnoses
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-L003](MedAlign-L003.md) The 'time anchor' of each record is its most recent timestamp; questions are asked at the end of the record
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T005](MEDS-DEV-T005.md) Static (null-time) rows are dropped by ACES unless used as patient_demographics, but every model sample can read them
-- *This dataset*: [OMOP-L005](OMOP-L005.md), [OMOP-L006](OMOP-L006.md)
 
 Other datasets with findings under [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) (17):
 

@@ -87,7 +87,7 @@ Other datasets with findings under [`leakage:death-source`](../problems/leakage/
 - [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-L001](Synthetic-SNUH-L001.md) Death and discharge share a timestamp, so in-hospital mortality labels depend on tie-breaking; [Synthetic-SNUH-L002](Synthetic-SNUH-L002.md) Only 48 of 10,000 virtual patients have a death record
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-L002](K-MIMIC-L002.md) Every deceased subject has events after the death time; [K-MIMIC-L003](K-MIMIC-L003.md) 26 admissions flagged as in-hospital deaths have no death time and look alive in MEDS; [K-MIMIC-L005](K-MIMIC-L005.md) Only in-hospital deaths are recorded; 82 of 88 death times fall after ICU discharge; [K-MIMIC-L004](K-MIMIC-L004.md) The discharge location carries the outcome: HOSPITAL_DISCHARGE//Died
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L007](OMOP-L007.md) Deaths without a time are placed at 23:59:59, after any same-day discharge
-- *This dataset*: [MEDS-DEV-L001](MEDS-DEV-L001.md), [MEDS-DEV-L002](MEDS-DEV-L002.md), [MEDS-DEV-L003](MEDS-DEV-L003.md), [MEDS-DEV-L006](MEDS-DEV-L006.md), [MEDS-DEV-M003](MEDS-DEV-M003.md)
+- *This dataset*: [MEDS-DEV-L001](MEDS-DEV-L001.md), [MEDS-DEV-L002](MEDS-DEV-L002.md), [MEDS-DEV-L003](MEDS-DEV-L003.md), [MEDS-DEV-M003](MEDS-DEV-M003.md)
 
 ## Record
 

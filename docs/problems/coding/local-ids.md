@@ -294,10 +294,6 @@ Evidence: [EV-1664](../../evidence/K-MIMIC.md#EV-1664) [rvandewater/K_MIMIC_MEDS
 
 ### OMOP route (generic) { #OMOP }
 
-**[OMOP-C002](../../findings/OMOP-C002.md)** <span class="sev sev-high">high</span> *etl, verified* · **Before 0.7.0 drug, era, device and specimen codes ended in a concept_id and could collide with real codes.** drug_exposure, device_exposure, specimen and era events used the OMOP concept_id where a concept_code belongs, so 'SNOMED//&lt;id>' could equal the code of an unrelated concept, and RxNorm predicates did not match.
-
-Evidence: [EV-0892](../../evidence/INSPECT.md#EV-0892) [OMOP_MEDS #48: Event codes built from concept_id collide with real codes](https://github.com/rvandewater/OMOP_MEDS/issues/48); [EV-0893](../../evidence/INSPECT.md#EV-0893) [OMOP_MEDS docs: upgrading (v0.7.0)](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/upgrading.md)
-
 **[OMOP-M001](../../findings/OMOP-M001.md)** <span class="sev sev-medium">medium</span> *etl, verified* · **Rows with concept 0 and no source mapping are dropped by meds_etl; OMOP_MEDS emits OMOP_&lt;table>//UNK.** meds_etl drops rows whose code is null (concept 0 without fallback). OMOP_MEDS keeps them under an UNK code, uses 'OMOP_&lt;table>//&lt;col>:&lt;id>' when a concept is missing from the concept table, and offers an opt-in source_value_fallback with a minimum count of 11.
 
 Evidence: [EV-0880](../../evidence/INSPECT.md#EV-0880) [meds_etl src/meds_etl/omop.py](https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py); [EV-0926](../../evidence/OMOP.md#EV-0926) [OMOP_MEDS docs: concepts (v0.7.0)](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/concepts.md)

@@ -5,8 +5,6 @@ tags:
 - coding:icd-version-mix
 - coding:standard-vocab
 - coding:value-conventions
-- etl:known-bug
-- etl:version-drift
 - identity:access
 - identity:version-change
 - leakage:death-source
@@ -42,7 +40,7 @@ tags:
     | **Access** | Open: anyone can access the files under the licence terms (no credentialing) |
     | **MEDS ETL** | [github.com/rvandewater/OMOP_MEDS](https://github.com/rvandewater/OMOP_MEDS), version read v0.7.0 |
     | **MEDS-DEV entry** | `Synthetic-SNUH` |
-    | **Findings** | 23 (7 high, 10 medium, 3 low, 3 info) |
+    | **Findings** | 22 (7 high, 9 medium, 3 low, 3 info) |
     | **Machine-readable** | [`api/datasets/Synthetic-SNUH.json`](../api/datasets/Synthetic-SNUH.json) |
 
 ## Read this first
@@ -576,14 +574,6 @@ OMOP_MEDS writes the standard concept as &lt;vocabulary>//&lt;concept code>, e.g
 
 Problems: [`coding:value-conventions`](../problems/coding/value-conventions.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) · Evidence: [EV-1603](../evidence/Synthetic-SNUH.md#EV-1603) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L130-L132](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/README.md#L130-L132)), [EV-1604](../evidence/Synthetic-SNUH.md#EV-1604) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L6-L14](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/predicates.yaml#L6-L14)) · [finding page](../findings/Synthetic-SNUH-C002.md)
 
-#### Synthetic-SNUH-E001 · Date-only OMOP exports lost every event before OMOP_MEDS PR #43; MEDS-DEV requires 0.7.0 { #Synthetic-SNUH-E001 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version 4.0.0
-
-Before PR #43 (merged 2026-11-24) OMOP_MEDS timed events only by *_datetime, so on this export every event was dropped except births and static codes, including all 48 deaths. The fix places such events at the end of their date and is contained in release v0.6.0 (the merge commit precedes that tag). Release 0.7.0 additionally moves visit starts to 00:00. MEDS-DEV pins OMOP_MEDS==0.7.0, which is also the latest release; older OMOP_MEDS versions give an almost empty or differently timed dataset.
-
-Problems: [`etl:version-drift`](../problems/etl/version-drift.md) [`etl:known-bug`](../problems/etl/known-bug.md) [`time:date-only`](../problems/time/date-only.md) · Evidence: [EV-1601](../evidence/Synthetic-SNUH.md#EV-1601) ([rvandewater/OMOP_MEDS#43](https://github.com/rvandewater/OMOP_MEDS/pull/43)), [EV-1605](../evidence/Synthetic-SNUH.md#EV-1605) ([Medical-Event-Data-Standard/MEDS-DEV#373](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/373)), [EV-1606](../evidence/Synthetic-SNUH.md#EV-1606) ([rvandewater/OMOP_MEDS@5115be6: docs/reference/time-handling.md#L26-L29](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md#L26-L29)), [EV-1607](../evidence/Synthetic-SNUH.md#EV-1607) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/Synthetic-SNUH/requirements.txt](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/requirements.txt)), [EV-1608](../evidence/Synthetic-SNUH.md#EV-1608) ([github.com/rvandewater/OMOP_MEDS/releases](https://github.com/rvandewater/OMOP_MEDS/releases)) · [finding page](../findings/Synthetic-SNUH-E001.md)
-
 ## Identity
 
 | | |
@@ -605,7 +595,7 @@ Problems: [`etl:version-drift`](../problems/etl/version-drift.md) [`etl:known-bu
 
 | Version | Date | What changed | Source | Findings checked against it |
 |---|---|---|---|---|
-| <a id="version-4.0.0"></a>4.0.0 (latest) | 2026-10-23 |  |  | 23 |
+| <a id="version-4.0.0"></a>4.0.0 (latest) | 2026-10-23 |  |  | 22 |
 
 ## Structure and time
 
@@ -652,7 +642,7 @@ Notable issues, pull requests and discussions, newest first.
 | Date | Item | State | Takeaway | Findings |
 |---|---|---|---|---|
 | 2026-12-04 | [Medical-Event-Data-Standard/MEDS-DEV#415](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/415): Synthetic-SNUH: list tasks at a cut-off of 10 positives and negatives | merged | 36 tasks listed; FoMoH tasks have at most 5 positives; death/discharge ordering rule kept. | [Synthetic-SNUH-S001](../findings/Synthetic-SNUH-S001.md) [Synthetic-SNUH-S002](../findings/Synthetic-SNUH-S002.md) [Synthetic-SNUH-L001](../findings/Synthetic-SNUH-L001.md) |
-| 2026-11-24 | [rvandewater/OMOP_MEDS#43](https://github.com/rvandewater/OMOP_MEDS/pull/43): Time events without a datetime at the end of their date; allow exports without concept_relationship | merged | Date-only exports previously lost every event; now timed at 23:59:59. | [Synthetic-SNUH-E001](../findings/Synthetic-SNUH-E001.md) [Synthetic-SNUH-T001](../findings/Synthetic-SNUH-T001.md) [Synthetic-SNUH-M004](../findings/Synthetic-SNUH-M004.md) |
+| 2026-11-24 | [rvandewater/OMOP_MEDS#43](https://github.com/rvandewater/OMOP_MEDS/pull/43): Time events without a datetime at the end of their date; allow exports without concept_relationship | merged | Date-only exports previously lost every event; now timed at 23:59:59. | [Synthetic-SNUH-T001](../findings/Synthetic-SNUH-T001.md) [Synthetic-SNUH-M004](../findings/Synthetic-SNUH-M004.md) |
 | 2026-11-13 | [Medical-Event-Data-Standard/MEDS-DEV#373](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/373): Add the Synthetic-SNUH dataset and its predicates | merged | Predicate construction (LOINC, SNOMED from KCD-7), undefined ICU/MAP, task counts. | [Synthetic-SNUH-C001](../findings/Synthetic-SNUH-C001.md) [Synthetic-SNUH-M002](../findings/Synthetic-SNUH-M002.md) |
 
 ## How to cite

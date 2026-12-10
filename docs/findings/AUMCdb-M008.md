@@ -30,7 +30,7 @@ The release is described as adult patients; the age bands start at 18-39. There 
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`missing:partial-cohort`](../problems/missing/partial-cohort.md) (19):
+Other datasets with findings under [`missing:partial-cohort`](../problems/missing/partial-cohort.md) (18):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-M001](MIMIC-IV-M001.md) Bedside vital signs and other charted data exist only for ICU stays; ward patients have labs and medications but no vitals; [MIMIC-IV-I007](MIMIC-IV-I007.md) The open demo is 100 patients of v2.2; the pre-built MEDS demo on PhysioNet was made with ETL 0.0.6; [MIMIC-IV-M002](MIMIC-IV-M002.md) The cohort is adults who were ever in the BIDMC emergency department or an ICU, not a general hospital population; [MIMIC-IV-M003](MIMIC-IV-M003.md) 141,175 of 364,627 patients were seen only in the emergency department and have almost empty timelines in MEDS; and 3 more
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-L002](MIMIC-III-L002.md) The CareVue subset is selected on future information: patients who returned in 2008-2019 are removed, biasing it towards death; [MIMIC-III-M001](MIMIC-III-M001.md) Only hospital admissions that include an ICU stay are in MIMIC-III; [MIMIC-III-S004](MIMIC-III-S004.md) In an ICU-only cohort, 'ICU transfer' and hospital-triggered tasks select atypical admissions; [MIMIC-III-S009](MIMIC-III-S009.md) Readmission tasks on this dataset count only ICU-containing returns before 2008 and treat everything else as negative; and 8 more
@@ -49,8 +49,7 @@ Other datasets with findings under [`missing:partial-cohort`](../problems/missin
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-M005](INSPECT-M005.md) The cohort is a random sample of CTPA studies from one centre, selected on having an impression; [INSPECT-Q001](INSPECT-Q001.md) Three patient counts: 19,402 (paper), 19,438 (AIMI page), 19,390 (Redivis); [INSPECT-M003](INSPECT-M003.md) Adults only, age capped: under 18 and 90 or older removed
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-L001](MedAlign-L001.md) MedAlign is a test-only benchmark: no training split, and the README says not to train or fine-tune on it; [MedAlign-L002](MedAlign-L002.md) Records were chosen by retrieval against the instructions, so the cohort is selected on the questions; [MedAlign-M001](MedAlign-M001.md) 275 patients: too few for any prediction benchmark; [MedAlign-M003](MedAlign-M003.md) Reference answers exist for 303 of 983 instructions; and 1 more
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-T001](K-MIMIC-T001.md) One hospital admission and one ICU stay per subject; [K-MIMIC-S002](K-MIMIC-S002.md) Small cohort: 1,328 subjects and 88 timed deaths make every estimate fragile
-- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-M005](OMOP-M005.md) Persons without a visit are dropped by default
-- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-L005](MEDS-DEV-L005.md) ICU-transfer tasks on ICU-only databases measure a timestamp artefact (AUROC up to 0.999); [MEDS-DEV-S005](MEDS-DEV-S005.md) Hospital predicates are aliased to ICU events in ICU-only datasets, so 'hospital' tasks become ICU tasks
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-S005](MEDS-DEV-S005.md) Hospital predicates are aliased to ICU events in ICU-only datasets, so 'hospital' tasks become ICU tasks
 - *This dataset*: [AUMCdb-L005](AUMCdb-L005.md), [AUMCdb-M007](AUMCdb-M007.md), [AUMCdb-M017](AUMCdb-M017.md), [AUMCdb-T006](AUMCdb-T006.md), [AUMCdb-T009](AUMCdb-T009.md), [AUMCdb-I007](AUMCdb-I007.md)
 
 Other datasets with findings under [`time:age-capped`](../problems/time/age-capped.md) (16):

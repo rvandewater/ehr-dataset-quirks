@@ -243,8 +243,8 @@ Repository: [rvandewater/OMOP_MEDS](https://github.com/rvandewater/OMOP_MEDS). C
 
 | Release | Date | Observed in | Introduced | Fixed or mitigated |
 |---|---|---|---|---|
-| <a id="OMOP_MEDS-v0.7.0"></a>[v0.7.0](https://github.com/rvandewater/OMOP_MEDS/releases/tag/v0.7.0) | 2026-12-03 | 49 findings |  | [EHRSHOT-L005](findings/EHRSHOT-L005.md) [EHRSHOT-T005](findings/EHRSHOT-T005.md) [INSPECT-C003](findings/INSPECT-C003.md) [OMOP-L001](findings/OMOP-L001.md) [OMOP-L006](findings/OMOP-L006.md) [OMOP-M003](findings/OMOP-M003.md) [OMOP-C002](findings/OMOP-C002.md) [OMOP-C005](findings/OMOP-C005.md) |
-| <a id="OMOP_MEDS-v0.6.0"></a>[v0.6.0](https://github.com/rvandewater/OMOP_MEDS/releases/tag/v0.6.0) | 2026-11-25 | [INSPECT-C003](findings/INSPECT-C003.md) [OMOP-L006](findings/OMOP-L006.md) [OMOP-M003](findings/OMOP-M003.md) [OMOP-C002](findings/OMOP-C002.md) [OMOP-C005](findings/OMOP-C005.md) |  | [Synthetic-SNUH-E001](findings/Synthetic-SNUH-E001.md) |
+| <a id="OMOP_MEDS-v0.7.0"></a>[v0.7.0](https://github.com/rvandewater/OMOP_MEDS/releases/tag/v0.7.0) | 2026-12-03 | 44 findings |  | [EHRSHOT-L005](findings/EHRSHOT-L005.md) |
+| <a id="OMOP_MEDS-v0.6.0"></a>[v0.6.0](https://github.com/rvandewater/OMOP_MEDS/releases/tag/v0.6.0) | 2026-11-25 |  |  |  |
 | <a id="OMOP_MEDS-v0.5.0"></a>[v0.5.0](https://github.com/rvandewater/OMOP_MEDS/releases/tag/v0.5.0) | 2026-11-12 |  |  |  |
 | <a id="OMOP_MEDS-v0.4.0"></a>[v0.4.0](https://github.com/rvandewater/OMOP_MEDS/releases/tag/v0.4.0) | 2026-11-03 |  |  |  |
 | <a id="OMOP_MEDS-v0.3.0"></a>[v0.3.0](https://github.com/rvandewater/OMOP_MEDS/releases/tag/v0.3.0) | 2026-07-13 |  |  |  |
@@ -267,7 +267,7 @@ Repository: [Medical-Event-Data-Standard/meds_etl](https://github.com/Medical-Ev
 
 | Release | Date | Observed in | Introduced | Fixed or mitigated |
 |---|---|---|---|---|
-| <a id="meds_etl-0.3.11"></a>[0.3.11](https://github.com/Medical-Event-Data-Standard/meds_etl/releases/tag/0.3.11) | 2025-07-07 | [OMOP-L004](findings/OMOP-L004.md) [OMOP-M001](findings/OMOP-M001.md) [OMOP-T003](findings/OMOP-T003.md) [OMOP-T002](findings/OMOP-T002.md) [OMOP-C008](findings/OMOP-C008.md) [OMOP-E001](findings/OMOP-E001.md) |  |  |
+| <a id="meds_etl-0.3.11"></a>[0.3.11](https://github.com/Medical-Event-Data-Standard/meds_etl/releases/tag/0.3.11) | 2025-07-07 | [OMOP-L004](findings/OMOP-L004.md) [OMOP-M001](findings/OMOP-M001.md) [OMOP-T003](findings/OMOP-T003.md) [OMOP-T002](findings/OMOP-T002.md) [OMOP-E001](findings/OMOP-E001.md) |  |  |
 | <a id="meds_etl-0.3.9"></a>[0.3.9](https://github.com/Medical-Event-Data-Standard/meds_etl/releases/tag/0.3.9) | 2025-03-28 | [INSPECT-L005](findings/INSPECT-L005.md) [INSPECT-L004](findings/INSPECT-L004.md) [INSPECT-T002](findings/INSPECT-T002.md) [INSPECT-T003](findings/INSPECT-T003.md) [INSPECT-C002](findings/INSPECT-C002.md) [INSPECT-S002](findings/INSPECT-S002.md) |  |  |
 | <a id="meds_etl-0.3.8"></a>[0.3.8](https://github.com/Medical-Event-Data-Standard/meds_etl/releases/tag/0.3.8) | 2024-10-11 | [EHRSHOT-E006](findings/EHRSHOT-E006.md) |  |  |
 | <a id="meds_etl-0.3.7"></a>[0.3.7](https://github.com/Medical-Event-Data-Standard/meds_etl/releases/tag/0.3.7) | 2024-10-11 |  |  |  |

@@ -1,6 +1,6 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-09",
+ "last_checked": "2026-12-10",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "groups": {
   "leakage": {
@@ -82,10 +82,8 @@
     "INSPECT-S003",
     "MedAlign-T001",
     "K-MIMIC-E001",
-    "OMOP-L001",
     "OMOP-L003",
     "OMOP-L002",
-    "MEDS-DEV-L004",
     "MEDS-DEV-T003"
    ],
    "datasets": {
@@ -202,7 +200,6 @@
     "ALOTT-L003",
     "PICdb-L005",
     "Zigong-L004",
-    "OMOP-L005",
     "MEDS-DEV-T005"
    ],
    "datasets": {
@@ -225,7 +222,7 @@
     "MedAlign": "not-assessed",
     "Synthetic-SNUH": "not-assessed",
     "K-MIMIC": "not-assessed",
-    "OMOP": "affected",
+    "OMOP": "not-assessed",
     "MEDS-DEV": "affected"
    }
   },
@@ -278,10 +275,7 @@
     "EHRSHOT-L007",
     "INSPECT-L003",
     "INSPECT-M002",
-    "K-MIMIC-L004",
-    "OMOP-L001",
-    "MEDS-DEV-L004",
-    "MEDS-DEV-L006"
+    "K-MIMIC-L004"
    ],
    "datasets": {
     "MIMIC-IV": "affected",
@@ -303,8 +297,8 @@
     "MedAlign": "not-assessed",
     "Synthetic-SNUH": "not-assessed",
     "K-MIMIC": "affected",
-    "OMOP": "affected",
-    "MEDS-DEV": "affected"
+    "OMOP": "not-assessed",
+    "MEDS-DEV": "not-assessed"
    }
   },
   {
@@ -376,7 +370,6 @@
     "MEDS-DEV-L001",
     "MEDS-DEV-L002",
     "MEDS-DEV-L003",
-    "MEDS-DEV-L006",
     "MEDS-DEV-M003",
     "MEDS-DEV-T004"
    ],
@@ -423,8 +416,6 @@
     "INSPECT-L005",
     "MedAlign-L003",
     "OMOP-L004",
-    "OMOP-L005",
-    "OMOP-L006",
     "MEDS-DEV-T005"
    ],
    "datasets": {
@@ -524,7 +515,6 @@
     "EHRSHOT-S004",
     "INSPECT-M005",
     "MedAlign-L002",
-    "MEDS-DEV-L005",
     "MEDS-DEV-M002",
     "MEDS-DEV-S014"
    ],
@@ -747,14 +737,12 @@
     "EHRSHOT-L005",
     "EHRSHOT-M006",
     "EHRSHOT-T001",
-    "EHRSHOT-T005",
     "INSPECT-L001",
     "INSPECT-T001",
     "MedAlign-T001",
     "Synthetic-SNUH-T001",
     "Synthetic-SNUH-T002",
     "Synthetic-SNUH-T004",
-    "Synthetic-SNUH-E001",
     "Synthetic-SNUH-S004",
     "OMOP-L003",
     "OMOP-L007",
@@ -1648,7 +1636,6 @@
     "EHRSHOT-T007",
     "INSPECT-L004",
     "OMOP-C006",
-    "MEDS-DEV-L006",
     "MEDS-DEV-M001",
     "MEDS-DEV-M003",
     "MEDS-DEV-M005",
@@ -1763,8 +1750,6 @@
     "MedAlign-S002",
     "K-MIMIC-T001",
     "K-MIMIC-S002",
-    "OMOP-M005",
-    "MEDS-DEV-L005",
     "MEDS-DEV-S005"
    ],
    "datasets": {
@@ -1787,7 +1772,7 @@
     "MedAlign": "affected",
     "Synthetic-SNUH": "not-assessed",
     "K-MIMIC": "affected",
-    "OMOP": "affected",
+    "OMOP": "not-assessed",
     "MEDS-DEV": "affected"
    }
   },
@@ -2018,12 +2003,10 @@
     "EHRSHOT-C005",
     "INSPECT-L007",
     "INSPECT-T002",
-    "INSPECT-C003",
     "Synthetic-SNUH-T002",
     "K-MIMIC-M002",
     "OMOP-M001",
     "OMOP-M002",
-    "OMOP-M003",
     "OMOP-M004",
     "OMOP-T005",
     "MEDS-DEV-E002"
@@ -2116,7 +2099,6 @@
     "K-MIMIC-C002",
     "K-MIMIC-C003",
     "OMOP-M001",
-    "OMOP-C002",
     "OMOP-C007"
    ],
    "datasets": {
@@ -2250,7 +2232,6 @@
     "Synthetic-SNUH-C001",
     "K-MIMIC-C002",
     "OMOP-C001",
-    "OMOP-C008",
     "OMOP-I001",
     "MEDS-DEV-C008"
    ],
@@ -2447,7 +2428,6 @@
     "K-MIMIC-E002",
     "OMOP-C006",
     "OMOP-C004",
-    "OMOP-C005",
     "MEDS-DEV-C003",
     "MEDS-DEV-C006",
     "MEDS-DEV-E005",
@@ -2577,14 +2557,12 @@
     "Zigong-Q001",
     "EHRSHOT-M004",
     "EHRSHOT-M007",
-    "EHRSHOT-T005",
     "EHRSHOT-T006",
     "EHRSHOT-C004",
     "INSPECT-L003",
     "INSPECT-M006",
     "K-MIMIC-C003",
     "K-MIMIC-Q002",
-    "OMOP-Q002",
     "OMOP-Q003"
    ],
    "datasets": {
@@ -2990,25 +2968,14 @@
     "PICdb-L006",
     "PICdb-M007",
     "EHRSHOT-L004",
-    "INSPECT-C003",
     "INSPECT-E001",
-    "Synthetic-SNUH-E001",
     "K-MIMIC-E001",
     "OMOP-L002",
-    "OMOP-L006",
     "OMOP-M002",
-    "OMOP-M003",
     "OMOP-T003",
-    "OMOP-C002",
-    "OMOP-C005",
-    "OMOP-Q002",
     "OMOP-E003",
     "MEDS-DEV-M005",
-    "MEDS-DEV-T006",
-    "MEDS-DEV-T008",
     "MEDS-DEV-T011",
-    "MEDS-DEV-C002",
-    "MEDS-DEV-C007",
     "MEDS-DEV-S013"
    ],
    "datasets": {
@@ -3029,7 +2996,7 @@
     "EHRSHOT": "affected",
     "INSPECT": "affected",
     "MedAlign": "not-assessed",
-    "Synthetic-SNUH": "affected",
+    "Synthetic-SNUH": "not-assessed",
     "K-MIMIC": "affected",
     "OMOP": "affected",
     "MEDS-DEV": "affected"
@@ -3188,7 +3155,6 @@
     "K-MIMIC-T004",
     "K-MIMIC-E002",
     "OMOP-L008",
-    "OMOP-M005",
     "OMOP-M006",
     "OMOP-T004",
     "OMOP-T002",
@@ -3285,24 +3251,16 @@
     "Zigong-E001",
     "Zigong-E002",
     "Zigong-S006",
-    "EHRSHOT-T005",
     "EHRSHOT-E006",
     "EHRSHOT-I001",
-    "INSPECT-C003",
     "INSPECT-S003",
     "MedAlign-S001",
-    "Synthetic-SNUH-E001",
     "K-MIMIC-E002",
     "K-MIMIC-E004",
-    "OMOP-L001",
     "OMOP-T001",
-    "OMOP-C002",
     "OMOP-C003",
-    "OMOP-C008",
     "OMOP-E002",
     "OMOP-E001",
-    "MEDS-DEV-T006",
-    "MEDS-DEV-T008",
     "MEDS-DEV-C005",
     "MEDS-DEV-E001",
     "MEDS-DEV-S006",
@@ -3327,7 +3285,7 @@
     "EHRSHOT": "affected",
     "INSPECT": "affected",
     "MedAlign": "affected",
-    "Synthetic-SNUH": "affected",
+    "Synthetic-SNUH": "not-assessed",
     "K-MIMIC": "affected",
     "OMOP": "affected",
     "MEDS-DEV": "affected"
@@ -3439,8 +3397,6 @@
     "OMOP-Q003",
     "OMOP-S002",
     "OMOP-S001",
-    "MEDS-DEV-L004",
-    "MEDS-DEV-L005",
     "MEDS-DEV-M001",
     "MEDS-DEV-M004",
     "MEDS-DEV-S001",
@@ -3546,7 +3502,6 @@
     "MEDS-DEV-L002",
     "MEDS-DEV-T007",
     "MEDS-DEV-C001",
-    "MEDS-DEV-C002",
     "MEDS-DEV-C004",
     "MEDS-DEV-C005",
     "MEDS-DEV-C003",

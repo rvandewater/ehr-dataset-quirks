@@ -45,7 +45,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) (17):
+Other datasets with findings under [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) (15):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L006](MIMIC-IV-L006.md) The discharge code contains the disposition (HOSPITAL_DISCHARGE//DIED, //HOSPICE), visible to tasks that predict at discharge; [MIMIC-IV-S006](MIMIC-IV-S006.md) MEDS-DEV removed its phenotyping tasks after MIMIC-IV scored AUROC 1.0: the stay's diagnoses sit at the discharge trigger
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-L005](MIMIC-III-L005.md) The discharge event code contains the discharge location, including death (DEAD/EXPIRED); [MIMIC-III-L011](MIMIC-III-L011.md) Organ-donor accounts are extra admissions after death whose free-text diagnosis names them; [MIMIC-III-M009](MIMIC-III-M009.md) Lab values are copied into chartevents; CareVue has charted glucose items that the lab predicates do not cover
@@ -62,8 +62,6 @@ Other datasets with findings under [`leakage:label-in-codes`](../problems/leakag
 - [Zigong](../datasets/Zigong.md): [Zigong-L004](Zigong-L004.md) dtICD.Status_Discharge is 'dead' on every diagnosis of a patient who died; the ETL keeps it as an event column; [Zigong-L008](Zigong-L008.md) Follow-up events after discharge reveal vital status; SF-36 answers exist only for contacted survivors; [Zigong-L011](Zigong-L011.md) Transfer rows record administrative events such as 'Patient pre discharge' in the reason column
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-L003](EHRSHOT-L003.md) Billing diagnoses sit at visit start in STARR-OMOP; the official releases move them to visit end, a plain OMOP conversion does not; [EHRSHOT-L007](EHRSHOT-L007.md) Visit and lab codes on the day of a label: EHRSHOT's own labelers skip same-day readmissions and predict one minute before a result
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L003](INSPECT-L003.md) PE labels come from an NLP model on report impressions; the paper shifts PE prediction 24 h before the CT to avoid feature leakage; [INSPECT-M002](INSPECT-M002.md) Pulmonary-hypertension labels: source codes were not released, so the public code reads labels from the cohort file
-- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L001](OMOP-L001.md) OMOP sources place billing and discharge diagnoses at visit start; OMOP_MEDS moves them to visit end since 0.7.0
-- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-L004](MEDS-DEV-L004.md) The phenotyping tasks were removed on 8 December 2026 because their label lay before the prediction time; [MEDS-DEV-L006](MEDS-DEV-L006.md) Deaths at or before the prediction time were a shortcut in new-diagnosis and progression tasks until the 2026-11 audit
 
 Other datasets with findings under [`leakage:death-source`](../problems/leakage/death-source.md) (19):
 
@@ -85,7 +83,7 @@ Other datasets with findings under [`leakage:death-source`](../problems/leakage/
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-T001](INSPECT-T001.md) Deaths are date-only: 67% of deaths within 32 days of discharge fall on the discharge date
 - [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-L001](Synthetic-SNUH-L001.md) Death and discharge share a timestamp, so in-hospital mortality labels depend on tie-breaking; [Synthetic-SNUH-L002](Synthetic-SNUH-L002.md) Only 48 of 10,000 virtual patients have a death record
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L007](OMOP-L007.md) Deaths without a time are placed at 23:59:59, after any same-day discharge
-- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-L001](MEDS-DEV-L001.md) In-hospital mortality tasks miss deaths stamped after the discharge that ends the stay; [MEDS-DEV-L002](MEDS-DEV-L002.md) 'death' defaults to MEDS_DEATH, but datasets may override it and its meaning differs by dataset; [MEDS-DEV-L003](MEDS-DEV-L003.md) With date-only deaths, post-discharge mortality counts in-hospital deaths and the dead stay in discharge cohorts; [MEDS-DEV-L006](MEDS-DEV-L006.md) Deaths at or before the prediction time were a shortcut in new-diagnosis and progression tasks until the 2026-11 audit; and 2 more
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-L001](MEDS-DEV-L001.md) In-hospital mortality tasks miss deaths stamped after the discharge that ends the stay; [MEDS-DEV-L002](MEDS-DEV-L002.md) 'death' defaults to MEDS_DEATH, but datasets may override it and its meaning differs by dataset; [MEDS-DEV-L003](MEDS-DEV-L003.md) With date-only deaths, post-discharge mortality counts in-hospital deaths and the dead stay in discharge cohorts; [MEDS-DEV-M003](MEDS-DEV-M003.md) A death inside the target window counts as 'no outcome' for readmission, diagnosis and progression tasks; and 1 more
 - *This dataset*: [K-MIMIC-L002](K-MIMIC-L002.md), [K-MIMIC-L003](K-MIMIC-L003.md), [K-MIMIC-L005](K-MIMIC-L005.md)
 
 ## Record

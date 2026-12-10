@@ -48,7 +48,6 @@ Limits these capabilities for defining tasks on this dataset:
 
 - Related: [EHRSHOT-S002](EHRSHOT-S002.md) ([EHRSHOT](../datasets/EHRSHOT.md)) MEDS-DEV EHRShot-OMOP lists 52 tasks; hospital-stay tasks are definable but left out
 - Related: [EHRSHOT-Q001](EHRSHOT-Q001.md) ([EHRSHOT](../datasets/EHRSHOT.md)) Readmission prediction time is documented two ways: day of admission (paper, website) and day of discharge (README, code)
-- Related: [EHRSHOT-T005](EHRSHOT-T005.md) ([EHRSHOT](../datasets/EHRSHOT.md)) In the raw OMOP tables half of the inpatient visits end before they start once date-only ends are placed naively
 
 Other datasets with findings under [`structure:stay-definition`](../problems/structure/stay-definition.md) (20):
 
@@ -93,7 +92,7 @@ Other datasets with findings under [`meds-dev:predicates`](../problems/meds-dev/
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-T003](INSPECT-T003.md) Hospital admissions need Stanford-local visit strings; Visit/IP alone is not a stay; [INSPECT-C001](INSPECT-C001.md) Lab predicates need INSPECT-specific exclusions (WBC 6690-2 partly per uL, haemoglobin and bicarbonate codes); [INSPECT-M002](INSPECT-M002.md) Pulmonary-hypertension labels: source codes were not released, so the public code reads labels from the cohort file
 - [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-C001](Synthetic-SNUH-C001.md) Diagnoses are standard SNOMED concepts, each derived from exactly one KCD-7 source code
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-S001](OMOP-S001.md) MEDS-DEV has no generic OMOP dataset; predicates are per source
-- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C001](MEDS-DEV-C001.md) Derived predicates are evaluated per timestamp after aggregation: and() can join different rows; [MEDS-DEV-C002](MEDS-DEV-C002.md) Range-only predicates (code: null) do not work: the 2025 abnormal-lab tasks gave all-negative labels; [MEDS-DEV-C004](MEDS-DEV-C004.md) Lab thresholds live in each dataset's predicates, in that dataset's units; the task file's numbers are guidance only; [MEDS-DEV-C005](MEDS-DEV-C005.md) Lab predicates are exact code strings that embed item and unit, so an ETL rename silently empties them; and 9 more
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C001](MEDS-DEV-C001.md) Derived predicates are evaluated per timestamp after aggregation: and() can join different rows; [MEDS-DEV-C004](MEDS-DEV-C004.md) Lab thresholds live in each dataset's predicates, in that dataset's units; the task file's numbers are guidance only; [MEDS-DEV-C005](MEDS-DEV-C005.md) Lab predicates are exact code strings that embed item and unit, so an ETL rename silently empties them; [MEDS-DEV-L002](MEDS-DEV-L002.md) 'death' defaults to MEDS_DEATH, but datasets may override it and its meaning differs by dataset; and 8 more
 - *This dataset*: [EHRSHOT-C001](EHRSHOT-C001.md), [EHRSHOT-C006](EHRSHOT-C006.md), [EHRSHOT-C007](EHRSHOT-C007.md)
 
 ## Record

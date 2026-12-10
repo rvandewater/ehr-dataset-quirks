@@ -342,6 +342,9 @@ findings:
   supported_by: [EV-0891, EV-0892, EV-0893]
   verification: verified
   date_checked: '2026-12-09'
+  status: resolved
+  resolved_by: ['https://github.com/rvandewater/OMOP_MEDS/pull/59', 'https://github.com/rvandewater/OMOP_MEDS/pull/97']
+  resolved_note: Fixed in OMOP_MEDS 0.7.0, which MEDS-DEV's INSPECT-OMOP entry requires.
 - id: INSPECT-Q001
   title: 'Three patient counts: 19,402 (paper), 19,438 (AIMI page), 19,390 (Redivis)'
   statement: >-

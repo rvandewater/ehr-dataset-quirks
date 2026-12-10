@@ -1,6 +1,6 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-09",
+ "last_checked": "2026-12-10",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "registry": {
   "id": "MEDS-DEV",
@@ -220,7 +220,6 @@
     "title": "Remove the phenotyping tasks: their inputs contain the label (#449)",
     "takeaway": "Merged 2026-12-08. The label lies before the prediction time; 'A task definition can't exclude codes from a model's inputs, so every model sees the label.' Removing diagnosis codes was not enough: past-history codes and discharge ...",
     "findings": [
-     "MEDS-DEV-L004",
      "MEDS-DEV-T003"
     ]
    },
@@ -248,7 +247,6 @@
     "title": "Remove ICU-only databases (PICdb, SICdb, eICU) from the ICU-transfer tasks (#449)",
     "takeaway": "Open. On ICU-only databases nearly every hospital stay has an ICU admission; the few negatives are mostly ICU stays stamped just before the hospital admission; retraining without ICU markers still gave AUROC 0.995 and 0.992.",
     "findings": [
-     "MEDS-DEV-L005",
      "MEDS-DEV-S005"
     ]
    },
@@ -288,8 +286,6 @@
     "title": "Label leakage: 17 near-perfect AUROC results on phenotyping, ICU-transfer and decompensation tasks",
     "takeaway": "Open. Seventeen accepted results with AUROC >= 0.99 traced to task definitions, not model skill.",
     "findings": [
-     "MEDS-DEV-L004",
-     "MEDS-DEV-L005",
      "MEDS-DEV-S011"
     ]
    },
@@ -356,7 +352,6 @@
     "title": "Task audit 2026-11 (rounds 1-2): definition fixes only, no variant files",
     "takeaway": "Merged 2026-12-02. Sex-specific outcomes restricted by patient_demographics; <disease>_history exclusion predicates; deaths at or before the prediction time excluded; datasets without death follow-up dropped from fixed-horizon and ...",
     "findings": [
-     "MEDS-DEV-L006",
      "MEDS-DEV-M004",
      "MEDS-DEV-S007",
      "MEDS-DEV-S014"
@@ -372,7 +367,6 @@
     "title": "Task audit 2026-11 (rounds 1-2): definition fixes, follow-up and death-censored variants",
     "takeaway": "Open. Proposes <task>_followed.yaml (a record after the target window is required) and <task>_death_censored.yaml variants; 'requiring follow-up drops every patient who died'.",
     "findings": [
-     "MEDS-DEV-L006",
      "MEDS-DEV-M002",
      "MEDS-DEV-M003"
     ]
@@ -443,8 +437,7 @@
      "MEDS-DEV-C008",
      "MEDS-DEV-S002",
      "MEDS-DEV-S004",
-     "MEDS-DEV-S008",
-     "MEDS-DEV-T006"
+     "MEDS-DEV-S008"
     ]
    },
    {
@@ -693,9 +686,7 @@
     "url": "https://github.com/justin13601/ACES/issues/196",
     "title": "Index timestamp being set as start of window when defined as end in config",
     "takeaway": "Closed 2026-11-18. Config with 'start: end - 24h, end: trigger, index_timestamp: end' yielded prediction times at the start of the input window.",
-    "findings": [
-     "MEDS-DEV-T008"
-    ]
+    "findings": []
    },
    {
     "date": "2025-10-23",
@@ -719,9 +710,7 @@
     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/254",
     "title": "Reverting to old abnormal labs ACES configs and corresponding MIMIC-IV predicates",
     "takeaway": "Merged. 'The current implementation of ACES neither support null code predicates nor range only predicates, resulting in the current abnormal labs ACES configs to produce incorrect cohorts'.",
-    "findings": [
-     "MEDS-DEV-C002"
-    ]
+    "findings": []
    },
    {
     "date": "2025-10-02",
@@ -733,8 +722,7 @@
     "title": "Addressing issues with abnormal labs from MEDS-DEV",
     "takeaway": "Open. 'plain predicates are evaluated per-row, then rows are aggregated by (subject_id, timestamp) via sum, and only then are derived predicates evaluated on the aggregated columns.'",
     "findings": [
-     "MEDS-DEV-C001",
-     "MEDS-DEV-C002"
+     "MEDS-DEV-C001"
     ]
    },
    {
@@ -759,9 +747,7 @@
     "url": "https://github.com/justin13601/ACES/issues/192",
     "title": "Null predicate codes are not currently correctly handled",
     "takeaway": "Open.",
-    "findings": [
-     "MEDS-DEV-C002"
-    ]
+    "findings": []
    },
    {
     "date": "2025-05-30",
@@ -772,9 +758,7 @@
     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/237",
     "title": "Abnormal Lab Tasks permit 100% accuracy",
     "takeaway": "Open. With range-only predicates (code: null) combined through and(), the creatinine cohort had no positive rows; a contributor explains that after per-timestamp aggregation and(has_lab_X, above_threshold) is true when any lab at that ...",
-    "findings": [
-     "MEDS-DEV-C002"
-    ]
+    "findings": []
    },
    {
     "date": "2025-05-06",
@@ -824,9 +808,7 @@
     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/171",
     "title": "Refactor abnormal lab predicates by separating code and its range part",
     "takeaway": "Merged 2025; the refactor that introduced the range-only predicates.",
-    "findings": [
-     "MEDS-DEV-C002"
-    ]
+    "findings": []
    },
    {
     "date": "2025-03-05",
@@ -890,9 +872,7 @@
     "url": "https://github.com/justin13601/ACES/pull/165",
     "title": "Values are now checked in other code matching modes",
     "takeaway": "Merged (listed as merged in the pull request list).",
-    "findings": [
-     "MEDS-DEV-C007"
-    ]
+    "findings": []
    },
    {
     "date": "2025-01-28",
@@ -956,9 +936,7 @@
     "url": "https://github.com/justin13601/ACES/issues/156",
     "title": "ACES: Incorrect label extraction with value_min predicate",
     "takeaway": "Closed 2025-02-17. Reported on ACES 0.6.1 with a synthetic example: four True labels where two were expected.",
-    "findings": [
-     "MEDS-DEV-C007"
-    ]
+    "findings": []
    },
    {
     "date": "2024-10-25",
@@ -2309,183 +2287,6 @@
    ]
   },
   {
-   "id": "MEDS-DEV-L004",
-   "dataset": "MEDS-DEV",
-   "dataset_title": "MEDS-DEV and ACES (general)",
-   "category": "Information leakage",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MEDS-DEV-L004/",
-   "title": "The phenotyping tasks were removed on 8 December 2026 because their label lay before the prediction time",
-   "statement": "Three tasks (phenotyping/hospital_stay/heart_failure, phenotyping/hospital_stay/septicemia, phenotyping/icu_stay/acute_kidney_failure) predicted at discharge a diagnosis recorded during the stay that had just ended. Their descriptions asked that the stay's diagnosis codes be removed from the inputs, but an ACES task cannot restrict model inputs, so models read the label: 14 results had AUROC of 0.998 or more. An audit found that removing the diagnosis codes still left other channels (past-history codes, discharge dispositions, diagnoses stamped at hospital discharge). The tasks were deleted and their results withdrawn. Any new task whose label window precedes the prediction time has the same problem.",
-   "scope": "meds-dev",
-   "dataset_version": "MEDS-DEV ec07466",
-   "etl_version": "MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1",
-   "tables": [
-    "tasks/phenotyping (removed)"
-   ],
-   "tags": [
-    "leakage:label-in-codes",
-    "leakage:late-timestamped-codes",
-    "meds-dev:task-support"
-   ],
-   "severity": "high",
-   "supported_by": [
-    "EV-0166",
-    "EV-0167"
-   ],
-   "related": [
-    {
-     "id": "MEDS-DEV-T003",
-     "relation": "related_to"
-    },
-    {
-     "id": "MEDS-DEV-L005",
-     "relation": "related_to"
-    },
-    {
-     "id": "MIMIC-IV-S006",
-     "relation": "related_to"
-    },
-    {
-     "id": "NWICU-S003",
-     "relation": "related_to"
-    },
-    {
-     "id": "MC-MED-L010",
-     "relation": "related_to"
-    },
-    {
-     "id": "ALOTT-S006",
-     "relation": "related_to"
-    },
-    {
-     "id": "INSPIRE-L004",
-     "relation": "related_to"
-    }
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "evidence": [
-    {
-     "id": "EV-0166",
-     "type": "issue",
-     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/449",
-     "title": "MEDS-DEV #449: Label leakage: 17 near-perfect AUROC results on phenotyping, ICU-transfer and decompensation tasks",
-     "source": "Medical-Event-Data-Standard/MEDS-DEV",
-     "source_date": "2026-12-07",
-     "accessed": "2026-12-08",
-     "summary": "Table of results with MIMIC-IV AUROC 1.0000 on phenotyping/hospital_stay/heart_failure, .../septicemia and phenotyping/icu_stay/acute_kidney_failure; explanation that the label lies before the prediction time. Phenotyping at discharge scored AUROC 1.0 on MIMIC-IV because the label code is at the prediction time. Audit of leaking tasks, including MIMIC-IV rows. MIMIC-IV AUROC 1.0 rows. Label-leakage report listing icu_transfer/in_hospital/first_24h on eICU at AUROC 0.9963. Near-perfect AUROC results, including the eICU ICU-transfer task. icu_transfer/in_hospital/first_24h results with AUROC above 0.99 on PICdb and eICU flagged as suspected leakage. Label-leakage audit of MEDS-DEV results. NWICU scored AUROC 0.999-1.000 on the three phenotyping tasks; a SHAP probe on NWICU phenotyping/icu_stay/acute_kidney_failure ranked the ICD-10 N17.9 code about 13x ahead of the next feature. INSPIRE phenotyping results at AUROC 0.9998-0.9999. Table rows: phenotyping/hospital_stay/heart_failure MC-MED 0.9985; phenotyping/hospital_stay/septicemia MC-MED 0.9998; 'the label lies before the prediction time'. Row 'mortality/decompensation/icu_hourly_24h | CDSL | 0.9942 | 0.9968 | 437/11'; 'Flagged by AUROC alone and not probed.' Row: 'phenotyping/hospital_stay/septicemia | ALOTT | 0.9979 | 0.9992'. Row 'phenotyping/hospital_stay/septicemia | ALOTT | 0.9979 | 0.9992'. icu_transfer/in_hospital/first_24h on PICdb: AUROC 0.9988; top features are ICU admission events. Result listed as suspected leakage. Open. Seventeen accepted results with AUROC >= 0.99 traced to task definitions, not model skill."
-    },
-    {
-     "id": "EV-0167",
-     "type": "pr",
-     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/477",
-     "title": "MEDS-DEV #477: Remove the phenotyping tasks: their inputs contain the label (#449)",
-     "source": "Medical-Event-Data-Standard/MEDS-DEV",
-     "source_date": "2026-12-08",
-     "accessed": "2026-12-08",
-     "summary": "Merged PR removing the tasks. Merged: 'Remove the phenotyping tasks: their inputs contain the label'. MEDS-DEV removed its phenotyping tasks because stay diagnoses stamped at discharge are inside the inputs of a discharge-time prediction (shown on other datasets). Removes phenotyping/hospital_stay/heart_failure, phenotyping/hospital_stay/septicemia and phenotyping/icu_stay/acute_kidney_failure. MEDS-DEV removed phenotyping tasks because discharge-stamped diagnoses were in the inputs. With the stay's diagnosis codes removed NWICU heart_failure AUROC is 0.916, with them kept 0.999 (top feature DIAGNOSIS//ICD//10CM//I509); septicemia 0.929 vs 1.000. INSPIRE heart_failure phenotyping AUROC 0.975 with the stay's diagnoses removed and 1.000 with them (top feature DIAGNOSIS//ICD//10CM//I50). Leak table: on MC-MED the top feature for the septicemia phenotyping task was ED_DIAGNOSIS//ICD//10CM//A41.9. Rows 'heart_failure | MC-MED | 0.992 | 0.999 | LAB//BNP, NT-PRO' and 'septicemia | MC-MED | 0.979 | 1.000 | ED_DIAGNOSIS//ICD//10CM//A41.9'; 'Past-history codes: on MC-MED, PMH//ICD sepsis and heart-failure codes.' Top leaking features on MC-MED. Rows 'heart_failure | ALOTT | 0.943 | 0.986 | DIAGNOSIS//ICD//10CM//I50.23', 'septicemia | ALOTT | 0.912 | 0.997 | DIAGNOSIS//ICD//10CM//A41.9', 'acute_kidney_failure | ALOTT | 0.926 | 0.982 | DIAGNOSIS//ICD//10CM//N17.9'. Leak table rows for ALOTT with the top diagnosis-code features. ALOTT leak features were DIAGNOSIS//ICD//10CM codes. ALOTT leak features. Merged 2026-12-08. The label lies before the prediction time; 'A task definition can't exclude codes from a model's inputs, so every model sees the label.' Removing diagnosis codes was not enough: past-history codes and discharge dispositions still carried the label."
-    }
-   ]
-  },
-  {
-   "id": "MEDS-DEV-L005",
-   "dataset": "MEDS-DEV",
-   "dataset_title": "MEDS-DEV and ACES (general)",
-   "category": "Information leakage",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MEDS-DEV-L005/",
-   "title": "ICU-transfer tasks on ICU-only databases measure a timestamp artefact (AUROC up to 0.999)",
-   "statement": "icu_transfer/in_hospital/first_24h reached AUROC 0.999 on PICdb and 0.996 on eICU. In these databases 99.4% and 99.8% of hospital stays contain an ICU admission; after excluding stays with an ICU admission in the first 24 hours the cohort is almost all positive, and the few negatives are mostly ICU stays stamped just before the hospital admission, which the task's windows miss. Retraining without any ICU marker still gave 0.995 and 0.992. A pull request that removes PICdb, SICdb and eICU from both ICU-transfer tasks is open, so at commit ec07466 PICdb and eICU are still listed for in_hospital/first_24h and all three for next_24h/first_24h.",
-   "scope": "meds-dev",
-   "dataset_version": "MEDS-DEV ec07466",
-   "etl_version": "MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1",
-   "tables": [
-    "icu_transfer task files"
-   ],
-   "tags": [
-    "leakage:cohort-selection",
-    "missing:partial-cohort",
-    "meds-dev:task-support"
-   ],
-   "severity": "high",
-   "affects_tasks": [
-    "icu_transfer/in_hospital/first_24h",
-    "icu_transfer/next_24h/first_24h"
-   ],
-   "supported_by": [
-    "EV-0166",
-    "EV-0307",
-    "EV-1502"
-   ],
-   "related": [
-    {
-     "id": "MEDS-DEV-L004",
-     "relation": "related_to"
-    },
-    {
-     "id": "MEDS-DEV-S005",
-     "relation": "related_to"
-    },
-    {
-     "id": "eICU-S003",
-     "relation": "related_to"
-    },
-    {
-     "id": "SICdb-S004",
-     "relation": "related_to"
-    },
-    {
-     "id": "NWICU-S005",
-     "relation": "related_to"
-    },
-    {
-     "id": "MIMIC-III-S004",
-     "relation": "related_to"
-    },
-    {
-     "id": "ALOTT-S004",
-     "relation": "related_to"
-    },
-    {
-     "id": "CDSL-S004",
-     "relation": "related_to"
-    }
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "evidence": [
-    {
-     "id": "EV-0166",
-     "type": "issue",
-     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/449",
-     "title": "MEDS-DEV #449: Label leakage: 17 near-perfect AUROC results on phenotyping, ICU-transfer and decompensation tasks",
-     "source": "Medical-Event-Data-Standard/MEDS-DEV",
-     "source_date": "2026-12-07",
-     "accessed": "2026-12-08",
-     "summary": "Table of results with MIMIC-IV AUROC 1.0000 on phenotyping/hospital_stay/heart_failure, .../septicemia and phenotyping/icu_stay/acute_kidney_failure; explanation that the label lies before the prediction time. Phenotyping at discharge scored AUROC 1.0 on MIMIC-IV because the label code is at the prediction time. Audit of leaking tasks, including MIMIC-IV rows. MIMIC-IV AUROC 1.0 rows. Label-leakage report listing icu_transfer/in_hospital/first_24h on eICU at AUROC 0.9963. Near-perfect AUROC results, including the eICU ICU-transfer task. icu_transfer/in_hospital/first_24h results with AUROC above 0.99 on PICdb and eICU flagged as suspected leakage. Label-leakage audit of MEDS-DEV results. NWICU scored AUROC 0.999-1.000 on the three phenotyping tasks; a SHAP probe on NWICU phenotyping/icu_stay/acute_kidney_failure ranked the ICD-10 N17.9 code about 13x ahead of the next feature. INSPIRE phenotyping results at AUROC 0.9998-0.9999. Table rows: phenotyping/hospital_stay/heart_failure MC-MED 0.9985; phenotyping/hospital_stay/septicemia MC-MED 0.9998; 'the label lies before the prediction time'. Row 'mortality/decompensation/icu_hourly_24h | CDSL | 0.9942 | 0.9968 | 437/11'; 'Flagged by AUROC alone and not probed.' Row: 'phenotyping/hospital_stay/septicemia | ALOTT | 0.9979 | 0.9992'. Row 'phenotyping/hospital_stay/septicemia | ALOTT | 0.9979 | 0.9992'. icu_transfer/in_hospital/first_24h on PICdb: AUROC 0.9988; top features are ICU admission events. Result listed as suspected leakage. Open. Seventeen accepted results with AUROC >= 0.99 traced to task definitions, not model skill."
-    },
-    {
-     "id": "EV-0307",
-     "type": "pr",
-     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481",
-     "title": "Medical-Event-Data-Standard/MEDS-DEV PR #481: Remove ICU-only databases (PICdb, SICdb, eICU) from the ICU-transfer tasks (#449)",
-     "source": "Medical-Event-Data-Standard/MEDS-DEV",
-     "source_date": "2026-12-08",
-     "accessed": "2026-12-08",
-     "summary": "'PICdb, SICdb and eICU are ICU databases: their patients are ICU patients'; task prevalence 0.964 on eICU for icu_transfer/in_hospital/first_24h. Open: 'Remove ICU-only databases (PICdb, SICdb, eICU) from the ICU-transfer tasks'. Open PR removing eICU from both ICU-transfer tasks; AUROC 0.992 without ICU markers. Prevalence 0.964; removal of eICU from ICU-transfer tasks proposed. Open PR: removes PICdb, SICdb and eICU from icu_transfer/next_24h/first_24h: 'SICdb was already removed from in_hospital/first_24h in an earlier audit, because its cohort was all positive.' Open proposal to remove SICdb from icu_transfer/next_24h/first_24h. ICU-only databases are removed from icu_transfer tasks; on the remaining datasets 8.0% to 47.5% of hospital stays have an ICU admission. NWICU stays listed. '8.0% (CDSL)' of hospital stays have an ICU admission. 8.0% of CDSL stays have an ICU admission. 'Deaths before an ICU admission count as negatives: 10.1% of CDSL negatives and 2.3% of NWICU negatives. These are documented as a caveat in the audit for now.' '8.0% (CDSL) to 47.5% (ALOTT)' of hospital stays have an ICU admission. 'ALOTT isn't ICU-only: 47.5% of its stays have an ICU admission. Its ICU times look date-only, though: at least 35.0% of its negatives have their only ICU stamp in the 24 h before admission.' 'Not in this PR: ALOTT isn't ICU-only ... at least 35.0% of its negatives have their only ICU stamp in the 24 h before admission. The proposed fix is a window excluding stays with an ICU admission in the 24 h before admission, on every dataset. That fix is still to be measured.' 47.5% of stays have an ICU admission; at least 35.0% of negatives have their only ICU stamp in the 24 h before admission. 'Its ICU times look date-only'. Open PR removing PICdb from both icu_transfer tasks. PICdb: 99.4% of hospital stays have an ICU admission (77 stays without); task prevalence 0.748. Evidence table and removal; PICdb_MEDS#24 raised for the timestamps. ICU-transfer prevalence and negatives. Open. On ICU-only databases nearly every hospital stay has an ICU admission; the few negatives are mostly ICU stays stamped just before the hospital admission; retraining without ICU markers still gave AUROC 0.995 and 0.992."
-    },
-    {
-     "id": "EV-1502",
-     "type": "code",
-     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/icu_transfer/in_hospital/first_24h.yaml#L14-L25",
-     "title": "MEDS-DEV task icu_transfer/in_hospital/first_24h.yaml, supported_datasets",
-     "source": "Medical-Event-Data-Standard/MEDS-DEV",
-     "source_date": "2026-12-08",
-     "accessed": "2026-12-09",
-     "summary": "Lists ALOTT, CDSL, INSPECT-OMOP, INSPIRE, MIMIC-III-CareVue, MIMIC-IV, NWICU, PICdb, eICU; comment 'Audit 2026-11: SICdb removed: its cohort has 42 samples, all positive'."
-    }
-   ]
-  },
-  {
    "id": "MEDS-DEV-L007",
    "dataset": "MEDS-DEV",
    "dataset_title": "MEDS-DEV and ACES (general)",
@@ -2566,65 +2367,6 @@
      "source_date": "2025-01-23",
      "accessed": "2026-12-09",
      "summary": "Closed 2025-03-08 with the proposal 'For now, just indicate via a list which datasets are suitable for what tasks'. Notes that eICU 'is at the hospital-stay level, not patient level'."
-    }
-   ]
-  },
-  {
-   "id": "MEDS-DEV-L006",
-   "dataset": "MEDS-DEV",
-   "dataset_title": "MEDS-DEV and ACES (general)",
-   "category": "Information leakage",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MEDS-DEV-L006/",
-   "title": "Deaths at or before the prediction time were a shortcut in new-diagnosis and progression tasks until the 2026-11 audit",
-   "statement": "Until the November 2026 audit, 59 new-diagnosis and disease-progression tasks kept patients who had died at or before the prediction time; such patients can never have the outcome, and the death code in the input identified them. On MIMIC-IV progression tasks, removing death codes from the inputs cost up to 0.069 AUROC. The merged fix adds death: (None, 0) to the input window. Deaths inside the target window still count as outcome-free negatives; variants that exclude them are only proposed.",
-   "scope": "meds-dev",
-   "dataset_version": "MEDS-DEV ec07466",
-   "etl_version": "MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1",
-   "tables": [
-    "new_diagnosis and disease_progression task files"
-   ],
-   "tags": [
-    "leakage:label-in-codes",
-    "leakage:death-source",
-    "missing:informative"
-   ],
-   "severity": "medium",
-   "affects_tasks": [
-    "new_diagnosis",
-    "disease_progression"
-   ],
-   "supported_by": [
-    "EV-0405",
-    "EV-1503"
-   ],
-   "related": [
-    {
-     "id": "MEDS-DEV-M003",
-     "relation": "related_to"
-    }
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "evidence": [
-    {
-     "id": "EV-0405",
-     "type": "pr",
-     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/404",
-     "title": "Medical-Event-Data-Standard/MEDS-DEV PR #404: Task audit 2026-11 (rounds 1-2): definition fixes only, no variant files",
-     "source": "Medical-Event-Data-Standard/MEDS-DEV",
-     "source_date": "2026-12-02",
-     "accessed": "2026-12-08",
-     "summary": "Task audit that dropped eICU from the long fixed-horizon mortality tasks. 'Fixed-horizon and post-discharge mortality drop CDSL, eICU, HIRID, MC-MED and PICdb, which don't record deaths up to the horizon.' Fixed-horizon and post-discharge mortality drop HIRID. 'In-hospital ICU transfer drops SICdb (42 samples, all positive, so AUROC is undefined).' 'MC-MED maps it to its ED diagnoses and its past-medical-history codes (PMH//ICD), which recorded existing disease the exclusion missed.' Fixed-horizon and post-discharge mortality drop CDSL. Merged 2026-12-02. Sex-specific outcomes restricted by patient_demographics; <disease>_history exclusion predicates; deaths at or before the prediction time excluded; datasets without death follow-up dropped from fixed-horizon and post-discharge mortality; SICdb dropped from in-hospital ICU transfer."
-    },
-    {
-     "id": "EV-1503",
-     "type": "pr",
-     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/398",
-     "title": "MEDS-DEV PR #398: Task audit 2026-11 (rounds 1-2): definition fixes, follow-up and death-censored variants",
-     "source": "Medical-Event-Data-Standard/MEDS-DEV",
-     "source_date": "2026-12-02",
-     "accessed": "2026-12-09",
-     "summary": "Open. Proposes <task>_followed.yaml (a record after the target window is required) and <task>_death_censored.yaml variants; 'requiring follow-up drops every patient who died'."
     }
    ]
   },
@@ -2963,10 +2705,6 @@
     {
      "id": "MEDS-DEV-M001",
      "relation": "related_to"
-    },
-    {
-     "id": "MEDS-DEV-L006",
-     "relation": "related_to"
     }
    ],
    "verification": "verified",
@@ -3174,10 +2912,6 @@
    "related": [
     {
      "id": "MEDS-DEV-T001",
-     "relation": "related_to"
-    },
-    {
-     "id": "MEDS-DEV-L004",
      "relation": "related_to"
     },
     {
@@ -3470,96 +3204,6 @@
    ]
   },
   {
-   "id": "MEDS-DEV-T006",
-   "dataset": "MEDS-DEV",
-   "dataset_title": "MEDS-DEV and ACES (general)",
-   "category": "Time and structure",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MEDS-DEV-T006/",
-   "title": "ACES 0.8.0 and 0.8.1 dropped MEDS_BIRTH rows, so age filters kept children; fixed in 0.8.2",
-   "statement": "ACES 0.8.0 removed MEDS_BIRTH rows before predicates were evaluated, to keep them out of _ANY_EVENT. A predicate on MEDS_BIRTH then matched nothing, so the usual child exclusion (no birth in the 18 years before the trigger) kept children, and _RECORD_START moved from the birth date to the first real event. ACES 0.8.2 restored the rows: MEDS_BIRTH matches again and _RECORD_START is the birth date, while _ANY_EVENT still does not count birth rows (before 0.8.0 it did, inflating event-count gates by one). MEDS-DEV pinned 0.8.1 for a short time in November 2026 before 0.8.2; cohorts of age-filtered tasks extracted with 0.8.0 or 0.8.1 must be re-extracted.",
-   "scope": "meds-dev",
-   "dataset_version": "ACES 0.8.2",
-   "etl_version": "ACES 0.8.2 (commit 0634ed5)",
-   "tables": [
-    "ACES predicates dataframe"
-   ],
-   "tags": [
-    "etl:known-bug",
-    "etl:version-drift"
-   ],
-   "severity": "medium",
-   "affects_tasks": [
-    "abnormal_lab/blood_chemistry/elevated_creatinine/first_24h",
-    "abnormal_lab/blood_chemistry/hyponatremia/first_24h",
-    "abnormal_lab/blood_chemistry/metabolic_acidosis/first_24h",
-    "abnormal_lab/cbc/anemia/first_24h",
-    "abnormal_lab/cbc/leukocytosis/first_24h",
-    "abnormal_lab/cbc/thrombocytopenia/first_24h",
-    "abnormal_lab/vital/hypotension/first_24h",
-    "new_diagnosis/sliding_monthly"
-   ],
-   "supported_by": [
-    "EV-1483",
-    "EV-1484",
-    "EV-1485",
-    "EV-0471"
-   ],
-   "related": [
-    {
-     "id": "MEDS-DEV-T007",
-     "relation": "related_to"
-    },
-    {
-     "id": "MEDS-DEV-S013",
-     "relation": "related_to"
-    }
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "evidence": [
-    {
-     "id": "EV-1483",
-     "type": "release-notes",
-     "url": "https://github.com/justin13601/ACES/releases/tag/0.8.0",
-     "title": "ACES release 0.8.0",
-     "source": "justin13601/ACES",
-     "source_date": "2026-11-18",
-     "accessed": "2026-12-09",
-     "summary": "Behaviour changes: chronological temporal window bounds (#209), MEDS_BIRTH rows dropped before predicates are evaluated (#207), _RECORD_START moved to the first event other than MEDS_BIRTH; new descendants_of codes, trigger every/until, regex/any in other_cols, pruning of unmatched events."
-    },
-    {
-     "id": "EV-1484",
-     "type": "release-notes",
-     "url": "https://github.com/justin13601/ACES/releases/tag/0.8.2",
-     "title": "ACES release 0.8.2",
-     "source": "justin13601/ACES",
-     "source_date": "2026-11-20",
-     "accessed": "2026-12-09",
-     "summary": "'In 0.8.0 and 0.8.1, MEDS_BIRTH rows were dropped completely ... That silently broke the usual ways to exclude children.' Restored in 0.8.2; _ANY_EVENT still does not count birth rows. 'If you ran age-filtered MEDS tasks with 0.8.0 or 0.8.1, re-extract them with 0.8.2.'"
-    },
-    {
-     "id": "EV-1485",
-     "type": "docs",
-     "url": "https://github.com/justin13601/ACES/blob/0634ed5b3b2c22e33a0ef4a6677da83a6fdfc943/README.md#L264-L274",
-     "title": "ACES README, Special Predicates",
-     "source": "justin13601/ACES",
-     "source_date": "2026-11-20",
-     "accessed": "2026-12-09",
-     "summary": "_ANY_EVENT, _RECORD_START and _RECORD_END; for MEDS data MEDS_BIRTH rows do not count toward _ANY_EVENT, _RECORD_START is the birth timestamp, and code: MEDS_BIRTH matches them."
-    },
-    {
-     "id": "EV-0471",
-     "type": "pr",
-     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/375",
-     "title": "MEDS-DEV #375: from Claude: Add 215 literature-cited tasks and diagnosis-group predicates; pin ACES 0.8.2",
-     "source": "Medical-Event-Data-Standard/MEDS-DEV",
-     "source_date": "2026-11-20",
-     "accessed": "2026-12-08",
-     "summary": "'Not added: AUMCdb, HIRID and Zigong (no diagnosis codes with these ICD roots).' 'AUMCdb has no ward-to-ICU transfers'. Listing rule: predicates defined and 'a non-empty cohort with at least one positive label. Up to 12 shards per dataset were run'; AUMCdb 34 new tasks. 'AUMCdb has no ward-to-ICU transfers'; 'Not added: AUMCdb, HIRID and Zigong (no diagnosis codes with these ICD roots)'. No diagnosis-group predicates added for AUMCdb. Original listing rule: non-empty cohort with at least one positive. Diagnosis-group predicates were 'Not added: AUMCdb, HIRID and Zigong (no diagnosis codes with these ICD roots)'. No diagnosis-group predicates were added for HIRID. Merged 2026-11-23. Describes how supported_datasets was decided, the diagnosis-group regexes, the ACES pin and the limits of the 100-patient MIMIC-IV demo."
-    }
-   ]
-  },
-  {
    "id": "MEDS-DEV-T007",
    "dataset": "MEDS-DEV",
    "dataset_title": "MEDS-DEV and ACES (general)",
@@ -3593,10 +3237,6 @@
    ],
    "related": [
     {
-     "id": "MEDS-DEV-T006",
-     "relation": "related_to"
-    },
-    {
      "id": "CDSL-E003",
      "relation": "related_to"
     },
@@ -3627,60 +3267,6 @@
      "source_date": "2026-12-08",
      "accessed": "2026-12-09",
      "summary": "birth: AGE_AT_ADMISSION with value_max 18 (exclusive). birth: AGE_AT_ADMISSION value_max 18. Comment: 'No MEDS_BIRTH: CDSL records the age in whole years at admission ... so birth matches an age below 18 at that admission'."
-    }
-   ]
-  },
-  {
-   "id": "MEDS-DEV-T008",
-   "dataset": "MEDS-DEV",
-   "dataset_title": "MEDS-DEV and ACES (general)",
-   "category": "Time and structure",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MEDS-DEV-T008/",
-   "title": "Before ACES 0.8.0, index_timestamp: end on a backward-defined window returned the window start",
-   "statement": "For a window defined backwards from its end (start: end - 24h, end: trigger), ACES before 0.8.0 named the bounds by anchor role, and index_timestamp: end returned the window's start. Every prediction time was shifted earlier by the window length, without an error. ACES 0.8.0 made temporal window bounds chronological. Label files produced with earlier versions from such configs have wrong prediction times.",
-   "scope": "meds-dev",
-   "dataset_version": "ACES 0.8.2",
-   "etl_version": "ACES 0.8.2 (commit 0634ed5)",
-   "tables": [
-    "WindowConfig"
-   ],
-   "tags": [
-    "etl:known-bug",
-    "etl:version-drift"
-   ],
-   "severity": "medium",
-   "supported_by": [
-    "EV-1487",
-    "EV-1483"
-   ],
-   "related": [
-    {
-     "id": "MEDS-DEV-S013",
-     "relation": "related_to"
-    }
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "evidence": [
-    {
-     "id": "EV-1487",
-     "type": "issue",
-     "url": "https://github.com/justin13601/ACES/issues/196",
-     "title": "ACES #196: Index timestamp being set as start of window when defined as end in config",
-     "source": "justin13601/ACES",
-     "source_date": "2026-02-13",
-     "accessed": "2026-12-09",
-     "summary": "Closed 2026-11-18. Config with 'start: end - 24h, end: trigger, index_timestamp: end' yielded prediction times at the start of the input window."
-    },
-    {
-     "id": "EV-1483",
-     "type": "release-notes",
-     "url": "https://github.com/justin13601/ACES/releases/tag/0.8.0",
-     "title": "ACES release 0.8.0",
-     "source": "justin13601/ACES",
-     "source_date": "2026-11-18",
-     "accessed": "2026-12-09",
-     "summary": "Behaviour changes: chronological temporal window bounds (#209), MEDS_BIRTH rows dropped before predicates are evaluated (#207), _RECORD_START moved to the first event other than MEDS_BIRTH; new descendants_of codes, trigger every/until, regex/any in other_cols, pruning of unmatched events."
     }
    ]
   },
@@ -3898,10 +3484,6 @@
     {
      "id": "MEDS-DEV-T001",
      "relation": "related_to"
-    },
-    {
-     "id": "MEDS-DEV-C002",
-     "relation": "related_to"
     }
    ],
    "verification": "verified",
@@ -3950,100 +3532,6 @@
    ]
   },
   {
-   "id": "MEDS-DEV-C002",
-   "dataset": "MEDS-DEV",
-   "dataset_title": "MEDS-DEV and ACES (general)",
-   "category": "Coding systems, units and values",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MEDS-DEV-C002/",
-   "title": "Range-only predicates (code: null) do not work: the 2025 abnormal-lab tasks gave all-negative labels",
-   "statement": "In March 2025 the abnormal-lab tasks were refactored so that datasets gave only a code and the task gave a code-less value range, joined by and(). ACES does not support predicates with code: null: the null criterion made every row false, and even without that the per-timestamp evaluation would be wrong. On full MIMIC-IV the default creatinine config gave a cohort with no positive rows, and results submitted on these tasks in May 2025 were flagged for permitting 100% accuracy. The task files were reverted in October 2025 to the earlier form in which each dataset repeats code and threshold. The ACES issues remain open.",
-   "scope": "meds-dev",
-   "dataset_version": "ACES 0.8.2",
-   "etl_version": "ACES 0.8.2 (commit 0634ed5)",
-   "tables": [
-    "PlainPredicateConfig"
-   ],
-   "tags": [
-    "etl:known-bug",
-    "meds-dev:predicates"
-   ],
-   "severity": "high",
-   "affects_tasks": [
-    "abnormal_lab"
-   ],
-   "supported_by": [
-    "EV-1522",
-    "EV-1523",
-    "EV-1524",
-    "EV-1525",
-    "EV-1519"
-   ],
-   "related": [
-    {
-     "id": "MEDS-DEV-C001",
-     "relation": "related_to"
-    },
-    {
-     "id": "MEDS-DEV-C004",
-     "relation": "related_to"
-    }
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "evidence": [
-    {
-     "id": "EV-1522",
-     "type": "issue",
-     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/237",
-     "title": "MEDS-DEV #237: Abnormal Lab Tasks permit 100% accuracy",
-     "source": "Medical-Event-Data-Standard/MEDS-DEV",
-     "source_date": "2025-05-30",
-     "accessed": "2026-12-09",
-     "summary": "Open. With range-only predicates (code: null) combined through and(), the creatinine cohort had no positive rows; a contributor explains that after per-timestamp aggregation and(has_lab_X, above_threshold) is true when any lab at that timestamp is above the threshold."
-    },
-    {
-     "id": "EV-1523",
-     "type": "pr",
-     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/254",
-     "title": "MEDS-DEV PR #254: Reverting to old abnormal labs ACES configs and corresponding MIMIC-IV predicates",
-     "source": "Medical-Event-Data-Standard/MEDS-DEV",
-     "source_date": "2025-10-14",
-     "accessed": "2026-12-09",
-     "summary": "Merged. 'The current implementation of ACES neither support null code predicates nor range only predicates, resulting in the current abnormal labs ACES configs to produce incorrect cohorts'."
-    },
-    {
-     "id": "EV-1524",
-     "type": "pr",
-     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/171",
-     "title": "MEDS-DEV PR #171: Refactor abnormal lab predicates by separating code and its range part",
-     "source": "Medical-Event-Data-Standard/MEDS-DEV",
-     "source_date": "2025-03-08",
-     "accessed": "2026-12-09",
-     "summary": "Merged 2025; the refactor that introduced the range-only predicates."
-    },
-    {
-     "id": "EV-1525",
-     "type": "issue",
-     "url": "https://github.com/justin13601/ACES/issues/192",
-     "title": "ACES #192: Null predicate codes are not currently correctly handled",
-     "source": "justin13601/ACES",
-     "source_date": "2025-10-02",
-     "accessed": "2026-12-09",
-     "summary": "Open."
-    },
-    {
-     "id": "EV-1519",
-     "type": "issue",
-     "url": "https://github.com/justin13601/ACES/issues/193",
-     "title": "ACES #193: Addressing issues with abnormal labs from MEDS-DEV",
-     "source": "justin13601/ACES",
-     "source_date": "2025-10-02",
-     "accessed": "2026-12-09",
-     "summary": "Open. 'plain predicates are evaluated per-row, then rows are aggregated by (subject_id, timestamp) via sum, and only then are derived predicates evaluated on the aggregated columns.'"
-    }
-   ]
-  },
-  {
    "id": "MEDS-DEV-C004",
    "dataset": "MEDS-DEV",
    "dataset_title": "MEDS-DEV and ACES (general)",
@@ -4076,10 +3564,6 @@
     "EV-1532"
    ],
    "related": [
-    {
-     "id": "MEDS-DEV-C002",
-     "relation": "related_to"
-    },
     {
      "id": "MEDS-DEV-E005",
      "relation": "related_to"
@@ -4450,62 +3934,6 @@
      "source_date": "2026-11-20",
      "accessed": "2026-12-08",
      "summary": "'Not added: AUMCdb, HIRID and Zigong (no diagnosis codes with these ICD roots).' 'AUMCdb has no ward-to-ICU transfers'. Listing rule: predicates defined and 'a non-empty cohort with at least one positive label. Up to 12 shards per dataset were run'; AUMCdb 34 new tasks. 'AUMCdb has no ward-to-ICU transfers'; 'Not added: AUMCdb, HIRID and Zigong (no diagnosis codes with these ICD roots)'. No diagnosis-group predicates added for AUMCdb. Original listing rule: non-empty cohort with at least one positive. Diagnosis-group predicates were 'Not added: AUMCdb, HIRID and Zigong (no diagnosis codes with these ICD roots)'. No diagnosis-group predicates were added for HIRID. Merged 2026-11-23. Describes how supported_datasets was decided, the diagnosis-group regexes, the ACES pin and the limits of the 100-patient MIMIC-IV demo."
-    }
-   ]
-  },
-  {
-   "id": "MEDS-DEV-C007",
-   "dataset": "MEDS-DEV",
-   "dataset_title": "MEDS-DEV and ACES (general)",
-   "category": "Coding systems, units and values",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MEDS-DEV-C007/",
-   "title": "Before February 2025, ACES ignored value ranges on regex and 'any' code predicates",
-   "statement": "With ACES 0.6.1 a predicate that combined a regex code with value_min returned true for every row matching the code: 'the values are not checked for regexes'. The fix ('Values are now checked in other code matching modes') was merged on 17 February 2025. Labels of value-based tasks extracted with older ACES versions from regex or list predicates are all positive wherever the code occurs.",
-   "scope": "meds-dev",
-   "dataset_version": "ACES 0.8.2",
-   "etl_version": "ACES 0.8.2 (commit 0634ed5)",
-   "tables": [
-    "PlainPredicateConfig"
-   ],
-   "tags": [
-    "etl:known-bug"
-   ],
-   "severity": "low",
-   "affects_tasks": [
-    "abnormal_lab"
-   ],
-   "supported_by": [
-    "EV-1536",
-    "EV-1537"
-   ],
-   "related": [
-    {
-     "id": "MEDS-DEV-S013",
-     "relation": "related_to"
-    }
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "evidence": [
-    {
-     "id": "EV-1536",
-     "type": "issue",
-     "url": "https://github.com/justin13601/ACES/issues/156",
-     "title": "ACES #156: ACES: Incorrect label extraction with value_min predicate",
-     "source": "justin13601/ACES",
-     "source_date": "2024-12-18",
-     "accessed": "2026-12-09",
-     "summary": "Closed 2025-02-17. Reported on ACES 0.6.1 with a synthetic example: four True labels where two were expected."
-    },
-    {
-     "id": "EV-1537",
-     "type": "pr",
-     "url": "https://github.com/justin13601/ACES/pull/165",
-     "title": "ACES PR #165: Values are now checked in other code matching modes",
-     "source": "justin13601/ACES",
-     "source_date": "2025-02-17",
-     "accessed": "2026-12-09",
-     "summary": "Merged (listed as merged in the pull request list)."
     }
    ]
   },
@@ -4975,10 +4403,6 @@
     "EV-0307"
    ],
    "related": [
-    {
-     "id": "MEDS-DEV-L005",
-     "relation": "related_to"
-    },
     {
      "id": "HiRID-S002",
      "relation": "related_to"
@@ -5896,14 +5320,6 @@
     "EV-1464"
    ],
    "related": [
-    {
-     "id": "MEDS-DEV-T006",
-     "relation": "related_to"
-    },
-    {
-     "id": "MEDS-DEV-T008",
-     "relation": "related_to"
-    },
     {
      "id": "MEDS-DEV-M005",
      "relation": "related_to"

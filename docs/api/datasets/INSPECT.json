@@ -1,6 +1,6 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-09",
+ "last_checked": "2026-12-10",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "registry": {
   "id": "INSPECT",
@@ -1651,69 +1651,6 @@
    ],
    "limits_capabilities": [
     "diagnosis_codes"
-   ]
-  },
-  {
-   "id": "INSPECT-C003",
-   "dataset": "INSPECT",
-   "dataset_title": "INSPECT",
-   "category": "Coding systems, units and values",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPECT-C003/",
-   "title": "OMOP_MEDS before 0.7.0 dropped categorical results and built some codes from concept IDs on INSPECT",
-   "statement": "On INSPECT with 0.6.0, about 11.1M observation rows and 2.1M measurement rows with only a categorical value lost it, and about 15k drug_exposure, 5k drug_era and 23k condition_era codes ended in a concept ID, some colliding with real SNOMED codes. Both were fixed in 0.7.0.",
-   "scope": "etl",
-   "dataset_version": "v1.2 (Redivis INSPECT EHR)",
-   "etl_version": "OMOP_MEDS 0.6.0",
-   "observed_in": [
-    "OMOP_MEDS@v0.6.0"
-   ],
-   "mitigated_by": [
-    "OMOP_MEDS@v0.7.0"
-   ],
-   "tags": [
-    "etl:known-bug",
-    "missing:etl-dropped",
-    "etl:version-drift"
-   ],
-   "severity": "medium",
-   "supported_by": [
-    "EV-0891",
-    "EV-0892",
-    "EV-0893"
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "evidence": [
-    {
-     "id": "EV-0891",
-     "type": "issue",
-     "url": "https://github.com/rvandewater/OMOP_MEDS/issues/50",
-     "title": "OMOP_MEDS #50: Categorical results are dropped from measurement and observation",
-     "source": "rvandewater/OMOP_MEDS",
-     "source_date": "2026-11-28",
-     "accessed": "2026-12-09",
-     "summary": "Counts on INSPECT. Issue with counts."
-    },
-    {
-     "id": "EV-0892",
-     "type": "issue",
-     "url": "https://github.com/rvandewater/OMOP_MEDS/issues/48",
-     "title": "OMOP_MEDS #48: Event codes built from concept_id collide with real codes",
-     "source": "rvandewater/OMOP_MEDS",
-     "source_date": "2026-11-28",
-     "accessed": "2026-12-09",
-     "summary": "Counts and collisions on INSPECT. Issue with counts."
-    },
-    {
-     "id": "EV-0893",
-     "type": "docs",
-     "url": "https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/upgrading.md",
-     "title": "OMOP_MEDS docs: upgrading (v0.7.0)",
-     "source": "rvandewater/OMOP_MEDS",
-     "source_date": "2026-12-02",
-     "accessed": "2026-12-09",
-     "summary": "0.7.0 changes. 0.7.0: guard on by default (PRs #98, #104). 0.7.0 change. 0.6.x vs 0.7.0. 0.7.0 breaking change. 0.6.x unit. Upgrade notes."
-    }
    ]
   },
   {

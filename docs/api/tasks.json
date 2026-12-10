@@ -1,6 +1,6 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-09",
+ "last_checked": "2026-12-10",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "meds_dev_commit": "ec074667122d11295a34cf8743fd713b45f00a81",
  "source": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV",
@@ -314,7 +314,6 @@
       "EHRSHOT-L004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -346,7 +345,6 @@
       "EHRSHOT-L004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -1207,8 +1205,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 5
     },
@@ -1237,8 +1234,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 5
     },
@@ -5880,7 +5876,6 @@
       "EHRSHOT-L004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-C008",
       "EHRSHOT-I004"
@@ -5913,7 +5908,6 @@
       "EHRSHOT-L004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-C008",
       "EHRSHOT-I004"
@@ -8621,8 +8615,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 5
     },
@@ -8649,8 +8642,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 5
     },
@@ -9505,7 +9497,6 @@
       "EHRSHOT-L004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-C008",
       "EHRSHOT-I004"
@@ -9540,7 +9531,6 @@
       "EHRSHOT-L004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-C008",
       "EHRSHOT-I004"
@@ -10505,7 +10495,6 @@
       "EHRSHOT-L004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-C003",
       "EHRSHOT-I004"
@@ -10538,7 +10527,6 @@
       "EHRSHOT-L004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-C003",
       "EHRSHOT-I004"
@@ -13271,8 +13259,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 5
     },
@@ -13299,8 +13286,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 5
     },
@@ -14141,7 +14127,6 @@
       "EHRSHOT-L004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -14175,7 +14160,6 @@
       "EHRSHOT-L004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -15043,8 +15027,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 5
     },
@@ -15071,8 +15054,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 5
     },
@@ -15912,7 +15894,6 @@
       "EHRSHOT-L004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -15944,7 +15925,6 @@
       "EHRSHOT-L004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -18635,8 +18615,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 5
     },
@@ -18663,8 +18642,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 5
     },
@@ -19466,7 +19444,6 @@
       "EHRSHOT-L004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-M007"
      ],
      "n_high_threats": 4
@@ -19497,7 +19474,6 @@
       "EHRSHOT-L004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-M007"
      ],
      "n_high_threats": 4
@@ -20390,7 +20366,6 @@
       "EHRSHOT-L004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004",
       "EHRSHOT-M007"
@@ -20423,7 +20398,6 @@
       "EHRSHOT-L004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004",
       "EHRSHOT-M007"
@@ -21362,7 +21336,6 @@
       "EHRSHOT-L004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-M007"
      ],
      "n_high_threats": 5
@@ -21395,7 +21368,6 @@
       "EHRSHOT-L004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-M007"
      ],
      "n_high_threats": 5
@@ -22350,7 +22322,6 @@
       "EHRSHOT-L004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-M007"
      ],
      "n_high_threats": 5
@@ -22383,7 +22354,6 @@
       "EHRSHOT-L004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-M007"
      ],
      "n_high_threats": 5
@@ -71377,8 +71347,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-C007",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 5
     },
@@ -71404,8 +71373,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-C007",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 5
     },
@@ -72042,8 +72010,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-C007",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 4
     },
@@ -72068,8 +72035,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-C007",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 4
     },
@@ -72701,8 +72667,7 @@
       "EHRSHOT-T004",
       "EHRSHOT-C006",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 4
     },
@@ -72725,8 +72690,7 @@
       "EHRSHOT-T004",
       "EHRSHOT-C006",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 4
     },
@@ -73378,8 +73342,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 4
     },
@@ -73411,8 +73374,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 4
     },
@@ -74156,8 +74118,7 @@
       "EHRSHOT-T004",
       "EHRSHOT-C006",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 4
     },
@@ -74180,8 +74141,7 @@
       "EHRSHOT-T004",
       "EHRSHOT-C006",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 4
     },
@@ -74769,8 +74729,7 @@
       "EHRSHOT-T004",
       "EHRSHOT-C006",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 5
     },
@@ -74794,8 +74753,7 @@
       "EHRSHOT-T004",
       "EHRSHOT-C006",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 5
     },
@@ -84190,8 +84148,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 4
     },
@@ -84222,8 +84179,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 4
     },
@@ -84960,8 +84916,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-C007",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 3
     },
@@ -84986,8 +84941,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-C007",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 3
     },
@@ -85624,8 +85578,7 @@
       "EHRSHOT-T004",
       "EHRSHOT-C006",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 4
     },
@@ -85650,8 +85603,7 @@
       "EHRSHOT-T004",
       "EHRSHOT-C006",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 4
     },
@@ -86274,8 +86226,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-C007",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 3
     },
@@ -86300,8 +86251,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-C007",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 3
     },
@@ -86938,8 +86888,7 @@
       "EHRSHOT-T004",
       "EHRSHOT-C006",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 4
     },
@@ -86964,8 +86913,7 @@
       "EHRSHOT-T004",
       "EHRSHOT-C006",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 4
     },
@@ -87588,8 +87536,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-C007",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 3
     },
@@ -87614,8 +87561,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-C007",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 3
     },
@@ -88250,8 +88196,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-C007",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 3
     },
@@ -88276,8 +88221,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-C007",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 3
     },
@@ -92282,8 +92226,7 @@
       "EHRSHOT-T004",
       "EHRSHOT-C006",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 4
     },
@@ -92309,8 +92252,7 @@
       "EHRSHOT-T004",
       "EHRSHOT-C006",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 4
     },
@@ -92940,7 +92882,6 @@
       "EHRSHOT-M006",
       "EHRSHOT-T003",
       "EHRSHOT-C006",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -92964,7 +92905,6 @@
       "EHRSHOT-M006",
       "EHRSHOT-T003",
       "EHRSHOT-C006",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -94990,7 +94930,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -95016,7 +94955,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -95693,7 +95631,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -95719,7 +95656,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -96397,7 +96333,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -96423,7 +96358,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -97126,7 +97060,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -97152,7 +97085,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -97862,7 +97794,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -97891,7 +97822,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -98628,7 +98558,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -98657,7 +98586,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -99390,7 +99318,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -99419,7 +99346,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -100157,7 +100083,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -100186,7 +100111,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -100922,7 +100846,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -100951,7 +100874,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -101693,7 +101615,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -101722,7 +101643,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -102473,7 +102393,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -102502,7 +102421,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -103225,7 +103143,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -103251,7 +103168,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -103943,7 +103859,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -103969,7 +103884,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -104647,7 +104561,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -104673,7 +104586,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -105353,7 +105265,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -105381,7 +105292,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -106064,7 +105974,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -106090,7 +105999,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -106787,7 +106695,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -106815,7 +106722,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -107504,7 +107410,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -107532,7 +107437,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -108221,7 +108125,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -108249,7 +108152,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -108933,7 +108835,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -108959,7 +108860,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -109635,7 +109535,6 @@
       "EHRSHOT-M006",
       "EHRSHOT-T003",
       "EHRSHOT-C006",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -109659,7 +109558,6 @@
       "EHRSHOT-M006",
       "EHRSHOT-T003",
       "EHRSHOT-C006",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -110321,7 +110219,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -110347,7 +110244,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -111034,7 +110930,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -111062,7 +110957,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -111751,7 +111645,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -111779,7 +111672,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -112468,7 +112360,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -112496,7 +112387,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -113186,7 +113076,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -113214,7 +113103,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -113901,7 +113789,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -113929,7 +113816,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -114615,7 +114501,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -114643,7 +114528,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -115334,7 +115218,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -115360,7 +115243,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -116050,7 +115932,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -116076,7 +115957,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -116761,7 +116641,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -116787,7 +116666,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -117471,7 +117349,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -117499,7 +117376,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -118188,7 +118064,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -118214,7 +118089,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -118907,7 +118781,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -118935,7 +118808,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -119625,7 +119497,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -119651,7 +119522,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -120341,7 +120211,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -120369,7 +120238,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -121053,7 +120921,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -121081,7 +120948,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -121767,7 +121633,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -121793,7 +121658,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -122486,7 +122350,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -122514,7 +122377,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -123197,7 +123059,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -123225,7 +123086,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -123918,7 +123778,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -123944,7 +123803,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -124633,7 +124491,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -124659,7 +124516,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -125345,7 +125201,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -125371,7 +125226,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -126055,7 +125909,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -126083,7 +125936,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -126779,7 +126631,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -126807,7 +126658,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -127500,7 +127350,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -127526,7 +127375,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -128210,7 +128058,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -128236,7 +128083,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -128929,7 +128775,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -128957,7 +128802,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -129650,7 +129494,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -129678,7 +129521,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -130364,7 +130206,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -130390,7 +130231,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -131087,7 +130927,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -131113,7 +130952,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -131798,7 +131636,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -131826,7 +131663,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -132520,7 +132356,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -132548,7 +132383,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -133240,7 +133074,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -133268,7 +133101,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -133946,7 +133778,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -133972,7 +133803,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -134659,7 +134489,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -134685,7 +134514,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -135376,7 +135204,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -135404,7 +135231,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -136095,7 +135921,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -136121,7 +135946,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -136798,7 +136622,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -136824,7 +136647,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -137515,7 +137337,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -137543,7 +137364,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -138226,7 +138046,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -138254,7 +138073,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -138947,7 +138765,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -138975,7 +138792,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -139662,7 +139478,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -139690,7 +139505,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -140380,7 +140194,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -140408,7 +140221,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -141096,7 +140908,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -141122,7 +140933,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -141808,7 +141618,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -141834,7 +141643,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -142522,7 +142330,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -142548,7 +142355,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -143239,7 +143045,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -143267,7 +143072,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -143952,7 +143756,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -143978,7 +143781,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -144665,7 +144467,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -144693,7 +144494,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -145381,7 +145181,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -145409,7 +145208,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -146105,7 +145903,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -146133,7 +145930,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -146819,7 +146615,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -146847,7 +146642,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -147533,7 +147327,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -147559,7 +147352,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -148248,7 +148040,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -148276,7 +148067,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -148963,7 +148753,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -148991,7 +148780,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -149681,7 +149469,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -149709,7 +149496,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -150396,7 +150182,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -150424,7 +150209,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -151109,7 +150893,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -151137,7 +150920,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -151828,7 +151610,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -151856,7 +151637,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -152552,7 +152332,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -152580,7 +152359,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -153269,7 +153047,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -153297,7 +153074,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -153982,7 +153758,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -154008,7 +153783,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -154695,7 +154469,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -154721,7 +154494,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -155406,7 +155178,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -155432,7 +155203,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -156124,7 +155894,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -156152,7 +155921,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -156836,7 +156604,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -156864,7 +156631,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -157562,7 +157328,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -157590,7 +157355,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -158272,7 +158036,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -158298,7 +158061,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -158990,7 +158752,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -159016,7 +158777,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -159704,7 +159464,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -159732,7 +159491,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -160417,7 +160175,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -160445,7 +160202,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -161134,7 +160890,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -161162,7 +160917,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -161851,7 +161605,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -161877,7 +161630,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -162565,7 +162317,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -162593,7 +162344,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -163283,7 +163033,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -163311,7 +163060,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -164002,7 +163750,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -164030,7 +163777,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -164717,7 +164463,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -164743,7 +164488,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -165425,7 +165169,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -165451,7 +165194,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -166138,7 +165880,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -166164,7 +165905,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -166859,7 +166599,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -166885,7 +166624,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -167576,7 +167314,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -167602,7 +167339,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -168287,7 +168023,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -168315,7 +168050,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -169006,7 +168740,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -169034,7 +168767,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -169715,7 +169447,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -169743,7 +169474,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -171133,8 +170863,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 4
     },
@@ -171164,8 +170893,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-L004",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 4
     },
@@ -173889,7 +173617,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L007",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -173917,7 +173644,6 @@
       "EHRSHOT-C006",
       "EHRSHOT-L007",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -174549,7 +174275,6 @@
       "EHRSHOT-T004",
       "EHRSHOT-C006",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-I004"
      ],
      "n_high_threats": 3
@@ -174574,7 +174299,6 @@
       "EHRSHOT-T004",
       "EHRSHOT-C006",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-I004"
      ],
      "n_high_threats": 3
@@ -175215,7 +174939,6 @@
       "EHRSHOT-T004",
       "EHRSHOT-C006",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-I004"
      ],
      "n_high_threats": 3
@@ -175240,7 +174963,6 @@
       "EHRSHOT-T004",
       "EHRSHOT-C006",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-I004"
      ],
      "n_high_threats": 3
@@ -175881,7 +175603,6 @@
       "EHRSHOT-T004",
       "EHRSHOT-C006",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-I004"
      ],
      "n_high_threats": 3
@@ -175904,7 +175625,6 @@
       "EHRSHOT-T004",
       "EHRSHOT-C006",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-I004"
      ],
      "n_high_threats": 3
@@ -176548,7 +176268,6 @@
       "EHRSHOT-T004",
       "EHRSHOT-C006",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-I004"
      ],
      "n_high_threats": 3
@@ -176573,7 +176292,6 @@
       "EHRSHOT-T004",
       "EHRSHOT-C006",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-I004"
      ],
      "n_high_threats": 3
@@ -177220,7 +176938,6 @@
       "EHRSHOT-T004",
       "EHRSHOT-C006",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -177248,7 +176965,6 @@
       "EHRSHOT-T004",
       "EHRSHOT-C006",
       "EHRSHOT-T002",
-      "EHRSHOT-T005",
       "EHRSHOT-T007",
       "EHRSHOT-I004"
      ],
@@ -178514,8 +178230,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-C007",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 3
     },
@@ -178538,8 +178253,7 @@
       "EHRSHOT-C006",
       "EHRSHOT-C007",
       "EHRSHOT-T001",
-      "EHRSHOT-T002",
-      "EHRSHOT-T005"
+      "EHRSHOT-T002"
      ],
      "n_high_threats": 3
     },

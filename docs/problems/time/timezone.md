@@ -44,7 +44,7 @@ Evidence: [EV-0256](../../evidence/eICU.md#EV-0256) [MIT-LCP/eicu-code issue #91
 
 ### OMOP route (generic) { #OMOP }
 
-**[OMOP-T003](../../findings/OMOP-T003.md)** <span class="sev sev-medium">medium</span> *etl, verified* · **Timezone-suffixed or timezone-aware datetimes break or null the conversion (All of Us).** meds_etl parses only two naive formats; strings with a '+00:00' suffix yield null times, and timezone-aware birth_datetime in All of Us exports raises a type error (open issues). OMOP_MEDS treats times as naive and had the same supertype error reported.
+**[OMOP-T003](../../findings/OMOP-T003.md)** <span class="sev sev-medium">medium</span> *etl, verified* · **Timezone-suffixed or timezone-aware datetimes break or null the conversion (All of Us).** meds_etl parses only two naive formats; strings with a '+00:00' suffix yield null times, and timezone-aware birth_datetime in All of Us exports raises a type error. meds_etl#58 and #63 are open; #61 was closed without a code change, and the formats at HEAD (319ed76) are unchanged. OMOP_MEDS treats times as naive and had the same supertype error reported.
 
 Evidence: [EV-0923](../../evidence/OMOP.md#EV-0923) [meds_etl #61: null times with +00:00 format](https://github.com/Medical-Event-Data-Standard/meds_etl/issues/61); [EV-0924](../../evidence/OMOP.md#EV-0924) [meds_etl #58: supertype error on datetime columns (All of Us export)](https://github.com/Medical-Event-Data-Standard/meds_etl/issues/58); [EV-0848](../../evidence/EHRSHOT.md#EV-0848) [OMOP_MEDS docs: times (v0.7.0)](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/times.md)
 

@@ -208,8 +208,6 @@ Evidence: [EV-1670](../evidence/K-MIMIC.md#EV-1670) ([Medical-Event-Data-Standar
 
 Source-dependent.
 
-Limited by: [OMOP-M005](../findings/OMOP-M005.md) Persons without a visit are dropped by default
-
 Evidence: [EV-0919](../evidence/OMOP.md#EV-0919) ([rvandewater/OMOP_MEDS@5115be6: src/OMOP_MEDS/configs/event_configs.yaml](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/src/OMOP_MEDS/configs/event_configs.yaml))
 
 ## No record

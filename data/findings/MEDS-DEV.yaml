@@ -177,6 +177,10 @@ findings:
   - {id: MEDS-DEV-S013, relation: related_to}
   verification: verified
   date_checked: '2026-12-09'
+  status: resolved
+  resolved_by: ['https://github.com/justin13601/ACES/releases/tag/0.8.2']
+  resolved_note: >-
+    Fixed in ACES 0.8.2, which MEDS-DEV uses; label files made with ACES 0.8.0 or 0.8.1 are affected.
 - id: MEDS-DEV-T007
   title: >-
     The child exclusion of the first-24h lab tasks is a 'no birth event in the last 6570 days' window and needs
@@ -223,6 +227,9 @@ findings:
   - {id: MEDS-DEV-S013, relation: related_to}
   verification: verified
   date_checked: '2026-12-09'
+  status: resolved
+  resolved_by: ['https://github.com/justin13601/ACES/releases/tag/0.8.0']
+  resolved_note: Fixed in ACES 0.8.0; label files made with earlier versions are affected.
 - id: MEDS-DEV-T009
   title: Repeated triggers (every/until) run to the end of the record when no 'until' event follows
   statement: >-
@@ -391,6 +398,11 @@ findings:
   - {id: INSPIRE-L004, relation: related_to}
   verification: verified
   date_checked: '2026-12-09'
+  status: resolved
+  resolved_by: ['https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/477']
+  resolved_note: >-
+    Phenotyping tasks removed; merged into MEDS-DEV dev on 2026-12-08. Results computed on them before that are
+    invalid.
 - id: MEDS-DEV-L005
   title: ICU-transfer tasks on ICU-only databases measure a timestamp artefact (AUROC up to 0.999)
   statement: >-
@@ -420,6 +432,10 @@ findings:
   - {id: CDSL-S004, relation: related_to}
   verification: verified
   date_checked: '2026-12-09'
+  status: resolved
+  resolved_by: ['https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481']
+  resolved_note: >-
+    ICU-only databases removed from the ICU-transfer tasks; merged into MEDS-DEV dev on 2026-12-09, not yet on main.
 - id: MEDS-DEV-L006
   title: >-
     Deaths at or before the prediction time were a shortcut in new-diagnosis and progression tasks until the 2026-11
@@ -443,6 +459,10 @@ findings:
   - {id: MEDS-DEV-M003, relation: related_to}
   verification: verified
   date_checked: '2026-12-09'
+  status: resolved
+  resolved_by: ['https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/404']
+  resolved_note: >-
+    Task audit 2026-11 excluded deaths at or before the prediction time; merged into MEDS-DEV dev on 2026-12-02.
 - id: MEDS-DEV-L007
   title: Splits are per subject, so they protect against leakage only when a subject is a person
   statement: >-
@@ -642,6 +662,11 @@ findings:
   - {id: MEDS-DEV-C004, relation: related_to}
   verification: verified
   date_checked: '2026-12-09'
+  status: resolved
+  resolved_by: ['https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/254']
+  resolved_note: >-
+    Abnormal-lab tasks reverted to working predicates in October 2025 (MEDS-DEV main). ACES#192 and MEDS-DEV#237
+    remain open about range-only predicates.
 - id: MEDS-DEV-C003
   title: Regex predicates are unanchored searches; plain strings must match the whole code
   statement: >-
@@ -767,6 +792,9 @@ findings:
   - {id: MEDS-DEV-S013, relation: related_to}
   verification: verified
   date_checked: '2026-12-09'
+  status: resolved
+  resolved_by: ['https://github.com/justin13601/ACES/pull/165']
+  resolved_note: Fixed in ACES in February 2025; label files made with older versions are affected.
 - id: MEDS-DEV-C008
   title: >-
     Diagnosis-group predicates are ICD-prefix regexes with a mechanical ICD-9 crosswalk, checked at 90% recall and

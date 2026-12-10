@@ -44,7 +44,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) (17):
+Other datasets with findings under [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) (15):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L006](MIMIC-IV-L006.md) The discharge code contains the disposition (HOSPITAL_DISCHARGE//DIED, //HOSPICE), visible to tasks that predict at discharge; [MIMIC-IV-S006](MIMIC-IV-S006.md) MEDS-DEV removed its phenotyping tasks after MIMIC-IV scored AUROC 1.0: the stay's diagnoses sit at the discharge trigger
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-L005](MIMIC-III-L005.md) The discharge event code contains the discharge location, including death (DEAD/EXPIRED); [MIMIC-III-L011](MIMIC-III-L011.md) Organ-donor accounts are extra admissions after death whose free-text diagnosis names them; [MIMIC-III-M009](MIMIC-III-M009.md) Lab values are copied into chartevents; CareVue has charted glucose items that the lab predicates do not cover
@@ -61,8 +61,6 @@ Other datasets with findings under [`leakage:label-in-codes`](../problems/leakag
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-L003](EHRSHOT-L003.md) Billing diagnoses sit at visit start in STARR-OMOP; the official releases move them to visit end, a plain OMOP conversion does not; [EHRSHOT-L007](EHRSHOT-L007.md) Visit and lab codes on the day of a label: EHRSHOT's own labelers skip same-day readmissions and predict one minute before a result
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L003](INSPECT-L003.md) PE labels come from an NLP model on report impressions; the paper shifts PE prediction 24 h before the CT to avoid feature leakage; [INSPECT-M002](INSPECT-M002.md) Pulmonary-hypertension labels: source codes were not released, so the public code reads labels from the cohort file
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-L004](K-MIMIC-L004.md) The discharge location carries the outcome: HOSPITAL_DISCHARGE//Died
-- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L001](OMOP-L001.md) OMOP sources place billing and discharge diagnoses at visit start; OMOP_MEDS moves them to visit end since 0.7.0
-- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-L004](MEDS-DEV-L004.md) The phenotyping tasks were removed on 8 December 2026 because their label lay before the prediction time; [MEDS-DEV-L006](MEDS-DEV-L006.md) Deaths at or before the prediction time were a shortcut in new-diagnosis and progression tasks until the 2026-11 audit
 - *This dataset*: [NWICU-L002](NWICU-L002.md), [NWICU-T007](NWICU-T007.md), [NWICU-S003](NWICU-S003.md)
 
 Other datasets with findings under [`coding:value-conventions`](../problems/coding/value-conventions.md) (20):
@@ -85,7 +83,7 @@ Other datasets with findings under [`coding:value-conventions`](../problems/codi
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-C001](MedAlign-C001.md) The paper's EHR format is one XML document per patient; the Redivis release is OMOP tables
 - [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-C002](Synthetic-SNUH-C002.md) Codes are &lt;vocabulary>//&lt;concept code> with //start and //end suffixes; conditions have only //start
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E002](K-MIMIC-E002.md) The two MEDS conversions differ in codes, lab timing, units, identifiers and splits
-- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C006](OMOP-C006.md) Concept 0 means both 'home' and 'unknown' for admitted-from and discharged-to; [OMOP-C004](OMOP-C004.md) Censored results are in value_operator, not in the number; [OMOP-C005](OMOP-C005.md) GENDER//0 when only the standard gender concept is filled (before 0.7.0)
+- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C006](OMOP-C006.md) Concept 0 means both 'home' and 'unknown' for admitted-from and discharged-to; [OMOP-C004](OMOP-C004.md) Censored results are in value_operator, not in the number
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C003](MEDS-DEV-C003.md) Regex predicates are unanchored searches; plain strings must match the whole code; [MEDS-DEV-C006](MEDS-DEV-C006.md) Value thresholds compare the float32 numeric_value; rows without a numeric value can never be abnormal; [MEDS-DEV-E005](MEDS-DEV-E005.md) MEDS has no field for units: they sit in the code string, a row column or code metadata, depending on the ETL; [MEDS-DEV-S009](MEDS-DEV-S009.md) Labels are 'at least one matching event in the window': one abnormal reading is a positive, and LOS tasks are inverted
 - *This dataset*: [NWICU-C003](NWICU-C003.md), [NWICU-C007](NWICU-C007.md)
 

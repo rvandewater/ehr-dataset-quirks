@@ -1,6 +1,6 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-09",
+ "last_checked": "2026-12-10",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "registry": {
   "id": "OMOP",
@@ -165,9 +165,7 @@
     "url": "https://github.com/rvandewater/OMOP_MEDS/issues/48",
     "title": "Event codes built from concept_id collide with real codes",
     "takeaway": "concept_id codes collide.",
-    "findings": [
-     "OMOP-C002"
-    ]
+    "findings": []
    },
    {
     "date": "2026-11-28",
@@ -178,9 +176,7 @@
     "url": "https://github.com/rvandewater/OMOP_MEDS/issues/50",
     "title": "Categorical results (value_as_concept_id) are dropped",
     "takeaway": "Categorical results dropped.",
-    "findings": [
-     "OMOP-M003"
-    ]
+    "findings": []
    },
    {
     "date": "2026-11-29",
@@ -191,9 +187,7 @@
     "url": "https://github.com/rvandewater/OMOP_MEDS/issues/67",
     "title": "Gender code built from gender_source_concept_id: GENDER//0",
     "takeaway": "GENDER//0.",
-    "findings": [
-     "OMOP-C005"
-    ]
+    "findings": []
    },
    {
     "date": "2026-11-30",
@@ -204,9 +198,7 @@
     "url": "https://github.com/rvandewater/OMOP_MEDS/issues/91",
     "title": "Era start events carry occurrence counts only known at era end",
     "takeaway": "Era counts leak.",
-    "findings": [
-     "OMOP-L006"
-    ]
+    "findings": []
    },
    {
     "date": "2026-11-30",
@@ -269,9 +261,7 @@
     "url": "https://github.com/Medical-Event-Data-Standard/meds_etl/pull/17",
     "title": "Fix critical bug that lost data (PR)",
     "takeaway": "Early data-loss bug.",
-    "findings": [
-     "OMOP-Q002"
-    ]
+    "findings": []
    },
    {
     "date": "2024-05-11",
@@ -657,101 +647,6 @@
  ],
  "findings": [
   {
-   "id": "OMOP-L001",
-   "dataset": "OMOP",
-   "dataset_title": "OMOP route (generic)",
-   "category": "Information leakage",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/OMOP-L001/",
-   "title": "OMOP sources place billing and discharge diagnoses at visit start; OMOP_MEDS moves them to visit end since 0.7.0",
-   "statement": "Rows whose type concept marks them as billing, claim or discharge records (188 concept IDs in known_at_visit_end, e.g. 32821 EHR billing record, 32823 EHR discharge record) or whose condition_status is a discharge-type status are moved to max(time, visit end) by billing_leak_guard, on by default from 0.7.0. Earlier versions and meds_etl leave them at the source time, usually the admission date. On the MIMIC-IV OMOP demo every diagnoses_icd row moves; on STARR about half of diagnoses.",
-   "scope": "etl",
-   "dataset_version": "OMOP CDM v5.3/v5.4",
-   "etl_version": "OMOP_MEDS 0.7.0",
-   "observed_in": [
-    "OMOP_MEDS@v0.7.0"
-   ],
-   "mitigated_by": [
-    "OMOP_MEDS@v0.7.0"
-   ],
-   "tags": [
-    "leakage:late-timestamped-codes",
-    "leakage:label-in-codes",
-    "etl:version-drift"
-   ],
-   "severity": "high",
-   "affects_tasks": [
-    "mortality/in_hospital/first_24h",
-    "readmission/hospital/30d",
-    "length_of_stay/hospital/shorter_than_7d_after_24h",
-    "new_diagnosis/after_discharge/essential_hypertension_1y"
-   ],
-   "mitigation": "Use OMOP_MEDS >= 0.7.0 with the guard on, and check the pre-check report for how many rows moved. With older builds blank diagnoses until discharge.",
-   "supported_by": [
-    "EV-0846",
-    "EV-0913",
-    "EV-0893",
-    "EV-0844"
-   ],
-   "related": [
-    {
-     "id": "OMOP-L002",
-     "relation": "related_to"
-    },
-    {
-     "id": "OMOP-L003",
-     "relation": "related_to"
-    }
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "evidence": [
-    {
-     "id": "EV-0846",
-     "type": "docs",
-     "url": "https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/record-type.md",
-     "title": "OMOP_MEDS docs: record type and billing leak guard (v0.7.0)",
-     "source": "rvandewater/OMOP_MEDS",
-     "source_date": "2026-12-02",
-     "accessed": "2026-12-09",
-     "summary": "The guard cannot fix rows without a visit_occurrence_id. Guard rules, defaults and examples. Limit of the guard. Guard."
-    },
-    {
-     "id": "EV-0913",
-     "type": "code",
-     "url": "https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/src/OMOP_MEDS/configs/pre_MEDS/common.yaml#L17-L23",
-     "title": "OMOP_MEDS configs/pre_MEDS/common.yaml: known_at_visit_end (v0.7.0)",
-     "source": "rvandewater/OMOP_MEDS",
-     "source_date": "2026-12-02",
-     "accessed": "2026-12-09",
-     "summary": "known_at_visit_end list."
-    },
-    {
-     "id": "EV-0893",
-     "type": "docs",
-     "url": "https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/upgrading.md",
-     "title": "OMOP_MEDS docs: upgrading (v0.7.0)",
-     "source": "rvandewater/OMOP_MEDS",
-     "source_date": "2026-12-02",
-     "accessed": "2026-12-09",
-     "summary": "0.7.0 changes. 0.7.0: guard on by default (PRs #98, #104). 0.7.0 change. 0.6.x vs 0.7.0. 0.7.0 breaking change. 0.6.x unit. Upgrade notes."
-    },
-    {
-     "id": "EV-0844",
-     "type": "docs",
-     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md",
-     "title": "MEDS-DEV datasets/EHRShot-OMOP/README.md",
-     "source": "Medical-Event-Data-Standard/MEDS-DEV",
-     "source_date": "2026-12-08",
-     "accessed": "2026-12-09",
-     "summary": "Changes from 0.6.0: the billing guard moves about half of the diagnoses on STARR; new-diagnosis positives rise by a factor 1.1-1.7. Build command uses midnight_is_unknown_time=auto; 16.1% to 1.9% at 00:00:00, 15.6% at 23:59:59. EHRShot-OMOP uses random 80/10/10 splits, not EHRSHOT's official ones. Difference table: unknown time 23:59 vs 23:59:59. Hospital-stay tasks: cohort sizes and readmission prevalence. Hospital-stay section: 0.6.0 vs 0.7.0 figures for Visit//IP. mortality/in_icu unlisted; date-only deaths at 23:59:59 after ICU discharge on the same day. Difference table between the two entries. ICU section: 9.5% of subjects, median 44 h, 1.5% unit transfers. Codes missing in the OMOP conversion. CDM 5.3; build command with OMOP_VERSION=5.3. Subjects are more than 99.8% of EHRSHOT's patients; EHRSHOT has 0.7% fewer events. Task list, positive-rate table and validation table. Difference table: splits. ICU share and positive rates. ICU section. mortality/in_icu unlisted. Date-only deaths. Readmission validation figures. Billing guard. Timed vs date-only record types. Leak guards used. Positive-rate table. Effect on STARR data. EHRSHOT built with 5.3. Changes from 0.6.0 on EHRSHOT. Entry-specific predicates. Timed vs date-only."
-    }
-   ],
-   "limits_capabilities": [
-    "diagnosis_codes_timestamped",
-    "label_leak_families"
-   ]
-  },
-  {
    "id": "OMOP-L003",
    "dataset": "OMOP",
    "dataset_title": "OMOP route (generic)",
@@ -1003,12 +898,6 @@
     "EV-0846",
     "EV-0845"
    ],
-   "related": [
-    {
-     "id": "OMOP-L001",
-     "relation": "related_to"
-    }
-   ],
    "verification": "inferred",
    "date_checked": "2026-12-09",
    "evidence": [
@@ -1035,130 +924,6 @@
    ],
    "limits_capabilities": [
     "diagnosis_codes_timestamped"
-   ]
-  },
-  {
-   "id": "OMOP-L005",
-   "dataset": "OMOP",
-   "dataset_title": "OMOP route (generic)",
-   "category": "Information leakage",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/OMOP-L005/",
-   "title": "DISCHARGED_TO and visit-level attributes: placed at visit end by OMOP_MEDS, and visit joins can carry future information",
-   "statement": "OMOP_MEDS emits ADMITTED_FROM// at the visit start and DISCHARGED_TO// only at the visit end. Its docs warn that joining events to their visit through visit_occurrence_id brings visit attributes that are known only later, and that the provider specialty is the provider's current specialty, not that at the time.",
-   "scope": "etl",
-   "dataset_version": "OMOP CDM v5.3/v5.4",
-   "etl_version": "OMOP_MEDS 0.7.0",
-   "observed_in": [
-    "OMOP_MEDS@v0.7.0"
-   ],
-   "tags": [
-    "leakage:future-info-static",
-    "leakage:outcome-in-static"
-   ],
-   "severity": "medium",
-   "mitigation": "Keep record_type and provider_specialty off (the default) unless needed.",
-   "supported_by": [
-    "EV-0874",
-    "EV-0919"
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "evidence": [
-    {
-     "id": "EV-0874",
-     "type": "docs",
-     "url": "https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/visits.md",
-     "title": "OMOP_MEDS docs: visits (v0.7.0)",
-     "source": "rvandewater/OMOP_MEDS",
-     "source_date": "2026-12-02",
-     "accessed": "2026-12-08",
-     "summary": "Observation periods are emitted as events. Visit events and warnings. Visits overlap. Concept 0. Care site."
-    },
-    {
-     "id": "EV-0919",
-     "type": "code",
-     "url": "https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/src/OMOP_MEDS/configs/event_configs.yaml",
-     "title": "OMOP_MEDS event_configs.yaml (v0.7.0)",
-     "source": "rvandewater/OMOP_MEDS",
-     "source_date": "2026-12-02",
-     "accessed": "2026-12-09",
-     "summary": "visit_occurrence events (L158-183). Era events (L284-325). death events (L100-107). Event time expressions. person events (L83-95). visit_detail events (L342-371). observation_period (L185-191). note events (L327-336). Optional tables (L379-409). measurement (L133-146). measurement. visit_occurrence text_value. event_configs.yaml."
-    }
-   ],
-   "limits_capabilities": [
-    "discharge_disposition",
-    "label_leak_families"
-   ]
-  },
-  {
-   "id": "OMOP-L006",
-   "dataset": "OMOP",
-   "dataset_title": "OMOP route (generic)",
-   "category": "Information leakage",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/OMOP-L006/",
-   "title": "Era tables are derived over whole eras; start events carried end-of-era counts before 0.7.0",
-   "statement": "condition_era and drug_era summarise occurrences over a span that is known only when it ends. Before 0.7.0 the start event carried the occurrence count of the whole era; now the count is on the end event only. Era start events still exist and their existence depends on later records being merged into the era.",
-   "scope": "etl",
-   "dataset_version": "OMOP CDM v5.3/v5.4",
-   "etl_version": "OMOP_MEDS 0.6.0",
-   "observed_in": [
-    "OMOP_MEDS@v0.6.0"
-   ],
-   "mitigated_by": [
-    "OMOP_MEDS@v0.7.0"
-   ],
-   "tables": [
-    "condition_era",
-    "drug_era",
-    "dose_era"
-   ],
-   "tags": [
-    "leakage:future-info-static",
-    "etl:known-bug"
-   ],
-   "severity": "medium",
-   "mitigation": "Exclude era codes from model inputs for prediction tasks.",
-   "supported_by": [
-    "EV-0920",
-    "EV-0919",
-    "EV-0893"
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "evidence": [
-    {
-     "id": "EV-0920",
-     "type": "issue",
-     "url": "https://github.com/rvandewater/OMOP_MEDS/issues/91",
-     "title": "OMOP_MEDS #91: Era start events carry occurrence counts only known at era end",
-     "source": "rvandewater/OMOP_MEDS",
-     "source_date": "2026-11-30",
-     "accessed": "2026-12-09",
-     "summary": "Issue."
-    },
-    {
-     "id": "EV-0919",
-     "type": "code",
-     "url": "https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/src/OMOP_MEDS/configs/event_configs.yaml",
-     "title": "OMOP_MEDS event_configs.yaml (v0.7.0)",
-     "source": "rvandewater/OMOP_MEDS",
-     "source_date": "2026-12-02",
-     "accessed": "2026-12-09",
-     "summary": "visit_occurrence events (L158-183). Era events (L284-325). death events (L100-107). Event time expressions. person events (L83-95). visit_detail events (L342-371). observation_period (L185-191). note events (L327-336). Optional tables (L379-409). measurement (L133-146). measurement. visit_occurrence text_value. event_configs.yaml."
-    },
-    {
-     "id": "EV-0893",
-     "type": "docs",
-     "url": "https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/upgrading.md",
-     "title": "OMOP_MEDS docs: upgrading (v0.7.0)",
-     "source": "rvandewater/OMOP_MEDS",
-     "source_date": "2026-12-02",
-     "accessed": "2026-12-09",
-     "summary": "0.7.0 changes. 0.7.0: guard on by default (PRs #98, #104). 0.7.0 change. 0.6.x vs 0.7.0. 0.7.0 breaking change. 0.6.x unit. Upgrade notes."
-    }
-   ],
-   "limits_capabilities": [
-    "label_leak_families"
    ]
   },
   {
@@ -1326,99 +1091,6 @@
      "accessed": "2026-12-09",
      "summary": "discharged_to event. person table definition. visit_detail definition. note table. 5.3/5.4 column names."
     }
-   ]
-  },
-  {
-   "id": "OMOP-M003",
-   "dataset": "OMOP",
-   "dataset_title": "OMOP route (generic)",
-   "category": "Missing data",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/OMOP-M003/",
-   "title": "Categorical results were dropped before 0.7.0",
-   "statement": "Until 0.6.0 value_as_concept_id was not written for measurement or observation; rows differing only in a categorical value collapsed as duplicates (about 22% fewer observation events on one export).",
-   "scope": "etl",
-   "dataset_version": "OMOP CDM v5.3/v5.4",
-   "etl_version": "OMOP_MEDS 0.6.0",
-   "observed_in": [
-    "OMOP_MEDS@v0.6.0"
-   ],
-   "mitigated_by": [
-    "OMOP_MEDS@v0.7.0"
-   ],
-   "tags": [
-    "missing:etl-dropped",
-    "etl:known-bug"
-   ],
-   "severity": "medium",
-   "supported_by": [
-    "EV-0891",
-    "EV-0928"
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "evidence": [
-    {
-     "id": "EV-0891",
-     "type": "issue",
-     "url": "https://github.com/rvandewater/OMOP_MEDS/issues/50",
-     "title": "OMOP_MEDS #50: Categorical results are dropped from measurement and observation",
-     "source": "rvandewater/OMOP_MEDS",
-     "source_date": "2026-11-28",
-     "accessed": "2026-12-09",
-     "summary": "Counts on INSPECT. Issue with counts."
-    },
-    {
-     "id": "EV-0928",
-     "type": "docs",
-     "url": "https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/values.md",
-     "title": "OMOP_MEDS docs: values (v0.7.0)",
-     "source": "rvandewater/OMOP_MEDS",
-     "source_date": "2026-12-02",
-     "accessed": "2026-12-09",
-     "summary": "Current handling. Operators and ranges."
-    }
-   ]
-  },
-  {
-   "id": "OMOP-M005",
-   "dataset": "OMOP",
-   "dataset_title": "OMOP route (generic)",
-   "category": "Missing data",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/OMOP-M005/",
-   "title": "Persons without a visit are dropped by default",
-   "statement": "get_patient_link keeps only persons present in visit_occurrence when join_on_visit is true (the default in the function signature); with it off, a warning reports the number of persons without visits.",
-   "scope": "etl",
-   "dataset_version": "OMOP CDM v5.3/v5.4",
-   "etl_version": "OMOP_MEDS 0.7.0",
-   "observed_in": [
-    "OMOP_MEDS@v0.7.0"
-   ],
-   "tags": [
-    "missing:partial-cohort",
-    "etl:design-choice"
-   ],
-   "severity": "medium",
-   "mitigation": "Compare subject counts with the person table after conversion.",
-   "supported_by": [
-    "EV-0921"
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "evidence": [
-    {
-     "id": "EV-0921",
-     "type": "code",
-     "url": "https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/src/OMOP_MEDS/pre_meds_utils.py#L420-L495",
-     "title": "OMOP_MEDS pre_meds_utils.get_patient_link (v0.7.0)",
-     "source": "rvandewater/OMOP_MEDS",
-     "source_date": "2026-12-02",
-     "accessed": "2026-12-09",
-     "summary": "Doctest: date-only death at 23:59:59. Semi-join on visit_occurrence. get_patient_link."
-    }
-   ],
-   "limits_capabilities": [
-    "subject_is_person",
-    "cohort_size_caveats"
    ]
   },
   {
@@ -1599,7 +1271,7 @@
    "category": "Time and structure",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/OMOP-T003/",
    "title": "Timezone-suffixed or timezone-aware datetimes break or null the conversion (All of Us)",
-   "statement": "meds_etl parses only two naive formats; strings with a '+00:00' suffix yield null times, and timezone-aware birth_datetime in All of Us exports raises a type error (open issues). OMOP_MEDS treats times as naive and had the same supertype error reported.",
+   "statement": "meds_etl parses only two naive formats; strings with a '+00:00' suffix yield null times, and timezone-aware birth_datetime in All of Us exports raises a type error. meds_etl#58 and #63 are open; #61 was closed without a code change, and the formats at HEAD (319ed76) are unchanged. OMOP_MEDS treats times as naive and had the same supertype error reported.",
    "scope": "etl",
    "dataset_version": "OMOP CDM v5.3/v5.4",
    "etl_version": "meds_etl 0.3.11 (main at 319ed76)",
@@ -1618,7 +1290,7 @@
     "EV-0848"
    ],
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-10",
    "evidence": [
     {
      "id": "EV-0923",
@@ -1905,58 +1577,6 @@
    ]
   },
   {
-   "id": "OMOP-C002",
-   "dataset": "OMOP",
-   "dataset_title": "OMOP route (generic)",
-   "category": "Coding systems, units and values",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/OMOP-C002/",
-   "title": "Before 0.7.0 drug, era, device and specimen codes ended in a concept_id and could collide with real codes",
-   "statement": "drug_exposure, device_exposure, specimen and era events used the OMOP concept_id where a concept_code belongs, so 'SNOMED//<id>' could equal the code of an unrelated concept, and RxNorm predicates did not match.",
-   "scope": "etl",
-   "dataset_version": "OMOP CDM v5.3/v5.4",
-   "etl_version": "OMOP_MEDS 0.6.0",
-   "observed_in": [
-    "OMOP_MEDS@v0.6.0"
-   ],
-   "mitigated_by": [
-    "OMOP_MEDS@v0.7.0"
-   ],
-   "tags": [
-    "etl:known-bug",
-    "coding:local-ids",
-    "etl:version-drift"
-   ],
-   "severity": "high",
-   "supported_by": [
-    "EV-0892",
-    "EV-0893"
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "evidence": [
-    {
-     "id": "EV-0892",
-     "type": "issue",
-     "url": "https://github.com/rvandewater/OMOP_MEDS/issues/48",
-     "title": "OMOP_MEDS #48: Event codes built from concept_id collide with real codes",
-     "source": "rvandewater/OMOP_MEDS",
-     "source_date": "2026-11-28",
-     "accessed": "2026-12-09",
-     "summary": "Counts and collisions on INSPECT. Issue with counts."
-    },
-    {
-     "id": "EV-0893",
-     "type": "docs",
-     "url": "https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/upgrading.md",
-     "title": "OMOP_MEDS docs: upgrading (v0.7.0)",
-     "source": "rvandewater/OMOP_MEDS",
-     "source_date": "2026-12-02",
-     "accessed": "2026-12-09",
-     "summary": "0.7.0 changes. 0.7.0: guard on by default (PRs #98, #104). 0.7.0 change. 0.6.x vs 0.7.0. 0.7.0 breaking change. 0.6.x unit. Upgrade notes."
-    }
-   ]
-  },
-  {
    "id": "OMOP-C003",
    "dataset": "OMOP",
    "dataset_title": "OMOP route (generic)",
@@ -2127,57 +1747,6 @@
    ]
   },
   {
-   "id": "OMOP-C005",
-   "dataset": "OMOP",
-   "dataset_title": "OMOP route (generic)",
-   "category": "Coding systems, units and values",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/OMOP-C005/",
-   "title": "GENDER//0 when only the standard gender concept is filled (before 0.7.0)",
-   "statement": "Gender was built from gender_source_concept_id whenever the column existed, giving GENDER//0 for every person of the MIMIC-IV OMOP demo. 0.7.0 uses gender_concept_id with fallback; with prefer_source=true a few INSPECT persons still get GENDER//0.",
-   "scope": "etl",
-   "dataset_version": "OMOP CDM v5.3/v5.4",
-   "etl_version": "OMOP_MEDS 0.6.0",
-   "observed_in": [
-    "OMOP_MEDS@v0.6.0"
-   ],
-   "mitigated_by": [
-    "OMOP_MEDS@v0.7.0"
-   ],
-   "tags": [
-    "etl:known-bug",
-    "coding:value-conventions"
-   ],
-   "severity": "low",
-   "supported_by": [
-    "EV-0932",
-    "EV-0877"
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "evidence": [
-    {
-     "id": "EV-0932",
-     "type": "issue",
-     "url": "https://github.com/rvandewater/OMOP_MEDS/issues/67",
-     "title": "OMOP_MEDS #67: Gender code built from gender_source_concept_id: GENDER//0",
-     "source": "rvandewater/OMOP_MEDS",
-     "source_date": "2026-11-29",
-     "accessed": "2026-12-09",
-     "summary": "Issue."
-    },
-    {
-     "id": "EV-0877",
-     "type": "docs",
-     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md",
-     "title": "MEDS-DEV datasets/INSPECT-OMOP/README.md",
-     "source": "Medical-Event-Data-Standard/MEDS-DEV",
-     "source_date": "2026-12-08",
-     "accessed": "2026-12-09",
-     "summary": "CPT 71275 section and the resulting prevalences. 17.6% to 1.9% at 00:00:00; 17.1% at 23:59:59. Random 80/10/10 splits. Unlisted tasks and the death/discharge figures. Hospital stay figures. ICU section. prefer_source=true; predicates adapted. README counts and listing rule. Changes from 0.6.0. Date-only deaths. Unlisted tasks. Billing guard. Cohort figures. Effect on INSPECT. Duplicates dropped. GENDER//0 for fewer than 11 persons. Changes on INSPECT. Listing rule. INSPECT example."
-    }
-   ]
-  },
-  {
    "id": "OMOP-C007",
    "dataset": "OMOP",
    "dataset_title": "OMOP route (generic)",
@@ -2226,54 +1795,6 @@
    ],
    "limits_capabilities": [
     "icu_admission"
-   ]
-  },
-  {
-   "id": "OMOP-C008",
-   "dataset": "OMOP",
-   "dataset_title": "OMOP route (generic)",
-   "category": "Coding systems, units and values",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/OMOP-C008/",
-   "title": "codes.parquet: custom-concept mappings only in meds_etl; full concept metadata in OMOP_MEDS 0.7.0",
-   "statement": "meds_etl writes code metadata only for custom concepts (concept_id above 2,000,000,000) with their 'Maps to' parents. OMOP_MEDS 0.7.0 adds domain, concept class and standard flag to codes.parquet.",
-   "scope": "etl",
-   "dataset_version": "OMOP CDM v5.3/v5.4",
-   "etl_version": "meds_etl 0.3.11 (main at 319ed76)",
-   "observed_in": [
-    "meds_etl@0.3.11"
-   ],
-   "tags": [
-    "coding:standard-vocab",
-    "etl:version-drift"
-   ],
-   "severity": "low",
-   "supported_by": [
-    "EV-0880",
-    "EV-0873"
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "evidence": [
-    {
-     "id": "EV-0880",
-     "type": "code",
-     "url": "https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py",
-     "title": "meds_etl src/meds_etl/omop.py",
-     "source": "Medical-Event-Data-Standard/meds_etl",
-     "source_date": "2026-11-28",
-     "accessed": "2026-12-09",
-     "summary": "cast_to_datetime (L119-142), metadata columns incl. 'end' (L285-309). Visit event and discharged_to event definition (L672-729). Source concept preferred (L206-233). Tables converted. note table: note_text as text value (L672-729). person events. No splits written. Null codes dropped (L311). Code metadata (L485-499)."
-    },
-    {
-     "id": "EV-0873",
-     "type": "issue",
-     "url": "https://github.com/rvandewater/OMOP_MEDS/issues/94",
-     "title": "OMOP_MEDS #94: Tracking: extract more from OMOP tables (survey results)",
-     "source": "rvandewater/OMOP_MEDS",
-     "source_date": "2026-11-30",
-     "accessed": "2026-12-08",
-     "summary": "Fill rates from the survey. Survey and status. PR #96 status. Unconverted tables."
-    }
    ]
   },
   {
@@ -2333,40 +1854,6 @@
      "source_date": "2026-12-08",
      "accessed": "2026-12-09",
      "summary": "Changes from 0.6.0: the billing guard moves about half of the diagnoses on STARR; new-diagnosis positives rise by a factor 1.1-1.7. Build command uses midnight_is_unknown_time=auto; 16.1% to 1.9% at 00:00:00, 15.6% at 23:59:59. EHRShot-OMOP uses random 80/10/10 splits, not EHRSHOT's official ones. Difference table: unknown time 23:59 vs 23:59:59. Hospital-stay tasks: cohort sizes and readmission prevalence. Hospital-stay section: 0.6.0 vs 0.7.0 figures for Visit//IP. mortality/in_icu unlisted; date-only deaths at 23:59:59 after ICU discharge on the same day. Difference table between the two entries. ICU section: 9.5% of subjects, median 44 h, 1.5% unit transfers. Codes missing in the OMOP conversion. CDM 5.3; build command with OMOP_VERSION=5.3. Subjects are more than 99.8% of EHRSHOT's patients; EHRSHOT has 0.7% fewer events. Task list, positive-rate table and validation table. Difference table: splits. ICU share and positive rates. ICU section. mortality/in_icu unlisted. Date-only deaths. Readmission validation figures. Billing guard. Timed vs date-only record types. Leak guards used. Positive-rate table. Effect on STARR data. EHRSHOT built with 5.3. Changes from 0.6.0 on EHRSHOT. Entry-specific predicates. Timed vs date-only."
-    }
-   ]
-  },
-  {
-   "id": "OMOP-Q002",
-   "dataset": "OMOP",
-   "dataset_title": "OMOP route (generic)",
-   "category": "Data quality",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/OMOP-Q002/",
-   "title": "meds_etl had a data-loss bug in early versions",
-   "statement": "A pull request of April 2024 fixed a critical bug that lost data by overwriting output files. Conversions made with earlier 0.0.x/0.1.x versions should be redone.",
-   "scope": "etl",
-   "dataset_version": "OMOP CDM v5.3/v5.4",
-   "etl_version": "meds_etl before the April 2024 fix",
-   "tags": [
-    "etl:known-bug",
-    "quality:known-errors"
-   ],
-   "severity": "medium",
-   "supported_by": [
-    "EV-0934"
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "evidence": [
-    {
-     "id": "EV-0934",
-     "type": "pr",
-     "url": "https://github.com/Medical-Event-Data-Standard/meds_etl/pull/17",
-     "title": "meds_etl #17: Fix critical bug that lost data (PR)",
-     "source": "Medical-Event-Data-Standard/meds_etl",
-     "source_date": "2024-04-04",
-     "accessed": "2026-12-09",
-     "summary": "PR title and fix."
     }
    ]
   },
@@ -2936,7 +2423,6 @@
     "status": "supported-with-caveat",
     "caveats": "Billing rows moved to visit end (0.7.0); visit-less rows not; midnight rule optional.",
     "findings": [
-     "OMOP-L001",
      "OMOP-L002",
      "OMOP-L003"
     ],
@@ -2962,8 +2448,7 @@
     "code_pattern": "DISCHARGED_TO//<vocab>//<code>",
     "caveats": "DISCHARGED_TO// at visit end; none for concept 0.",
     "findings": [
-     "OMOP-C006",
-     "OMOP-L005"
+     "OMOP-C006"
     ],
     "verification": "verified",
     "supported_by": [
@@ -2986,9 +2471,7 @@
     "capability": "subject_is_person",
     "status": "supported",
     "caveats": "subject_id = person_id; persons without visits dropped by default.",
-    "findings": [
-     "OMOP-M005"
-    ],
+    "findings": [],
     "verification": "verified",
     "supported_by": [
      "EV-0921"
@@ -3166,11 +2649,8 @@
     "status": "supported-with-caveat",
     "caveats": "Billing/discharge-type rows, midnight-filled times, era tables, 'end' column (meds_etl), visit-level attributes.",
     "findings": [
-     "OMOP-L001",
      "OMOP-L003",
-     "OMOP-L004",
-     "OMOP-L006",
-     "OMOP-L005"
+     "OMOP-L004"
     ],
     "verification": "verified",
     "supported_by": [
@@ -3182,9 +2662,7 @@
     "capability": "cohort_size_caveats",
     "status": "unknown",
     "caveats": "Source-dependent.",
-    "findings": [
-     "OMOP-M005"
-    ],
+    "findings": [],
     "verification": "unverified",
     "supported_by": [
      "EV-0919"

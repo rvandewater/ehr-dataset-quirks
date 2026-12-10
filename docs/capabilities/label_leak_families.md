@@ -208,7 +208,7 @@ Evidence: [EV-1688](../evidence/K-MIMIC.md#EV-1688) ([rvandewater/K_MIMIC_MEDS@d
 
 Billing/discharge-type rows, midnight-filled times, era tables, 'end' column (meds_etl), visit-level attributes.
 
-Limited by: [OMOP-L001](../findings/OMOP-L001.md) OMOP sources place billing and discharge diagnoses at visit start; OMOP_MEDS moves them to visit end since 0.7.0; [OMOP-L003](../findings/OMOP-L003.md) The CDM has two conventions for an unknown time (00:00:00 or NULL); midnight-filled sources leak unless midnight_is_unknown_time is set; [OMOP-L004](../findings/OMOP-L004.md) meds_etl stores the visit end as an 'end' column on the admission row; [OMOP-L006](../findings/OMOP-L006.md) Era tables are derived over whole eras; start events carried end-of-era counts before 0.7.0; [OMOP-L005](../findings/OMOP-L005.md) DISCHARGED_TO and visit-level attributes: placed at visit end by OMOP_MEDS, and visit joins can carry future information
+Limited by: [OMOP-L003](../findings/OMOP-L003.md) The CDM has two conventions for an unknown time (00:00:00 or NULL); midnight-filled sources leak unless midnight_is_unknown_time is set; [OMOP-L004](../findings/OMOP-L004.md) meds_etl stores the visit end as an 'end' column on the admission row
 
 Evidence: [EV-0846](../evidence/EHRSHOT.md#EV-0846) ([rvandewater/OMOP_MEDS@5115be6: docs/convert/record-type.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/record-type.md)), [EV-0847](../evidence/EHRSHOT.md#EV-0847) ([rvandewater/OMOP_MEDS#54](https://github.com/rvandewater/OMOP_MEDS/issues/54))
 

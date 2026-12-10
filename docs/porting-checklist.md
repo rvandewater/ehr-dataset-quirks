@@ -66,7 +66,7 @@ The prediction time is the `index_timestamp` of the task. Everything at or befor
 
 **Problems to rule out:** [Codes recorded after the fact](problems/leakage/late-timestamped-codes.md), [Outcome information in admission-time or static rows](problems/leakage/outcome-in-static.md), [Static fields computed with future information](problems/leakage/future-info-static.md), [De-identification artefacts](problems/leakage/deid-artefact.md), [Date-only events](problems/time/date-only.md)
 
-**General findings:** [MEDS-DEV-T005](findings/MEDS-DEV-T005.md) Static (null-time) rows are dropped by ACES unless used as patient_demographics, but every model sample can read them; [MEDS-DEV-L006](findings/MEDS-DEV-L006.md) Deaths at or before the prediction time were a shortcut in new-diagnosis and progression tasks until the 2026-11 audit
+**General findings:** [MEDS-DEV-T005](findings/MEDS-DEV-T005.md) Static (null-time) rows are dropped by ACES unless used as patient_demographics, but every model sample can read them
 
 ## 4. Gap window { #gap }
 
@@ -147,7 +147,7 @@ After extraction, look for the label in the input.
 
 **Problems to rule out:** [Label derivable from a code](problems/leakage/label-in-codes.md), [Outcome information in admission-time or static rows](problems/leakage/outcome-in-static.md), [Split leakage and patient overlap](problems/leakage/split.md), [Codes recorded after the fact](problems/leakage/late-timestamped-codes.md), [Informative missingness](problems/missing/informative.md)
 
-**General findings:** [MEDS-DEV-L007](findings/MEDS-DEV-L007.md) Splits are per subject, so they protect against leakage only when a subject is a person; [MEDS-DEV-L005](findings/MEDS-DEV-L005.md) ICU-transfer tasks on ICU-only databases measure a timestamp artefact (AUROC up to 0.999); [MEDS-DEV-L004](findings/MEDS-DEV-L004.md) The phenotyping tasks were removed on 8 December 2026 because their label lay before the prediction time
+**General findings:** [MEDS-DEV-L007](findings/MEDS-DEV-L007.md) Splits are per subject, so they protect against leakage only when a subject is a person
 
 ## 9. Prevalence and cohort size { #prevalence }
 

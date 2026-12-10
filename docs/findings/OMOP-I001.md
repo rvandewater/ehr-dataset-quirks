@@ -79,7 +79,7 @@ Other datasets with findings under [`coding:standard-vocab`](../problems/coding/
 - [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-C001](Synthetic-SNUH-C001.md) Diagnoses are standard SNOMED concepts, each derived from exactly one KCD-7 source code; [Synthetic-SNUH-M004](Synthetic-SNUH-M004.md) No concept_relationship table: codes have descriptions but no parent codes
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-C002](K-MIMIC-C002.md) Item ids are opaque local codes; labs carry Korean EDI codes and almost nothing matches MIMIC-IV
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C008](MEDS-DEV-C008.md) Diagnosis-group predicates are ICD-prefix regexes with a mechanical ICD-9 crosswalk, checked at 90% recall and 80% precision
-- *This dataset*: [OMOP-C001](OMOP-C001.md), [OMOP-C008](OMOP-C008.md)
+- *This dataset*: [OMOP-C001](OMOP-C001.md)
 
 ## Record
 

@@ -168,7 +168,7 @@ Used by: supports [MEDS-DEV-T005](../findings/MEDS-DEV-T005.md) (Static (null-ti
 
 Behaviour changes: chronological temporal window bounds (#209), MEDS_BIRTH rows dropped before predicates are evaluated (#207), _RECORD_START moved to the first event other than MEDS_BIRTH; new descendants_of codes, trigger every/until, regex/any in other_cols, pruning of unmatched events.
 
-Used by: supports [MEDS-DEV-T006](../findings/MEDS-DEV-T006.md) (ACES 0.8.0 and 0.8.1 dropped MEDS_BIRTH rows, so age filters kept children; fixed in 0.8.2); supports [MEDS-DEV-T008](../findings/MEDS-DEV-T008.md) (Before ACES 0.8.0, index_timestamp: end on a backward-defined window returned the window start); supports [MEDS-DEV-S013](../findings/MEDS-DEV-S013.md) (The same task file can give different cohorts under different ACES versions, and a file cannot state its version)
+Used by: supports [MEDS-DEV-S013](../findings/MEDS-DEV-S013.md) (The same task file can give different cohorts under different ACES versions, and a file cannot state its version)
 
 ### EV-1484 · ACES release 0.8.2 { #EV-1484 }
 
@@ -176,7 +176,7 @@ Used by: supports [MEDS-DEV-T006](../findings/MEDS-DEV-T006.md) (ACES 0.8.0 and 
 
 'In 0.8.0 and 0.8.1, MEDS_BIRTH rows were dropped completely ... That silently broke the usual ways to exclude children.' Restored in 0.8.2; _ANY_EVENT still does not count birth rows. 'If you ran age-filtered MEDS tasks with 0.8.0 or 0.8.1, re-extract them with 0.8.2.'
 
-Used by: supports [MEDS-DEV-T006](../findings/MEDS-DEV-T006.md) (ACES 0.8.0 and 0.8.1 dropped MEDS_BIRTH rows, so age filters kept children; fixed in 0.8.2); supports [MEDS-DEV-S013](../findings/MEDS-DEV-S013.md) (The same task file can give different cohorts under different ACES versions, and a file cannot state its version)
+Used by: supports [MEDS-DEV-S013](../findings/MEDS-DEV-S013.md) (The same task file can give different cohorts under different ACES versions, and a file cannot state its version)
 
 ### EV-1485 · ACES README, Special Predicates { #EV-1485 }
 
@@ -184,7 +184,7 @@ Used by: supports [MEDS-DEV-T006](../findings/MEDS-DEV-T006.md) (ACES 0.8.0 and 
 
 _ANY_EVENT, _RECORD_START and _RECORD_END; for MEDS data MEDS_BIRTH rows do not count toward _ANY_EVENT, _RECORD_START is the birth timestamp, and code: MEDS_BIRTH matches them.
 
-Used by: supports [MEDS-DEV-T006](../findings/MEDS-DEV-T006.md) (ACES 0.8.0 and 0.8.1 dropped MEDS_BIRTH rows, so age filters kept children; fixed in 0.8.2)
+Used by: nothing (unreferenced)
 
 ### EV-1486 · MEDS-DEV task abnormal_lab/blood_chemistry/elevated_creatinine/first_24h.yaml { #EV-1486 }
 
@@ -200,7 +200,7 @@ Used by: supports [MEDS-DEV-T007](../findings/MEDS-DEV-T007.md) (The child exclu
 
 Closed 2026-11-18. Config with 'start: end - 24h, end: trigger, index_timestamp: end' yielded prediction times at the start of the input window.
 
-Used by: supports [MEDS-DEV-T008](../findings/MEDS-DEV-T008.md) (Before ACES 0.8.0, index_timestamp: end on a backward-defined window returned the window start)
+Used by: nothing (unreferenced)
 
 ### EV-1488 · ACES documentation, Configuration Language Specification, Events (repeated triggers) { #EV-1488 }
 
@@ -320,7 +320,7 @@ Used by: supports [MEDS-DEV-L003](../findings/MEDS-DEV-L003.md) (With date-only 
 
 Lists ALOTT, CDSL, INSPECT-OMOP, INSPIRE, MIMIC-III-CareVue, MIMIC-IV, NWICU, PICdb, eICU; comment 'Audit 2026-11: SICdb removed: its cohort has 42 samples, all positive'.
 
-Used by: supports [MEDS-DEV-L005](../findings/MEDS-DEV-L005.md) (ICU-transfer tasks on ICU-only databases measure a timestamp artefact (AUROC up to 0.999))
+Used by: nothing (unreferenced)
 
 ### EV-1503 · MEDS-DEV PR #398: Task audit 2026-11 (rounds 1-2): definition fixes, follow-up and death-censored variants { #EV-1503 }
 
@@ -328,7 +328,7 @@ Used by: supports [MEDS-DEV-L005](../findings/MEDS-DEV-L005.md) (ICU-transfer ta
 
 Open. Proposes &lt;task>_followed.yaml (a record after the target window is required) and &lt;task>_death_censored.yaml variants; 'requiring follow-up drops every patient who died'.
 
-Used by: supports [MEDS-DEV-L006](../findings/MEDS-DEV-L006.md) (Deaths at or before the prediction time were a shortcut in new-diagnosis and progression tasks until the 2026-11 audit); supports [MEDS-DEV-M002](../findings/MEDS-DEV-M002.md) (Requiring a record after the target window removes censored negatives but also true positives and all deaths); supports [MEDS-DEV-M003](../findings/MEDS-DEV-M003.md) (A death inside the target window counts as 'no outcome' for readmission, diagnosis and progression tasks)
+Used by: supports [MEDS-DEV-M002](../findings/MEDS-DEV-M002.md) (Requiring a record after the target window removes censored negatives but also true positives and all deaths); supports [MEDS-DEV-M003](../findings/MEDS-DEV-M003.md) (A death inside the target window counts as 'no outcome' for readmission, diagnosis and progression tasks)
 
 ### EV-1504 · MEDS README, The SubjectSplitSchema schema { #EV-1504 }
 
@@ -456,7 +456,7 @@ Used by: supports [MEDS-DEV-C001](../findings/MEDS-DEV-C001.md) (Derived predica
 
 Open. 'plain predicates are evaluated per-row, then rows are aggregated by (subject_id, timestamp) via sum, and only then are derived predicates evaluated on the aggregated columns.'
 
-Used by: supports [MEDS-DEV-C001](../findings/MEDS-DEV-C001.md) (Derived predicates are evaluated per timestamp after aggregation: and() can join different rows); supports [MEDS-DEV-C002](../findings/MEDS-DEV-C002.md) (Range-only predicates (code: null) do not work: the 2025 abnormal-lab tasks gave all-negative labels)
+Used by: supports [MEDS-DEV-C001](../findings/MEDS-DEV-C001.md) (Derived predicates are evaluated per timestamp after aggregation: and() can join different rows)
 
 ### EV-1520 · ACES #191: Documentation needed to state when (subject_id,timestamp) aggregation of predicate_df happens { #EV-1520 }
 
@@ -480,7 +480,7 @@ Used by: supports [MEDS-DEV-C001](../findings/MEDS-DEV-C001.md) (Derived predica
 
 Open. With range-only predicates (code: null) combined through and(), the creatinine cohort had no positive rows; a contributor explains that after per-timestamp aggregation and(has_lab_X, above_threshold) is true when any lab at that timestamp is above the threshold.
 
-Used by: supports [MEDS-DEV-C002](../findings/MEDS-DEV-C002.md) (Range-only predicates (code: null) do not work: the 2025 abnormal-lab tasks gave all-negative labels)
+Used by: nothing (unreferenced)
 
 ### EV-1523 · MEDS-DEV PR #254: Reverting to old abnormal labs ACES configs and corresponding MIMIC-IV predicates { #EV-1523 }
 
@@ -488,7 +488,7 @@ Used by: supports [MEDS-DEV-C002](../findings/MEDS-DEV-C002.md) (Range-only pred
 
 Merged. 'The current implementation of ACES neither support null code predicates nor range only predicates, resulting in the current abnormal labs ACES configs to produce incorrect cohorts'.
 
-Used by: supports [MEDS-DEV-C002](../findings/MEDS-DEV-C002.md) (Range-only predicates (code: null) do not work: the 2025 abnormal-lab tasks gave all-negative labels)
+Used by: nothing (unreferenced)
 
 ### EV-1524 · MEDS-DEV PR #171: Refactor abnormal lab predicates by separating code and its range part { #EV-1524 }
 
@@ -496,7 +496,7 @@ Used by: supports [MEDS-DEV-C002](../findings/MEDS-DEV-C002.md) (Range-only pred
 
 Merged 2025; the refactor that introduced the range-only predicates.
 
-Used by: supports [MEDS-DEV-C002](../findings/MEDS-DEV-C002.md) (Range-only predicates (code: null) do not work: the 2025 abnormal-lab tasks gave all-negative labels)
+Used by: nothing (unreferenced)
 
 ### EV-1525 · ACES #192: Null predicate codes are not currently correctly handled { #EV-1525 }
 
@@ -504,7 +504,7 @@ Used by: supports [MEDS-DEV-C002](../findings/MEDS-DEV-C002.md) (Range-only pred
 
 Open.
 
-Used by: supports [MEDS-DEV-C002](../findings/MEDS-DEV-C002.md) (Range-only predicates (code: null) do not work: the 2025 abnormal-lab tasks gave all-negative labels)
+Used by: nothing (unreferenced)
 
 ### EV-1526 · ACES src/aces/config.py, PlainPredicateConfig._match_expr { #EV-1526 }
 
@@ -592,7 +592,7 @@ Used by: supports [MEDS-DEV-C006](../findings/MEDS-DEV-C006.md) (Value threshold
 
 Closed 2025-02-17. Reported on ACES 0.6.1 with a synthetic example: four True labels where two were expected.
 
-Used by: supports [MEDS-DEV-C007](../findings/MEDS-DEV-C007.md) (Before February 2025, ACES ignored value ranges on regex and 'any' code predicates)
+Used by: nothing (unreferenced)
 
 ### EV-1537 · ACES PR #165: Values are now checked in other code matching modes { #EV-1537 }
 
@@ -600,7 +600,7 @@ Used by: supports [MEDS-DEV-C007](../findings/MEDS-DEV-C007.md) (Before February
 
 Merged (listed as merged in the pull request list).
 
-Used by: supports [MEDS-DEV-C007](../findings/MEDS-DEV-C007.md) (Before February 2025, ACES ignored value ranges on regex and 'any' code predicates)
+Used by: nothing (unreferenced)
 
 ### EV-1538 · MEDS-DEV datasets/MIMIC-III-CareVue/README.md, Supported Tasks { #EV-1538 }
 

@@ -43,7 +43,6 @@ Threatens the validity of these MEDS-DEV tasks or task groups on this dataset:
 
 ## The same problem elsewhere
 
-- Related: [MEDS-DEV-C002](MEDS-DEV-C002.md) ([MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md)) Range-only predicates (code: null) do not work: the 2025 abnormal-lab tasks gave all-negative labels
 - Related: [MEDS-DEV-E005](MEDS-DEV-E005.md) ([MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md)) MEDS has no field for units: they sit in the code string, a row column or code metadata, depending on the ETL
 - Related: [AUMCdb-S005](AUMCdb-S005.md) ([AmsterdamUMCdb](../datasets/AUMCdb.md)) The glucose predicate applies a mg/dL threshold (70.2) to a code in mmol/l; no listed task uses it yet
 - Related: [INSPIRE-S004](INSPIRE-S004.md) ([INSPIRE](../datasets/INSPIRE.md)) Lab thresholds are applied to percentile-quantised values with units assumed equivalent to MIMIC-IV's
@@ -71,7 +70,7 @@ Other datasets with findings under [`meds-dev:predicates`](../problems/meds-dev/
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-T003](INSPECT-T003.md) Hospital admissions need Stanford-local visit strings; Visit/IP alone is not a stay; [INSPECT-C001](INSPECT-C001.md) Lab predicates need INSPECT-specific exclusions (WBC 6690-2 partly per uL, haemoglobin and bicarbonate codes); [INSPECT-M002](INSPECT-M002.md) Pulmonary-hypertension labels: source codes were not released, so the public code reads labels from the cohort file
 - [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-C001](Synthetic-SNUH-C001.md) Diagnoses are standard SNOMED concepts, each derived from exactly one KCD-7 source code
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-S001](OMOP-S001.md) MEDS-DEV has no generic OMOP dataset; predicates are per source
-- *This dataset*: [MEDS-DEV-L002](MEDS-DEV-L002.md), [MEDS-DEV-T007](MEDS-DEV-T007.md), [MEDS-DEV-C001](MEDS-DEV-C001.md), [MEDS-DEV-C002](MEDS-DEV-C002.md), [MEDS-DEV-C005](MEDS-DEV-C005.md), [MEDS-DEV-C003](MEDS-DEV-C003.md), [MEDS-DEV-C008](MEDS-DEV-C008.md), [MEDS-DEV-S005](MEDS-DEV-S005.md), [MEDS-DEV-S006](MEDS-DEV-S006.md), [MEDS-DEV-S008](MEDS-DEV-S008.md), [MEDS-DEV-S014](MEDS-DEV-S014.md), [MEDS-DEV-S004](MEDS-DEV-S004.md)
+- *This dataset*: [MEDS-DEV-L002](MEDS-DEV-L002.md), [MEDS-DEV-T007](MEDS-DEV-T007.md), [MEDS-DEV-C001](MEDS-DEV-C001.md), [MEDS-DEV-C005](MEDS-DEV-C005.md), [MEDS-DEV-C003](MEDS-DEV-C003.md), [MEDS-DEV-C008](MEDS-DEV-C008.md), [MEDS-DEV-S005](MEDS-DEV-S005.md), [MEDS-DEV-S006](MEDS-DEV-S006.md), [MEDS-DEV-S008](MEDS-DEV-S008.md), [MEDS-DEV-S014](MEDS-DEV-S014.md), [MEDS-DEV-S004](MEDS-DEV-S004.md)
 
 Other datasets with findings under [`missing:mixed-units`](../problems/missing/mixed-units.md) (15):
 

@@ -43,7 +43,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) (17):
+Other datasets with findings under [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) (15):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L006](MIMIC-IV-L006.md) The discharge code contains the disposition (HOSPITAL_DISCHARGE//DIED, //HOSPICE), visible to tasks that predict at discharge; [MIMIC-IV-S006](MIMIC-IV-S006.md) MEDS-DEV removed its phenotyping tasks after MIMIC-IV scored AUROC 1.0: the stay's diagnoses sit at the discharge trigger
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-L005](MIMIC-III-L005.md) The discharge event code contains the discharge location, including death (DEAD/EXPIRED); [MIMIC-III-L011](MIMIC-III-L011.md) Organ-donor accounts are extra admissions after death whose free-text diagnosis names them; [MIMIC-III-M009](MIMIC-III-M009.md) Lab values are copied into chartevents; CareVue has charted glucose items that the lab predicates do not cover
@@ -60,8 +60,6 @@ Other datasets with findings under [`leakage:label-in-codes`](../problems/leakag
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-L003](EHRSHOT-L003.md) Billing diagnoses sit at visit start in STARR-OMOP; the official releases move them to visit end, a plain OMOP conversion does not; [EHRSHOT-L007](EHRSHOT-L007.md) Visit and lab codes on the day of a label: EHRSHOT's own labelers skip same-day readmissions and predict one minute before a result
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L003](INSPECT-L003.md) PE labels come from an NLP model on report impressions; the paper shifts PE prediction 24 h before the CT to avoid feature leakage; [INSPECT-M002](INSPECT-M002.md) Pulmonary-hypertension labels: source codes were not released, so the public code reads labels from the cohort file
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-L004](K-MIMIC-L004.md) The discharge location carries the outcome: HOSPITAL_DISCHARGE//Died
-- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L001](OMOP-L001.md) OMOP sources place billing and discharge diagnoses at visit start; OMOP_MEDS moves them to visit end since 0.7.0
-- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-L004](MEDS-DEV-L004.md) The phenotyping tasks were removed on 8 December 2026 because their label lay before the prediction time; [MEDS-DEV-L006](MEDS-DEV-L006.md) Deaths at or before the prediction time were a shortcut in new-diagnosis and progression tasks until the 2026-11 audit
 - *This dataset*: [MOVER-L003](MOVER-L003.md), [MOVER-T004](MOVER-T004.md)
 
 Other datasets with findings under [`etl:design-choice`](../problems/etl/design-choice.md) (19):
@@ -83,7 +81,7 @@ Other datasets with findings under [`etl:design-choice`](../problems/etl/design-
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-C002](INSPECT-C002.md) Codes differ between the two MEDS builds: source codes (ICD) in Stanford's release, standard or source by option in OMOP_MEDS
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-M004](MedAlign-M004.md) Unlike EHRSHOT and INSPECT, MedAlign includes note text
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E002](K-MIMIC-E002.md) The two MEDS conversions differ in codes, lab timing, units, identifiers and splits; [K-MIMIC-T004](K-MIMIC-T004.md) Diagnoses and ICD procedures are timed at hospital discharge (K_MIMIC_MEDS)
-- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C001](OMOP-C001.md) Standard concepts by default in OMOP_MEDS, source concepts in meds_etl: the same data yields different codes; [OMOP-L008](OMOP-L008.md) Random splits by default; no split in meds_etl output; [OMOP-M005](OMOP-M005.md) Persons without a visit are dropped by default; [OMOP-Q001](OMOP-Q001.md) The CDM version must be set by hand; a wrong version does not fail; and 3 more
+- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C001](OMOP-C001.md) Standard concepts by default in OMOP_MEDS, source concepts in meds_etl: the same data yields different codes; [OMOP-L008](OMOP-L008.md) Random splits by default; no split in meds_etl output; [OMOP-Q001](OMOP-Q001.md) The CDM version must be set by hand; a wrong version does not fail; [OMOP-T004](OMOP-T004.md) Visits overlap and nest; visit_detail is emitted separately; and 2 more
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-E002](MEDS-DEV-E002.md) MEDS-Extract drops rows whose code has a null component or whose time cannot be parsed leniently; [MEDS-DEV-E003](MEDS-DEV-E003.md) MEDS-Extract's default split is a random 80/10/10 draw of subject IDs with seed 1; [MEDS-DEV-E004](MEDS-DEV-E004.md) meds_etl's OMOP converter places date-only times at 23:59:59 and writes no subject splits; [MEDS-DEV-T002](MEDS-DEV-T002.md) MEDS only requires sorting by time; the order of rows with equal timestamps depends on the ETL tool; and 1 more
 - *This dataset*: [MOVER-L001](MOVER-L001.md), [MOVER-L004](MOVER-L004.md), [MOVER-M009](MOVER-M009.md), [MOVER-M010](MOVER-M010.md), [MOVER-M012](MOVER-M012.md), [MOVER-T006](MOVER-T006.md), [MOVER-T009](MOVER-T009.md), [MOVER-E002](MOVER-E002.md), [MOVER-E003](MOVER-E003.md)
 

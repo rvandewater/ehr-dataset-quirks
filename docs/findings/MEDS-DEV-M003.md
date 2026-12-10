@@ -41,7 +41,6 @@ Threatens the validity of these MEDS-DEV tasks or task groups on this dataset:
 ## The same problem elsewhere
 
 - Related: [MEDS-DEV-M001](MEDS-DEV-M001.md) ([MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md)) Record-end censoring is not modelled: a fixed-horizon window that runs past the end of the record gives a negative label
-- Related: [MEDS-DEV-L006](MEDS-DEV-L006.md) ([MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md)) Deaths at or before the prediction time were a shortcut in new-diagnosis and progression tasks until the 2026-11 audit
 
 Other datasets with findings under [`missing:informative`](../problems/missing/informative.md) (16):
 
@@ -61,7 +60,7 @@ Other datasets with findings under [`missing:informative`](../problems/missing/i
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-T007](EHRSHOT-T007.md) The end of a patient's record is the last event; there is no observation-period event in the MEDS release
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L004](INSPECT-L004.md) Censored cases are dropped by INSPECT and counted as negatives by MEDS-DEV
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C006](OMOP-C006.md) Concept 0 means both 'home' and 'unknown' for admitted-from and discharged-to
-- *This dataset*: [MEDS-DEV-L006](MEDS-DEV-L006.md), [MEDS-DEV-M001](MEDS-DEV-M001.md), [MEDS-DEV-M005](MEDS-DEV-M005.md), [MEDS-DEV-E006](MEDS-DEV-E006.md)
+- *This dataset*: [MEDS-DEV-M001](MEDS-DEV-M001.md), [MEDS-DEV-M005](MEDS-DEV-M005.md), [MEDS-DEV-E006](MEDS-DEV-E006.md)
 
 Other datasets with findings under [`leakage:death-source`](../problems/leakage/death-source.md) (19):
 
@@ -84,7 +83,7 @@ Other datasets with findings under [`leakage:death-source`](../problems/leakage/
 - [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-L001](Synthetic-SNUH-L001.md) Death and discharge share a timestamp, so in-hospital mortality labels depend on tie-breaking; [Synthetic-SNUH-L002](Synthetic-SNUH-L002.md) Only 48 of 10,000 virtual patients have a death record
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-L002](K-MIMIC-L002.md) Every deceased subject has events after the death time; [K-MIMIC-L003](K-MIMIC-L003.md) 26 admissions flagged as in-hospital deaths have no death time and look alive in MEDS; [K-MIMIC-L005](K-MIMIC-L005.md) Only in-hospital deaths are recorded; 82 of 88 death times fall after ICU discharge; [K-MIMIC-L004](K-MIMIC-L004.md) The discharge location carries the outcome: HOSPITAL_DISCHARGE//Died
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L007](OMOP-L007.md) Deaths without a time are placed at 23:59:59, after any same-day discharge
-- *This dataset*: [MEDS-DEV-L001](MEDS-DEV-L001.md), [MEDS-DEV-L002](MEDS-DEV-L002.md), [MEDS-DEV-L003](MEDS-DEV-L003.md), [MEDS-DEV-L006](MEDS-DEV-L006.md), [MEDS-DEV-T004](MEDS-DEV-T004.md)
+- *This dataset*: [MEDS-DEV-L001](MEDS-DEV-L001.md), [MEDS-DEV-L002](MEDS-DEV-L002.md), [MEDS-DEV-L003](MEDS-DEV-L003.md), [MEDS-DEV-T004](MEDS-DEV-T004.md)
 
 ## Record
 

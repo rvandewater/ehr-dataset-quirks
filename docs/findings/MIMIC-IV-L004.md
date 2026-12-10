@@ -70,7 +70,7 @@ Other datasets with findings under [`leakage:end-of-stay-timestamp`](../problems
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T001](MEDS-DEV-T001.md) ACES merges all rows of a subject at one timestamp into a single event, so order within a timestamp does not exist; [MEDS-DEV-T003](MEDS-DEV-T003.md) prediction_time is inclusive: a prediction at a discharge timestamp may use everything stamped at that timestamp
 - *This dataset*: [MIMIC-IV-L002](MIMIC-IV-L002.md), [MIMIC-IV-T005](MIMIC-IV-T005.md), [MIMIC-IV-S006](MIMIC-IV-S006.md)
 
-Other datasets with findings under [`leakage:outcome-in-static`](../problems/leakage/outcome-in-static.md) (11):
+Other datasets with findings under [`leakage:outcome-in-static`](../problems/leakage/outcome-in-static.md) (10):
 
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-E006](MIMIC-III-E006.md) No outcome flags are emitted as static or admission-time events; only GENDER is static
 - [eICU-CRD](../datasets/eICU.md): [eICU-L011](eICU-L011.md) APACHE tables hold actual outcomes next to predictions and carry no timestamp; the ETL leaves them out; [eICU-L012](eICU-L012.md) Patient-table outcome fields sit on the admission row; the ETL emits them only at discharge time
@@ -81,7 +81,6 @@ Other datasets with findings under [`leakage:outcome-in-static`](../problems/lea
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-L003](ALOTT-L003.md) Admission and discharge codes embed admission type, source and discharge destination; reason for visit is in text_value
 - [PIC](../datasets/PICdb.md): [PICdb-L005](PICdb-L005.md) Source rows carry HOSPITAL_EXPIRE_FLAG and EXPIRE_FLAG; the ETL does not emit them
 - [Zigong](../datasets/Zigong.md): [Zigong-L004](Zigong-L004.md) dtICD.Status_Discharge is 'dead' on every diagnosis of a patient who died; the ETL keeps it as an event column
-- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L005](OMOP-L005.md) DISCHARGED_TO and visit-level attributes: placed at visit end by OMOP_MEDS, and visit joins can carry future information
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T005](MEDS-DEV-T005.md) Static (null-time) rows are dropped by ACES unless used as patient_demographics, but every model sample can read them
 - *This dataset*: [MIMIC-IV-L005](MIMIC-IV-L005.md)
 
@@ -104,7 +103,7 @@ Other datasets with findings under [`etl:design-choice`](../problems/etl/design-
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-C002](INSPECT-C002.md) Codes differ between the two MEDS builds: source codes (ICD) in Stanford's release, standard or source by option in OMOP_MEDS
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-M004](MedAlign-M004.md) Unlike EHRSHOT and INSPECT, MedAlign includes note text
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E002](K-MIMIC-E002.md) The two MEDS conversions differ in codes, lab timing, units, identifiers and splits; [K-MIMIC-T004](K-MIMIC-T004.md) Diagnoses and ICD procedures are timed at hospital discharge (K_MIMIC_MEDS)
-- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C001](OMOP-C001.md) Standard concepts by default in OMOP_MEDS, source concepts in meds_etl: the same data yields different codes; [OMOP-L008](OMOP-L008.md) Random splits by default; no split in meds_etl output; [OMOP-M005](OMOP-M005.md) Persons without a visit are dropped by default; [OMOP-Q001](OMOP-Q001.md) The CDM version must be set by hand; a wrong version does not fail; and 3 more
+- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C001](OMOP-C001.md) Standard concepts by default in OMOP_MEDS, source concepts in meds_etl: the same data yields different codes; [OMOP-L008](OMOP-L008.md) Random splits by default; no split in meds_etl output; [OMOP-Q001](OMOP-Q001.md) The CDM version must be set by hand; a wrong version does not fail; [OMOP-T004](OMOP-T004.md) Visits overlap and nest; visit_detail is emitted separately; and 2 more
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-E002](MEDS-DEV-E002.md) MEDS-Extract drops rows whose code has a null component or whose time cannot be parsed leniently; [MEDS-DEV-E003](MEDS-DEV-E003.md) MEDS-Extract's default split is a random 80/10/10 draw of subject IDs with seed 1; [MEDS-DEV-E004](MEDS-DEV-E004.md) meds_etl's OMOP converter places date-only times at 23:59:59 and writes no subject splits; [MEDS-DEV-T002](MEDS-DEV-T002.md) MEDS only requires sorting by time; the order of rows with equal timestamps depends on the ETL tool; and 1 more
 - *This dataset*: [MIMIC-IV-L006](MIMIC-IV-L006.md), [MIMIC-IV-L002](MIMIC-IV-L002.md), [MIMIC-IV-L014](MIMIC-IV-L014.md), [MIMIC-IV-L015](MIMIC-IV-L015.md), [MIMIC-IV-M008](MIMIC-IV-M008.md), [MIMIC-IV-M015](MIMIC-IV-M015.md), [MIMIC-IV-T005](MIMIC-IV-T005.md), [MIMIC-IV-C002](MIMIC-IV-C002.md), [MIMIC-IV-C005](MIMIC-IV-C005.md), [MIMIC-IV-C007](MIMIC-IV-C007.md), [MIMIC-IV-Q004](MIMIC-IV-Q004.md), [MIMIC-IV-E002](MIMIC-IV-E002.md), [MIMIC-IV-E008](MIMIC-IV-E008.md), [MIMIC-IV-E007](MIMIC-IV-E007.md)
 

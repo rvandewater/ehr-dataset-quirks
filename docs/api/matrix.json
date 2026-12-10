@@ -1,6 +1,6 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-09",
+ "last_checked": "2026-12-10",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "statuses": [
   "affected",
@@ -5430,8 +5430,7 @@
     "findings": [
      "EHRSHOT-L005",
      "EHRSHOT-M006",
-     "EHRSHOT-T001",
-     "EHRSHOT-T005"
+     "EHRSHOT-T001"
     ],
     "worst_severity": "high"
    },
@@ -5597,11 +5596,10 @@
     "findings": [
      "EHRSHOT-M004",
      "EHRSHOT-M007",
-     "EHRSHOT-T005",
      "EHRSHOT-T006",
      "EHRSHOT-C004"
     ],
-    "worst_severity": "medium"
+    "worst_severity": "low"
    },
    "quality:source-system-change": {
     "status": "not-assessed"
@@ -5654,7 +5652,6 @@
    "etl:version-drift": {
     "status": "affected",
     "findings": [
-     "EHRSHOT-T005",
      "EHRSHOT-E006",
      "EHRSHOT-I001"
     ],
@@ -5884,8 +5881,7 @@
     "status": "affected",
     "findings": [
      "INSPECT-L007",
-     "INSPECT-T002",
-     "INSPECT-C003"
+     "INSPECT-T002"
     ],
     "worst_severity": "high"
    },
@@ -5960,7 +5956,6 @@
    "etl:known-bug": {
     "status": "affected",
     "findings": [
-     "INSPECT-C003",
      "INSPECT-E001"
     ],
     "worst_severity": "medium"
@@ -5975,7 +5970,6 @@
    "etl:version-drift": {
     "status": "affected",
     "findings": [
-     "INSPECT-C003",
      "INSPECT-S003"
     ],
     "worst_severity": "medium"
@@ -6318,7 +6312,6 @@
      "Synthetic-SNUH-T001",
      "Synthetic-SNUH-T002",
      "Synthetic-SNUH-T004",
-     "Synthetic-SNUH-E001",
      "Synthetic-SNUH-S004"
     ],
     "worst_severity": "high"
@@ -6479,21 +6472,13 @@
     "worst_severity": "high"
    },
    "etl:known-bug": {
-    "status": "affected",
-    "findings": [
-     "Synthetic-SNUH-E001"
-    ],
-    "worst_severity": "medium"
+    "status": "not-assessed"
    },
    "etl:design-choice": {
     "status": "not-assessed"
    },
    "etl:version-drift": {
-    "status": "affected",
-    "findings": [
-     "Synthetic-SNUH-E001"
-    ],
-    "worst_severity": "medium"
+    "status": "not-assessed"
    },
    "meds-dev:task-support": {
     "status": "affected",
@@ -6801,7 +6786,6 @@
    "leakage:late-timestamped-codes": {
     "status": "affected",
     "findings": [
-     "OMOP-L001",
      "OMOP-L003",
      "OMOP-L002"
     ],
@@ -6815,18 +6799,10 @@
     "worst_severity": "high"
    },
    "leakage:outcome-in-static": {
-    "status": "affected",
-    "findings": [
-     "OMOP-L005"
-    ],
-    "worst_severity": "medium"
+    "status": "not-assessed"
    },
    "leakage:label-in-codes": {
-    "status": "affected",
-    "findings": [
-     "OMOP-L001"
-    ],
-    "worst_severity": "high"
+    "status": "not-assessed"
    },
    "leakage:death-source": {
     "status": "affected",
@@ -6838,9 +6814,7 @@
    "leakage:future-info-static": {
     "status": "affected",
     "findings": [
-     "OMOP-L004",
-     "OMOP-L005",
-     "OMOP-L006"
+     "OMOP-L004"
     ],
     "worst_severity": "high"
    },
@@ -6958,11 +6932,7 @@
     "worst_severity": "medium"
    },
    "missing:partial-cohort": {
-    "status": "affected",
-    "findings": [
-     "OMOP-M005"
-    ],
-    "worst_severity": "medium"
+    "status": "not-assessed"
    },
    "missing:linkage": {
     "status": "affected",
@@ -6983,7 +6953,6 @@
     "findings": [
      "OMOP-M001",
      "OMOP-M002",
-     "OMOP-M003",
      "OMOP-M004",
      "OMOP-T005"
     ],
@@ -6993,10 +6962,9 @@
     "status": "affected",
     "findings": [
      "OMOP-M001",
-     "OMOP-C002",
      "OMOP-C007"
     ],
-    "worst_severity": "high"
+    "worst_severity": "medium"
    },
    "coding:icd-version-mix": {
     "status": "affected",
@@ -7009,7 +6977,6 @@
     "status": "affected",
     "findings": [
      "OMOP-C001",
-     "OMOP-C008",
      "OMOP-I001"
     ],
     "worst_severity": "high"
@@ -7025,15 +6992,13 @@
     "status": "affected",
     "findings": [
      "OMOP-C006",
-     "OMOP-C004",
-     "OMOP-C005"
+     "OMOP-C004"
     ],
     "worst_severity": "medium"
    },
    "quality:known-errors": {
     "status": "affected",
     "findings": [
-     "OMOP-Q002",
      "OMOP-Q003"
     ],
     "worst_severity": "medium"
@@ -7065,22 +7030,16 @@
     "status": "affected",
     "findings": [
      "OMOP-L002",
-     "OMOP-L006",
      "OMOP-M002",
-     "OMOP-M003",
      "OMOP-T003",
-     "OMOP-C002",
-     "OMOP-C005",
-     "OMOP-Q002",
      "OMOP-E003"
     ],
-    "worst_severity": "high"
+    "worst_severity": "medium"
    },
    "etl:design-choice": {
     "status": "affected",
     "findings": [
      "OMOP-L008",
-     "OMOP-M005",
      "OMOP-M006",
      "OMOP-T004",
      "OMOP-T002",
@@ -7092,11 +7051,8 @@
    "etl:version-drift": {
     "status": "affected",
     "findings": [
-     "OMOP-L001",
      "OMOP-T001",
-     "OMOP-C002",
      "OMOP-C003",
-     "OMOP-C008",
      "OMOP-E002",
      "OMOP-E001"
     ],
@@ -7133,7 +7089,6 @@
    "leakage:late-timestamped-codes": {
     "status": "affected",
     "findings": [
-     "MEDS-DEV-L004",
      "MEDS-DEV-T003"
     ],
     "worst_severity": "high"
@@ -7154,12 +7109,7 @@
     "worst_severity": "high"
    },
    "leakage:label-in-codes": {
-    "status": "affected",
-    "findings": [
-     "MEDS-DEV-L004",
-     "MEDS-DEV-L006"
-    ],
-    "worst_severity": "high"
+    "status": "not-assessed"
    },
    "leakage:death-source": {
     "status": "affected",
@@ -7167,7 +7117,6 @@
      "MEDS-DEV-L001",
      "MEDS-DEV-L002",
      "MEDS-DEV-L003",
-     "MEDS-DEV-L006",
      "MEDS-DEV-M003",
      "MEDS-DEV-T004"
     ],
@@ -7191,11 +7140,10 @@
    "leakage:cohort-selection": {
     "status": "affected",
     "findings": [
-     "MEDS-DEV-L005",
      "MEDS-DEV-M002",
      "MEDS-DEV-S014"
     ],
-    "worst_severity": "high"
+    "worst_severity": "medium"
    },
    "leakage:deid-artefact": {
     "status": "not-assessed"
@@ -7297,7 +7245,6 @@
    "missing:informative": {
     "status": "affected",
     "findings": [
-     "MEDS-DEV-L006",
      "MEDS-DEV-M001",
      "MEDS-DEV-M003",
      "MEDS-DEV-M005",
@@ -7308,7 +7255,6 @@
    "missing:partial-cohort": {
     "status": "affected",
     "findings": [
-     "MEDS-DEV-L005",
      "MEDS-DEV-S005"
     ],
     "worst_severity": "high"
@@ -7403,14 +7349,10 @@
     "status": "affected",
     "findings": [
      "MEDS-DEV-M005",
-     "MEDS-DEV-T006",
-     "MEDS-DEV-T008",
      "MEDS-DEV-T011",
-     "MEDS-DEV-C002",
-     "MEDS-DEV-C007",
      "MEDS-DEV-S013"
     ],
-    "worst_severity": "high"
+    "worst_severity": "medium"
    },
    "etl:design-choice": {
     "status": "affected",
@@ -7426,8 +7368,6 @@
    "etl:version-drift": {
     "status": "affected",
     "findings": [
-     "MEDS-DEV-T006",
-     "MEDS-DEV-T008",
      "MEDS-DEV-C005",
      "MEDS-DEV-E001",
      "MEDS-DEV-S006",
@@ -7439,8 +7379,6 @@
    "meds-dev:task-support": {
     "status": "affected",
     "findings": [
-     "MEDS-DEV-L004",
-     "MEDS-DEV-L005",
      "MEDS-DEV-M001",
      "MEDS-DEV-M004",
      "MEDS-DEV-S001",
@@ -7460,7 +7398,6 @@
      "MEDS-DEV-L002",
      "MEDS-DEV-T007",
      "MEDS-DEV-C001",
-     "MEDS-DEV-C002",
      "MEDS-DEV-C004",
      "MEDS-DEV-C005",
      "MEDS-DEV-C003",

@@ -57,7 +57,7 @@ tags:
     | **Access** | Verified institutional email, EHRSHOT Data Set License 1.0, research description, CITI training; 7-10 business days; no redistribution |
     | **MEDS ETL** | [github.com/som-shahlab/ehrshot-benchmark](https://github.com/som-shahlab/ehrshot-benchmark), version read EHRSHOT => MEDS ETL 1.0 (no repository releases) |
     | **MEDS-DEV entry** | `EHRShot`, `EHRShot-OMOP` |
-    | **Findings** | 44 (8 high, 23 medium, 11 low, 2 info) |
+    | **Findings** | 43 (8 high, 22 medium, 11 low, 2 info) |
     | **Machine-readable** | [`api/datasets/EHRSHOT.json`](../api/datasets/EHRSHOT.json) |
 
 ## Read this first
@@ -366,7 +366,7 @@ Patterns read from ETL release EHRSHOT => MEDS ETL 1.0 (official release); OMOP_
 | Capability | Status | Code pattern | What to know | Findings | Evidence |
 |---|---|---|---|---|---|
 | [Hospital admission event](../capabilities/hospital_admission.md) | <span class="sev sev-medium">caveat</span> | `Visit/IP \| Visit//IP//start` | MEDS release: Visit/IP or Visit/ERIP; OMOP build: Visit//IP//start, Visit//ERIP//start. Most are same-day encounters; start times are derived. | [EHRSHOT-T004](../findings/EHRSHOT-T004.md) [EHRSHOT-T002](../findings/EHRSHOT-T002.md) | [EV-0860](../evidence/EHRSHOT.md#EV-0860) [EV-0872](../evidence/EHRSHOT.md#EV-0872) |
-| [Hospital discharge event](../capabilities/hospital_discharge.md) | <span class="sev sev-medium">caveat</span> | `Visit//IP//end (OMOP build only)` | Not possible on the official MEDS release (no end events). OMOP build: Visit//IP//end; date-only ends at 23:59:59. | [EHRSHOT-T003](../findings/EHRSHOT-T003.md) [EHRSHOT-T005](../findings/EHRSHOT-T005.md) | [EV-0852](../evidence/EHRSHOT.md#EV-0852) [EV-0872](../evidence/EHRSHOT.md#EV-0872) |
+| [Hospital discharge event](../capabilities/hospital_discharge.md) | <span class="sev sev-medium">caveat</span> | `Visit//IP//end (OMOP build only)` | Not possible on the official MEDS release (no end events). OMOP build: Visit//IP//end; date-only ends at 23:59:59. | [EHRSHOT-T003](../findings/EHRSHOT-T003.md) | [EV-0852](../evidence/EHRSHOT.md#EV-0852) [EV-0872](../evidence/EHRSHOT.md#EV-0872) |
 | [ICU admission event](../capabilities/icu_admission.md) | <span class="sev sev-medium">caveat</span> | `CARE_SITE/<id> \| VISIT_DETAIL//Visit//OMOP4822460//start` | MEDS release: 25 unverified CARE_SITE codes. OMOP build: visit_detail concept 32037. | [EHRSHOT-C007](../findings/EHRSHOT-C007.md) | [EV-0860](../evidence/EHRSHOT.md#EV-0860) [EV-0844](../evidence/EHRSHOT.md#EV-0844) |
 | [ICU discharge event](../capabilities/icu_discharge.md) | <span class="sev sev-medium">caveat</span> | `VISIT_DETAIL//Visit//OMOP4822460//end` | OMOP build only. | [EHRSHOT-C007](../findings/EHRSHOT-C007.md) [EHRSHOT-T003](../findings/EHRSHOT-T003.md) | [EV-0844](../evidence/EHRSHOT.md#EV-0844) [EV-0852](../evidence/EHRSHOT.md#EV-0852) |
 | [Emergency department visit events](../capabilities/ed_visit.md) | <span class="sev sev-medium">caveat</span> | `Visit/ER \| Visit/ERIP` | Visit/ER and Visit/ERIP at visit start; no ED departure on the MEDS release. | [EHRSHOT-T003](../findings/EHRSHOT-T003.md) | [EV-0860](../evidence/EHRSHOT.md#EV-0860) |
@@ -809,14 +809,6 @@ convert_to_meds.py writes only subject_id, time (the event start), code, numeric
 
 Problems: [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) [`meds-dev:task-support`](../problems/meds-dev/task-support.md) · Evidence: [EV-0851](../evidence/EHRSHOT.md#EV-0851) ([som-shahlab/ehrshot-benchmark@a7cfb52: ehrshot/scripts/convert_to_meds.py](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/scripts/convert_to_meds.py)), [EV-0852](../evidence/EHRSHOT.md#EV-0852) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot/README.md)) · [finding page](../findings/EHRSHOT-T003.md)
 
-#### EHRSHOT-T005 · In the raw OMOP tables half of the inpatient visits end before they start once date-only ends are placed naively { #EHRSHOT-T005 }
-
-<span class="sev sev-medium">medium</span> · scope: etl · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
-
-With OMOP_MEDS 0.6.0, 53% of Visit//IP visits ended before their start and 21% at it, because a date-only end and a timed start were resolved differently. With 0.7.0 and the auto midnight rule none ends before its start and 3.3% end at it; the median inpatient visit is 22 hours.
-
-Problems: [`time:date-only`](../problems/time/date-only.md) [`quality:known-errors`](../problems/quality/known-errors.md) [`etl:version-drift`](../problems/etl/version-drift.md) · Evidence: [EV-0844](../evidence/EHRSHOT.md#EV-0844) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md)), [EV-0848](../evidence/EHRSHOT.md#EV-0848) ([rvandewater/OMOP_MEDS@5115be6: docs/convert/times.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/times.md)) · [finding page](../findings/EHRSHOT-T005.md)
-
 #### EHRSHOT-C005 · Codes are OMOP vocabulary codes plus Stanford-local vocabularies; codes.parquet has no descriptions { #EHRSHOT-C005 }
 
 <span class="sev sev-medium">medium</span> · scope: etl · verified · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
@@ -874,7 +866,7 @@ Problems: [`coding:value-conventions`](../problems/coding/value-conventions.md) 
 
 | Version | Date | What changed | Source | Findings checked against it |
 |---|---|---|---|---|
-| <a id="version-v3.2"></a>v3.2 (latest) | 2025-01-22 |  |  | 44 |
+| <a id="version-v3.2"></a>v3.2 (latest) | 2025-01-22 |  |  | 43 |
 | <a id="version-v1.0"></a>v1.0 | 2024-05-07 | First Redivis version (creation date from the API; no public notes) | [source](https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions) |  |
 | <a id="version-v2.0"></a>v2.0 | 2024-06-01 | No public notes; splits were released in June 2024 per ehrshot-benchmark #2 | [source](https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions) |  |
 | <a id="version-v2.1"></a>v2.1 | 2024-06-28 | No public notes | [source](https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions) |  |

@@ -47,11 +47,11 @@ Other datasets with findings under [`missing:etl-dropped`](../problems/missing/e
 - [PIC](../datasets/PICdb.md): [PICdb-M006](PICdb-M006.md) ETL leaves out outcome flags, free-text diagnosis, ward ids, STORETIME and single-valued demographics; [PICdb-T007](PICdb-T007.md) CHARTEVENTS and OUTPUTEVENTS have a STORETIME; the ETL uses CHARTTIME only
 - [Zigong](../datasets/Zigong.md): [Zigong-M002](Zigong-M002.md) About a quarter of nursing-chart rows belong to stays outside the cohort and have no chart time; [Zigong-T007](Zigong-T007.md) Events before admission are kept down to about 24 h; later-than-discharge labs and nursing rows are dropped
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-T003](EHRSHOT-T003.md) The official MEDS release has no visit end and no discharge events; [EHRSHOT-C005](EHRSHOT-C005.md) Codes are OMOP vocabulary codes plus Stanford-local vocabularies; codes.parquet has no descriptions; [EHRSHOT-M007](EHRSHOT-M007.md) Flowsheet observations are removed by the FEMR Stanford pipeline
-- [INSPECT](../datasets/INSPECT.md): [INSPECT-T002](INSPECT-T002.md) Stanford's MEDS release has no discharge events; [INSPECT-C003](INSPECT-C003.md) OMOP_MEDS before 0.7.0 dropped categorical results and built some codes from concept IDs on INSPECT; [INSPECT-L007](INSPECT-L007.md) Official splits are per patient and exclude RSPECT/RadFusion overlap; INSPECT-OMOP uses random splits
+- [INSPECT](../datasets/INSPECT.md): [INSPECT-T002](INSPECT-T002.md) Stanford's MEDS release has no discharge events; [INSPECT-L007](INSPECT-L007.md) Official splits are per patient and exclude RSPECT/RadFusion overlap; INSPECT-OMOP uses random splits
 - [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-T002](Synthetic-SNUH-T002.md) Identical same-day events collapse: events of the same code and value on one date are kept once
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-M002](K-MIMIC-M002.md) Mortality flags, procedure values and store times of ICU tables are not extracted by K_MIMIC_MEDS
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-E002](MEDS-DEV-E002.md) MEDS-Extract drops rows whose code has a null component or whose time cannot be parsed leniently
-- *This dataset*: [OMOP-M002](OMOP-M002.md), [OMOP-M003](OMOP-M003.md), [OMOP-M004](OMOP-M004.md), [OMOP-T005](OMOP-T005.md)
+- *This dataset*: [OMOP-M002](OMOP-M002.md), [OMOP-M004](OMOP-M004.md), [OMOP-T005](OMOP-T005.md)
 
 Other datasets with findings under [`coding:local-ids`](../problems/coding/local-ids.md) (17):
 
@@ -72,7 +72,7 @@ Other datasets with findings under [`coding:local-ids`](../problems/coding/local
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-C005](EHRSHOT-C005.md) Codes are OMOP vocabulary codes plus Stanford-local vocabularies; codes.parquet has no descriptions; [EHRSHOT-C007](EHRSHOT-C007.md) ICU stays are identified by care-site codes in the MEDS release and by a visit_detail concept in the OMOP release
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-T003](INSPECT-T003.md) Hospital admissions need Stanford-local visit strings; Visit/IP alone is not a stay; [INSPECT-T004](INSPECT-T004.md) ICU stays come as several visit_detail segments; visit_detail source concepts are always 0
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-C001](K-MIMIC-C001.md) Diagnoses are KCD-8 with only 17 distinct codes; the rest are pooled as Others; [K-MIMIC-C002](K-MIMIC-C002.md) Item ids are opaque local codes; labs carry Korean EDI codes and almost nothing matches MIMIC-IV; [K-MIMIC-C003](K-MIMIC-C003.md) Every ICD procedure is labelled ICD9CM, but only the dotted codes are; Excel dropped leading zeros
-- *This dataset*: [OMOP-C002](OMOP-C002.md), [OMOP-C007](OMOP-C007.md)
+- *This dataset*: [OMOP-C007](OMOP-C007.md)
 
 ## Record
 

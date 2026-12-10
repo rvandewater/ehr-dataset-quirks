@@ -1,6 +1,6 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-09",
+ "last_checked": "2026-12-10",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "statuses": [
   "not-possible",
@@ -612,7 +612,6 @@
     "Zigong-L005",
     "Zigong-L010",
     "EHRSHOT-T003",
-    "EHRSHOT-T005",
     "INSPECT-T002",
     "Synthetic-SNUH-T001",
     "Synthetic-SNUH-L001",
@@ -4765,7 +4764,6 @@
     "Synthetic-SNUH-T001",
     "K-MIMIC-T004",
     "K-MIMIC-E001",
-    "OMOP-L001",
     "OMOP-L002",
     "OMOP-L003"
    ],
@@ -5493,8 +5491,7 @@
     "PICdb-L005",
     "Zigong-L004",
     "K-MIMIC-L004",
-    "OMOP-C006",
-    "OMOP-L005"
+    "OMOP-C006"
    ],
    "required_by": []
   },
@@ -5929,8 +5926,7 @@
     "ALOTT-T008",
     "Zigong-T002",
     "EHRSHOT-I004",
-    "K-MIMIC-T001",
-    "OMOP-M005"
+    "K-MIMIC-T001"
    ],
    "required_by": [
     "abnormal_lab/blood_chemistry/elevated_creatinine/first_24h",
@@ -10234,11 +10230,8 @@
     "K-MIMIC-L002",
     "K-MIMIC-L004",
     "K-MIMIC-E001",
-    "OMOP-L001",
     "OMOP-L003",
-    "OMOP-L004",
-    "OMOP-L006",
-    "OMOP-L005"
+    "OMOP-L004"
    ],
    "required_by": []
   },
@@ -10535,8 +10528,7 @@
     "Synthetic-SNUH-S002",
     "Synthetic-SNUH-S003",
     "K-MIMIC-S001",
-    "K-MIMIC-S002",
-    "OMOP-M005"
+    "K-MIMIC-S002"
    ],
    "required_by": []
   },

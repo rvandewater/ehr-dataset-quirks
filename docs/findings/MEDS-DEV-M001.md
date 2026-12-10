@@ -96,7 +96,7 @@ Other datasets with findings under [`missing:informative`](../problems/missing/i
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-T007](EHRSHOT-T007.md) The end of a patient's record is the last event; there is no observation-period event in the MEDS release
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L004](INSPECT-L004.md) Censored cases are dropped by INSPECT and counted as negatives by MEDS-DEV
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C006](OMOP-C006.md) Concept 0 means both 'home' and 'unknown' for admitted-from and discharged-to
-- *This dataset*: [MEDS-DEV-L006](MEDS-DEV-L006.md), [MEDS-DEV-M003](MEDS-DEV-M003.md), [MEDS-DEV-M005](MEDS-DEV-M005.md), [MEDS-DEV-E006](MEDS-DEV-E006.md)
+- *This dataset*: [MEDS-DEV-M003](MEDS-DEV-M003.md), [MEDS-DEV-M005](MEDS-DEV-M005.md), [MEDS-DEV-E006](MEDS-DEV-E006.md)
 
 Other datasets with findings under [`meds-dev:task-support`](../problems/meds-dev/task-support.md) (20):
 
@@ -120,7 +120,7 @@ Other datasets with findings under [`meds-dev:task-support`](../problems/meds-de
 - [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-L001](Synthetic-SNUH-L001.md) Death and discharge share a timestamp, so in-hospital mortality labels depend on tie-breaking; [Synthetic-SNUH-S002](Synthetic-SNUH-S002.md) Many listed tasks have only 10 to 50 positive samples in total; [Synthetic-SNUH-S003](Synthetic-SNUH-S003.md) 150 definable tasks fall below the cut-off, including all readmission and disease-progression tasks; [Synthetic-SNUH-S005](Synthetic-SNUH-S005.md) The dataset is intended for software and agent testing; benchmark results on it carry no clinical meaning; and 1 more
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-S001](K-MIMIC-S001.md) K-MIMIC is not in MEDS-DEV: PR #372 is open and proposes 36 tasks with a whole-cohort cut-off; [K-MIMIC-S002](K-MIMIC-S002.md) Small cohort: 1,328 subjects and 88 timed deaths make every estimate fragile
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-S002](OMOP-S002.md) What an OMOP source means for ACES tasks: which events are timed decides which tasks are valid; [OMOP-Q003](OMOP-Q003.md) All of Us exports deviate from the CDM: extra person columns, partial tables, type inference problems; [OMOP-S001](OMOP-S001.md) MEDS-DEV has no generic OMOP dataset; predicates are per source
-- *This dataset*: [MEDS-DEV-L004](MEDS-DEV-L004.md), [MEDS-DEV-L005](MEDS-DEV-L005.md), [MEDS-DEV-M004](MEDS-DEV-M004.md), [MEDS-DEV-S001](MEDS-DEV-S001.md), [MEDS-DEV-S002](MEDS-DEV-S002.md), [MEDS-DEV-S003](MEDS-DEV-S003.md), [MEDS-DEV-S007](MEDS-DEV-S007.md), [MEDS-DEV-S008](MEDS-DEV-S008.md), [MEDS-DEV-S009](MEDS-DEV-S009.md), [MEDS-DEV-S011](MEDS-DEV-S011.md), [MEDS-DEV-S012](MEDS-DEV-S012.md)
+- *This dataset*: [MEDS-DEV-M004](MEDS-DEV-M004.md), [MEDS-DEV-S001](MEDS-DEV-S001.md), [MEDS-DEV-S002](MEDS-DEV-S002.md), [MEDS-DEV-S003](MEDS-DEV-S003.md), [MEDS-DEV-S007](MEDS-DEV-S007.md), [MEDS-DEV-S008](MEDS-DEV-S008.md), [MEDS-DEV-S009](MEDS-DEV-S009.md), [MEDS-DEV-S011](MEDS-DEV-S011.md), [MEDS-DEV-S012](MEDS-DEV-S012.md)
 
 ## Record
 

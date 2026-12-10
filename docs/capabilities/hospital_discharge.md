@@ -186,7 +186,7 @@ MEDS-DEV `Zigong` predicate: `HOSPITAL_DISCHARGE`
 
 Not possible on the official MEDS release (no end events). OMOP build: Visit//IP//end; date-only ends at 23:59:59.
 
-Limited by: [EHRSHOT-T003](../findings/EHRSHOT-T003.md) The official MEDS release has no visit end and no discharge events; [EHRSHOT-T005](../findings/EHRSHOT-T005.md) In the raw OMOP tables half of the inpatient visits end before they start once date-only ends are placed naively
+Limited by: [EHRSHOT-T003](../findings/EHRSHOT-T003.md) The official MEDS release has no visit end and no discharge events
 
 Evidence: [EV-0852](../evidence/EHRSHOT.md#EV-0852) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot/README.md)), [EV-0872](../evidence/EHRSHOT.md#EV-0872) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot-OMOP/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/predicates.yaml))
 

@@ -36,7 +36,7 @@ The raw patient table is one row per unit stay that holds demographics together 
 
 - Related: [eICU-L003](eICU-L003.md) ([eICU-CRD](../datasets/eICU.md)) Discharge status and destination are part of the discharge event codes
 
-Other datasets with findings under [`leakage:outcome-in-static`](../problems/leakage/outcome-in-static.md) (11):
+Other datasets with findings under [`leakage:outcome-in-static`](../problems/leakage/outcome-in-static.md) (10):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L004](MIMIC-IV-L004.md) DRG events carry APR-DRG severity and risk-of-mortality subclasses as extension columns; [MIMIC-IV-L005](MIMIC-IV-L005.md) The admissions row holds the stay's outcome (deathtime, discharge_location, hospital_expire_flag) next to admission data
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-E006](MIMIC-III-E006.md) No outcome flags are emitted as static or admission-time events; only GENDER is static
@@ -47,7 +47,6 @@ Other datasets with findings under [`leakage:outcome-in-static`](../problems/lea
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-L003](ALOTT-L003.md) Admission and discharge codes embed admission type, source and discharge destination; reason for visit is in text_value
 - [PIC](../datasets/PICdb.md): [PICdb-L005](PICdb-L005.md) Source rows carry HOSPITAL_EXPIRE_FLAG and EXPIRE_FLAG; the ETL does not emit them
 - [Zigong](../datasets/Zigong.md): [Zigong-L004](Zigong-L004.md) dtICD.Status_Discharge is 'dead' on every diagnosis of a patient who died; the ETL keeps it as an event column
-- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L005](OMOP-L005.md) DISCHARGED_TO and visit-level attributes: placed at visit end by OMOP_MEDS, and visit joins can carry future information
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T005](MEDS-DEV-T005.md) Static (null-time) rows are dropped by ACES unless used as patient_demographics, but every model sample can read them
 - *This dataset*: [eICU-L011](eICU-L011.md)
 
@@ -70,7 +69,7 @@ Other datasets with findings under [`etl:design-choice`](../problems/etl/design-
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-C002](INSPECT-C002.md) Codes differ between the two MEDS builds: source codes (ICD) in Stanford's release, standard or source by option in OMOP_MEDS
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-M004](MedAlign-M004.md) Unlike EHRSHOT and INSPECT, MedAlign includes note text
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E002](K-MIMIC-E002.md) The two MEDS conversions differ in codes, lab timing, units, identifiers and splits; [K-MIMIC-T004](K-MIMIC-T004.md) Diagnoses and ICD procedures are timed at hospital discharge (K_MIMIC_MEDS)
-- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C001](OMOP-C001.md) Standard concepts by default in OMOP_MEDS, source concepts in meds_etl: the same data yields different codes; [OMOP-L008](OMOP-L008.md) Random splits by default; no split in meds_etl output; [OMOP-M005](OMOP-M005.md) Persons without a visit are dropped by default; [OMOP-Q001](OMOP-Q001.md) The CDM version must be set by hand; a wrong version does not fail; and 3 more
+- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C001](OMOP-C001.md) Standard concepts by default in OMOP_MEDS, source concepts in meds_etl: the same data yields different codes; [OMOP-L008](OMOP-L008.md) Random splits by default; no split in meds_etl output; [OMOP-Q001](OMOP-Q001.md) The CDM version must be set by hand; a wrong version does not fail; [OMOP-T004](OMOP-T004.md) Visits overlap and nest; visit_detail is emitted separately; and 2 more
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-E002](MEDS-DEV-E002.md) MEDS-Extract drops rows whose code has a null component or whose time cannot be parsed leniently; [MEDS-DEV-E003](MEDS-DEV-E003.md) MEDS-Extract's default split is a random 80/10/10 draw of subject IDs with seed 1; [MEDS-DEV-E004](MEDS-DEV-E004.md) meds_etl's OMOP converter places date-only times at 23:59:59 and writes no subject splits; [MEDS-DEV-T002](MEDS-DEV-T002.md) MEDS only requires sorting by time; the order of rows with equal timestamps depends on the ETL tool; and 1 more
 - *This dataset*: [eICU-L001](eICU-L001.md), [eICU-L004](eICU-L004.md), [eICU-L006](eICU-L006.md), [eICU-L008](eICU-L008.md), [eICU-L009](eICU-L009.md), [eICU-M016](eICU-M016.md), [eICU-T003](eICU-T003.md), [eICU-T008](eICU-T008.md), [eICU-C003](eICU-C003.md), [eICU-C010](eICU-C010.md), [eICU-E001](eICU-E001.md), [eICU-E003](eICU-E003.md), [eICU-E006](eICU-E006.md), [eICU-E002](eICU-E002.md)
 

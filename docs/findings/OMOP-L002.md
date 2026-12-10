@@ -38,8 +38,6 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-- Related: [OMOP-L001](OMOP-L001.md) ([OMOP route (generic)](../datasets/OMOP.md)) OMOP sources place billing and discharge diagnoses at visit start; OMOP_MEDS moves them to visit end since 0.7.0
-
 Other datasets with findings under [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) (17):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L001](MIMIC-IV-L001.md) Diagnosis, procedure, DRG and HCPCS codes are billing records made after the stay and carry no assignment time; [MIMIC-IV-L003](MIMIC-IV-L003.md) MEDS-DEV still pins ETL 0.4.0, which places HCPCS codes at midnight of the service date (often before admission); [MIMIC-IV-E008](MIMIC-IV-E008.md) The deprecated meds_etl_mimic route produces a different dataset: v2.2 only, other codes, other timing rules
@@ -58,10 +56,10 @@ Other datasets with findings under [`leakage:late-timestamped-codes`](../problem
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L002](INSPECT-L002.md) With the billing guard, the CTPA billing code moves to the visit end: 32% of triggers sit at hospital discharge; [INSPECT-L005](INSPECT-L005.md) Stanford's MEDS release keeps unknown times at midnight and does not move billing diagnoses; [INSPECT-E001](INSPECT-E001.md) Visit-less billing copies stay on their date under OMOP_MEDS 0.7.0: 190,929 rows in INSPECT v1.2; [INSPECT-S003](INSPECT-S003.md) Diagnosis-based prevalences shift between OMOP_MEDS 0.6.0 and 0.7.0
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-T001](MedAlign-T001.md) STARR-OMOP conventions apply: unknown times stored as midnight, billing diagnoses at visit start
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E001](K-MIMIC-E001.md) The ji-ch01 conversion stamps diagnoses at admission time, leaking discharge diagnoses
-- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-L004](MEDS-DEV-L004.md) The phenotyping tasks were removed on 8 December 2026 because their label lay before the prediction time; [MEDS-DEV-T003](MEDS-DEV-T003.md) prediction_time is inclusive: a prediction at a discharge timestamp may use everything stamped at that timestamp
-- *This dataset*: [OMOP-L001](OMOP-L001.md), [OMOP-L003](OMOP-L003.md)
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T003](MEDS-DEV-T003.md) prediction_time is inclusive: a prediction at a discharge timestamp may use everything stamped at that timestamp
+- *This dataset*: [OMOP-L003](OMOP-L003.md)
 
-Other datasets with findings under [`etl:known-bug`](../problems/etl/known-bug.md) (13):
+Other datasets with findings under [`etl:known-bug`](../problems/etl/known-bug.md) (12):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L010](MIMIC-IV-L010.md) Out-of-hospital deaths have a date only; the ETL places them at midnight, before any other event of that day; [MIMIC-IV-E003](MIMIC-IV-E003.md) Seven early ETL releases install a broken pipeline unless their replacement release is used; [MIMIC-IV-E004](MIMIC-IV-E004.md) Demo builds are labelled with dataset_name MIMIC-IV; only dataset_version tells demo from full data; [MIMIC-IV-E005](MIMIC-IV-E005.md) 173 lab codes have no description because 56 lab itemids are missing from the mimic-code LOINC map
 - [eICU-CRD](../datasets/eICU.md): [eICU-E004](eICU-E004.md) ETL releases before 0.1.0 produced empty vital events, multiple births and wrong birth dates; [eICU-L007](eICU-L007.md) CAREPLAN_EOL is stamped at the end-of-life discussion time, usually long before it was saved; [eICU-M021](eICU-M021.md) Most events carry no icustay_id, so labs, vitals and medications cannot be tied to a unit stay
@@ -72,11 +70,10 @@ Other datasets with findings under [`etl:known-bug`](../problems/etl/known-bug.m
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-T004](INSPIRE-T004.md) Operation attributes sit at 00:00 of the operation day, a median of 11.4 hours before the patient enters the OR; [INSPIRE-C005](INSPIRE-C005.md) Seven ward-vital codes carry a value-scale string as their unit (0/1, 1/2/3/4, ...)
 - [PIC](../datasets/PICdb.md): [PICdb-L006](PICdb-L006.md) Most ICU admissions are stamped before their hospital admission, which breaks ICU-transfer task logic; [PICdb-M007](PICdb-M007.md) Microbiology rows often lack an antibiotic id; some specimen ids are composites missing from D_ITEMS
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-L004](EHRSHOT-L004.md) Billing rows without a visit that copy a visit-linked billing row keep their original date under OMOP_MEDS 0.7.0
-- [INSPECT](../datasets/INSPECT.md): [INSPECT-C003](INSPECT-C003.md) OMOP_MEDS before 0.7.0 dropped categorical results and built some codes from concept IDs on INSPECT; [INSPECT-E001](INSPECT-E001.md) Visit-less billing copies stay on their date under OMOP_MEDS 0.7.0: 190,929 rows in INSPECT v1.2
-- [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-E001](Synthetic-SNUH-E001.md) Date-only OMOP exports lost every event before OMOP_MEDS PR #43; MEDS-DEV requires 0.7.0
+- [INSPECT](../datasets/INSPECT.md): [INSPECT-E001](INSPECT-E001.md) Visit-less billing copies stay on their date under OMOP_MEDS 0.7.0: 190,929 rows in INSPECT v1.2
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E001](K-MIMIC-E001.md) The ji-ch01 conversion stamps diagnoses at admission time, leaking discharge diagnoses
-- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C002](MEDS-DEV-C002.md) Range-only predicates (code: null) do not work: the 2025 abnormal-lab tasks gave all-negative labels; [MEDS-DEV-M005](MEDS-DEV-M005.md) Stays with no closing event are dropped from event-bound tasks, and before ACES 0.8.1 they produced null rows; [MEDS-DEV-S013](MEDS-DEV-S013.md) The same task file can give different cohorts under different ACES versions, and a file cannot state its version; [MEDS-DEV-T006](MEDS-DEV-T006.md) ACES 0.8.0 and 0.8.1 dropped MEDS_BIRTH rows, so age filters kept children; fixed in 0.8.2; and 3 more
-- *This dataset*: [OMOP-L006](OMOP-L006.md), [OMOP-M002](OMOP-M002.md), [OMOP-M003](OMOP-M003.md), [OMOP-T003](OMOP-T003.md), [OMOP-C002](OMOP-C002.md), [OMOP-C005](OMOP-C005.md), [OMOP-Q002](OMOP-Q002.md), [OMOP-E003](OMOP-E003.md)
+- [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-M005](MEDS-DEV-M005.md) Stays with no closing event are dropped from event-bound tasks, and before ACES 0.8.1 they produced null rows; [MEDS-DEV-S013](MEDS-DEV-S013.md) The same task file can give different cohorts under different ACES versions, and a file cannot state its version; [MEDS-DEV-T011](MEDS-DEV-T011.md) Zero-length windows are silently ignored or crash in ACES (open bug)
+- *This dataset*: [OMOP-M002](OMOP-M002.md), [OMOP-T003](OMOP-T003.md), [OMOP-E003](OMOP-E003.md)
 
 Other datasets with findings under [`missing:linkage`](../problems/missing/linkage.md) (15):
 

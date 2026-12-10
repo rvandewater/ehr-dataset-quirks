@@ -208,7 +208,7 @@ Evidence: [EV-1682](../evidence/K-MIMIC.md#EV-1682) ([rvandewater/K_MIMIC_MEDS@d
 
 Billing rows moved to visit end (0.7.0); visit-less rows not; midnight rule optional.
 
-Limited by: [OMOP-L001](../findings/OMOP-L001.md) OMOP sources place billing and discharge diagnoses at visit start; OMOP_MEDS moves them to visit end since 0.7.0; [OMOP-L002](../findings/OMOP-L002.md) The billing guard cannot move rows without a visit_occurrence_id; [OMOP-L003](../findings/OMOP-L003.md) The CDM has two conventions for an unknown time (00:00:00 or NULL); midnight-filled sources leak unless midnight_is_unknown_time is set
+Limited by: [OMOP-L002](../findings/OMOP-L002.md) The billing guard cannot move rows without a visit_occurrence_id; [OMOP-L003](../findings/OMOP-L003.md) The CDM has two conventions for an unknown time (00:00:00 or NULL); midnight-filled sources leak unless midnight_is_unknown_time is set
 
 Evidence: [EV-0846](../evidence/EHRSHOT.md#EV-0846) ([rvandewater/OMOP_MEDS@5115be6: docs/convert/record-type.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/record-type.md))
 

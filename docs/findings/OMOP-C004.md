@@ -70,7 +70,7 @@ Other datasets with findings under [`coding:value-conventions`](../problems/codi
 - [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-C002](Synthetic-SNUH-C002.md) Codes are &lt;vocabulary>//&lt;concept code> with //start and //end suffixes; conditions have only //start
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E002](K-MIMIC-E002.md) The two MEDS conversions differ in codes, lab timing, units, identifiers and splits
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C003](MEDS-DEV-C003.md) Regex predicates are unanchored searches; plain strings must match the whole code; [MEDS-DEV-C006](MEDS-DEV-C006.md) Value thresholds compare the float32 numeric_value; rows without a numeric value can never be abnormal; [MEDS-DEV-E005](MEDS-DEV-E005.md) MEDS has no field for units: they sit in the code string, a row column or code metadata, depending on the ETL; [MEDS-DEV-S009](MEDS-DEV-S009.md) Labels are 'at least one matching event in the window': one abnormal reading is a positive, and LOS tasks are inverted
-- *This dataset*: [OMOP-C006](OMOP-C006.md), [OMOP-C005](OMOP-C005.md)
+- *This dataset*: [OMOP-C006](OMOP-C006.md)
 
 ## Record
 

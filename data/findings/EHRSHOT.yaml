@@ -265,6 +265,9 @@ findings:
   - {id: EHRSHOT-T004, relation: related_to}
   verification: verified
   date_checked: '2026-12-09'
+  status: resolved
+  resolved_by: ['https://github.com/rvandewater/OMOP_MEDS/pull/103']
+  resolved_note: OMOP_MEDS 0.7.0 treats a visit end before its start as an unknown time.
 - id: EHRSHOT-T006
   title: Events before birth are moved to after birth in the official release
   statement: >-

@@ -45,7 +45,6 @@ Threatens the validity of these MEDS-DEV tasks or task groups on this dataset:
 
 ## The same problem elsewhere
 
-- Related: [MEDS-DEV-L005](MEDS-DEV-L005.md) ([MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md)) ICU-transfer tasks on ICU-only databases measure a timestamp artefact (AUROC up to 0.999)
 - Related: [HiRID-S002](HiRID-S002.md) ([HiRID](../datasets/HiRID.md)) MEDS-DEV aliases hospital admission and discharge to the ICU events, so 'hospital' tasks are ICU tasks
 - Related: [AUMCdb-L005](AUMCdb-L005.md) ([AmsterdamUMCdb](../datasets/AUMCdb.md)) There is no hospital stay: MEDS-DEV's hospital_admission and hospital_discharge predicates are the ICU admission and discharge
 - Related: [AUMCdb-S003](AUMCdb-S003.md) ([AmsterdamUMCdb](../datasets/AUMCdb.md)) Hospital readmission equals ICU readmission, and 'same hospital stay' readmission is ill-defined on AUMCdb
@@ -73,7 +72,7 @@ Other datasets with findings under [`meds-dev:predicates`](../problems/meds-dev/
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-T003](INSPECT-T003.md) Hospital admissions need Stanford-local visit strings; Visit/IP alone is not a stay; [INSPECT-C001](INSPECT-C001.md) Lab predicates need INSPECT-specific exclusions (WBC 6690-2 partly per uL, haemoglobin and bicarbonate codes); [INSPECT-M002](INSPECT-M002.md) Pulmonary-hypertension labels: source codes were not released, so the public code reads labels from the cohort file
 - [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-C001](Synthetic-SNUH-C001.md) Diagnoses are standard SNOMED concepts, each derived from exactly one KCD-7 source code
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-S001](OMOP-S001.md) MEDS-DEV has no generic OMOP dataset; predicates are per source
-- *This dataset*: [MEDS-DEV-L002](MEDS-DEV-L002.md), [MEDS-DEV-T007](MEDS-DEV-T007.md), [MEDS-DEV-C001](MEDS-DEV-C001.md), [MEDS-DEV-C002](MEDS-DEV-C002.md), [MEDS-DEV-C004](MEDS-DEV-C004.md), [MEDS-DEV-C005](MEDS-DEV-C005.md), [MEDS-DEV-C003](MEDS-DEV-C003.md), [MEDS-DEV-C008](MEDS-DEV-C008.md), [MEDS-DEV-S006](MEDS-DEV-S006.md), [MEDS-DEV-S008](MEDS-DEV-S008.md), [MEDS-DEV-S014](MEDS-DEV-S014.md), [MEDS-DEV-S004](MEDS-DEV-S004.md)
+- *This dataset*: [MEDS-DEV-L002](MEDS-DEV-L002.md), [MEDS-DEV-T007](MEDS-DEV-T007.md), [MEDS-DEV-C001](MEDS-DEV-C001.md), [MEDS-DEV-C004](MEDS-DEV-C004.md), [MEDS-DEV-C005](MEDS-DEV-C005.md), [MEDS-DEV-C003](MEDS-DEV-C003.md), [MEDS-DEV-C008](MEDS-DEV-C008.md), [MEDS-DEV-S006](MEDS-DEV-S006.md), [MEDS-DEV-S008](MEDS-DEV-S008.md), [MEDS-DEV-S014](MEDS-DEV-S014.md), [MEDS-DEV-S004](MEDS-DEV-S004.md)
 
 Other datasets with findings under [`structure:stay-definition`](../problems/structure/stay-definition.md) (20):
 
@@ -99,7 +98,7 @@ Other datasets with findings under [`structure:stay-definition`](../problems/str
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-T004](OMOP-T004.md) Visits overlap and nest; visit_detail is emitted separately
 - *This dataset*: [MEDS-DEV-L007](MEDS-DEV-L007.md), [MEDS-DEV-S011](MEDS-DEV-S011.md)
 
-Other datasets with findings under [`missing:partial-cohort`](../problems/missing/partial-cohort.md) (19):
+Other datasets with findings under [`missing:partial-cohort`](../problems/missing/partial-cohort.md) (18):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-M001](MIMIC-IV-M001.md) Bedside vital signs and other charted data exist only for ICU stays; ward patients have labs and medications but no vitals; [MIMIC-IV-I007](MIMIC-IV-I007.md) The open demo is 100 patients of v2.2; the pre-built MEDS demo on PhysioNet was made with ETL 0.0.6; [MIMIC-IV-M002](MIMIC-IV-M002.md) The cohort is adults who were ever in the BIDMC emergency department or an ICU, not a general hospital population; [MIMIC-IV-M003](MIMIC-IV-M003.md) 141,175 of 364,627 patients were seen only in the emergency department and have almost empty timelines in MEDS; and 3 more
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-L002](MIMIC-III-L002.md) The CareVue subset is selected on future information: patients who returned in 2008-2019 are removed, biasing it towards death; [MIMIC-III-M001](MIMIC-III-M001.md) Only hospital admissions that include an ICU stay are in MIMIC-III; [MIMIC-III-S004](MIMIC-III-S004.md) In an ICU-only cohort, 'ICU transfer' and hospital-triggered tasks select atypical admissions; [MIMIC-III-S009](MIMIC-III-S009.md) Readmission tasks on this dataset count only ICU-containing returns before 2008 and treat everything else as negative; and 8 more
@@ -119,8 +118,6 @@ Other datasets with findings under [`missing:partial-cohort`](../problems/missin
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-M005](INSPECT-M005.md) The cohort is a random sample of CTPA studies from one centre, selected on having an impression; [INSPECT-Q001](INSPECT-Q001.md) Three patient counts: 19,402 (paper), 19,438 (AIMI page), 19,390 (Redivis); [INSPECT-M003](INSPECT-M003.md) Adults only, age capped: under 18 and 90 or older removed
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-L001](MedAlign-L001.md) MedAlign is a test-only benchmark: no training split, and the README says not to train or fine-tune on it; [MedAlign-L002](MedAlign-L002.md) Records were chosen by retrieval against the instructions, so the cohort is selected on the questions; [MedAlign-M001](MedAlign-M001.md) 275 patients: too few for any prediction benchmark; [MedAlign-M003](MedAlign-M003.md) Reference answers exist for 303 of 983 instructions; and 1 more
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-T001](K-MIMIC-T001.md) One hospital admission and one ICU stay per subject; [K-MIMIC-S002](K-MIMIC-S002.md) Small cohort: 1,328 subjects and 88 timed deaths make every estimate fragile
-- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-M005](OMOP-M005.md) Persons without a visit are dropped by default
-- *This dataset*: [MEDS-DEV-L005](MEDS-DEV-L005.md)
 
 ## Record
 

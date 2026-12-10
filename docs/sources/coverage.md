@@ -236,7 +236,7 @@ What this site does not cover, could not fetch, or could not verify. Absence of 
 
 ### EHRSHOT
 
-44 findings: 38 verified, 6 inferred.
+43 findings: 37 verified, 6 inferred.
 
 - Release notes for Redivis versions v1.0-v3.2 (tried: Redivis public API (dataset, versions, tables); no notes exposed; landing page is JS-rendered)
 - Real release dates per version (tried: API createdAt used; the API's releasedAt field shows one identical 2026 date for all versions and was not used)
@@ -251,7 +251,7 @@ What this site does not cover, could not fetch, or could not verify. Absence of 
 
 ### INSPECT
 
-28 findings: 27 verified, 1 inferred.
+27 findings: 26 verified, 1 inferred.
 
 - Redivis release notes for v1.0-v1.2 (tried: Redivis public API; none exposed)
 - Contents and exact ETL version of the MEDS folders on Redivis (tried: Only MEDS-DEV's statement (meds_etl 0.3.9.dev11) and issue #17; files not opened by design)
@@ -277,7 +277,7 @@ What this site does not cover, could not fetch, or could not verify. Absence of 
 
 ### Synthetic-SNUH
 
-23 findings: 21 verified, 2 inferred.
+22 findings: 20 verified, 2 inferred.
 
 - Version history before 4.0.0 (v1-v3) and their release notes are not shown on the fetched KHDP page; the DOI resolver page rendered only site chrome. (tried: curl of the KHDP version page, curl of the DOI URL)
 - No descriptor paper for Synthetic-SNUH was found on the landing page; the generation method is known only from the page text. (tried: KHDP landing page)
@@ -298,7 +298,7 @@ What this site does not cover, could not fetch, or could not verify. Absence of 
 
 ### OMOP route (generic)
 
-36 findings: 35 verified, 1 inferred.
+27 findings: 26 verified, 1 inferred.
 
 - OHDSI CDM convention pages (tried: Quoted through OMOP_MEDS issue #54 and docs; ohdsi.github.io not opened directly)
 - OMOP_MEDS release notes for 0.1.0-0.5.0 and issue bodies other than #6, #48, #50, #54, #67, #91, #94, #116, #117, #122 (tried: Titles and dates listed only)
@@ -310,7 +310,7 @@ What this site does not cover, could not fetch, or could not verify. Absence of 
 
 ### MEDS-DEV and ACES (general)
 
-52 findings: 40 verified, 12 inferred.
+45 findings: 33 verified, 12 inferred.
 
 - No task-support record was written for this dataset.
 - MEDS-DEV paper (OpenReview DExp3tRRel, ML4H 2024): title, authors, BibTeX and content (tried: OpenReview forum page and API returned a browser challenge (curl and the web-fetch agent); DBLP returned an anti-bot page; Crossref and an arXiv title search returned nothing usable; Semantic Scholar returned HTTP 429. No authors are given here. The MEDS-DEV README contains no citation block.)

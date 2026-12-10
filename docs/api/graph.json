@@ -1,6 +1,6 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-09",
+ "last_checked": "2026-12-10",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "node_types": [
   "Dataset",
@@ -43866,20 +43866,6 @@
    "mitigation": "Treat admission times as approximate; avoid tasks whose window is hours from admission."
   },
   {
-   "id": "finding:EHRSHOT-T005",
-   "type": "Finding",
-   "label": "In the raw OMOP tables half of the inpatient visits end before they start once date-only ends are placed naively",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/EHRSHOT-T005/",
-   "notation": "EHRSHOT-T005",
-   "description": "With OMOP_MEDS 0.6.0, 53% of Visit//IP visits ended before their start and 21% at it, because a date-only end and a timed start were resolved differently. With 0.7.0 and the auto midnight rule none ends before its start and 3.3% end at it; the median inpatient visit is 22 hours.",
-   "severity": "medium",
-   "scope": "etl",
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "category": "Time and structure",
-   "etl_version": "OMOP_MEDS 0.7.0"
-  },
-  {
    "id": "finding:EHRSHOT-T007",
    "type": "Finding",
    "label": "The end of a patient's record is the last event; there is no observation-period event in the MEDS release",
@@ -44490,20 +44476,6 @@
    "date_checked": "2026-12-09",
    "category": "Coding systems, units and values",
    "etl_version": "meds_etl 0.3.9.dev11+gba0eec1 (Stanford's MEDS release on Redivis); OMOP_MEDS 0.7.0"
-  },
-  {
-   "id": "finding:INSPECT-C003",
-   "type": "Finding",
-   "label": "OMOP_MEDS before 0.7.0 dropped categorical results and built some codes from concept IDs on INSPECT",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPECT-C003/",
-   "notation": "INSPECT-C003",
-   "description": "On INSPECT with 0.6.0, about 11.1M observation rows and 2.1M measurement rows with only a categorical value lost it, and about 15k drug_exposure, 5k drug_era and 23k condition_era codes ended in a concept ID, some colliding with real SNOMED codes. Both were fixed in 0.7.0.",
-   "severity": "medium",
-   "scope": "etl",
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "category": "Coding systems, units and values",
-   "etl_version": "OMOP_MEDS 0.6.0"
   },
   {
    "id": "finding:INSPECT-Q001",
@@ -45189,20 +45161,6 @@
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/Synthetic-SNUH/#table-drug_exposure"
   },
   {
-   "id": "finding:Synthetic-SNUH-E001",
-   "type": "Finding",
-   "label": "Date-only OMOP exports lost every event before OMOP_MEDS PR #43; MEDS-DEV requires 0.7.0",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/Synthetic-SNUH-E001/",
-   "notation": "Synthetic-SNUH-E001",
-   "description": "Before PR #43 (merged 2026-11-24) OMOP_MEDS timed events only by *_datetime, so on this export every event was dropped except births and static codes, including all 48 deaths. The fix places such events at the end of their date and is contained in release v0.6.0 (the merge commit precedes that tag). Release 0.7.0 additionally moves visit starts to 00:00. MEDS-DEV pins OMOP_MEDS==0.7.0, which is also the latest release; older OMOP_MEDS versions give an almost empty or differently timed dataset.",
-   "severity": "medium",
-   "scope": "etl",
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "category": "ETL particulars",
-   "etl_version": "OMOP_MEDS v0.7.0 (docs read at commit 5115be6; pinned by MEDS-DEV ec07466)"
-  },
-  {
    "id": "finding:Synthetic-SNUH-S002",
    "type": "Finding",
    "label": "Many listed tasks have only 10 to 50 positive samples in total",
@@ -45724,21 +45682,6 @@
    "category": "Identity and versions"
   },
   {
-   "id": "finding:OMOP-L001",
-   "type": "Finding",
-   "label": "OMOP sources place billing and discharge diagnoses at visit start; OMOP_MEDS moves them to visit end since 0.7.0",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/OMOP-L001/",
-   "notation": "OMOP-L001",
-   "description": "Rows whose type concept marks them as billing, claim or discharge records (188 concept IDs in known_at_visit_end, e.g. 32821 EHR billing record, 32823 EHR discharge record) or whose condition_status is a discharge-type status are moved to max(time, visit end) by billing_leak_guard, on by default from 0.7.0. Earlier versions and meds_etl leave them at the source time, usually the admission date. On the MIMIC-IV OMOP demo every diagnoses_icd row moves; on STARR about half of diagnoses.",
-   "severity": "high",
-   "scope": "etl",
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "category": "Information leakage",
-   "mitigation": "Use OMOP_MEDS >= 0.7.0 with the guard on, and check the pre-check report for how many rows moved. With older builds blank diagnoses until discharge.",
-   "etl_version": "OMOP_MEDS 0.7.0"
-  },
-  {
    "id": "finding:OMOP-L003",
    "type": "Finding",
    "label": "The CDM has two conventions for an unknown time (00:00:00 or NULL); midnight-filled sources leak unless midnight_is_unknown_time is set",
@@ -45798,54 +45741,6 @@
    "etl_version": "OMOP_MEDS 0.7.0"
   },
   {
-   "id": "finding:OMOP-L005",
-   "type": "Finding",
-   "label": "DISCHARGED_TO and visit-level attributes: placed at visit end by OMOP_MEDS, and visit joins can carry future information",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/OMOP-L005/",
-   "notation": "OMOP-L005",
-   "description": "OMOP_MEDS emits ADMITTED_FROM// at the visit start and DISCHARGED_TO// only at the visit end. Its docs warn that joining events to their visit through visit_occurrence_id brings visit attributes that are known only later, and that the provider specialty is the provider's current specialty, not that at the time.",
-   "severity": "medium",
-   "scope": "etl",
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "category": "Information leakage",
-   "mitigation": "Keep record_type and provider_specialty off (the default) unless needed.",
-   "etl_version": "OMOP_MEDS 0.7.0"
-  },
-  {
-   "id": "finding:OMOP-L006",
-   "type": "Finding",
-   "label": "Era tables are derived over whole eras; start events carried end-of-era counts before 0.7.0",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/OMOP-L006/",
-   "notation": "OMOP-L006",
-   "description": "condition_era and drug_era summarise occurrences over a span that is known only when it ends. Before 0.7.0 the start event carried the occurrence count of the whole era; now the count is on the end event only. Era start events still exist and their existence depends on later records being merged into the era.",
-   "severity": "medium",
-   "scope": "etl",
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "category": "Information leakage",
-   "mitigation": "Exclude era codes from model inputs for prediction tasks.",
-   "etl_version": "OMOP_MEDS 0.6.0"
-  },
-  {
-   "id": "table:OMOP/condition_era",
-   "type": "Table",
-   "label": "condition_era",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/OMOP/#table-condition_era"
-  },
-  {
-   "id": "table:OMOP/drug_era",
-   "type": "Table",
-   "label": "drug_era",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/OMOP/#table-drug_era"
-  },
-  {
-   "id": "table:OMOP/dose_era",
-   "type": "Table",
-   "label": "dose_era",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/OMOP/#table-dose_era"
-  },
-  {
    "id": "finding:OMOP-L008",
    "type": "Finding",
    "label": "Random splits by default; no split in meds_etl output",
@@ -45885,35 +45780,6 @@
    "verification": "verified",
    "date_checked": "2026-12-09",
    "category": "Missing data",
-   "etl_version": "OMOP_MEDS 0.7.0"
-  },
-  {
-   "id": "finding:OMOP-M003",
-   "type": "Finding",
-   "label": "Categorical results were dropped before 0.7.0",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/OMOP-M003/",
-   "notation": "OMOP-M003",
-   "description": "Until 0.6.0 value_as_concept_id was not written for measurement or observation; rows differing only in a categorical value collapsed as duplicates (about 22% fewer observation events on one export).",
-   "severity": "medium",
-   "scope": "etl",
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "category": "Missing data",
-   "etl_version": "OMOP_MEDS 0.6.0"
-  },
-  {
-   "id": "finding:OMOP-M005",
-   "type": "Finding",
-   "label": "Persons without a visit are dropped by default",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/OMOP-M005/",
-   "notation": "OMOP-M005",
-   "description": "get_patient_link keeps only persons present in visit_occurrence when join_on_visit is true (the default in the function signature); with it off, a warning reports the number of persons without visits.",
-   "severity": "medium",
-   "scope": "etl",
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "category": "Missing data",
-   "mitigation": "Compare subject counts with the person table after conversion.",
    "etl_version": "OMOP_MEDS 0.7.0"
   },
   {
@@ -45965,11 +45831,11 @@
    "label": "Timezone-suffixed or timezone-aware datetimes break or null the conversion (All of Us)",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/OMOP-T003/",
    "notation": "OMOP-T003",
-   "description": "meds_etl parses only two naive formats; strings with a '+00:00' suffix yield null times, and timezone-aware birth_datetime in All of Us exports raises a type error (open issues). OMOP_MEDS treats times as naive and had the same supertype error reported.",
+   "description": "meds_etl parses only two naive formats; strings with a '+00:00' suffix yield null times, and timezone-aware birth_datetime in All of Us exports raises a type error. meds_etl#58 and #63 are open; #61 was closed without a code change, and the formats at HEAD (319ed76) are unchanged. OMOP_MEDS treats times as naive and had the same supertype error reported.",
    "severity": "medium",
    "scope": "etl",
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-10",
    "category": "Time and structure",
    "mitigation": "Strip time zones to naive local time before conversion and check for null times afterwards.",
    "etl_version": "meds_etl 0.3.11 (main at 319ed76)"
@@ -46031,20 +45897,6 @@
    "etl_version": "OMOP_MEDS 0.7.0"
   },
   {
-   "id": "finding:OMOP-C002",
-   "type": "Finding",
-   "label": "Before 0.7.0 drug, era, device and specimen codes ended in a concept_id and could collide with real codes",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/OMOP-C002/",
-   "notation": "OMOP-C002",
-   "description": "drug_exposure, device_exposure, specimen and era events used the OMOP concept_id where a concept_code belongs, so 'SNOMED//<id>' could equal the code of an unrelated concept, and RxNorm predicates did not match.",
-   "severity": "high",
-   "scope": "etl",
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "category": "Coding systems, units and values",
-   "etl_version": "OMOP_MEDS 0.6.0"
-  },
-  {
    "id": "finding:OMOP-C003",
    "type": "Finding",
    "label": "Units: a code modifier from unit concept or source value; before 0.7.0 the unit was a concept_id",
@@ -46086,20 +45938,6 @@
    "etl_version": "OMOP_MEDS 0.7.0"
   },
   {
-   "id": "finding:OMOP-C005",
-   "type": "Finding",
-   "label": "GENDER//0 when only the standard gender concept is filled (before 0.7.0)",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/OMOP-C005/",
-   "notation": "OMOP-C005",
-   "description": "Gender was built from gender_source_concept_id whenever the column existed, giving GENDER//0 for every person of the MIMIC-IV OMOP demo. 0.7.0 uses gender_concept_id with fallback; with prefer_source=true a few INSPECT persons still get GENDER//0.",
-   "severity": "low",
-   "scope": "etl",
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "category": "Coding systems, units and values",
-   "etl_version": "OMOP_MEDS 0.6.0"
-  },
-  {
    "id": "finding:OMOP-C007",
    "type": "Finding",
    "label": "Care site only as free text on the visit event",
@@ -46112,20 +45950,6 @@
    "date_checked": "2026-12-09",
    "category": "Coding systems, units and values",
    "etl_version": "OMOP_MEDS 0.7.0"
-  },
-  {
-   "id": "finding:OMOP-C008",
-   "type": "Finding",
-   "label": "codes.parquet: custom-concept mappings only in meds_etl; full concept metadata in OMOP_MEDS 0.7.0",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/OMOP-C008/",
-   "notation": "OMOP-C008",
-   "description": "meds_etl writes code metadata only for custom concepts (concept_id above 2,000,000,000) with their 'Maps to' parents. OMOP_MEDS 0.7.0 adds domain, concept class and standard flag to codes.parquet.",
-   "severity": "low",
-   "scope": "etl",
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "category": "Coding systems, units and values",
-   "etl_version": "meds_etl 0.3.11 (main at 319ed76)"
   },
   {
    "id": "finding:OMOP-Q001",
@@ -46141,20 +45965,6 @@
    "category": "Data quality",
    "mitigation": "Read cdm_source and the column names; set the version explicitly.",
    "etl_version": "OMOP_MEDS 0.7.0"
-  },
-  {
-   "id": "finding:OMOP-Q002",
-   "type": "Finding",
-   "label": "meds_etl had a data-loss bug in early versions",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/OMOP-Q002/",
-   "notation": "OMOP-Q002",
-   "description": "A pull request of April 2024 fixed a critical bug that lost data by overwriting output files. Conversions made with earlier 0.0.x/0.1.x versions should be redone.",
-   "severity": "medium",
-   "scope": "etl",
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "category": "Data quality",
-   "etl_version": "meds_etl before the April 2024 fix"
   },
   {
    "id": "finding:OMOP-Q003",
@@ -46328,46 +46138,6 @@
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/MEDS-DEV/#table-readmission-task-files"
   },
   {
-   "id": "finding:MEDS-DEV-L004",
-   "type": "Finding",
-   "label": "The phenotyping tasks were removed on 8 December 2026 because their label lay before the prediction time",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MEDS-DEV-L004/",
-   "notation": "MEDS-DEV-L004",
-   "description": "Three tasks (phenotyping/hospital_stay/heart_failure, phenotyping/hospital_stay/septicemia, phenotyping/icu_stay/acute_kidney_failure) predicted at discharge a diagnosis recorded during the stay that had just ended. Their descriptions asked that the stay's diagnosis codes be removed from the inputs, but an ACES task cannot restrict model inputs, so models read the label: 14 results had AUROC of 0.998 or more. An audit found that removing the diagnosis codes still left other channels (past-history codes, discharge dispositions, diagnoses stamped at hospital discharge). The tasks were deleted and their results withdrawn. Any new task whose label window precedes the prediction time has the same problem.",
-   "severity": "high",
-   "scope": "meds-dev",
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "category": "Information leakage",
-   "etl_version": "MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1"
-  },
-  {
-   "id": "table:MEDS-DEV/tasks-phenotyping-removed",
-   "type": "Table",
-   "label": "tasks/phenotyping (removed)",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/MEDS-DEV/#table-tasks-phenotyping-removed"
-  },
-  {
-   "id": "finding:MEDS-DEV-L005",
-   "type": "Finding",
-   "label": "ICU-transfer tasks on ICU-only databases measure a timestamp artefact (AUROC up to 0.999)",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MEDS-DEV-L005/",
-   "notation": "MEDS-DEV-L005",
-   "description": "icu_transfer/in_hospital/first_24h reached AUROC 0.999 on PICdb and 0.996 on eICU. In these databases 99.4% and 99.8% of hospital stays contain an ICU admission; after excluding stays with an ICU admission in the first 24 hours the cohort is almost all positive, and the few negatives are mostly ICU stays stamped just before the hospital admission, which the task's windows miss. Retraining without any ICU marker still gave 0.995 and 0.992. A pull request that removes PICdb, SICdb and eICU from both ICU-transfer tasks is open, so at commit ec07466 PICdb and eICU are still listed for in_hospital/first_24h and all three for next_24h/first_24h.",
-   "severity": "high",
-   "scope": "meds-dev",
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "category": "Information leakage",
-   "etl_version": "MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1"
-  },
-  {
-   "id": "table:MEDS-DEV/icu_transfer-task-files",
-   "type": "Table",
-   "label": "icu_transfer task files",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/MEDS-DEV/#table-icu_transfer-task-files"
-  },
-  {
    "id": "finding:MEDS-DEV-L007",
    "type": "Finding",
    "label": "Splits are per subject, so they protect against leakage only when a subject is a person",
@@ -46387,26 +46157,6 @@
    "type": "Table",
    "label": "SubjectSplitSchema",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/MEDS-DEV/#table-SubjectSplitSchema"
-  },
-  {
-   "id": "finding:MEDS-DEV-L006",
-   "type": "Finding",
-   "label": "Deaths at or before the prediction time were a shortcut in new-diagnosis and progression tasks until the 2026-11 audit",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MEDS-DEV-L006/",
-   "notation": "MEDS-DEV-L006",
-   "description": "Until the November 2026 audit, 59 new-diagnosis and disease-progression tasks kept patients who had died at or before the prediction time; such patients can never have the outcome, and the death code in the input identified them. On MIMIC-IV progression tasks, removing death codes from the inputs cost up to 0.069 AUROC. The merged fix adds death: (None, 0) to the input window. Deaths inside the target window still count as outcome-free negatives; variants that exclude them are only proposed.",
-   "severity": "medium",
-   "scope": "meds-dev",
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "category": "Information leakage",
-   "etl_version": "MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1"
-  },
-  {
-   "id": "table:MEDS-DEV/new_diagnosis-and-disease_progression-task-files",
-   "type": "Table",
-   "label": "new_diagnosis and disease_progression task files",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/MEDS-DEV/#table-new_diagnosis-and-disease_progression-task-files"
   },
   {
    "id": "finding:MEDS-DEV-M001",
@@ -46626,20 +46376,6 @@
    "etl_version": "MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1"
   },
   {
-   "id": "finding:MEDS-DEV-T006",
-   "type": "Finding",
-   "label": "ACES 0.8.0 and 0.8.1 dropped MEDS_BIRTH rows, so age filters kept children; fixed in 0.8.2",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MEDS-DEV-T006/",
-   "notation": "MEDS-DEV-T006",
-   "description": "ACES 0.8.0 removed MEDS_BIRTH rows before predicates were evaluated, to keep them out of _ANY_EVENT. A predicate on MEDS_BIRTH then matched nothing, so the usual child exclusion (no birth in the 18 years before the trigger) kept children, and _RECORD_START moved from the birth date to the first real event. ACES 0.8.2 restored the rows: MEDS_BIRTH matches again and _RECORD_START is the birth date, while _ANY_EVENT still does not count birth rows (before 0.8.0 it did, inflating event-count gates by one). MEDS-DEV pinned 0.8.1 for a short time in November 2026 before 0.8.2; cohorts of age-filtered tasks extracted with 0.8.0 or 0.8.1 must be re-extracted.",
-   "severity": "medium",
-   "scope": "meds-dev",
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "category": "Time and structure",
-   "etl_version": "ACES 0.8.2 (commit 0634ed5)"
-  },
-  {
    "id": "finding:MEDS-DEV-T007",
    "type": "Finding",
    "label": "The child exclusion of the first-24h lab tasks is a 'no birth event in the last 6570 days' window and needs a birth event",
@@ -46658,20 +46394,6 @@
    "type": "Table",
    "label": "abnormal_lab first_24h task files",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/MEDS-DEV/#table-abnormal_lab-first_24h-task-files"
-  },
-  {
-   "id": "finding:MEDS-DEV-T008",
-   "type": "Finding",
-   "label": "Before ACES 0.8.0, index_timestamp: end on a backward-defined window returned the window start",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MEDS-DEV-T008/",
-   "notation": "MEDS-DEV-T008",
-   "description": "For a window defined backwards from its end (start: end - 24h, end: trigger), ACES before 0.8.0 named the bounds by anchor role, and index_timestamp: end returned the window's start. Every prediction time was shifted earlier by the window length, without an error. ACES 0.8.0 made temporal window bounds chronological. Label files produced with earlier versions from such configs have wrong prediction times.",
-   "severity": "medium",
-   "scope": "meds-dev",
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "category": "Time and structure",
-   "etl_version": "ACES 0.8.2 (commit 0634ed5)"
   },
   {
    "id": "finding:MEDS-DEV-T009",
@@ -46743,26 +46465,6 @@
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/MEDS-DEV/#table-DerivedPredicateConfig"
   },
   {
-   "id": "finding:MEDS-DEV-C002",
-   "type": "Finding",
-   "label": "Range-only predicates (code: null) do not work: the 2025 abnormal-lab tasks gave all-negative labels",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MEDS-DEV-C002/",
-   "notation": "MEDS-DEV-C002",
-   "description": "In March 2025 the abnormal-lab tasks were refactored so that datasets gave only a code and the task gave a code-less value range, joined by and(). ACES does not support predicates with code: null: the null criterion made every row false, and even without that the per-timestamp evaluation would be wrong. On full MIMIC-IV the default creatinine config gave a cohort with no positive rows, and results submitted on these tasks in May 2025 were flagged for permitting 100% accuracy. The task files were reverted in October 2025 to the earlier form in which each dataset repeats code and threshold. The ACES issues remain open.",
-   "severity": "high",
-   "scope": "meds-dev",
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "category": "Coding systems, units and values",
-   "etl_version": "ACES 0.8.2 (commit 0634ed5)"
-  },
-  {
-   "id": "table:MEDS-DEV/PlainPredicateConfig",
-   "type": "Table",
-   "label": "PlainPredicateConfig",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/MEDS-DEV/#table-PlainPredicateConfig"
-  },
-  {
    "id": "finding:MEDS-DEV-C004",
    "type": "Finding",
    "label": "Lab thresholds live in each dataset's predicates, in that dataset's units; the task file's numbers are guidance only",
@@ -46814,6 +46516,12 @@
    "etl_version": "ACES 0.8.2 (commit 0634ed5)"
   },
   {
+   "id": "table:MEDS-DEV/PlainPredicateConfig",
+   "type": "Table",
+   "label": "PlainPredicateConfig",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/MEDS-DEV/#table-PlainPredicateConfig"
+  },
+  {
    "id": "finding:MEDS-DEV-C006",
    "type": "Finding",
    "label": "Value thresholds compare the float32 numeric_value; rows without a numeric value can never be abnormal",
@@ -46852,20 +46560,6 @@
    "type": "Table",
    "label": "predicates.yaml (diagnosis groups)",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/MEDS-DEV/#table-predicates.yaml-diagnosis-groups"
-  },
-  {
-   "id": "finding:MEDS-DEV-C007",
-   "type": "Finding",
-   "label": "Before February 2025, ACES ignored value ranges on regex and 'any' code predicates",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MEDS-DEV-C007/",
-   "notation": "MEDS-DEV-C007",
-   "description": "With ACES 0.6.1 a predicate that combined a regex code with value_min returned true for every row matching the code: 'the values are not checked for regexes'. The fix ('Values are now checked in other code matching modes') was merged on 17 February 2025. Labels of value-based tasks extracted with older ACES versions from regex or list predicates are all positive wherever the code occurs.",
-   "severity": "low",
-   "scope": "meds-dev",
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "category": "Coding systems, units and values",
-   "etl_version": "ACES 0.8.2 (commit 0634ed5)"
   },
   {
    "id": "finding:MEDS-DEV-E002",
@@ -47197,6 +46891,12 @@
    "date_checked": "2026-12-09",
    "category": "MEDS-DEV status",
    "etl_version": "MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1"
+  },
+  {
+   "id": "table:MEDS-DEV/new_diagnosis-and-disease_progression-task-files",
+   "type": "Table",
+   "label": "new_diagnosis and disease_progression task files",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/MEDS-DEV/#table-new_diagnosis-and-disease_progression-task-files"
   },
   {
    "id": "finding:MEDS-DEV-S004",
@@ -119002,71 +118702,6 @@
    "target": "task:icu_transfer/in_hospital/first_24h"
   },
   {
-   "source": "finding:EHRSHOT-T005",
-   "relation": "about",
-   "target": "dataset:EHRSHOT"
-  },
-  {
-   "source": "finding:EHRSHOT-T005",
-   "relation": "about",
-   "target": "version:EHRSHOT@v3.2"
-  },
-  {
-   "source": "finding:EHRSHOT-T005",
-   "relation": "instance_of",
-   "target": "problem:time:date-only"
-  },
-  {
-   "source": "finding:EHRSHOT-T005",
-   "relation": "instance_of",
-   "target": "problem:quality:known-errors"
-  },
-  {
-   "source": "finding:EHRSHOT-T005",
-   "relation": "instance_of",
-   "target": "problem:etl:version-drift"
-  },
-  {
-   "source": "finding:EHRSHOT-T005",
-   "relation": "supported_by",
-   "target": "evidence:EV-0844"
-  },
-  {
-   "source": "finding:EHRSHOT-T005",
-   "relation": "supported_by",
-   "target": "evidence:EV-0848"
-  },
-  {
-   "source": "finding:EHRSHOT-T005",
-   "relation": "affects",
-   "target": "task:readmission/hospital/30d"
-  },
-  {
-   "source": "finding:EHRSHOT-T005",
-   "relation": "affects",
-   "target": "task:length_of_stay/hospital/shorter_than_7d_after_24h"
-  },
-  {
-   "source": "finding:EHRSHOT-T005",
-   "relation": "affects",
-   "target": "task:icu_transfer/in_hospital/first_24h"
-  },
-  {
-   "source": "finding:EHRSHOT-T005",
-   "relation": "observed_in",
-   "target": "release:OMOP_MEDS@v0.7.0"
-  },
-  {
-   "source": "finding:EHRSHOT-T005",
-   "relation": "mitigated_by",
-   "target": "release:OMOP_MEDS@v0.7.0"
-  },
-  {
-   "source": "finding:EHRSHOT-T005",
-   "relation": "related_to",
-   "target": "finding:EHRSHOT-T004"
-  },
-  {
    "source": "finding:EHRSHOT-T007",
    "relation": "about",
    "target": "dataset:EHRSHOT"
@@ -120932,56 +120567,6 @@
    "target": "release:meds_etl@0.3.9"
   },
   {
-   "source": "finding:INSPECT-C003",
-   "relation": "about",
-   "target": "dataset:INSPECT"
-  },
-  {
-   "source": "finding:INSPECT-C003",
-   "relation": "about",
-   "target": "version:INSPECT@v1.2"
-  },
-  {
-   "source": "finding:INSPECT-C003",
-   "relation": "instance_of",
-   "target": "problem:etl:known-bug"
-  },
-  {
-   "source": "finding:INSPECT-C003",
-   "relation": "instance_of",
-   "target": "problem:missing:etl-dropped"
-  },
-  {
-   "source": "finding:INSPECT-C003",
-   "relation": "instance_of",
-   "target": "problem:etl:version-drift"
-  },
-  {
-   "source": "finding:INSPECT-C003",
-   "relation": "supported_by",
-   "target": "evidence:EV-0891"
-  },
-  {
-   "source": "finding:INSPECT-C003",
-   "relation": "supported_by",
-   "target": "evidence:EV-0892"
-  },
-  {
-   "source": "finding:INSPECT-C003",
-   "relation": "supported_by",
-   "target": "evidence:EV-0893"
-  },
-  {
-   "source": "finding:INSPECT-C003",
-   "relation": "observed_in",
-   "target": "release:OMOP_MEDS@v0.6.0"
-  },
-  {
-   "source": "finding:INSPECT-C003",
-   "relation": "mitigated_by",
-   "target": "release:OMOP_MEDS@v0.7.0"
-  },
-  {
    "source": "finding:INSPECT-Q001",
    "relation": "about",
    "target": "dataset:INSPECT"
@@ -122662,66 +122247,6 @@
    "target": "evidence:EV-1585"
   },
   {
-   "source": "finding:Synthetic-SNUH-E001",
-   "relation": "about",
-   "target": "dataset:Synthetic-SNUH"
-  },
-  {
-   "source": "finding:Synthetic-SNUH-E001",
-   "relation": "about",
-   "target": "version:Synthetic-SNUH@4.0.0"
-  },
-  {
-   "source": "finding:Synthetic-SNUH-E001",
-   "relation": "instance_of",
-   "target": "problem:etl:version-drift"
-  },
-  {
-   "source": "finding:Synthetic-SNUH-E001",
-   "relation": "instance_of",
-   "target": "problem:etl:known-bug"
-  },
-  {
-   "source": "finding:Synthetic-SNUH-E001",
-   "relation": "instance_of",
-   "target": "problem:time:date-only"
-  },
-  {
-   "source": "finding:Synthetic-SNUH-E001",
-   "relation": "supported_by",
-   "target": "evidence:EV-1601"
-  },
-  {
-   "source": "finding:Synthetic-SNUH-E001",
-   "relation": "supported_by",
-   "target": "evidence:EV-1605"
-  },
-  {
-   "source": "finding:Synthetic-SNUH-E001",
-   "relation": "supported_by",
-   "target": "evidence:EV-1606"
-  },
-  {
-   "source": "finding:Synthetic-SNUH-E001",
-   "relation": "supported_by",
-   "target": "evidence:EV-1607"
-  },
-  {
-   "source": "finding:Synthetic-SNUH-E001",
-   "relation": "supported_by",
-   "target": "evidence:EV-1608"
-  },
-  {
-   "source": "finding:Synthetic-SNUH-E001",
-   "relation": "observed_in",
-   "target": "release:OMOP_MEDS@v0.7.0"
-  },
-  {
-   "source": "finding:Synthetic-SNUH-E001",
-   "relation": "mitigated_by",
-   "target": "release:OMOP_MEDS@v0.6.0"
-  },
-  {
    "source": "finding:Synthetic-SNUH-S002",
    "relation": "about",
    "target": "dataset:Synthetic-SNUH"
@@ -124182,91 +123707,6 @@
    "target": "evidence:EV-1637"
   },
   {
-   "source": "finding:OMOP-L001",
-   "relation": "about",
-   "target": "dataset:OMOP"
-  },
-  {
-   "source": "finding:OMOP-L001",
-   "relation": "about",
-   "target": "version:OMOP@OMOP-CDM-v5.3"
-  },
-  {
-   "source": "finding:OMOP-L001",
-   "relation": "instance_of",
-   "target": "problem:leakage:late-timestamped-codes"
-  },
-  {
-   "source": "finding:OMOP-L001",
-   "relation": "instance_of",
-   "target": "problem:leakage:label-in-codes"
-  },
-  {
-   "source": "finding:OMOP-L001",
-   "relation": "instance_of",
-   "target": "problem:etl:version-drift"
-  },
-  {
-   "source": "finding:OMOP-L001",
-   "relation": "supported_by",
-   "target": "evidence:EV-0846"
-  },
-  {
-   "source": "finding:OMOP-L001",
-   "relation": "supported_by",
-   "target": "evidence:EV-0913"
-  },
-  {
-   "source": "finding:OMOP-L001",
-   "relation": "supported_by",
-   "target": "evidence:EV-0893"
-  },
-  {
-   "source": "finding:OMOP-L001",
-   "relation": "supported_by",
-   "target": "evidence:EV-0844"
-  },
-  {
-   "source": "finding:OMOP-L001",
-   "relation": "affects",
-   "target": "task:mortality/in_hospital/first_24h"
-  },
-  {
-   "source": "finding:OMOP-L001",
-   "relation": "affects",
-   "target": "task:readmission/hospital/30d"
-  },
-  {
-   "source": "finding:OMOP-L001",
-   "relation": "affects",
-   "target": "task:length_of_stay/hospital/shorter_than_7d_after_24h"
-  },
-  {
-   "source": "finding:OMOP-L001",
-   "relation": "affects",
-   "target": "task:new_diagnosis/after_discharge/essential_hypertension_1y"
-  },
-  {
-   "source": "finding:OMOP-L001",
-   "relation": "observed_in",
-   "target": "release:OMOP_MEDS@v0.7.0"
-  },
-  {
-   "source": "finding:OMOP-L001",
-   "relation": "mitigated_by",
-   "target": "release:OMOP_MEDS@v0.7.0"
-  },
-  {
-   "source": "finding:OMOP-L001",
-   "relation": "related_to",
-   "target": "finding:OMOP-L002"
-  },
-  {
-   "source": "finding:OMOP-L001",
-   "relation": "related_to",
-   "target": "finding:OMOP-L003"
-  },
-  {
    "source": "finding:OMOP-L003",
    "relation": "about",
    "target": "dataset:OMOP"
@@ -124492,121 +123932,6 @@
    "target": "release:OMOP_MEDS@v0.7.0"
   },
   {
-   "source": "finding:OMOP-L002",
-   "relation": "related_to",
-   "target": "finding:OMOP-L001"
-  },
-  {
-   "source": "finding:OMOP-L005",
-   "relation": "about",
-   "target": "dataset:OMOP"
-  },
-  {
-   "source": "finding:OMOP-L005",
-   "relation": "about",
-   "target": "version:OMOP@OMOP-CDM-v5.3"
-  },
-  {
-   "source": "finding:OMOP-L005",
-   "relation": "instance_of",
-   "target": "problem:leakage:future-info-static"
-  },
-  {
-   "source": "finding:OMOP-L005",
-   "relation": "instance_of",
-   "target": "problem:leakage:outcome-in-static"
-  },
-  {
-   "source": "finding:OMOP-L005",
-   "relation": "supported_by",
-   "target": "evidence:EV-0874"
-  },
-  {
-   "source": "finding:OMOP-L005",
-   "relation": "supported_by",
-   "target": "evidence:EV-0919"
-  },
-  {
-   "source": "finding:OMOP-L005",
-   "relation": "observed_in",
-   "target": "release:OMOP_MEDS@v0.7.0"
-  },
-  {
-   "source": "finding:OMOP-L006",
-   "relation": "about",
-   "target": "dataset:OMOP"
-  },
-  {
-   "source": "finding:OMOP-L006",
-   "relation": "about",
-   "target": "version:OMOP@OMOP-CDM-v5.3"
-  },
-  {
-   "source": "dataset:OMOP",
-   "relation": "has_table",
-   "target": "table:OMOP/condition_era"
-  },
-  {
-   "source": "finding:OMOP-L006",
-   "relation": "about",
-   "target": "table:OMOP/condition_era"
-  },
-  {
-   "source": "dataset:OMOP",
-   "relation": "has_table",
-   "target": "table:OMOP/drug_era"
-  },
-  {
-   "source": "finding:OMOP-L006",
-   "relation": "about",
-   "target": "table:OMOP/drug_era"
-  },
-  {
-   "source": "dataset:OMOP",
-   "relation": "has_table",
-   "target": "table:OMOP/dose_era"
-  },
-  {
-   "source": "finding:OMOP-L006",
-   "relation": "about",
-   "target": "table:OMOP/dose_era"
-  },
-  {
-   "source": "finding:OMOP-L006",
-   "relation": "instance_of",
-   "target": "problem:leakage:future-info-static"
-  },
-  {
-   "source": "finding:OMOP-L006",
-   "relation": "instance_of",
-   "target": "problem:etl:known-bug"
-  },
-  {
-   "source": "finding:OMOP-L006",
-   "relation": "supported_by",
-   "target": "evidence:EV-0920"
-  },
-  {
-   "source": "finding:OMOP-L006",
-   "relation": "supported_by",
-   "target": "evidence:EV-0919"
-  },
-  {
-   "source": "finding:OMOP-L006",
-   "relation": "supported_by",
-   "target": "evidence:EV-0893"
-  },
-  {
-   "source": "finding:OMOP-L006",
-   "relation": "observed_in",
-   "target": "release:OMOP_MEDS@v0.6.0"
-  },
-  {
-   "source": "finding:OMOP-L006",
-   "relation": "mitigated_by",
-   "target": "release:OMOP_MEDS@v0.7.0"
-  },
-  {
    "source": "finding:OMOP-L008",
    "relation": "about",
    "target": "dataset:OMOP"
@@ -124723,76 +124048,6 @@
   },
   {
    "source": "finding:OMOP-M002",
-   "relation": "observed_in",
-   "target": "release:OMOP_MEDS@v0.7.0"
-  },
-  {
-   "source": "finding:OMOP-M003",
-   "relation": "about",
-   "target": "dataset:OMOP"
-  },
-  {
-   "source": "finding:OMOP-M003",
-   "relation": "about",
-   "target": "version:OMOP@OMOP-CDM-v5.3"
-  },
-  {
-   "source": "finding:OMOP-M003",
-   "relation": "instance_of",
-   "target": "problem:missing:etl-dropped"
-  },
-  {
-   "source": "finding:OMOP-M003",
-   "relation": "instance_of",
-   "target": "problem:etl:known-bug"
-  },
-  {
-   "source": "finding:OMOP-M003",
-   "relation": "supported_by",
-   "target": "evidence:EV-0891"
-  },
-  {
-   "source": "finding:OMOP-M003",
-   "relation": "supported_by",
-   "target": "evidence:EV-0928"
-  },
-  {
-   "source": "finding:OMOP-M003",
-   "relation": "observed_in",
-   "target": "release:OMOP_MEDS@v0.6.0"
-  },
-  {
-   "source": "finding:OMOP-M003",
-   "relation": "mitigated_by",
-   "target": "release:OMOP_MEDS@v0.7.0"
-  },
-  {
-   "source": "finding:OMOP-M005",
-   "relation": "about",
-   "target": "dataset:OMOP"
-  },
-  {
-   "source": "finding:OMOP-M005",
-   "relation": "about",
-   "target": "version:OMOP@OMOP-CDM-v5.3"
-  },
-  {
-   "source": "finding:OMOP-M005",
-   "relation": "instance_of",
-   "target": "problem:missing:partial-cohort"
-  },
-  {
-   "source": "finding:OMOP-M005",
-   "relation": "instance_of",
-   "target": "problem:etl:design-choice"
-  },
-  {
-   "source": "finding:OMOP-M005",
-   "relation": "supported_by",
-   "target": "evidence:EV-0921"
-  },
-  {
-   "source": "finding:OMOP-M005",
    "relation": "observed_in",
    "target": "release:OMOP_MEDS@v0.7.0"
   },
@@ -125127,51 +124382,6 @@
    "target": "release:OMOP_MEDS@v0.7.0"
   },
   {
-   "source": "finding:OMOP-C002",
-   "relation": "about",
-   "target": "dataset:OMOP"
-  },
-  {
-   "source": "finding:OMOP-C002",
-   "relation": "about",
-   "target": "version:OMOP@OMOP-CDM-v5.3"
-  },
-  {
-   "source": "finding:OMOP-C002",
-   "relation": "instance_of",
-   "target": "problem:etl:known-bug"
-  },
-  {
-   "source": "finding:OMOP-C002",
-   "relation": "instance_of",
-   "target": "problem:coding:local-ids"
-  },
-  {
-   "source": "finding:OMOP-C002",
-   "relation": "instance_of",
-   "target": "problem:etl:version-drift"
-  },
-  {
-   "source": "finding:OMOP-C002",
-   "relation": "supported_by",
-   "target": "evidence:EV-0892"
-  },
-  {
-   "source": "finding:OMOP-C002",
-   "relation": "supported_by",
-   "target": "evidence:EV-0893"
-  },
-  {
-   "source": "finding:OMOP-C002",
-   "relation": "observed_in",
-   "target": "release:OMOP_MEDS@v0.6.0"
-  },
-  {
-   "source": "finding:OMOP-C002",
-   "relation": "mitigated_by",
-   "target": "release:OMOP_MEDS@v0.7.0"
-  },
-  {
    "source": "finding:OMOP-C003",
    "relation": "about",
    "target": "dataset:OMOP"
@@ -125287,46 +124497,6 @@
    "target": "release:OMOP_MEDS@v0.7.0"
   },
   {
-   "source": "finding:OMOP-C005",
-   "relation": "about",
-   "target": "dataset:OMOP"
-  },
-  {
-   "source": "finding:OMOP-C005",
-   "relation": "about",
-   "target": "version:OMOP@OMOP-CDM-v5.3"
-  },
-  {
-   "source": "finding:OMOP-C005",
-   "relation": "instance_of",
-   "target": "problem:etl:known-bug"
-  },
-  {
-   "source": "finding:OMOP-C005",
-   "relation": "instance_of",
-   "target": "problem:coding:value-conventions"
-  },
-  {
-   "source": "finding:OMOP-C005",
-   "relation": "supported_by",
-   "target": "evidence:EV-0932"
-  },
-  {
-   "source": "finding:OMOP-C005",
-   "relation": "supported_by",
-   "target": "evidence:EV-0877"
-  },
-  {
-   "source": "finding:OMOP-C005",
-   "relation": "observed_in",
-   "target": "release:OMOP_MEDS@v0.6.0"
-  },
-  {
-   "source": "finding:OMOP-C005",
-   "relation": "mitigated_by",
-   "target": "release:OMOP_MEDS@v0.7.0"
-  },
-  {
    "source": "finding:OMOP-C007",
    "relation": "about",
    "target": "dataset:OMOP"
@@ -125360,41 +124530,6 @@
    "source": "finding:OMOP-C007",
    "relation": "observed_in",
    "target": "release:OMOP_MEDS@v0.7.0"
-  },
-  {
-   "source": "finding:OMOP-C008",
-   "relation": "about",
-   "target": "dataset:OMOP"
-  },
-  {
-   "source": "finding:OMOP-C008",
-   "relation": "about",
-   "target": "version:OMOP@OMOP-CDM-v5.3"
-  },
-  {
-   "source": "finding:OMOP-C008",
-   "relation": "instance_of",
-   "target": "problem:coding:standard-vocab"
-  },
-  {
-   "source": "finding:OMOP-C008",
-   "relation": "instance_of",
-   "target": "problem:etl:version-drift"
-  },
-  {
-   "source": "finding:OMOP-C008",
-   "relation": "supported_by",
-   "target": "evidence:EV-0880"
-  },
-  {
-   "source": "finding:OMOP-C008",
-   "relation": "supported_by",
-   "target": "evidence:EV-0873"
-  },
-  {
-   "source": "finding:OMOP-C008",
-   "relation": "observed_in",
-   "target": "release:meds_etl@0.3.11"
   },
   {
    "source": "finding:OMOP-Q001",
@@ -125435,31 +124570,6 @@
    "source": "finding:OMOP-Q001",
    "relation": "observed_in",
    "target": "release:OMOP_MEDS@v0.7.0"
-  },
-  {
-   "source": "finding:OMOP-Q002",
-   "relation": "about",
-   "target": "dataset:OMOP"
-  },
-  {
-   "source": "finding:OMOP-Q002",
-   "relation": "about",
-   "target": "version:OMOP@OMOP-CDM-v5.3"
-  },
-  {
-   "source": "finding:OMOP-Q002",
-   "relation": "instance_of",
-   "target": "problem:etl:known-bug"
-  },
-  {
-   "source": "finding:OMOP-Q002",
-   "relation": "instance_of",
-   "target": "problem:quality:known-errors"
-  },
-  {
-   "source": "finding:OMOP-Q002",
-   "relation": "supported_by",
-   "target": "evidence:EV-0934"
   },
   {
    "source": "finding:OMOP-Q003",
@@ -126007,186 +125117,6 @@
    "target": "finding:MEDS-DEV-E004"
   },
   {
-   "source": "finding:MEDS-DEV-L004",
-   "relation": "about",
-   "target": "dataset:MEDS-DEV"
-  },
-  {
-   "source": "finding:MEDS-DEV-L004",
-   "relation": "about",
-   "target": "version:MEDS-DEV@MEDS-DEV-ec07466"
-  },
-  {
-   "source": "dataset:MEDS-DEV",
-   "relation": "has_table",
-   "target": "table:MEDS-DEV/tasks-phenotyping-removed"
-  },
-  {
-   "source": "finding:MEDS-DEV-L004",
-   "relation": "about",
-   "target": "table:MEDS-DEV/tasks-phenotyping-removed"
-  },
-  {
-   "source": "finding:MEDS-DEV-L004",
-   "relation": "instance_of",
-   "target": "problem:leakage:label-in-codes"
-  },
-  {
-   "source": "finding:MEDS-DEV-L004",
-   "relation": "instance_of",
-   "target": "problem:leakage:late-timestamped-codes"
-  },
-  {
-   "source": "finding:MEDS-DEV-L004",
-   "relation": "instance_of",
-   "target": "problem:meds-dev:task-support"
-  },
-  {
-   "source": "finding:MEDS-DEV-L004",
-   "relation": "supported_by",
-   "target": "evidence:EV-0166"
-  },
-  {
-   "source": "finding:MEDS-DEV-L004",
-   "relation": "supported_by",
-   "target": "evidence:EV-0167"
-  },
-  {
-   "source": "finding:MEDS-DEV-L004",
-   "relation": "related_to",
-   "target": "finding:MEDS-DEV-T003"
-  },
-  {
-   "source": "finding:MEDS-DEV-L004",
-   "relation": "related_to",
-   "target": "finding:MEDS-DEV-L005"
-  },
-  {
-   "source": "finding:MEDS-DEV-L004",
-   "relation": "related_to",
-   "target": "finding:MIMIC-IV-S006"
-  },
-  {
-   "source": "finding:MEDS-DEV-L004",
-   "relation": "related_to",
-   "target": "finding:NWICU-S003"
-  },
-  {
-   "source": "finding:MEDS-DEV-L004",
-   "relation": "related_to",
-   "target": "finding:MC-MED-L010"
-  },
-  {
-   "source": "finding:MEDS-DEV-L004",
-   "relation": "related_to",
-   "target": "finding:ALOTT-S006"
-  },
-  {
-   "source": "finding:MEDS-DEV-L004",
-   "relation": "related_to",
-   "target": "finding:INSPIRE-L004"
-  },
-  {
-   "source": "finding:MEDS-DEV-L005",
-   "relation": "about",
-   "target": "dataset:MEDS-DEV"
-  },
-  {
-   "source": "finding:MEDS-DEV-L005",
-   "relation": "about",
-   "target": "version:MEDS-DEV@MEDS-DEV-ec07466"
-  },
-  {
-   "source": "dataset:MEDS-DEV",
-   "relation": "has_table",
-   "target": "table:MEDS-DEV/icu_transfer-task-files"
-  },
-  {
-   "source": "finding:MEDS-DEV-L005",
-   "relation": "about",
-   "target": "table:MEDS-DEV/icu_transfer-task-files"
-  },
-  {
-   "source": "finding:MEDS-DEV-L005",
-   "relation": "instance_of",
-   "target": "problem:leakage:cohort-selection"
-  },
-  {
-   "source": "finding:MEDS-DEV-L005",
-   "relation": "instance_of",
-   "target": "problem:missing:partial-cohort"
-  },
-  {
-   "source": "finding:MEDS-DEV-L005",
-   "relation": "instance_of",
-   "target": "problem:meds-dev:task-support"
-  },
-  {
-   "source": "finding:MEDS-DEV-L005",
-   "relation": "supported_by",
-   "target": "evidence:EV-0166"
-  },
-  {
-   "source": "finding:MEDS-DEV-L005",
-   "relation": "supported_by",
-   "target": "evidence:EV-0307"
-  },
-  {
-   "source": "finding:MEDS-DEV-L005",
-   "relation": "supported_by",
-   "target": "evidence:EV-1502"
-  },
-  {
-   "source": "finding:MEDS-DEV-L005",
-   "relation": "affects",
-   "target": "task:icu_transfer/in_hospital/first_24h"
-  },
-  {
-   "source": "finding:MEDS-DEV-L005",
-   "relation": "affects",
-   "target": "task:icu_transfer/next_24h/first_24h"
-  },
-  {
-   "source": "finding:MEDS-DEV-L005",
-   "relation": "related_to",
-   "target": "finding:MEDS-DEV-L004"
-  },
-  {
-   "source": "finding:MEDS-DEV-L005",
-   "relation": "related_to",
-   "target": "finding:MEDS-DEV-S005"
-  },
-  {
-   "source": "finding:MEDS-DEV-L005",
-   "relation": "related_to",
-   "target": "finding:eICU-S003"
-  },
-  {
-   "source": "finding:MEDS-DEV-L005",
-   "relation": "related_to",
-   "target": "finding:SICdb-S004"
-  },
-  {
-   "source": "finding:MEDS-DEV-L005",
-   "relation": "related_to",
-   "target": "finding:NWICU-S005"
-  },
-  {
-   "source": "finding:MEDS-DEV-L005",
-   "relation": "related_to",
-   "target": "finding:MIMIC-III-S004"
-  },
-  {
-   "source": "finding:MEDS-DEV-L005",
-   "relation": "related_to",
-   "target": "finding:ALOTT-S004"
-  },
-  {
-   "source": "finding:MEDS-DEV-L005",
-   "relation": "related_to",
-   "target": "finding:CDSL-S004"
-  },
-  {
    "source": "finding:MEDS-DEV-L007",
    "relation": "about",
    "target": "dataset:MEDS-DEV"
@@ -126250,66 +125180,6 @@
    "source": "finding:MEDS-DEV-L007",
    "relation": "related_to",
    "target": "finding:eICU-S005"
-  },
-  {
-   "source": "finding:MEDS-DEV-L006",
-   "relation": "about",
-   "target": "dataset:MEDS-DEV"
-  },
-  {
-   "source": "finding:MEDS-DEV-L006",
-   "relation": "about",
-   "target": "version:MEDS-DEV@MEDS-DEV-ec07466"
-  },
-  {
-   "source": "dataset:MEDS-DEV",
-   "relation": "has_table",
-   "target": "table:MEDS-DEV/new_diagnosis-and-disease_progression-task-files"
-  },
-  {
-   "source": "finding:MEDS-DEV-L006",
-   "relation": "about",
-   "target": "table:MEDS-DEV/new_diagnosis-and-disease_progression-task-files"
-  },
-  {
-   "source": "finding:MEDS-DEV-L006",
-   "relation": "instance_of",
-   "target": "problem:leakage:label-in-codes"
-  },
-  {
-   "source": "finding:MEDS-DEV-L006",
-   "relation": "instance_of",
-   "target": "problem:leakage:death-source"
-  },
-  {
-   "source": "finding:MEDS-DEV-L006",
-   "relation": "instance_of",
-   "target": "problem:missing:informative"
-  },
-  {
-   "source": "finding:MEDS-DEV-L006",
-   "relation": "supported_by",
-   "target": "evidence:EV-0405"
-  },
-  {
-   "source": "finding:MEDS-DEV-L006",
-   "relation": "supported_by",
-   "target": "evidence:EV-1503"
-  },
-  {
-   "source": "finding:MEDS-DEV-L006",
-   "relation": "affects",
-   "target": "taskgroup:new_diagnosis"
-  },
-  {
-   "source": "finding:MEDS-DEV-L006",
-   "relation": "affects",
-   "target": "taskgroup:disease_progression"
-  },
-  {
-   "source": "finding:MEDS-DEV-L006",
-   "relation": "related_to",
-   "target": "finding:MEDS-DEV-M003"
   },
   {
    "source": "finding:MEDS-DEV-M001",
@@ -126662,11 +125532,6 @@
    "target": "finding:MEDS-DEV-M001"
   },
   {
-   "source": "finding:MEDS-DEV-M003",
-   "relation": "related_to",
-   "target": "finding:MEDS-DEV-L006"
-  },
-  {
    "source": "finding:MEDS-DEV-M005",
    "relation": "about",
    "target": "dataset:MEDS-DEV"
@@ -126875,11 +125740,6 @@
    "source": "finding:MEDS-DEV-T003",
    "relation": "related_to",
    "target": "finding:MEDS-DEV-T001"
-  },
-  {
-   "source": "finding:MEDS-DEV-T003",
-   "relation": "related_to",
-   "target": "finding:MEDS-DEV-L004"
   },
   {
    "source": "finding:MEDS-DEV-T003",
@@ -127097,101 +125957,6 @@
    "target": "finding:MEDS-DEV-L002"
   },
   {
-   "source": "finding:MEDS-DEV-T006",
-   "relation": "about",
-   "target": "dataset:MEDS-DEV"
-  },
-  {
-   "source": "finding:MEDS-DEV-T006",
-   "relation": "about",
-   "target": "version:MEDS-DEV@ACES-0.8.2"
-  },
-  {
-   "source": "finding:MEDS-DEV-T006",
-   "relation": "about",
-   "target": "table:MEDS-DEV/ACES-predicates-dataframe"
-  },
-  {
-   "source": "finding:MEDS-DEV-T006",
-   "relation": "instance_of",
-   "target": "problem:etl:known-bug"
-  },
-  {
-   "source": "finding:MEDS-DEV-T006",
-   "relation": "instance_of",
-   "target": "problem:etl:version-drift"
-  },
-  {
-   "source": "finding:MEDS-DEV-T006",
-   "relation": "supported_by",
-   "target": "evidence:EV-1483"
-  },
-  {
-   "source": "finding:MEDS-DEV-T006",
-   "relation": "supported_by",
-   "target": "evidence:EV-1484"
-  },
-  {
-   "source": "finding:MEDS-DEV-T006",
-   "relation": "supported_by",
-   "target": "evidence:EV-1485"
-  },
-  {
-   "source": "finding:MEDS-DEV-T006",
-   "relation": "supported_by",
-   "target": "evidence:EV-0471"
-  },
-  {
-   "source": "finding:MEDS-DEV-T006",
-   "relation": "affects",
-   "target": "task:abnormal_lab/blood_chemistry/elevated_creatinine/first_24h"
-  },
-  {
-   "source": "finding:MEDS-DEV-T006",
-   "relation": "affects",
-   "target": "task:abnormal_lab/blood_chemistry/hyponatremia/first_24h"
-  },
-  {
-   "source": "finding:MEDS-DEV-T006",
-   "relation": "affects",
-   "target": "task:abnormal_lab/blood_chemistry/metabolic_acidosis/first_24h"
-  },
-  {
-   "source": "finding:MEDS-DEV-T006",
-   "relation": "affects",
-   "target": "task:abnormal_lab/cbc/anemia/first_24h"
-  },
-  {
-   "source": "finding:MEDS-DEV-T006",
-   "relation": "affects",
-   "target": "task:abnormal_lab/cbc/leukocytosis/first_24h"
-  },
-  {
-   "source": "finding:MEDS-DEV-T006",
-   "relation": "affects",
-   "target": "task:abnormal_lab/cbc/thrombocytopenia/first_24h"
-  },
-  {
-   "source": "finding:MEDS-DEV-T006",
-   "relation": "affects",
-   "target": "task:abnormal_lab/vital/hypotension/first_24h"
-  },
-  {
-   "source": "finding:MEDS-DEV-T006",
-   "relation": "affects",
-   "target": "taskgroup:new_diagnosis/sliding_monthly"
-  },
-  {
-   "source": "finding:MEDS-DEV-T006",
-   "relation": "related_to",
-   "target": "finding:MEDS-DEV-T007"
-  },
-  {
-   "source": "finding:MEDS-DEV-T006",
-   "relation": "related_to",
-   "target": "finding:MEDS-DEV-S013"
-  },
-  {
    "source": "finding:MEDS-DEV-T007",
    "relation": "about",
    "target": "dataset:MEDS-DEV"
@@ -127269,57 +126034,12 @@
   {
    "source": "finding:MEDS-DEV-T007",
    "relation": "related_to",
-   "target": "finding:MEDS-DEV-T006"
-  },
-  {
-   "source": "finding:MEDS-DEV-T007",
-   "relation": "related_to",
    "target": "finding:CDSL-E003"
   },
   {
    "source": "finding:MEDS-DEV-T007",
    "relation": "related_to",
    "target": "finding:MIMIC-III-S007"
-  },
-  {
-   "source": "finding:MEDS-DEV-T008",
-   "relation": "about",
-   "target": "dataset:MEDS-DEV"
-  },
-  {
-   "source": "finding:MEDS-DEV-T008",
-   "relation": "about",
-   "target": "version:MEDS-DEV@ACES-0.8.2"
-  },
-  {
-   "source": "finding:MEDS-DEV-T008",
-   "relation": "about",
-   "target": "table:MEDS-DEV/WindowConfig"
-  },
-  {
-   "source": "finding:MEDS-DEV-T008",
-   "relation": "instance_of",
-   "target": "problem:etl:known-bug"
-  },
-  {
-   "source": "finding:MEDS-DEV-T008",
-   "relation": "instance_of",
-   "target": "problem:etl:version-drift"
-  },
-  {
-   "source": "finding:MEDS-DEV-T008",
-   "relation": "supported_by",
-   "target": "evidence:EV-1487"
-  },
-  {
-   "source": "finding:MEDS-DEV-T008",
-   "relation": "supported_by",
-   "target": "evidence:EV-1483"
-  },
-  {
-   "source": "finding:MEDS-DEV-T008",
-   "relation": "related_to",
-   "target": "finding:MEDS-DEV-S013"
   },
   {
    "source": "finding:MEDS-DEV-T009",
@@ -127527,81 +126247,6 @@
    "target": "finding:MEDS-DEV-T001"
   },
   {
-   "source": "finding:MEDS-DEV-C001",
-   "relation": "related_to",
-   "target": "finding:MEDS-DEV-C002"
-  },
-  {
-   "source": "finding:MEDS-DEV-C002",
-   "relation": "about",
-   "target": "dataset:MEDS-DEV"
-  },
-  {
-   "source": "finding:MEDS-DEV-C002",
-   "relation": "about",
-   "target": "version:MEDS-DEV@ACES-0.8.2"
-  },
-  {
-   "source": "dataset:MEDS-DEV",
-   "relation": "has_table",
-   "target": "table:MEDS-DEV/PlainPredicateConfig"
-  },
-  {
-   "source": "finding:MEDS-DEV-C002",
-   "relation": "about",
-   "target": "table:MEDS-DEV/PlainPredicateConfig"
-  },
-  {
-   "source": "finding:MEDS-DEV-C002",
-   "relation": "instance_of",
-   "target": "problem:etl:known-bug"
-  },
-  {
-   "source": "finding:MEDS-DEV-C002",
-   "relation": "instance_of",
-   "target": "problem:meds-dev:predicates"
-  },
-  {
-   "source": "finding:MEDS-DEV-C002",
-   "relation": "supported_by",
-   "target": "evidence:EV-1522"
-  },
-  {
-   "source": "finding:MEDS-DEV-C002",
-   "relation": "supported_by",
-   "target": "evidence:EV-1523"
-  },
-  {
-   "source": "finding:MEDS-DEV-C002",
-   "relation": "supported_by",
-   "target": "evidence:EV-1524"
-  },
-  {
-   "source": "finding:MEDS-DEV-C002",
-   "relation": "supported_by",
-   "target": "evidence:EV-1525"
-  },
-  {
-   "source": "finding:MEDS-DEV-C002",
-   "relation": "supported_by",
-   "target": "evidence:EV-1519"
-  },
-  {
-   "source": "finding:MEDS-DEV-C002",
-   "relation": "affects",
-   "target": "taskgroup:abnormal_lab"
-  },
-  {
-   "source": "finding:MEDS-DEV-C002",
-   "relation": "related_to",
-   "target": "finding:MEDS-DEV-C001"
-  },
-  {
-   "source": "finding:MEDS-DEV-C002",
-   "relation": "related_to",
-   "target": "finding:MEDS-DEV-C004"
-  },
-  {
    "source": "finding:MEDS-DEV-C004",
    "relation": "about",
    "target": "dataset:MEDS-DEV"
@@ -127670,11 +126315,6 @@
    "source": "finding:MEDS-DEV-C004",
    "relation": "affects",
    "target": "taskgroup:abnormal_lab"
-  },
-  {
-   "source": "finding:MEDS-DEV-C004",
-   "relation": "related_to",
-   "target": "finding:MEDS-DEV-C002"
   },
   {
    "source": "finding:MEDS-DEV-C004",
@@ -127785,6 +126425,11 @@
    "source": "finding:MEDS-DEV-C003",
    "relation": "about",
    "target": "version:MEDS-DEV@ACES-0.8.2"
+  },
+  {
+   "source": "dataset:MEDS-DEV",
+   "relation": "has_table",
+   "target": "table:MEDS-DEV/PlainPredicateConfig"
   },
   {
    "source": "finding:MEDS-DEV-C003",
@@ -127965,46 +126610,6 @@
    "source": "finding:MEDS-DEV-C008",
    "relation": "related_to",
    "target": "finding:eICU-S007"
-  },
-  {
-   "source": "finding:MEDS-DEV-C007",
-   "relation": "about",
-   "target": "dataset:MEDS-DEV"
-  },
-  {
-   "source": "finding:MEDS-DEV-C007",
-   "relation": "about",
-   "target": "version:MEDS-DEV@ACES-0.8.2"
-  },
-  {
-   "source": "finding:MEDS-DEV-C007",
-   "relation": "about",
-   "target": "table:MEDS-DEV/PlainPredicateConfig"
-  },
-  {
-   "source": "finding:MEDS-DEV-C007",
-   "relation": "instance_of",
-   "target": "problem:etl:known-bug"
-  },
-  {
-   "source": "finding:MEDS-DEV-C007",
-   "relation": "supported_by",
-   "target": "evidence:EV-1536"
-  },
-  {
-   "source": "finding:MEDS-DEV-C007",
-   "relation": "supported_by",
-   "target": "evidence:EV-1537"
-  },
-  {
-   "source": "finding:MEDS-DEV-C007",
-   "relation": "affects",
-   "target": "taskgroup:abnormal_lab"
-  },
-  {
-   "source": "finding:MEDS-DEV-C007",
-   "relation": "related_to",
-   "target": "finding:MEDS-DEV-S013"
   },
   {
    "source": "finding:MEDS-DEV-E002",
@@ -128460,11 +127065,6 @@
    "source": "finding:MEDS-DEV-S005",
    "relation": "affects",
    "target": "taskgroup:abnormal_lab"
-  },
-  {
-   "source": "finding:MEDS-DEV-S005",
-   "relation": "related_to",
-   "target": "finding:MEDS-DEV-L005"
   },
   {
    "source": "finding:MEDS-DEV-S005",
@@ -129249,16 +127849,6 @@
   {
    "source": "finding:MEDS-DEV-S013",
    "relation": "related_to",
-   "target": "finding:MEDS-DEV-T006"
-  },
-  {
-   "source": "finding:MEDS-DEV-S013",
-   "relation": "related_to",
-   "target": "finding:MEDS-DEV-T008"
-  },
-  {
-   "source": "finding:MEDS-DEV-S013",
-   "relation": "related_to",
    "target": "finding:MEDS-DEV-M005"
   },
   {
@@ -129275,6 +127865,11 @@
    "source": "finding:MEDS-DEV-S014",
    "relation": "about",
    "target": "version:MEDS-DEV@MEDS-DEV-ec07466"
+  },
+  {
+   "source": "dataset:MEDS-DEV",
+   "relation": "has_table",
+   "target": "table:MEDS-DEV/new_diagnosis-and-disease_progression-task-files"
   },
   {
    "source": "finding:MEDS-DEV-S014",
@@ -129495,12 +128090,6 @@
    "source": "finding:MIMIC-IV-L001",
    "relation": "same_as",
    "target": "finding:MOVER-T003",
-   "note": "Billing or discharge-coded diagnoses have no time of their own and are stamped at the end of the stay (or visit)."
-  },
-  {
-   "source": "finding:MIMIC-IV-L001",
-   "relation": "same_as",
-   "target": "finding:OMOP-L001",
    "note": "Billing or discharge-coded diagnoses have no time of their own and are stamped at the end of the stay (or visit)."
   },
   {
@@ -129760,12 +128349,6 @@
    "relation": "same_as",
    "target": "finding:PICdb-L006",
    "note": "A near-perfect score exposed a timing artefact in a listed task."
-  },
-  {
-   "source": "finding:eICU-S003",
-   "relation": "related_to",
-   "target": "finding:MEDS-DEV-L005",
-   "note": "General finding on ICU-transfer tasks in ICU-only databases."
   },
   {
    "source": "finding:MIMIC-IV-L007",
@@ -157039,11 +155622,6 @@
    "target": "capability:hospital_discharge"
   },
   {
-   "source": "finding:EHRSHOT-T005",
-   "relation": "limits",
-   "target": "capability:hospital_discharge"
-  },
-  {
    "source": "dataset:EHRSHOT",
    "relation": "provides",
    "target": "capability:icu_admission",
@@ -163730,11 +162308,6 @@
    "basis": "task_support"
   },
   {
-   "source": "finding:OMOP-L001",
-   "relation": "limits",
-   "target": "capability:diagnosis_codes_timestamped"
-  },
-  {
    "source": "finding:OMOP-L002",
    "relation": "limits",
    "target": "capability:diagnosis_codes_timestamped"
@@ -163776,11 +162349,6 @@
    "target": "capability:discharge_disposition"
   },
   {
-   "source": "finding:OMOP-L005",
-   "relation": "limits",
-   "target": "capability:discharge_disposition"
-  },
-  {
    "source": "dataset:OMOP",
    "relation": "provides",
    "target": "capability:drg",
@@ -163808,11 +162376,6 @@
     "EV-0921"
    ],
    "basis": "task_support"
-  },
-  {
-   "source": "finding:OMOP-M005",
-   "relation": "limits",
-   "target": "capability:subject_is_person"
   },
   {
    "source": "dataset:OMOP",
@@ -164064,27 +162627,12 @@
    "basis": "task_support"
   },
   {
-   "source": "finding:OMOP-L001",
-   "relation": "limits",
-   "target": "capability:label_leak_families"
-  },
-  {
    "source": "finding:OMOP-L003",
    "relation": "limits",
    "target": "capability:label_leak_families"
   },
   {
    "source": "finding:OMOP-L004",
-   "relation": "limits",
-   "target": "capability:label_leak_families"
-  },
-  {
-   "source": "finding:OMOP-L006",
-   "relation": "limits",
-   "target": "capability:label_leak_families"
-  },
-  {
-   "source": "finding:OMOP-L005",
    "relation": "limits",
    "target": "capability:label_leak_families"
   },
@@ -164099,11 +162647,6 @@
     "EV-0919"
    ],
    "basis": "task_support"
-  },
-  {
-   "source": "finding:OMOP-M005",
-   "relation": "limits",
-   "target": "capability:cohort_size_caveats"
   }
  ]
 }

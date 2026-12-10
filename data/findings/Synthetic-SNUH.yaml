@@ -294,6 +294,9 @@ findings:
   supported_by: [EV-1601, EV-1605, EV-1606, EV-1607, EV-1608]
   verification: verified
   date_checked: '2026-12-09'
+  status: resolved
+  resolved_by: ['https://github.com/rvandewater/OMOP_MEDS/pull/43']
+  resolved_note: 'Fixed by OMOP_MEDS PR #43 (0.6.0); MEDS-DEV requires 0.7.0.'
 - id: Synthetic-SNUH-S001
   title: MEDS-DEV lists Synthetic-SNUH for 36 tasks out of 189 definable ones
   statement: >-

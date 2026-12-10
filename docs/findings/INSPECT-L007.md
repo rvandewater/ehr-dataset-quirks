@@ -66,9 +66,9 @@ Other datasets with findings under [`missing:etl-dropped`](../problems/missing/e
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-T003](EHRSHOT-T003.md) The official MEDS release has no visit end and no discharge events; [EHRSHOT-C005](EHRSHOT-C005.md) Codes are OMOP vocabulary codes plus Stanford-local vocabularies; codes.parquet has no descriptions; [EHRSHOT-M007](EHRSHOT-M007.md) Flowsheet observations are removed by the FEMR Stanford pipeline
 - [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-T002](Synthetic-SNUH-T002.md) Identical same-day events collapse: events of the same code and value on one date are kept once
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-M002](K-MIMIC-M002.md) Mortality flags, procedure values and store times of ICU tables are not extracted by K_MIMIC_MEDS
-- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-M001](OMOP-M001.md) Rows with concept 0 and no source mapping are dropped by meds_etl; OMOP_MEDS emits OMOP_&lt;table>//UNK; [OMOP-M002](OMOP-M002.md) Note text is not emitted by OMOP_MEDS; meds_etl writes it as text_value; [OMOP-M003](OMOP-M003.md) Categorical results were dropped before 0.7.0; [OMOP-T005](OMOP-T005.md) Observation periods are events in OMOP_MEDS and absent from meds_etl; and 1 more
+- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-M001](OMOP-M001.md) Rows with concept 0 and no source mapping are dropped by meds_etl; OMOP_MEDS emits OMOP_&lt;table>//UNK; [OMOP-M002](OMOP-M002.md) Note text is not emitted by OMOP_MEDS; meds_etl writes it as text_value; [OMOP-T005](OMOP-T005.md) Observation periods are events in OMOP_MEDS and absent from meds_etl; [OMOP-M004](OMOP-M004.md) Tables not converted: cost, location, fact_relationship, cohort tables; payer_plan_period, note_nlp and episode are opt-in
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-E002](MEDS-DEV-E002.md) MEDS-Extract drops rows whose code has a null component or whose time cannot be parsed leniently
-- *This dataset*: [INSPECT-T002](INSPECT-T002.md), [INSPECT-C003](INSPECT-C003.md)
+- *This dataset*: [INSPECT-T002](INSPECT-T002.md)
 
 ## Record
 

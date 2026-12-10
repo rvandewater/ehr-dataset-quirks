@@ -1,6 +1,6 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-09",
+ "last_checked": "2026-12-10",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "registry": {
   "id": "Synthetic-SNUH",
@@ -162,7 +162,6 @@
     "title": "Time events without a datetime at the end of their date; allow exports without concept_relationship",
     "takeaway": "Date-only exports previously lost every event; now timed at 23:59:59.",
     "findings": [
-     "Synthetic-SNUH-E001",
      "Synthetic-SNUH-T001",
      "Synthetic-SNUH-M004"
     ]
@@ -1127,91 +1126,6 @@
      "source_date": "2026-10-23",
      "accessed": "2026-12-09",
      "summary": "Published 2026.10.23; Version 4.0.0 2026.10.23; DOI https://doi.org/10.23421/2026.03183; Data Source SNUH; files listed (CDM CSV, CDM Parquet, FHIR NDJSON, FHIR flat Parquet). 'Access Policy: Anyone can access the files, as long as they conform to the terms of the specified license.' License CC-BY-NC-4.0; 'vocabulary concepts remain subject to their own licences'. Methods: 'only anonymised aggregate statistics were extracted from the hospital OMOP CDM (patient counts per code, quantiles and co-occurrence frequencies, every cell under 10 patients suppressed) ... virtual records were sampled from those statistics and public clinical rules.' Usage Notes: 'not to estimate clinical effects or prevalence'. 'every cell under 10 patients suppressed'; 'a candidate was discarded if its patient or visit profile matched a real equivalence class of fewer than 10 patients or its correct attribution probability exceeded the threshold'; concept: 5,192 rows. 'Drug route and dose were sampled independently for each drug.' OMOP CDM tables (rows): death: 48; person: 10,000. modelled on SNUH, 2021-2025; observation_period: 10,000 rows. 'There are no clinical notes, vital signs, allergies, immunisations, imaging or pathology.' Row counts: care_site 0, device_exposure 0, location 0, note 0, provider 0, specimen 0. care_site: 0; the table list has no visit_detail. 'Diagnoses carry SNOMED CT and KCD codes; KCD was assigned through the public KCD7 mapping.' 'Intended for software and AI-agent development, not clinical inference.' procedure_occurrence: 73,044 rows. visit_occurrence 55,934 rows; observation_period 10,000; 2021-2025. OMOP table list. 'Patients are numbered 1-10,000'. modelled on SNUH, 2021-2025. observation_period: 10,000. No vital signs. No date shifting: the records are synthetic and carry generated dates in 2021-2025. No real patients, hence no overlap with other datasets; the release holds no real patient record."
-    }
-   ]
-  },
-  {
-   "id": "Synthetic-SNUH-E001",
-   "dataset": "Synthetic-SNUH",
-   "dataset_title": "Synthetic-SNUH",
-   "category": "ETL particulars",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/Synthetic-SNUH-E001/",
-   "title": "Date-only OMOP exports lost every event before OMOP_MEDS PR #43; MEDS-DEV requires 0.7.0",
-   "statement": "Before PR #43 (merged 2026-11-24) OMOP_MEDS timed events only by *_datetime, so on this export every event was dropped except births and static codes, including all 48 deaths. The fix places such events at the end of their date and is contained in release v0.6.0 (the merge commit precedes that tag). Release 0.7.0 additionally moves visit starts to 00:00. MEDS-DEV pins OMOP_MEDS==0.7.0, which is also the latest release; older OMOP_MEDS versions give an almost empty or differently timed dataset.",
-   "scope": "etl",
-   "dataset_version": "4.0.0",
-   "etl_version": "OMOP_MEDS v0.7.0 (docs read at commit 5115be6; pinned by MEDS-DEV ec07466)",
-   "observed_in": [
-    "OMOP_MEDS@v0.7.0"
-   ],
-   "mitigated_by": [
-    "OMOP_MEDS@v0.6.0"
-   ],
-   "tags": [
-    "etl:version-drift",
-    "etl:known-bug",
-    "time:date-only"
-   ],
-   "severity": "medium",
-   "supported_by": [
-    "EV-1601",
-    "EV-1605",
-    "EV-1606",
-    "EV-1607",
-    "EV-1608"
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "evidence": [
-    {
-     "id": "EV-1601",
-     "type": "pr",
-     "url": "https://github.com/rvandewater/OMOP_MEDS/pull/43",
-     "title": "OMOP_MEDS PR #43: Time events without a datetime at the end of their date; allow exports without concept_relationship",
-     "source": "rvandewater/OMOP_MEDS",
-     "source_date": "2026-11-24",
-     "accessed": "2026-12-09",
-     "summary": "Missing concept_relationship: the ETL now warns and continues instead of raising FileNotFoundError. 'On a synthetic OMOP 5.4 export of 10,000 subjects, that was 60,000 rows from 6 codes, with none of its 48 deaths.'"
-    },
-    {
-     "id": "EV-1605",
-     "type": "pr",
-     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/373",
-     "title": "MEDS-DEV PR #373: Add the Synthetic-SNUH dataset and its predicates",
-     "source": "Medical-Event-Data-Standard/MEDS-DEV",
-     "source_date": "2026-11-13",
-     "accessed": "2026-12-09",
-     "summary": "requirements.txt OMOP_MEDS==0.7.0, 'which includes rvandewater/OMOP_MEDS#43. That PR is needed because the export has dates but no times, and no concept_relationship table.'"
-    },
-    {
-     "id": "EV-1606",
-     "type": "docs",
-     "url": "https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/reference/time-handling.md#L26-L29",
-     "title": "OMOP_MEDS docs/reference/time-handling.md",
-     "source": "rvandewater/OMOP_MEDS",
-     "source_date": "2026-12-02",
-     "accessed": "2026-12-09",
-     "summary": "'These rules are those of 0.7.0; see the 0.6.x rules'."
-    },
-    {
-     "id": "EV-1607",
-     "type": "code",
-     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/Synthetic-SNUH/requirements.txt",
-     "title": "MEDS-DEV datasets/Synthetic-SNUH/requirements.txt",
-     "source": "Medical-Event-Data-Standard/MEDS-DEV",
-     "source_date": "2026-12-08",
-     "accessed": "2026-12-09",
-     "summary": "OMOP_MEDS==0.7.0"
-    },
-    {
-     "id": "EV-1608",
-     "type": "release-notes",
-     "url": "https://github.com/rvandewater/OMOP_MEDS/releases",
-     "title": "OMOP_MEDS releases (v0.7.0 published 2026-12-03)",
-     "source": "rvandewater/OMOP_MEDS",
-     "source_date": "2026-12-03",
-     "accessed": "2026-12-09",
-     "summary": "v0.6.0 published 2026-11-25, v0.7.0 2026-12-03; GitHub compare shows the PR #43 merge commit b50e386 is an ancestor of v0.6.0."
     }
    ]
   },

@@ -32,9 +32,9 @@ ETL's event configuration for the admissions and patient tables column by column
 
 | Affected | Checked, not affected | Not assessed |
 |---|---|---|
-| [MIMIC-IV](#MIMIC-IV), [MIMIC-III](#MIMIC-III), [eICU-CRD](#eICU), [AmsterdamUMCdb](#AUMCdb), [HiRID](#HiRID), [SICdb](#SICdb), [MC-MED](#MC-MED), [ALOTT](#ALOTT), [PIC](#PICdb), [Zigong](#Zigong), [OMOP route (generic)](#OMOP), [MEDS-DEV and ACES (general)](#MEDS-DEV) | [NWICU](../../datasets/NWICU.md), [INSPIRE](../../datasets/INSPIRE.md), [MOVER](../../datasets/MOVER.md) | [CDSL](../../datasets/CDSL.md), [EHRSHOT](../../datasets/EHRSHOT.md), [INSPECT](../../datasets/INSPECT.md), [MedAlign](../../datasets/MedAlign.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md) |
+| [MIMIC-IV](#MIMIC-IV), [MIMIC-III](#MIMIC-III), [eICU-CRD](#eICU), [AmsterdamUMCdb](#AUMCdb), [HiRID](#HiRID), [SICdb](#SICdb), [MC-MED](#MC-MED), [ALOTT](#ALOTT), [PIC](#PICdb), [Zigong](#Zigong), [MEDS-DEV and ACES (general)](#MEDS-DEV) | [NWICU](../../datasets/NWICU.md), [INSPIRE](../../datasets/INSPIRE.md), [MOVER](../../datasets/MOVER.md) | [CDSL](../../datasets/CDSL.md), [EHRSHOT](../../datasets/EHRSHOT.md), [INSPECT](../../datasets/INSPECT.md), [MedAlign](../../datasets/MedAlign.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [OMOP route (generic)](../../datasets/OMOP.md) |
 
-## Datasets affected (12)
+## Datasets affected (11)
 
 ### MIMIC-IV { #MIMIC-IV }
 
@@ -116,12 +116,6 @@ Evidence: [EV-1317](../../evidence/PICdb.md#EV-1317) [PIC official documentation
 
 Evidence: [EV-1381](../../evidence/Zigong.md#EV-1381) [PhysioNet: Critical care database comprising patients with infection at Zigong Fourth People's Hospital v1.1](https://physionet.org/content/icu-infection-zigong-fourth/1.1/); [EV-1390](../../evidence/Zigong.md#EV-1390) [Zigong_MEDS src/Zigong_MEDS/event_configs.yaml (MESSY spec, the whole ETL)](https://github.com/rvandewater/Zigong_MEDS/blob/a7608bc12a20d906bdd9fb6789b95a4bfddef5a0/src/Zigong_MEDS/event_configs.yaml#L173-L181)
 
-### OMOP route (generic) { #OMOP }
-
-**[OMOP-L005](../../findings/OMOP-L005.md)** <span class="sev sev-medium">medium</span> *etl, verified* · **DISCHARGED_TO and visit-level attributes: placed at visit end by OMOP_MEDS, and visit joins can carry future information.** OMOP_MEDS emits ADMITTED_FROM// at the visit start and DISCHARGED_TO// only at the visit end. Its docs warn that joining events to their visit through visit_occurrence_id brings visit attributes that are known only later, and that the provider specialty is the provider's current specialty, not that at the time.
-
-Evidence: [EV-0874](../../evidence/EHRSHOT.md#EV-0874) [OMOP_MEDS docs: visits (v0.7.0)](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/visits.md); [EV-0919](../../evidence/OMOP.md#EV-0919) [OMOP_MEDS event_configs.yaml (v0.7.0)](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/src/OMOP_MEDS/configs/event_configs.yaml)
-
 ### MEDS-DEV and ACES (general) { #MEDS-DEV }
 
 **[MEDS-DEV-T005](../../findings/MEDS-DEV-T005.md)** <span class="sev sev-high">high</span> *meds-dev, inferred* · **Static (null-time) rows are dropped by ACES unless used as patient_demographics, but every model sample can read them.** In MEDS a null time marks a static measurement. ACES removes all null-timestamp rows before it evaluates windows, so static rows never count in _ANY_EVENT or in any window; the only way to use them is the patient_demographics block, which keeps or drops whole subjects. A task definition therefore cannot see or restrict static rows per sample, while the MEDS data handed to a model contains them for every prediction time. A static row that an ETL derives from the whole record (a death flag, a last known value, a per-stay outcome) is visible to every sample of that subject and no ACES window can exclude it. At this commit seven MEDS-DEV task files use patient_demographics (the sex-restricted tasks).
@@ -136,14 +130,14 @@ Evidence: [EV-1479](../../evidence/MEDS-DEV.md#EV-1479) [MEDS README, The DataSc
 | [INSPIRE](../../datasets/INSPIRE.md) | Static rows are SEX, RACE and VITALDB_CASE_ID only; no death flag, length of stay or disposition is placed at admission or as static data (but see the static-row count finding). | [EV-0991](../../evidence/INSPIRE.md#EV-0991) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L101-L258](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L101-L258)) |
 | [MOVER](../../datasets/MOVER.md) | The only static (untimed) event in the default build is SEX//{sex} (39,683 static rows); ICU flag, disposition and complications are timed at the stay's discharge, not static. | [EV-1038](../../evidence/MOVER.md#EV-1038) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L234-L276](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L234-L276)) |
 
-## Not assessed (6)
+## Not assessed (7)
 
 No finding and no explicit all-clear is recorded for these datasets. This means unknown, not unaffected.
 
-[CDSL](../../datasets/CDSL.md), [EHRSHOT](../../datasets/EHRSHOT.md), [INSPECT](../../datasets/INSPECT.md), [MedAlign](../../datasets/MedAlign.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md)
+[CDSL](../../datasets/CDSL.md), [EHRSHOT](../../datasets/EHRSHOT.md), [INSPECT](../../datasets/INSPECT.md), [MedAlign](../../datasets/MedAlign.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [OMOP route (generic)](../../datasets/OMOP.md)
 
 ## Tasks and capabilities touched
 
 MEDS-DEV tasks or task groups named by these findings: [mortality](../../tasks/index.md#mortality) (3), [mortality/post_discharge/32d](../../tasks/mortality/post_discharge/32d.md) (2), [length_of_stay/hospital](../../tasks/index.md#length_of_stay-hospital) (2), [readmission](../../tasks/index.md#readmission) (1), [length_of_stay](../../tasks/index.md#length_of_stay) (1), [mortality/in_hospital](../../tasks/index.md#mortality-in_hospital) (1), [readmission/hospital_or_death](../../tasks/index.md#readmission-hospital_or_death) (1), [readmission/hospital](../../tasks/index.md#readmission-hospital) (1), [readmission/hospital_or_death/30d](../../tasks/readmission/hospital_or_death/30d.md) (1).
 
-Capabilities limited by these findings: [Code families that leak labels](../../capabilities/label_leak_families.md) (10), [Discharge disposition](../../capabilities/discharge_disposition.md) (6), [In-hospital death identifiable](../../capabilities/in_hospital_death.md) (4), [ICU admission event](../../capabilities/icu_admission.md) (2), [DRG or billing summary codes](../../capabilities/drg.md) (1), [ICU discharge event](../../capabilities/icu_discharge.md) (1), [Procedure codes present](../../capabilities/procedure_codes.md) (1), [Hospital discharge event](../../capabilities/hospital_discharge.md) (1), [Hospital admission event](../../capabilities/hospital_admission.md) (1), [Emergency department visit events](../../capabilities/ed_visit.md) (1).
+Capabilities limited by these findings: [Code families that leak labels](../../capabilities/label_leak_families.md) (9), [Discharge disposition](../../capabilities/discharge_disposition.md) (5), [In-hospital death identifiable](../../capabilities/in_hospital_death.md) (4), [ICU admission event](../../capabilities/icu_admission.md) (2), [DRG or billing summary codes](../../capabilities/drg.md) (1), [ICU discharge event](../../capabilities/icu_discharge.md) (1), [Procedure codes present](../../capabilities/procedure_codes.md) (1), [Hospital discharge event](../../capabilities/hospital_discharge.md) (1), [Hospital admission event](../../capabilities/hospital_admission.md) (1), [Emergency department visit events](../../capabilities/ed_visit.md) (1).

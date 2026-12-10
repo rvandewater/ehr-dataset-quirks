@@ -61,7 +61,7 @@ Other datasets with findings under [`coding:value-conventions`](../problems/codi
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-C001](MedAlign-C001.md) The paper's EHR format is one XML document per patient; the Redivis release is OMOP tables
 - [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-C002](Synthetic-SNUH-C002.md) Codes are &lt;vocabulary>//&lt;concept code> with //start and //end suffixes; conditions have only //start
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E002](K-MIMIC-E002.md) The two MEDS conversions differ in codes, lab timing, units, identifiers and splits
-- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C006](OMOP-C006.md) Concept 0 means both 'home' and 'unknown' for admitted-from and discharged-to; [OMOP-C004](OMOP-C004.md) Censored results are in value_operator, not in the number; [OMOP-C005](OMOP-C005.md) GENDER//0 when only the standard gender concept is filled (before 0.7.0)
+- [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C006](OMOP-C006.md) Concept 0 means both 'home' and 'unknown' for admitted-from and discharged-to; [OMOP-C004](OMOP-C004.md) Censored results are in value_operator, not in the number
 - *This dataset*: [MEDS-DEV-C003](MEDS-DEV-C003.md), [MEDS-DEV-E005](MEDS-DEV-E005.md), [MEDS-DEV-S009](MEDS-DEV-S009.md)
 
 Other datasets with findings under [`missing:censored-values`](../problems/missing/censored-values.md) (14):
