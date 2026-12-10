@@ -382,6 +382,21 @@
      "NWICU-I003",
      "NWICU-Q003"
     ]
+   },
+   {
+    "date": "2026-12-10",
+    "repo": "rvandewater/NWICU_MEDS",
+    "number": 24,
+    "kind": "issue",
+    "state": "open",
+    "url": "https://github.com/rvandewater/NWICU_MEDS/issues/24",
+    "title": "MEDS_DEATH timing: an in-hospital death can fall after its EXPIRED discharge, and dod-only deaths sit at midnight",
+    "takeaway": "Filed from this knowledge base with a concrete fix; open at the time of writing.",
+    "findings": [
+     "NWICU-T006",
+     "NWICU-T007",
+     "NWICU-E002"
+    ]
    }
   ],
   "not_affected": [

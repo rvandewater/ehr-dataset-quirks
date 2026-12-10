@@ -25,6 +25,7 @@ The draft documentation says deathtime 'if present is almost always the same as 
 | Problem | [Information leakage](../problems/leakage/index.md) › [Label derivable from a code](../problems/leakage/label-in-codes.md) (`leakage:label-in-codes`)<br>[Time representation](../problems/time/index.md) › [Simultaneous events and ordering](../problems/time/ties-ordering.md) (`time:ties-ordering`)<br>[Data quality](../problems/quality/index.md) › [Events outside the stay or after death](../problems/quality/events-outside-stay.md) (`quality:events-outside-stay`) |
 | Tables | [admissions](../datasets/NWICU.md#table-admissions) |
 | Verification | inferred |
+| Upstream issues | [rvandewater/NWICU_MEDS#24](https://github.com/rvandewater/NWICU_MEDS/issues/24) (open): MEDS_DEATH timing: an in-hospital death can fall after its EXPIRED discharge, and dod-only deaths sit at midnight |
 
 ## Evidence
 

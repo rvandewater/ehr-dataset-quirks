@@ -25,6 +25,7 @@ patients.dod is a DATE. The ETL uses the earliest admissions.deathtime when one 
 | ETL version read | 1.2.0 (config read at commit 00f55f9, identical to the 1.2.0 tag) |
 | Observed in ETL release | [NWICU_MEDS 1.2.0](../etls.md#NWICU_MEDS-1.2.0) |
 | Verification | inferred |
+| Upstream issues | [rvandewater/NWICU_MEDS#24](https://github.com/rvandewater/NWICU_MEDS/issues/24) (open): MEDS_DEATH timing: an in-hospital death can fall after its EXPIRED discharge, and dod-only deaths sit at midnight |
 
 ## Evidence
 
