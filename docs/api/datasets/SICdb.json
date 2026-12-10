@@ -337,7 +337,6 @@
     "title": "SURVIVAL_OBSERVATION_WINDOW is timed at admission but exists only for patients who die within a year",
     "takeaway": "Label leak in 0.1.0-0.3.0; fixed in 0.4.0 by PR 28.",
     "findings": [
-     "SICdb-L001",
      "SICdb-S001"
     ]
    },
@@ -351,7 +350,6 @@
     "title": "Put the administered amount on MEDICATION_ADMINISTRATION//END, not //START",
     "takeaway": "Unreleased on main.",
     "findings": [
-     "SICdb-L010",
      "SICdb-E002"
     ]
    },
@@ -365,7 +363,6 @@
     "title": "MEDICATION_RATE's unit is the amount's unit per minute",
     "takeaway": "Unreleased on main.",
     "findings": [
-     "SICdb-C008",
      "SICdb-E002"
     ]
    },
@@ -379,7 +376,6 @@
     "title": "Stamp hourly VITAL values at the end of their hour, not the start",
     "takeaway": "Unreleased on main.",
     "findings": [
-     "SICdb-L009",
      "SICdb-E002"
     ]
    },
@@ -1220,120 +1216,6 @@
  ],
  "findings": [
   {
-   "id": "SICdb-L001",
-   "dataset": "SICdb",
-   "dataset_title": "SICdb",
-   "category": "Information leakage",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/SICdb-L001/",
-   "title": "SURVIVAL_OBSERVATION_WINDOW at admission reveals death within a year in ETL <= 0.3.0, the version MEDS-DEV pins",
-   "statement": "cases.EstimatedSurvivalObservationTime is filled only on cases that carry an OffsetOfDeath (5,088 of 27,350 cases in 1.0.8), so the mere presence of the code SURVIVAL_OBSERVATION_WINDOW//<id> says the patient dies within the follow-up window. Up to SICdb-MEDS 0.3.0 the code was stamped at the case admission, before the prediction time of every task; a MEDS-DEV audit found SURVIVAL_OBSERVATION_WINDOW//3077 ('1 Year') among the top SHAP features of the abnormal-lab tasks. 0.4.0 moves it to the time of MEDS_DEATH. MEDS-DEV still pins 0.3.0 and has no mechanism to exclude a code from model inputs.",
-   "scope": "etl",
-   "dataset_version": "1.0.8",
-   "etl_version": "0.3.0 and earlier (0.1.0-0.3.0 config); fixed in 0.4.0 (commit 2621a12)",
-   "observed_in": [
-    "SICdb_MEDS@0.1.0",
-    "SICdb_MEDS@0.3.0",
-    "SICdb_MEDS@0.4.0"
-   ],
-   "mitigated_by": [
-    "SICdb_MEDS@0.4.0"
-   ],
-   "tables": [
-    "cases"
-   ],
-   "tags": [
-    "leakage:outcome-in-static",
-    "leakage:label-in-codes",
-    "etl:known-bug"
-   ],
-   "severity": "high",
-   "affects_tasks": [
-    "mortality",
-    "abnormal_lab",
-    "length_of_stay",
-    "readmission",
-    "icu_transfer",
-    "disease_progression",
-    "new_diagnosis/after_discharge_30d_blackout"
-   ],
-   "mitigation": "Build with SICdb-MEDS >= 0.4.0, or drop all SURVIVAL_OBSERVATION_WINDOW//* codes from model inputs when using a 0.1.0-0.3.0 build.",
-   "supported_by": [
-    "EV-0794",
-    "EV-0795",
-    "EV-0796",
-    "EV-0778",
-    "EV-0797"
-   ],
-   "related": [
-    {
-     "id": "SICdb-L002",
-     "relation": "related_to"
-    },
-    {
-     "id": "SICdb-S001",
-     "relation": "related_to"
-    }
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-08",
-   "evidence": [
-    {
-     "id": "EV-0794",
-     "type": "issue",
-     "url": "https://github.com/rvandewater/SICdb_MEDS/issues/27",
-     "title": "SICdb_MEDS#27: SURVIVAL_OBSERVATION_WINDOW is timed at admission but exists only for patients who die within a year",
-     "source": "rvandewater/SICdb_MEDS",
-     "source_date": "2026-11-27",
-     "accessed": "2026-12-08",
-     "summary": "'at admission, the presence of this code says \"this patient dies within a year\"'; found in the MEDS-DEV#388 audit as a top SHAP feature of the SICdb abnormal-lab tasks; 'MEDS-DEV has no way to apply such an exclusion'. Survival-window code at admission in <= 0.3.0. Survival-window leak found via SHAP in the MEDS-DEV audit."
-    },
-    {
-     "id": "EV-0795",
-     "type": "code",
-     "url": "https://github.com/rvandewater/SICdb_MEDS/blob/dc5d6d9f0679943ff566813ee0b24a167047a6f6/src/SICdb_MEDS/messy.yaml#L266-L275",
-     "title": "SICdb_MEDS 0.3.0 messy.yaml: cases.survival_observation_window event (time: $_adm)",
-     "source": "rvandewater/SICdb_MEDS",
-     "source_date": "2026-11-21",
-     "accessed": "2026-12-08",
-     "summary": "0.3.0: survival_observation_window has time: $_adm."
-    },
-    {
-     "id": "EV-0796",
-     "type": "code",
-     "url": "https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L266-L279",
-     "title": "SICdb_MEDS 0.4.0 messy.yaml: cases.survival_observation_window event",
-     "source": "rvandewater/SICdb_MEDS",
-     "source_date": "2026-11-27",
-     "accessed": "2026-12-08",
-     "summary": "0.4.0: time: $_death, comment 'Present on exactly the cases that carry an OffsetOfDeath (null-agreement 100%: 5,088 of the 27,350 cases in 1.0.8 ...)'. Survival-window code exists only on cases with a recorded death."
-    },
-    {
-     "id": "EV-0778",
-     "type": "release-notes",
-     "url": "https://github.com/rvandewater/SICdb_MEDS/blob/e1c27c6a3f045ff5b01c602762b783e8aaccf584/README.md#breaking-changes",
-     "title": "SICdb_MEDS README, Breaking changes section (Unreleased, 0.4.0, 0.3.0)",
-     "source": "rvandewater/SICdb_MEDS",
-     "source_date": "2026-12-08",
-     "accessed": "2026-12-08",
-     "summary": "0.3.0: 'CaseID is renamed icustay_id. The column holds the same value as before, cases.CaseID (one ICU admission)'. 0.4.0 (2026-11-27): 'SURVIVAL_OBSERVATION_WINDOW//... is placed at the death, not at the case admission (#27)'. 'Unreleased (after 0.4.0)': 'VITAL//<DataID> is placed at the end of the hour it aggregates, Offset + 1 h, not at its start.' 0.3.0: 'Diagnoses DIAGNOSIS//ICD10GM//<code> are now DIAGNOSIS//ICD//10GM//<code>'. 'Unreleased (after 0.4.0)' lists the three changes with their effect on the summary statistics (n_events 7,941,577 to 7,979,178). 0.3.0 (2026-11-20) breaking changes with the old/new code table and migration regexes. 0.4.0 moves SURVIVAL_OBSERVATION_WINDOW from the case admission to the death. Unreleased changes to VITAL timing and medication amount."
-    },
-    {
-     "id": "EV-0797",
-     "type": "code",
-     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/SICdb/requirements.txt",
-     "title": "MEDS-DEV src/MEDS_DEV/datasets/SICdb/requirements.txt (SICdb-MEDS==0.3.0)",
-     "source": "Medical-Event-Data-Standard/MEDS-DEV",
-     "source_date": "2026-12-08",
-     "accessed": "2026-12-08",
-     "summary": "MEDS-DEV pins SICdb-MEDS==0.3.0."
-    }
-   ],
-   "limits_capabilities": [
-    "death",
-    "label_leak_families"
-   ]
-  },
-  {
    "id": "SICdb-L002",
    "dataset": "SICdb",
    "dataset_title": "SICdb",
@@ -1820,113 +1702,6 @@
    ]
   },
   {
-   "id": "SICdb-L009",
-   "dataset": "SICdb",
-   "dataset_title": "SICdb",
-   "category": "Information leakage",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/SICdb-L009/",
-   "title": "Hourly VITAL values are stamped at the start of the hour they summarise in ETL <= 0.4.0 (up to 59 minutes of future)",
-   "statement": "A data_float_h row aggregates the minute values of the hour that starts at its Offset (minute i is at Offset + i*60 in SICdb's own unpack script). SICdb-MEDS up to and including 0.4.0 stamps VITAL//<DataID> at Offset, so a prediction made inside that hour sees the mean (or sum) of minutes that have not happened yet, and an input window ending at trigger + 24 h includes the hour that starts there. The fix (Offset + 3600) is merged on main but not released. MEDS-DEV's map predicates (VITAL//703, VITAL//706) are affected.",
-   "scope": "etl",
-   "dataset_version": "1.0.8",
-   "etl_version": "0.4.0 (commit 2621a12)",
-   "observed_in": [
-    "SICdb_MEDS@0.4.0"
-   ],
-   "tables": [
-    "data_float_h"
-   ],
-   "tags": [
-    "leakage:end-of-stay-timestamp",
-    "etl:known-bug",
-    "missing:sampling-aggregation"
-   ],
-   "severity": "medium",
-   "affects_tasks": [
-    "abnormal_lab/vital/hypotension/first_24h",
-    "mortality",
-    "length_of_stay"
-   ],
-   "mitigation": "Shift VITAL//* times by +1 hour when using a build of 0.4.0 or earlier.",
-   "supported_by": [
-    "EV-0805",
-    "EV-0806",
-    "EV-0807",
-    "EV-0808",
-    "EV-0778"
-   ],
-   "related": [
-    {
-     "id": "SICdb-M004",
-     "relation": "related_to"
-    },
-    {
-     "id": "SICdb-E002",
-     "relation": "related_to"
-    }
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-08",
-   "evidence": [
-    {
-     "id": "EV-0805",
-     "type": "pr",
-     "url": "https://github.com/rvandewater/SICdb_MEDS/pull/31",
-     "title": "SICdb_MEDS#31: Stamp hourly VITAL values at the end of their hour, not the start",
-     "source": "rvandewater/SICdb_MEDS",
-     "source_date": "2026-12-04",
-     "accessed": "2026-12-08",
-     "summary": "'A data_float_h row aggregates the hour that starts at Offset, so the value is known only at Offset + 1 h ... at Offset, a prediction made during the hour saw up to 59 minutes of its future'; names the MEDS-DEV hypotension task as affected. States that the hypotension cohort and labels change with the VITAL timing fix. Hourly values and their timestamp. Timing fix and its effect on the hypotension task."
-    },
-    {
-     "id": "EV-0806",
-     "type": "code",
-     "url": "https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L718-L777",
-     "title": "SICdb_MEDS 0.4.0 messy.yaml: data_float_h table (vital event)",
-     "source": "rvandewater/SICdb_MEDS",
-     "source_date": "2026-11-27",
-     "accessed": "2026-12-08",
-     "summary": "0.4.0: vital: time: $_t with _t = origin + OffsetAfterFirstAdmission + Offset. 'The rawdata blob is deliberately not read here'; vital: numeric_value: $Val, n_samples: $cnt. 'None of the 73 SignalFloat references carries a LOINC_code, so the LOINC parents below are added here, for the twelve DataIDs that a public source names'. parent_codes: 'LOINC//8867-4' if ReferenceGlobalID == '708'; 'ricu ... add 724 to heart rate, which stays without a parent here'. vital: code f\"VITAL//{$DataID}\", numeric_value: $Val, n_samples: $cnt; time at Offset in 0.4.0. parent_codes: 'LOINC//59408-5' for DataID 710; 'SpO2 is the monitor's pulse-oximetry signal (59408-5), not the blood-gas saturation (2708-6) that the laboratory table reports'."
-    },
-    {
-     "id": "EV-0807",
-     "type": "code",
-     "url": "https://github.com/rvandewater/SICdb_MEDS/blob/e1c27c6a3f045ff5b01c602762b783e8aaccf584/src/SICdb_MEDS/messy.yaml#L746-L823",
-     "title": "SICdb_MEDS main messy.yaml: data_float_h table (value at end of hour; unreleased)",
-     "source": "rvandewater/SICdb_MEDS",
-     "source_date": "2026-12-08",
-     "accessed": "2026-12-08",
-     "summary": "main: _tend adds 3600 seconds and vital uses time: $_tend. 'the DrugDosagePerHour rows of norepinephrine, propofol and remifentanil each equal the amount medication delivers in [Offset, Offset + 1 h) on 100% of rows'; 'A row with a single value (cnt 1: the NRS and RASS scores, SOFA, sparse signals)'; 'urine 50 per hour'."
-    },
-    {
-     "id": "EV-0808",
-     "type": "code",
-     "url": "https://github.com/nrodemund/sicdb/blob/44a27cc8dc7923917a7b07c01717a4e63e464ee4/Scripts/Unpack%20raw%20data/unpack.py",
-     "title": "nrodemund/sicdb Scripts/Unpack raw data/unpack.py (minute-data unpack script)",
-     "source": "nrodemund/sicdb",
-     "source_date": "2026-05-05",
-     "accessed": "2026-12-08",
-     "summary": "unpack.py: newrow[\"Offset\"] = t + i*60 for the i-th of the 60 minute values."
-    },
-    {
-     "id": "EV-0778",
-     "type": "release-notes",
-     "url": "https://github.com/rvandewater/SICdb_MEDS/blob/e1c27c6a3f045ff5b01c602762b783e8aaccf584/README.md#breaking-changes",
-     "title": "SICdb_MEDS README, Breaking changes section (Unreleased, 0.4.0, 0.3.0)",
-     "source": "rvandewater/SICdb_MEDS",
-     "source_date": "2026-12-08",
-     "accessed": "2026-12-08",
-     "summary": "0.3.0: 'CaseID is renamed icustay_id. The column holds the same value as before, cases.CaseID (one ICU admission)'. 0.4.0 (2026-11-27): 'SURVIVAL_OBSERVATION_WINDOW//... is placed at the death, not at the case admission (#27)'. 'Unreleased (after 0.4.0)': 'VITAL//<DataID> is placed at the end of the hour it aggregates, Offset + 1 h, not at its start.' 0.3.0: 'Diagnoses DIAGNOSIS//ICD10GM//<code> are now DIAGNOSIS//ICD//10GM//<code>'. 'Unreleased (after 0.4.0)' lists the three changes with their effect on the summary statistics (n_events 7,941,577 to 7,979,178). 0.3.0 (2026-11-20) breaking changes with the old/new code table and migration regexes. 0.4.0 moves SURVIVAL_OBSERVATION_WINDOW from the case admission to the death. Unreleased changes to VITAL timing and medication amount."
-    }
-   ],
-   "limits_capabilities": [
-    "time_of_day_resolution",
-    "map",
-    "spo2",
-    "label_leak_families"
-   ]
-  },
-  {
    "id": "SICdb-L007",
    "dataset": "SICdb",
    "dataset_title": "SICdb",
@@ -1999,82 +1774,6 @@
    "limits_capabilities": [
     "icu_discharge",
     "procedure_codes",
-    "label_leak_families"
-   ]
-  },
-  {
-   "id": "SICdb-L010",
-   "dataset": "SICdb",
-   "dataset_title": "SICdb",
-   "category": "Information leakage",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/SICdb-L010/",
-   "title": "The administered amount sits on the medication START event in ETL <= 0.4.0, revealing how long an infusion will run",
-   "statement": "medication.Amount is the 'full amount given regardless of time' of an entry; for a continuous entry it equals rate times duration and is known only when the entry ends. SICdb-MEDS up to 0.4.0 puts Amount on MEDICATION_ADMINISTRATION//START//<DrugID> (MEDICATION//<DrugID> before 0.3.0) next to MEDICATION_RATE at the same time, which together give the minutes until the next rate change, pause or stop for the 2,314,248 continuous rows. On main (unreleased) the amount moves to the END event. On every version a START is emitted only if Amount > 0.",
-   "scope": "etl",
-   "dataset_version": "1.0.8",
-   "etl_version": "0.4.0 (commit 2621a12)",
-   "observed_in": [
-    "SICdb_MEDS@0.4.0"
-   ],
-   "tables": [
-    "medication"
-   ],
-   "tags": [
-    "leakage:end-of-stay-timestamp",
-    "etl:known-bug",
-    "coding:value-conventions"
-   ],
-   "severity": "low",
-   "supported_by": [
-    "EV-0809",
-    "EV-0810",
-    "EV-0811"
-   ],
-   "related": [
-    {
-     "id": "SICdb-C008",
-     "relation": "related_to"
-    },
-    {
-     "id": "SICdb-E002",
-     "relation": "related_to"
-    }
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-08",
-   "evidence": [
-    {
-     "id": "EV-0809",
-     "type": "pr",
-     "url": "https://github.com/rvandewater/SICdb_MEDS/pull/29",
-     "title": "SICdb_MEDS#29: Put the administered amount on MEDICATION_ADMINISTRATION//END, not //START",
-     "source": "rvandewater/SICdb_MEDS",
-     "source_date": "2026-12-03",
-     "accessed": "2026-12-08",
-     "summary": "'For a continuous entry, that amount is known only when the entry ends ... 2,314,248 of the 5,129,423 START values tell a prediction made while the entry runs when it will end.'"
-    },
-    {
-     "id": "EV-0810",
-     "type": "code",
-     "url": "https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L544-L608",
-     "title": "SICdb_MEDS 0.4.0 messy.yaml: medication table (administration, medication_end, infusion_rate)",
-     "source": "rvandewater/SICdb_MEDS",
-     "source_date": "2026-11-27",
-     "accessed": "2026-12-08",
-     "summary": "0.4.0: administration (START) has numeric_value: $Amount. '0.23% of rows record Amount == 0, i.e. an order that delivered nothing; those emit no administration event.' 'd_references splits the 710 DrugIDs into Drug (561), Fluid (137), Food (9) and FoodKcal (3) -- that split rides along as the category metadata column'. 0.4.0 infusion_rate: unit: $ReferenceUnit; code emitted 'if $IsSingleDose == 0 and $AmountPerMinute > 0'."
-    },
-    {
-     "id": "EV-0811",
-     "type": "code",
-     "url": "https://github.com/rvandewater/SICdb_MEDS/blob/e1c27c6a3f045ff5b01c602762b783e8aaccf584/src/SICdb_MEDS/messy.yaml#L544-L636",
-     "title": "SICdb_MEDS main messy.yaml: medication table (amount on END, rate unit per minute; unreleased)",
-     "source": "rvandewater/SICdb_MEDS",
-     "source_date": "2026-12-08",
-     "accessed": "2026-12-08",
-     "summary": "main: numeric_value: $Amount is on medication_end; START carries EventID and IsSingleDose only; 'One trace of the end stays on the START: it is emitted only if Amount > 0'."
-    }
-   ],
-   "limits_capabilities": [
     "label_leak_families"
    ]
   },
@@ -2484,10 +2183,6 @@
    "related": [
     {
      "id": "SICdb-C009",
-     "relation": "related_to"
-    },
-    {
-     "id": "SICdb-L009",
      "relation": "related_to"
     }
    ],
@@ -4213,90 +3908,6 @@
    ]
   },
   {
-   "id": "SICdb-C008",
-   "dataset": "SICdb",
-   "dataset_title": "SICdb",
-   "category": "Coding systems, units and values",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/SICdb-C008/",
-   "title": "Medication Amount is per entry and AmountPerMinute a per-minute rate in the same unit; the rate unit was mislabelled until after 0.4.0",
-   "statement": "medication.Amount is the 'full amount given regardless of time' and AmountPerMinute the 'dosage per minute', both in the unit d_references gives for the drug. For a bolus AmountPerMinute merely restates Amount over the nominal 60 seconds. The ETL emits MEDICATION_RATE//<DrugID> only for continuous entries (IsSingleDose == 0), but up to 0.4.0 its unit in codes.parquet is the bare amount unit (e.g. mL instead of mL/min); main (unreleased) appends '/min'. ricu converts SICdb vasopressor rates with AmountPerMinute * 10^6 / weight.",
-   "scope": "etl",
-   "dataset_version": "1.0.8",
-   "etl_version": "0.4.0 (commit 2621a12)",
-   "observed_in": [
-    "SICdb_MEDS@0.4.0"
-   ],
-   "tables": [
-    "medication"
-   ],
-   "tags": [
-    "coding:value-conventions",
-    "missing:mixed-units",
-    "etl:known-bug"
-   ],
-   "severity": "medium",
-   "supported_by": [
-    "EV-0789",
-    "EV-0823",
-    "EV-0810",
-    "EV-0824"
-   ],
-   "related": [
-    {
-     "id": "SICdb-L010",
-     "relation": "related_to"
-    },
-    {
-     "id": "SICdb-E002",
-     "relation": "related_to"
-    }
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-08",
-   "evidence": [
-    {
-     "id": "EV-0789",
-     "type": "docs",
-     "url": "https://www.sicdb.com/Documentation/Medication_Data",
-     "title": "SICdb Documentation wiki: Medication Data (medication.csv.gz, known limitations)",
-     "source": "sicdb.com",
-     "source_date": null,
-     "accessed": "2026-12-08",
-     "summary": "'As the observed intensive care unity do not use perfusor telemetry all values are entered manually ... +/- 5 minutes in anaesthesia settings, +/- 5 minutes in resuscitation settings, +/- 15 minutes in intensive care settings'; 'a single dose is set to 60 second admission time. Each change of a continuous application will end the current entry and create a new one.' 'Due to liberal laws concerning drug names in Austria not all drugs are correctly labeled by their INN name and sometimes multiple proprietary products for the same substance are used. The SICDB Team used an algorithm to identify and unify the medication data. There may be special cases where this procedure failed, for example at compound antihypertensive drugs.' Amount: 'Full amount given regardless of time'; AmountPerMinute: 'Dosage per minute'; both 'Unity of measurement found in d_references'."
-    },
-    {
-     "id": "EV-0823",
-     "type": "pr",
-     "url": "https://github.com/rvandewater/SICdb_MEDS/pull/30",
-     "title": "SICdb_MEDS#30: MEDICATION_RATE's unit is the amount's unit per minute",
-     "source": "rvandewater/SICdb_MEDS",
-     "source_date": "2026-12-04",
-     "accessed": "2026-12-08",
-     "summary": "MEDICATION_RATE's unit 'was that ReferenceUnit as it stands ..., so a rate read as an amount. It is now ReferenceUnit followed by /min'."
-    },
-    {
-     "id": "EV-0810",
-     "type": "code",
-     "url": "https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L544-L608",
-     "title": "SICdb_MEDS 0.4.0 messy.yaml: medication table (administration, medication_end, infusion_rate)",
-     "source": "rvandewater/SICdb_MEDS",
-     "source_date": "2026-11-27",
-     "accessed": "2026-12-08",
-     "summary": "0.4.0: administration (START) has numeric_value: $Amount. '0.23% of rows record Amount == 0, i.e. an order that delivered nothing; those emit no administration event.' 'd_references splits the 710 DrugIDs into Drug (561), Fluid (137), Food (9) and FoodKcal (3) -- that split rides along as the category metadata column'. 0.4.0 infusion_rate: unit: $ReferenceUnit; code emitted 'if $IsSingleDose == 0 and $AmountPerMinute > 0'."
-    },
-    {
-     "id": "EV-0824",
-     "type": "code",
-     "url": "https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/R/callback-itm.R#L612-L623",
-     "title": "eth-mds/ricu R/callback-itm.R sic_dur and sic_rate_kg callbacks",
-     "source": "eth-mds/ricu",
-     "source_date": "2025-09-03",
-     "accessed": "2026-12-08",
-     "summary": "sic_rate_kg: val * 10^6 / weight, expanded between Offset and OffsetDrugEnd."
-    }
-   ]
-  },
-  {
    "id": "SICdb-C009",
    "dataset": "SICdb",
    "dataset_title": "SICdb",
@@ -4943,18 +4554,6 @@
    ],
    "related": [
     {
-     "id": "SICdb-L009",
-     "relation": "related_to"
-    },
-    {
-     "id": "SICdb-L010",
-     "relation": "related_to"
-    },
-    {
-     "id": "SICdb-C008",
-     "relation": "related_to"
-    },
-    {
      "id": "SICdb-S001",
      "relation": "related_to"
     }
@@ -5271,10 +4870,6 @@
     "EV-0778"
    ],
    "related": [
-    {
-     "id": "SICdb-L001",
-     "relation": "related_to"
-    },
     {
      "id": "SICdb-E002",
      "relation": "related_to"
@@ -6375,7 +5970,6 @@
     "caveats": "MEDS_DEATH, one per subject, at case admission + cases.OffsetOfDeath. Recorded only when death occurs within one year of an admission (six months for some patients, mainly 2021 admissions); otherwise absent with no censoring marker. In-hospital death times can be documented up to 4 h late and out-of-hospital deaths have day resolution. From 0.4.0, SURVIVAL_OBSERVATION_WINDOW//<id> shares the death timestamp; in 0.1.0-0.3.0 (the MEDS-DEV pin) that code is at the case admission and reveals the death.",
     "findings": [
      "SICdb-L002",
-     "SICdb-L001",
      "SICdb-L005",
      "SICdb-L004",
      "SICdb-E005",
@@ -6602,7 +6196,6 @@
      "SICdb-T001",
      "SICdb-T002",
      "SICdb-T007",
-     "SICdb-L009",
      "SICdb-T012",
      "SICdb-L005",
      "SICdb-T008"
@@ -6770,7 +6363,6 @@
     "caveats": "MEDS-DEV: map = VITAL//703 (invasive arterial mean pressure) or VITAL//706 (non-invasive mean pressure), mmHg; abnormally_low_map = value < 65. Values are hourly means of minute data (n_samples holds the count), so the predicate flags an hour whose mean is below 65, not a reading. In 0.3.0 and 0.4.0 the value is stamped at the start of its hour (it contains up to 59 minutes of future and a window ending at trigger + 24 h includes the hour starting there); unreleased main stamps it at the end. Non-invasive pressure is sparse. Unit and LOINC parent 8478-0 are in codes.parquet. Intra-operative hours precede ICU_ADMISSION.",
     "findings": [
      "SICdb-M004",
-     "SICdb-L009",
      "SICdb-M008",
      "SICdb-E002"
     ],
@@ -6789,7 +6381,6 @@
     "caveats": "No MEDS-DEV predicate. Pulse-oximetry SpO2 is VITAL//710 (hourly mean, LOINC parent 59408-5 assigned by the ETL; same timing caveat as MAP). Blood-gas oxygen saturation is a set of LAB codes (ricu: LaboratoryIDs 184, 673, 690) whose unit is recorded as 'None' although values are percentages.",
     "findings": [
      "SICdb-M004",
-     "SICdb-L009",
      "SICdb-C005"
     ],
     "verification": "verified",
@@ -6805,12 +6396,9 @@
     "code_pattern": "^SURVIVAL_OBSERVATION_WINDOW//.*; ^DISCHARGE//.*; ^HOSPITAL_DISCHARGE//.*; ^DIAGNOSIS.*; CRRT_HOURS; ^CASE_ATTR//.*; HOSPITAL_STAY_DAYS; ^(DISCHARGE|HOSPITAL)_UNIT//.*",
     "caveats": "Exclude or handle: (1) SURVIVAL_OBSERVATION_WINDOW//* in builds of 0.1.0-0.3.0 (at admission, present only for patients who die within the window); (2) DISCHARGE//<state> and HOSPITAL_DISCHARGE//<type>, whose ids encode death, when the input window includes the discharge instant; (3) codes stamped at case close that summarise the stay: DIAGNOSIS//ICD//10GM//*, DIAGNOSIS_SECONDARY_TEXT, CRRT_HOURS, derived CASE_ATTR//* (KDIGO AKI stage, interventions, SARS-CoV-2 pneumonia), DISCHARGE_UNIT//*, HOSPITAL_UNIT//*, and HOSPITAL_STAY_DAYS at hospital discharge; (4) in <= 0.4.0, VITAL//* values (hour start) and the amount on MEDICATION_ADMINISTRATION//START//* carry up to an hour, or the entry duration, of future; (5) SAPS3 at ICU admission uses the first ICU hour. Place prediction times strictly before the case close for in-stay tasks and use an exclusive window end at discharge triggers.",
     "findings": [
-     "SICdb-L001",
      "SICdb-L006",
      "SICdb-L007",
      "SICdb-L008",
-     "SICdb-L009",
-     "SICdb-L010",
      "SICdb-L011",
      "SICdb-T013"
     ],
@@ -7283,7 +6871,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -7297,7 +6884,6 @@
        "SICdb-L005",
        "SICdb-L006",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-S002",
        "SICdb-S005",
@@ -7314,7 +6900,7 @@
        "SICdb-S008",
        "SICdb-T006"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "abnormal_lab/blood_chemistry/elevated_creatinine/until_discharge_after_24h": {
       "status": "listed",
@@ -7332,7 +6918,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-M002",
        "SICdb-M009",
@@ -7345,7 +6930,6 @@
        "SICdb-L005",
        "SICdb-L006",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-S002",
        "SICdb-S005",
@@ -7361,7 +6945,7 @@
        "SICdb-E005",
        "SICdb-S008"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "abnormal_lab/blood_chemistry/hyperkalemia/next_result_mild_or_worse": {
       "status": "missing-predicates",
@@ -7379,7 +6963,6 @@
        "diagnosis_codes"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-M002",
        "SICdb-S001",
        "SICdb-S006",
@@ -7388,7 +6971,6 @@
        "SICdb-E004",
        "SICdb-L005",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-S002",
        "SICdb-S005",
        "SICdb-T001",
@@ -7401,7 +6983,7 @@
        "SICdb-T013",
        "SICdb-S008"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/blood_chemistry/hyperkalemia/next_result_moderate_or_worse": {
       "status": "missing-predicates",
@@ -7419,7 +7001,6 @@
        "diagnosis_codes"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-M002",
        "SICdb-S001",
        "SICdb-S006",
@@ -7428,7 +7009,6 @@
        "SICdb-E004",
        "SICdb-L005",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-S002",
        "SICdb-S005",
        "SICdb-T001",
@@ -7441,7 +7021,7 @@
        "SICdb-T013",
        "SICdb-S008"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/blood_chemistry/hyperkalemia/next_result_severe": {
       "status": "missing-predicates",
@@ -7459,7 +7039,6 @@
        "diagnosis_codes"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-M002",
        "SICdb-S001",
        "SICdb-S006",
@@ -7468,7 +7047,6 @@
        "SICdb-E004",
        "SICdb-L005",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-S002",
        "SICdb-S005",
        "SICdb-T001",
@@ -7481,7 +7059,7 @@
        "SICdb-T013",
        "SICdb-S008"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/blood_chemistry/hypoglycemia/next_result_mild_or_worse": {
       "status": "missing-predicates",
@@ -7499,7 +7077,6 @@
        "diagnosis_codes"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-M002",
        "SICdb-S001",
        "SICdb-S006",
@@ -7508,7 +7085,6 @@
        "SICdb-E004",
        "SICdb-L005",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-S002",
        "SICdb-S005",
        "SICdb-T001",
@@ -7521,7 +7097,7 @@
        "SICdb-T013",
        "SICdb-S008"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/blood_chemistry/hypoglycemia/next_result_moderate_or_worse": {
       "status": "missing-predicates",
@@ -7539,7 +7115,6 @@
        "diagnosis_codes"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-M002",
        "SICdb-S001",
        "SICdb-S006",
@@ -7548,7 +7123,6 @@
        "SICdb-E004",
        "SICdb-L005",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-S002",
        "SICdb-S005",
        "SICdb-T001",
@@ -7561,7 +7135,7 @@
        "SICdb-T013",
        "SICdb-S008"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/blood_chemistry/hypoglycemia/next_result_severe": {
       "status": "missing-predicates",
@@ -7579,7 +7153,6 @@
        "diagnosis_codes"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-M002",
        "SICdb-S001",
        "SICdb-S006",
@@ -7588,7 +7161,6 @@
        "SICdb-E004",
        "SICdb-L005",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-S002",
        "SICdb-S005",
        "SICdb-T001",
@@ -7601,7 +7173,7 @@
        "SICdb-T013",
        "SICdb-S008"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/blood_chemistry/hyponatremia/first_24h": {
       "status": "listed",
@@ -7621,7 +7193,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -7635,7 +7206,6 @@
        "SICdb-L005",
        "SICdb-L006",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-S002",
        "SICdb-S005",
@@ -7652,7 +7222,7 @@
        "SICdb-S008",
        "SICdb-T006"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "abnormal_lab/blood_chemistry/hyponatremia/next_result_mild_or_worse": {
       "status": "missing-predicates",
@@ -7668,7 +7238,6 @@
        "diagnosis_codes"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-M002",
        "SICdb-S001",
        "SICdb-S006",
@@ -7677,7 +7246,6 @@
        "SICdb-E004",
        "SICdb-L005",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-S002",
        "SICdb-S005",
        "SICdb-T001",
@@ -7690,7 +7258,7 @@
        "SICdb-T013",
        "SICdb-S008"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/blood_chemistry/hyponatremia/next_result_moderate_or_worse": {
       "status": "missing-predicates",
@@ -7706,7 +7274,6 @@
        "diagnosis_codes"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-M002",
        "SICdb-S001",
        "SICdb-S006",
@@ -7715,7 +7282,6 @@
        "SICdb-E004",
        "SICdb-L005",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-S002",
        "SICdb-S005",
        "SICdb-T001",
@@ -7728,7 +7294,7 @@
        "SICdb-T013",
        "SICdb-S008"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/blood_chemistry/hyponatremia/next_result_severe": {
       "status": "missing-predicates",
@@ -7744,7 +7310,6 @@
        "diagnosis_codes"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-M002",
        "SICdb-S001",
        "SICdb-S006",
@@ -7753,7 +7318,6 @@
        "SICdb-E004",
        "SICdb-L005",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-S002",
        "SICdb-S005",
        "SICdb-T001",
@@ -7766,7 +7330,7 @@
        "SICdb-T013",
        "SICdb-S008"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/blood_chemistry/hyponatremia/until_discharge_after_24h": {
       "status": "listed",
@@ -7784,7 +7348,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-M002",
        "SICdb-M009",
@@ -7797,7 +7360,6 @@
        "SICdb-L005",
        "SICdb-L006",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-S002",
        "SICdb-S005",
@@ -7813,7 +7375,7 @@
        "SICdb-E005",
        "SICdb-S008"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "abnormal_lab/blood_chemistry/metabolic_acidosis/first_24h": {
       "status": "listed",
@@ -7835,7 +7397,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -7849,7 +7410,6 @@
        "SICdb-L005",
        "SICdb-L006",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-S002",
        "SICdb-S005",
@@ -7870,7 +7430,7 @@
        "SICdb-S008",
        "SICdb-T006"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "abnormal_lab/cbc/anemia/first_24h": {
       "status": "listed",
@@ -7890,7 +7450,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -7904,7 +7463,6 @@
        "SICdb-L005",
        "SICdb-L006",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-S002",
        "SICdb-S005",
@@ -7921,7 +7479,7 @@
        "SICdb-S008",
        "SICdb-T006"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "abnormal_lab/cbc/anemia/next_result_mild_or_worse": {
       "status": "missing-predicates",
@@ -7937,7 +7495,6 @@
        "diagnosis_codes"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-M002",
        "SICdb-S001",
        "SICdb-S006",
@@ -7946,7 +7503,6 @@
        "SICdb-E004",
        "SICdb-L005",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-S002",
        "SICdb-S005",
        "SICdb-T001",
@@ -7959,7 +7515,7 @@
        "SICdb-T013",
        "SICdb-S008"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/cbc/anemia/next_result_moderate_or_worse": {
       "status": "missing-predicates",
@@ -7975,7 +7531,6 @@
        "diagnosis_codes"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-M002",
        "SICdb-S001",
        "SICdb-S006",
@@ -7984,7 +7539,6 @@
        "SICdb-E004",
        "SICdb-L005",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-S002",
        "SICdb-S005",
        "SICdb-T001",
@@ -7997,7 +7551,7 @@
        "SICdb-T013",
        "SICdb-S008"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/cbc/anemia/next_result_severe": {
       "status": "missing-predicates",
@@ -8013,7 +7567,6 @@
        "diagnosis_codes"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-M002",
        "SICdb-S001",
        "SICdb-S006",
@@ -8022,7 +7575,6 @@
        "SICdb-E004",
        "SICdb-L005",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-S002",
        "SICdb-S005",
        "SICdb-T001",
@@ -8035,7 +7587,7 @@
        "SICdb-T013",
        "SICdb-S008"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/cbc/anemia/until_discharge_after_24h": {
       "status": "listed",
@@ -8053,7 +7605,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-M002",
        "SICdb-M009",
@@ -8066,7 +7617,6 @@
        "SICdb-L005",
        "SICdb-L006",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-S002",
        "SICdb-S005",
@@ -8082,7 +7632,7 @@
        "SICdb-E005",
        "SICdb-S008"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "abnormal_lab/cbc/leukocytosis/first_24h": {
       "status": "listed",
@@ -8103,7 +7653,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -8118,7 +7667,6 @@
        "SICdb-L005",
        "SICdb-L006",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-S002",
        "SICdb-S005",
@@ -8136,7 +7684,7 @@
        "SICdb-S008",
        "SICdb-T006"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "abnormal_lab/cbc/leukocytosis/until_discharge_after_24h": {
       "status": "listed",
@@ -8154,7 +7702,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-M002",
        "SICdb-M009",
@@ -8168,7 +7715,6 @@
        "SICdb-L005",
        "SICdb-L006",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-S002",
        "SICdb-S005",
@@ -8184,7 +7730,7 @@
        "SICdb-E005",
        "SICdb-S008"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "abnormal_lab/cbc/thrombocytopenia/first_24h": {
       "status": "listed",
@@ -8205,7 +7751,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -8220,7 +7765,6 @@
        "SICdb-L005",
        "SICdb-L006",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-S002",
        "SICdb-S005",
@@ -8237,7 +7781,7 @@
        "SICdb-S008",
        "SICdb-T006"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "abnormal_lab/cbc/thrombocytopenia/next_result_mild_or_worse": {
       "status": "missing-predicates",
@@ -8254,7 +7798,6 @@
        "diagnosis_codes"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-M002",
        "SICdb-S001",
        "SICdb-S006",
@@ -8264,7 +7807,6 @@
        "SICdb-E004",
        "SICdb-L005",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-S002",
        "SICdb-S005",
        "SICdb-T001",
@@ -8277,7 +7819,7 @@
        "SICdb-T013",
        "SICdb-S008"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/cbc/thrombocytopenia/next_result_moderate_or_worse": {
       "status": "missing-predicates",
@@ -8294,7 +7836,6 @@
        "diagnosis_codes"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-M002",
        "SICdb-S001",
        "SICdb-S006",
@@ -8304,7 +7845,6 @@
        "SICdb-E004",
        "SICdb-L005",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-S002",
        "SICdb-S005",
        "SICdb-T001",
@@ -8317,7 +7857,7 @@
        "SICdb-T013",
        "SICdb-S008"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/cbc/thrombocytopenia/next_result_severe": {
       "status": "missing-predicates",
@@ -8334,7 +7874,6 @@
        "diagnosis_codes"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-M002",
        "SICdb-S001",
        "SICdb-S006",
@@ -8344,7 +7883,6 @@
        "SICdb-E004",
        "SICdb-L005",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-S002",
        "SICdb-S005",
        "SICdb-T001",
@@ -8357,7 +7895,7 @@
        "SICdb-T013",
        "SICdb-S008"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/cbc/thrombocytopenia/until_discharge_after_24h": {
       "status": "listed",
@@ -8375,7 +7913,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-M002",
        "SICdb-M009",
@@ -8389,7 +7926,6 @@
        "SICdb-L005",
        "SICdb-L006",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-S002",
        "SICdb-S005",
@@ -8405,7 +7941,7 @@
        "SICdb-E005",
        "SICdb-S008"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "abnormal_lab/vital/hypotension/during_first_surgery": {
       "status": "missing-predicates",
@@ -8427,7 +7963,6 @@
        "diagnosis_codes"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-M002",
        "SICdb-S001",
@@ -8440,7 +7975,6 @@
        "SICdb-L005",
        "SICdb-L006",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-M003",
        "SICdb-M004",
        "SICdb-Q001",
@@ -8457,7 +7991,7 @@
        "SICdb-E005",
        "SICdb-S008"
       ],
-      "n_high_threats": 5
+      "n_high_threats": 4
      },
      "abnormal_lab/vital/hypotension/first_24h": {
       "status": "listed",
@@ -8478,7 +8012,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -8493,7 +8026,6 @@
        "SICdb-L005",
        "SICdb-L006",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-M004",
        "SICdb-Q001",
        "SICdb-S002",
@@ -8512,7 +8044,7 @@
        "SICdb-S008",
        "SICdb-T006"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "abnormal_lab/vital/hypotension/within_24h_after_first_surgery": {
       "status": "missing-predicates",
@@ -8536,7 +8068,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-M002",
        "SICdb-M009",
@@ -8550,7 +8081,6 @@
        "SICdb-L005",
        "SICdb-L006",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-M003",
        "SICdb-M004",
        "SICdb-Q001",
@@ -8570,7 +8100,7 @@
        "SICdb-E005",
        "SICdb-S008"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "abnormal_lab/vital/hypoxemia/within_24h_after_first_surgery": {
       "status": "missing-predicates",
@@ -8594,7 +8124,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-M002",
        "SICdb-M009",
@@ -8608,7 +8137,6 @@
        "SICdb-L005",
        "SICdb-L006",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-M003",
        "SICdb-M004",
        "SICdb-Q001",
@@ -8627,7 +8155,7 @@
        "SICdb-E005",
        "SICdb-S008"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/acute_lymphocytic_leukemia_mortality_730d": {
       "status": "predicates-defined",
@@ -8645,7 +8173,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -8665,7 +8192,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/acute_myeloid_leukemia_mortality_730d": {
       "status": "listed",
@@ -8683,7 +8210,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -8703,7 +8229,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/all_leukemia_mortality_1095d": {
       "status": "missing-predicates",
@@ -8723,7 +8249,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -8743,7 +8268,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/aortic_stenosis_mortality_1095d": {
       "status": "listed",
@@ -8761,7 +8286,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -8781,7 +8305,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/atrial_fibrillation_to_ischemic_stroke_3y": {
       "status": "missing-predicates",
@@ -8800,7 +8324,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -8818,7 +8341,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/barrett_esophagus_to_esophageal_cancer_1825d": {
       "status": "missing-predicates",
@@ -8836,7 +8359,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -8854,7 +8376,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/benign_prostatic_hyperplasia_to_urinary_retention_1095d": {
       "status": "predicates-defined",
@@ -8870,7 +8392,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -8888,7 +8409,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/bladder_cancer_metastasis_1095d": {
       "status": "missing-predicates",
@@ -8907,7 +8428,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -8925,7 +8445,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/bladder_cancer_mortality_1095d": {
       "status": "missing-predicates",
@@ -8945,7 +8465,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -8965,7 +8484,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/breast_cancer_metastasis_1825d": {
       "status": "missing-predicates",
@@ -8984,7 +8503,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -9002,7 +8520,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/breast_cancer_mortality_1095d": {
       "status": "missing-predicates",
@@ -9022,7 +8540,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -9042,7 +8559,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/breast_cancer_palliative_care_1825d": {
       "status": "missing-predicates",
@@ -9061,7 +8578,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -9079,7 +8595,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/chronic_hepatitis_or_fatty_liver_to_cirrhosis_1825d": {
       "status": "predicates-defined",
@@ -9095,7 +8611,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -9113,7 +8628,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/chronic_ischemic_heart_disease_to_acute_myocardial_infarction_1095d": {
       "status": "missing-predicates",
@@ -9132,7 +8647,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -9150,7 +8664,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/chronic_ischemic_heart_disease_to_heart_failure_1095d": {
       "status": "missing-predicates",
@@ -9169,7 +8683,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -9187,7 +8700,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/chronic_lymphocytic_leukemia_mortality_1825d": {
       "status": "predicates-defined",
@@ -9205,7 +8718,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -9225,7 +8737,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/chronic_myeloid_leukemia_mortality_1825d": {
       "status": "predicates-defined",
@@ -9243,7 +8755,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -9263,7 +8774,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/cirrhosis_to_esophageal_varices_1095d": {
       "status": "missing-predicates",
@@ -9281,7 +8792,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -9299,7 +8809,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/cirrhosis_to_liver_cancer_1095d": {
       "status": "missing-predicates",
@@ -9317,7 +8827,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -9335,7 +8844,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/ckd_stage_2_to_stage_3_1825d": {
       "status": "missing-predicates",
@@ -9354,7 +8863,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -9372,7 +8880,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/ckd_stage_3_to_stage_4_1095d": {
       "status": "missing-predicates",
@@ -9390,7 +8898,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -9408,7 +8915,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/colorectal_cancer_metastasis_1095d": {
       "status": "missing-predicates",
@@ -9427,7 +8934,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -9445,7 +8951,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/colorectal_cancer_mortality_1095d": {
       "status": "missing-predicates",
@@ -9465,7 +8971,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -9485,7 +8990,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/copd_to_chronic_respiratory_failure_1095d": {
       "status": "missing-predicates",
@@ -9504,7 +9009,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -9522,7 +9026,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/copd_to_exacerbation_1095d": {
       "status": "missing-predicates",
@@ -9541,7 +9045,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -9559,7 +9062,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/copd_to_pulmonary_hypertension_1095d": {
       "status": "missing-predicates",
@@ -9577,7 +9080,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -9595,7 +9097,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/covid_19_mortality_60d": {
       "status": "listed",
@@ -9613,7 +9115,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -9633,7 +9134,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/diabetes_mellitus_to_diabetic_retinopathy_1825d": {
       "status": "missing-predicates",
@@ -9652,7 +9153,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -9670,7 +9170,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/diabetes_mellitus_to_peripheral_artery_disease_1825d": {
       "status": "missing-predicates",
@@ -9688,7 +9188,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -9706,7 +9205,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/episodic_to_chronic_migraine_365d": {
       "status": "missing-predicates",
@@ -9725,7 +9224,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -9743,7 +9241,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/gerd_to_barrett_esophagus_1825d": {
       "status": "missing-predicates",
@@ -9761,7 +9259,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -9779,7 +9276,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/gestational_diabetes_to_type_2_diabetes_1825d": {
       "status": "missing-predicates",
@@ -9798,7 +9295,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -9816,7 +9312,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/glaucoma_to_blindness_1825d": {
       "status": "missing-predicates",
@@ -9835,7 +9331,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -9853,7 +9348,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/heart_failure_mortality_1095d": {
       "status": "missing-predicates",
@@ -9873,7 +9368,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -9893,7 +9387,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/heart_failure_to_acute_kidney_failure_1y": {
       "status": "missing-predicates",
@@ -9912,7 +9406,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -9930,7 +9423,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/hepatitis_c_to_cirrhosis_1825d": {
       "status": "missing-predicates",
@@ -9948,7 +9441,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -9966,7 +9458,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/hypertension_to_atrial_fibrillation_1825d": {
       "status": "missing-predicates",
@@ -9984,7 +9476,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -10002,7 +9493,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/hypertension_to_chronic_kidney_disease_stage_3_1825d": {
       "status": "predicates-defined",
@@ -10018,7 +9509,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -10036,7 +9526,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/hypertension_to_heart_failure_1825d": {
       "status": "missing-predicates",
@@ -10054,7 +9544,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -10072,7 +9561,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/inflammatory_bowel_disease_to_colorectal_cancer_1825d": {
       "status": "missing-predicates",
@@ -10091,7 +9580,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -10109,7 +9597,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/kidney_cancer_metastasis_730d": {
       "status": "missing-predicates",
@@ -10127,7 +9615,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -10145,7 +9632,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/kidney_cancer_mortality_1095d": {
       "status": "listed",
@@ -10163,7 +9650,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -10183,7 +9669,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/liver_cancer_metastasis_730d": {
       "status": "missing-predicates",
@@ -10202,7 +9688,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -10220,7 +9705,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/liver_cancer_mortality_365d": {
       "status": "missing-predicates",
@@ -10240,7 +9725,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -10260,7 +9744,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/lung_cancer_metastasis_730d": {
       "status": "missing-predicates",
@@ -10279,7 +9763,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -10297,7 +9780,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/lung_cancer_mortality_730d": {
       "status": "missing-predicates",
@@ -10317,7 +9800,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -10337,7 +9819,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/melanoma_metastasis_730d": {
       "status": "missing-predicates",
@@ -10356,7 +9838,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -10374,7 +9855,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/melanoma_mortality_1095d": {
       "status": "missing-predicates",
@@ -10394,7 +9875,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -10414,7 +9894,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/mild_cognitive_impairment_to_dementia_1095d": {
       "status": "missing-predicates",
@@ -10432,7 +9912,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -10450,7 +9929,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/myelodysplastic_syndrome_to_leukemia_730d": {
       "status": "missing-predicates",
@@ -10469,7 +9948,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -10487,7 +9965,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/nash_to_cirrhosis_1095d": {
       "status": "missing-predicates",
@@ -10505,7 +9983,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -10523,7 +10000,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/non_proliferative_to_proliferative_diabetic_retinopathy_1095d": {
       "status": "missing-predicates",
@@ -10542,7 +10019,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -10560,7 +10036,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/obesity_to_type_2_diabetes_1825d": {
       "status": "missing-predicates",
@@ -10578,7 +10054,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -10596,7 +10071,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/osteoporosis_to_bone_fracture_1095d": {
       "status": "missing-predicates",
@@ -10615,7 +10090,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -10633,7 +10107,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/ovarian_cancer_metastasis_1095d": {
       "status": "missing-predicates",
@@ -10651,7 +10125,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -10669,7 +10142,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/ovarian_cancer_mortality_1095d": {
       "status": "listed",
@@ -10687,7 +10160,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -10707,7 +10179,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/pancreatic_cancer_metastasis_730d": {
       "status": "missing-predicates",
@@ -10726,7 +10198,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -10744,7 +10215,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/pancreatic_cancer_mortality_730d": {
       "status": "missing-predicates",
@@ -10764,7 +10235,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -10784,7 +10254,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/paroxysmal_to_persistent_afib_1095d": {
       "status": "predicates-defined",
@@ -10800,7 +10270,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -10818,7 +10287,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/prediabetes_to_type_2_diabetes_1095d": {
       "status": "missing-predicates",
@@ -10837,7 +10306,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -10855,7 +10323,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/prostate_cancer_mortality_1825d": {
       "status": "listed",
@@ -10873,7 +10341,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -10893,7 +10360,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/psoriasis_to_psoriatic_arthritis_1825d": {
       "status": "missing-predicates",
@@ -10912,7 +10379,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -10930,7 +10396,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/pulmonary_fibrosis_to_pulmonary_hypertension_1095d": {
       "status": "listed",
@@ -10946,7 +10412,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -10964,7 +10429,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/rheumatoid_arthritis_to_interstitial_lung_disease_1825d": {
       "status": "missing-predicates",
@@ -10983,7 +10448,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -11001,7 +10465,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/stroke_mortality_1095d": {
       "status": "missing-predicates",
@@ -11021,7 +10485,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -11041,7 +10504,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/thyroid_cancer_mortality_1825d": {
       "status": "predicates-defined",
@@ -11059,7 +10522,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -11079,7 +10541,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/type_2_diabetes_to_diabetic_foot_ulcer_1825d": {
       "status": "missing-predicates",
@@ -11098,7 +10560,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -11116,7 +10577,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/type_2_diabetes_to_diabetic_nephropathy_1825d": {
       "status": "missing-predicates",
@@ -11135,7 +10596,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -11153,7 +10613,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/type_2_diabetes_to_diabetic_neuropathy_1825d": {
       "status": "missing-predicates",
@@ -11172,7 +10632,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -11190,7 +10649,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "icu_transfer/in_hospital/first_24h": {
       "status": "predicates-defined",
@@ -11206,13 +10665,11 @@
        "death"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-M009",
        "SICdb-L004",
        "SICdb-L005",
        "SICdb-L006",
-       "SICdb-L009",
        "SICdb-M005",
        "SICdb-Q001",
        "SICdb-S002",
@@ -11230,7 +10687,7 @@
        "SICdb-T013",
        "SICdb-E005"
       ],
-      "n_high_threats": 3
+      "n_high_threats": 2
      },
      "icu_transfer/next_24h/first_24h": {
       "status": "listed",
@@ -11246,13 +10703,11 @@
        "death"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-M009",
        "SICdb-L004",
        "SICdb-L005",
        "SICdb-L006",
-       "SICdb-L009",
        "SICdb-M005",
        "SICdb-Q001",
        "SICdb-S002",
@@ -11270,7 +10725,7 @@
        "SICdb-T013",
        "SICdb-E005"
       ],
-      "n_high_threats": 3
+      "n_high_threats": 2
      },
      "length_of_stay/hospital/discharge_within_7d_after_48h": {
       "status": "listed",
@@ -11285,13 +10740,11 @@
        "death"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-S001",
        "SICdb-L004",
        "SICdb-L005",
        "SICdb-L006",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-S002",
        "SICdb-S007",
@@ -11304,7 +10757,7 @@
        "SICdb-T013",
        "SICdb-E005"
       ],
-      "n_high_threats": 3
+      "n_high_threats": 2
      },
      "length_of_stay/hospital/discharge_within_7d_after_first_surgery": {
       "status": "missing-predicates",
@@ -11327,7 +10780,6 @@
        "diagnosis_codes"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -11339,7 +10791,6 @@
        "SICdb-L005",
        "SICdb-L006",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-M003",
        "SICdb-Q001",
        "SICdb-Q002",
@@ -11351,7 +10802,7 @@
        "SICdb-T013",
        "SICdb-E005"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "length_of_stay/hospital/shorter_than_48h_after_24h": {
       "status": "listed",
@@ -11366,13 +10817,11 @@
        "death"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-S001",
        "SICdb-L004",
        "SICdb-L005",
        "SICdb-L006",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-S002",
        "SICdb-S007",
@@ -11385,7 +10834,7 @@
        "SICdb-T013",
        "SICdb-E005"
       ],
-      "n_high_threats": 3
+      "n_high_threats": 2
      },
      "length_of_stay/hospital/shorter_than_7d_after_24h": {
       "status": "listed",
@@ -11400,13 +10849,11 @@
        "death"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-S001",
        "SICdb-L004",
        "SICdb-L005",
        "SICdb-L006",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-S002",
        "SICdb-S007",
@@ -11419,7 +10866,7 @@
        "SICdb-T013",
        "SICdb-E005"
       ],
-      "n_high_threats": 3
+      "n_high_threats": 2
      },
      "length_of_stay/icu/discharge_in_2h_to_24h_hourly": {
       "status": "listed",
@@ -11434,13 +10881,11 @@
        "death"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-S001",
        "SICdb-L004",
        "SICdb-L005",
        "SICdb-L006",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-T001",
        "SICdb-T002",
@@ -11455,7 +10900,7 @@
        "SICdb-T013",
        "SICdb-E005"
       ],
-      "n_high_threats": 3
+      "n_high_threats": 2
      },
      "length_of_stay/icu/shorter_than_3d_after_24h": {
       "status": "listed",
@@ -11470,13 +10915,11 @@
        "death"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-S001",
        "SICdb-L004",
        "SICdb-L005",
        "SICdb-L006",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-T001",
        "SICdb-T002",
@@ -11491,7 +10934,7 @@
        "SICdb-T013",
        "SICdb-E005"
       ],
-      "n_high_threats": 3
+      "n_high_threats": 2
      },
      "mortality/decompensation/icu_hourly_24h": {
       "status": "listed",
@@ -11508,7 +10951,6 @@
        "in_hospital_death"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-S001",
@@ -11516,7 +10958,6 @@
        "SICdb-L004",
        "SICdb-L005",
        "SICdb-L006",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-T001",
        "SICdb-T002",
@@ -11531,7 +10972,7 @@
        "SICdb-T013",
        "SICdb-E005"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "mortality/fixed_horizon/180d_after_ctpa": {
       "status": "missing-predicates",
@@ -11551,7 +10992,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -11565,7 +11005,6 @@
        "SICdb-L005",
        "SICdb-L006",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-T002",
        "SICdb-T007",
@@ -11575,7 +11014,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "mortality/fixed_horizon/1d_after_first_24h_of_icu": {
       "status": "listed",
@@ -11591,7 +11030,6 @@
        "in_hospital_death"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-S001",
@@ -11599,7 +11037,6 @@
        "SICdb-L004",
        "SICdb-L005",
        "SICdb-L006",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-T001",
        "SICdb-T002",
@@ -11612,7 +11049,7 @@
        "SICdb-T012",
        "SICdb-E005"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "mortality/fixed_horizon/28d_after_first_24h_of_icu": {
       "status": "listed",
@@ -11628,7 +11065,6 @@
        "in_hospital_death"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-S001",
@@ -11636,7 +11072,6 @@
        "SICdb-L004",
        "SICdb-L005",
        "SICdb-L006",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-T001",
        "SICdb-T002",
@@ -11649,7 +11084,7 @@
        "SICdb-T012",
        "SICdb-E005"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "mortality/fixed_horizon/2d_after_first_24h_of_icu": {
       "status": "listed",
@@ -11665,7 +11100,6 @@
        "in_hospital_death"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-S001",
@@ -11673,7 +11107,6 @@
        "SICdb-L004",
        "SICdb-L005",
        "SICdb-L006",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-T001",
        "SICdb-T002",
@@ -11686,7 +11119,7 @@
        "SICdb-T012",
        "SICdb-E005"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "mortality/fixed_horizon/30d_after_ctpa": {
       "status": "missing-predicates",
@@ -11704,7 +11137,6 @@
        "diagnosis_codes"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -11717,14 +11149,13 @@
        "SICdb-L005",
        "SICdb-L006",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-T007",
        "SICdb-L011",
        "SICdb-T013",
        "SICdb-E005"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "mortality/fixed_horizon/365d_after_ctpa": {
       "status": "missing-predicates",
@@ -11744,7 +11175,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -11758,7 +11188,6 @@
        "SICdb-L005",
        "SICdb-L006",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-T002",
        "SICdb-T007",
@@ -11768,7 +11197,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "mortality/fixed_horizon/365d_after_first_24h_of_icu": {
       "status": "listed",
@@ -11786,7 +11215,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -11796,7 +11224,6 @@
        "SICdb-L004",
        "SICdb-L005",
        "SICdb-L006",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-T001",
        "SICdb-T002",
@@ -11811,7 +11238,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "mortality/fixed_horizon/3d_after_first_24h_of_icu": {
       "status": "listed",
@@ -11827,7 +11254,6 @@
        "in_hospital_death"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-S001",
@@ -11835,7 +11261,6 @@
        "SICdb-L004",
        "SICdb-L005",
        "SICdb-L006",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-T001",
        "SICdb-T002",
@@ -11848,7 +11273,7 @@
        "SICdb-T012",
        "SICdb-E005"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "mortality/fixed_horizon/7d_after_first_24h_of_icu": {
       "status": "listed",
@@ -11864,7 +11289,6 @@
        "in_hospital_death"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-S001",
@@ -11872,7 +11296,6 @@
        "SICdb-L004",
        "SICdb-L005",
        "SICdb-L006",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-T001",
        "SICdb-T002",
@@ -11885,7 +11308,7 @@
        "SICdb-T012",
        "SICdb-E005"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "mortality/fixed_horizon/90d_after_first_24h_of_icu": {
       "status": "listed",
@@ -11903,7 +11326,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -11913,7 +11335,6 @@
        "SICdb-L004",
        "SICdb-L005",
        "SICdb-L006",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-T001",
        "SICdb-T002",
@@ -11928,7 +11349,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "mortality/in_hospital/after_first_surgery": {
       "status": "missing-predicates",
@@ -11950,7 +11371,6 @@
        "diagnosis_codes"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-M002",
        "SICdb-S001",
@@ -11962,7 +11382,6 @@
        "SICdb-L005",
        "SICdb-L006",
        "SICdb-L008",
-       "SICdb-L009",
        "SICdb-M003",
        "SICdb-Q001",
        "SICdb-Q002",
@@ -11975,7 +11394,7 @@
        "SICdb-T013",
        "SICdb-E005"
       ],
-      "n_high_threats": 5
+      "n_high_threats": 4
      },
      "mortality/in_hospital/first_12h_of_icu": {
       "status": "listed",
@@ -11991,14 +11410,12 @@
        "in_hospital_death"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-S001",
        "SICdb-I004",
        "SICdb-L004",
        "SICdb-L005",
        "SICdb-L006",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-S002",
        "SICdb-S007",
@@ -12013,7 +11430,7 @@
        "SICdb-T012",
        "SICdb-E005"
       ],
-      "n_high_threats": 3
+      "n_high_threats": 2
      },
      "mortality/in_hospital/first_24h": {
       "status": "listed",
@@ -12029,14 +11446,12 @@
        "in_hospital_death"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-S001",
        "SICdb-I004",
        "SICdb-L004",
        "SICdb-L005",
        "SICdb-L006",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-S002",
        "SICdb-S007",
@@ -12050,7 +11465,7 @@
        "SICdb-T013",
        "SICdb-E005"
       ],
-      "n_high_threats": 3
+      "n_high_threats": 2
      },
      "mortality/in_hospital/first_24h_of_icu": {
       "status": "listed",
@@ -12066,14 +11481,12 @@
        "in_hospital_death"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-S001",
        "SICdb-I004",
        "SICdb-L004",
        "SICdb-L005",
        "SICdb-L006",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-S002",
        "SICdb-S007",
@@ -12088,7 +11501,7 @@
        "SICdb-T012",
        "SICdb-E005"
       ],
-      "n_high_threats": 3
+      "n_high_threats": 2
      },
      "mortality/in_hospital/first_48h": {
       "status": "listed",
@@ -12104,14 +11517,12 @@
        "in_hospital_death"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-S001",
        "SICdb-I004",
        "SICdb-L004",
        "SICdb-L005",
        "SICdb-L006",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-S002",
        "SICdb-S007",
@@ -12125,7 +11536,7 @@
        "SICdb-T013",
        "SICdb-E005"
       ],
-      "n_high_threats": 3
+      "n_high_threats": 2
      },
      "mortality/in_hospital/first_48h_of_icu": {
       "status": "listed",
@@ -12141,14 +11552,12 @@
        "in_hospital_death"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-S001",
        "SICdb-I004",
        "SICdb-L004",
        "SICdb-L005",
        "SICdb-L006",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-S002",
        "SICdb-S007",
@@ -12163,7 +11572,7 @@
        "SICdb-T012",
        "SICdb-E005"
       ],
-      "n_high_threats": 3
+      "n_high_threats": 2
      },
      "mortality/in_hospital/first_72h_of_icu": {
       "status": "listed",
@@ -12179,14 +11588,12 @@
        "in_hospital_death"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-S001",
        "SICdb-I004",
        "SICdb-L004",
        "SICdb-L005",
        "SICdb-L006",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-S002",
        "SICdb-S007",
@@ -12201,7 +11608,7 @@
        "SICdb-T012",
        "SICdb-E005"
       ],
-      "n_high_threats": 3
+      "n_high_threats": 2
      },
      "mortality/in_icu/first_24h": {
       "status": "listed",
@@ -12218,7 +11625,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-M002",
        "SICdb-M009",
@@ -12227,7 +11633,6 @@
        "SICdb-L004",
        "SICdb-L005",
        "SICdb-L006",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-T001",
        "SICdb-T002",
@@ -12244,7 +11649,7 @@
        "SICdb-E005",
        "SICdb-S008"
       ],
-      "n_high_threats": 5
+      "n_high_threats": 4
      },
      "mortality/in_icu/first_24h_gap_2h": {
       "status": "listed",
@@ -12260,14 +11665,12 @@
        "in_hospital_death"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-S001",
        "SICdb-I004",
        "SICdb-L004",
        "SICdb-L005",
        "SICdb-L006",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-T001",
        "SICdb-T002",
@@ -12282,7 +11685,7 @@
        "SICdb-T013",
        "SICdb-E005"
       ],
-      "n_high_threats": 3
+      "n_high_threats": 2
      },
      "mortality/in_icu/first_24h_gap_4h": {
       "status": "listed",
@@ -12298,14 +11701,12 @@
        "in_hospital_death"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-S001",
        "SICdb-I004",
        "SICdb-L004",
        "SICdb-L005",
        "SICdb-L006",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-T001",
        "SICdb-T002",
@@ -12320,7 +11721,7 @@
        "SICdb-T013",
        "SICdb-E005"
       ],
-      "n_high_threats": 3
+      "n_high_threats": 2
      },
      "mortality/in_icu/first_24h_gap_6h": {
       "status": "listed",
@@ -12336,14 +11737,12 @@
        "in_hospital_death"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-S001",
        "SICdb-I004",
        "SICdb-L004",
        "SICdb-L005",
        "SICdb-L006",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-T001",
        "SICdb-T002",
@@ -12358,7 +11757,7 @@
        "SICdb-T013",
        "SICdb-E005"
       ],
-      "n_high_threats": 3
+      "n_high_threats": 2
      },
      "mortality/in_icu/first_24h_gap_8h": {
       "status": "listed",
@@ -12374,14 +11773,12 @@
        "in_hospital_death"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-S001",
        "SICdb-I004",
        "SICdb-L004",
        "SICdb-L005",
        "SICdb-L006",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-T001",
        "SICdb-T002",
@@ -12396,7 +11793,7 @@
        "SICdb-T013",
        "SICdb-E005"
       ],
-      "n_high_threats": 3
+      "n_high_threats": 2
      },
      "mortality/next_24h/first_24h": {
       "status": "listed",
@@ -12413,7 +11810,6 @@
        "in_hospital_death"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-S001",
@@ -12421,7 +11817,6 @@
        "SICdb-L004",
        "SICdb-L005",
        "SICdb-L006",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-S002",
        "SICdb-S007",
@@ -12435,7 +11830,7 @@
        "SICdb-T013",
        "SICdb-E005"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "mortality/post_discharge/32d": {
       "status": "listed",
@@ -12450,7 +11845,6 @@
        "end_of_record"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M009",
@@ -12459,7 +11853,6 @@
        "SICdb-L004",
        "SICdb-L005",
        "SICdb-L006",
-       "SICdb-L009",
        "SICdb-Q001",
        "SICdb-S002",
        "SICdb-S007",
@@ -12470,7 +11863,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 5
+      "n_high_threats": 4
      },
      "new_diagnosis/after_admission/pulmonary_embolism_90d": {
       "status": "missing-predicates",
@@ -12489,7 +11882,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -12510,7 +11902,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_ctpa/pulmonary_hypertension_365d": {
       "status": "missing-predicates",
@@ -12529,7 +11921,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -12547,7 +11938,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge/acute_myocardial_infarction_1y": {
       "status": "missing-predicates",
@@ -12566,7 +11957,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -12588,7 +11978,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge/acute_myocardial_infarction_1y_with_2y_history": {
       "status": "missing-predicates",
@@ -12607,7 +11997,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -12629,7 +12018,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge/celiac_disease_1y": {
       "status": "missing-predicates",
@@ -12648,7 +12037,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -12670,7 +12058,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge/essential_hypertension_1y": {
       "status": "predicates-defined",
@@ -12687,7 +12075,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -12709,7 +12096,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge/fomoh/acute_myocardial_infarction_1y": {
       "status": "missing-predicates",
@@ -12729,7 +12116,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -12751,7 +12137,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge/fomoh/hypertension_1y": {
       "status": "missing-predicates",
@@ -12771,7 +12157,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -12793,7 +12178,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge/fomoh/ischemic_stroke_1y": {
       "status": "missing-predicates",
@@ -12813,7 +12198,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -12835,7 +12219,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge/fomoh/osteoporosis_1y": {
       "status": "missing-predicates",
@@ -12855,7 +12239,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -12877,7 +12260,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge/fomoh/schizophrenia_1y": {
       "status": "missing-predicates",
@@ -12897,7 +12280,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -12919,7 +12301,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge/fomoh/steatotic_liver_disease_1y": {
       "status": "missing-predicates",
@@ -12939,7 +12321,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -12961,7 +12342,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge/fomoh/type_2_diabetes_1y": {
       "status": "missing-predicates",
@@ -12981,7 +12362,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -13004,7 +12384,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge/hyperlipidemia_1y": {
       "status": "missing-predicates",
@@ -13023,7 +12403,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -13045,7 +12424,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge/ischemic_stroke_1y_with_2y_history": {
       "status": "missing-predicates",
@@ -13064,7 +12443,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -13086,7 +12464,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge/pancreatic_cancer_1y": {
       "status": "missing-predicates",
@@ -13105,7 +12483,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -13127,7 +12504,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge/steatotic_liver_disease_1y_with_2y_history": {
       "status": "predicates-defined",
@@ -13144,7 +12521,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -13166,7 +12542,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge/systemic_lupus_erythematosus_1y": {
       "status": "missing-predicates",
@@ -13185,7 +12561,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -13207,7 +12582,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/acute_lymphocytic_leukemia_1825d": {
       "status": "predicates-defined",
@@ -13224,7 +12599,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -13246,7 +12620,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/acute_myeloid_leukemia_1095d": {
       "status": "listed",
@@ -13263,7 +12637,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -13285,7 +12658,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/acute_myocardial_infarction_365d": {
       "status": "missing-predicates",
@@ -13304,7 +12677,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -13326,7 +12698,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/acute_pancreatitis_365d": {
       "status": "missing-predicates",
@@ -13345,7 +12717,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -13367,7 +12738,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/all_cause_mortality_365d": {
       "status": "listed",
@@ -13383,7 +12754,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -13403,7 +12773,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/all_leukemia_1825d": {
       "status": "missing-predicates",
@@ -13422,7 +12792,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -13444,7 +12813,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/alzheimer_disease_1825d": {
       "status": "missing-predicates",
@@ -13463,7 +12832,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -13485,7 +12853,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/amyotrophic_lateral_sclerosis_1825d": {
       "status": "missing-predicates",
@@ -13504,7 +12872,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -13526,7 +12893,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/ankylosing_spondylitis_1825d": {
       "status": "missing-predicates",
@@ -13545,7 +12912,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -13567,7 +12933,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/aortic_aneurysm_1825d": {
       "status": "missing-predicates",
@@ -13586,7 +12952,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -13608,7 +12973,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/aortic_stenosis_1825d": {
       "status": "listed",
@@ -13625,7 +12990,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -13647,7 +13011,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/aplastic_anemia_1095d": {
       "status": "predicates-defined",
@@ -13664,7 +13028,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -13686,7 +13049,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/asthma_1095d": {
       "status": "missing-predicates",
@@ -13705,7 +13068,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -13727,7 +13089,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/atrial_fibrillation_1825d": {
       "status": "missing-predicates",
@@ -13746,7 +13108,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -13768,7 +13129,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/benign_prostatic_hyperplasia_1095d": {
       "status": "predicates-defined",
@@ -13785,7 +13146,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -13807,7 +13167,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/bipolar_disorder_365d": {
       "status": "missing-predicates",
@@ -13826,7 +13186,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -13848,7 +13207,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/bladder_cancer_1825d": {
       "status": "missing-predicates",
@@ -13867,7 +13226,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -13889,7 +13247,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/breast_cancer_1825d": {
       "status": "missing-predicates",
@@ -13908,7 +13266,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -13930,7 +13287,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/chronic_ischemic_heart_disease_1825d": {
       "status": "missing-predicates",
@@ -13949,7 +13306,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -13971,7 +13327,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/chronic_kidney_disease_1095d": {
       "status": "missing-predicates",
@@ -13990,7 +13346,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -14012,7 +13367,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/chronic_lymphocytic_leukemia_1825d": {
       "status": "predicates-defined",
@@ -14029,7 +13384,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -14051,7 +13405,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/chronic_myeloid_leukemia_1825d": {
       "status": "predicates-defined",
@@ -14068,7 +13422,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -14090,7 +13443,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/chronic_obstructive_pulmonary_disease_1825d": {
       "status": "missing-predicates",
@@ -14109,7 +13462,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -14131,7 +13483,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/chronic_otitis_media_365d": {
       "status": "missing-predicates",
@@ -14150,7 +13502,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -14172,7 +13523,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/cirrhosis_1825d": {
       "status": "listed",
@@ -14189,7 +13540,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -14211,7 +13561,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/colorectal_cancer_1825d": {
       "status": "missing-predicates",
@@ -14230,7 +13580,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -14252,7 +13601,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/crohn_disease_1095d": {
       "status": "missing-predicates",
@@ -14271,7 +13620,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -14293,7 +13641,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/cushing_syndrome_1095d": {
       "status": "missing-predicates",
@@ -14312,7 +13660,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -14334,7 +13681,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/depression_365d": {
       "status": "missing-predicates",
@@ -14353,7 +13700,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -14375,7 +13721,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/dyslipidemia_1095d": {
       "status": "missing-predicates",
@@ -14394,7 +13740,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -14416,7 +13761,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/endometrial_cancer_1825d": {
       "status": "listed",
@@ -14433,7 +13778,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -14455,7 +13799,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/endometriosis_1095d": {
       "status": "missing-predicates",
@@ -14474,7 +13818,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -14496,7 +13839,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/epilepsy_365d": {
       "status": "missing-predicates",
@@ -14515,7 +13858,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -14537,7 +13879,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/generalized_anxiety_disorder_365d": {
       "status": "missing-predicates",
@@ -14556,7 +13898,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -14578,7 +13919,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/glaucoma_1825d": {
       "status": "missing-predicates",
@@ -14597,7 +13938,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -14619,7 +13959,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/glioblastoma_1095d": {
       "status": "missing-predicates",
@@ -14638,7 +13978,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -14660,7 +13999,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/gout_365d": {
       "status": "missing-predicates",
@@ -14679,7 +14018,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -14701,7 +14039,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/heart_failure_1095d": {
       "status": "missing-predicates",
@@ -14720,7 +14058,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -14742,7 +14079,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/hepatitis_b_1825d": {
       "status": "missing-predicates",
@@ -14761,7 +14098,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -14783,7 +14119,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/hepatitis_c_1825d": {
       "status": "missing-predicates",
@@ -14802,7 +14138,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -14824,7 +14159,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/hip_fracture_365d": {
       "status": "missing-predicates",
@@ -14843,7 +14178,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -14865,7 +14199,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/hypertension_1095d": {
       "status": "listed",
@@ -14882,7 +14216,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -14904,7 +14237,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/hyperthyroidism_1095d": {
       "status": "missing-predicates",
@@ -14923,7 +14256,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -14945,7 +14277,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/hypothyroidism_1095d": {
       "status": "missing-predicates",
@@ -14964,7 +14296,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -14986,7 +14317,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/immune_thrombocytopenia_365d": {
       "status": "listed",
@@ -15003,7 +14334,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -15025,7 +14355,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/inflammatory_bowel_disease_1095d": {
       "status": "missing-predicates",
@@ -15044,7 +14374,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -15066,7 +14395,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/interstitial_lung_disease_1825d": {
       "status": "missing-predicates",
@@ -15085,7 +14414,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -15107,7 +14435,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/intracranial_hemorrhage_365d": {
       "status": "missing-predicates",
@@ -15126,7 +14454,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -15148,7 +14475,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/iron_deficiency_anemia_365d": {
       "status": "missing-predicates",
@@ -15167,7 +14494,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -15189,7 +14515,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/kidney_cancer_1825d": {
       "status": "listed",
@@ -15206,7 +14532,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -15228,7 +14553,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/liver_cancer_1825d": {
       "status": "missing-predicates",
@@ -15247,7 +14572,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -15269,7 +14593,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/lung_cancer_2190d": {
       "status": "missing-predicates",
@@ -15288,7 +14612,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -15310,7 +14633,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/macular_degeneration_1825d": {
       "status": "missing-predicates",
@@ -15329,7 +14652,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -15351,7 +14673,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/melanoma_1825d": {
       "status": "missing-predicates",
@@ -15370,7 +14692,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -15392,7 +14713,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/meniere_disease_1095d": {
       "status": "missing-predicates",
@@ -15411,7 +14732,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -15433,7 +14753,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/migraine_365d": {
       "status": "missing-predicates",
@@ -15452,7 +14772,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -15474,7 +14793,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/multiple_myeloma_1825d": {
       "status": "predicates-defined",
@@ -15491,7 +14810,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -15513,7 +14831,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/multiple_sclerosis_1825d": {
       "status": "missing-predicates",
@@ -15532,7 +14850,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -15554,7 +14871,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/myasthenia_gravis_1095d": {
       "status": "listed",
@@ -15571,7 +14888,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -15593,7 +14909,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/nephrotic_syndrome_365d": {
       "status": "missing-predicates",
@@ -15612,7 +14928,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -15634,7 +14949,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/non_alcoholic_fatty_liver_disease_1095d": {
       "status": "predicates-defined",
@@ -15651,7 +14966,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -15673,7 +14987,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/non_hodgkin_lymphoma_1825d": {
       "status": "missing-predicates",
@@ -15692,7 +15006,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -15714,7 +15027,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/non_melanoma_skin_cancer_1095d": {
       "status": "missing-predicates",
@@ -15733,7 +15046,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -15755,7 +15067,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/oropharyngeal_cancer_1825d": {
       "status": "missing-predicates",
@@ -15774,7 +15086,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -15796,7 +15107,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/osteoarthritis_1825d": {
       "status": "missing-predicates",
@@ -15815,7 +15126,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -15837,7 +15147,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/osteoporosis_1825d": {
       "status": "missing-predicates",
@@ -15856,7 +15166,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -15878,7 +15187,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/ovarian_cancer_1825d": {
       "status": "listed",
@@ -15895,7 +15204,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -15917,7 +15225,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/pancreatic_cancer_730d": {
       "status": "missing-predicates",
@@ -15936,7 +15244,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -15958,7 +15265,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/parkinson_disease_1825d": {
       "status": "predicates-defined",
@@ -15975,7 +15282,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -15997,7 +15303,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/peripheral_artery_disease_1825d": {
       "status": "listed",
@@ -16014,7 +15320,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -16036,7 +15341,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/peripheral_neuropathy_1095d": {
       "status": "missing-predicates",
@@ -16055,7 +15360,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -16077,7 +15381,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/pneumonia_365d": {
       "status": "missing-predicates",
@@ -16096,7 +15400,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -16118,7 +15421,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/prostate_cancer_1825d": {
       "status": "predicates-defined",
@@ -16135,7 +15438,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -16157,7 +15459,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/psoriasis_1095d": {
       "status": "missing-predicates",
@@ -16176,7 +15478,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -16198,7 +15499,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/pyelonephritis_365d": {
       "status": "predicates-defined",
@@ -16215,7 +15516,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -16237,7 +15537,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/retinal_detachment_365d": {
       "status": "predicates-defined",
@@ -16254,7 +15554,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -16276,7 +15575,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/rheumatoid_arthritis_1095d": {
       "status": "missing-predicates",
@@ -16295,7 +15594,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -16317,7 +15615,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/sarcoidosis_1825d": {
       "status": "missing-predicates",
@@ -16336,7 +15634,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -16358,7 +15655,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/schizophrenia_365d": {
       "status": "missing-predicates",
@@ -16377,7 +15674,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -16399,7 +15695,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/sensorineural_hearing_loss_1095d": {
       "status": "listed",
@@ -16416,7 +15712,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -16438,7 +15733,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/sleep_apnea_1095d": {
       "status": "listed",
@@ -16455,7 +15750,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -16477,7 +15771,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/stroke_365d": {
       "status": "missing-predicates",
@@ -16496,7 +15790,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -16518,7 +15811,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/systemic_lupus_erythematosus_1825d": {
       "status": "missing-predicates",
@@ -16537,7 +15830,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -16559,7 +15851,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/systemic_sclerosis_1825d": {
       "status": "missing-predicates",
@@ -16578,7 +15870,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -16600,7 +15891,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/thyroid_cancer_1825d": {
       "status": "listed",
@@ -16617,7 +15908,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -16639,7 +15929,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/type_2_diabetes_1095d": {
       "status": "missing-predicates",
@@ -16658,7 +15948,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -16680,7 +15969,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/ulcerative_colitis_1095d": {
       "status": "missing-predicates",
@@ -16699,7 +15988,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -16721,7 +16009,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/venous_thromboembolism_365d": {
       "status": "predicates-defined",
@@ -16738,7 +16026,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -16760,7 +16047,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/after_discharge_30d_blackout/vitamin_b12_deficiency_anemia_365d": {
       "status": "missing-predicates",
@@ -16779,7 +16066,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -16801,7 +16087,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "new_diagnosis/sliding_monthly/end_stage_renal_disease": {
       "status": "missing-predicates",
@@ -16819,7 +16105,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -16837,7 +16122,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "postoperative_complication/in_hospital/after_first_surgery": {
       "status": "missing-predicates",
@@ -16859,7 +16144,6 @@
        "diagnosis_codes"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-M002",
        "SICdb-S006",
@@ -16880,7 +16164,7 @@
        "SICdb-T013",
        "SICdb-E005"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "readmission/after_ctpa/180d": {
       "status": "missing-predicates",
@@ -16899,7 +16183,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -16921,7 +16204,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "readmission/after_ctpa/30d": {
       "status": "missing-predicates",
@@ -16938,7 +16221,6 @@
        "diagnosis_codes"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-M002",
        "SICdb-S001",
@@ -16955,7 +16237,7 @@
        "SICdb-T013",
        "SICdb-E005"
       ],
-      "n_high_threats": 5
+      "n_high_threats": 4
      },
      "readmission/after_ctpa/365d": {
       "status": "missing-predicates",
@@ -16974,7 +16256,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M002",
@@ -16996,7 +16277,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "readmission/hospital/30d": {
       "status": "listed",
@@ -17011,7 +16292,6 @@
        "end_of_record"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M009",
@@ -17033,7 +16313,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 5
+      "n_high_threats": 4
      },
      "readmission/hospital/30d_after_chronic_kidney_disease_stay": {
       "status": "missing-predicates",
@@ -17050,7 +16330,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-M002",
        "SICdb-M009",
@@ -17072,7 +16351,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 5
+      "n_high_threats": 4
      },
      "readmission/hospital/30d_after_chronic_obstructive_pulmonary_disease_stay": {
       "status": "missing-predicates",
@@ -17089,7 +16368,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-M002",
        "SICdb-M009",
@@ -17111,7 +16389,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 5
+      "n_high_threats": 4
      },
      "readmission/hospital/30d_after_coronary_artery_disease_stay": {
       "status": "missing-predicates",
@@ -17128,7 +16406,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-M002",
        "SICdb-M009",
@@ -17150,7 +16427,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 5
+      "n_high_threats": 4
      },
      "readmission/hospital/30d_after_heart_failure_stay": {
       "status": "missing-predicates",
@@ -17167,7 +16444,6 @@
        "longitudinal_history"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-M002",
        "SICdb-M009",
@@ -17189,7 +16465,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 5
+      "n_high_threats": 4
      },
      "readmission/hospital_or_death/30d": {
       "status": "listed",
@@ -17206,7 +16482,6 @@
        "end_of_record"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M009",
@@ -17228,7 +16503,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 5
+      "n_high_threats": 4
      },
      "readmission/icu/30d": {
       "status": "listed",
@@ -17242,7 +16517,6 @@
        "end_of_record"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-L003",
        "SICdb-M009",
@@ -17265,7 +16539,7 @@
        "SICdb-E005",
        "SICdb-T006"
       ],
-      "n_high_threats": 5
+      "n_high_threats": 4
      },
      "readmission/icu/same_hospital_stay": {
       "status": "listed",
@@ -17280,14 +16554,12 @@
        "death"
       ],
       "threats": [
-       "SICdb-L001",
        "SICdb-L002",
        "SICdb-S001",
        "SICdb-I003",
        "SICdb-L004",
        "SICdb-L005",
        "SICdb-L006",
-       "SICdb-L009",
        "SICdb-M005",
        "SICdb-Q001",
        "SICdb-S002",
@@ -17304,7 +16576,7 @@
        "SICdb-T012",
        "SICdb-E005"
       ],
-      "n_high_threats": 3
+      "n_high_threats": 2
      }
     }
    }

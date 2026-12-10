@@ -48,7 +48,7 @@ Used by: supports [MC-MED-I001](../findings/MC-MED-I001.md) (Latest release is M
 
 Data Records: 'accessible through PhysioNet (where data can be downloaded by eligible researchers after signing a data use agreement) and Nightingale Open Science (where data can be analyzed on a secure cloud computing environment ...)'. Background & Summary: '118,385 adult ED visits to monitored beds of the Stanford Health Care ED between September 2020 and September 2022'; Methods repeat the patient count. Methods, Deidentification: 'We generated a time-shift value for each patient, measured in seconds, that is applied consistently to that patient's datetime fields ... anchored to new dates between 2150 and 2350, preserving the approximate seasonality of each patient's first visit ... time intervals between events in a patient's trajectory are preserved.' Deidentification: 'Age at time of visit was altered by adding or subtracting a uniformly random number of years ranging from 0 to 2. Adjusted ages below 18 ... were set to 18, and ages exceeding 90 were set to 90'; Technical Validation: 'ages were randomly perturbed by adding a number from {-2,-1,0,1,2} to the original age'. Technical Validation, check 6: 'some diagnoses had missing Noted_date in the pmh table (typically marked as 1900-01-01), for which the de-identified timestamp was set to 2150-01-01'. Technical Validation check 5: 'All event timestamps in a visit fall between arrival and departure times, with certain appropriate exceptions (e.g. results reported after ED departure).' 'time intervals between events in a patient's trajectory are preserved'. Deidentification of datetime fields. Two years from one Epic installation; no source-system change is documented.
 
-Used by: [MC-MED](../datasets/MC-MED.md) not affected by [Change of source system or practice](../problems/quality/source-system-change.md); supports [MC-MED-T001](../findings/MC-MED-T001.md) (All dates are shifted per patient into 2150-2350; only the quarter of the first visit is preserved); supports [MC-MED-T002](../findings/MC-MED-T002.md) (Age is perturbed by -2..+2 years independently at every visit and clipped to 18-90; there is no birth date); supports [MC-MED-T007](../findings/MC-MED-T007.md) (PMH entries without a date sit at the placeholder 2150-01-01 in ETL 0.3.0/0.4.0 (moved to first ED arrival on main)); supports [MC-MED-T011](../findings/MC-MED-T011.md) (Labs and radiology are timed at result time; order time is a separate ORDER event and there is no collection time); supports [MC-MED-I003](../findings/MC-MED-I003.md) (Cohort: 118,385 adult ED visits to monitored beds of one hospital (Stanford), Sept 2020 to Sept 2022); supports [MC-MED-I002](../findings/MC-MED-I002.md) (Credentialed PhysioNet access with CITI training; no demo subset; also offered on Nightingale Open Science); [MC-MED](../datasets/MC-MED.md) provides [Readmissions linkable with real intervals](../capabilities/readmission_linkage.md); [MC-MED](../datasets/MC-MED.md) provides [Absolute timestamps](../capabilities/absolute_time.md)
+Used by: [MC-MED](../datasets/MC-MED.md) not affected by [Change of source system or practice](../problems/quality/source-system-change.md); supports [MC-MED-T001](../findings/MC-MED-T001.md) (All dates are shifted per patient into 2150-2350; only the quarter of the first visit is preserved); supports [MC-MED-T002](../findings/MC-MED-T002.md) (Age is perturbed by -2..+2 years independently at every visit and clipped to 18-90; there is no birth date); supports [MC-MED-T011](../findings/MC-MED-T011.md) (Labs and radiology are timed at result time; order time is a separate ORDER event and there is no collection time); supports [MC-MED-I003](../findings/MC-MED-I003.md) (Cohort: 118,385 adult ED visits to monitored beds of one hospital (Stanford), Sept 2020 to Sept 2022); supports [MC-MED-I002](../findings/MC-MED-I002.md) (Credentialed PhysioNet access with CITI training; no demo subset; also offered on Nightingale Open Science); [MC-MED](../datasets/MC-MED.md) provides [Readmissions linkable with real intervals](../capabilities/readmission_linkage.md); [MC-MED](../datasets/MC-MED.md) provides [Absolute timestamps](../capabilities/absolute_time.md)
 
 ### EV-1054 · MEDS-DEV datasets/MC-MED/README.md { #EV-1054 }
 
@@ -96,7 +96,7 @@ Used by: supports [MC-MED-M007](../findings/MC-MED-M007.md) (Some patients' firs
 
 visits.age: code 'AGE', time Arrival_time, numeric_value $Age; header note: 'no birth date exists, so age is emitted as a numeric AGE event at each ED arrival and there is no MEDS_BIRTH'. visits.age block: code 'AGE'.
 
-Used by: supports [MC-MED-T003](../findings/MC-MED-T003.md) (ETL 0.3.0/0.4.0 emit a per-visit AGE event and no MEDS_BIRTH; unreleased main replaces AGE by one estimated MEDS_BIRTH); [MC-MED](../datasets/MC-MED.md) provides [Birth event](../capabilities/birth.md)
+Used by: [MC-MED](../datasets/MC-MED.md) provides [Birth event](../capabilities/birth.md)
 
 ### EV-1060 · MC_MED_MEDS main (d1ebee1) src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration) { #EV-1060 }
 
@@ -104,7 +104,7 @@ Used by: supports [MC-MED-T003](../findings/MC-MED-T003.md) (ETL 0.3.0/0.4.0 emi
 
 subject_birth.birth: code 'MEDS_BIRTH' at birth_time written by the mcmed_subject_birth pre-stage; the age event is gone. subject_birth.birth: MEDS_BIRTH (main only).
 
-Used by: supports [MC-MED-T003](../findings/MC-MED-T003.md) (ETL 0.3.0/0.4.0 emit a per-visit AGE event and no MEDS_BIRTH; unreleased main replaces AGE by one estimated MEDS_BIRTH); [MC-MED](../datasets/MC-MED.md) provides [Birth event](../capabilities/birth.md)
+Used by: [MC-MED](../datasets/MC-MED.md) provides [Birth event](../capabilities/birth.md)
 
 ### EV-1061 · MC_MED_MEDS PR #26: Replace per-visit AGE with one estimated MEDS_BIRTH per patient { #EV-1061 }
 
@@ -112,7 +112,7 @@ Used by: supports [MC-MED-T003](../findings/MC-MED-T003.md) (ETL 0.3.0/0.4.0 emi
 
 'The per-visit AGE measurement is replaced by one estimated MEDS_BIRTH per patient'; full-release table: 70,545 / 70,545 subjects with MEDS_BIRTH; multi-visit p1/p10/p50/p90/p99 difference -2.5/-1.6/0.0/+1.6/+2.5 years. 'PMH//... events at the 2150-01-01 placeholder: 47 -> 0 (all now at the patient's first ED arrival)'; 'Events before MEDS_BIRTH: 50 -> a handful (fewer than 20), all PMH//... events with real dates'.
 
-Used by: supports [MC-MED-T003](../findings/MC-MED-T003.md) (ETL 0.3.0/0.4.0 emit a per-visit AGE event and no MEDS_BIRTH; unreleased main replaces AGE by one estimated MEDS_BIRTH); supports [MC-MED-T007](../findings/MC-MED-T007.md) (PMH entries without a date sit at the placeholder 2150-01-01 in ETL 0.3.0/0.4.0 (moved to first ED arrival on main))
+Used by: nothing (unreferenced)
 
 ### EV-1062 · MC_MED_MEDS main (d1ebee1) README { #EV-1062 }
 
@@ -120,7 +120,7 @@ Used by: supports [MC-MED-T003](../findings/MC-MED-T003.md) (ETL 0.3.0/0.4.0 emi
 
 Breaking changes '0.5.0 (2026-12-01)': AGE replaced by MEDS_BIRTH. Breaking changes section headed '0.5.0 (2026-12-01)'.
 
-Used by: supports [MC-MED-T003](../findings/MC-MED-T003.md) (ETL 0.3.0/0.4.0 emit a per-visit AGE event and no MEDS_BIRTH; unreleased main replaces AGE by one estimated MEDS_BIRTH); supports [MC-MED-E003](../findings/MC-MED-E003.md) (Unreleased main (version 0.5.0) changes output; a MEDS-DEV audit already ran on a '0.5.0' build)
+Used by: supports [MC-MED-E003](../findings/MC-MED-E003.md) (Unreleased main (version 0.5.0) changes output; a MEDS-DEV audit already ran on a '0.5.0' build)
 
 ### EV-1063 · PyPI: MC-MED-MEDS release history { #EV-1063 }
 
@@ -128,7 +128,7 @@ Used by: supports [MC-MED-T003](../findings/MC-MED-T003.md) (ETL 0.3.0/0.4.0 emi
 
 Latest version on PyPI is 0.4.0 (2026-11-27); no 0.5.0 release. Release history ends at 0.4.0 (2026-11-27).
 
-Used by: supports [MC-MED-T003](../findings/MC-MED-T003.md) (ETL 0.3.0/0.4.0 emit a per-visit AGE event and no MEDS_BIRTH; unreleased main replaces AGE by one estimated MEDS_BIRTH); supports [MC-MED-E003](../findings/MC-MED-E003.md) (Unreleased main (version 0.5.0) changes output; a MEDS-DEV audit already ran on a '0.5.0' build)
+Used by: supports [MC-MED-E003](../findings/MC-MED-E003.md) (Unreleased main (version 0.5.0) changes output; a MEDS-DEV audit already ran on a '0.5.0' build)
 
 ### EV-1064 · MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration) { #EV-1064 }
 
@@ -184,7 +184,7 @@ Used by: supports [MC-MED-L005](../findings/MC-MED-L005.md) (PMH and home-medica
 
 pmh &noted_time: Arrival_time (min over the patient's visits) if $Noted_date[:10] == '2150-01-01' else Noted_date.
 
-Used by: supports [MC-MED-T007](../findings/MC-MED-T007.md) (PMH entries without a date sit at the placeholder 2150-01-01 in ETL 0.3.0/0.4.0 (moved to first ED arrival on main))
+Used by: nothing (unreferenced)
 
 ### EV-1071 · MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration) { #EV-1071 }
 
@@ -192,7 +192,7 @@ Used by: supports [MC-MED-T007](../findings/MC-MED-T007.md) (PMH entries without
 
 0.4.0 pmh events use Noted_date directly, with no placeholder handling. 'pmh.csv writes ICD codes without the dot and labels them Dx10 / Dx9; the dot is restored (after the 3rd character, or the 4th for ICD-9 E codes)'.
 
-Used by: supports [MC-MED-T007](../findings/MC-MED-T007.md) (PMH entries without a date sit at the placeholder 2150-01-01 in ETL 0.3.0/0.4.0 (moved to first ED arrival on main)); supports [MC-MED-C003](../findings/MC-MED-C003.md) (PMH ICD codes are stored without the dot; the ETL re-inserts it so PMH and ED diagnoses share one layout)
+Used by: supports [MC-MED-C003](../findings/MC-MED-C003.md) (PMH ICD codes are stored without the dot; the ETL re-inserts it so PMH and ED diagnoses share one layout)
 
 ### EV-1072 · MC_MED_MEDS 0.4.0 README { #EV-1072 }
 

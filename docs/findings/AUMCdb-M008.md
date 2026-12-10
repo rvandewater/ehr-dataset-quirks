@@ -63,7 +63,7 @@ Other datasets with findings under [`time:age-capped`](../problems/time/age-capp
 - [NWICU](../datasets/NWICU.md): [NWICU-T002](NWICU-T002.md) Birth is approximated as 1 January of anchor_year minus anchor_age; ages above 89 are masked
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-T006](INSPIRE-T006.md) Ages are rounded to the nearest five years; MEDS_BIRTH is uncertain by up to 2.5 years
 - [MOVER](../datasets/MOVER.md): [MOVER-T002](MOVER-T002.md) The BIRTH_DATE column holds an age in whole years capped at 90; birth is derived with half-year uncertainty
-- [MC-MED](../datasets/MC-MED.md): [MC-MED-T002](MC-MED-T002.md) Age is perturbed by -2..+2 years independently at every visit and clipped to 18-90; there is no birth date; [MC-MED-T003](MC-MED-T003.md) ETL 0.3.0/0.4.0 emit a per-visit AGE event and no MEDS_BIRTH; unreleased main replaces AGE by one estimated MEDS_BIRTH
+- [MC-MED](../datasets/MC-MED.md): [MC-MED-T002](MC-MED-T002.md) Age is perturbed by -2..+2 years independently at every visit and clipped to 18-90; there is no birth date
 - [CDSL](../datasets/CDSL.md): [CDSL-T005](CDSL-T005.md) Age is whole years at admission; MEDS_BIRTH (0.4.0) is a pseudo-date up to a year off, and age appears capped at 90
 - [PIC](../datasets/PICdb.md): [PICdb-T002](PICdb-T002.md) All patients are children (0 to 18 years, median under one year); ages are not capped
 - [Zigong](../datasets/Zigong.md): [Zigong-T005](Zigong-T005.md) Ages above 89 are random numbers from 90 to 120; age is whole years and MEDS_BIRTH is a pseudo date; [Zigong-T006](Zigong-T006.md) Inclusion says 'age > 18' but the release contains minors

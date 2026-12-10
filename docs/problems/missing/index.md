@@ -16,8 +16,8 @@ description: 'What is structurally absent: modalities, tables, concepts, units, 
 | [Table not released or not mapped](table.md)<br>`missing:table` | A specific table that exists in the source or in the documentation but is not released, or not mapped by the ETL. | 20 | 12 | 1 | 8 |
 | [Clinical concept absent or not identifiable](concept-absent.md)<br>`missing:concept-absent` | A clinical concept that is structurally missing, or present but not identifiable, in a dataset. | 65 | 18 | 0 | 3 |
 | [Units missing](units.md)<br>`missing:units` | Units of measurement that are absent, NULL or not carried into the MEDS build. | 32 | 18 | 0 | 3 |
-| [Mixed units for one item](mixed-units.md)<br>`missing:mixed-units` | Several units for the same item, or unit conventions that differ between datasets or change over time. | 34 | 16 | 2 | 3 |
-| [Aggregated or downsampled values](sampling-aggregation.md)<br>`missing:sampling-aggregation` | Values that are medians, averages, validated subsets or downsampled versions of what was measured. | 21 | 14 | 1 | 6 |
+| [Mixed units for one item](mixed-units.md)<br>`missing:mixed-units` | Several units for the same item, or unit conventions that differ between datasets or change over time. | 33 | 16 | 2 | 3 |
+| [Aggregated or downsampled values](sampling-aggregation.md)<br>`missing:sampling-aggregation` | Values that are medians, averages, validated subsets or downsampled versions of what was measured. | 20 | 14 | 1 | 6 |
 | [Censored, binned or clipped values](censored-values.md)<br>`missing:censored-values` | Values that are top- or bottom-coded, given with comparators, binned or clipped. | 28 | 15 | 0 | 6 |
 | [Informative missingness](informative.md)<br>`missing:informative` | Whether something was recorded depends on the patient's state, the unit or the outcome. | 43 | 17 | 0 | 4 |
 | [Partial cohort](partial-cohort.md)<br>`missing:partial-cohort` | The dataset covers a selected part of the population or of each patient's care. | 81 | 20 | 0 | 1 |

@@ -71,7 +71,7 @@ Other datasets with findings under [`quality:events-outside-stay`](../problems/q
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-T006](EHRSHOT-T006.md) Events before birth are moved to after birth in the official release
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-L001](K-MIMIC-L001.md) 11-19% of bedside and laboratory events are timestamped after hospital discharge; [K-MIMIC-L002](K-MIMIC-L002.md) Every deceased subject has events after the death time
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T009](MEDS-DEV-T009.md) Repeated triggers (every/until) run to the end of the record when no 'until' event follows
-- *This dataset*: [INSPIRE-L003](INSPIRE-L003.md), [INSPIRE-E002](INSPIRE-E002.md)
+- *This dataset*: [INSPIRE-L003](INSPIRE-L003.md)
 
 ## Record
 

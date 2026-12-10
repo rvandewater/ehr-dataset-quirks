@@ -2124,28 +2124,24 @@
     "findings": [
      "SICdb-L006",
      "SICdb-L008",
-     "SICdb-L009",
-     "SICdb-L007",
-     "SICdb-L010"
+     "SICdb-L007"
     ],
     "worst_severity": "medium"
    },
    "leakage:outcome-in-static": {
     "status": "affected",
     "findings": [
-     "SICdb-L001",
      "SICdb-L007",
      "SICdb-L011"
     ],
-    "worst_severity": "high"
+    "worst_severity": "low"
    },
    "leakage:label-in-codes": {
     "status": "affected",
     "findings": [
-     "SICdb-L001",
      "SICdb-L006"
     ],
-    "worst_severity": "high"
+    "worst_severity": "medium"
    },
    "leakage:death-source": {
     "status": "affected",
@@ -2275,15 +2271,13 @@
    "missing:mixed-units": {
     "status": "affected",
     "findings": [
-     "SICdb-C005",
-     "SICdb-C008"
+     "SICdb-C005"
     ],
     "worst_severity": "medium"
    },
    "missing:sampling-aggregation": {
     "status": "affected",
     "findings": [
-     "SICdb-L009",
      "SICdb-M004",
      "SICdb-C009"
     ],
@@ -2382,10 +2376,8 @@
    "coding:value-conventions": {
     "status": "affected",
     "findings": [
-     "SICdb-L010",
      "SICdb-T012",
      "SICdb-C006",
-     "SICdb-C008",
      "SICdb-C009",
      "SICdb-C007",
      "SICdb-C010"
@@ -2449,10 +2441,6 @@
    "etl:known-bug": {
     "status": "affected",
     "findings": [
-     "SICdb-L001",
-     "SICdb-L009",
-     "SICdb-L010",
-     "SICdb-C008",
      "SICdb-E003"
     ],
     "worst_severity": "high"
@@ -2957,8 +2945,7 @@
     "findings": [
      "INSPIRE-T003",
      "INSPIRE-T004",
-     "INSPIRE-T005",
-     "INSPIRE-E002"
+     "INSPIRE-T005"
     ],
     "worst_severity": "high"
    },
@@ -3141,8 +3128,7 @@
     "status": "affected",
     "findings": [
      "INSPIRE-L003",
-     "INSPIRE-Q003",
-     "INSPIRE-E002"
+     "INSPIRE-Q003"
     ],
     "worst_severity": "high"
    },
@@ -3171,8 +3157,7 @@
     "status": "affected",
     "findings": [
      "INSPIRE-T004",
-     "INSPIRE-C005",
-     "INSPIRE-E002"
+     "INSPIRE-C005"
     ],
     "worst_severity": "high"
    },
@@ -3674,8 +3659,7 @@
     "status": "affected",
     "findings": [
      "MC-MED-T001",
-     "MC-MED-T002",
-     "MC-MED-T007"
+     "MC-MED-T002"
     ],
     "worst_severity": "medium"
    },
@@ -3701,16 +3685,14 @@
     "status": "affected",
     "findings": [
      "MC-MED-T006",
-     "MC-MED-T005",
-     "MC-MED-T007"
+     "MC-MED-T005"
     ],
     "worst_severity": "medium"
    },
    "time:age-capped": {
     "status": "affected",
     "findings": [
-     "MC-MED-T002",
-     "MC-MED-T003"
+     "MC-MED-T002"
     ],
     "worst_severity": "medium"
    },
@@ -3923,7 +3905,6 @@
      "MC-MED-M006",
      "MC-MED-M009",
      "MC-MED-T004",
-     "MC-MED-T003",
      "MC-MED-T008",
      "MC-MED-T012",
      "MC-MED-T005",
@@ -3936,8 +3917,6 @@
    "etl:version-drift": {
     "status": "affected",
     "findings": [
-     "MC-MED-T003",
-     "MC-MED-T007",
      "MC-MED-C003",
      "MC-MED-E002",
      "MC-MED-E003",
@@ -3985,7 +3964,6 @@
     "status": "affected",
     "findings": [
      "CDSL-L003",
-     "CDSL-L004",
      "CDSL-L005",
      "CDSL-L007",
      "CDSL-T003"
@@ -4000,11 +3978,7 @@
     "worst_severity": "high"
    },
    "leakage:outcome-in-static": {
-    "status": "affected",
-    "findings": [
-     "CDSL-L004"
-    ],
-    "worst_severity": "high"
+    "status": "not-assessed"
    },
    "leakage:label-in-codes": {
     "status": "affected",
@@ -4270,11 +4244,7 @@
     "worst_severity": "high"
    },
    "etl:known-bug": {
-    "status": "affected",
-    "findings": [
-     "CDSL-L004"
-    ],
-    "worst_severity": "high"
+    "status": "not-assessed"
    },
    "etl:design-choice": {
     "status": "affected",
@@ -4292,7 +4262,6 @@
    "etl:version-drift": {
     "status": "affected",
     "findings": [
-     "CDSL-L004",
      "CDSL-L005",
      "CDSL-L006",
      "CDSL-T005",

@@ -426,6 +426,11 @@ findings:
   - {id: SICdb-S001, relation: related_to}
   verification: verified
   date_checked: '2026-12-08'
+  status: resolved
+  resolved_by: ['https://github.com/rvandewater/SICdb_MEDS/pull/28']
+  resolved_note: >-
+    Fixed in SICdb_MEDS 0.4.0. MEDS-DEV still pins 0.3.0 (see MEDS-DEV-S006), so MEDS-DEV builds keep the leak until
+    the pin moves.
 - id: SICdb-L002
   title: >-
     Death is 1-year mortality from each admission (PDMS, ORBIS and Statistics Austria); later deaths are absent,
@@ -632,6 +637,9 @@ findings:
   - {id: SICdb-E002, relation: related_to}
   verification: verified
   date_checked: '2026-12-08'
+  status: resolved
+  resolved_by: ['https://github.com/rvandewater/SICdb_MEDS/pull/31']
+  resolved_note: Fixed on main after 0.4.0; not in a release yet.
 - id: SICdb-L010
   title: >-
     The administered amount sits on the medication START event in ETL <= 0.4.0, revealing how long an infusion will
@@ -655,6 +663,9 @@ findings:
   - {id: SICdb-E002, relation: related_to}
   verification: verified
   date_checked: '2026-12-08'
+  status: resolved
+  resolved_by: ['https://github.com/rvandewater/SICdb_MEDS/pull/29']
+  resolved_note: Fixed on main after 0.4.0; not in a release yet.
 - id: SICdb-L011
   title: >-
     SAPS3 has no timestamp; the ETL stamps it at ICU admission although the score uses the first hour of ICU data
@@ -1021,6 +1032,9 @@ findings:
   - {id: SICdb-E002, relation: related_to}
   verification: verified
   date_checked: '2026-12-08'
+  status: resolved
+  resolved_by: ['https://github.com/rvandewater/SICdb_MEDS/pull/30']
+  resolved_note: Fixed on main after 0.4.0; not in a release yet.
 - id: SICdb-C009
   title: >-
     data_float_h.Val is a mean for most signals but a sum for quantitative ones, with no per-item flag

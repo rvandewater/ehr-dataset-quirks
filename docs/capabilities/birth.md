@@ -108,7 +108,7 @@ Evidence: [EV-1026](../evidence/MOVER.md#EV-1026) ([HowieRosier/MOVER_MEDS@9df0c
 
 Releases 0.3.0 and 0.4.0 emit no MEDS_BIRTH; age is a numeric AGE event at each ED arrival (perturbed by -2..+2 years per visit, clipped to 18-90). Unreleased main (0.5.0) replaces AGE with one estimated MEDS_BIRTH per patient (mean of Arrival_time - (Age + 0.5) years), accurate to a few years. All patients are adults.
 
-Limited by: [MC-MED-T002](../findings/MC-MED-T002.md) Age is perturbed by -2..+2 years independently at every visit and clipped to 18-90; there is no birth date; [MC-MED-T003](../findings/MC-MED-T003.md) ETL 0.3.0/0.4.0 emit a per-visit AGE event and no MEDS_BIRTH; unreleased main replaces AGE by one estimated MEDS_BIRTH
+Limited by: [MC-MED-T002](../findings/MC-MED-T002.md) Age is perturbed by -2..+2 years independently at every visit and clipped to 18-90; there is no birth date
 
 Evidence: [EV-1059](../evidence/MC-MED.md#EV-1059) ([rvandewater/MC_MED_MEDS@5434ebd: src/MC_MED_MEDS/configs/event_configs.yaml#L151-L162](https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L151-L162)), [EV-1060](../evidence/MC-MED.md#EV-1060) ([rvandewater/MC_MED_MEDS@d1ebee1: src/MC_MED_MEDS/configs/event_configs.yaml#L418-L435](https://github.com/rvandewater/MC_MED_MEDS/blob/d1ebee115ead990bda33c4aad6d4e5e3bb243c95/src/MC_MED_MEDS/configs/event_configs.yaml#L418-L435)), [EV-1058](../evidence/MC-MED.md#EV-1058) ([rvandewater/MC_MED_MEDS#25](https://github.com/rvandewater/MC_MED_MEDS/issues/25))
 

@@ -15,7 +15,7 @@ description: Documented errors and changes of source system or practice within t
 | [Known data errors](known-errors.md)<br>`quality:known-errors` | Documented data errors such as implausible values, duplicates, inconsistent records. | 102 | 18 | 0 | 3 |
 | [Change of source system or practice](source-system-change.md)<br>`quality:source-system-change` | A change of EHR or ICU system, or of recording practice, within the data period. | 19 | 7 | 1 | 13 |
 | [Limits of synthetic data](synthetic-fidelity.md)<br>`quality:synthetic-fidelity` | What a synthetic dataset's generator does not preserve from real records. | 13 | 2 | 0 | 19 |
-| [Events outside the stay or after death](events-outside-stay.md)<br>`quality:events-outside-stay` | Events recorded before admission, after discharge or after death. | 25 | 14 | 0 | 7 |
+| [Events outside the stay or after death](events-outside-stay.md)<br>`quality:events-outside-stay` | Events recorded before admission, after discharge or after death. | 24 | 14 | 0 | 7 |
 | [Documentation disagrees with data or code](documentation-drift.md)<br>`quality:documentation-drift` | Official documentation, papers and code disagree with each other or with the released data. | 55 | 16 | 0 | 5 |
 
 ## High-severity findings in this group (34)

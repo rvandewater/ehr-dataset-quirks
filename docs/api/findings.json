@@ -3,7 +3,7 @@
  "last_checked": "2026-12-09",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "schema": "api/finding.schema.json",
- "count": 1036,
+ "count": 1028,
  "findings": [
   {
    "id": "MIMIC-IV-L001",
@@ -28707,120 +28707,6 @@
    ]
   },
   {
-   "id": "SICdb-L001",
-   "dataset": "SICdb",
-   "dataset_title": "SICdb",
-   "category": "Information leakage",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/SICdb-L001/",
-   "title": "SURVIVAL_OBSERVATION_WINDOW at admission reveals death within a year in ETL <= 0.3.0, the version MEDS-DEV pins",
-   "statement": "cases.EstimatedSurvivalObservationTime is filled only on cases that carry an OffsetOfDeath (5,088 of 27,350 cases in 1.0.8), so the mere presence of the code SURVIVAL_OBSERVATION_WINDOW//<id> says the patient dies within the follow-up window. Up to SICdb-MEDS 0.3.0 the code was stamped at the case admission, before the prediction time of every task; a MEDS-DEV audit found SURVIVAL_OBSERVATION_WINDOW//3077 ('1 Year') among the top SHAP features of the abnormal-lab tasks. 0.4.0 moves it to the time of MEDS_DEATH. MEDS-DEV still pins 0.3.0 and has no mechanism to exclude a code from model inputs.",
-   "scope": "etl",
-   "dataset_version": "1.0.8",
-   "etl_version": "0.3.0 and earlier (0.1.0-0.3.0 config); fixed in 0.4.0 (commit 2621a12)",
-   "observed_in": [
-    "SICdb_MEDS@0.1.0",
-    "SICdb_MEDS@0.3.0",
-    "SICdb_MEDS@0.4.0"
-   ],
-   "mitigated_by": [
-    "SICdb_MEDS@0.4.0"
-   ],
-   "tables": [
-    "cases"
-   ],
-   "tags": [
-    "leakage:outcome-in-static",
-    "leakage:label-in-codes",
-    "etl:known-bug"
-   ],
-   "severity": "high",
-   "affects_tasks": [
-    "mortality",
-    "abnormal_lab",
-    "length_of_stay",
-    "readmission",
-    "icu_transfer",
-    "disease_progression",
-    "new_diagnosis/after_discharge_30d_blackout"
-   ],
-   "mitigation": "Build with SICdb-MEDS >= 0.4.0, or drop all SURVIVAL_OBSERVATION_WINDOW//* codes from model inputs when using a 0.1.0-0.3.0 build.",
-   "supported_by": [
-    "EV-0794",
-    "EV-0795",
-    "EV-0796",
-    "EV-0778",
-    "EV-0797"
-   ],
-   "related": [
-    {
-     "id": "SICdb-L002",
-     "relation": "related_to"
-    },
-    {
-     "id": "SICdb-S001",
-     "relation": "related_to"
-    }
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-08",
-   "evidence": [
-    {
-     "id": "EV-0794",
-     "type": "issue",
-     "url": "https://github.com/rvandewater/SICdb_MEDS/issues/27",
-     "title": "SICdb_MEDS#27: SURVIVAL_OBSERVATION_WINDOW is timed at admission but exists only for patients who die within a year",
-     "source": "rvandewater/SICdb_MEDS",
-     "source_date": "2026-11-27",
-     "accessed": "2026-12-08",
-     "summary": "'at admission, the presence of this code says \"this patient dies within a year\"'; found in the MEDS-DEV#388 audit as a top SHAP feature of the SICdb abnormal-lab tasks; 'MEDS-DEV has no way to apply such an exclusion'. Survival-window code at admission in <= 0.3.0. Survival-window leak found via SHAP in the MEDS-DEV audit."
-    },
-    {
-     "id": "EV-0795",
-     "type": "code",
-     "url": "https://github.com/rvandewater/SICdb_MEDS/blob/dc5d6d9f0679943ff566813ee0b24a167047a6f6/src/SICdb_MEDS/messy.yaml#L266-L275",
-     "title": "SICdb_MEDS 0.3.0 messy.yaml: cases.survival_observation_window event (time: $_adm)",
-     "source": "rvandewater/SICdb_MEDS",
-     "source_date": "2026-11-21",
-     "accessed": "2026-12-08",
-     "summary": "0.3.0: survival_observation_window has time: $_adm."
-    },
-    {
-     "id": "EV-0796",
-     "type": "code",
-     "url": "https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L266-L279",
-     "title": "SICdb_MEDS 0.4.0 messy.yaml: cases.survival_observation_window event",
-     "source": "rvandewater/SICdb_MEDS",
-     "source_date": "2026-11-27",
-     "accessed": "2026-12-08",
-     "summary": "0.4.0: time: $_death, comment 'Present on exactly the cases that carry an OffsetOfDeath (null-agreement 100%: 5,088 of the 27,350 cases in 1.0.8 ...)'. Survival-window code exists only on cases with a recorded death."
-    },
-    {
-     "id": "EV-0778",
-     "type": "release-notes",
-     "url": "https://github.com/rvandewater/SICdb_MEDS/blob/e1c27c6a3f045ff5b01c602762b783e8aaccf584/README.md#breaking-changes",
-     "title": "SICdb_MEDS README, Breaking changes section (Unreleased, 0.4.0, 0.3.0)",
-     "source": "rvandewater/SICdb_MEDS",
-     "source_date": "2026-12-08",
-     "accessed": "2026-12-08",
-     "summary": "0.3.0: 'CaseID is renamed icustay_id. The column holds the same value as before, cases.CaseID (one ICU admission)'. 0.4.0 (2026-11-27): 'SURVIVAL_OBSERVATION_WINDOW//... is placed at the death, not at the case admission (#27)'. 'Unreleased (after 0.4.0)': 'VITAL//<DataID> is placed at the end of the hour it aggregates, Offset + 1 h, not at its start.' 0.3.0: 'Diagnoses DIAGNOSIS//ICD10GM//<code> are now DIAGNOSIS//ICD//10GM//<code>'. 'Unreleased (after 0.4.0)' lists the three changes with their effect on the summary statistics (n_events 7,941,577 to 7,979,178). 0.3.0 (2026-11-20) breaking changes with the old/new code table and migration regexes. 0.4.0 moves SURVIVAL_OBSERVATION_WINDOW from the case admission to the death. Unreleased changes to VITAL timing and medication amount."
-    },
-    {
-     "id": "EV-0797",
-     "type": "code",
-     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/SICdb/requirements.txt",
-     "title": "MEDS-DEV src/MEDS_DEV/datasets/SICdb/requirements.txt (SICdb-MEDS==0.3.0)",
-     "source": "Medical-Event-Data-Standard/MEDS-DEV",
-     "source_date": "2026-12-08",
-     "accessed": "2026-12-08",
-     "summary": "MEDS-DEV pins SICdb-MEDS==0.3.0."
-    }
-   ],
-   "limits_capabilities": [
-    "death",
-    "label_leak_families"
-   ]
-  },
-  {
    "id": "SICdb-L002",
    "dataset": "SICdb",
    "dataset_title": "SICdb",
@@ -29307,113 +29193,6 @@
    ]
   },
   {
-   "id": "SICdb-L009",
-   "dataset": "SICdb",
-   "dataset_title": "SICdb",
-   "category": "Information leakage",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/SICdb-L009/",
-   "title": "Hourly VITAL values are stamped at the start of the hour they summarise in ETL <= 0.4.0 (up to 59 minutes of future)",
-   "statement": "A data_float_h row aggregates the minute values of the hour that starts at its Offset (minute i is at Offset + i*60 in SICdb's own unpack script). SICdb-MEDS up to and including 0.4.0 stamps VITAL//<DataID> at Offset, so a prediction made inside that hour sees the mean (or sum) of minutes that have not happened yet, and an input window ending at trigger + 24 h includes the hour that starts there. The fix (Offset + 3600) is merged on main but not released. MEDS-DEV's map predicates (VITAL//703, VITAL//706) are affected.",
-   "scope": "etl",
-   "dataset_version": "1.0.8",
-   "etl_version": "0.4.0 (commit 2621a12)",
-   "observed_in": [
-    "SICdb_MEDS@0.4.0"
-   ],
-   "tables": [
-    "data_float_h"
-   ],
-   "tags": [
-    "leakage:end-of-stay-timestamp",
-    "etl:known-bug",
-    "missing:sampling-aggregation"
-   ],
-   "severity": "medium",
-   "affects_tasks": [
-    "abnormal_lab/vital/hypotension/first_24h",
-    "mortality",
-    "length_of_stay"
-   ],
-   "mitigation": "Shift VITAL//* times by +1 hour when using a build of 0.4.0 or earlier.",
-   "supported_by": [
-    "EV-0805",
-    "EV-0806",
-    "EV-0807",
-    "EV-0808",
-    "EV-0778"
-   ],
-   "related": [
-    {
-     "id": "SICdb-M004",
-     "relation": "related_to"
-    },
-    {
-     "id": "SICdb-E002",
-     "relation": "related_to"
-    }
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-08",
-   "evidence": [
-    {
-     "id": "EV-0805",
-     "type": "pr",
-     "url": "https://github.com/rvandewater/SICdb_MEDS/pull/31",
-     "title": "SICdb_MEDS#31: Stamp hourly VITAL values at the end of their hour, not the start",
-     "source": "rvandewater/SICdb_MEDS",
-     "source_date": "2026-12-04",
-     "accessed": "2026-12-08",
-     "summary": "'A data_float_h row aggregates the hour that starts at Offset, so the value is known only at Offset + 1 h ... at Offset, a prediction made during the hour saw up to 59 minutes of its future'; names the MEDS-DEV hypotension task as affected. States that the hypotension cohort and labels change with the VITAL timing fix. Hourly values and their timestamp. Timing fix and its effect on the hypotension task."
-    },
-    {
-     "id": "EV-0806",
-     "type": "code",
-     "url": "https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L718-L777",
-     "title": "SICdb_MEDS 0.4.0 messy.yaml: data_float_h table (vital event)",
-     "source": "rvandewater/SICdb_MEDS",
-     "source_date": "2026-11-27",
-     "accessed": "2026-12-08",
-     "summary": "0.4.0: vital: time: $_t with _t = origin + OffsetAfterFirstAdmission + Offset. 'The rawdata blob is deliberately not read here'; vital: numeric_value: $Val, n_samples: $cnt. 'None of the 73 SignalFloat references carries a LOINC_code, so the LOINC parents below are added here, for the twelve DataIDs that a public source names'. parent_codes: 'LOINC//8867-4' if ReferenceGlobalID == '708'; 'ricu ... add 724 to heart rate, which stays without a parent here'. vital: code f\"VITAL//{$DataID}\", numeric_value: $Val, n_samples: $cnt; time at Offset in 0.4.0. parent_codes: 'LOINC//59408-5' for DataID 710; 'SpO2 is the monitor's pulse-oximetry signal (59408-5), not the blood-gas saturation (2708-6) that the laboratory table reports'."
-    },
-    {
-     "id": "EV-0807",
-     "type": "code",
-     "url": "https://github.com/rvandewater/SICdb_MEDS/blob/e1c27c6a3f045ff5b01c602762b783e8aaccf584/src/SICdb_MEDS/messy.yaml#L746-L823",
-     "title": "SICdb_MEDS main messy.yaml: data_float_h table (value at end of hour; unreleased)",
-     "source": "rvandewater/SICdb_MEDS",
-     "source_date": "2026-12-08",
-     "accessed": "2026-12-08",
-     "summary": "main: _tend adds 3600 seconds and vital uses time: $_tend. 'the DrugDosagePerHour rows of norepinephrine, propofol and remifentanil each equal the amount medication delivers in [Offset, Offset + 1 h) on 100% of rows'; 'A row with a single value (cnt 1: the NRS and RASS scores, SOFA, sparse signals)'; 'urine 50 per hour'."
-    },
-    {
-     "id": "EV-0808",
-     "type": "code",
-     "url": "https://github.com/nrodemund/sicdb/blob/44a27cc8dc7923917a7b07c01717a4e63e464ee4/Scripts/Unpack%20raw%20data/unpack.py",
-     "title": "nrodemund/sicdb Scripts/Unpack raw data/unpack.py (minute-data unpack script)",
-     "source": "nrodemund/sicdb",
-     "source_date": "2026-05-05",
-     "accessed": "2026-12-08",
-     "summary": "unpack.py: newrow[\"Offset\"] = t + i*60 for the i-th of the 60 minute values."
-    },
-    {
-     "id": "EV-0778",
-     "type": "release-notes",
-     "url": "https://github.com/rvandewater/SICdb_MEDS/blob/e1c27c6a3f045ff5b01c602762b783e8aaccf584/README.md#breaking-changes",
-     "title": "SICdb_MEDS README, Breaking changes section (Unreleased, 0.4.0, 0.3.0)",
-     "source": "rvandewater/SICdb_MEDS",
-     "source_date": "2026-12-08",
-     "accessed": "2026-12-08",
-     "summary": "0.3.0: 'CaseID is renamed icustay_id. The column holds the same value as before, cases.CaseID (one ICU admission)'. 0.4.0 (2026-11-27): 'SURVIVAL_OBSERVATION_WINDOW//... is placed at the death, not at the case admission (#27)'. 'Unreleased (after 0.4.0)': 'VITAL//<DataID> is placed at the end of the hour it aggregates, Offset + 1 h, not at its start.' 0.3.0: 'Diagnoses DIAGNOSIS//ICD10GM//<code> are now DIAGNOSIS//ICD//10GM//<code>'. 'Unreleased (after 0.4.0)' lists the three changes with their effect on the summary statistics (n_events 7,941,577 to 7,979,178). 0.3.0 (2026-11-20) breaking changes with the old/new code table and migration regexes. 0.4.0 moves SURVIVAL_OBSERVATION_WINDOW from the case admission to the death. Unreleased changes to VITAL timing and medication amount."
-    }
-   ],
-   "limits_capabilities": [
-    "time_of_day_resolution",
-    "map",
-    "spo2",
-    "label_leak_families"
-   ]
-  },
-  {
    "id": "SICdb-L007",
    "dataset": "SICdb",
    "dataset_title": "SICdb",
@@ -29486,82 +29265,6 @@
    "limits_capabilities": [
     "icu_discharge",
     "procedure_codes",
-    "label_leak_families"
-   ]
-  },
-  {
-   "id": "SICdb-L010",
-   "dataset": "SICdb",
-   "dataset_title": "SICdb",
-   "category": "Information leakage",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/SICdb-L010/",
-   "title": "The administered amount sits on the medication START event in ETL <= 0.4.0, revealing how long an infusion will run",
-   "statement": "medication.Amount is the 'full amount given regardless of time' of an entry; for a continuous entry it equals rate times duration and is known only when the entry ends. SICdb-MEDS up to 0.4.0 puts Amount on MEDICATION_ADMINISTRATION//START//<DrugID> (MEDICATION//<DrugID> before 0.3.0) next to MEDICATION_RATE at the same time, which together give the minutes until the next rate change, pause or stop for the 2,314,248 continuous rows. On main (unreleased) the amount moves to the END event. On every version a START is emitted only if Amount > 0.",
-   "scope": "etl",
-   "dataset_version": "1.0.8",
-   "etl_version": "0.4.0 (commit 2621a12)",
-   "observed_in": [
-    "SICdb_MEDS@0.4.0"
-   ],
-   "tables": [
-    "medication"
-   ],
-   "tags": [
-    "leakage:end-of-stay-timestamp",
-    "etl:known-bug",
-    "coding:value-conventions"
-   ],
-   "severity": "low",
-   "supported_by": [
-    "EV-0809",
-    "EV-0810",
-    "EV-0811"
-   ],
-   "related": [
-    {
-     "id": "SICdb-C008",
-     "relation": "related_to"
-    },
-    {
-     "id": "SICdb-E002",
-     "relation": "related_to"
-    }
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-08",
-   "evidence": [
-    {
-     "id": "EV-0809",
-     "type": "pr",
-     "url": "https://github.com/rvandewater/SICdb_MEDS/pull/29",
-     "title": "SICdb_MEDS#29: Put the administered amount on MEDICATION_ADMINISTRATION//END, not //START",
-     "source": "rvandewater/SICdb_MEDS",
-     "source_date": "2026-12-03",
-     "accessed": "2026-12-08",
-     "summary": "'For a continuous entry, that amount is known only when the entry ends ... 2,314,248 of the 5,129,423 START values tell a prediction made while the entry runs when it will end.'"
-    },
-    {
-     "id": "EV-0810",
-     "type": "code",
-     "url": "https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L544-L608",
-     "title": "SICdb_MEDS 0.4.0 messy.yaml: medication table (administration, medication_end, infusion_rate)",
-     "source": "rvandewater/SICdb_MEDS",
-     "source_date": "2026-11-27",
-     "accessed": "2026-12-08",
-     "summary": "0.4.0: administration (START) has numeric_value: $Amount. '0.23% of rows record Amount == 0, i.e. an order that delivered nothing; those emit no administration event.' 'd_references splits the 710 DrugIDs into Drug (561), Fluid (137), Food (9) and FoodKcal (3) -- that split rides along as the category metadata column'. 0.4.0 infusion_rate: unit: $ReferenceUnit; code emitted 'if $IsSingleDose == 0 and $AmountPerMinute > 0'."
-    },
-    {
-     "id": "EV-0811",
-     "type": "code",
-     "url": "https://github.com/rvandewater/SICdb_MEDS/blob/e1c27c6a3f045ff5b01c602762b783e8aaccf584/src/SICdb_MEDS/messy.yaml#L544-L636",
-     "title": "SICdb_MEDS main messy.yaml: medication table (amount on END, rate unit per minute; unreleased)",
-     "source": "rvandewater/SICdb_MEDS",
-     "source_date": "2026-12-08",
-     "accessed": "2026-12-08",
-     "summary": "main: numeric_value: $Amount is on medication_end; START carries EventID and IsSingleDose only; 'One trace of the end stays on the START: it is emitted only if Amount > 0'."
-    }
-   ],
-   "limits_capabilities": [
     "label_leak_families"
    ]
   },
@@ -29971,10 +29674,6 @@
    "related": [
     {
      "id": "SICdb-C009",
-     "relation": "related_to"
-    },
-    {
-     "id": "SICdb-L009",
      "relation": "related_to"
     }
    ],
@@ -31700,90 +31399,6 @@
    ]
   },
   {
-   "id": "SICdb-C008",
-   "dataset": "SICdb",
-   "dataset_title": "SICdb",
-   "category": "Coding systems, units and values",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/SICdb-C008/",
-   "title": "Medication Amount is per entry and AmountPerMinute a per-minute rate in the same unit; the rate unit was mislabelled until after 0.4.0",
-   "statement": "medication.Amount is the 'full amount given regardless of time' and AmountPerMinute the 'dosage per minute', both in the unit d_references gives for the drug. For a bolus AmountPerMinute merely restates Amount over the nominal 60 seconds. The ETL emits MEDICATION_RATE//<DrugID> only for continuous entries (IsSingleDose == 0), but up to 0.4.0 its unit in codes.parquet is the bare amount unit (e.g. mL instead of mL/min); main (unreleased) appends '/min'. ricu converts SICdb vasopressor rates with AmountPerMinute * 10^6 / weight.",
-   "scope": "etl",
-   "dataset_version": "1.0.8",
-   "etl_version": "0.4.0 (commit 2621a12)",
-   "observed_in": [
-    "SICdb_MEDS@0.4.0"
-   ],
-   "tables": [
-    "medication"
-   ],
-   "tags": [
-    "coding:value-conventions",
-    "missing:mixed-units",
-    "etl:known-bug"
-   ],
-   "severity": "medium",
-   "supported_by": [
-    "EV-0789",
-    "EV-0823",
-    "EV-0810",
-    "EV-0824"
-   ],
-   "related": [
-    {
-     "id": "SICdb-L010",
-     "relation": "related_to"
-    },
-    {
-     "id": "SICdb-E002",
-     "relation": "related_to"
-    }
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-08",
-   "evidence": [
-    {
-     "id": "EV-0789",
-     "type": "docs",
-     "url": "https://www.sicdb.com/Documentation/Medication_Data",
-     "title": "SICdb Documentation wiki: Medication Data (medication.csv.gz, known limitations)",
-     "source": "sicdb.com",
-     "source_date": null,
-     "accessed": "2026-12-08",
-     "summary": "'As the observed intensive care unity do not use perfusor telemetry all values are entered manually ... +/- 5 minutes in anaesthesia settings, +/- 5 minutes in resuscitation settings, +/- 15 minutes in intensive care settings'; 'a single dose is set to 60 second admission time. Each change of a continuous application will end the current entry and create a new one.' 'Due to liberal laws concerning drug names in Austria not all drugs are correctly labeled by their INN name and sometimes multiple proprietary products for the same substance are used. The SICDB Team used an algorithm to identify and unify the medication data. There may be special cases where this procedure failed, for example at compound antihypertensive drugs.' Amount: 'Full amount given regardless of time'; AmountPerMinute: 'Dosage per minute'; both 'Unity of measurement found in d_references'."
-    },
-    {
-     "id": "EV-0823",
-     "type": "pr",
-     "url": "https://github.com/rvandewater/SICdb_MEDS/pull/30",
-     "title": "SICdb_MEDS#30: MEDICATION_RATE's unit is the amount's unit per minute",
-     "source": "rvandewater/SICdb_MEDS",
-     "source_date": "2026-12-04",
-     "accessed": "2026-12-08",
-     "summary": "MEDICATION_RATE's unit 'was that ReferenceUnit as it stands ..., so a rate read as an amount. It is now ReferenceUnit followed by /min'."
-    },
-    {
-     "id": "EV-0810",
-     "type": "code",
-     "url": "https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L544-L608",
-     "title": "SICdb_MEDS 0.4.0 messy.yaml: medication table (administration, medication_end, infusion_rate)",
-     "source": "rvandewater/SICdb_MEDS",
-     "source_date": "2026-11-27",
-     "accessed": "2026-12-08",
-     "summary": "0.4.0: administration (START) has numeric_value: $Amount. '0.23% of rows record Amount == 0, i.e. an order that delivered nothing; those emit no administration event.' 'd_references splits the 710 DrugIDs into Drug (561), Fluid (137), Food (9) and FoodKcal (3) -- that split rides along as the category metadata column'. 0.4.0 infusion_rate: unit: $ReferenceUnit; code emitted 'if $IsSingleDose == 0 and $AmountPerMinute > 0'."
-    },
-    {
-     "id": "EV-0824",
-     "type": "code",
-     "url": "https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/R/callback-itm.R#L612-L623",
-     "title": "eth-mds/ricu R/callback-itm.R sic_dur and sic_rate_kg callbacks",
-     "source": "eth-mds/ricu",
-     "source_date": "2025-09-03",
-     "accessed": "2026-12-08",
-     "summary": "sic_rate_kg: val * 10^6 / weight, expanded between Offset and OffsetDrugEnd."
-    }
-   ]
-  },
-  {
    "id": "SICdb-C009",
    "dataset": "SICdb",
    "dataset_title": "SICdb",
@@ -32430,18 +32045,6 @@
    ],
    "related": [
     {
-     "id": "SICdb-L009",
-     "relation": "related_to"
-    },
-    {
-     "id": "SICdb-L010",
-     "relation": "related_to"
-    },
-    {
-     "id": "SICdb-C008",
-     "relation": "related_to"
-    },
-    {
      "id": "SICdb-S001",
      "relation": "related_to"
     }
@@ -32758,10 +32361,6 @@
     "EV-0778"
    ],
    "related": [
-    {
-     "id": "SICdb-L001",
-     "relation": "related_to"
-    },
     {
      "id": "SICdb-E002",
      "relation": "related_to"
@@ -39413,69 +39012,6 @@
    ]
   },
   {
-   "id": "INSPIRE-E002",
-   "dataset": "INSPIRE",
-   "dataset_title": "INSPIRE",
-   "category": "ETL particulars",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-E002/",
-   "title": "In ETL releases up to 1.2.0, a death registered on the day it happened is stamped at 00:00, before the actual death",
-   "statement": "Up to 1.2.0 MEDS_DEATH was the earlier of inhosp_death_time and allcause_death_time. Where the registration date equals the day of an in-hospital death, the event sat at midnight, hours before the true time, so same-day events appear after death and hourly labels fire early. It affects fewer than 20 patients and is fixed in 1.3.0, but 1.2.0 is the MEDS-DEV pin.",
-   "scope": "etl",
-   "dataset_version": "1.4.2",
-   "etl_version": "1.2.0 and earlier",
-   "observed_in": [
-    "INSPIRE_MEDS@1.2.0"
-   ],
-   "mitigated_by": [
-    "INSPIRE_MEDS@1.3.0"
-   ],
-   "tables": [
-    "operations"
-   ],
-   "tags": [
-    "etl:known-bug",
-    "time:placeholder-timestamps",
-    "quality:events-outside-stay"
-   ],
-   "severity": "low",
-   "affects_tasks": [
-    "mortality/decompensation",
-    "mortality/next_24h"
-   ],
-   "supported_by": [
-    "EV-1008",
-    "EV-1001"
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "evidence": [
-    {
-     "id": "EV-1008",
-     "type": "docs",
-     "url": "https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L418-L438",
-     "title": "INSPIRE_MEDS README, Breaking changes 1.3.0",
-     "source": "rvandewater/INSPIRE_MEDS",
-     "source_date": "2026-11-27",
-     "accessed": "2026-12-09",
-     "summary": "1.3.0: MEDS_BIRTH moves about half a year later (median 183.6 days) for all 99,886 births; MEDS_DEATH prefers the in-hospital time instead of the earlier of the two, moving fewer than 20 of 13,323 deaths."
-    },
-    {
-     "id": "EV-1001",
-     "type": "code",
-     "url": "https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/pre_MEDS.py",
-     "title": "src/INSPIRE_MEDS/pre_MEDS.py (inspire_subject_table pre-stage)",
-     "source": "rvandewater/INSPIRE_MEDS",
-     "source_date": "2026-11-27",
-     "accessed": "2026-12-09",
-     "summary": "Reduces operations to one row per subject: birth_age from the first admission's smallest age; death_min = coalesce(min inhosp_death_time, min allcause_death_time)."
-    }
-   ],
-   "limits_capabilities": [
-    "death",
-    "in_hospital_death"
-   ]
-  },
-  {
    "id": "INSPIRE-E004",
    "dataset": "INSPIRE",
    "dataset_title": "INSPIRE",
@@ -45264,10 +44800,6 @@
     {
      "id": "MC-MED-L008",
      "relation": "related_to"
-    },
-    {
-     "id": "MC-MED-T007",
-     "relation": "related_to"
     }
    ],
    "verification": "verified",
@@ -45333,12 +44865,6 @@
     "EV-1049",
     "EV-1058"
    ],
-   "related": [
-    {
-     "id": "MC-MED-T003",
-     "relation": "related_to"
-    }
-   ],
    "verification": "verified",
    "date_checked": "2026-12-09",
    "evidence": [
@@ -45378,104 +44904,6 @@
    ]
   },
   {
-   "id": "MC-MED-T003",
-   "dataset": "MC-MED",
-   "dataset_title": "MC-MED",
-   "category": "Time and structure",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MC-MED-T003/",
-   "title": "ETL 0.3.0/0.4.0 emit a per-visit AGE event and no MEDS_BIRTH; unreleased main replaces AGE by one estimated MEDS_BIRTH",
-   "statement": "In the released ETL (0.3.0, which MEDS-DEV pins, and 0.4.0) the perturbed age is a numeric AGE event at each ED arrival and no subject has MEDS_BIRTH, so MEDS tools that derive age from the birth code get nothing. On main (pyproject version 0.5.0, not tagged or on PyPI as of 2026-12-09) the mcmed_subject_birth pre-stage instead emits one MEDS_BIRTH per patient: the mean over the patient's visits of Arrival_time minus (Age + 0.5) years, leaving out ages of 18 and 90 unless the patient has no other. AGE is removed. Ages computed from that MEDS_BIRTH differ from the recorded per-visit Age by up to a few years (p1 to p99: -2.5 to +2.5 years for multi-visit patients), and single-visit patients' births are accurate only to a few years. Models trained on 0.4.0 output and on a 0.5.0 build see different age features.",
-   "scope": "etl",
-   "dataset_version": "1.0.1",
-   "etl_version": "main after 0.4.0 (commit d1ebee1, pyproject 0.5.0, unreleased)",
-   "observed_in": [
-    "MC_MED_MEDS@0.4.0"
-   ],
-   "tables": [
-    "visits"
-   ],
-   "tags": [
-    "etl:version-drift",
-    "etl:design-choice",
-    "time:age-capped"
-   ],
-   "severity": "medium",
-   "supported_by": [
-    "EV-1059",
-    "EV-1060",
-    "EV-1061",
-    "EV-1062",
-    "EV-1063"
-   ],
-   "related": [
-    {
-     "id": "MC-MED-T002",
-     "relation": "related_to"
-    },
-    {
-     "id": "MC-MED-E003",
-     "relation": "related_to"
-    }
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "evidence": [
-    {
-     "id": "EV-1059",
-     "type": "code",
-     "url": "https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L151-L162",
-     "title": "MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)",
-     "source": "rvandewater/MC_MED_MEDS",
-     "source_date": "2026-11-27",
-     "accessed": "2026-12-09",
-     "summary": "visits.age: code 'AGE', time Arrival_time, numeric_value $Age; header note: 'no birth date exists, so age is emitted as a numeric AGE event at each ED arrival and there is no MEDS_BIRTH'. visits.age block: code 'AGE'."
-    },
-    {
-     "id": "EV-1060",
-     "type": "code",
-     "url": "https://github.com/rvandewater/MC_MED_MEDS/blob/d1ebee115ead990bda33c4aad6d4e5e3bb243c95/src/MC_MED_MEDS/configs/event_configs.yaml#L418-L435",
-     "title": "MC_MED_MEDS main (d1ebee1) src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)",
-     "source": "rvandewater/MC_MED_MEDS",
-     "source_date": "2026-12-04",
-     "accessed": "2026-12-09",
-     "summary": "subject_birth.birth: code 'MEDS_BIRTH' at birth_time written by the mcmed_subject_birth pre-stage; the age event is gone. subject_birth.birth: MEDS_BIRTH (main only)."
-    },
-    {
-     "id": "EV-1061",
-     "type": "pr",
-     "url": "https://github.com/rvandewater/MC_MED_MEDS/pull/26",
-     "title": "MC_MED_MEDS PR #26: Replace per-visit AGE with one estimated MEDS_BIRTH per patient",
-     "source": "rvandewater/MC_MED_MEDS",
-     "source_date": "2026-11-30",
-     "accessed": "2026-12-09",
-     "summary": "'The per-visit AGE measurement is replaced by one estimated MEDS_BIRTH per patient'; full-release table: 70,545 / 70,545 subjects with MEDS_BIRTH; multi-visit p1/p10/p50/p90/p99 difference -2.5/-1.6/0.0/+1.6/+2.5 years. 'PMH//... events at the 2150-01-01 placeholder: 47 -> 0 (all now at the patient's first ED arrival)'; 'Events before MEDS_BIRTH: 50 -> a handful (fewer than 20), all PMH//... events with real dates'."
-    },
-    {
-     "id": "EV-1062",
-     "type": "docs",
-     "url": "https://github.com/rvandewater/MC_MED_MEDS/blob/d1ebee115ead990bda33c4aad6d4e5e3bb243c95/README.md#L341-L359",
-     "title": "MC_MED_MEDS main (d1ebee1) README",
-     "source": "rvandewater/MC_MED_MEDS",
-     "source_date": "2026-12-04",
-     "accessed": "2026-12-09",
-     "summary": "Breaking changes '0.5.0 (2026-12-01)': AGE replaced by MEDS_BIRTH. Breaking changes section headed '0.5.0 (2026-12-01)'."
-    },
-    {
-     "id": "EV-1063",
-     "type": "release-notes",
-     "url": "https://pypi.org/project/MC-MED-MEDS/",
-     "title": "PyPI: MC-MED-MEDS release history",
-     "source": "pypi.org",
-     "source_date": "2026-11-27",
-     "accessed": "2026-12-09",
-     "summary": "Latest version on PyPI is 0.4.0 (2026-11-27); no 0.5.0 release. Release history ends at 0.4.0 (2026-11-27)."
-    }
-   ],
-   "limits_capabilities": [
-    "birth"
-   ]
-  },
-  {
    "id": "MC-MED-T006",
    "dataset": "MC-MED",
    "dataset_title": "MC-MED",
@@ -45508,10 +44936,6 @@
    "related": [
     {
      "id": "MC-MED-L005",
-     "relation": "related_to"
-    },
-    {
-     "id": "MC-MED-T007",
      "relation": "related_to"
     }
    ],
@@ -45824,94 +45248,6 @@
     "ed_visit",
     "time_of_day_resolution",
     "spo2"
-   ]
-  },
-  {
-   "id": "MC-MED-T007",
-   "dataset": "MC-MED",
-   "dataset_title": "MC-MED",
-   "category": "Time and structure",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MC-MED-T007/",
-   "title": "PMH entries without a date sit at the placeholder 2150-01-01 in ETL 0.3.0/0.4.0 (moved to first ED arrival on main)",
-   "statement": "A missing Noted_date ('typically marked as 1900-01-01' in the source EHR) was de-identified to 2150-01-01, the start of the shifted timeline, instead of being shifted with the patient. Releases 0.3.0 and 0.4.0 place these PMH//... events at 2150-01-01, decades before the patient's visits; main (0.5.0, unreleased) places them at the patient's first ED arrival (47 events in v1.0.1). In either build the true date of those diagnoses is unknown. A handful of real-dated PMH entries also precede the estimated MEDS_BIRTH on main.",
-   "scope": "etl",
-   "dataset_version": "1.0.1",
-   "etl_version": "main after 0.4.0 (commit d1ebee1, pyproject 0.5.0, unreleased)",
-   "observed_in": [
-    "MC_MED_MEDS@0.4.0"
-   ],
-   "tables": [
-    "pmh"
-   ],
-   "tags": [
-    "time:placeholder-timestamps",
-    "etl:version-drift",
-    "leakage:deid-artefact"
-   ],
-   "severity": "low",
-   "supported_by": [
-    "EV-1053",
-    "EV-1070",
-    "EV-1071",
-    "EV-1061"
-   ],
-   "related": [
-    {
-     "id": "MC-MED-T006",
-     "relation": "related_to"
-    },
-    {
-     "id": "MC-MED-E003",
-     "relation": "related_to"
-    }
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "evidence": [
-    {
-     "id": "EV-1053",
-     "type": "paper",
-     "url": "https://www.nature.com/articles/s41597-025-05419-5",
-     "title": "Kansal et al., MC-MED, multimodal clinical monitoring in the emergency department. Sci Data 12, 1094 (2025)",
-     "source": "nature.com",
-     "source_date": "2025-07-01",
-     "accessed": "2026-12-09",
-     "summary": "Data Records: 'accessible through PhysioNet (where data can be downloaded by eligible researchers after signing a data use agreement) and Nightingale Open Science (where data can be analyzed on a secure cloud computing environment ...)'. Background & Summary: '118,385 adult ED visits to monitored beds of the Stanford Health Care ED between September 2020 and September 2022'; Methods repeat the patient count. Methods, Deidentification: 'We generated a time-shift value for each patient, measured in seconds, that is applied consistently to that patient's datetime fields ... anchored to new dates between 2150 and 2350, preserving the approximate seasonality of each patient's first visit ... time intervals between events in a patient's trajectory are preserved.' Deidentification: 'Age at time of visit was altered by adding or subtracting a uniformly random number of years ranging from 0 to 2. Adjusted ages below 18 ... were set to 18, and ages exceeding 90 were set to 90'; Technical Validation: 'ages were randomly perturbed by adding a number from {-2,-1,0,1,2} to the original age'. Technical Validation, check 6: 'some diagnoses had missing Noted_date in the pmh table (typically marked as 1900-01-01), for which the de-identified timestamp was set to 2150-01-01'. Technical Validation check 5: 'All event timestamps in a visit fall between arrival and departure times, with certain appropriate exceptions (e.g. results reported after ED departure).' 'time intervals between events in a patient's trajectory are preserved'. Deidentification of datetime fields. Two years from one Epic installation; no source-system change is documented."
-    },
-    {
-     "id": "EV-1070",
-     "type": "code",
-     "url": "https://github.com/rvandewater/MC_MED_MEDS/blob/d1ebee115ead990bda33c4aad6d4e5e3bb243c95/src/MC_MED_MEDS/configs/event_configs.yaml#L552-L576",
-     "title": "MC_MED_MEDS main (d1ebee1) src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)",
-     "source": "rvandewater/MC_MED_MEDS",
-     "source_date": "2026-12-04",
-     "accessed": "2026-12-09",
-     "summary": "pmh &noted_time: Arrival_time (min over the patient's visits) if $Noted_date[:10] == '2150-01-01' else Noted_date."
-    },
-    {
-     "id": "EV-1071",
-     "type": "code",
-     "url": "https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L535-L566",
-     "title": "MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)",
-     "source": "rvandewater/MC_MED_MEDS",
-     "source_date": "2026-11-27",
-     "accessed": "2026-12-09",
-     "summary": "0.4.0 pmh events use Noted_date directly, with no placeholder handling. 'pmh.csv writes ICD codes without the dot and labels them Dx10 / Dx9; the dot is restored (after the 3rd character, or the 4th for ICD-9 E codes)'."
-    },
-    {
-     "id": "EV-1061",
-     "type": "pr",
-     "url": "https://github.com/rvandewater/MC_MED_MEDS/pull/26",
-     "title": "MC_MED_MEDS PR #26: Replace per-visit AGE with one estimated MEDS_BIRTH per patient",
-     "source": "rvandewater/MC_MED_MEDS",
-     "source_date": "2026-11-30",
-     "accessed": "2026-12-09",
-     "summary": "'The per-visit AGE measurement is replaced by one estimated MEDS_BIRTH per patient'; full-release table: 70,545 / 70,545 subjects with MEDS_BIRTH; multi-visit p1/p10/p50/p90/p99 difference -2.5/-1.6/0.0/+1.6/+2.5 years. 'PMH//... events at the 2150-01-01 placeholder: 47 -> 0 (all now at the patient's first ED arrival)'; 'Events before MEDS_BIRTH: 50 -> a handful (fewer than 20), all PMH//... events with real dates'."
-    }
-   ],
-   "limits_capabilities": [
-    "longitudinal_history",
-    "diagnosis_codes_timestamped"
    ]
   },
   {
@@ -46584,14 +45920,6 @@
     "EV-0031"
    ],
    "related": [
-    {
-     "id": "MC-MED-T003",
-     "relation": "related_to"
-    },
-    {
-     "id": "MC-MED-T007",
-     "relation": "related_to"
-    },
     {
      "id": "MC-MED-E001",
      "relation": "related_to"
@@ -47642,116 +46970,6 @@
    ]
   },
   {
-   "id": "CDSL-L004",
-   "dataset": "CDSL",
-   "dataset_title": "CDSL",
-   "category": "Information leakage",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/CDSL-L004/",
-   "title": "In the pinned ETL 0.2.0, MECHANICAL_VENTILATION and INPATIENT_DIAGNOSIS sit at hospital admission and reveal the stay's course",
-   "statement": "patient_01.mechvent ('whether the patient was on mechanical ventilation during their stay') and diag_inpat (the COVID-related diagnosis of the admission) are stay-level summaries without a time. Up to 0.2.0 the ETL placed both at hospital admission, so every in-stay prediction saw them; both were top SHAP features of a task predicted 24 h into the stay. 0.3.0 moved them to hospital discharge. MEDS-DEV still pins 0.2.0, so builds made from the pin leak ventilation status into the in-hospital mortality, ICU-transfer and length-of-stay tasks.",
-   "scope": "etl",
-   "dataset_version": "1.0.0",
-   "etl_version": "0.2.0 (commit 20c64a4; pinned by MEDS-DEV)",
-   "observed_in": [
-    "CDSL_MEDS@0.2.0"
-   ],
-   "mitigated_by": [
-    "CDSL_MEDS@0.3.0"
-   ],
-   "tables": [
-    "patient_01"
-   ],
-   "tags": [
-    "leakage:outcome-in-static",
-    "leakage:late-timestamped-codes",
-    "etl:known-bug",
-    "etl:version-drift"
-   ],
-   "severity": "high",
-   "affects_tasks": [
-    "mortality/in_hospital",
-    "mortality/in_icu",
-    "icu_transfer/in_hospital/first_24h",
-    "length_of_stay/hospital",
-    "abnormal_lab"
-   ],
-   "mitigation": "Build with CDSL-MEDS >= 0.3.0, or drop MECHANICAL_VENTILATION and ^INPATIENT_DIAGNOSIS// from inputs when using a 0.2.0 build.",
-   "supported_by": [
-    "EV-1182",
-    "EV-1183",
-    "EV-1184",
-    "EV-1185",
-    "EV-0031"
-   ],
-   "related": [
-    {
-     "id": "CDSL-E001",
-     "relation": "related_to"
-    },
-    {
-     "id": "CDSL-L005",
-     "relation": "related_to"
-    }
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "evidence": [
-    {
-     "id": "EV-1182",
-     "type": "code",
-     "url": "https://github.com/rvandewater/CDSL_MEDS/blob/20c64a46450146f94165947e4ff84b180993eb68/src/CDSL_MEDS/event_configs.yaml#L116-L159",
-     "title": "CDSL_MEDS 0.2.0 src/CDSL_MEDS/event_configs.yaml (version pinned by MEDS-DEV)",
-     "source": "rvandewater/CDSL_MEDS",
-     "source_date": "2026-11-21",
-     "accessed": "2026-12-09",
-     "summary": "inpatient_diagnosis and mechanical_ventilation: time $admission_d_inpat; description 'placed at hospital admission, not at the start of ventilation'."
-    },
-    {
-     "id": "EV-1183",
-     "type": "issue",
-     "url": "https://github.com/rvandewater/CDSL_MEDS/issues/28",
-     "title": "CDSL_MEDS #28: MECHANICAL_VENTILATION and INPATIENT_DIAGNOSIS describe the whole stay but are timed at hospital admission",
-     "source": "rvandewater/CDSL_MEDS",
-     "source_date": "2026-11-27",
-     "accessed": "2026-12-09",
-     "summary": "'Placed at admission, both are visible to any model at every prediction time in the stay ... both codes were top SHAP features of a CDSL task predicted 24 hours into the stay'. Stay-level summaries at admission."
-    },
-    {
-     "id": "EV-1184",
-     "type": "code",
-     "url": "https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L145-L195",
-     "title": "CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml",
-     "source": "rvandewater/CDSL_MEDS",
-     "source_date": "2026-12-02",
-     "accessed": "2026-12-09",
-     "summary": "0.4.0: both at $discharge_date with comments citing #28. Timing comments."
-    },
-    {
-     "id": "EV-1185",
-     "type": "code",
-     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/requirements.txt",
-     "title": "MEDS-DEV datasets/CDSL/requirements.txt",
-     "source": "Medical-Event-Data-Standard/MEDS-DEV",
-     "source_date": "2026-12-08",
-     "accessed": "2026-12-09",
-     "summary": "'CDSL-MEDS==0.2.0'."
-    },
-    {
-     "id": "EV-0031",
-     "type": "pr",
-     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/484",
-     "title": "MEDS-DEV #484: Fail when a dataset was built by another ETL version than the pinned one",
-     "source": "Medical-Event-Data-Standard/MEDS-DEV",
-     "source_date": "2026-12-08",
-     "accessed": "2026-12-08",
-     "summary": "Lists MIMIC-IV pin 0.4.0 against build 0.5.0 used by an audit; proposes a version check. Table: MIMIC-IV pin 0.4.0, build used by the audit 0.5.0. Open. Open PR titled 'Fail when a dataset was built by another ETL version than the pinned one'. Table: AUMCdb pin 0.3.0, build used by the audit 0.4.0. Open PR; table of pins versus builds used. 'ALOTT, HiRID and NWICU match' (pin equals the build used by the audit). Proposed check reads the ETL version from dataset_version in metadata/dataset.json and compares it with the pin. Table 'Pin / Build used by the audit': SICdb 0.3.0 / 0.4.0; 'Nothing checks that the dataset a task is extracted from, or a model is run on, was built by that version'. INSPIRE is pinned at 1.2.0 while the audit for #449 ran on a 1.3.0 build; nothing currently checks the build version. Table 'Dataset | Pin | Build used by the audit': 'MC-MED | 0.3.0 | 0.5.0'. 'CDSL-MEDS 0.3.0 moved INPATIENT_DIAGNOSIS and MECHANICAL_VENTILATION from the admission to the discharge, because at admission they leaked the stay into every prediction. MEDS-DEV still pins 0.2.0.' Table row 'CDSL | 0.2.0 | 0.4.0' (pinned vs audited build). 'ALOTT, HiRID and NWICU match.' Open PR: fail when a dataset was built by another ETL version than the pinned one. Open. 'Nothing checks that the dataset a task is extracted from, or a model is run on, was built by that version'; table of nine datasets whose audit build was newer than the pin; result.json does not record the ETL version."
-    }
-   ],
-   "limits_capabilities": [
-    "label_leak_families"
-   ]
-  },
-  {
    "id": "CDSL-L005",
    "dataset": "CDSL",
    "dataset_title": "CDSL",
@@ -47790,10 +47008,6 @@
     "EV-1188"
    ],
    "related": [
-    {
-     "id": "CDSL-L004",
-     "relation": "related_to"
-    },
     {
      "id": "CDSL-T002",
      "relation": "related_to"
@@ -48306,12 +47520,6 @@
    "supported_by": [
     "EV-1157",
     "EV-1199"
-   ],
-   "related": [
-    {
-     "id": "CDSL-L004",
-     "relation": "related_to"
-    }
    ],
    "verification": "verified",
    "date_checked": "2026-12-09",
@@ -49465,10 +48673,6 @@
     "EV-0031"
    ],
    "related": [
-    {
-     "id": "CDSL-L004",
-     "relation": "related_to"
-    },
     {
      "id": "CDSL-L006",
      "relation": "related_to"

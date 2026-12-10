@@ -56,7 +56,6 @@ Limits these capabilities for defining tasks on this dataset:
 - Related: [SICdb-L003](SICdb-L003.md) ([SICdb](../datasets/SICdb.md)) MEDS-DEV lists SICdb for mortality horizons that exceed the 1-year-from-admission death follow-up
 - Related: [SICdb-L004](SICdb-L004.md) ([SICdb](../datasets/SICdb.md)) Out-of-hospital deaths of non-Austrian residents are under-ascertained
 - Related: [SICdb-I004](SICdb-I004.md) ([SICdb](../datasets/SICdb.md)) OffsetOfDeath changed meaning in 1.0.5: from in-hospital mortality to 1-year all-cause mortality
-- Related: [SICdb-L001](SICdb-L001.md) ([SICdb](../datasets/SICdb.md)) SURVIVAL_OBSERVATION_WINDOW at admission reveals death within a year in ETL &lt;= 0.3.0, the version MEDS-DEV pins
 - Related: [SICdb-T003](SICdb-T003.md) ([SICdb](../datasets/SICdb.md)) The real admission year survives as an ADMISSION_YEAR//&lt;yyyy> event at each case admission
 - Related: [SICdb-E005](SICdb-E005.md) ([SICdb](../datasets/SICdb.md)) One MEDS_DEATH per subject is obtained by collapsing identical per-case death rows; deaths are case-relative offsets
 

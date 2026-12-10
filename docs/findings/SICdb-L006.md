@@ -73,7 +73,6 @@ Other datasets with findings under [`leakage:label-in-codes`](../problems/leakag
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-L004](K-MIMIC-L004.md) The discharge location carries the outcome: HOSPITAL_DISCHARGE//Died
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L001](OMOP-L001.md) OMOP sources place billing and discharge diagnoses at visit start; OMOP_MEDS moves them to visit end since 0.7.0
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-L004](MEDS-DEV-L004.md) The phenotyping tasks were removed on 8 December 2026 because their label lay before the prediction time; [MEDS-DEV-L006](MEDS-DEV-L006.md) Deaths at or before the prediction time were a shortcut in new-diagnosis and progression tasks until the 2026-11 audit
-- *This dataset*: [SICdb-L001](SICdb-L001.md)
 
 Other datasets with findings under [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) (17):
 
@@ -94,7 +93,7 @@ Other datasets with findings under [`leakage:end-of-stay-timestamp`](../problems
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-T004](K-MIMIC-T004.md) Diagnoses and ICD procedures are timed at hospital discharge (K_MIMIC_MEDS)
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L004](OMOP-L004.md) meds_etl stores the visit end as an 'end' column on the admission row
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T001](MEDS-DEV-T001.md) ACES merges all rows of a subject at one timestamp into a single event, so order within a timestamp does not exist; [MEDS-DEV-T003](MEDS-DEV-T003.md) prediction_time is inclusive: a prediction at a discharge timestamp may use everything stamped at that timestamp
-- *This dataset*: [SICdb-L008](SICdb-L008.md), [SICdb-L009](SICdb-L009.md), [SICdb-L007](SICdb-L007.md), [SICdb-L010](SICdb-L010.md)
+- *This dataset*: [SICdb-L008](SICdb-L008.md), [SICdb-L007](SICdb-L007.md)
 
 ## Record
 

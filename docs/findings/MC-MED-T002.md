@@ -38,8 +38,6 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-- Related: [MC-MED-T003](MC-MED-T003.md) ([MC-MED](../datasets/MC-MED.md)) ETL 0.3.0/0.4.0 emit a per-visit AGE event and no MEDS_BIRTH; unreleased main replaces AGE by one estimated MEDS_BIRTH
-
 Other datasets with findings under [`time:age-capped`](../problems/time/age-capped.md) (16):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-T003](MIMIC-IV-T003.md) Ages over 89 are recorded as 91; the ETL derives a year-precision birth date from anchor_year minus anchor_age
@@ -58,7 +56,6 @@ Other datasets with findings under [`time:age-capped`](../problems/time/age-capp
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-M003](INSPECT-M003.md) Adults only, age capped: under 18 and 90 or older removed
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-M002](MedAlign-M002.md) Patients aged 90 or older are removed; HIV results and provider identifiers are redacted
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T007](MEDS-DEV-T007.md) The child exclusion of the first-24h lab tasks is a 'no birth event in the last 6570 days' window and needs a birth event
-- *This dataset*: [MC-MED-T003](MC-MED-T003.md)
 
 Other datasets with findings under [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) (10):
 
@@ -72,7 +69,7 @@ Other datasets with findings under [`leakage:deid-artefact`](../problems/leakage
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-L002](EHRSHOT-L002.md) Every patient's dates are shifted by one random offset into 2100-2200; real calendar time is not recoverable; [EHRSHOT-I004](EHRSHOT-I004.md) Person IDs are the source database's IDs; the same patients may appear in INSPECT and MedAlign
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L006](INSPECT-L006.md) Dates are shifted per patient (2100-2200 style); image, report and EHR are linked only through mapping files
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-L004](MedAlign-L004.md) Same STARR-OMOP source as EHRSHOT and INSPECT and as Stanford-pretrained models; overlap is undocumented; [MedAlign-L005](MedAlign-L005.md) Dates are jittered per patient; intervals are preserved; [MedAlign-L006](MedAlign-L006.md) Note text is de-identified by hiding in plain sight: names and identifiers are replaced with realistic surrogates
-- *This dataset*: [MC-MED-T001](MC-MED-T001.md), [MC-MED-T007](MC-MED-T007.md)
+- *This dataset*: [MC-MED-T001](MC-MED-T001.md)
 
 Other datasets with findings under [`quality:documentation-drift`](../problems/quality/documentation-drift.md) (15):
 

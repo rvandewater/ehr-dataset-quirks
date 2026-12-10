@@ -55,16 +55,15 @@ Other datasets with findings under [`leakage:future-info-static`](../problems/le
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T005](MEDS-DEV-T005.md) Static (null-time) rows are dropped by ACES unless used as patient_demographics, but every model sample can read them
 - *This dataset*: [OMOP-L004](OMOP-L004.md), [OMOP-L006](OMOP-L006.md)
 
-Other datasets with findings under [`leakage:outcome-in-static`](../problems/leakage/outcome-in-static.md) (12):
+Other datasets with findings under [`leakage:outcome-in-static`](../problems/leakage/outcome-in-static.md) (11):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L004](MIMIC-IV-L004.md) DRG events carry APR-DRG severity and risk-of-mortality subclasses as extension columns; [MIMIC-IV-L005](MIMIC-IV-L005.md) The admissions row holds the stay's outcome (deathtime, discharge_location, hospital_expire_flag) next to admission data
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-E006](MIMIC-III-E006.md) No outcome flags are emitted as static or admission-time events; only GENDER is static
 - [eICU-CRD](../datasets/eICU.md): [eICU-L011](eICU-L011.md) APACHE tables hold actual outcomes next to predictions and carry no timestamp; the ETL leaves them out; [eICU-L012](eICU-L012.md) Patient-table outcome fields sit on the admission row; the ETL emits them only at discharge time
 - [AmsterdamUMCdb](../datasets/AUMCdb.md): [AUMCdb-L006](AUMCdb-L006.md) The admission code contains 'location' (IC, MC, IC&MC, MC&IC), which describes the whole stay including a later transfer; [AUMCdb-L011](AUMCdb-L011.md) The admissions row holds outcomes (lengthofstay, dischargedat, destination, dateofdeath); the ETL does not emit them at admission
 - [HiRID](../datasets/HiRID.md): [HiRID-L004](HiRID-L004.md) discharge_status is an outcome stored in the static patient table; do not load it as a static feature
-- [SICdb](../datasets/SICdb.md): [SICdb-L001](SICdb-L001.md) SURVIVAL_OBSERVATION_WINDOW at admission reveals death within a year in ETL &lt;= 0.3.0, the version MEDS-DEV pins; [SICdb-L007](SICdb-L007.md) Whole-stay summaries (CRRT hours, KDIGO AKI stage, interventions, hospital stay length) sit on the case row; [SICdb-L011](SICdb-L011.md) SAPS3 has no timestamp; the ETL stamps it at ICU admission although the score uses the first hour of ICU data
+- [SICdb](../datasets/SICdb.md): [SICdb-L007](SICdb-L007.md) Whole-stay summaries (CRRT hours, KDIGO AKI stage, interventions, hospital stay length) sit on the case row; [SICdb-L011](SICdb-L011.md) SAPS3 has no timestamp; the ETL stamps it at ICU admission although the score uses the first hour of ICU data
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-L003](MC-MED-L003.md) HOSPITAL_DISCHARGE carries the discharge disposition in the code (including Expired) and the hospital LOS as value; [MC-MED-L006](MC-MED-L006.md) visits.csv has next-visit outcome and visit-count columns on each row; the ETL does not extract them
-- [CDSL](../datasets/CDSL.md): [CDSL-L004](CDSL-L004.md) In the pinned ETL 0.2.0, MECHANICAL_VENTILATION and INPATIENT_DIAGNOSIS sit at hospital admission and reveal the stay's course
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-L003](ALOTT-L003.md) Admission and discharge codes embed admission type, source and discharge destination; reason for visit is in text_value
 - [PIC](../datasets/PICdb.md): [PICdb-L005](PICdb-L005.md) Source rows carry HOSPITAL_EXPIRE_FLAG and EXPIRE_FLAG; the ETL does not emit them
 - [Zigong](../datasets/Zigong.md): [Zigong-L004](Zigong-L004.md) dtICD.Status_Discharge is 'dead' on every diagnosis of a patient who died; the ETL keeps it as an event column

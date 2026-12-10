@@ -125,6 +125,10 @@ findings:
   - {id: MC-MED-E003, relation: related_to}
   verification: verified
   date_checked: '2026-12-09'
+  status: resolved
+  resolved_by: ['https://github.com/rvandewater/MC_MED_MEDS/pull/26']
+  resolved_note: >-
+    Fixed on main (0.5.0, not yet tagged): one estimated MEDS_BIRTH per patient replaces per-visit AGE.
 - id: MC-MED-T004
   title: >-
     No hospital discharge timestamp: only a whole-day Hosp_LOS; the ETL reconstructs discharge to about one day
@@ -222,6 +226,9 @@ findings:
   - {id: MC-MED-E003, relation: related_to}
   verification: verified
   date_checked: '2026-12-09'
+  status: resolved
+  resolved_by: ['https://github.com/rvandewater/MC_MED_MEDS/pull/26']
+  resolved_note: 'Fixed on main (0.5.0, not yet tagged): undated PMH entries no longer sit at 2150-01-01.'
 - id: MC-MED-T008
   title: >-
     One CSN is an ED visit plus any admission that follows; every visit gets hadm_id, and there is no ICU-stay id

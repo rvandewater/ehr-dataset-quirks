@@ -16,7 +16,7 @@ description: Which vocabularies identify events, how they change within a datase
 | [ICD versions and national variants](icd-version-mix.md)<br>`coding:icd-version-mix` | Diagnosis and procedure codes in more than one ICD version or in a national variant. | 15 | 14 | 5 | 2 |
 | [Standard vocabularies](standard-vocab.md)<br>`coding:standard-vocab` | Whether LOINC, SNOMED CT, RxNorm, ATC or OMOP concepts are available, and how completely. | 56 | 20 | 0 | 1 |
 | [Free text and non-English content used as codes](free-text.md)<br>`coding:free-text` | Free-text or semi-structured fields used as codes, and content in languages other than English. | 40 | 16 | 0 | 5 |
-| [Value conventions](value-conventions.md)<br>`coding:value-conventions` | Value encodings that need care, such as categorical values as numbers, numbers as text, rates versus amounts. | 97 | 21 | 0 | 0 |
+| [Value conventions](value-conventions.md)<br>`coding:value-conventions` | Value encodings that need care, such as categorical values as numbers, numbers as text, rates versus amounts. | 95 | 21 | 0 | 0 |
 
 ## High-severity findings in this group (20)
 

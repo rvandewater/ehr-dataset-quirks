@@ -168,8 +168,7 @@
     "title": "Fail when a dataset was built by another ETL version than the pinned one",
     "takeaway": "CDSL pinned at 0.2.0 but audited on 0.4.0; 0.3.0 moved leaking events.",
     "findings": [
-     "CDSL-E001",
-     "CDSL-L004"
+     "CDSL-E001"
     ]
    },
    {
@@ -263,9 +262,7 @@
     "url": "https://github.com/rvandewater/CDSL_MEDS/pull/29",
     "title": "Place MECHANICAL_VENTILATION and INPATIENT_DIAGNOSIS at hospital discharge",
     "takeaway": "Fix for #28, released in 0.3.0.",
-    "findings": [
-     "CDSL-L004"
-    ]
+    "findings": []
    },
    {
     "date": "2026-11-27",
@@ -277,7 +274,6 @@
     "title": "MECHANICAL_VENTILATION and INPATIENT_DIAGNOSIS describe the whole stay but are timed at hospital admission",
     "takeaway": "Stay-level summaries leaked at admission up to 0.2.0.",
     "findings": [
-     "CDSL-L004",
      "CDSL-M005"
     ]
    },
@@ -897,116 +893,6 @@
    ]
   },
   {
-   "id": "CDSL-L004",
-   "dataset": "CDSL",
-   "dataset_title": "CDSL",
-   "category": "Information leakage",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/CDSL-L004/",
-   "title": "In the pinned ETL 0.2.0, MECHANICAL_VENTILATION and INPATIENT_DIAGNOSIS sit at hospital admission and reveal the stay's course",
-   "statement": "patient_01.mechvent ('whether the patient was on mechanical ventilation during their stay') and diag_inpat (the COVID-related diagnosis of the admission) are stay-level summaries without a time. Up to 0.2.0 the ETL placed both at hospital admission, so every in-stay prediction saw them; both were top SHAP features of a task predicted 24 h into the stay. 0.3.0 moved them to hospital discharge. MEDS-DEV still pins 0.2.0, so builds made from the pin leak ventilation status into the in-hospital mortality, ICU-transfer and length-of-stay tasks.",
-   "scope": "etl",
-   "dataset_version": "1.0.0",
-   "etl_version": "0.2.0 (commit 20c64a4; pinned by MEDS-DEV)",
-   "observed_in": [
-    "CDSL_MEDS@0.2.0"
-   ],
-   "mitigated_by": [
-    "CDSL_MEDS@0.3.0"
-   ],
-   "tables": [
-    "patient_01"
-   ],
-   "tags": [
-    "leakage:outcome-in-static",
-    "leakage:late-timestamped-codes",
-    "etl:known-bug",
-    "etl:version-drift"
-   ],
-   "severity": "high",
-   "affects_tasks": [
-    "mortality/in_hospital",
-    "mortality/in_icu",
-    "icu_transfer/in_hospital/first_24h",
-    "length_of_stay/hospital",
-    "abnormal_lab"
-   ],
-   "mitigation": "Build with CDSL-MEDS >= 0.3.0, or drop MECHANICAL_VENTILATION and ^INPATIENT_DIAGNOSIS// from inputs when using a 0.2.0 build.",
-   "supported_by": [
-    "EV-1182",
-    "EV-1183",
-    "EV-1184",
-    "EV-1185",
-    "EV-0031"
-   ],
-   "related": [
-    {
-     "id": "CDSL-E001",
-     "relation": "related_to"
-    },
-    {
-     "id": "CDSL-L005",
-     "relation": "related_to"
-    }
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "evidence": [
-    {
-     "id": "EV-1182",
-     "type": "code",
-     "url": "https://github.com/rvandewater/CDSL_MEDS/blob/20c64a46450146f94165947e4ff84b180993eb68/src/CDSL_MEDS/event_configs.yaml#L116-L159",
-     "title": "CDSL_MEDS 0.2.0 src/CDSL_MEDS/event_configs.yaml (version pinned by MEDS-DEV)",
-     "source": "rvandewater/CDSL_MEDS",
-     "source_date": "2026-11-21",
-     "accessed": "2026-12-09",
-     "summary": "inpatient_diagnosis and mechanical_ventilation: time $admission_d_inpat; description 'placed at hospital admission, not at the start of ventilation'."
-    },
-    {
-     "id": "EV-1183",
-     "type": "issue",
-     "url": "https://github.com/rvandewater/CDSL_MEDS/issues/28",
-     "title": "CDSL_MEDS #28: MECHANICAL_VENTILATION and INPATIENT_DIAGNOSIS describe the whole stay but are timed at hospital admission",
-     "source": "rvandewater/CDSL_MEDS",
-     "source_date": "2026-11-27",
-     "accessed": "2026-12-09",
-     "summary": "'Placed at admission, both are visible to any model at every prediction time in the stay ... both codes were top SHAP features of a CDSL task predicted 24 hours into the stay'. Stay-level summaries at admission."
-    },
-    {
-     "id": "EV-1184",
-     "type": "code",
-     "url": "https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L145-L195",
-     "title": "CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml",
-     "source": "rvandewater/CDSL_MEDS",
-     "source_date": "2026-12-02",
-     "accessed": "2026-12-09",
-     "summary": "0.4.0: both at $discharge_date with comments citing #28. Timing comments."
-    },
-    {
-     "id": "EV-1185",
-     "type": "code",
-     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/requirements.txt",
-     "title": "MEDS-DEV datasets/CDSL/requirements.txt",
-     "source": "Medical-Event-Data-Standard/MEDS-DEV",
-     "source_date": "2026-12-08",
-     "accessed": "2026-12-09",
-     "summary": "'CDSL-MEDS==0.2.0'."
-    },
-    {
-     "id": "EV-0031",
-     "type": "pr",
-     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/484",
-     "title": "MEDS-DEV #484: Fail when a dataset was built by another ETL version than the pinned one",
-     "source": "Medical-Event-Data-Standard/MEDS-DEV",
-     "source_date": "2026-12-08",
-     "accessed": "2026-12-08",
-     "summary": "Lists MIMIC-IV pin 0.4.0 against build 0.5.0 used by an audit; proposes a version check. Table: MIMIC-IV pin 0.4.0, build used by the audit 0.5.0. Open. Open PR titled 'Fail when a dataset was built by another ETL version than the pinned one'. Table: AUMCdb pin 0.3.0, build used by the audit 0.4.0. Open PR; table of pins versus builds used. 'ALOTT, HiRID and NWICU match' (pin equals the build used by the audit). Proposed check reads the ETL version from dataset_version in metadata/dataset.json and compares it with the pin. Table 'Pin / Build used by the audit': SICdb 0.3.0 / 0.4.0; 'Nothing checks that the dataset a task is extracted from, or a model is run on, was built by that version'. INSPIRE is pinned at 1.2.0 while the audit for #449 ran on a 1.3.0 build; nothing currently checks the build version. Table 'Dataset | Pin | Build used by the audit': 'MC-MED | 0.3.0 | 0.5.0'. 'CDSL-MEDS 0.3.0 moved INPATIENT_DIAGNOSIS and MECHANICAL_VENTILATION from the admission to the discharge, because at admission they leaked the stay into every prediction. MEDS-DEV still pins 0.2.0.' Table row 'CDSL | 0.2.0 | 0.4.0' (pinned vs audited build). 'ALOTT, HiRID and NWICU match.' Open PR: fail when a dataset was built by another ETL version than the pinned one. Open. 'Nothing checks that the dataset a task is extracted from, or a model is run on, was built by that version'; table of nine datasets whose audit build was newer than the pin; result.json does not record the ETL version."
-    }
-   ],
-   "limits_capabilities": [
-    "label_leak_families"
-   ]
-  },
-  {
    "id": "CDSL-L005",
    "dataset": "CDSL",
    "dataset_title": "CDSL",
@@ -1045,10 +931,6 @@
     "EV-1188"
    ],
    "related": [
-    {
-     "id": "CDSL-L004",
-     "relation": "related_to"
-    },
     {
      "id": "CDSL-T002",
      "relation": "related_to"
@@ -1561,12 +1443,6 @@
    "supported_by": [
     "EV-1157",
     "EV-1199"
-   ],
-   "related": [
-    {
-     "id": "CDSL-L004",
-     "relation": "related_to"
-    }
    ],
    "verification": "verified",
    "date_checked": "2026-12-09",
@@ -2720,10 +2596,6 @@
     "EV-0031"
    ],
    "related": [
-    {
-     "id": "CDSL-L004",
-     "relation": "related_to"
-    },
     {
      "id": "CDSL-L006",
      "relation": "related_to"
@@ -4064,7 +3936,6 @@
     "code_pattern": "MECHANICAL_VENTILATION ; ^INPATIENT_DIAGNOSIS//.* ; ^(DIAGNOSIS|PROCEDURE|NEOPLASM)//.* ; ^MEDICATION//(START|END)//.* ; ^HOSPITAL_DISCHARGE//.*",
     "caveats": "Exclude or re-time: MECHANICAL_VENTILATION and ^INPATIENT_DIAGNOSIS// (at admission in 0.2.0 builds); ^(DIAGNOSIS|PROCEDURE|NEOPLASM)// (at discharge; 1970 before 0.2.0); ^HOSPITAL_DISCHARGE// (destination incl. Death); ^MEDICATION//(START|END)// (00:00 of their date; END codes mark imminent death); the START numeric value (course-average dose); LAB events (request time).",
     "findings": [
-     "CDSL-L004",
      "CDSL-L005",
      "CDSL-L006",
      "CDSL-T003",
@@ -4996,7 +4867,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-T002",
@@ -5013,7 +4883,7 @@
        "CDSL-T005",
        "CDSL-T006"
       ],
-      "n_high_threats": 8
+      "n_high_threats": 7
      },
      "abnormal_lab/blood_chemistry/elevated_creatinine/until_discharge_after_24h": {
       "status": "listed",
@@ -5033,7 +4903,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-T002",
@@ -5048,7 +4917,7 @@
        "CDSL-C002",
        "CDSL-T006"
       ],
-      "n_high_threats": 8
+      "n_high_threats": 7
      },
      "abnormal_lab/blood_chemistry/hyperkalemia/next_result_mild_or_worse": {
       "status": "missing-predicates",
@@ -5066,7 +4935,6 @@
       ],
       "threats": [
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-T002",
@@ -5079,7 +4947,7 @@
        "CDSL-S002",
        "CDSL-C002"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "abnormal_lab/blood_chemistry/hyperkalemia/next_result_moderate_or_worse": {
       "status": "missing-predicates",
@@ -5097,7 +4965,6 @@
       ],
       "threats": [
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-T002",
@@ -5110,7 +4977,7 @@
        "CDSL-S002",
        "CDSL-C002"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "abnormal_lab/blood_chemistry/hyperkalemia/next_result_severe": {
       "status": "missing-predicates",
@@ -5128,7 +4995,6 @@
       ],
       "threats": [
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-T002",
@@ -5141,7 +5007,7 @@
        "CDSL-S002",
        "CDSL-C002"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "abnormal_lab/blood_chemistry/hypoglycemia/next_result_mild_or_worse": {
       "status": "missing-predicates",
@@ -5159,7 +5025,6 @@
       ],
       "threats": [
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-M002",
@@ -5173,7 +5038,7 @@
        "CDSL-S002",
        "CDSL-C002"
       ],
-      "n_high_threats": 8
+      "n_high_threats": 7
      },
      "abnormal_lab/blood_chemistry/hypoglycemia/next_result_moderate_or_worse": {
       "status": "missing-predicates",
@@ -5191,7 +5056,6 @@
       ],
       "threats": [
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-M002",
@@ -5205,7 +5069,7 @@
        "CDSL-S002",
        "CDSL-C002"
       ],
-      "n_high_threats": 8
+      "n_high_threats": 7
      },
      "abnormal_lab/blood_chemistry/hypoglycemia/next_result_severe": {
       "status": "missing-predicates",
@@ -5223,7 +5087,6 @@
       ],
       "threats": [
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-M002",
@@ -5237,7 +5100,7 @@
        "CDSL-S002",
        "CDSL-C002"
       ],
-      "n_high_threats": 8
+      "n_high_threats": 7
      },
      "abnormal_lab/blood_chemistry/hyponatremia/first_24h": {
       "status": "predicates-defined",
@@ -5260,7 +5123,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-T002",
@@ -5277,7 +5139,7 @@
        "CDSL-T005",
        "CDSL-T006"
       ],
-      "n_high_threats": 8
+      "n_high_threats": 7
      },
      "abnormal_lab/blood_chemistry/hyponatremia/next_result_mild_or_worse": {
       "status": "missing-predicates",
@@ -5295,7 +5157,6 @@
       ],
       "threats": [
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-T002",
@@ -5308,7 +5169,7 @@
        "CDSL-S002",
        "CDSL-C002"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "abnormal_lab/blood_chemistry/hyponatremia/next_result_moderate_or_worse": {
       "status": "missing-predicates",
@@ -5326,7 +5187,6 @@
       ],
       "threats": [
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-T002",
@@ -5339,7 +5199,7 @@
        "CDSL-S002",
        "CDSL-C002"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "abnormal_lab/blood_chemistry/hyponatremia/next_result_severe": {
       "status": "missing-predicates",
@@ -5357,7 +5217,6 @@
       ],
       "threats": [
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-T002",
@@ -5370,7 +5229,7 @@
        "CDSL-S002",
        "CDSL-C002"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "abnormal_lab/blood_chemistry/hyponatremia/until_discharge_after_24h": {
       "status": "listed",
@@ -5390,7 +5249,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-T002",
@@ -5405,7 +5263,7 @@
        "CDSL-C002",
        "CDSL-T006"
       ],
-      "n_high_threats": 8
+      "n_high_threats": 7
      },
      "abnormal_lab/blood_chemistry/metabolic_acidosis/first_24h": {
       "status": "predicates-defined",
@@ -5429,7 +5287,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-T002",
@@ -5446,7 +5303,7 @@
        "CDSL-C002",
        "CDSL-T005"
       ],
-      "n_high_threats": 8
+      "n_high_threats": 7
      },
      "abnormal_lab/cbc/anemia/first_24h": {
       "status": "listed",
@@ -5469,7 +5326,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-T002",
@@ -5486,7 +5342,7 @@
        "CDSL-T005",
        "CDSL-T006"
       ],
-      "n_high_threats": 8
+      "n_high_threats": 7
      },
      "abnormal_lab/cbc/anemia/next_result_mild_or_worse": {
       "status": "missing-predicates",
@@ -5504,7 +5360,6 @@
       ],
       "threats": [
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-T002",
@@ -5517,7 +5372,7 @@
        "CDSL-S002",
        "CDSL-C002"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "abnormal_lab/cbc/anemia/next_result_moderate_or_worse": {
       "status": "missing-predicates",
@@ -5535,7 +5390,6 @@
       ],
       "threats": [
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-T002",
@@ -5548,7 +5402,7 @@
        "CDSL-S002",
        "CDSL-C002"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "abnormal_lab/cbc/anemia/next_result_severe": {
       "status": "missing-predicates",
@@ -5566,7 +5420,6 @@
       ],
       "threats": [
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-T002",
@@ -5579,7 +5432,7 @@
        "CDSL-S002",
        "CDSL-C002"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "abnormal_lab/cbc/anemia/until_discharge_after_24h": {
       "status": "listed",
@@ -5599,7 +5452,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-T002",
@@ -5614,7 +5466,7 @@
        "CDSL-C002",
        "CDSL-T006"
       ],
-      "n_high_threats": 8
+      "n_high_threats": 7
      },
      "abnormal_lab/cbc/leukocytosis/first_24h": {
       "status": "predicates-defined",
@@ -5637,7 +5489,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-T002",
@@ -5654,7 +5505,7 @@
        "CDSL-T005",
        "CDSL-T006"
       ],
-      "n_high_threats": 8
+      "n_high_threats": 7
      },
      "abnormal_lab/cbc/leukocytosis/until_discharge_after_24h": {
       "status": "listed",
@@ -5674,7 +5525,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-T002",
@@ -5689,7 +5539,7 @@
        "CDSL-C002",
        "CDSL-T006"
       ],
-      "n_high_threats": 8
+      "n_high_threats": 7
      },
      "abnormal_lab/cbc/thrombocytopenia/first_24h": {
       "status": "predicates-defined",
@@ -5712,7 +5562,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-T002",
@@ -5729,7 +5578,7 @@
        "CDSL-T005",
        "CDSL-T006"
       ],
-      "n_high_threats": 8
+      "n_high_threats": 7
      },
      "abnormal_lab/cbc/thrombocytopenia/next_result_mild_or_worse": {
       "status": "missing-predicates",
@@ -5747,7 +5596,6 @@
       ],
       "threats": [
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-T002",
@@ -5760,7 +5608,7 @@
        "CDSL-S002",
        "CDSL-C002"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "abnormal_lab/cbc/thrombocytopenia/next_result_moderate_or_worse": {
       "status": "missing-predicates",
@@ -5778,7 +5626,6 @@
       ],
       "threats": [
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-T002",
@@ -5791,7 +5638,7 @@
        "CDSL-S002",
        "CDSL-C002"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "abnormal_lab/cbc/thrombocytopenia/next_result_severe": {
       "status": "missing-predicates",
@@ -5809,7 +5656,6 @@
       ],
       "threats": [
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-T002",
@@ -5822,7 +5668,7 @@
        "CDSL-S002",
        "CDSL-C002"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "abnormal_lab/cbc/thrombocytopenia/until_discharge_after_24h": {
       "status": "listed",
@@ -5842,7 +5688,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-T002",
@@ -5857,7 +5702,7 @@
        "CDSL-C002",
        "CDSL-T006"
       ],
-      "n_high_threats": 8
+      "n_high_threats": 7
      },
      "abnormal_lab/vital/hypotension/during_first_surgery": {
       "status": "missing-predicates",
@@ -5881,7 +5726,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-M002",
@@ -5896,7 +5740,7 @@
        "CDSL-C002",
        "CDSL-T006"
       ],
-      "n_high_threats": 8
+      "n_high_threats": 7
      },
      "abnormal_lab/vital/hypotension/first_24h": {
       "status": "predicates-defined",
@@ -5919,7 +5763,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-M002",
@@ -5937,7 +5780,7 @@
        "CDSL-T005",
        "CDSL-T006"
       ],
-      "n_high_threats": 9
+      "n_high_threats": 8
      },
      "abnormal_lab/vital/hypotension/within_24h_after_first_surgery": {
       "status": "missing-predicates",
@@ -5963,7 +5806,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-M002",
@@ -5979,7 +5821,7 @@
        "CDSL-C002",
        "CDSL-T006"
       ],
-      "n_high_threats": 9
+      "n_high_threats": 8
      },
      "abnormal_lab/vital/hypoxemia/within_24h_after_first_surgery": {
       "status": "missing-predicates",
@@ -6005,7 +5847,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-M002",
@@ -6022,7 +5863,7 @@
        "CDSL-C002",
        "CDSL-T006"
       ],
-      "n_high_threats": 9
+      "n_high_threats": 8
      },
      "disease_progression/acute_lymphocytic_leukemia_mortality_730d": {
       "status": "predicates-defined",
@@ -7899,7 +7740,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-T002",
        "CDSL-T003",
@@ -7909,7 +7749,7 @@
        "CDSL-S004",
        "CDSL-T006"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "icu_transfer/next_24h/first_24h": {
       "status": "predicates-defined",
@@ -7951,7 +7791,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-T002",
        "CDSL-T003",
@@ -7959,7 +7798,7 @@
        "CDSL-L006",
        "CDSL-T006"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "length_of_stay/hospital/discharge_within_7d_after_first_surgery": {
       "status": "missing-predicates",
@@ -7984,7 +7823,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-T002",
@@ -7994,7 +7832,7 @@
        "CDSL-T006",
        "CDSL-S005"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "length_of_stay/hospital/shorter_than_48h_after_24h": {
       "status": "listed",
@@ -8010,7 +7848,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-T002",
        "CDSL-T003",
@@ -8018,7 +7855,7 @@
        "CDSL-L006",
        "CDSL-T006"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "length_of_stay/hospital/shorter_than_7d_after_24h": {
       "status": "listed",
@@ -8034,7 +7871,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-T002",
        "CDSL-T003",
@@ -8042,7 +7878,7 @@
        "CDSL-L006",
        "CDSL-T006"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "length_of_stay/icu/discharge_in_2h_to_24h_hourly": {
       "status": "listed",
@@ -8423,7 +8259,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-M001",
        "CDSL-T002",
@@ -8434,7 +8269,7 @@
        "CDSL-C002",
        "CDSL-T006"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "mortality/in_hospital/first_12h_of_icu": {
       "status": "listed",
@@ -8451,7 +8286,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-T002",
        "CDSL-T003",
@@ -8460,7 +8294,7 @@
        "CDSL-L006",
        "CDSL-M006"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "mortality/in_hospital/first_24h": {
       "status": "listed",
@@ -8477,7 +8311,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-T002",
        "CDSL-T003",
@@ -8486,7 +8319,7 @@
        "CDSL-L006",
        "CDSL-T006"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "mortality/in_hospital/first_24h_of_icu": {
       "status": "listed",
@@ -8503,7 +8336,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-T002",
        "CDSL-T003",
@@ -8512,7 +8344,7 @@
        "CDSL-L006",
        "CDSL-M006"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "mortality/in_hospital/first_48h": {
       "status": "listed",
@@ -8529,7 +8361,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-T002",
        "CDSL-T003",
@@ -8538,7 +8369,7 @@
        "CDSL-L006",
        "CDSL-T006"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "mortality/in_hospital/first_48h_of_icu": {
       "status": "listed",
@@ -8555,7 +8386,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-T002",
        "CDSL-T003",
@@ -8564,7 +8394,7 @@
        "CDSL-L006",
        "CDSL-M006"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "mortality/in_hospital/first_72h_of_icu": {
       "status": "listed",
@@ -8581,7 +8411,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-L005",
        "CDSL-T002",
        "CDSL-T003",
@@ -8590,7 +8419,7 @@
        "CDSL-L006",
        "CDSL-M006"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "mortality/in_icu/first_24h": {
       "status": "listed",
@@ -8609,7 +8438,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-M001",
        "CDSL-S003",
        "CDSL-T002",
@@ -8620,7 +8448,7 @@
        "CDSL-M006",
        "CDSL-S002"
       ],
-      "n_high_threats": 8
+      "n_high_threats": 7
      },
      "mortality/in_icu/first_24h_gap_2h": {
       "status": "listed",
@@ -8637,7 +8465,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-S003",
        "CDSL-T002",
        "CDSL-T003",
@@ -8647,7 +8474,7 @@
        "CDSL-M006",
        "CDSL-S002"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "mortality/in_icu/first_24h_gap_4h": {
       "status": "listed",
@@ -8664,7 +8491,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-S003",
        "CDSL-T002",
        "CDSL-T003",
@@ -8674,7 +8500,7 @@
        "CDSL-M006",
        "CDSL-S002"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "mortality/in_icu/first_24h_gap_6h": {
       "status": "listed",
@@ -8691,7 +8517,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-S003",
        "CDSL-T002",
        "CDSL-T003",
@@ -8701,7 +8526,7 @@
        "CDSL-M006",
        "CDSL-S002"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "mortality/in_icu/first_24h_gap_8h": {
       "status": "listed",
@@ -8718,7 +8543,6 @@
       "threats": [
        "CDSL-L001",
        "CDSL-L002",
-       "CDSL-L004",
        "CDSL-S003",
        "CDSL-T002",
        "CDSL-T003",
@@ -8728,7 +8552,7 @@
        "CDSL-M006",
        "CDSL-S002"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "mortality/next_24h/first_24h": {
       "status": "predicates-defined",

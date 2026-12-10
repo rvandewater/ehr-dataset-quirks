@@ -24,7 +24,7 @@ Every dataset with a MEDS ETL or a MEDS-DEV entry that was found on 2026-12-08. 
 | [eICU-CRD](eICU.md) | 2.0 (demo 2.0.1) | PhysioNet | Medical-Event-Data-Standard/eICU_MEDS (0.5.0) | eICU | 83 | 18 |
 | [AmsterdamUMCdb](AUMCdb.md) | 1.0.2 | DANS Data Station Life Sciences (via Amsterdam Medical Data Science) | prockenschaub/AUMCdb_MEDS (0.4.0) | AUMCdb | 75 | 16 |
 | [HiRID](HiRID.md) | 1.1.1 | PhysioNet | rvandewater/HIRID_MEDS (0.3.0) | HIRID | 69 | 9 |
-| [SICdb](SICdb.md) | 1.0.8 | PhysioNet | rvandewater/SICdb_MEDS (0.4.0) | SICdb | 67 | 8 |
+| [SICdb](SICdb.md) | 1.0.8 | PhysioNet | rvandewater/SICdb_MEDS (0.4.0) | SICdb | 63 | 7 |
 | [NWICU](NWICU.md) | 0.1.0 | PhysioNet | rvandewater/NWICU_MEDS (1.2.0) | NWICU | 52 | 11 |
 | [PIC](PICdb.md) | 1.1.0 | PhysioNet | rvandewater/PICdb_MEDS (0.3.0) | PICdb | 45 | 9 |
 | [Zigong](Zigong.md) | 1.1 | PhysioNet | rvandewater/Zigong_MEDS (0.7.0) | Zigong | 44 | 13 |
@@ -33,20 +33,20 @@ Every dataset with a MEDS ETL or a MEDS-DEV entry that was found on 2026-12-08. 
 
 | Dataset | Latest version | Host | MEDS ETL (latest release) | MEDS-DEV entry | Findings | High |
 |---|---|---|---|---|---|---|
-| [INSPIRE](INSPIRE.md) | 1.4.2 | PhysioNet | rvandewater/INSPIRE_MEDS (1.3.0) | INSPIRE | 48 | 12 |
+| [INSPIRE](INSPIRE.md) | 1.4.2 | PhysioNet | rvandewater/INSPIRE_MEDS (1.3.0) | INSPIRE | 47 | 12 |
 | [MOVER](MOVER.md) | unversioned (DOI 10.24432/C5VS5G) | UC Irvine (mover.ics.uci.edu) | HowieRosier/MOVER_MEDS (0.1.0) | MOVER | 52 | 7 |
 
 ## Emergency department
 
 | Dataset | Latest version | Host | MEDS ETL (latest release) | MEDS-DEV entry | Findings | High |
 |---|---|---|---|---|---|---|
-| [MC-MED](MC-MED.md) | 1.0.1 | PhysioNet | rvandewater/MC_MED_MEDS (0.4.0) | MC-MED | 50 | 8 |
+| [MC-MED](MC-MED.md) | 1.0.1 | PhysioNet | rvandewater/MC_MED_MEDS (0.4.0) | MC-MED | 48 | 8 |
 
 ## Hospital (other)
 
 | Dataset | Latest version | Host | MEDS ETL (latest release) | MEDS-DEV entry | Findings | High |
 |---|---|---|---|---|---|---|
-| [CDSL](CDSL.md) | 1.0.0 | PhysioNet | rvandewater/CDSL_MEDS (0.4.0) | CDSL | 43 | 12 |
+| [CDSL](CDSL.md) | 1.0.0 | PhysioNet | rvandewater/CDSL_MEDS (0.4.0) | CDSL | 42 | 11 |
 | [ALOTT](ALOTT.md) | 1.0.0 | PhysioNet | rvandewater/ALOTT_MEDS (0.2.0) | ALOTT | 37 | 9 |
 
 ## Longitudinal (OMOP-based, Stanford)

@@ -37055,27 +37055,6 @@
    "category": "Identity and versions"
   },
   {
-   "id": "finding:SICdb-L001",
-   "type": "Finding",
-   "label": "SURVIVAL_OBSERVATION_WINDOW at admission reveals death within a year in ETL <= 0.3.0, the version MEDS-DEV pins",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/SICdb-L001/",
-   "notation": "SICdb-L001",
-   "description": "cases.EstimatedSurvivalObservationTime is filled only on cases that carry an OffsetOfDeath (5,088 of 27,350 cases in 1.0.8), so the mere presence of the code SURVIVAL_OBSERVATION_WINDOW//<id> says the patient dies within the follow-up window. Up to SICdb-MEDS 0.3.0 the code was stamped at the case admission, before the prediction time of every task; a MEDS-DEV audit found SURVIVAL_OBSERVATION_WINDOW//3077 ('1 Year') among the top SHAP features of the abnormal-lab tasks. 0.4.0 moves it to the time of MEDS_DEATH. MEDS-DEV still pins 0.3.0 and has no mechanism to exclude a code from model inputs.",
-   "severity": "high",
-   "scope": "etl",
-   "verification": "verified",
-   "date_checked": "2026-12-08",
-   "category": "Information leakage",
-   "mitigation": "Build with SICdb-MEDS >= 0.4.0, or drop all SURVIVAL_OBSERVATION_WINDOW//* codes from model inputs when using a 0.1.0-0.3.0 build.",
-   "etl_version": "0.3.0 and earlier (0.1.0-0.3.0 config); fixed in 0.4.0 (commit 2621a12)"
-  },
-  {
-   "id": "table:SICdb/cases",
-   "type": "Table",
-   "label": "cases",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/SICdb/#table-cases"
-  },
-  {
    "id": "finding:SICdb-L002",
    "type": "Finding",
    "label": "Death is 1-year mortality from each admission (PDMS, ORBIS and Statistics Austria); later deaths are absent, not censored",
@@ -37089,6 +37068,12 @@
    "category": "Information leakage",
    "mitigation": "Keep mortality horizons within 180 days of the case admission (or 365 days for admissions with ADMISSION_YEAR before 2021) and measure them from the admission, not from discharge.",
    "etl_version": "0.4.0 (commit 2621a12)"
+  },
+  {
+   "id": "table:SICdb/cases",
+   "type": "Table",
+   "label": "cases",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/SICdb/#table-cases"
   },
   {
    "id": "finding:SICdb-L003",
@@ -37163,27 +37148,6 @@
    "etl_version": "0.4.0 (commit 2621a12)"
   },
   {
-   "id": "finding:SICdb-L009",
-   "type": "Finding",
-   "label": "Hourly VITAL values are stamped at the start of the hour they summarise in ETL <= 0.4.0 (up to 59 minutes of future)",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/SICdb-L009/",
-   "notation": "SICdb-L009",
-   "description": "A data_float_h row aggregates the minute values of the hour that starts at its Offset (minute i is at Offset + i*60 in SICdb's own unpack script). SICdb-MEDS up to and including 0.4.0 stamps VITAL//<DataID> at Offset, so a prediction made inside that hour sees the mean (or sum) of minutes that have not happened yet, and an input window ending at trigger + 24 h includes the hour that starts there. The fix (Offset + 3600) is merged on main but not released. MEDS-DEV's map predicates (VITAL//703, VITAL//706) are affected.",
-   "severity": "medium",
-   "scope": "etl",
-   "verification": "verified",
-   "date_checked": "2026-12-08",
-   "category": "Information leakage",
-   "mitigation": "Shift VITAL//* times by +1 hour when using a build of 0.4.0 or earlier.",
-   "etl_version": "0.4.0 (commit 2621a12)"
-  },
-  {
-   "id": "table:SICdb/data_float_h",
-   "type": "Table",
-   "label": "data_float_h",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/SICdb/#table-data_float_h"
-  },
-  {
    "id": "finding:SICdb-L007",
    "type": "Finding",
    "label": "Whole-stay summaries (CRRT hours, KDIGO AKI stage, interventions, hospital stay length) sit on the case row",
@@ -37203,26 +37167,6 @@
    "type": "Table",
    "label": "data_ref",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/SICdb/#table-data_ref"
-  },
-  {
-   "id": "finding:SICdb-L010",
-   "type": "Finding",
-   "label": "The administered amount sits on the medication START event in ETL <= 0.4.0, revealing how long an infusion will run",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/SICdb-L010/",
-   "notation": "SICdb-L010",
-   "description": "medication.Amount is the 'full amount given regardless of time' of an entry; for a continuous entry it equals rate times duration and is known only when the entry ends. SICdb-MEDS up to 0.4.0 puts Amount on MEDICATION_ADMINISTRATION//START//<DrugID> (MEDICATION//<DrugID> before 0.3.0) next to MEDICATION_RATE at the same time, which together give the minutes until the next rate change, pause or stop for the 2,314,248 continuous rows. On main (unreleased) the amount moves to the END event. On every version a START is emitted only if Amount > 0.",
-   "severity": "low",
-   "scope": "etl",
-   "verification": "verified",
-   "date_checked": "2026-12-08",
-   "category": "Information leakage",
-   "etl_version": "0.4.0 (commit 2621a12)"
-  },
-  {
-   "id": "table:SICdb/medication",
-   "type": "Table",
-   "label": "medication",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/SICdb/#table-medication"
   },
   {
    "id": "finding:SICdb-L011",
@@ -37313,6 +37257,12 @@
    "etl_version": "0.4.0 (commit 2621a12)"
   },
   {
+   "id": "table:SICdb/data_float_h",
+   "type": "Table",
+   "label": "data_float_h",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/SICdb/#table-data_float_h"
+  },
+  {
    "id": "finding:SICdb-M005",
    "type": "Finding",
    "label": "unitlog (ward transfers) is not extracted: orphan CaseIDs, unmapped units and implausible offsets",
@@ -37358,6 +37308,12 @@
    "date_checked": "2026-12-08",
    "category": "Missing data",
    "etl_version": "0.4.0 (commit 2621a12)"
+  },
+  {
+   "id": "table:SICdb/medication",
+   "type": "Table",
+   "label": "medication",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/SICdb/#table-medication"
   },
   {
    "id": "finding:SICdb-M008",
@@ -37647,20 +37603,6 @@
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/SICdb-C006/",
    "notation": "SICdb-C006",
    "description": "laboratory.LaboratoryType marks 'special laboratory types, i.e. arterial blood gas'. On 1.0.8 it takes one non-null value (2296, Arterial; 10.8M of 17.9M rows); 28 of 427 analytes occur both with and without it. The ETL encodes this as LAB//<LaboratoryID>//ARTERIAL versus LAB//<LaboratoryID>//UNSPEC (455 codes). UNSPEC is not 'venous': it covers central-lab samples and blood-gas runs not flagged arterial, and urine analytes are separate LaboratoryIDs. The paper reports that 75.8% of lab values in 1.0.6 come from blood-gas analysis.",
-   "severity": "medium",
-   "scope": "etl",
-   "verification": "verified",
-   "date_checked": "2026-12-08",
-   "category": "Coding systems, units and values",
-   "etl_version": "0.4.0 (commit 2621a12)"
-  },
-  {
-   "id": "finding:SICdb-C008",
-   "type": "Finding",
-   "label": "Medication Amount is per entry and AmountPerMinute a per-minute rate in the same unit; the rate unit was mislabelled until after 0.4.0",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/SICdb-C008/",
-   "notation": "SICdb-C008",
-   "description": "medication.Amount is the 'full amount given regardless of time' and AmountPerMinute the 'dosage per minute', both in the unit d_references gives for the drug. For a bolus AmountPerMinute merely restates Amount over the nominal 60 seconds. The ETL emits MEDICATION_RATE//<DrugID> only for continuous entries (IsSingleDose == 0), but up to 0.4.0 its unit in codes.parquet is the bare amount unit (e.g. mL instead of mL/min); main (unreleased) appends '/min'. ricu converts SICdb vasopressor rates with AmountPerMinute * 10^6 / weight.",
    "severity": "medium",
    "scope": "etl",
    "verification": "verified",
@@ -39409,20 +39351,6 @@
    "etl_version": "1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0"
   },
   {
-   "id": "finding:INSPIRE-E002",
-   "type": "Finding",
-   "label": "In ETL releases up to 1.2.0, a death registered on the day it happened is stamped at 00:00, before the actual death",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-E002/",
-   "notation": "INSPIRE-E002",
-   "description": "Up to 1.2.0 MEDS_DEATH was the earlier of inhosp_death_time and allcause_death_time. Where the registration date equals the day of an in-hospital death, the event sat at midnight, hours before the true time, so same-day events appear after death and hourly labels fire early. It affects fewer than 20 patients and is fixed in 1.3.0, but 1.2.0 is the MEDS-DEV pin.",
-   "severity": "low",
-   "scope": "etl",
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "category": "ETL particulars",
-   "etl_version": "1.2.0 and earlier"
-  },
-  {
    "id": "finding:INSPIRE-E004",
    "type": "Finding",
    "label": "ICU events carry no admission, operation or stay id; one stay repeated on several operations becomes one event",
@@ -40727,20 +40655,6 @@
    "category": "Time and structure"
   },
   {
-   "id": "finding:MC-MED-T003",
-   "type": "Finding",
-   "label": "ETL 0.3.0/0.4.0 emit a per-visit AGE event and no MEDS_BIRTH; unreleased main replaces AGE by one estimated MEDS_BIRTH",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MC-MED-T003/",
-   "notation": "MC-MED-T003",
-   "description": "In the released ETL (0.3.0, which MEDS-DEV pins, and 0.4.0) the perturbed age is a numeric AGE event at each ED arrival and no subject has MEDS_BIRTH, so MEDS tools that derive age from the birth code get nothing. On main (pyproject version 0.5.0, not tagged or on PyPI as of 2026-12-09) the mcmed_subject_birth pre-stage instead emits one MEDS_BIRTH per patient: the mean over the patient's visits of Arrival_time minus (Age + 0.5) years, leaving out ages of 18 and 90 unless the patient has no other. AGE is removed. Ages computed from that MEDS_BIRTH differ from the recorded per-visit Age by up to a few years (p1 to p99: -2.5 to +2.5 years for multi-visit patients), and single-visit patients' births are accurate only to a few years. Models trained on 0.4.0 output and on a 0.5.0 build see different age features.",
-   "severity": "medium",
-   "scope": "etl",
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "category": "Time and structure",
-   "etl_version": "main after 0.4.0 (commit d1ebee1, pyproject 0.5.0, unreleased)"
-  },
-  {
    "id": "finding:MC-MED-T006",
    "type": "Finding",
    "label": "Past medical history and home medications are per-patient lists with dates only; the ETL stamps them at 00:00",
@@ -40809,20 +40723,6 @@
    "date_checked": "2026-12-09",
    "category": "Time and structure",
    "etl_version": "0.4.0 (commit 5434ebd)"
-  },
-  {
-   "id": "finding:MC-MED-T007",
-   "type": "Finding",
-   "label": "PMH entries without a date sit at the placeholder 2150-01-01 in ETL 0.3.0/0.4.0 (moved to first ED arrival on main)",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MC-MED-T007/",
-   "notation": "MC-MED-T007",
-   "description": "A missing Noted_date ('typically marked as 1900-01-01' in the source EHR) was de-identified to 2150-01-01, the start of the shifted timeline, instead of being shifted with the patient. Releases 0.3.0 and 0.4.0 place these PMH//... events at 2150-01-01, decades before the patient's visits; main (0.5.0, unreleased) places them at the patient's first ED arrival (47 events in v1.0.1). In either build the true date of those diagnoses is unknown. A handful of real-dated PMH entries also precede the estimated MEDS_BIRTH on main.",
-   "severity": "low",
-   "scope": "etl",
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "category": "Time and structure",
-   "etl_version": "main after 0.4.0 (commit d1ebee1, pyproject 0.5.0, unreleased)"
   },
   {
    "id": "finding:MC-MED-T011",
@@ -41144,21 +41044,6 @@
    "date_checked": "2026-12-09",
    "category": "Information leakage",
    "etl_version": "0.4.0 build audited; MEDS-DEV pins 0.2.0"
-  },
-  {
-   "id": "finding:CDSL-L004",
-   "type": "Finding",
-   "label": "In the pinned ETL 0.2.0, MECHANICAL_VENTILATION and INPATIENT_DIAGNOSIS sit at hospital admission and reveal the stay's course",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/CDSL-L004/",
-   "notation": "CDSL-L004",
-   "description": "patient_01.mechvent ('whether the patient was on mechanical ventilation during their stay') and diag_inpat (the COVID-related diagnosis of the admission) are stay-level summaries without a time. Up to 0.2.0 the ETL placed both at hospital admission, so every in-stay prediction saw them; both were top SHAP features of a task predicted 24 h into the stay. 0.3.0 moved them to hospital discharge. MEDS-DEV still pins 0.2.0, so builds made from the pin leak ventilation status into the in-hospital mortality, ICU-transfer and length-of-stay tasks.",
-   "severity": "high",
-   "scope": "etl",
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "category": "Information leakage",
-   "mitigation": "Build with CDSL-MEDS >= 0.3.0, or drop MECHANICAL_VENTILATION and ^INPATIENT_DIAGNOSIS// from inputs when using a 0.2.0 build.",
-   "etl_version": "0.2.0 (commit 20c64a4; pinned by MEDS-DEV)"
   },
   {
    "id": "finding:CDSL-L005",
@@ -95147,12 +95032,12 @@
    "target": "evidence:EV-0537"
   },
   {
-   "source": "finding:SICdb-L001",
+   "source": "finding:SICdb-L002",
    "relation": "about",
    "target": "dataset:SICdb"
   },
   {
-   "source": "finding:SICdb-L001",
+   "source": "finding:SICdb-L002",
    "relation": "about",
    "target": "version:SICdb@1.0.8"
   },
@@ -95160,126 +95045,6 @@
    "source": "dataset:SICdb",
    "relation": "has_table",
    "target": "table:SICdb/cases"
-  },
-  {
-   "source": "finding:SICdb-L001",
-   "relation": "about",
-   "target": "table:SICdb/cases"
-  },
-  {
-   "source": "finding:SICdb-L001",
-   "relation": "instance_of",
-   "target": "problem:leakage:outcome-in-static"
-  },
-  {
-   "source": "finding:SICdb-L001",
-   "relation": "instance_of",
-   "target": "problem:leakage:label-in-codes"
-  },
-  {
-   "source": "finding:SICdb-L001",
-   "relation": "instance_of",
-   "target": "problem:etl:known-bug"
-  },
-  {
-   "source": "finding:SICdb-L001",
-   "relation": "supported_by",
-   "target": "evidence:EV-0794"
-  },
-  {
-   "source": "finding:SICdb-L001",
-   "relation": "supported_by",
-   "target": "evidence:EV-0795"
-  },
-  {
-   "source": "finding:SICdb-L001",
-   "relation": "supported_by",
-   "target": "evidence:EV-0796"
-  },
-  {
-   "source": "finding:SICdb-L001",
-   "relation": "supported_by",
-   "target": "evidence:EV-0778"
-  },
-  {
-   "source": "finding:SICdb-L001",
-   "relation": "supported_by",
-   "target": "evidence:EV-0797"
-  },
-  {
-   "source": "finding:SICdb-L001",
-   "relation": "affects",
-   "target": "taskgroup:mortality"
-  },
-  {
-   "source": "finding:SICdb-L001",
-   "relation": "affects",
-   "target": "taskgroup:abnormal_lab"
-  },
-  {
-   "source": "finding:SICdb-L001",
-   "relation": "affects",
-   "target": "taskgroup:length_of_stay"
-  },
-  {
-   "source": "finding:SICdb-L001",
-   "relation": "affects",
-   "target": "taskgroup:readmission"
-  },
-  {
-   "source": "finding:SICdb-L001",
-   "relation": "affects",
-   "target": "taskgroup:icu_transfer"
-  },
-  {
-   "source": "finding:SICdb-L001",
-   "relation": "affects",
-   "target": "taskgroup:disease_progression"
-  },
-  {
-   "source": "finding:SICdb-L001",
-   "relation": "affects",
-   "target": "taskgroup:new_diagnosis/after_discharge_30d_blackout"
-  },
-  {
-   "source": "finding:SICdb-L001",
-   "relation": "observed_in",
-   "target": "release:SICdb_MEDS@0.1.0"
-  },
-  {
-   "source": "finding:SICdb-L001",
-   "relation": "observed_in",
-   "target": "release:SICdb_MEDS@0.3.0"
-  },
-  {
-   "source": "finding:SICdb-L001",
-   "relation": "observed_in",
-   "target": "release:SICdb_MEDS@0.4.0"
-  },
-  {
-   "source": "finding:SICdb-L001",
-   "relation": "mitigated_by",
-   "target": "release:SICdb_MEDS@0.4.0"
-  },
-  {
-   "source": "finding:SICdb-L001",
-   "relation": "related_to",
-   "target": "finding:SICdb-L002"
-  },
-  {
-   "source": "finding:SICdb-L001",
-   "relation": "related_to",
-   "target": "finding:SICdb-S001"
-  },
-  {
-   "source": "finding:SICdb-L002",
-   "relation": "about",
-   "target": "dataset:SICdb"
-  },
-  {
-   "source": "finding:SICdb-L002",
-   "relation": "about",
-   "target": "version:SICdb@1.0.8"
   },
   {
    "source": "finding:SICdb-L002",
@@ -95712,96 +95477,6 @@
    "target": "finding:SICdb-C004"
   },
   {
-   "source": "finding:SICdb-L009",
-   "relation": "about",
-   "target": "dataset:SICdb"
-  },
-  {
-   "source": "finding:SICdb-L009",
-   "relation": "about",
-   "target": "version:SICdb@1.0.8"
-  },
-  {
-   "source": "dataset:SICdb",
-   "relation": "has_table",
-   "target": "table:SICdb/data_float_h"
-  },
-  {
-   "source": "finding:SICdb-L009",
-   "relation": "about",
-   "target": "table:SICdb/data_float_h"
-  },
-  {
-   "source": "finding:SICdb-L009",
-   "relation": "instance_of",
-   "target": "problem:leakage:end-of-stay-timestamp"
-  },
-  {
-   "source": "finding:SICdb-L009",
-   "relation": "instance_of",
-   "target": "problem:etl:known-bug"
-  },
-  {
-   "source": "finding:SICdb-L009",
-   "relation": "instance_of",
-   "target": "problem:missing:sampling-aggregation"
-  },
-  {
-   "source": "finding:SICdb-L009",
-   "relation": "supported_by",
-   "target": "evidence:EV-0805"
-  },
-  {
-   "source": "finding:SICdb-L009",
-   "relation": "supported_by",
-   "target": "evidence:EV-0806"
-  },
-  {
-   "source": "finding:SICdb-L009",
-   "relation": "supported_by",
-   "target": "evidence:EV-0807"
-  },
-  {
-   "source": "finding:SICdb-L009",
-   "relation": "supported_by",
-   "target": "evidence:EV-0808"
-  },
-  {
-   "source": "finding:SICdb-L009",
-   "relation": "supported_by",
-   "target": "evidence:EV-0778"
-  },
-  {
-   "source": "finding:SICdb-L009",
-   "relation": "affects",
-   "target": "task:abnormal_lab/vital/hypotension/first_24h"
-  },
-  {
-   "source": "finding:SICdb-L009",
-   "relation": "affects",
-   "target": "taskgroup:mortality"
-  },
-  {
-   "source": "finding:SICdb-L009",
-   "relation": "affects",
-   "target": "taskgroup:length_of_stay"
-  },
-  {
-   "source": "finding:SICdb-L009",
-   "relation": "observed_in",
-   "target": "release:SICdb_MEDS@0.4.0"
-  },
-  {
-   "source": "finding:SICdb-L009",
-   "relation": "related_to",
-   "target": "finding:SICdb-M004"
-  },
-  {
-   "source": "finding:SICdb-L009",
-   "relation": "related_to",
-   "target": "finding:SICdb-E002"
-  },
-  {
    "source": "finding:SICdb-L007",
    "relation": "about",
    "target": "dataset:SICdb"
@@ -95865,71 +95540,6 @@
    "source": "finding:SICdb-L007",
    "relation": "related_to",
    "target": "finding:SICdb-T013"
-  },
-  {
-   "source": "finding:SICdb-L010",
-   "relation": "about",
-   "target": "dataset:SICdb"
-  },
-  {
-   "source": "finding:SICdb-L010",
-   "relation": "about",
-   "target": "version:SICdb@1.0.8"
-  },
-  {
-   "source": "dataset:SICdb",
-   "relation": "has_table",
-   "target": "table:SICdb/medication"
-  },
-  {
-   "source": "finding:SICdb-L010",
-   "relation": "about",
-   "target": "table:SICdb/medication"
-  },
-  {
-   "source": "finding:SICdb-L010",
-   "relation": "instance_of",
-   "target": "problem:leakage:end-of-stay-timestamp"
-  },
-  {
-   "source": "finding:SICdb-L010",
-   "relation": "instance_of",
-   "target": "problem:etl:known-bug"
-  },
-  {
-   "source": "finding:SICdb-L010",
-   "relation": "instance_of",
-   "target": "problem:coding:value-conventions"
-  },
-  {
-   "source": "finding:SICdb-L010",
-   "relation": "supported_by",
-   "target": "evidence:EV-0809"
-  },
-  {
-   "source": "finding:SICdb-L010",
-   "relation": "supported_by",
-   "target": "evidence:EV-0810"
-  },
-  {
-   "source": "finding:SICdb-L010",
-   "relation": "supported_by",
-   "target": "evidence:EV-0811"
-  },
-  {
-   "source": "finding:SICdb-L010",
-   "relation": "observed_in",
-   "target": "release:SICdb_MEDS@0.4.0"
-  },
-  {
-   "source": "finding:SICdb-L010",
-   "relation": "related_to",
-   "target": "finding:SICdb-C008"
-  },
-  {
-   "source": "finding:SICdb-L010",
-   "relation": "related_to",
-   "target": "finding:SICdb-E002"
   },
   {
    "source": "finding:SICdb-L011",
@@ -96217,6 +95827,11 @@
    "target": "version:SICdb@1.0.8"
   },
   {
+   "source": "dataset:SICdb",
+   "relation": "has_table",
+   "target": "table:SICdb/data_float_h"
+  },
+  {
    "source": "finding:SICdb-M004",
    "relation": "about",
    "target": "table:SICdb/data_float_h"
@@ -96270,11 +95885,6 @@
    "source": "finding:SICdb-M004",
    "relation": "related_to",
    "target": "finding:SICdb-C009"
-  },
-  {
-   "source": "finding:SICdb-M004",
-   "relation": "related_to",
-   "target": "finding:SICdb-L009"
   },
   {
    "source": "finding:SICdb-M005",
@@ -96395,6 +96005,11 @@
    "source": "finding:SICdb-M007",
    "relation": "about",
    "target": "table:SICdb/data_ref"
+  },
+  {
+   "source": "dataset:SICdb",
+   "relation": "has_table",
+   "target": "table:SICdb/medication"
   },
   {
    "source": "finding:SICdb-M007",
@@ -97617,71 +97232,6 @@
    "target": "finding:SICdb-S005"
   },
   {
-   "source": "finding:SICdb-C008",
-   "relation": "about",
-   "target": "dataset:SICdb"
-  },
-  {
-   "source": "finding:SICdb-C008",
-   "relation": "about",
-   "target": "version:SICdb@1.0.8"
-  },
-  {
-   "source": "finding:SICdb-C008",
-   "relation": "about",
-   "target": "table:SICdb/medication"
-  },
-  {
-   "source": "finding:SICdb-C008",
-   "relation": "instance_of",
-   "target": "problem:coding:value-conventions"
-  },
-  {
-   "source": "finding:SICdb-C008",
-   "relation": "instance_of",
-   "target": "problem:missing:mixed-units"
-  },
-  {
-   "source": "finding:SICdb-C008",
-   "relation": "instance_of",
-   "target": "problem:etl:known-bug"
-  },
-  {
-   "source": "finding:SICdb-C008",
-   "relation": "supported_by",
-   "target": "evidence:EV-0789"
-  },
-  {
-   "source": "finding:SICdb-C008",
-   "relation": "supported_by",
-   "target": "evidence:EV-0823"
-  },
-  {
-   "source": "finding:SICdb-C008",
-   "relation": "supported_by",
-   "target": "evidence:EV-0810"
-  },
-  {
-   "source": "finding:SICdb-C008",
-   "relation": "supported_by",
-   "target": "evidence:EV-0824"
-  },
-  {
-   "source": "finding:SICdb-C008",
-   "relation": "observed_in",
-   "target": "release:SICdb_MEDS@0.4.0"
-  },
-  {
-   "source": "finding:SICdb-C008",
-   "relation": "related_to",
-   "target": "finding:SICdb-L010"
-  },
-  {
-   "source": "finding:SICdb-C008",
-   "relation": "related_to",
-   "target": "finding:SICdb-E002"
-  },
-  {
    "source": "finding:SICdb-C009",
    "relation": "about",
    "target": "dataset:SICdb"
@@ -98194,21 +97744,6 @@
   {
    "source": "finding:SICdb-E002",
    "relation": "related_to",
-   "target": "finding:SICdb-L009"
-  },
-  {
-   "source": "finding:SICdb-E002",
-   "relation": "related_to",
-   "target": "finding:SICdb-L010"
-  },
-  {
-   "source": "finding:SICdb-E002",
-   "relation": "related_to",
-   "target": "finding:SICdb-C008"
-  },
-  {
-   "source": "finding:SICdb-E002",
-   "relation": "related_to",
    "target": "finding:SICdb-S001"
   },
   {
@@ -98465,11 +98000,6 @@
    "source": "finding:SICdb-S001",
    "relation": "observed_in",
    "target": "release:SICdb_MEDS@0.3.0"
-  },
-  {
-   "source": "finding:SICdb-S001",
-   "relation": "related_to",
-   "target": "finding:SICdb-L001"
   },
   {
    "source": "finding:SICdb-S001",
@@ -103722,66 +103252,6 @@
    "target": "release:INSPIRE_MEDS@1.3.0"
   },
   {
-   "source": "finding:INSPIRE-E002",
-   "relation": "about",
-   "target": "dataset:INSPIRE"
-  },
-  {
-   "source": "finding:INSPIRE-E002",
-   "relation": "about",
-   "target": "version:INSPIRE@1.4.2"
-  },
-  {
-   "source": "finding:INSPIRE-E002",
-   "relation": "about",
-   "target": "table:INSPIRE/operations"
-  },
-  {
-   "source": "finding:INSPIRE-E002",
-   "relation": "instance_of",
-   "target": "problem:etl:known-bug"
-  },
-  {
-   "source": "finding:INSPIRE-E002",
-   "relation": "instance_of",
-   "target": "problem:time:placeholder-timestamps"
-  },
-  {
-   "source": "finding:INSPIRE-E002",
-   "relation": "instance_of",
-   "target": "problem:quality:events-outside-stay"
-  },
-  {
-   "source": "finding:INSPIRE-E002",
-   "relation": "supported_by",
-   "target": "evidence:EV-1008"
-  },
-  {
-   "source": "finding:INSPIRE-E002",
-   "relation": "supported_by",
-   "target": "evidence:EV-1001"
-  },
-  {
-   "source": "finding:INSPIRE-E002",
-   "relation": "affects",
-   "target": "taskgroup:mortality/decompensation"
-  },
-  {
-   "source": "finding:INSPIRE-E002",
-   "relation": "affects",
-   "target": "taskgroup:mortality/next_24h"
-  },
-  {
-   "source": "finding:INSPIRE-E002",
-   "relation": "observed_in",
-   "target": "release:INSPIRE_MEDS@1.2.0"
-  },
-  {
-   "source": "finding:INSPIRE-E002",
-   "relation": "mitigated_by",
-   "target": "release:INSPIRE_MEDS@1.3.0"
-  },
-  {
    "source": "finding:INSPIRE-E004",
    "relation": "about",
    "target": "dataset:INSPIRE"
@@ -108492,11 +107962,6 @@
    "target": "finding:MC-MED-L008"
   },
   {
-   "source": "finding:MC-MED-T001",
-   "relation": "related_to",
-   "target": "finding:MC-MED-T007"
-  },
-  {
    "source": "finding:MC-MED-T002",
    "relation": "about",
    "target": "dataset:MC-MED"
@@ -108540,81 +108005,6 @@
    "source": "finding:MC-MED-T002",
    "relation": "supported_by",
    "target": "evidence:EV-1058"
-  },
-  {
-   "source": "finding:MC-MED-T002",
-   "relation": "related_to",
-   "target": "finding:MC-MED-T003"
-  },
-  {
-   "source": "finding:MC-MED-T003",
-   "relation": "about",
-   "target": "dataset:MC-MED"
-  },
-  {
-   "source": "finding:MC-MED-T003",
-   "relation": "about",
-   "target": "version:MC-MED@1.0.1"
-  },
-  {
-   "source": "finding:MC-MED-T003",
-   "relation": "about",
-   "target": "table:MC-MED/visits"
-  },
-  {
-   "source": "finding:MC-MED-T003",
-   "relation": "instance_of",
-   "target": "problem:etl:version-drift"
-  },
-  {
-   "source": "finding:MC-MED-T003",
-   "relation": "instance_of",
-   "target": "problem:etl:design-choice"
-  },
-  {
-   "source": "finding:MC-MED-T003",
-   "relation": "instance_of",
-   "target": "problem:time:age-capped"
-  },
-  {
-   "source": "finding:MC-MED-T003",
-   "relation": "supported_by",
-   "target": "evidence:EV-1059"
-  },
-  {
-   "source": "finding:MC-MED-T003",
-   "relation": "supported_by",
-   "target": "evidence:EV-1060"
-  },
-  {
-   "source": "finding:MC-MED-T003",
-   "relation": "supported_by",
-   "target": "evidence:EV-1061"
-  },
-  {
-   "source": "finding:MC-MED-T003",
-   "relation": "supported_by",
-   "target": "evidence:EV-1062"
-  },
-  {
-   "source": "finding:MC-MED-T003",
-   "relation": "supported_by",
-   "target": "evidence:EV-1063"
-  },
-  {
-   "source": "finding:MC-MED-T003",
-   "relation": "observed_in",
-   "target": "release:MC_MED_MEDS@0.4.0"
-  },
-  {
-   "source": "finding:MC-MED-T003",
-   "relation": "related_to",
-   "target": "finding:MC-MED-T002"
-  },
-  {
-   "source": "finding:MC-MED-T003",
-   "relation": "related_to",
-   "target": "finding:MC-MED-E003"
   },
   {
    "source": "finding:MC-MED-T006",
@@ -108675,11 +108065,6 @@
    "source": "finding:MC-MED-T006",
    "relation": "related_to",
    "target": "finding:MC-MED-L005"
-  },
-  {
-   "source": "finding:MC-MED-T006",
-   "relation": "related_to",
-   "target": "finding:MC-MED-T007"
   },
   {
    "source": "finding:MC-MED-T008",
@@ -108875,71 +108260,6 @@
    "source": "finding:MC-MED-T005",
    "relation": "observed_in",
    "target": "release:MC_MED_MEDS@0.4.0"
-  },
-  {
-   "source": "finding:MC-MED-T007",
-   "relation": "about",
-   "target": "dataset:MC-MED"
-  },
-  {
-   "source": "finding:MC-MED-T007",
-   "relation": "about",
-   "target": "version:MC-MED@1.0.1"
-  },
-  {
-   "source": "finding:MC-MED-T007",
-   "relation": "about",
-   "target": "table:MC-MED/pmh"
-  },
-  {
-   "source": "finding:MC-MED-T007",
-   "relation": "instance_of",
-   "target": "problem:time:placeholder-timestamps"
-  },
-  {
-   "source": "finding:MC-MED-T007",
-   "relation": "instance_of",
-   "target": "problem:etl:version-drift"
-  },
-  {
-   "source": "finding:MC-MED-T007",
-   "relation": "instance_of",
-   "target": "problem:leakage:deid-artefact"
-  },
-  {
-   "source": "finding:MC-MED-T007",
-   "relation": "supported_by",
-   "target": "evidence:EV-1053"
-  },
-  {
-   "source": "finding:MC-MED-T007",
-   "relation": "supported_by",
-   "target": "evidence:EV-1070"
-  },
-  {
-   "source": "finding:MC-MED-T007",
-   "relation": "supported_by",
-   "target": "evidence:EV-1071"
-  },
-  {
-   "source": "finding:MC-MED-T007",
-   "relation": "supported_by",
-   "target": "evidence:EV-1061"
-  },
-  {
-   "source": "finding:MC-MED-T007",
-   "relation": "observed_in",
-   "target": "release:MC_MED_MEDS@0.4.0"
-  },
-  {
-   "source": "finding:MC-MED-T007",
-   "relation": "related_to",
-   "target": "finding:MC-MED-T006"
-  },
-  {
-   "source": "finding:MC-MED-T007",
-   "relation": "related_to",
-   "target": "finding:MC-MED-E003"
   },
   {
    "source": "finding:MC-MED-T011",
@@ -109485,16 +108805,6 @@
    "source": "finding:MC-MED-E003",
    "relation": "observed_in",
    "target": "release:MC_MED_MEDS@0.4.0"
-  },
-  {
-   "source": "finding:MC-MED-E003",
-   "relation": "related_to",
-   "target": "finding:MC-MED-T003"
-  },
-  {
-   "source": "finding:MC-MED-E003",
-   "relation": "related_to",
-   "target": "finding:MC-MED-T007"
   },
   {
    "source": "finding:MC-MED-E003",
@@ -110277,111 +109587,6 @@
    "target": "finding:CDSL-L002"
   },
   {
-   "source": "finding:CDSL-L004",
-   "relation": "about",
-   "target": "dataset:CDSL"
-  },
-  {
-   "source": "finding:CDSL-L004",
-   "relation": "about",
-   "target": "version:CDSL@1.0.0"
-  },
-  {
-   "source": "finding:CDSL-L004",
-   "relation": "about",
-   "target": "table:CDSL/patient_01"
-  },
-  {
-   "source": "finding:CDSL-L004",
-   "relation": "instance_of",
-   "target": "problem:leakage:outcome-in-static"
-  },
-  {
-   "source": "finding:CDSL-L004",
-   "relation": "instance_of",
-   "target": "problem:leakage:late-timestamped-codes"
-  },
-  {
-   "source": "finding:CDSL-L004",
-   "relation": "instance_of",
-   "target": "problem:etl:known-bug"
-  },
-  {
-   "source": "finding:CDSL-L004",
-   "relation": "instance_of",
-   "target": "problem:etl:version-drift"
-  },
-  {
-   "source": "finding:CDSL-L004",
-   "relation": "supported_by",
-   "target": "evidence:EV-1182"
-  },
-  {
-   "source": "finding:CDSL-L004",
-   "relation": "supported_by",
-   "target": "evidence:EV-1183"
-  },
-  {
-   "source": "finding:CDSL-L004",
-   "relation": "supported_by",
-   "target": "evidence:EV-1184"
-  },
-  {
-   "source": "finding:CDSL-L004",
-   "relation": "supported_by",
-   "target": "evidence:EV-1185"
-  },
-  {
-   "source": "finding:CDSL-L004",
-   "relation": "supported_by",
-   "target": "evidence:EV-0031"
-  },
-  {
-   "source": "finding:CDSL-L004",
-   "relation": "affects",
-   "target": "taskgroup:mortality/in_hospital"
-  },
-  {
-   "source": "finding:CDSL-L004",
-   "relation": "affects",
-   "target": "taskgroup:mortality/in_icu"
-  },
-  {
-   "source": "finding:CDSL-L004",
-   "relation": "affects",
-   "target": "task:icu_transfer/in_hospital/first_24h"
-  },
-  {
-   "source": "finding:CDSL-L004",
-   "relation": "affects",
-   "target": "taskgroup:length_of_stay/hospital"
-  },
-  {
-   "source": "finding:CDSL-L004",
-   "relation": "affects",
-   "target": "taskgroup:abnormal_lab"
-  },
-  {
-   "source": "finding:CDSL-L004",
-   "relation": "observed_in",
-   "target": "release:CDSL_MEDS@0.2.0"
-  },
-  {
-   "source": "finding:CDSL-L004",
-   "relation": "mitigated_by",
-   "target": "release:CDSL_MEDS@0.3.0"
-  },
-  {
-   "source": "finding:CDSL-L004",
-   "relation": "related_to",
-   "target": "finding:CDSL-E001"
-  },
-  {
-   "source": "finding:CDSL-L004",
-   "relation": "related_to",
-   "target": "finding:CDSL-L005"
-  },
-  {
    "source": "finding:CDSL-L005",
    "relation": "about",
    "target": "dataset:CDSL"
@@ -110465,11 +109670,6 @@
    "source": "finding:CDSL-L005",
    "relation": "introduced_by",
    "target": "release:CDSL_MEDS@0.2.0"
-  },
-  {
-   "source": "finding:CDSL-L005",
-   "relation": "related_to",
-   "target": "finding:CDSL-L004"
   },
   {
    "source": "finding:CDSL-L005",
@@ -110870,11 +110070,6 @@
    "source": "finding:CDSL-M005",
    "relation": "supported_by",
    "target": "evidence:EV-1199"
-  },
-  {
-   "source": "finding:CDSL-M005",
-   "relation": "related_to",
-   "target": "finding:CDSL-L004"
   },
   {
    "source": "finding:CDSL-M006",
@@ -111780,11 +110975,6 @@
    "source": "finding:CDSL-E001",
    "relation": "observed_in",
    "target": "release:CDSL_MEDS@0.2.0"
-  },
-  {
-   "source": "finding:CDSL-E001",
-   "relation": "related_to",
-   "target": "finding:CDSL-L004"
   },
   {
    "source": "finding:CDSL-E001",
@@ -138255,11 +137445,6 @@
    "target": "capability:death"
   },
   {
-   "source": "finding:SICdb-L001",
-   "relation": "limits",
-   "target": "capability:death"
-  },
-  {
    "source": "finding:SICdb-L005",
    "relation": "limits",
    "target": "capability:death"
@@ -138676,11 +137861,6 @@
    "target": "capability:time_of_day_resolution"
   },
   {
-   "source": "finding:SICdb-L009",
-   "relation": "limits",
-   "target": "capability:time_of_day_resolution"
-  },
-  {
    "source": "finding:SICdb-T012",
    "relation": "limits",
    "target": "capability:time_of_day_resolution"
@@ -138979,11 +138159,6 @@
    "target": "capability:map"
   },
   {
-   "source": "finding:SICdb-L009",
-   "relation": "limits",
-   "target": "capability:map"
-  },
-  {
    "source": "finding:SICdb-M008",
    "relation": "limits",
    "target": "capability:map"
@@ -139014,11 +138189,6 @@
    "target": "capability:spo2"
   },
   {
-   "source": "finding:SICdb-L009",
-   "relation": "limits",
-   "target": "capability:spo2"
-  },
-  {
    "source": "finding:SICdb-C005",
    "relation": "limits",
    "target": "capability:spo2"
@@ -139040,11 +138210,6 @@
    "basis": "task_support"
   },
   {
-   "source": "finding:SICdb-L001",
-   "relation": "limits",
-   "target": "capability:label_leak_families"
-  },
-  {
    "source": "finding:SICdb-L006",
    "relation": "limits",
    "target": "capability:label_leak_families"
@@ -139056,16 +138221,6 @@
   },
   {
    "source": "finding:SICdb-L008",
-   "relation": "limits",
-   "target": "capability:label_leak_families"
-  },
-  {
-   "source": "finding:SICdb-L009",
-   "relation": "limits",
-   "target": "capability:label_leak_families"
-  },
-  {
-   "source": "finding:SICdb-L010",
    "relation": "limits",
    "target": "capability:label_leak_families"
   },
@@ -142591,11 +141746,6 @@
    "target": "capability:death"
   },
   {
-   "source": "finding:INSPIRE-E002",
-   "relation": "limits",
-   "target": "capability:death"
-  },
-  {
    "source": "dataset:INSPIRE",
    "relation": "provides",
    "target": "capability:birth",
@@ -142683,11 +141833,6 @@
   },
   {
    "source": "finding:INSPIRE-M009",
-   "relation": "limits",
-   "target": "capability:in_hospital_death"
-  },
-  {
-   "source": "finding:INSPIRE-E002",
    "relation": "limits",
    "target": "capability:in_hospital_death"
   },
@@ -146420,11 +145565,6 @@
    "target": "capability:birth"
   },
   {
-   "source": "finding:MC-MED-T003",
-   "relation": "limits",
-   "target": "capability:birth"
-  },
-  {
    "source": "dataset:MC-MED",
    "relation": "provides",
    "target": "capability:surgery",
@@ -146555,11 +145695,6 @@
    "target": "capability:longitudinal_history"
   },
   {
-   "source": "finding:MC-MED-T007",
-   "relation": "limits",
-   "target": "capability:longitudinal_history"
-  },
-  {
    "source": "finding:MC-MED-L005",
    "relation": "limits",
    "target": "capability:longitudinal_history"
@@ -146619,11 +145754,6 @@
   },
   {
    "source": "finding:MC-MED-T006",
-   "relation": "limits",
-   "target": "capability:diagnosis_codes_timestamped"
-  },
-  {
-   "source": "finding:MC-MED-T007",
    "relation": "limits",
    "target": "capability:diagnosis_codes_timestamped"
   },
@@ -150999,11 +150129,6 @@
     "EV-1184"
    ],
    "basis": "task_support"
-  },
-  {
-   "source": "finding:CDSL-L004",
-   "relation": "limits",
-   "target": "capability:label_leak_families"
   },
   {
    "source": "finding:CDSL-L005",

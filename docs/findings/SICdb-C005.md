@@ -87,7 +87,6 @@ Other datasets with findings under [`missing:mixed-units`](../problems/missing/m
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-Q002](K-MIMIC-Q002.md) Some glucose results look like mmol/L values recorded under mg/dL
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C003](OMOP-C003.md) Units: a code modifier from unit concept or source value; before 0.7.0 the unit was a concept_id
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C004](MEDS-DEV-C004.md) Lab thresholds live in each dataset's predicates, in that dataset's units; the task file's numbers are guidance only
-- *This dataset*: [SICdb-C008](SICdb-C008.md)
 
 Other datasets with findings under [`quality:known-errors`](../problems/quality/known-errors.md) (17):
 

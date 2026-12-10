@@ -316,6 +316,9 @@ findings:
   - {id: CDSL-L005, relation: related_to}
   verification: verified
   date_checked: '2026-12-09'
+  status: resolved
+  resolved_by: ['https://github.com/rvandewater/CDSL_MEDS/pull/29']
+  resolved_note: Fixed in CDSL_MEDS 0.3.0. MEDS-DEV still pins 0.2.0 (see MEDS-DEV-S006).
 - id: CDSL-L005
   title: >-
     Coded diagnoses, procedures and neoplasms have no time; stamped at discharge since 0.2.0 (1970-01-01 before)

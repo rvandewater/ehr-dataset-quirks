@@ -15,8 +15,8 @@ description: 'How time is recorded and altered: date shifting, relative offsets,
 | [Date shifting](date-shifted.md)<br>`time:date-shifted` | Dates are shifted per patient; real calendar time is lost and only intervals within a patient are preserved. | 23 | 16 | 3 | 2 |
 | [Relative time only](relative-time.md)<br>`time:relative-time` | Times are offsets from an admission rather than timestamps; the ETL must invent absolute dates. | 15 | 6 | 11 | 4 |
 | [Date-only events](date-only.md)<br>`time:date-only` | Events recorded with a date but no time of day, and how the ETL places them within the day. | 49 | 17 | 3 | 1 |
-| [Placeholder times (midnight, offset zero)](placeholder-timestamps.md)<br>`time:placeholder-timestamps` | Timestamps at 00:00:00, or offsets of zero, that stand for "time unknown" inside time columns. | 43 | 19 | 0 | 2 |
-| [Age capping and age representation](age-capped.md)<br>`time:age-capped` | Ages that are top-coded, shifted, binned or otherwise altered, and how birth is represented. | 23 | 17 | 1 | 3 |
+| [Placeholder times (midnight, offset zero)](placeholder-timestamps.md)<br>`time:placeholder-timestamps` | Timestamps at 00:00:00, or offsets of zero, that stand for "time unknown" inside time columns. | 41 | 19 | 0 | 2 |
+| [Age capping and age representation](age-capped.md)<br>`time:age-capped` | Ages that are top-coded, shifted, binned or otherwise altered, and how birth is represented. | 22 | 17 | 1 | 3 |
 | [Measurement time versus recording time](charttime-vs-storetime.md)<br>`time:charttime-vs-storetime` | The difference between when something happened and when it was entered, validated or resulted. | 32 | 12 | 1 | 8 |
 | [Simultaneous events and ordering](ties-ordering.md)<br>`time:ties-ordering` | Events that share a timestamp, so that their order is undefined or set by the ETL. | 42 | 18 | 1 | 2 |
 | [Time zones and daylight saving](timezone.md)<br>`time:timezone` | Time zone, daylight-saving or clock problems in recorded times. | 3 | 3 | 3 | 15 |

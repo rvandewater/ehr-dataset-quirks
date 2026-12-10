@@ -56,7 +56,7 @@ Other datasets with findings under [`coding:value-conventions`](../problems/codi
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E002](K-MIMIC-E002.md) The two MEDS conversions differ in codes, lab timing, units, identifiers and splits
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C006](OMOP-C006.md) Concept 0 means both 'home' and 'unknown' for admitted-from and discharged-to; [OMOP-C004](OMOP-C004.md) Censored results are in value_operator, not in the number; [OMOP-C005](OMOP-C005.md) GENDER//0 when only the standard gender concept is filled (before 0.7.0)
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C003](MEDS-DEV-C003.md) Regex predicates are unanchored searches; plain strings must match the whole code; [MEDS-DEV-C006](MEDS-DEV-C006.md) Value thresholds compare the float32 numeric_value; rows without a numeric value can never be abnormal; [MEDS-DEV-E005](MEDS-DEV-E005.md) MEDS has no field for units: they sit in the code string, a row column or code metadata, depending on the ETL; [MEDS-DEV-S009](MEDS-DEV-S009.md) Labels are 'at least one matching event in the window': one abnormal reading is a positive, and LOS tasks are inverted
-- *This dataset*: [SICdb-L010](SICdb-L010.md), [SICdb-T012](SICdb-T012.md), [SICdb-C006](SICdb-C006.md), [SICdb-C008](SICdb-C008.md), [SICdb-C007](SICdb-C007.md), [SICdb-C010](SICdb-C010.md)
+- *This dataset*: [SICdb-T012](SICdb-T012.md), [SICdb-C006](SICdb-C006.md), [SICdb-C007](SICdb-C007.md), [SICdb-C010](SICdb-C010.md)
 
 Other datasets with findings under [`missing:sampling-aggregation`](../problems/missing/sampling-aggregation.md) (13):
 
@@ -73,7 +73,7 @@ Other datasets with findings under [`missing:sampling-aggregation`](../problems/
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M008](EHRSHOT-M008.md) Consecutive duplicate codes on a day and valueless copies of valued codes are removed
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-M005](MedAlign-M005.md) Long records: the median EHR is about 78,000 tokens and over 80% exceed 32k tokens
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-M006](OMOP-M006.md) Duplicate rows are merged
-- *This dataset*: [SICdb-L009](SICdb-L009.md), [SICdb-M004](SICdb-M004.md)
+- *This dataset*: [SICdb-M004](SICdb-M004.md)
 
 ## Record
 

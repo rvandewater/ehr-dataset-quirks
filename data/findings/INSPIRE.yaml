@@ -699,6 +699,9 @@ findings:
   supported_by: [EV-1008, EV-1001]
   verification: verified
   date_checked: '2026-12-09'
+  status: resolved
+  resolved_by: ['https://github.com/rvandewater/INSPIRE_MEDS/pull/34', 'https://github.com/rvandewater/INSPIRE_MEDS/pull/36']
+  resolved_note: 'Fixed in INSPIRE_MEDS 1.3.0: MEDS_DEATH prefers the in-hospital time.'
 - id: INSPIRE-E003
   title: >-
     Pending change: operation attributes move to OR_IN / OR_OUT and diagnoses to 23:59:59 of their date

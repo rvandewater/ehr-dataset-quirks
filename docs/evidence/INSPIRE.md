@@ -184,7 +184,7 @@ Used by: supports [INSPIRE-T005](../findings/INSPIRE-T005.md) (Out-of-hospital d
 
 Reduces operations to one row per subject: birth_age from the first admission's smallest age; death_min = coalesce(min inhosp_death_time, min allcause_death_time).
 
-Used by: supports [INSPIRE-L001](../findings/INSPIRE-L001.md) (Death information has two sources with different meaning: EMR in-hospital time and national registration date); supports [INSPIRE-T006](../findings/INSPIRE-T006.md) (Ages are rounded to the nearest five years; MEDS_BIRTH is uncertain by up to 2.5 years); supports [INSPIRE-E002](../findings/INSPIRE-E002.md) (In ETL releases up to 1.2.0, a death registered on the day it happened is stamped at 00:00, before the actual death); [INSPIRE](../datasets/INSPIRE.md) provides [In-hospital death identifiable](../capabilities/in_hospital_death.md)
+Used by: supports [INSPIRE-L001](../findings/INSPIRE-L001.md) (Death information has two sources with different meaning: EMR in-hospital time and national registration date); supports [INSPIRE-T006](../findings/INSPIRE-T006.md) (Ages are rounded to the nearest five years; MEDS_BIRTH is uncertain by up to 2.5 years); [INSPIRE](../datasets/INSPIRE.md) provides [In-hospital death identifiable](../capabilities/in_hospital_death.md)
 
 ### EV-1002 · INSPIRE_MEDS README, Breaking changes 1.2.0 { #EV-1002 }
 
@@ -240,7 +240,7 @@ Used by: supports [INSPIRE-Q002](../findings/INSPIRE-Q002.md) (Intraoperative vi
 
 1.3.0: MEDS_BIRTH moves about half a year later (median 183.6 days) for all 99,886 births; MEDS_DEATH prefers the in-hospital time instead of the earlier of the two, moving fewer than 20 of 13,323 deaths.
 
-Used by: supports [INSPIRE-E001](../findings/INSPIRE-E001.md) (MEDS-DEV pins ETL 1.2.0 while 1.3.0 is the latest: birth and death timing differ); supports [INSPIRE-E002](../findings/INSPIRE-E002.md) (In ETL releases up to 1.2.0, a death registered on the day it happened is stamped at 00:00, before the actual death); [INSPIRE](../datasets/INSPIRE.md) provides [Death event](../capabilities/death.md); [INSPIRE](../datasets/INSPIRE.md) provides [Birth event](../capabilities/birth.md)
+Used by: supports [INSPIRE-E001](../findings/INSPIRE-E001.md) (MEDS-DEV pins ETL 1.2.0 while 1.3.0 is the latest: birth and death timing differ); [INSPIRE](../datasets/INSPIRE.md) provides [Death event](../capabilities/death.md); [INSPIRE](../datasets/INSPIRE.md) provides [Birth event](../capabilities/birth.md)
 
 ### EV-1009 · MEDS-DEV datasets/INSPIRE/requirements.txt { #EV-1009 }
 

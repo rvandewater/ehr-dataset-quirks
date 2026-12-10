@@ -47,7 +47,6 @@ Limits these capabilities for defining tasks on this dataset:
 ## The same problem elsewhere
 
 - Related: [SICdb-C009](SICdb-C009.md) ([SICdb](../datasets/SICdb.md)) data_float_h.Val is a mean for most signals but a sum for quantitative ones, with no per-item flag
-- Related: [SICdb-L009](SICdb-L009.md) ([SICdb](../datasets/SICdb.md)) Hourly VITAL values are stamped at the start of the hour they summarise in ETL &lt;= 0.4.0 (up to 59 minutes of future)
 
 Other datasets with findings under [`missing:sampling-aggregation`](../problems/missing/sampling-aggregation.md) (13):
 
@@ -64,7 +63,7 @@ Other datasets with findings under [`missing:sampling-aggregation`](../problems/
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M008](EHRSHOT-M008.md) Consecutive duplicate codes on a day and valueless copies of valued codes are removed
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-M005](MedAlign-M005.md) Long records: the median EHR is about 78,000 tokens and over 80% exceed 32k tokens
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-M006](OMOP-M006.md) Duplicate rows are merged
-- *This dataset*: [SICdb-L009](SICdb-L009.md), [SICdb-C009](SICdb-C009.md)
+- *This dataset*: [SICdb-C009](SICdb-C009.md)
 
 Other datasets with findings under [`missing:etl-dropped`](../problems/missing/etl-dropped.md) (18):
 

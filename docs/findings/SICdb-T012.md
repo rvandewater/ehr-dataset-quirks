@@ -77,7 +77,7 @@ Other datasets with findings under [`coding:value-conventions`](../problems/codi
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E002](K-MIMIC-E002.md) The two MEDS conversions differ in codes, lab timing, units, identifiers and splits
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C006](OMOP-C006.md) Concept 0 means both 'home' and 'unknown' for admitted-from and discharged-to; [OMOP-C004](OMOP-C004.md) Censored results are in value_operator, not in the number; [OMOP-C005](OMOP-C005.md) GENDER//0 when only the standard gender concept is filled (before 0.7.0)
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C003](MEDS-DEV-C003.md) Regex predicates are unanchored searches; plain strings must match the whole code; [MEDS-DEV-C006](MEDS-DEV-C006.md) Value thresholds compare the float32 numeric_value; rows without a numeric value can never be abnormal; [MEDS-DEV-E005](MEDS-DEV-E005.md) MEDS has no field for units: they sit in the code string, a row column or code metadata, depending on the ETL; [MEDS-DEV-S009](MEDS-DEV-S009.md) Labels are 'at least one matching event in the window': one abnormal reading is a positive, and LOS tasks are inverted
-- *This dataset*: [SICdb-L010](SICdb-L010.md), [SICdb-C006](SICdb-C006.md), [SICdb-C008](SICdb-C008.md), [SICdb-C009](SICdb-C009.md), [SICdb-C007](SICdb-C007.md), [SICdb-C010](SICdb-C010.md)
+- *This dataset*: [SICdb-C006](SICdb-C006.md), [SICdb-C009](SICdb-C009.md), [SICdb-C007](SICdb-C007.md), [SICdb-C010](SICdb-C010.md)
 
 ## Record
 

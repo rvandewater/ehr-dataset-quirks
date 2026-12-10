@@ -3240,9 +3240,7 @@
    "accessed": "2026-12-09",
    "summary": "inpatient_diagnosis and mechanical_ventilation: time $admission_d_inpat; description 'placed at hospital admission, not at the start of ventilation'.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/CDSL/#EV-1182",
-   "supports": [
-    "CDSL-L004"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -3255,9 +3253,7 @@
    "accessed": "2026-12-09",
    "summary": "'Placed at admission, both are visible to any model at every prediction time in the stay ... both codes were top SHAP features of a CDSL task predicted 24 hours into the stay'. Stay-level summaries at admission.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/CDSL/#EV-1183",
-   "supports": [
-    "CDSL-L004"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -3270,9 +3266,7 @@
    "accessed": "2026-12-09",
    "summary": "0.4.0: both at $discharge_date with comments citing #28. Timing comments.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/CDSL/#EV-1184",
-   "supports": [
-    "CDSL-L004"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -3286,7 +3280,6 @@
    "summary": "'CDSL-MEDS==0.2.0'.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/CDSL/#EV-1185",
    "supports": [
-    "CDSL-L004",
     "CDSL-E001"
    ],
    "contradicts": []
@@ -7104,8 +7097,7 @@
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1001",
    "supports": [
     "INSPIRE-L001",
-    "INSPIRE-T006",
-    "INSPIRE-E002"
+    "INSPIRE-T006"
    ],
    "contradicts": []
   },
@@ -7218,8 +7210,7 @@
    "summary": "1.3.0: MEDS_BIRTH moves about half a year later (median 183.6 days) for all 99,886 births; MEDS_DEATH prefers the in-hospital time instead of the earlier of the two, moving fewer than 20 of 13,323 deaths.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1008",
    "supports": [
-    "INSPIRE-E001",
-    "INSPIRE-E002"
+    "INSPIRE-E001"
    ],
    "contradicts": []
   },
@@ -8271,7 +8262,6 @@
    "supports": [
     "MC-MED-T001",
     "MC-MED-T002",
-    "MC-MED-T007",
     "MC-MED-T011",
     "MC-MED-I003",
     "MC-MED-I002"
@@ -8366,9 +8356,7 @@
    "accessed": "2026-12-09",
    "summary": "visits.age: code 'AGE', time Arrival_time, numeric_value $Age; header note: 'no birth date exists, so age is emitted as a numeric AGE event at each ED arrival and there is no MEDS_BIRTH'. visits.age block: code 'AGE'.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MC-MED/#EV-1059",
-   "supports": [
-    "MC-MED-T003"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -8381,9 +8369,7 @@
    "accessed": "2026-12-09",
    "summary": "subject_birth.birth: code 'MEDS_BIRTH' at birth_time written by the mcmed_subject_birth pre-stage; the age event is gone. subject_birth.birth: MEDS_BIRTH (main only).",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MC-MED/#EV-1060",
-   "supports": [
-    "MC-MED-T003"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -8396,10 +8382,7 @@
    "accessed": "2026-12-09",
    "summary": "'The per-visit AGE measurement is replaced by one estimated MEDS_BIRTH per patient'; full-release table: 70,545 / 70,545 subjects with MEDS_BIRTH; multi-visit p1/p10/p50/p90/p99 difference -2.5/-1.6/0.0/+1.6/+2.5 years. 'PMH//... events at the 2150-01-01 placeholder: 47 -> 0 (all now at the patient's first ED arrival)'; 'Events before MEDS_BIRTH: 50 -> a handful (fewer than 20), all PMH//... events with real dates'.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MC-MED/#EV-1061",
-   "supports": [
-    "MC-MED-T003",
-    "MC-MED-T007"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -8413,7 +8396,6 @@
    "summary": "Breaking changes '0.5.0 (2026-12-01)': AGE replaced by MEDS_BIRTH. Breaking changes section headed '0.5.0 (2026-12-01)'.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MC-MED/#EV-1062",
    "supports": [
-    "MC-MED-T003",
     "MC-MED-E003"
    ],
    "contradicts": []
@@ -8429,7 +8411,6 @@
    "summary": "Latest version on PyPI is 0.4.0 (2026-11-27); no 0.5.0 release. Release history ends at 0.4.0 (2026-11-27).",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MC-MED/#EV-1063",
    "supports": [
-    "MC-MED-T003",
     "MC-MED-E003"
    ],
    "contradicts": []
@@ -8540,9 +8521,7 @@
    "accessed": "2026-12-09",
    "summary": "pmh &noted_time: Arrival_time (min over the patient's visits) if $Noted_date[:10] == '2150-01-01' else Noted_date.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MC-MED/#EV-1070",
-   "supports": [
-    "MC-MED-T007"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -8556,7 +8535,6 @@
    "summary": "0.4.0 pmh events use Noted_date directly, with no placeholder handling. 'pmh.csv writes ICD codes without the dot and labels them Dx10 / Dx9; the dot is restored (after the 3rd character, or the 4th for ICD-9 E codes)'.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MC-MED/#EV-1071",
    "supports": [
-    "MC-MED-T007",
     "MC-MED-C003"
    ],
    "contradicts": []
@@ -14451,7 +14429,6 @@
     "SICdb-S001",
     "INSPIRE-E001",
     "MC-MED-E003",
-    "CDSL-L004",
     "CDSL-E001",
     "ALOTT-E002",
     "Zigong-S006",
@@ -20406,8 +20383,6 @@
    "summary": "0.3.0: 'CaseID is renamed icustay_id. The column holds the same value as before, cases.CaseID (one ICU admission)'. 0.4.0 (2026-11-27): 'SURVIVAL_OBSERVATION_WINDOW//... is placed at the death, not at the case admission (#27)'. 'Unreleased (after 0.4.0)': 'VITAL//<DataID> is placed at the end of the hour it aggregates, Offset + 1 h, not at its start.' 0.3.0: 'Diagnoses DIAGNOSIS//ICD10GM//<code> are now DIAGNOSIS//ICD//10GM//<code>'. 'Unreleased (after 0.4.0)' lists the three changes with their effect on the summary statistics (n_events 7,941,577 to 7,979,178). 0.3.0 (2026-11-20) breaking changes with the old/new code table and migration regexes. 0.4.0 moves SURVIVAL_OBSERVATION_WINDOW from the case admission to the death. Unreleased changes to VITAL timing and medication amount.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/SICdb/#EV-0778",
    "supports": [
-    "SICdb-L001",
-    "SICdb-L009",
     "SICdb-T006",
     "SICdb-C004",
     "SICdb-E002",
@@ -20601,8 +20576,7 @@
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/SICdb/#EV-0789",
    "supports": [
     "SICdb-T012",
-    "SICdb-C003",
-    "SICdb-C008"
+    "SICdb-C003"
    ],
    "contradicts": []
   },
@@ -20684,9 +20658,7 @@
    "accessed": "2026-12-08",
    "summary": "'at admission, the presence of this code says \"this patient dies within a year\"'; found in the MEDS-DEV#388 audit as a top SHAP feature of the SICdb abnormal-lab tasks; 'MEDS-DEV has no way to apply such an exclusion'. Survival-window code at admission in <= 0.3.0. Survival-window leak found via SHAP in the MEDS-DEV audit.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/SICdb/#EV-0794",
-   "supports": [
-    "SICdb-L001"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -20699,9 +20671,7 @@
    "accessed": "2026-12-08",
    "summary": "0.3.0: survival_observation_window has time: $_adm.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/SICdb/#EV-0795",
-   "supports": [
-    "SICdb-L001"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -20714,9 +20684,7 @@
    "accessed": "2026-12-08",
    "summary": "0.4.0: time: $_death, comment 'Present on exactly the cases that carry an OffsetOfDeath (null-agreement 100%: 5,088 of the 27,350 cases in 1.0.8 ...)'. Survival-window code exists only on cases with a recorded death.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/SICdb/#EV-0796",
-   "supports": [
-    "SICdb-L001"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -20730,7 +20698,6 @@
    "summary": "MEDS-DEV pins SICdb-MEDS==0.3.0.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/SICdb/#EV-0797",
    "supports": [
-    "SICdb-L001",
     "SICdb-S001"
    ],
    "contradicts": []
@@ -20862,7 +20829,6 @@
    "summary": "'A data_float_h row aggregates the hour that starts at Offset, so the value is known only at Offset + 1 h ... at Offset, a prediction made during the hour saw up to 59 minutes of its future'; names the MEDS-DEV hypotension task as affected. States that the hypotension cohort and labels change with the VITAL timing fix. Hourly values and their timestamp. Timing fix and its effect on the hypotension task.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/SICdb/#EV-0805",
    "supports": [
-    "SICdb-L009",
     "SICdb-S008"
    ],
    "contradicts": []
@@ -20878,7 +20844,6 @@
    "summary": "0.4.0: vital: time: $_t with _t = origin + OffsetAfterFirstAdmission + Offset. 'The rawdata blob is deliberately not read here'; vital: numeric_value: $Val, n_samples: $cnt. 'None of the 73 SignalFloat references carries a LOINC_code, so the LOINC parents below are added here, for the twelve DataIDs that a public source names'. parent_codes: 'LOINC//8867-4' if ReferenceGlobalID == '708'; 'ricu ... add 724 to heart rate, which stays without a parent here'. vital: code f\"VITAL//{$DataID}\", numeric_value: $Val, n_samples: $cnt; time at Offset in 0.4.0. parent_codes: 'LOINC//59408-5' for DataID 710; 'SpO2 is the monitor's pulse-oximetry signal (59408-5), not the blood-gas saturation (2708-6) that the laboratory table reports'.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/SICdb/#EV-0806",
    "supports": [
-    "SICdb-L009",
     "SICdb-M004",
     "SICdb-C002",
     "SICdb-Q004"
@@ -20896,7 +20861,6 @@
    "summary": "main: _tend adds 3600 seconds and vital uses time: $_tend. 'the DrugDosagePerHour rows of norepinephrine, propofol and remifentanil each equal the amount medication delivers in [Offset, Offset + 1 h) on 100% of rows'; 'A row with a single value (cnt 1: the NRS and RASS scores, SOFA, sparse signals)'; 'urine 50 per hour'.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/SICdb/#EV-0807",
    "supports": [
-    "SICdb-L009",
     "SICdb-C009"
    ],
    "contradicts": []
@@ -20911,9 +20875,7 @@
    "accessed": "2026-12-08",
    "summary": "unpack.py: newrow[\"Offset\"] = t + i*60 for the i-th of the 60 minute values.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/SICdb/#EV-0808",
-   "supports": [
-    "SICdb-L009"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -20926,9 +20888,7 @@
    "accessed": "2026-12-08",
    "summary": "'For a continuous entry, that amount is known only when the entry ends ... 2,314,248 of the 5,129,423 START values tell a prediction made while the entry runs when it will end.'",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/SICdb/#EV-0809",
-   "supports": [
-    "SICdb-L010"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -20942,10 +20902,8 @@
    "summary": "0.4.0: administration (START) has numeric_value: $Amount. '0.23% of rows record Amount == 0, i.e. an order that delivered nothing; those emit no administration event.' 'd_references splits the 710 DrugIDs into Drug (561), Fluid (137), Food (9) and FoodKcal (3) -- that split rides along as the category metadata column'. 0.4.0 infusion_rate: unit: $ReferenceUnit; code emitted 'if $IsSingleDose == 0 and $AmountPerMinute > 0'.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/SICdb/#EV-0810",
    "supports": [
-    "SICdb-L010",
     "SICdb-M007",
-    "SICdb-C003",
-    "SICdb-C008"
+    "SICdb-C003"
    ],
    "contradicts": []
   },
@@ -20959,9 +20917,7 @@
    "accessed": "2026-12-08",
    "summary": "main: numeric_value: $Amount is on medication_end; START carries EventID and IsSingleDose only; 'One trace of the end stays on the START: it is emitted only if Amount > 0'.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/SICdb/#EV-0811",
-   "supports": [
-    "SICdb-L010"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -21144,9 +21100,7 @@
    "accessed": "2026-12-08",
    "summary": "MEDICATION_RATE's unit 'was that ReferenceUnit as it stands ..., so a rate read as an amount. It is now ReferenceUnit followed by /min'.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/SICdb/#EV-0823",
-   "supports": [
-    "SICdb-C008"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -21159,9 +21113,7 @@
    "accessed": "2026-12-08",
    "summary": "sic_rate_kg: val * 10^6 / weight, expanded between Offset and OffsetDrugEnd.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/SICdb/#EV-0824",
-   "supports": [
-    "SICdb-C008"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {

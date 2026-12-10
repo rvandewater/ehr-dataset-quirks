@@ -68,7 +68,7 @@ Evidence: [EV-0533](../evidence/HiRID.md#EV-0533) ([docs.google.com/spreadsheets
 
 No MEDS-DEV predicate. Pulse-oximetry SpO2 is VITAL//710 (hourly mean, LOINC parent 59408-5 assigned by the ETL; same timing caveat as MAP). Blood-gas oxygen saturation is a set of LAB codes (ricu: LaboratoryIDs 184, 673, 690) whose unit is recorded as 'None' although values are percentages.
 
-Limited by: [SICdb-M004](../findings/SICdb-M004.md) The MEDS build contains hourly aggregates only; the once-per-minute signal stays packed in data_float_h.rawdata; [SICdb-L009](../findings/SICdb-L009.md) Hourly VITAL values are stamped at the start of the hour they summarise in ETL &lt;= 0.4.0 (up to 59 minutes of future); [SICdb-C005](../findings/SICdb-C005.md) Lab units come from d_references: 'g/L' on cell counts means 10^9/L, and some labs and vitals have no unit
+Limited by: [SICdb-M004](../findings/SICdb-M004.md) The MEDS build contains hourly aggregates only; the once-per-minute signal stays packed in data_float_h.rawdata; [SICdb-C005](../findings/SICdb-C005.md) Lab units come from d_references: 'g/L' on cell counts means 10^9/L, and some labs and vitals have no unit
 
 Evidence: [EV-0806](../evidence/SICdb.md#EV-0806) ([rvandewater/SICdb_MEDS@2621a12: src/SICdb_MEDS/messy.yaml#L718-L777](https://github.com/rvandewater/SICdb_MEDS/blob/2621a12fbcfc2628410b4f7042ad00bbef65b145/src/SICdb_MEDS/messy.yaml#L718-L777)), [EV-0161](../evidence/MIMIC-IV.md#EV-0161) ([eth-mds/ricu@c0efac7: inst/extdata/config/concept-dict.json](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/concept-dict.json)), [EV-0821](../evidence/SICdb.md#EV-0821) ([rvandewater/SICdb_MEDS#26](https://github.com/rvandewater/SICdb_MEDS/issues/26))
 

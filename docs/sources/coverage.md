@@ -125,7 +125,7 @@ What this site does not cover, could not fetch, or could not verify. Absence of 
 
 ### SICdb
 
-67 findings: 59 verified, 8 inferred.
+63 findings: 55 verified, 8 inferred.
 
 - Official Documentation.pdf shipped with the PhysioNet files (tried: Listed among the gated files; not opened because access is restricted. The ETL comments quote it; the wiki was used instead.)
 - Versions 1.0.0-1.0.3 and the exact content of 1.0.4 (tried: Wiki Version page, PhysioNet version list and release notes; nothing earlier than 1.0.4 is described.)
@@ -153,7 +153,7 @@ What this site does not cover, could not fetch, or could not verify. Absence of 
 
 ### INSPIRE
 
-48 findings: 38 verified, 7 inferred, 3 unverified.
+47 findings: 37 verified, 7 inferred, 3 unverified.
 
 - Statements attributed to the INSPIRE team (KCD coding, registration-date deaths, 2.1% unlinked, model-predicted ICD-10-PCS, v1.5 plans) are personal communications relayed in the ETL README and issues, not in official INSPIRE documentation; marked unverified where they are the only source. (tried: PhysioNet page, paper, ETL README and issues)
 - parameters.csv (item names and units) and schema.csv are part of the credentialed download and were not read; potassium, glucose and SpO2 item codes are therefore unknown. (tried: PhysioNet page, paper, MEDS-DEV predicates.yaml)
@@ -178,7 +178,7 @@ What this site does not cover, could not fetch, or could not verify. Absence of 
 
 ### MC-MED
 
-50 findings: 45 verified, 5 inferred.
+48 findings: 43 verified, 5 inferred.
 
 - The MC-MED data dictionary file and the dkimlab/MCMED example notebooks were not read (only the repository's issues). (tried: gh api issues)
 - MC-BEC benchmark paper (NeurIPS 2023), which defines ED tasks on the precursor data, was not opened.
@@ -189,7 +189,7 @@ What this site does not cover, could not fetch, or could not verify. Absence of 
 
 ### CDSL
 
-43 findings: 35 verified, 8 inferred.
+42 findings: 34 verified, 8 inferred.
 
 - The body of the Scientific Data descriptor (2026) could not be read: only the abstract and metadata are served without a browser session, and the PDF link returned HTML. Technical-validation results, hospital count, discharge-destination categories and any statement on age capping are therefore missing. (tried: curl of the article page and PDF URL, WebFetch (redirect to identity provider), Europe PMC search by DOI (no hit))
 - Whether inpatient lab rows (no time_lab) are stamped at 00:00 or dropped by the lenient parse is not stated publicly. (tried: ETL config and README, landing page)

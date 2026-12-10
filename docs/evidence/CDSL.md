@@ -216,7 +216,7 @@ Used by: supports [CDSL-L003](../findings/CDSL-L003.md) (Hourly ICU decompensati
 
 inpatient_diagnosis and mechanical_ventilation: time $admission_d_inpat; description 'placed at hospital admission, not at the start of ventilation'.
 
-Used by: supports [CDSL-L004](../findings/CDSL-L004.md) (In the pinned ETL 0.2.0, MECHANICAL_VENTILATION and INPATIENT_DIAGNOSIS sit at hospital admission and reveal the stay's course)
+Used by: nothing (unreferenced)
 
 ### EV-1183 · CDSL_MEDS #28: MECHANICAL_VENTILATION and INPATIENT_DIAGNOSIS describe the whole stay but are timed at hospital admission { #EV-1183 }
 
@@ -224,7 +224,7 @@ Used by: supports [CDSL-L004](../findings/CDSL-L004.md) (In the pinned ETL 0.2.0
 
 'Placed at admission, both are visible to any model at every prediction time in the stay ... both codes were top SHAP features of a CDSL task predicted 24 hours into the stay'. Stay-level summaries at admission.
 
-Used by: supports [CDSL-L004](../findings/CDSL-L004.md) (In the pinned ETL 0.2.0, MECHANICAL_VENTILATION and INPATIENT_DIAGNOSIS sit at hospital admission and reveal the stay's course); [CDSL](../datasets/CDSL.md) provides [Code families that leak labels](../capabilities/label_leak_families.md)
+Used by: [CDSL](../datasets/CDSL.md) provides [Code families that leak labels](../capabilities/label_leak_families.md)
 
 ### EV-1184 · CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml { #EV-1184 }
 
@@ -232,7 +232,7 @@ Used by: supports [CDSL-L004](../findings/CDSL-L004.md) (In the pinned ETL 0.2.0
 
 0.4.0: both at $discharge_date with comments citing #28. Timing comments.
 
-Used by: supports [CDSL-L004](../findings/CDSL-L004.md) (In the pinned ETL 0.2.0, MECHANICAL_VENTILATION and INPATIENT_DIAGNOSIS sit at hospital admission and reveal the stay's course); [CDSL](../datasets/CDSL.md) provides [Code families that leak labels](../capabilities/label_leak_families.md)
+Used by: [CDSL](../datasets/CDSL.md) provides [Code families that leak labels](../capabilities/label_leak_families.md)
 
 ### EV-1185 · MEDS-DEV datasets/CDSL/requirements.txt { #EV-1185 }
 
@@ -240,7 +240,7 @@ Used by: supports [CDSL-L004](../findings/CDSL-L004.md) (In the pinned ETL 0.2.0
 
 'CDSL-MEDS==0.2.0'.
 
-Used by: supports [CDSL-L004](../findings/CDSL-L004.md) (In the pinned ETL 0.2.0, MECHANICAL_VENTILATION and INPATIENT_DIAGNOSIS sit at hospital admission and reveal the stay's course); supports [CDSL-E001](../findings/CDSL-E001.md) (MEDS-DEV pins CDSL-MEDS 0.2.0; the latest release is 0.4.0 and the two differ in leak-relevant ways)
+Used by: supports [CDSL-E001](../findings/CDSL-E001.md) (MEDS-DEV pins CDSL-MEDS 0.2.0; the latest release is 0.4.0 and the two differ in leak-relevant ways)
 
 ### EV-1186 · CDSL_MEDS #16: Diagnoses, procedures and neoplasms are dated 1970-01-01: before birth and admission, and they leak into predictions { #EV-1186 }
 

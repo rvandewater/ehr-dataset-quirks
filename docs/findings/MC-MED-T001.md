@@ -38,7 +38,6 @@ Limits these capabilities for defining tasks on this dataset:
 ## The same problem elsewhere
 
 - Related: [MC-MED-L008](MC-MED-L008.md) ([MC-MED](../datasets/MC-MED.md)) Chronological split provided by the authors drops 13,007 visits; the ETL ignores both provided splits
-- Related: [MC-MED-T007](MC-MED-T007.md) ([MC-MED](../datasets/MC-MED.md)) PMH entries without a date sit at the placeholder 2150-01-01 in ETL 0.3.0/0.4.0 (moved to first ED arrival on main)
 
 Other datasets with findings under [`time:date-shifted`](../problems/time/date-shifted.md) (15):
 
@@ -71,7 +70,7 @@ Other datasets with findings under [`leakage:deid-artefact`](../problems/leakage
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-L002](EHRSHOT-L002.md) Every patient's dates are shifted by one random offset into 2100-2200; real calendar time is not recoverable; [EHRSHOT-I004](EHRSHOT-I004.md) Person IDs are the source database's IDs; the same patients may appear in INSPECT and MedAlign
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L006](INSPECT-L006.md) Dates are shifted per patient (2100-2200 style); image, report and EHR are linked only through mapping files
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-L004](MedAlign-L004.md) Same STARR-OMOP source as EHRSHOT and INSPECT and as Stanford-pretrained models; overlap is undocumented; [MedAlign-L005](MedAlign-L005.md) Dates are jittered per patient; intervals are preserved; [MedAlign-L006](MedAlign-L006.md) Note text is de-identified by hiding in plain sight: names and identifiers are replaced with realistic surrogates
-- *This dataset*: [MC-MED-T002](MC-MED-T002.md), [MC-MED-T007](MC-MED-T007.md)
+- *This dataset*: [MC-MED-T002](MC-MED-T002.md)
 
 ## Record
 

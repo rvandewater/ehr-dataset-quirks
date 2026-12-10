@@ -105,8 +105,8 @@
    "meds_dev_entries": [
     "SICdb"
    ],
-   "n_findings": 67,
-   "n_high": 8,
+   "n_findings": 63,
+   "n_high": 7,
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/SICdb/",
    "page": "datasets/SICdb/",
    "json": "api/datasets/SICdb.json"
@@ -141,7 +141,7 @@
    "meds_dev_entries": [
     "INSPIRE"
    ],
-   "n_findings": 48,
+   "n_findings": 47,
    "n_high": 12,
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/INSPIRE/",
    "page": "datasets/INSPIRE/",
@@ -177,7 +177,7 @@
    "meds_dev_entries": [
     "MC-MED"
    ],
-   "n_findings": 50,
+   "n_findings": 48,
    "n_high": 8,
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/MC-MED/",
    "page": "datasets/MC-MED/",
@@ -195,8 +195,8 @@
    "meds_dev_entries": [
     "CDSL"
    ],
-   "n_findings": 43,
-   "n_high": 12,
+   "n_findings": 42,
+   "n_high": 11,
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/CDSL/",
    "page": "datasets/CDSL/",
    "json": "api/datasets/CDSL.json"

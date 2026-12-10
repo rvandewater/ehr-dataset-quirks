@@ -184,7 +184,7 @@ Used by: supports [SICdb-M005](../findings/SICdb-M005.md) (unitlog (ward transfe
 
 0.3.0: 'CaseID is renamed icustay_id. The column holds the same value as before, cases.CaseID (one ICU admission)'. 0.4.0 (2026-11-27): 'SURVIVAL_OBSERVATION_WINDOW//... is placed at the death, not at the case admission (#27)'. 'Unreleased (after 0.4.0)': 'VITAL//&lt;DataID> is placed at the end of the hour it aggregates, Offset + 1 h, not at its start.' 0.3.0: 'Diagnoses DIAGNOSIS//ICD10GM//&lt;code> are now DIAGNOSIS//ICD//10GM//&lt;code>'. 'Unreleased (after 0.4.0)' lists the three changes with their effect on the summary statistics (n_events 7,941,577 to 7,979,178). 0.3.0 (2026-11-20) breaking changes with the old/new code table and migration regexes. 0.4.0 moves SURVIVAL_OBSERVATION_WINDOW from the case admission to the death. Unreleased changes to VITAL timing and medication amount.
 
-Used by: supports [SICdb-L001](../findings/SICdb-L001.md) (SURVIVAL_OBSERVATION_WINDOW at admission reveals death within a year in ETL &lt;= 0.3.0, the version MEDS-DEV pins); supports [SICdb-L009](../findings/SICdb-L009.md) (Hourly VITAL values are stamped at the start of the hour they summarise in ETL &lt;= 0.4.0 (up to 59 minutes of future)); supports [SICdb-T006](../findings/SICdb-T006.md) (MEDS subject is the patient (PatientID), not the stay: 21,566 subjects over 27,350 cases, up to 12 cases each); supports [SICdb-C004](../findings/SICdb-C004.md) (Diagnoses are dotted ICD-10 codes that the ETL labels ICD-10-GM; a few values are non-canonical); supports [SICdb-E002](../findings/SICdb-E002.md) (The default branch has three unreleased output changes while still reporting version 0.4.0); supports [SICdb-E004](../findings/SICdb-E004.md) (ETL code names changed twice: the 0.1.0 rebuild replaced the whole scheme, and 0.3.0 renamed ICD, interval and stay-id codes); supports [SICdb-S001](../findings/SICdb-S001.md) (MEDS-DEV pins SICdb-MEDS 0.3.0 while 0.4.0 is released; the pinned build has the admission-time survival-window leak); [SICdb](../datasets/SICdb.md) provides [Code families that leak labels](../capabilities/label_leak_families.md)
+Used by: supports [SICdb-T006](../findings/SICdb-T006.md) (MEDS subject is the patient (PatientID), not the stay: 21,566 subjects over 27,350 cases, up to 12 cases each); supports [SICdb-C004](../findings/SICdb-C004.md) (Diagnoses are dotted ICD-10 codes that the ETL labels ICD-10-GM; a few values are non-canonical); supports [SICdb-E002](../findings/SICdb-E002.md) (The default branch has three unreleased output changes while still reporting version 0.4.0); supports [SICdb-E004](../findings/SICdb-E004.md) (ETL code names changed twice: the 0.1.0 rebuild replaced the whole scheme, and 0.3.0 renamed ICD, interval and stay-id codes); supports [SICdb-S001](../findings/SICdb-S001.md) (MEDS-DEV pins SICdb-MEDS 0.3.0 while 0.4.0 is released; the pinned build has the admission-time survival-window leak); [SICdb](../datasets/SICdb.md) provides [Code families that leak labels](../capabilities/label_leak_families.md)
 
 ### EV-0779 · SICdb_MEDS 0.4.0 messy.yaml: cases _table.cols (derived time columns) { #EV-0779 }
 
@@ -272,7 +272,7 @@ Used by: supports [SICdb-T011](../findings/SICdb-T011.md) (Lab results reach out
 
 'As the observed intensive care unity do not use perfusor telemetry all values are entered manually ... +/- 5 minutes in anaesthesia settings, +/- 5 minutes in resuscitation settings, +/- 15 minutes in intensive care settings'; 'a single dose is set to 60 second admission time. Each change of a continuous application will end the current entry and create a new one.' 'Due to liberal laws concerning drug names in Austria not all drugs are correctly labeled by their INN name and sometimes multiple proprietary products for the same substance are used. The SICDB Team used an algorithm to identify and unify the medication data. There may be special cases where this procedure failed, for example at compound antihypertensive drugs.' Amount: 'Full amount given regardless of time'; AmountPerMinute: 'Dosage per minute'; both 'Unity of measurement found in d_references'.
 
-Used by: supports [SICdb-T012](../findings/SICdb-T012.md) (Medication times are entered manually (+-5 to 15 minutes) and every bolus is given a 60-second duration); supports [SICdb-C003](../findings/SICdb-C003.md) (Drugs have local DrugIDs only (no ATC or RxNorm); names were unified by an algorithm that can fail for compound products); supports [SICdb-C008](../findings/SICdb-C008.md) (Medication Amount is per entry and AmountPerMinute a per-minute rate in the same unit; the rate unit was mislabelled until after 0.4.0)
+Used by: supports [SICdb-T012](../findings/SICdb-T012.md) (Medication times are entered manually (+-5 to 15 minutes) and every bolus is given a 60-second duration); supports [SICdb-C003](../findings/SICdb-C003.md) (Drugs have local DrugIDs only (no ATC or RxNorm); names were unified by an algorithm that can fail for compound products)
 
 ### EV-0790 · SICdb_MEDS 0.4.0 messy.yaml: admission-time reference-coded events of cases { #EV-0790 }
 
@@ -312,7 +312,7 @@ Used by: supports [SICdb-L007](../findings/SICdb-L007.md) (Whole-stay summaries 
 
 'at admission, the presence of this code says "this patient dies within a year"'; found in the MEDS-DEV#388 audit as a top SHAP feature of the SICdb abnormal-lab tasks; 'MEDS-DEV has no way to apply such an exclusion'. Survival-window code at admission in &lt;= 0.3.0. Survival-window leak found via SHAP in the MEDS-DEV audit.
 
-Used by: supports [SICdb-L001](../findings/SICdb-L001.md) (SURVIVAL_OBSERVATION_WINDOW at admission reveals death within a year in ETL &lt;= 0.3.0, the version MEDS-DEV pins); [SICdb](../datasets/SICdb.md) provides [Death event](../capabilities/death.md); [SICdb](../datasets/SICdb.md) provides [Code families that leak labels](../capabilities/label_leak_families.md)
+Used by: [SICdb](../datasets/SICdb.md) provides [Death event](../capabilities/death.md); [SICdb](../datasets/SICdb.md) provides [Code families that leak labels](../capabilities/label_leak_families.md)
 
 ### EV-0795 · SICdb_MEDS 0.3.0 messy.yaml: cases.survival_observation_window event (time: $_adm) { #EV-0795 }
 
@@ -320,7 +320,7 @@ Used by: supports [SICdb-L001](../findings/SICdb-L001.md) (SURVIVAL_OBSERVATION_
 
 0.3.0: survival_observation_window has time: $_adm.
 
-Used by: supports [SICdb-L001](../findings/SICdb-L001.md) (SURVIVAL_OBSERVATION_WINDOW at admission reveals death within a year in ETL &lt;= 0.3.0, the version MEDS-DEV pins)
+Used by: nothing (unreferenced)
 
 ### EV-0796 · SICdb_MEDS 0.4.0 messy.yaml: cases.survival_observation_window event { #EV-0796 }
 
@@ -328,7 +328,7 @@ Used by: supports [SICdb-L001](../findings/SICdb-L001.md) (SURVIVAL_OBSERVATION_
 
 0.4.0: time: $_death, comment 'Present on exactly the cases that carry an OffsetOfDeath (null-agreement 100%: 5,088 of the 27,350 cases in 1.0.8 ...)'. Survival-window code exists only on cases with a recorded death.
 
-Used by: supports [SICdb-L001](../findings/SICdb-L001.md) (SURVIVAL_OBSERVATION_WINDOW at admission reveals death within a year in ETL &lt;= 0.3.0, the version MEDS-DEV pins); [SICdb](../datasets/SICdb.md) provides [End of record and censoring](../capabilities/end_of_record.md)
+Used by: [SICdb](../datasets/SICdb.md) provides [End of record and censoring](../capabilities/end_of_record.md)
 
 ### EV-0797 · MEDS-DEV src/MEDS_DEV/datasets/SICdb/requirements.txt (SICdb-MEDS==0.3.0) { #EV-0797 }
 
@@ -336,7 +336,7 @@ Used by: supports [SICdb-L001](../findings/SICdb-L001.md) (SURVIVAL_OBSERVATION_
 
 MEDS-DEV pins SICdb-MEDS==0.3.0.
 
-Used by: supports [SICdb-L001](../findings/SICdb-L001.md) (SURVIVAL_OBSERVATION_WINDOW at admission reveals death within a year in ETL &lt;= 0.3.0, the version MEDS-DEV pins); supports [SICdb-S001](../findings/SICdb-S001.md) (MEDS-DEV pins SICdb-MEDS 0.3.0 while 0.4.0 is released; the pinned build has the admission-time survival-window leak)
+Used by: supports [SICdb-S001](../findings/SICdb-S001.md) (MEDS-DEV pins SICdb-MEDS 0.3.0 while 0.4.0 is released; the pinned build has the admission-time survival-window leak)
 
 ### EV-0798 · SICdb Documentation wiki: Mortality { #EV-0798 }
 
@@ -400,7 +400,7 @@ Used by: supports [SICdb-L008](../findings/SICdb-L008.md) (ICD10Main has no time
 
 'A data_float_h row aggregates the hour that starts at Offset, so the value is known only at Offset + 1 h ... at Offset, a prediction made during the hour saw up to 59 minutes of its future'; names the MEDS-DEV hypotension task as affected. States that the hypotension cohort and labels change with the VITAL timing fix. Hourly values and their timestamp. Timing fix and its effect on the hypotension task.
 
-Used by: supports [SICdb-L009](../findings/SICdb-L009.md) (Hourly VITAL values are stamped at the start of the hour they summarise in ETL &lt;= 0.4.0 (up to 59 minutes of future)); supports [SICdb-S008](../findings/SICdb-S008.md) (Publicly reported cohort sizes for the first eight tasks: anemia and hypotension cohorts are small); [SICdb](../datasets/SICdb.md) provides [Real time of day](../capabilities/time_of_day_resolution.md); [SICdb](../datasets/SICdb.md) provides [Mean arterial pressure](../capabilities/map.md)
+Used by: supports [SICdb-S008](../findings/SICdb-S008.md) (Publicly reported cohort sizes for the first eight tasks: anemia and hypotension cohorts are small); [SICdb](../datasets/SICdb.md) provides [Real time of day](../capabilities/time_of_day_resolution.md); [SICdb](../datasets/SICdb.md) provides [Mean arterial pressure](../capabilities/map.md)
 
 ### EV-0806 · SICdb_MEDS 0.4.0 messy.yaml: data_float_h table (vital event) { #EV-0806 }
 
@@ -408,7 +408,7 @@ Used by: supports [SICdb-L009](../findings/SICdb-L009.md) (Hourly VITAL values a
 
 0.4.0: vital: time: $_t with _t = origin + OffsetAfterFirstAdmission + Offset. 'The rawdata blob is deliberately not read here'; vital: numeric_value: $Val, n_samples: $cnt. 'None of the 73 SignalFloat references carries a LOINC_code, so the LOINC parents below are added here, for the twelve DataIDs that a public source names'. parent_codes: 'LOINC//8867-4' if ReferenceGlobalID == '708'; 'ricu ... add 724 to heart rate, which stays without a parent here'. vital: code f"VITAL//{$DataID}", numeric_value: $Val, n_samples: $cnt; time at Offset in 0.4.0. parent_codes: 'LOINC//59408-5' for DataID 710; 'SpO2 is the monitor's pulse-oximetry signal (59408-5), not the blood-gas saturation (2708-6) that the laboratory table reports'.
 
-Used by: supports [SICdb-L009](../findings/SICdb-L009.md) (Hourly VITAL values are stamped at the start of the hour they summarise in ETL &lt;= 0.4.0 (up to 59 minutes of future)); supports [SICdb-M004](../findings/SICdb-M004.md) (The MEDS build contains hourly aggregates only; the once-per-minute signal stays packed in data_float_h.rawdata); supports [SICdb-C002](../findings/SICdb-C002.md) (LOINC exists only for labs and only since 1.0.8; 10 'LOINC' values are local ids, and signals have none); supports [SICdb-Q004](../findings/SICdb-Q004.md) (Heart-rate items are easy to confuse: 708 is the SpO2-derived rate, 707 the ECG rate (mis-mapped before 1.0.6)); [SICdb](../datasets/SICdb.md) provides [Mean arterial pressure](../capabilities/map.md); [SICdb](../datasets/SICdb.md) provides [Oxygen saturation (SpO2)](../capabilities/spo2.md)
+Used by: supports [SICdb-M004](../findings/SICdb-M004.md) (The MEDS build contains hourly aggregates only; the once-per-minute signal stays packed in data_float_h.rawdata); supports [SICdb-C002](../findings/SICdb-C002.md) (LOINC exists only for labs and only since 1.0.8; 10 'LOINC' values are local ids, and signals have none); supports [SICdb-Q004](../findings/SICdb-Q004.md) (Heart-rate items are easy to confuse: 708 is the SpO2-derived rate, 707 the ECG rate (mis-mapped before 1.0.6)); [SICdb](../datasets/SICdb.md) provides [Mean arterial pressure](../capabilities/map.md); [SICdb](../datasets/SICdb.md) provides [Oxygen saturation (SpO2)](../capabilities/spo2.md)
 
 ### EV-0807 · SICdb_MEDS main messy.yaml: data_float_h table (value at end of hour; unreleased) { #EV-0807 }
 
@@ -416,7 +416,7 @@ Used by: supports [SICdb-L009](../findings/SICdb-L009.md) (Hourly VITAL values a
 
 main: _tend adds 3600 seconds and vital uses time: $_tend. 'the DrugDosagePerHour rows of norepinephrine, propofol and remifentanil each equal the amount medication delivers in [Offset, Offset + 1 h) on 100% of rows'; 'A row with a single value (cnt 1: the NRS and RASS scores, SOFA, sparse signals)'; 'urine 50 per hour'.
 
-Used by: supports [SICdb-L009](../findings/SICdb-L009.md) (Hourly VITAL values are stamped at the start of the hour they summarise in ETL &lt;= 0.4.0 (up to 59 minutes of future)); supports [SICdb-C009](../findings/SICdb-C009.md) (data_float_h.Val is a mean for most signals but a sum for quantitative ones, with no per-item flag)
+Used by: supports [SICdb-C009](../findings/SICdb-C009.md) (data_float_h.Val is a mean for most signals but a sum for quantitative ones, with no per-item flag)
 
 ### EV-0808 · nrodemund/sicdb Scripts/Unpack raw data/unpack.py (minute-data unpack script) { #EV-0808 }
 
@@ -424,7 +424,7 @@ Used by: supports [SICdb-L009](../findings/SICdb-L009.md) (Hourly VITAL values a
 
 unpack.py: newrow["Offset"] = t + i*60 for the i-th of the 60 minute values.
 
-Used by: supports [SICdb-L009](../findings/SICdb-L009.md) (Hourly VITAL values are stamped at the start of the hour they summarise in ETL &lt;= 0.4.0 (up to 59 minutes of future))
+Used by: nothing (unreferenced)
 
 ### EV-0809 · SICdb_MEDS#29: Put the administered amount on MEDICATION_ADMINISTRATION//END, not //START { #EV-0809 }
 
@@ -432,7 +432,7 @@ Used by: supports [SICdb-L009](../findings/SICdb-L009.md) (Hourly VITAL values a
 
 'For a continuous entry, that amount is known only when the entry ends ... 2,314,248 of the 5,129,423 START values tell a prediction made while the entry runs when it will end.'
 
-Used by: supports [SICdb-L010](../findings/SICdb-L010.md) (The administered amount sits on the medication START event in ETL &lt;= 0.4.0, revealing how long an infusion will run)
+Used by: nothing (unreferenced)
 
 ### EV-0810 · SICdb_MEDS 0.4.0 messy.yaml: medication table (administration, medication_end, infusion_rate) { #EV-0810 }
 
@@ -440,7 +440,7 @@ Used by: supports [SICdb-L010](../findings/SICdb-L010.md) (The administered amou
 
 0.4.0: administration (START) has numeric_value: $Amount. '0.23% of rows record Amount == 0, i.e. an order that delivered nothing; those emit no administration event.' 'd_references splits the 710 DrugIDs into Drug (561), Fluid (137), Food (9) and FoodKcal (3) -- that split rides along as the category metadata column'. 0.4.0 infusion_rate: unit: $ReferenceUnit; code emitted 'if $IsSingleDose == 0 and $AmountPerMinute > 0'.
 
-Used by: supports [SICdb-L010](../findings/SICdb-L010.md) (The administered amount sits on the medication START event in ETL &lt;= 0.4.0, revealing how long an infusion will run); supports [SICdb-M007](../findings/SICdb-M007.md) (data_ref rows with unknown CaseIDs and a placeholder field are dropped by the ETL); supports [SICdb-C003](../findings/SICdb-C003.md) (Drugs have local DrugIDs only (no ATC or RxNorm); names were unified by an algorithm that can fail for compound products); supports [SICdb-C008](../findings/SICdb-C008.md) (Medication Amount is per entry and AmountPerMinute a per-minute rate in the same unit; the rate unit was mislabelled until after 0.4.0)
+Used by: supports [SICdb-M007](../findings/SICdb-M007.md) (data_ref rows with unknown CaseIDs and a placeholder field are dropped by the ETL); supports [SICdb-C003](../findings/SICdb-C003.md) (Drugs have local DrugIDs only (no ATC or RxNorm); names were unified by an algorithm that can fail for compound products)
 
 ### EV-0811 · SICdb_MEDS main messy.yaml: medication table (amount on END, rate unit per minute; unreleased) { #EV-0811 }
 
@@ -448,7 +448,7 @@ Used by: supports [SICdb-L010](../findings/SICdb-L010.md) (The administered amou
 
 main: numeric_value: $Amount is on medication_end; START carries EventID and IsSingleDose only; 'One trace of the end stays on the START: it is emitted only if Amount > 0'.
 
-Used by: supports [SICdb-L010](../findings/SICdb-L010.md) (The administered amount sits on the medication START event in ETL &lt;= 0.4.0, revealing how long an infusion will run)
+Used by: nothing (unreferenced)
 
 ### EV-0812 · SICdb Documentation wiki: File List { #EV-0812 }
 
@@ -544,7 +544,7 @@ Used by: supports [SICdb-C005](../findings/SICdb-C005.md) (Lab units come from d
 
 MEDICATION_RATE's unit 'was that ReferenceUnit as it stands ..., so a rate read as an amount. It is now ReferenceUnit followed by /min'.
 
-Used by: supports [SICdb-C008](../findings/SICdb-C008.md) (Medication Amount is per entry and AmountPerMinute a per-minute rate in the same unit; the rate unit was mislabelled until after 0.4.0)
+Used by: nothing (unreferenced)
 
 ### EV-0824 · eth-mds/ricu R/callback-itm.R sic_dur and sic_rate_kg callbacks { #EV-0824 }
 
@@ -552,7 +552,7 @@ Used by: supports [SICdb-C008](../findings/SICdb-C008.md) (Medication Amount is 
 
 sic_rate_kg: val * 10^6 / weight, expanded between Offset and OffsetDrugEnd.
 
-Used by: supports [SICdb-C008](../findings/SICdb-C008.md) (Medication Amount is per entry and AmountPerMinute a per-minute rate in the same unit; the rate unit was mislabelled until after 0.4.0)
+Used by: nothing (unreferenced)
 
 ### EV-0825 · SICdb Documentation wiki: list of all pages { #EV-0825 }
 
