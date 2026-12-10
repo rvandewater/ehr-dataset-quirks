@@ -95,4 +95,4 @@ Other datasets with findings under [`missing:death-followup`](../problems/missin
 
 ## Record
 
-Node `finding:ALOTT-T010` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-T010/`. Source of truth: `data/findings/ALOTT.yaml`. JSON: [`api/datasets/ALOTT.json`](../api/datasets/ALOTT.json).
+Node `finding:ALOTT-T010` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/ALOTT-T010/`. Source of truth: `data/findings/ALOTT.yaml`. JSON: [`api/datasets/ALOTT.json`](../api/datasets/ALOTT.json).

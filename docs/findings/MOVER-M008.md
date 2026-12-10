@@ -82,4 +82,4 @@ Other datasets with findings under [`missing:concept-absent`](../problems/missin
 
 ## Record
 
-Node `finding:MOVER-M008` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MOVER-M008/`. Source of truth: `data/findings/MOVER.yaml`. JSON: [`api/datasets/MOVER.json`](../api/datasets/MOVER.json).
+Node `finding:MOVER-M008` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/MOVER-M008/`. Source of truth: `data/findings/MOVER.yaml`. JSON: [`api/datasets/MOVER.json`](../api/datasets/MOVER.json).

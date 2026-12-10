@@ -113,4 +113,4 @@ Other datasets with findings under [`time:resolution`](../problems/time/resoluti
 
 ## Record
 
-Node `finding:ALOTT-T006` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-T006/`. Source of truth: `data/findings/ALOTT.yaml`. JSON: [`api/datasets/ALOTT.json`](../api/datasets/ALOTT.json).
+Node `finding:ALOTT-T006` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/ALOTT-T006/`. Source of truth: `data/findings/ALOTT.yaml`. JSON: [`api/datasets/ALOTT.json`](../api/datasets/ALOTT.json).

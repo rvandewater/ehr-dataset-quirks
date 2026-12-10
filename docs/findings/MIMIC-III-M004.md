@@ -106,4 +106,4 @@ Other datasets with findings under [`coding:standard-vocab`](../problems/coding/
 
 ## Record
 
-Node `finding:MIMIC-III-M004` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MIMIC-III-M004/`. Source of truth: `data/findings/MIMIC-III.yaml`. JSON: [`api/datasets/MIMIC-III.json`](../api/datasets/MIMIC-III.json).
+Node `finding:MIMIC-III-M004` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/MIMIC-III-M004/`. Source of truth: `data/findings/MIMIC-III.yaml`. JSON: [`api/datasets/MIMIC-III.json`](../api/datasets/MIMIC-III.json).

@@ -105,4 +105,4 @@ Other datasets with findings under [`meds-dev:predicates`](../problems/meds-dev/
 
 ## Record
 
-Node `finding:Synthetic-SNUH-C001` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/Synthetic-SNUH-C001/`. Source of truth: `data/findings/Synthetic-SNUH.yaml`. JSON: [`api/datasets/Synthetic-SNUH.json`](../api/datasets/Synthetic-SNUH.json).
+Node `finding:Synthetic-SNUH-C001` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/Synthetic-SNUH-C001/`. Source of truth: `data/findings/Synthetic-SNUH.yaml`. JSON: [`api/datasets/Synthetic-SNUH.json`](../api/datasets/Synthetic-SNUH.json).

@@ -112,4 +112,4 @@ Other datasets with findings under [`leakage:deid-artefact`](../problems/leakage
 
 ## Record
 
-Node `finding:eICU-T002` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/eICU-T002/`. Source of truth: `data/findings/eICU.yaml`. JSON: [`api/datasets/eICU.json`](../api/datasets/eICU.json).
+Node `finding:eICU-T002` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-T002/`. Source of truth: `data/findings/eICU.yaml`. JSON: [`api/datasets/eICU.json`](../api/datasets/eICU.json).

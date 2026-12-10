@@ -112,4 +112,4 @@ Other datasets with findings under [`coding:free-text`](../problems/coding/free-
 
 ## Record
 
-Node `finding:Zigong-C002` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/Zigong-C002/`. Source of truth: `data/findings/Zigong.yaml`. JSON: [`api/datasets/Zigong.json`](../api/datasets/Zigong.json).
+Node `finding:Zigong-C002` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/Zigong-C002/`. Source of truth: `data/findings/Zigong.yaml`. JSON: [`api/datasets/Zigong.json`](../api/datasets/Zigong.json).

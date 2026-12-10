@@ -100,4 +100,4 @@ Other datasets with findings under [`structure:stay-definition`](../problems/str
 
 ## Record
 
-Node `finding:HiRID-E004` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/HiRID-E004/`. Source of truth: `data/findings/HiRID.yaml`. JSON: [`api/datasets/HiRID.json`](../api/datasets/HiRID.json).
+Node `finding:HiRID-E004` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/HiRID-E004/`. Source of truth: `data/findings/HiRID.yaml`. JSON: [`api/datasets/HiRID.json`](../api/datasets/HiRID.json).

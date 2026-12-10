@@ -69,4 +69,4 @@ Other datasets with findings under [`leakage:deid-artefact`](../problems/leakage
 
 ## Record
 
-Node `finding:MedAlign-L005` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MedAlign-L005/`. Source of truth: `data/findings/MedAlign.yaml`. JSON: [`api/datasets/MedAlign.json`](../api/datasets/MedAlign.json).
+Node `finding:MedAlign-L005` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/MedAlign-L005/`. Source of truth: `data/findings/MedAlign.yaml`. JSON: [`api/datasets/MedAlign.json`](../api/datasets/MedAlign.json).

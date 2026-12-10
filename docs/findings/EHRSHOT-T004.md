@@ -98,4 +98,4 @@ Other datasets with findings under [`meds-dev:predicates`](../problems/meds-dev/
 
 ## Record
 
-Node `finding:EHRSHOT-T004` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/EHRSHOT-T004/`. Source of truth: `data/findings/EHRSHOT.yaml`. JSON: [`api/datasets/EHRSHOT.json`](../api/datasets/EHRSHOT.json).
+Node `finding:EHRSHOT-T004` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/EHRSHOT-T004/`. Source of truth: `data/findings/EHRSHOT.yaml`. JSON: [`api/datasets/EHRSHOT.json`](../api/datasets/EHRSHOT.json).

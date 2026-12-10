@@ -65,4 +65,4 @@ Other datasets with findings under [`etl:version-drift`](../problems/etl/version
 
 ## Record
 
-Node `finding:MIMIC-IV-E001` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MIMIC-IV-E001/`. Source of truth: `data/findings/MIMIC-IV.yaml`. JSON: [`api/datasets/MIMIC-IV.json`](../api/datasets/MIMIC-IV.json).
+Node `finding:MIMIC-IV-E001` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/MIMIC-IV-E001/`. Source of truth: `data/findings/MIMIC-IV.yaml`. JSON: [`api/datasets/MIMIC-IV.json`](../api/datasets/MIMIC-IV.json).

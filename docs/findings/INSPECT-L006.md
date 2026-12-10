@@ -90,4 +90,4 @@ Other datasets with findings under [`leakage:deid-artefact`](../problems/leakage
 
 ## Record
 
-Node `finding:INSPECT-L006` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/INSPECT-L006/`. Source of truth: `data/findings/INSPECT.yaml`. JSON: [`api/datasets/INSPECT.json`](../api/datasets/INSPECT.json).
+Node `finding:INSPECT-L006` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPECT-L006/`. Source of truth: `data/findings/INSPECT.yaml`. JSON: [`api/datasets/INSPECT.json`](../api/datasets/INSPECT.json).

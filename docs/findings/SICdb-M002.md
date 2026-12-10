@@ -89,4 +89,4 @@ Other datasets with findings under [`missing:table`](../problems/missing/table.m
 
 ## Record
 
-Node `finding:SICdb-M002` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/SICdb-M002/`. Source of truth: `data/findings/SICdb.yaml`. JSON: [`api/datasets/SICdb.json`](../api/datasets/SICdb.json).
+Node `finding:SICdb-M002` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/SICdb-M002/`. Source of truth: `data/findings/SICdb.yaml`. JSON: [`api/datasets/SICdb.json`](../api/datasets/SICdb.json).

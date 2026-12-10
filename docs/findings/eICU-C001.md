@@ -106,4 +106,4 @@ Other datasets with findings under [`coding:standard-vocab`](../problems/coding/
 
 ## Record
 
-Node `finding:eICU-C001` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/eICU-C001/`. Source of truth: `data/findings/eICU.yaml`. JSON: [`api/datasets/eICU.json`](../api/datasets/eICU.json).
+Node `finding:eICU-C001` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-C001/`. Source of truth: `data/findings/eICU.yaml`. JSON: [`api/datasets/eICU.json`](../api/datasets/eICU.json).

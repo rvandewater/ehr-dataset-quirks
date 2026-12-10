@@ -85,4 +85,4 @@ Other datasets with findings under [`quality:events-outside-stay`](../problems/q
 
 ## Record
 
-Node `finding:PICdb-T003` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/PICdb-T003/`. Source of truth: `data/findings/PICdb.yaml`. JSON: [`api/datasets/PICdb.json`](../api/datasets/PICdb.json).
+Node `finding:PICdb-T003` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/PICdb-T003/`. Source of truth: `data/findings/PICdb.yaml`. JSON: [`api/datasets/PICdb.json`](../api/datasets/PICdb.json).

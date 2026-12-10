@@ -83,4 +83,4 @@ Other datasets with findings under [`etl:design-choice`](../problems/etl/design-
 
 ## Record
 
-Node `finding:HiRID-E008` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/HiRID-E008/`. Source of truth: `data/findings/HiRID.yaml`. JSON: [`api/datasets/HiRID.json`](../api/datasets/HiRID.json).
+Node `finding:HiRID-E008` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/HiRID-E008/`. Source of truth: `data/findings/HiRID.yaml`. JSON: [`api/datasets/HiRID.json`](../api/datasets/HiRID.json).

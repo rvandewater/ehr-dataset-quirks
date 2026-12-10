@@ -104,4 +104,4 @@ Other datasets with findings under [`missing:linkage`](../problems/missing/linka
 
 ## Record
 
-Node `finding:CDSL-I003` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/CDSL-I003/`. Source of truth: `data/findings/CDSL.yaml`. JSON: [`api/datasets/CDSL.json`](../api/datasets/CDSL.json).
+Node `finding:CDSL-I003` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/CDSL-I003/`. Source of truth: `data/findings/CDSL.yaml`. JSON: [`api/datasets/CDSL.json`](../api/datasets/CDSL.json).

@@ -54,4 +54,4 @@ Other datasets with findings under [`time:date-shifted`](../problems/time/date-s
 
 ## Record
 
-Node `finding:NWICU-T001` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/NWICU-T001/`. Source of truth: `data/findings/NWICU.yaml`. JSON: [`api/datasets/NWICU.json`](../api/datasets/NWICU.json).
+Node `finding:NWICU-T001` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/NWICU-T001/`. Source of truth: `data/findings/NWICU.yaml`. JSON: [`api/datasets/NWICU.json`](../api/datasets/NWICU.json).

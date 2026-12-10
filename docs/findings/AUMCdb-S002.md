@@ -73,4 +73,4 @@ Other datasets with findings under [`meds-dev:task-support`](../problems/meds-de
 
 ## Record
 
-Node `finding:AUMCdb-S002` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/AUMCdb-S002/`. Source of truth: `data/findings/AUMCdb.yaml`. JSON: [`api/datasets/AUMCdb.json`](../api/datasets/AUMCdb.json).
+Node `finding:AUMCdb-S002` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/AUMCdb-S002/`. Source of truth: `data/findings/AUMCdb.yaml`. JSON: [`api/datasets/AUMCdb.json`](../api/datasets/AUMCdb.json).

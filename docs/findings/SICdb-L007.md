@@ -108,4 +108,4 @@ Other datasets with findings under [`etl:design-choice`](../problems/etl/design-
 
 ## Record
 
-Node `finding:SICdb-L007` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/SICdb-L007/`. Source of truth: `data/findings/SICdb.yaml`. JSON: [`api/datasets/SICdb.json`](../api/datasets/SICdb.json).
+Node `finding:SICdb-L007` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/SICdb-L007/`. Source of truth: `data/findings/SICdb.yaml`. JSON: [`api/datasets/SICdb.json`](../api/datasets/SICdb.json).

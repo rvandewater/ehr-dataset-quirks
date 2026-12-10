@@ -101,4 +101,4 @@ Other datasets with findings under [`missing:death-followup`](../problems/missin
 
 ## Record
 
-Node `finding:MIMIC-III-L006` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MIMIC-III-L006/`. Source of truth: `data/findings/MIMIC-III.yaml`. JSON: [`api/datasets/MIMIC-III.json`](../api/datasets/MIMIC-III.json).
+Node `finding:MIMIC-III-L006` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/MIMIC-III-L006/`. Source of truth: `data/findings/MIMIC-III.yaml`. JSON: [`api/datasets/MIMIC-III.json`](../api/datasets/MIMIC-III.json).

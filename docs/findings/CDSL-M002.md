@@ -111,4 +111,4 @@ Other datasets with findings under [`quality:known-errors`](../problems/quality/
 
 ## Record
 
-Node `finding:CDSL-M002` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/CDSL-M002/`. Source of truth: `data/findings/CDSL.yaml`. JSON: [`api/datasets/CDSL.json`](../api/datasets/CDSL.json).
+Node `finding:CDSL-M002` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/CDSL-M002/`. Source of truth: `data/findings/CDSL.yaml`. JSON: [`api/datasets/CDSL.json`](../api/datasets/CDSL.json).

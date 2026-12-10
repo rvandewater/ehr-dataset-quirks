@@ -35,4 +35,4 @@ Other datasets with findings under [`quality:synthetic-fidelity`](../problems/qu
 
 ## Record
 
-Node `finding:Synthetic-SNUH-Q003` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/Synthetic-SNUH-Q003/`. Source of truth: `data/findings/Synthetic-SNUH.yaml`. JSON: [`api/datasets/Synthetic-SNUH.json`](../api/datasets/Synthetic-SNUH.json).
+Node `finding:Synthetic-SNUH-Q003` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/Synthetic-SNUH-Q003/`. Source of truth: `data/findings/Synthetic-SNUH.yaml`. JSON: [`api/datasets/Synthetic-SNUH.json`](../api/datasets/Synthetic-SNUH.json).

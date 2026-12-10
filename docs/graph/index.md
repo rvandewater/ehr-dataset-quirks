@@ -8,7 +8,7 @@ description: 'The typed graph behind the site: node types, edge types, IRIs and 
 
 # Knowledge graph
 
-The site is a view of one typed graph with 4309 nodes and 19685 edges, built from the YAML files in `data/`. Every node has a page or an anchor on this site, and that URL is its IRI. The base URL is the `site_url` of `zensical.toml` (currently `https://rvandewater.github.io/ehr-dataset-quirks/`); change it there and regenerate.
+The site is a view of one typed graph with 4309 nodes and 19685 edges, built from the YAML files in `data/`. Every node has a page or an anchor on this site, and that URL is its IRI. The base URL is the `site_url` of `zensical.toml` (currently `https://www.rpvandewater.com/ehr-dataset-quirks/`); change it there and regenerate.
 
 Exports: [`graph.json`](../api/graph.json) (nodes and edges), [`graph.jsonld`](../api/graph.jsonld) (JSON-LD), [`graph.nt`](../api/graph.nt) (N-Triples), [`context.jsonld`](../api/context.jsonld). The [graph view](visual.md) draws the graph interactively in the browser from `graph.json`, without external resources.
 
@@ -57,7 +57,7 @@ Edges with their own properties (`provides` with status and code pattern, `requi
 
 ## Own vocabulary
 
-Terms without a fitting standard term live in the namespace `q:` = `https://rvandewater.github.io/ehr-dataset-quirks/graph/#`. They resolve to this page.
+Terms without a fitting standard term live in the namespace `q:` = `https://www.rpvandewater.com/ehr-dataset-quirks/graph/#`. They resolve to this page.
 
 | Term | Kind | Meaning |
 |---|---|---|

@@ -89,4 +89,4 @@ Other datasets with findings under [`coding:value-conventions`](../problems/codi
 
 ## Record
 
-Node `finding:PICdb-C004` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/PICdb-C004/`. Source of truth: `data/findings/PICdb.yaml`. JSON: [`api/datasets/PICdb.json`](../api/datasets/PICdb.json).
+Node `finding:PICdb-C004` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/PICdb-C004/`. Source of truth: `data/findings/PICdb.yaml`. JSON: [`api/datasets/PICdb.json`](../api/datasets/PICdb.json).

@@ -79,4 +79,4 @@ Other datasets with findings under [`missing:linkage`](../problems/missing/linka
 
 ## Record
 
-Node `finding:HiRID-C003` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/HiRID-C003/`. Source of truth: `data/findings/HiRID.yaml`. JSON: [`api/datasets/HiRID.json`](../api/datasets/HiRID.json).
+Node `finding:HiRID-C003` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/HiRID-C003/`. Source of truth: `data/findings/HiRID.yaml`. JSON: [`api/datasets/HiRID.json`](../api/datasets/HiRID.json).

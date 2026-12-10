@@ -91,4 +91,4 @@ Other datasets with findings under [`time:date-only`](../problems/time/date-only
 
 ## Record
 
-Node `finding:OMOP-S002` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/OMOP-S002/`. Source of truth: `data/findings/OMOP.yaml`. JSON: [`api/datasets/OMOP.json`](../api/datasets/OMOP.json).
+Node `finding:OMOP-S002` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/OMOP-S002/`. Source of truth: `data/findings/OMOP.yaml`. JSON: [`api/datasets/OMOP.json`](../api/datasets/OMOP.json).

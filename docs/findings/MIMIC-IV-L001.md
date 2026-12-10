@@ -107,4 +107,4 @@ Other datasets with findings under [`time:date-only`](../problems/time/date-only
 
 ## Record
 
-Node `finding:MIMIC-IV-L001` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MIMIC-IV-L001/`. Source of truth: `data/findings/MIMIC-IV.yaml`. JSON: [`api/datasets/MIMIC-IV.json`](../api/datasets/MIMIC-IV.json).
+Node `finding:MIMIC-IV-L001` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/MIMIC-IV-L001/`. Source of truth: `data/findings/MIMIC-IV.yaml`. JSON: [`api/datasets/MIMIC-IV.json`](../api/datasets/MIMIC-IV.json).

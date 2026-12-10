@@ -94,4 +94,4 @@ Other datasets with findings under [`missing:death-followup`](../problems/missin
 
 ## Record
 
-Node `finding:CDSL-S005` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/CDSL-S005/`. Source of truth: `data/findings/CDSL.yaml`. JSON: [`api/datasets/CDSL.json`](../api/datasets/CDSL.json).
+Node `finding:CDSL-S005` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/CDSL-S005/`. Source of truth: `data/findings/CDSL.yaml`. JSON: [`api/datasets/CDSL.json`](../api/datasets/CDSL.json).

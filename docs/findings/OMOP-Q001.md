@@ -77,4 +77,4 @@ Other datasets with findings under [`quality:documentation-drift`](../problems/q
 
 ## Record
 
-Node `finding:OMOP-Q001` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/OMOP-Q001/`. Source of truth: `data/findings/OMOP.yaml`. JSON: [`api/datasets/OMOP.json`](../api/datasets/OMOP.json).
+Node `finding:OMOP-Q001` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/OMOP-Q001/`. Source of truth: `data/findings/OMOP.yaml`. JSON: [`api/datasets/OMOP.json`](../api/datasets/OMOP.json).

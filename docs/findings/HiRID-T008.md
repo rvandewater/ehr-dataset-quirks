@@ -86,4 +86,4 @@ Other datasets with findings under [`quality:events-outside-stay`](../problems/q
 
 ## Record
 
-Node `finding:HiRID-T008` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/HiRID-T008/`. Source of truth: `data/findings/HiRID.yaml`. JSON: [`api/datasets/HiRID.json`](../api/datasets/HiRID.json).
+Node `finding:HiRID-T008` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/HiRID-T008/`. Source of truth: `data/findings/HiRID.yaml`. JSON: [`api/datasets/HiRID.json`](../api/datasets/HiRID.json).

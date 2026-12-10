@@ -77,4 +77,4 @@ Other datasets with findings under [`quality:documentation-drift`](../problems/q
 
 ## Record
 
-Node `finding:Zigong-S001` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/Zigong-S001/`. Source of truth: `data/findings/Zigong.yaml`. JSON: [`api/datasets/Zigong.json`](../api/datasets/Zigong.json).
+Node `finding:Zigong-S001` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/Zigong-S001/`. Source of truth: `data/findings/Zigong.yaml`. JSON: [`api/datasets/Zigong.json`](../api/datasets/Zigong.json).

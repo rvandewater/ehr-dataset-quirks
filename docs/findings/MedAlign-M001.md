@@ -84,4 +84,4 @@ Other datasets with findings under [`meds-dev:task-support`](../problems/meds-de
 
 ## Record
 
-Node `finding:MedAlign-M001` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MedAlign-M001/`. Source of truth: `data/findings/MedAlign.yaml`. JSON: [`api/datasets/MedAlign.json`](../api/datasets/MedAlign.json).
+Node `finding:MedAlign-M001` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/MedAlign-M001/`. Source of truth: `data/findings/MedAlign.yaml`. JSON: [`api/datasets/MedAlign.json`](../api/datasets/MedAlign.json).

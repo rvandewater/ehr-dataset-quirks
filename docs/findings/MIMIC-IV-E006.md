@@ -81,4 +81,4 @@ Other datasets with findings under [`time:charttime-vs-storetime`](../problems/t
 
 ## Record
 
-Node `finding:MIMIC-IV-E006` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MIMIC-IV-E006/`. Source of truth: `data/findings/MIMIC-IV.yaml`. JSON: [`api/datasets/MIMIC-IV.json`](../api/datasets/MIMIC-IV.json).
+Node `finding:MIMIC-IV-E006` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/MIMIC-IV-E006/`. Source of truth: `data/findings/MIMIC-IV.yaml`. JSON: [`api/datasets/MIMIC-IV.json`](../api/datasets/MIMIC-IV.json).

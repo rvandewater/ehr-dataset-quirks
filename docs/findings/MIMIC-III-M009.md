@@ -110,4 +110,4 @@ Other datasets with findings under [`coding:local-ids`](../problems/coding/local
 
 ## Record
 
-Node `finding:MIMIC-III-M009` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MIMIC-III-M009/`. Source of truth: `data/findings/MIMIC-III.yaml`. JSON: [`api/datasets/MIMIC-III.json`](../api/datasets/MIMIC-III.json).
+Node `finding:MIMIC-III-M009` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/MIMIC-III-M009/`. Source of truth: `data/findings/MIMIC-III.yaml`. JSON: [`api/datasets/MIMIC-III.json`](../api/datasets/MIMIC-III.json).

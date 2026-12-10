@@ -51,4 +51,4 @@ Other datasets with findings under [`quality:known-errors`](../problems/quality/
 
 ## Record
 
-Node `finding:NWICU-Q002` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/NWICU-Q002/`. Source of truth: `data/findings/NWICU.yaml`. JSON: [`api/datasets/NWICU.json`](../api/datasets/NWICU.json).
+Node `finding:NWICU-Q002` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/NWICU-Q002/`. Source of truth: `data/findings/NWICU.yaml`. JSON: [`api/datasets/NWICU.json`](../api/datasets/NWICU.json).

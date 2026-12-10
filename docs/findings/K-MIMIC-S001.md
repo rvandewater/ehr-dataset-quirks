@@ -63,4 +63,4 @@ Other datasets with findings under [`meds-dev:task-support`](../problems/meds-de
 
 ## Record
 
-Node `finding:K-MIMIC-S001` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/K-MIMIC-S001/`. Source of truth: `data/findings/K-MIMIC.yaml`. JSON: [`api/datasets/K-MIMIC.json`](../api/datasets/K-MIMIC.json).
+Node `finding:K-MIMIC-S001` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/K-MIMIC-S001/`. Source of truth: `data/findings/K-MIMIC.yaml`. JSON: [`api/datasets/K-MIMIC.json`](../api/datasets/K-MIMIC.json).

@@ -119,4 +119,4 @@ Other datasets with findings under [`missing:death-followup`](../problems/missin
 
 ## Record
 
-Node `finding:INSPECT-T001` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/INSPECT-T001/`. Source of truth: `data/findings/INSPECT.yaml`. JSON: [`api/datasets/INSPECT.json`](../api/datasets/INSPECT.json).
+Node `finding:INSPECT-T001` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPECT-T001/`. Source of truth: `data/findings/INSPECT.yaml`. JSON: [`api/datasets/INSPECT.json`](../api/datasets/INSPECT.json).

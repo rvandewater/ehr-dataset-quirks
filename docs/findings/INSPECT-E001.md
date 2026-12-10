@@ -79,4 +79,4 @@ Other datasets with findings under [`etl:known-bug`](../problems/etl/known-bug.m
 
 ## Record
 
-Node `finding:INSPECT-E001` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/INSPECT-E001/`. Source of truth: `data/findings/INSPECT.yaml`. JSON: [`api/datasets/INSPECT.json`](../api/datasets/INSPECT.json).
+Node `finding:INSPECT-E001` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPECT-E001/`. Source of truth: `data/findings/INSPECT.yaml`. JSON: [`api/datasets/INSPECT.json`](../api/datasets/INSPECT.json).

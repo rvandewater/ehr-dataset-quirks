@@ -74,4 +74,4 @@ Other datasets with findings under [`meds-dev:task-support`](../problems/meds-de
 
 ## Record
 
-Node `finding:INSPIRE-S002` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/INSPIRE-S002/`. Source of truth: `data/findings/INSPIRE.yaml`. JSON: [`api/datasets/INSPIRE.json`](../api/datasets/INSPIRE.json).
+Node `finding:INSPIRE-S002` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-S002/`. Source of truth: `data/findings/INSPIRE.yaml`. JSON: [`api/datasets/INSPIRE.json`](../api/datasets/INSPIRE.json).

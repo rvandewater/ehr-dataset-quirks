@@ -95,4 +95,4 @@ Other datasets with findings under [`meds-dev:predicates`](../problems/meds-dev/
 
 ## Record
 
-Node `finding:SICdb-S001` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/SICdb-S001/`. Source of truth: `data/findings/SICdb.yaml`. JSON: [`api/datasets/SICdb.json`](../api/datasets/SICdb.json).
+Node `finding:SICdb-S001` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/SICdb-S001/`. Source of truth: `data/findings/SICdb.yaml`. JSON: [`api/datasets/SICdb.json`](../api/datasets/SICdb.json).

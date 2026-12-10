@@ -106,4 +106,4 @@ Other datasets with findings under [`leakage:late-timestamped-codes`](../problem
 
 ## Record
 
-Node `finding:MIMIC-IV-E008` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MIMIC-IV-E008/`. Source of truth: `data/findings/MIMIC-IV.yaml`. JSON: [`api/datasets/MIMIC-IV.json`](../api/datasets/MIMIC-IV.json).
+Node `finding:MIMIC-IV-E008` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/MIMIC-IV-E008/`. Source of truth: `data/findings/MIMIC-IV.yaml`. JSON: [`api/datasets/MIMIC-IV.json`](../api/datasets/MIMIC-IV.json).

@@ -80,4 +80,4 @@ Other datasets with findings under [`etl:known-bug`](../problems/etl/known-bug.m
 
 ## Record
 
-Node `finding:AUMCdb-E003` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/AUMCdb-E003/`. Source of truth: `data/findings/AUMCdb.yaml`. JSON: [`api/datasets/AUMCdb.json`](../api/datasets/AUMCdb.json).
+Node `finding:AUMCdb-E003` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/AUMCdb-E003/`. Source of truth: `data/findings/AUMCdb.yaml`. JSON: [`api/datasets/AUMCdb.json`](../api/datasets/AUMCdb.json).

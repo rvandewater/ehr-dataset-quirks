@@ -82,4 +82,4 @@ Other datasets with findings under [`etl:known-bug`](../problems/etl/known-bug.m
 
 ## Record
 
-Node `finding:EHRSHOT-L004` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/EHRSHOT-L004/`. Source of truth: `data/findings/EHRSHOT.yaml`. JSON: [`api/datasets/EHRSHOT.json`](../api/datasets/EHRSHOT.json).
+Node `finding:EHRSHOT-L004` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/EHRSHOT-L004/`. Source of truth: `data/findings/EHRSHOT.yaml`. JSON: [`api/datasets/EHRSHOT.json`](../api/datasets/EHRSHOT.json).

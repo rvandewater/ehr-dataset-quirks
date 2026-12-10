@@ -111,4 +111,4 @@ Other datasets with findings under [`time:date-only`](../problems/time/date-only
 
 ## Record
 
-Node `finding:AUMCdb-L004` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/AUMCdb-L004/`. Source of truth: `data/findings/AUMCdb.yaml`. JSON: [`api/datasets/AUMCdb.json`](../api/datasets/AUMCdb.json).
+Node `finding:AUMCdb-L004` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/AUMCdb-L004/`. Source of truth: `data/findings/AUMCdb.yaml`. JSON: [`api/datasets/AUMCdb.json`](../api/datasets/AUMCdb.json).

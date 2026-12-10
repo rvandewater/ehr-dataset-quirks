@@ -93,4 +93,4 @@ Other datasets with findings under [`leakage:death-source`](../problems/leakage/
 
 ## Record
 
-Node `finding:NWICU-M008` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/NWICU-M008/`. Source of truth: `data/findings/NWICU.yaml`. JSON: [`api/datasets/NWICU.json`](../api/datasets/NWICU.json).
+Node `finding:NWICU-M008` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/NWICU-M008/`. Source of truth: `data/findings/NWICU.yaml`. JSON: [`api/datasets/NWICU.json`](../api/datasets/NWICU.json).

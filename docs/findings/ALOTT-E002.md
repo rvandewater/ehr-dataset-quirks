@@ -57,4 +57,4 @@ Other datasets with findings under [`etl:version-drift`](../problems/etl/version
 
 ## Record
 
-Node `finding:ALOTT-E002` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-E002/`. Source of truth: `data/findings/ALOTT.yaml`. JSON: [`api/datasets/ALOTT.json`](../api/datasets/ALOTT.json).
+Node `finding:ALOTT-E002` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/ALOTT-E002/`. Source of truth: `data/findings/ALOTT.yaml`. JSON: [`api/datasets/ALOTT.json`](../api/datasets/ALOTT.json).

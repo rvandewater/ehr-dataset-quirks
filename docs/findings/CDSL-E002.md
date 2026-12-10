@@ -59,4 +59,4 @@ Other datasets with findings under [`etl:version-drift`](../problems/etl/version
 
 ## Record
 
-Node `finding:CDSL-E002` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/CDSL-E002/`. Source of truth: `data/findings/CDSL.yaml`. JSON: [`api/datasets/CDSL.json`](../api/datasets/CDSL.json).
+Node `finding:CDSL-E002` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/CDSL-E002/`. Source of truth: `data/findings/CDSL.yaml`. JSON: [`api/datasets/CDSL.json`](../api/datasets/CDSL.json).

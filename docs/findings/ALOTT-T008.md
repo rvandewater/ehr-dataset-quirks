@@ -82,4 +82,4 @@ Other datasets with findings under [`missing:linkage`](../problems/missing/linka
 
 ## Record
 
-Node `finding:ALOTT-T008` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/ALOTT-T008/`. Source of truth: `data/findings/ALOTT.yaml`. JSON: [`api/datasets/ALOTT.json`](../api/datasets/ALOTT.json).
+Node `finding:ALOTT-T008` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/ALOTT-T008/`. Source of truth: `data/findings/ALOTT.yaml`. JSON: [`api/datasets/ALOTT.json`](../api/datasets/ALOTT.json).

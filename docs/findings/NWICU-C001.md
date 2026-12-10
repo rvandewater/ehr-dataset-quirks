@@ -60,4 +60,4 @@ Other datasets with findings under [`coding:local-ids`](../problems/coding/local
 
 ## Record
 
-Node `finding:NWICU-C001` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/NWICU-C001/`. Source of truth: `data/findings/NWICU.yaml`. JSON: [`api/datasets/NWICU.json`](../api/datasets/NWICU.json).
+Node `finding:NWICU-C001` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/NWICU-C001/`. Source of truth: `data/findings/NWICU.yaml`. JSON: [`api/datasets/NWICU.json`](../api/datasets/NWICU.json).

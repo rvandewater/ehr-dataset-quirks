@@ -4,7 +4,7 @@
 site_name = "EHR dataset quirks"
 site_description = "A sourced catalogue of the particularities of EHR datasets that have MEDS ETLs: leakage, missing data, time, coding, ETL choices."
 # Set this to the address the site is served from, e.g. https://<user>.github.io/ehr-dataset-quirks/
-site_url = "https://rvandewater.github.io/ehr-dataset-quirks/"
+site_url = "https://www.rpvandewater.com/ehr-dataset-quirks/"
 docs_dir = "docs"
 site_dir = "site"
 extra_css = ["stylesheets/extra.css"]

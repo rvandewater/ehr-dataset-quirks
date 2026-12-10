@@ -51,4 +51,4 @@ Other datasets with findings under [`etl:known-bug`](../problems/etl/known-bug.m
 
 ## Record
 
-Node `finding:OMOP-E003` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/OMOP-E003/`. Source of truth: `data/findings/OMOP.yaml`. JSON: [`api/datasets/OMOP.json`](../api/datasets/OMOP.json).
+Node `finding:OMOP-E003` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/OMOP-E003/`. Source of truth: `data/findings/OMOP.yaml`. JSON: [`api/datasets/OMOP.json`](../api/datasets/OMOP.json).

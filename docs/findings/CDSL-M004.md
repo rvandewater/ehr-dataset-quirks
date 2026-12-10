@@ -107,4 +107,4 @@ Other datasets with findings under [`coding:free-text`](../problems/coding/free-
 
 ## Record
 
-Node `finding:CDSL-M004` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/CDSL-M004/`. Source of truth: `data/findings/CDSL.yaml`. JSON: [`api/datasets/CDSL.json`](../api/datasets/CDSL.json).
+Node `finding:CDSL-M004` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/CDSL-M004/`. Source of truth: `data/findings/CDSL.yaml`. JSON: [`api/datasets/CDSL.json`](../api/datasets/CDSL.json).

@@ -117,4 +117,4 @@ Other datasets with findings under [`time:ties-ordering`](../problems/time/ties-
 
 ## Record
 
-Node `finding:MEDS-DEV-L001` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MEDS-DEV-L001/`. Source of truth: `data/findings/MEDS-DEV.yaml`. JSON: [`api/datasets/MEDS-DEV.json`](../api/datasets/MEDS-DEV.json).
+Node `finding:MEDS-DEV-L001` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/MEDS-DEV-L001/`. Source of truth: `data/findings/MEDS-DEV.yaml`. JSON: [`api/datasets/MEDS-DEV.json`](../api/datasets/MEDS-DEV.json).

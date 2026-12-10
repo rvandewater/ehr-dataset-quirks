@@ -97,4 +97,4 @@ Other datasets with findings under [`etl:design-choice`](../problems/etl/design-
 
 ## Record
 
-Node `finding:PICdb-M005` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/PICdb-M005/`. Source of truth: `data/findings/PICdb.yaml`. JSON: [`api/datasets/PICdb.json`](../api/datasets/PICdb.json).
+Node `finding:PICdb-M005` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/PICdb-M005/`. Source of truth: `data/findings/PICdb.yaml`. JSON: [`api/datasets/PICdb.json`](../api/datasets/PICdb.json).

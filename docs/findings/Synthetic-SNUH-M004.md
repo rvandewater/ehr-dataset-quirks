@@ -78,4 +78,4 @@ Other datasets with findings under [`coding:standard-vocab`](../problems/coding/
 
 ## Record
 
-Node `finding:Synthetic-SNUH-M004` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/Synthetic-SNUH-M004/`. Source of truth: `data/findings/Synthetic-SNUH.yaml`. JSON: [`api/datasets/Synthetic-SNUH.json`](../api/datasets/Synthetic-SNUH.json).
+Node `finding:Synthetic-SNUH-M004` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/Synthetic-SNUH-M004/`. Source of truth: `data/findings/Synthetic-SNUH.yaml`. JSON: [`api/datasets/Synthetic-SNUH.json`](../api/datasets/Synthetic-SNUH.json).

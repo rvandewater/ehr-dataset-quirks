@@ -95,4 +95,4 @@ Other datasets with findings under [`leakage:label-in-codes`](../problems/leakag
 
 ## Record
 
-Node `finding:EHRSHOT-L003` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/EHRSHOT-L003/`. Source of truth: `data/findings/EHRSHOT.yaml`. JSON: [`api/datasets/EHRSHOT.json`](../api/datasets/EHRSHOT.json).
+Node `finding:EHRSHOT-L003` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/EHRSHOT-L003/`. Source of truth: `data/findings/EHRSHOT.yaml`. JSON: [`api/datasets/EHRSHOT.json`](../api/datasets/EHRSHOT.json).

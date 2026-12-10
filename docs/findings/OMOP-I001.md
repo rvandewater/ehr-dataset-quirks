@@ -83,4 +83,4 @@ Other datasets with findings under [`coding:standard-vocab`](../problems/coding/
 
 ## Record
 
-Node `finding:OMOP-I001` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/OMOP-I001/`. Source of truth: `data/findings/OMOP.yaml`. JSON: [`api/datasets/OMOP.json`](../api/datasets/OMOP.json).
+Node `finding:OMOP-I001` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/OMOP-I001/`. Source of truth: `data/findings/OMOP.yaml`. JSON: [`api/datasets/OMOP.json`](../api/datasets/OMOP.json).

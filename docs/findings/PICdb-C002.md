@@ -86,4 +86,4 @@ Other datasets with findings under [`coding:standard-vocab`](../problems/coding/
 
 ## Record
 
-Node `finding:PICdb-C002` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/PICdb-C002/`. Source of truth: `data/findings/PICdb.yaml`. JSON: [`api/datasets/PICdb.json`](../api/datasets/PICdb.json).
+Node `finding:PICdb-C002` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/PICdb-C002/`. Source of truth: `data/findings/PICdb.yaml`. JSON: [`api/datasets/PICdb.json`](../api/datasets/PICdb.json).

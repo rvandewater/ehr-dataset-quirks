@@ -57,4 +57,4 @@ Other datasets with findings under [`identity:version-change`](../problems/ident
 
 ## Record
 
-Node `finding:MOVER-I002` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MOVER-I002/`. Source of truth: `data/findings/MOVER.yaml`. JSON: [`api/datasets/MOVER.json`](../api/datasets/MOVER.json).
+Node `finding:MOVER-I002` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/MOVER-I002/`. Source of truth: `data/findings/MOVER.yaml`. JSON: [`api/datasets/MOVER.json`](../api/datasets/MOVER.json).

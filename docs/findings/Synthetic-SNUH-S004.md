@@ -83,4 +83,4 @@ Other datasets with findings under [`time:resolution`](../problems/time/resoluti
 
 ## Record
 
-Node `finding:Synthetic-SNUH-S004` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/Synthetic-SNUH-S004/`. Source of truth: `data/findings/Synthetic-SNUH.yaml`. JSON: [`api/datasets/Synthetic-SNUH.json`](../api/datasets/Synthetic-SNUH.json).
+Node `finding:Synthetic-SNUH-S004` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/Synthetic-SNUH-S004/`. Source of truth: `data/findings/Synthetic-SNUH.yaml`. JSON: [`api/datasets/Synthetic-SNUH.json`](../api/datasets/Synthetic-SNUH.json).

@@ -92,4 +92,4 @@ Other datasets with findings under [`missing:partial-cohort`](../problems/missin
 
 ## Record
 
-Node `finding:EHRSHOT-S002` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/EHRSHOT-S002/`. Source of truth: `data/findings/EHRSHOT.yaml`. JSON: [`api/datasets/EHRSHOT.json`](../api/datasets/EHRSHOT.json).
+Node `finding:EHRSHOT-S002` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/EHRSHOT-S002/`. Source of truth: `data/findings/EHRSHOT.yaml`. JSON: [`api/datasets/EHRSHOT.json`](../api/datasets/EHRSHOT.json).

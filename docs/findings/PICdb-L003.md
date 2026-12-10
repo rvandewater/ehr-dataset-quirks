@@ -99,4 +99,4 @@ Other datasets with findings under [`missing:death-followup`](../problems/missin
 
 ## Record
 
-Node `finding:PICdb-L003` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/PICdb-L003/`. Source of truth: `data/findings/PICdb.yaml`. JSON: [`api/datasets/PICdb.json`](../api/datasets/PICdb.json).
+Node `finding:PICdb-L003` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/PICdb-L003/`. Source of truth: `data/findings/PICdb.yaml`. JSON: [`api/datasets/PICdb.json`](../api/datasets/PICdb.json).

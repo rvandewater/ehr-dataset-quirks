@@ -66,4 +66,4 @@ Other datasets with findings under [`meds-dev:predicates`](../problems/meds-dev/
 
 ## Record
 
-Node `finding:Zigong-S005` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/Zigong-S005/`. Source of truth: `data/findings/Zigong.yaml`. JSON: [`api/datasets/Zigong.json`](../api/datasets/Zigong.json).
+Node `finding:Zigong-S005` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/Zigong-S005/`. Source of truth: `data/findings/Zigong.yaml`. JSON: [`api/datasets/Zigong.json`](../api/datasets/Zigong.json).

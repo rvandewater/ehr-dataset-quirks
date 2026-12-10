@@ -91,4 +91,4 @@ Other datasets with findings under [`etl:design-choice`](../problems/etl/design-
 
 ## Record
 
-Node `finding:K-MIMIC-T004` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/K-MIMIC-T004/`. Source of truth: `data/findings/K-MIMIC.yaml`. JSON: [`api/datasets/K-MIMIC.json`](../api/datasets/K-MIMIC.json).
+Node `finding:K-MIMIC-T004` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/K-MIMIC-T004/`. Source of truth: `data/findings/K-MIMIC.yaml`. JSON: [`api/datasets/K-MIMIC.json`](../api/datasets/K-MIMIC.json).

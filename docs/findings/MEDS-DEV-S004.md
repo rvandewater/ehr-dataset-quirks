@@ -60,4 +60,4 @@ Other datasets with findings under [`meds-dev:predicates`](../problems/meds-dev/
 
 ## Record
 
-Node `finding:MEDS-DEV-S004` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MEDS-DEV-S004/`. Source of truth: `data/findings/MEDS-DEV.yaml`. JSON: [`api/datasets/MEDS-DEV.json`](../api/datasets/MEDS-DEV.json).
+Node `finding:MEDS-DEV-S004` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/MEDS-DEV-S004/`. Source of truth: `data/findings/MEDS-DEV.yaml`. JSON: [`api/datasets/MEDS-DEV.json`](../api/datasets/MEDS-DEV.json).

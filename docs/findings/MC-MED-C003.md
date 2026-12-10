@@ -98,4 +98,4 @@ Other datasets with findings under [`etl:version-drift`](../problems/etl/version
 
 ## Record
 
-Node `finding:MC-MED-C003` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MC-MED-C003/`. Source of truth: `data/findings/MC-MED.yaml`. JSON: [`api/datasets/MC-MED.json`](../api/datasets/MC-MED.json).
+Node `finding:MC-MED-C003` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/MC-MED-C003/`. Source of truth: `data/findings/MC-MED.yaml`. JSON: [`api/datasets/MC-MED.json`](../api/datasets/MC-MED.json).

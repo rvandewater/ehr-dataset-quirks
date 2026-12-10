@@ -79,4 +79,4 @@ Other datasets with findings under [`coding:local-ids`](../problems/coding/local
 
 ## Record
 
-Node `finding:MOVER-C004` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/MOVER-C004/`. Source of truth: `data/findings/MOVER.yaml`. JSON: [`api/datasets/MOVER.json`](../api/datasets/MOVER.json).
+Node `finding:MOVER-C004` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/MOVER-C004/`. Source of truth: `data/findings/MOVER.yaml`. JSON: [`api/datasets/MOVER.json`](../api/datasets/MOVER.json).

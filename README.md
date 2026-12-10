@@ -70,7 +70,7 @@ The built site is static: any web server or static host can serve the `site/` di
 builds the site and deploys it. To use it: push the repository to GitHub, then in *Settings > Pages* set
 *Source* to *GitHub Actions*. The site appears at `https://<user>.github.io/<repository>/`.
 
-**Site URL.** `site_url` in `zensical.toml` is `https://rvandewater.github.io/ehr-dataset-quirks/`.
+**Site URL.** `site_url` in `zensical.toml` is `https://www.rpvandewater.com/ehr-dataset-quirks/` (GitHub Pages with a custom domain; `rvandewater.github.io/ehr-dataset-quirks/` redirects there).
 It is the base of every IRI in the knowledge-graph exports and of the links in `llms.txt`. If you host the site
 elsewhere, change it and run `uv run scripts/generate.py` again before publishing.
 

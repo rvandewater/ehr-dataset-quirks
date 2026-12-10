@@ -58,4 +58,4 @@ Other datasets with findings under [`time:date-shifted`](../problems/time/date-s
 
 ## Record
 
-Node `finding:K-MIMIC-T002` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/K-MIMIC-T002/`. Source of truth: `data/findings/K-MIMIC.yaml`. JSON: [`api/datasets/K-MIMIC.json`](../api/datasets/K-MIMIC.json).
+Node `finding:K-MIMIC-T002` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/K-MIMIC-T002/`. Source of truth: `data/findings/K-MIMIC.yaml`. JSON: [`api/datasets/K-MIMIC.json`](../api/datasets/K-MIMIC.json).

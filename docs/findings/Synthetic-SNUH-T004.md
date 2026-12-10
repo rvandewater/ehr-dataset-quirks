@@ -61,4 +61,4 @@ Other datasets with findings under [`time:date-only`](../problems/time/date-only
 
 ## Record
 
-Node `finding:Synthetic-SNUH-T004` in the [graph](../graph/index.md); IRI `https://rvandewater.github.io/ehr-dataset-quirks/findings/Synthetic-SNUH-T004/`. Source of truth: `data/findings/Synthetic-SNUH.yaml`. JSON: [`api/datasets/Synthetic-SNUH.json`](../api/datasets/Synthetic-SNUH.json).
+Node `finding:Synthetic-SNUH-T004` in the [graph](../graph/index.md); IRI `https://www.rpvandewater.com/ehr-dataset-quirks/findings/Synthetic-SNUH-T004/`. Source of truth: `data/findings/Synthetic-SNUH.yaml`. JSON: [`api/datasets/Synthetic-SNUH.json`](../api/datasets/Synthetic-SNUH.json).
