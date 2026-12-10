@@ -23,6 +23,7 @@ admissions.location is IC, MC, IC&MC or MC&IC, the order giving the patient's pa
 | Problem | [Data quality](../problems/quality/index.md) › [Change of source system or practice](../problems/quality/source-system-change.md) (`quality:source-system-change`)<br>[Missing data](../problems/missing/index.md) › [Partial cohort](../problems/missing/partial-cohort.md) (`missing:partial-cohort`)<br>[Structure](../problems/structure/index.md) › [Definition of patients, admissions and stays](../problems/structure/stay-definition.md) (`structure:stay-definition`) |
 | Tables | [admissions](../datasets/AUMCdb.md#table-admissions) |
 | Verification | verified |
+| Upstream issues | [AmsterdamUMC/AmsterdamUMCdb#58](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/58) (closed): Locations MC&IC and IC&MC |
 
 ## Evidence
 

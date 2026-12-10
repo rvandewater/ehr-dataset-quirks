@@ -26,6 +26,7 @@ De-identification assigned patients older than 89 a random age between 90 and 12
 | ETL version read | 0.7.0 (commit a7608bc) |
 | Observed in ETL release | [Zigong_MEDS 0.7.0](../etls.md#Zigong_MEDS-0.7.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/Zigong_MEDS#31](https://github.com/rvandewater/Zigong_MEDS/pull/31) (merged): Emit MEDS_BIRTH at admission minus age |
 
 ## Evidence
 

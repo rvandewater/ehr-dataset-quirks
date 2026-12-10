@@ -26,6 +26,7 @@ MEDS-DEV documents that HOSPITAL_ADMISSION and HOSPITAL_DISCHARGE//&lt;destinati
 | Problem | [Time representation](../problems/time/index.md) › [Date-only events](../problems/time/date-only.md) (`time:date-only`)<br>[Time representation](../problems/time/index.md) › [Placeholder times (midnight, offset zero)](../problems/time/placeholder-timestamps.md) (`time:placeholder-timestamps`)<br>[Data quality](../problems/quality/index.md) › [Events outside the stay or after death](../problems/quality/events-outside-stay.md) (`quality:events-outside-stay`)<br>[Time representation](../problems/time/index.md) › [Simultaneous events and ordering](../problems/time/ties-ordering.md) (`time:ties-ordering`) |
 | Tables | [patient_01](../datasets/CDSL.md#table-patient_01) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#341](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/341) (merged): Add the CDSL dataset |
 
 ## Evidence
 

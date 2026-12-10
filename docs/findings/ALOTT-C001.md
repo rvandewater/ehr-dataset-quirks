@@ -26,6 +26,7 @@ Each visit has a Primary_ICD10 and a Secondary_ICD10 cell with free-text names; 
 | Observed in ETL release | [ALOTT_MEDS 0.2.0](../etls.md#ALOTT_MEDS-0.2.0) |
 | Introduced by ETL release | [ALOTT_MEDS 0.2.0](../etls.md#ALOTT_MEDS-0.2.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/ALOTT_MEDS#23](https://github.com/rvandewater/ALOTT_MEDS/issues/23) (open): 2 diagnosis codes without a description: IMO placeholder values under DIAGNOSIS//ICD//10CM<br>[rvandewater/ALOTT_MEDS#13](https://github.com/rvandewater/ALOTT_MEDS/pull/13) (merged): Code diagnoses as DIAGNOSIS//ICD//10CM//&lt;code> |
 
 ## Evidence
 

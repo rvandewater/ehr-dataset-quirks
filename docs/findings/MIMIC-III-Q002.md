@@ -21,6 +21,7 @@ A user building the CareVue subset in PostgreSQL hit foreign-key errors; the mai
 | Category | Data quality |
 | Problem | [Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`)<br>[Missing data](../problems/missing/index.md) › [Missing or unreliable links](../problems/missing/linkage.md) (`missing:linkage`) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#1412](https://github.com/MIT-LCP/mimic-code/issues/1412) (open): The installation of MIMIC-III Clinical Database CareVue subset |
 
 ## Evidence
 

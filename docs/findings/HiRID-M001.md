@@ -23,6 +23,7 @@ HiRID has no diagnosis table, no ICD or other coded diagnoses and no comorbidity
 | Problem | [Missing data](../problems/missing/index.md) › [Missing modality](../problems/missing/modality.md) (`missing:modality`)<br>[Missing data](../problems/missing/index.md) › [Clinical concept absent or not identifiable](../problems/missing/concept-absent.md) (`missing:concept-absent`)<br>[Coding systems, units and values](../problems/coding/index.md) › [Standard vocabularies](../problems/coding/standard-vocab.md) (`coding:standard-vocab`) |
 | Tables | [observation_tables](../datasets/HiRID.md#table-observation_tables) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#375](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/375) (merged): from Claude: Add 215 literature-cited tasks and diagnosis-group predicates; pin ACES 0.8.2<br>[eth-mds/ricu#7](https://github.com/eth-mds/ricu/issues/7) (closed): Comorbidity measures across datasets<br>[HIRID/HiRID_v1#3](https://github.com/HIRID/HiRID_v1/issues/3) (open): How to screen patients admitted due to trauma and query blood transfusion information? |
 
 ## Evidence
 

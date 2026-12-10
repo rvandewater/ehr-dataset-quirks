@@ -21,6 +21,7 @@ A full-table measurement reported in the ETL repository found the priority colum
 | Problem | [Missing data](../problems/missing/index.md) › [Clinical concept absent or not identifiable](../problems/missing/concept-absent.md) (`missing:concept-absent`) |
 | Tables | [labevents](../datasets/NWICU.md#table-labevents) |
 | Verification | verified |
+| Upstream issues | [rvandewater/NWICU_MEDS#23](https://github.com/rvandewater/NWICU_MEDS/pull/23) (open): Time laboratory results at storetime, the specimen's collection at charttime |
 
 ## Evidence
 

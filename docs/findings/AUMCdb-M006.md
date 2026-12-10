@@ -21,6 +21,7 @@ Dutch law restricts documenting ethnicity, so it is absent; language is recorded
 | Problem | [Missing data](../problems/missing/index.md) › [Clinical concept absent or not identifiable](../problems/missing/concept-absent.md) (`missing:concept-absent`) |
 | Tables | [admissions](../datasets/AUMCdb.md#table-admissions) |
 | Verification | verified |
+| Upstream issues | [AmsterdamUMC/AmsterdamUMCdb#26](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/26) (closed): Ethnicity of patients |
 
 ## Evidence
 

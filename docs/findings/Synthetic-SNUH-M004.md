@@ -24,6 +24,7 @@ The export ships only the concepts it uses and no concept_relationship table. OM
 | ETL version read | OMOP_MEDS v0.7.0 (docs read at commit 5115be6; pinned by MEDS-DEV ec07466) |
 | Observed in ETL release | [OMOP_MEDS v0.7.0](../etls.md#OMOP_MEDS-v0.7.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/OMOP_MEDS#43](https://github.com/rvandewater/OMOP_MEDS/pull/43) (merged): Time events without a datetime at the end of their date; allow exports without concept_relationship |
 
 ## Evidence
 

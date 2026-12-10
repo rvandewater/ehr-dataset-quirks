@@ -21,6 +21,7 @@ The sample type of a blood gas was chosen manually with arterial as default, so 
 | Problem | [Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`) |
 | Tables | [observation_tables](../datasets/HiRID.md#table-observation_tables) |
 | Verification | verified |
+| Upstream issues | [ratschlab/HIRID-ICU-Benchmark#19](https://github.com/ratschlab/HIRID-ICU-Benchmark/issues/19) (closed): common_stage: arterial measurement labels |
 
 ## Evidence
 

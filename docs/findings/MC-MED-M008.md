@@ -24,6 +24,7 @@ The ETL comment states that MC-MED records only Medicare and Medicaid in Payor_c
 | ETL version read | 0.4.0 (commit 5434ebd) |
 | Observed in ETL release | [MC_MED_MEDS 0.4.0](../etls.md#MC_MED_MEDS-0.4.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/MC_MED_MEDS#1](https://github.com/rvandewater/MC_MED_MEDS/pull/1) (merged): Fix code mapping problems found by running the ETL on MC-MED with suMEDS |
 
 ## Evidence
 

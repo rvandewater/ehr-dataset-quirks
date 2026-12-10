@@ -598,6 +598,35 @@ issue_log:
   title: confused numeric items
   takeaway: Manual versus interfaced item ids; item groups per analyte.
   findings: [AUMCdb-C003, AUMCdb-M013]
+- date: '2026-12-10'
+  repo: prockenschaub/AUMCdb_MEDS
+  number: 31
+  kind: issue
+  state: open
+  url: https://github.com/prockenschaub/AUMCdb_MEDS/issues/31
+  title: 'numericitems.tag is not read: base excess loses its minus sign and ''<'' results look exact'
+  takeaway: Filed from this knowledge base with a concrete fix; open at the time of writing.
+  findings: [AUMCdb-M010]
+- date: '2026-12-10'
+  repo: prockenschaub/AUMCdb_MEDS
+  number: 32
+  kind: issue
+  state: open
+  url: https://github.com/prockenschaub/AUMCdb_MEDS/issues/32
+  title: >-
+    Deaths in the ICU (destination Overleden) can get MEDS_DEATH after ICU_DISCHARGE//Overleden
+  takeaway: Filed from this knowledge base with a concrete fix; open at the time of writing.
+  findings: [AUMCdb-L001, AUMCdb-L002]
+- date: '2026-12-10'
+  repo: prockenschaub/AUMCdb_MEDS
+  number: 33
+  kind: issue
+  state: open
+  url: https://github.com/prockenschaub/AUMCdb_MEDS/issues/33
+  title: >-
+    ICU_ADMISSION code includes the whole stay's unit sequence (IC&MC, MC&IC) at admission time
+  takeaway: Filed from this knowledge base with a concrete fix; open at the time of writing.
+  findings: [AUMCdb-L006]
 not_affected:
 - tag: leakage:split
   statement: >-

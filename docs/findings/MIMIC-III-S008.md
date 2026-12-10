@@ -22,6 +22,7 @@ A task is listed when every split of its cohort on the full CareVue build has at
 | ETL version read | 0.0.2 (commit ceae407) |
 | Observed in ETL release | [MIMIC_III_MEDS 0.0.2](../etls.md#MIMIC_III_MEDS-0.0.2) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#427](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/427) (merged): Add the MIMIC-III CareVue subset dataset<br>[Medical-Event-Data-Standard/MEDS-DEV#419](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419) (merged): Unlist datasets from tasks with fewer than 10 positives or negatives in a split |
 
 ## Evidence
 

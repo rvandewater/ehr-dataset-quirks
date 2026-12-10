@@ -23,6 +23,7 @@ MEDS-DEV's SICdb lab predicates list LAB//&lt;LaboratoryID>//&lt;specimen> codes
 | ETL version read | MEDS-DEV commit ec07466 (pins SICdb-MEDS 0.3.0) |
 | Observed in ETL release | [SICdb_MEDS 0.3.0](../etls.md#SICdb_MEDS-0.3.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#333](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/333) (merged): Fix SICdb predicates to match SICdb-MEDS 0.0.8 output |
 
 ## Evidence
 

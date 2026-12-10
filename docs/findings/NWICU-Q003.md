@@ -21,6 +21,7 @@ The only per-table documentation (the unmerged draft) lists an admissions.ethnic
 | Problem | [Data quality](../problems/quality/index.md) › [Documentation disagrees with data or code](../problems/quality/documentation-drift.md) (`quality:documentation-drift`) |
 | Tables | [admissions](../datasets/NWICU.md#table-admissions), [patients](../datasets/NWICU.md#table-patients) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-website#209](https://github.com/MIT-LCP/mimic-website/pull/209) (open): Initial federated COVID-rich ICU database documentation. |
 
 ## Evidence
 

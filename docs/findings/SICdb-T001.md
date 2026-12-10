@@ -21,6 +21,7 @@ All date and time information was removed during de-identification. Each table s
 | Problem | [Time representation](../problems/time/index.md) › [Relative time only](../problems/time/relative-time.md) (`time:relative-time`) |
 | Tables | [cases](../datasets/SICdb.md#table-cases), [laboratory](../datasets/SICdb.md#table-laboratory), [medication](../datasets/SICdb.md#table-medication), [data_float_h](../datasets/SICdb.md#table-data_float_h), [data_range](../datasets/SICdb.md#table-data_range), [unitlog](../datasets/SICdb.md#table-unitlog) |
 | Verification | verified |
+| Upstream issues | [eth-mds/ricu#32](https://github.com/eth-mds/ricu/issues/32) (open): Inconsistent origin for `patient` |
 
 ## Evidence
 

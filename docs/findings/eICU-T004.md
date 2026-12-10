@@ -23,6 +23,7 @@ The patient table gives time of day for admissions and discharges, and the ETL u
 | Problem | [Time representation](../problems/time/index.md) › [Time zones and daylight saving](../problems/time/timezone.md) (`time:timezone`) |
 | Tables | [patient](../datasets/eICU.md#table-patient) |
 | Verification | unverified |
+| Upstream issues | [MIT-LCP/eicu-code#91](https://github.com/MIT-LCP/eicu-code/issues/91) (closed): Local time for measurements and events |
 
 ## Evidence
 

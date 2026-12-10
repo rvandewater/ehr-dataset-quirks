@@ -24,6 +24,7 @@ Timestamps are de-identified-style future dates. The ji-ch01 README reports year
 | ETL version read | ji-ch01/K-MIMIC-MEDS HEAD 61fb3831dc5bd8e3aedb62a692c57a56b1c93833 |
 | Observed in ETL release | [K_MIMIC_MEDS HEAD](../etls.md#K_MIMIC_MEDS-HEAD) |
 | Verification | verified |
+| Upstream issues | [ji-ch01/K-MIMIC-MEDS#1](https://github.com/ji-ch01/K-MIMIC-MEDS/issues/1) (open): Diagnoses are timed at admittime, so the stay's discharge diagnoses are inputs to the 24h mortality task; time them at dischtime |
 
 ## Evidence
 

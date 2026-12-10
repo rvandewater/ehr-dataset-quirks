@@ -26,6 +26,7 @@ Every MIMIC-III admission contains an ICU stay. Tasks triggered at hospital admi
 | ETL version read | 0.0.2 (commit ceae407) |
 | Observed in ETL release | [MIMIC_III_MEDS 0.0.2](../etls.md#MIMIC_III_MEDS-0.0.2) |
 | Verification | inferred |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#449](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/449) (open): Label leakage: 17 near-perfect AUROC results on phenotyping, ICU-transfer and decompensation tasks |
 
 ## Evidence
 

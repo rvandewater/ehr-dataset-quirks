@@ -24,6 +24,7 @@ MEDS-DEV PR #372 found that the 25-26 hypoglycaemia positives come from fewer th
 | ETL version read | HEAD de3f383b69c0570c63aaf433cf97d7d447581931 |
 | Observed in ETL release | [K_MIMIC_MEDS HEAD](../etls.md#K_MIMIC_MEDS-HEAD) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#372](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/372) (open): Add the Synthetic K-MIMIC dataset and its predicates |
 
 ## Evidence
 

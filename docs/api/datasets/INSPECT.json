@@ -280,6 +280,46 @@
     "findings": [
      "INSPECT-E001"
     ]
+   },
+   {
+    "date": "2026-12-10",
+    "repo": "Medical-Event-Data-Standard/meds_etl",
+    "number": 69,
+    "kind": "issue",
+    "state": "open",
+    "url": "https://github.com/Medical-Event-Data-Standard/meds_etl/issues/69",
+    "title": "meds_etl_omop: billing diagnoses stay at visit start, midnight-filled times stay at 00:00, and the visit end sits on the admission row",
+    "takeaway": "Filed from this knowledge base with a concrete fix; open at the time of writing.",
+    "findings": [
+     "INSPECT-L005"
+    ]
+   },
+   {
+    "date": "2026-12-10",
+    "repo": "rvandewater/OMOP_MEDS",
+    "number": 125,
+    "kind": "issue",
+    "state": "open",
+    "url": "https://github.com/rvandewater/OMOP_MEDS/issues/125",
+    "title": "Default build keeps midnight-filled times at 00:00:00: warn loudly (or default to auto) when the source looks midnight-filled",
+    "takeaway": "Filed from this knowledge base with a concrete fix; open at the time of writing.",
+    "findings": [
+     "INSPECT-L005"
+    ]
+   },
+   {
+    "date": "2026-12-10",
+    "repo": "Medical-Event-Data-Standard/MEDS-DEV",
+    "number": 533,
+    "kind": "issue",
+    "state": "open",
+    "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/533",
+    "title": "INSPECT-OMOP: the *_after_ctpa tasks trigger at the end of the billed visit (32% at hospital discharge), not at the CTPA",
+    "takeaway": "Filed from this knowledge base with a concrete fix; open at the time of writing.",
+    "findings": [
+     "INSPECT-L002",
+     "INSPECT-L001"
+    ]
    }
   ],
   "not_affected": [

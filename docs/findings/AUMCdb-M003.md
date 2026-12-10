@@ -21,6 +21,7 @@ Culture results are stored as free text in the source and were not released. Wha
 | Problem | [Missing data](../problems/missing/index.md) › [Missing modality](../problems/missing/modality.md) (`missing:modality`) |
 | Tables | [procedureorderitems](../datasets/AUMCdb.md#table-procedureorderitems) |
 | Verification | verified |
+| Upstream issues | [AmsterdamUMC/AmsterdamUMCdb#57](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/57) (closed): Where can I find the results of blood culture? |
 
 ## Evidence
 

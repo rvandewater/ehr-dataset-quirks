@@ -27,6 +27,7 @@ icu_transfer/in_hospital/first_24h excludes stays with an ICU admission in the f
 | ETL version read | 0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines) |
 | Observed in ETL release | [eICU_MEDS 0.5.0](../etls.md#eICU_MEDS-0.5.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/eICU_MEDS#61](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/61) (open): ICU admissions stamped before the hospital admission (found in a MEDS-DEV audit)<br>[Medical-Event-Data-Standard/MEDS-DEV#481](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481) (open): Remove ICU-only databases (PICdb, SICdb, eICU) from the ICU-transfer tasks (#449)<br>[Medical-Event-Data-Standard/MEDS-DEV#449](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/449) (open): Label leakage: 17 near-perfect AUROC results on phenotyping, ICU-transfer and decompensation tasks (exact datasets listed) |
 
 ## Evidence
 

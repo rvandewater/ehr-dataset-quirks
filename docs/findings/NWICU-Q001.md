@@ -22,6 +22,7 @@ In 286 labevents rows storetime precedes charttime. The number is negligible, bu
 | Problem | [Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`)<br>[Time representation](../problems/time/index.md) › [Measurement time versus recording time](../problems/time/charttime-vs-storetime.md) (`time:charttime-vs-storetime`) |
 | Tables | [labevents](../datasets/NWICU.md#table-labevents) |
 | Verification | verified |
+| Upstream issues | [rvandewater/NWICU_MEDS#23](https://github.com/rvandewater/NWICU_MEDS/pull/23) (open): Time laboratory results at storetime, the specimen's collection at charttime |
 
 ## Evidence
 

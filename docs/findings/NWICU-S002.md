@@ -22,6 +22,7 @@ MEDS-DEV PR #419 profiled cohorts with ACES 0.8.2 on the full datasets and remov
 | ETL version read | 1.2.0 pinned |
 | Observed in ETL release | [NWICU_MEDS 1.2.0](../etls.md#NWICU_MEDS-1.2.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#419](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419) (merged): Unlist datasets from tasks with fewer than 10 positives or negatives in a split |
 
 ## Evidence
 

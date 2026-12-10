@@ -17,10 +17,10 @@ Ways in which information from after the prediction time, or the label itself, c
 | Problem | What it is | Findings | Datasets affected |
 |---|---|---|---|
 | [Codes recorded after the fact](leakage/late-timestamped-codes.md)<br>`leakage:late-timestamped-codes` | Diagnosis, billing, DRG or procedure codes that are assigned after the care they describe but can be used as features. | 37 | 18 |
-| [Events stamped at the end of the stay](leakage/end-of-stay-timestamp.md)<br>`leakage:end-of-stay-timestamp` | Events that the dataset or the ETL places at discharge, at midnight or at the end of the stay and that summarise the stay. | 36 | 18 |
+| [Events stamped at the end of the stay](leakage/end-of-stay-timestamp.md)<br>`leakage:end-of-stay-timestamp` | Events that the dataset or the ETL places at discharge, at midnight or at the end of the stay and that summarise the stay. | 35 | 18 |
 | [Outcome information in admission-time or static rows](leakage/outcome-in-static.md)<br>`leakage:outcome-in-static` | Death flags, discharge disposition, length of stay or similar outcome fields stored on the admission or patient row. | 16 | 11 |
 | [Label derivable from a code](leakage/label-in-codes.md)<br>`leakage:label-in-codes` | A task label can be read directly from a code that is present at or before the prediction time. | 43 | 16 |
-| [Source and completeness of death information](leakage/death-source.md)<br>`leakage:death-source` | Where death information comes from, whether out-of-hospital deaths are recorded, and until when. | 64 | 20 |
+| [Source and completeness of death information](leakage/death-source.md)<br>`leakage:death-source` | Where death information comes from, whether out-of-hospital deaths are recorded, and until when. | 63 | 20 |
 | [Static fields computed with future information](leakage/future-info-static.md)<br>`leakage:future-info-static` | Demographic or static fields whose value depends on events later than the prediction time. | 13 | 12 |
 | [Split leakage and patient overlap](leakage/split.md)<br>`leakage:split` | The same person on both sides of a split, through stay-level splits, several IDs per person, or overlap between datasets. | 23 | 13 |
 | [Cohort selected on future information](leakage/cohort-selection.md)<br>`leakage:cohort-selection` | Membership of the released cohort depends on what happened to the patient later. | 13 | 8 |
@@ -99,9 +99,9 @@ Properties of the MEDS ETL rather than of the source data: bugs, design choices 
 
 | Problem | What it is | Findings | Datasets affected |
 |---|---|---|---|
-| [Known ETL bug](etl/known-bug.md)<br>`etl:known-bug` | An open or recently fixed bug in the MEDS ETL that changes its output. | 32 | 13 |
-| [ETL design choice](etl/design-choice.md)<br>`etl:design-choice` | A decision of the ETL that changes what the data mean. | 156 | 20 |
-| [Differences between ETL versions](etl/version-drift.md)<br>`etl:version-drift` | Differences between versions of an ETL, or between the version a benchmark pins and the latest release. | 69 | 20 |
+| [Known ETL bug](etl/known-bug.md)<br>`etl:known-bug` | An open or recently fixed bug in the MEDS ETL that changes its output. | 31 | 13 |
+| [ETL design choice](etl/design-choice.md)<br>`etl:design-choice` | A decision of the ETL that changes what the data mean. | 154 | 20 |
+| [Differences between ETL versions](etl/version-drift.md)<br>`etl:version-drift` | Differences between versions of an ETL, or between the version a benchmark pins and the latest release. | 66 | 20 |
 
 ## [MEDS-DEV status](meds-dev/index.md)
 

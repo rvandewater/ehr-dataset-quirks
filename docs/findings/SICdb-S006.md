@@ -24,6 +24,7 @@ MEDS-DEV defines 41 diagnosis-group predicates for SICdb as regexes on DIAGNOSIS
 | ETL version read | MEDS-DEV commit ec07466 (pins SICdb-MEDS 0.3.0) |
 | Observed in ETL release | [SICdb_MEDS 0.3.0](../etls.md#SICdb_MEDS-0.3.0) |
 | Verification | inferred |
+| Upstream issues | [nrodemund/sicdb#9](https://github.com/nrodemund/sicdb/issues/9) (open): Inquiry Regarding Availability of Comprehensive ICD Diagnosis Codes in SICDB (v1.0.8)<br>[Medical-Event-Data-Standard/MEDS-DEV#375](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/375) (merged): from Claude: Add 215 literature-cited tasks and diagnosis-group predicates; pin ACES 0.8.2 |
 
 ## Evidence
 

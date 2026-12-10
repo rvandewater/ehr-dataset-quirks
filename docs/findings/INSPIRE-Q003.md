@@ -22,6 +22,7 @@ A full build has 2,382,670 diagnosis events from 2,464,620 raw rows because 81,9
 | Problem | [Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`)<br>[Data quality](../problems/quality/index.md) › [Events outside the stay or after death](../problems/quality/events-outside-stay.md) (`quality:events-outside-stay`) |
 | Tables | [diagnosis](../datasets/INSPIRE.md#table-diagnosis) |
 | Verification | verified |
+| Upstream issues | [rvandewater/INSPIRE_MEDS#37](https://github.com/rvandewater/INSPIRE_MEDS/pull/37) (open): Place an operation's codes at its OR entry, not at 00:00 of its date |
 
 ## Evidence
 

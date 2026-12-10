@@ -23,6 +23,7 @@ The care plan holds code status and care limitations as structured items, which 
 | Problem | [Information leakage](../problems/leakage/index.md) › [Label derivable from a code](../problems/leakage/label-in-codes.md) (`leakage:label-in-codes`) |
 | Tables | [carePlanGeneral](../datasets/eICU.md#table-carePlanGeneral), [carePlanEOL](../datasets/eICU.md#table-carePlanEOL) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/eicu-code#90](https://github.com/MIT-LCP/eicu-code/issues/90) (closed): Excluding patients with DNR/DNI/Comfort Measures Only |
 
 ## Evidence
 

@@ -23,6 +23,7 @@ charttime 'dates back to the use of paper charts': a value measured at 04:23 is 
 | Problem | [Time representation](../problems/time/index.md) › [Measurement time versus recording time](../problems/time/charttime-vs-storetime.md) (`time:charttime-vs-storetime`)<br>[Time representation](../problems/time/index.md) › [Coarse or irregular time resolution](../problems/time/resolution.md) (`time:resolution`)<br>[Missing data](../problems/missing/index.md) › [Aggregated or downsampled values](../problems/missing/sampling-aggregation.md) (`missing:sampling-aggregation`) |
 | Tables | [chartevents](../datasets/MIMIC-III.md#table-chartevents), [outputevents](../datasets/MIMIC-III.md#table-outputevents), [inputevents_cv](../datasets/MIMIC-III.md#table-inputevents_cv) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#375](https://github.com/MIT-LCP/mimic-code/issues/375) (closed): storetime / charttime in chartevents |
 
 ## Evidence
 

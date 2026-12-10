@@ -25,6 +25,7 @@ Since v2.0 medication.drugName and dosage can be NULL; users found drugs identif
 | Problem | [Coding systems, units and values](../problems/coding/index.md) › [Standard vocabularies](../problems/coding/standard-vocab.md) (`coding:standard-vocab`)<br>[Coding systems, units and values](../problems/coding/index.md) › [Free text and non-English content used as codes](../problems/coding/free-text.md) (`coding:free-text`)<br>[Missing data](../problems/missing/index.md) › [Dropped or unmapped by the ETL](../problems/missing/etl-dropped.md) (`missing:etl-dropped`) |
 | Tables | [medication](../datasets/eICU.md#table-medication) |
 | Verification | inferred |
+| Upstream issues | [MIT-LCP/eicu-code#187](https://github.com/MIT-LCP/eicu-code/issues/187) (open): Interpretation of HICL (hierarchical ingredient code list?)<br>[MIT-LCP/eicu-code#162](https://github.com/MIT-LCP/eicu-code/issues/162) (open): Medication table - 'drugHiclSeqno' variable<br>[MIT-LCP/eicu-code#84](https://github.com/MIT-LCP/eicu-code/issues/84) (closed): Data Loss in eICU v2.0 |
 
 ## Evidence
 

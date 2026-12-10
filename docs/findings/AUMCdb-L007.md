@@ -23,6 +23,7 @@ Apart from 'Overleden', admissions.destination holds numeric codes for departmen
 | Problem | [Missing data](../problems/missing/index.md) › [Censored, binned or clipped values](../problems/missing/censored-values.md) (`missing:censored-values`)<br>[Information leakage](../problems/leakage/index.md) › [De-identification artefacts](../problems/leakage/deid-artefact.md) (`leakage:deid-artefact`)<br>[Coding systems, units and values](../problems/coding/index.md) › [Local item identifiers](../problems/coding/local-ids.md) (`coding:local-ids`) |
 | Tables | [admissions](../datasets/AUMCdb.md#table-admissions) |
 | Verification | verified |
+| Upstream issues | [AmsterdamUMC/AmsterdamUMCdb#64](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/64) (closed): Destinations |
 
 ## Evidence
 

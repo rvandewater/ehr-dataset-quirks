@@ -25,6 +25,7 @@ An open ETL issue (2026-12-07) reports, from aggregates over 25,619 hospital adm
 | Problem | [Information leakage](../problems/leakage/index.md) › [Static fields computed with future information](../problems/leakage/future-info-static.md) (`leakage:future-info-static`)<br>[Information leakage](../problems/leakage/index.md) › [Label derivable from a code](../problems/leakage/label-in-codes.md) (`leakage:label-in-codes`)<br>[Missing data](../problems/missing/index.md) › [Informative missingness](../problems/missing/informative.md) (`missing:informative`) |
 | Tables | [pmh](../datasets/MC-MED.md#table-pmh), [meds](../datasets/MC-MED.md#table-meds) |
 | Verification | verified |
+| Upstream issues | [rvandewater/MC_MED_MEDS#27](https://github.com/rvandewater/MC_MED_MEDS/issues/27) (open): PMH and home-medication entries dated near a visit seem to depend on a later visit |
 
 ## Evidence
 

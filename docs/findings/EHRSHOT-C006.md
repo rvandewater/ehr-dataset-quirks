@@ -22,6 +22,7 @@ The official MEDS release predates MEDS_BIRTH and MEDS_DEATH: birth is SNOMED/39
 | Problem | [Coding systems, units and values](../problems/coding/index.md) › [Value conventions](../problems/coding/value-conventions.md) (`coding:value-conventions`)<br>[MEDS-DEV status](../problems/meds-dev/index.md) › [MEDS-DEV predicates](../problems/meds-dev/predicates.md) (`meds-dev:predicates`) |
 | ETL version read | EHRSHOT => MEDS ETL 1.0 (official EHRSHOT_MEDS.zip) |
 | Verification | verified |
+| Upstream issues | [som-shahlab/ehrshot-benchmark#35](https://github.com/som-shahlab/ehrshot-benchmark/issues/35) (open): Birth code |
 
 ## Evidence
 

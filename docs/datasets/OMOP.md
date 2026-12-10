@@ -465,6 +465,9 @@ Notable issues, pull requests and discussions, newest first.
 
 | Date | Item | State | Takeaway | Findings |
 |---|---|---|---|---|
+| 2026-12-10 | [Medical-Event-Data-Standard/meds_etl#69](https://github.com/Medical-Event-Data-Standard/meds_etl/issues/69): meds_etl_omop: billing diagnoses stay at visit start, midnight-filled times stay at 00:00, and the visit end sits on the admission row | open | Filed from this knowledge base with a concrete fix; open at the time of writing. | [OMOP-L004](../findings/OMOP-L004.md) [OMOP-L003](../findings/OMOP-L003.md) |
+| 2026-12-10 | [rvandewater/OMOP_MEDS#125](https://github.com/rvandewater/OMOP_MEDS/issues/125): Default build keeps midnight-filled times at 00:00:00: warn loudly (or default to auto) when the source looks midnight-filled | open | Filed from this knowledge base with a concrete fix; open at the time of writing. | [OMOP-L003](../findings/OMOP-L003.md) [OMOP-T001](../findings/OMOP-T001.md) |
+| 2026-12-10 | [Medical-Event-Data-Standard/MEDS-DEV#533](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/533): INSPECT-OMOP: the *_after_ctpa tasks trigger at the end of the billed visit (32% at hospital discharge), not at the CTPA | open | Filed from this knowledge base with a concrete fix; open at the time of writing. |  |
 | 2026-12-07 | [rvandewater/OMOP_MEDS#122](https://github.com/rvandewater/OMOP_MEDS/issues/122): Billing rows without a visit that copy a visit-linked billing row stay on their date | open | Visit-less billing copies. | [OMOP-L002](../findings/OMOP-L002.md) |
 | 2026-12-02 | [rvandewater/OMOP_MEDS#116](https://github.com/rvandewater/OMOP_MEDS/issues/116): nlp_features is broken when enabled | open | nlp_features broken. | [OMOP-M002](../findings/OMOP-M002.md) |
 | 2026-11-30 | [rvandewater/OMOP_MEDS#91](https://github.com/rvandewater/OMOP_MEDS/issues/91): Era start events carry occurrence counts only known at era end | closed | Era counts leak. |  |

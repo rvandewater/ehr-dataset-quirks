@@ -849,6 +849,7 @@ Notable issues, pull requests and discussions, newest first.
 
 | Date | Item | State | Takeaway | Findings |
 |---|---|---|---|---|
+| 2026-12-10 | [rvandewater/INSPIRE_MEDS#38](https://github.com/rvandewater/INSPIRE_MEDS/issues/38): Static VITALDB_CASE_ID rows (one per operation) tell every prediction how many operations a patient will have | open | Filed from this knowledge base with a concrete fix; open at the time of writing. | [INSPIRE-L002](../findings/INSPIRE-L002.md) |
 | 2026-12-08 | [Medical-Event-Data-Standard/MEDS-DEV#484](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/484): Fail when a dataset was built by another ETL version than the pinned one | open | INSPIRE pin 1.2.0 vs audit build 1.3.0. | [INSPIRE-E001](../findings/INSPIRE-E001.md) |
 | 2026-12-08 | [Medical-Event-Data-Standard/MEDS-DEV#477](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/477): Remove the phenotyping tasks: their inputs contain the label (#449) | merged | INSPIRE heart failure 0.975 without vs 1.000 with stay diagnoses. | [INSPIRE-L004](../findings/INSPIRE-L004.md) |
 | 2026-12-05 | [Medical-Event-Data-Standard/MEDS-DEV#419](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419): Unlist datasets from tasks with fewer than 10 positives or negatives in a split | merged | 49 INSPIRE pairs unlisted. | [INSPIRE-S002](../findings/INSPIRE-S002.md) |

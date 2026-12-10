@@ -22,6 +22,7 @@ patients.anchor_year is one shifted year per patient and anchor_year_group (2008
 | Problem | [Time representation](../problems/time/index.md) › [Date shifting](../problems/time/date-shifted.md) (`time:date-shifted`)<br>[Information leakage](../problems/leakage/index.md) › [Static fields computed with future information](../problems/leakage/future-info-static.md) (`leakage:future-info-static`) |
 | Tables | [patients](../datasets/MIMIC-IV.md#table-patients) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#1838](https://github.com/MIT-LCP/mimic-code/issues/1838) (closed): The update 2.2 -> 3.1 added stays with anchor_year_group != '2020 - 2022' |
 
 ## Evidence
 

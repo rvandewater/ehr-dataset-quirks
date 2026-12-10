@@ -23,6 +23,7 @@ nurseCharting, respiratoryCharting, nurseAssessment, nurseCare and physicalExam 
 | Problem | [Coding systems, units and values](../problems/coding/index.md) › [Value conventions](../problems/coding/value-conventions.md) (`coding:value-conventions`)<br>[Coding systems, units and values](../problems/coding/index.md) › [Free text and non-English content used as codes](../problems/coding/free-text.md) (`coding:free-text`)<br>[Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`) |
 | Tables | [nurseCharting](../datasets/eICU.md#table-nurseCharting), [respiratoryCharting](../datasets/eICU.md#table-respiratoryCharting), [nurseAssessment](../datasets/eICU.md#table-nurseAssessment), [nurseCare](../datasets/eICU.md#table-nurseCare), [physicalExam](../datasets/eICU.md#table-physicalExam) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/eicu-code#231](https://github.com/MIT-LCP/eicu-code/issues/231) (open): Mechanical ventilation start and end times<br>[MIT-LCP/eicu-code#44](https://github.com/MIT-LCP/eicu-code/issues/44) (open): Ambiguous FiO2 values in respiratorycharting table |
 
 ## Evidence
 

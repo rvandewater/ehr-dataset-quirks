@@ -551,6 +551,15 @@ issue_log:
   title: How to recognize the patients who passed away in ICU?
   takeaway: Version 1.0 had no mortality label; discharge_status was added in the 1.1 releases.
   findings: [HiRID-I002, HiRID-L002]
+- date: '2026-12-10'
+  repo: rvandewater/HIRID_MEDS
+  number: 4
+  kind: issue
+  state: open
+  url: https://github.com/rvandewater/HIRID_MEDS/issues/4#issuecomment-7576678527
+  title: 'Comment: Comment on #4: proposed answers for null discharge_status and the discharge time'
+  takeaway: Proposal added to an existing issue with a concrete fix; open at the time of writing.
+  findings: [HiRID-E001, HiRID-L003]
 not_affected:
 - tag: time:relative-time
   statement: >-

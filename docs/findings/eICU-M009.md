@@ -21,6 +21,7 @@ eICU-CRD is a subset of the Philips eICU Research Institute repository: one inde
 | Problem | [Missing data](../problems/missing/index.md) › [Partial cohort](../problems/missing/partial-cohort.md) (`missing:partial-cohort`) |
 | Tables | [patient](../datasets/eICU.md#table-patient), [hospital](../datasets/eICU.md#table-hospital) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/eicu-code#97](https://github.com/MIT-LCP/eicu-code/issues/97) (closed): Is it kind of strange about the data of discharge in eICU? |
 
 ## Evidence
 

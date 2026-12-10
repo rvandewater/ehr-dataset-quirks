@@ -21,6 +21,7 @@ Despite its name, vitalPeriodic.saO2 is captured from bedside monitors and 'shou
 | Problem | [Coding systems, units and values](../problems/coding/index.md) › [Value conventions](../problems/coding/value-conventions.md) (`coding:value-conventions`) |
 | Tables | [vitalPeriodic](../datasets/eICU.md#table-vitalPeriodic) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/eicu-code#196](https://github.com/MIT-LCP/eicu-code/issues/196) (open): SaO2 in vitalPeriodic |
 
 ## Evidence
 

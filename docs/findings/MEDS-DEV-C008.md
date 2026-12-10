@@ -24,6 +24,7 @@ The 137 diagnosis groups added in November 2026 are regexes of the dataset's dia
 | Tables | [predicates.yaml (diagnosis groups)](../datasets/MEDS-DEV.md#table-predicates.yaml-diagnosis-groups) |
 | ETL version read | MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1 |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#375](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/375) (merged): Add 215 literature-cited tasks and diagnosis-group predicates; pin ACES 0.8.2 |
 
 ## Evidence
 

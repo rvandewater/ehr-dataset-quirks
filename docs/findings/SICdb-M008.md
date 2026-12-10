@@ -22,6 +22,7 @@ In the comparison with MIMIC-IV, respiratory rate and non-invasive blood pressur
 | Problem | [Missing data](../problems/missing/index.md) › [Clinical concept absent or not identifiable](../problems/missing/concept-absent.md) (`missing:concept-absent`)<br>[Missing data](../problems/missing/index.md) › [Informative missingness](../problems/missing/informative.md) (`missing:informative`) |
 | Tables | [data_float_h](../datasets/SICdb.md#table-data_float_h) |
 | Verification | verified |
+| Upstream issues | [nrodemund/sicdb#8](https://github.com/nrodemund/sicdb/issues/8) (open): HFNC and RR<br>[eth-mds/ricu#82](https://github.com/eth-mds/ricu/issues/82) (open): SICdb concept mappings: review hr source (DataID 708 vs 707) and improve resp coverage |
 
 ## Evidence
 

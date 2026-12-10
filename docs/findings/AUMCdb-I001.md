@@ -22,6 +22,7 @@ The legacy release is distributed by the DANS Data Station Life Sciences under D
 | Category | Identity and versions |
 | Problem | [Identity and versions](../problems/identity/index.md) › [Changes between dataset versions](../problems/identity/version-change.md) (`identity:version-change`) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#430](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/430) (merged): Describe every dataset from its official source, with a two-sentence ETL summary |
 
 ## Evidence
 

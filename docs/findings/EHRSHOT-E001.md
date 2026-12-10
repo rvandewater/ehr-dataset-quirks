@@ -21,6 +21,7 @@ The maintainers confirm that the MEDS version keeps raw numeric values without d
 | Problem | [Coding systems, units and values](../problems/coding/index.md) › [Value conventions](../problems/coding/value-conventions.md) (`coding:value-conventions`) |
 | ETL version read | EHRSHOT => MEDS ETL 1.0 (official EHRSHOT_MEDS.zip) |
 | Verification | verified |
+| Upstream issues | [som-shahlab/ehrshot-benchmark#34](https://github.com/som-shahlab/ehrshot-benchmark/issues/34) (closed): Numeric values |
 
 ## Evidence
 

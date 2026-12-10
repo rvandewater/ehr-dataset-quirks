@@ -26,6 +26,7 @@ cases.DischargeState 'indicates survival on icu' and cases.HospitalDischargeType
 | ETL version read | 0.4.0 (commit 2621a12) |
 | Observed in ETL release | [SICdb_MEDS 0.4.0](../etls.md#SICdb_MEDS-0.4.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/SICdb_MEDS#32](https://github.com/rvandewater/SICdb_MEDS/issues/32) (open): A case closed as died can have MEDS_DEATH after its DISCHARGE//&lt;state> and HOSPITAL_DISCHARGE//&lt;type> |
 
 ## Evidence
 
@@ -76,7 +77,7 @@ Other datasets with findings under [`leakage:end-of-stay-timestamp`](../problems
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L002](MIMIC-IV-L002.md) The ETL stamps all billing codes (ICD diagnoses, ICD procedures, DRG, HCPCS) at the hospital discharge time; [MIMIC-IV-L004](MIMIC-IV-L004.md) DRG events carry APR-DRG severity and risk-of-mortality subclasses as extension columns; [MIMIC-IV-S006](MIMIC-IV-S006.md) MEDS-DEV removed its phenotyping tasks after MIMIC-IV scored AUROC 1.0: the stay's diagnoses sit at the discharge trigger; [MIMIC-IV-T005](MIMIC-IV-T005.md) Many events share the admission and discharge timestamps, so their order within the timestamp is arbitrary
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-L003](MIMIC-III-L003.md) ICD-9 diagnoses have no timestamp and are coded for billing after the stay; the ETL stamps them at hospital discharge; [MIMIC-III-L005](MIMIC-III-L005.md) The discharge event code contains the discharge location, including death (DEAD/EXPIRED); [MIMIC-III-L004](MIMIC-III-L004.md) ICD-9 procedures, DRG (with APR severity and mortality) and CPT codes are also stamped at discharge by the ETL; [MIMIC-III-T010](MIMIC-III-T010.md) Death, discharge and all billing codes of a fatal stay share (almost) one timestamp, with administrative inconsistencies
-- [eICU-CRD](../datasets/eICU.md): [eICU-E003](eICU-E003.md) Cancelled medication orders: asserted as started before 0.5.0, separate ORDER_CANCELLED code since; [eICU-L003](eICU-L003.md) Discharge status and destination are part of the discharge event codes; [eICU-L015](eICU-L015.md) Events can be stamped after the stay ends, mostly planned medication stop times
+- [eICU-CRD](../datasets/eICU.md): [eICU-L003](eICU-L003.md) Discharge status and destination are part of the discharge event codes; [eICU-L015](eICU-L015.md) Events can be stamped after the stay ends, mostly planned medication stop times
 - [AmsterdamUMCdb](../datasets/AUMCdb.md): [AUMCdb-L002](AUMCdb-L002.md) The ICU discharge code spells out death (ICU_DISCHARGE//Overleden), so discharge-time tasks can read the outcome from the input
 - [HiRID](../datasets/HiRID.md): [HiRID-E001](HiRID-E001.md) ICU_DISCHARGE and MEDS_DEATH are constructed: both sit at the stay's last observation timestamp
 - [NWICU](../datasets/NWICU.md): [NWICU-L001](NWICU-L001.md) Diagnosis codes are billed at discharge and the ETL stamps every one at dischtime; [NWICU-L002](NWICU-L002.md) The discharge code carries the disposition, including EXPIRED and EXPIRED - HOSPICE

@@ -22,6 +22,7 @@ The landing page states that patients older than 18 were included. The MEDS-DEV 
 | Problem | [Data quality](../problems/quality/index.md) › [Documentation disagrees with data or code](../problems/quality/documentation-drift.md) (`quality:documentation-drift`)<br>[Time representation](../problems/time/index.md) › [Age capping and age representation](../problems/time/age-capped.md) (`time:age-capped`) |
 | Tables | [dtBaseline](../datasets/Zigong.md#table-dtBaseline) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#338](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/338) (merged): Add the Zigong dataset |
 
 ## Evidence
 

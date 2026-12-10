@@ -24,6 +24,7 @@ tags:
 | ETL version read | 0.4.0 (commit 2621a12) |
 | Observed in ETL release | [SICdb_MEDS 0.4.0](../etls.md#SICdb_MEDS-0.4.0) |
 | Verification | verified |
+| Upstream issues | [eth-mds/ricu#74](https://github.com/eth-mds/ricu/issues/74) (open): d_references table in SICdb causing error while loading the concepts |
 
 ## Evidence
 

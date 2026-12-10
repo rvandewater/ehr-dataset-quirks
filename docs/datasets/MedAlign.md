@@ -403,6 +403,7 @@ Notable issues, pull requests and discussions, newest first.
 
 | Date | Item | State | Takeaway | Findings |
 |---|---|---|---|---|
+| 2026-12-10 | [rvandewater/OMOP_MEDS#125](https://github.com/rvandewater/OMOP_MEDS/issues/125): Default build keeps midnight-filled times at 00:00:00: warn loudly (or default to auto) when the source looks midnight-filled | open | Filed from this knowledge base with a concrete fix; open at the time of writing. | [MedAlign-T001](../findings/MedAlign-T001.md) |
 | 2023-10-23 | [som-shahlab/medalign#2](https://github.com/som-shahlab/medalign/issues/2): instruction-dataset | closed | Only issue in the repository; body not read. |  |
 
 ## How to cite

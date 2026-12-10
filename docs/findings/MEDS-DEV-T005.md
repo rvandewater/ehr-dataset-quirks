@@ -25,6 +25,7 @@ In MEDS a null time marks a static measurement. ACES removes all null-timestamp 
 | Tables | [DataSchema](../datasets/MEDS-DEV.md#table-DataSchema), [patient_demographics](../datasets/MEDS-DEV.md#table-patient_demographics) |
 | ETL version read | ACES 0.8.2 (commit 0634ed5) |
 | Verification | inferred |
+| Upstream issues | [justin13601/ACES#168](https://github.com/justin13601/ACES/issues/168) (closed): _ANY_EVENT should not include DOB events |
 
 ## Evidence
 

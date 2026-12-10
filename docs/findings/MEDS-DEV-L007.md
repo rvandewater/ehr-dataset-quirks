@@ -25,6 +25,7 @@ MEDS supports only per-subject splits, and MEDS-DEV applies the listing rule and
 | Tables | [SubjectSplitSchema](../datasets/MEDS-DEV.md#table-SubjectSplitSchema) |
 | ETL version read | meds 0.4.1 (commit 9300f35) |
 | Verification | inferred |
+| Upstream issues | [Medical-Event-Data-Standard/meds#74](https://github.com/Medical-Event-Data-Standard/meds/issues/74) (open): [Proposal] Additional split types<br>[Medical-Event-Data-Standard/MEDS-DEV#60](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/60) (closed): We need a codified way to indicate what datasets are suitable for what tasks |
 
 ## Evidence
 

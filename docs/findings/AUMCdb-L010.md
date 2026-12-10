@@ -22,6 +22,7 @@ Treatment limitations are documented in the list item 'Beleid' (itemid 10673) wi
 | Problem | [Missing data](../problems/missing/index.md) › [Informative missingness](../problems/missing/informative.md) (`missing:informative`)<br>[Coding systems, units and values](../problems/coding/index.md) › [Free text and non-English content used as codes](../problems/coding/free-text.md) (`coding:free-text`) |
 | Tables | [listitems](../datasets/AUMCdb.md#table-listitems) |
 | Verification | verified |
+| Upstream issues | [AmsterdamUMC/AmsterdamUMCdb#90](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/90) (closed): Palliative/DNR/DNI orders |
 
 ## Evidence
 

@@ -22,6 +22,7 @@ In v1.4, 98 admissions have admittime after dischtime (all on the same day: swap
 | Problem | [Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`)<br>[Data quality](../problems/quality/index.md) › [Events outside the stay or after death](../problems/quality/events-outside-stay.md) (`quality:events-outside-stay`) |
 | Tables | [admissions](../datasets/MIMIC-III.md#table-admissions) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#666](https://github.com/MIT-LCP/mimic-code/issues/666) (closed): Time problems in admissions<br>[MIT-LCP/mimic-code#209](https://github.com/MIT-LCP/mimic-code/issues/209) (closed): Discharge before admission?<br>[MIT-LCP/mimic-code#178](https://github.com/MIT-LCP/mimic-code/issues/178) (closed): Deathtime before admittime? |
 
 ## Evidence
 

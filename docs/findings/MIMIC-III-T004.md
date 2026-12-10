@@ -22,6 +22,7 @@ MIMIC-III distinguishes *TIME columns (minute resolution) from *DATE columns (da
 | Problem | [Time representation](../problems/time/index.md) › [Date-only events](../problems/time/date-only.md) (`time:date-only`)<br>[Time representation](../problems/time/index.md) › [Placeholder times (midnight, offset zero)](../problems/time/placeholder-timestamps.md) (`time:placeholder-timestamps`) |
 | Tables | [prescriptions](../datasets/MIMIC-III.md#table-prescriptions), [patients](../datasets/MIMIC-III.md#table-patients), [cptevents](../datasets/MIMIC-III.md#table-cptevents), [noteevents](../datasets/MIMIC-III.md#table-noteevents), [microbiologyevents](../datasets/MIMIC-III.md#table-microbiologyevents) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#354](https://github.com/MIT-LCP/mimic-code/issues/354) (closed): CHARTDATE timestamp ambiguity<br>[rvandewater/MIMIC_III_MEDS#1](https://github.com/rvandewater/MIMIC_III_MEDS/issues/1) (open): Event timing: cap in-hospital deaths at the discharge, and put dod-only deaths and prescription dates at end of day |
 
 ## Evidence
 

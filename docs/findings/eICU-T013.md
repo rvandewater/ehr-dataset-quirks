@@ -24,6 +24,7 @@ Periodic vital signs are interfaced from bedside monitors as 1-minute averages a
 | Problem | [Missing data](../problems/missing/index.md) › [Aggregated or downsampled values](../problems/missing/sampling-aggregation.md) (`missing:sampling-aggregation`)<br>[Time representation](../problems/time/index.md) › [Coarse or irregular time resolution](../problems/time/resolution.md) (`time:resolution`) |
 | Tables | [vitalPeriodic](../datasets/eICU.md#table-vitalPeriodic), [nurseCharting](../datasets/eICU.md#table-nurseCharting) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/eicu-code#137](https://github.com/MIT-LCP/eicu-code/issues/137) (closed): How are entries in vitalPeriodic summarized?<br>[MIT-LCP/eicu-code#136](https://github.com/MIT-LCP/eicu-code/issues/136) (closed): vitals |
 
 ## Evidence
 

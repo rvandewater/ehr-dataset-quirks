@@ -24,6 +24,7 @@ FEMR's Stanford pipeline states that billing codes are 'incorrectly assigned at 
 | Problem | [Information leakage](../problems/leakage/index.md) › [Codes recorded after the fact](../problems/leakage/late-timestamped-codes.md) (`leakage:late-timestamped-codes`)<br>[Information leakage](../problems/leakage/index.md) › [Label derivable from a code](../problems/leakage/label-in-codes.md) (`leakage:label-in-codes`) |
 | Tables | [condition_occurrence](../datasets/EHRSHOT.md#table-condition_occurrence), [procedure_occurrence](../datasets/EHRSHOT.md#table-procedure_occurrence) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/meds_etl#69](https://github.com/Medical-Event-Data-Standard/meds_etl/issues/69) (open): meds_etl_omop: billing diagnoses stay at visit start, midnight-filled times stay at 00:00, and the visit end sits on the admission row |
 
 ## Evidence
 

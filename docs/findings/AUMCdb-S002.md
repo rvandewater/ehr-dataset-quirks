@@ -22,6 +22,7 @@ The end-to-end task audit states that AUMCdb was not available in its environmen
 | ETL version read | 0.3.0 pinned by MEDS-DEV (commit ec07466); latest 0.4.0 |
 | Observed in ETL release | [AUMCdb_MEDS 0.3.0](../etls.md#AUMCdb_MEDS-0.3.0), [AUMCdb_MEDS 0.4.0](../etls.md#AUMCdb_MEDS-0.4.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#419](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419) (merged): Unlist datasets from tasks with fewer than 10 positives or negatives in a split<br>[Medical-Event-Data-Standard/MEDS-DEV#388](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/388) (closed): Tasks (#375) + predicates (#387) with fixes from an end-to-end audit |
 
 ## Evidence
 

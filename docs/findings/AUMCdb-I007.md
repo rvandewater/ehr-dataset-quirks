@@ -20,6 +20,7 @@ All data come from the patient data management system of one Department of Inten
 | Category | Identity and versions |
 | Problem | [Missing data](../problems/missing/index.md) › [Partial cohort](../problems/missing/partial-cohort.md) (`missing:partial-cohort`) |
 | Verification | verified |
+| Upstream issues | [AmsterdamUMC/AmsterdamUMCdb#19](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/19) (closed): Information on AUMC ICUs |
 
 ## Evidence
 

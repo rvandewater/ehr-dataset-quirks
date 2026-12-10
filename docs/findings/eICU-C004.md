@@ -23,6 +23,7 @@ infusionDrug.drugName is a picklist such as 'Heparin (units/hr)' or 'Propofol (m
 | Problem | [Coding systems, units and values](../problems/coding/index.md) › [Value conventions](../problems/coding/value-conventions.md) (`coding:value-conventions`)<br>[Missing data](../problems/missing/index.md) › [Mixed units for one item](../problems/missing/mixed-units.md) (`missing:mixed-units`)<br>[Coding systems, units and values](../problems/coding/index.md) › [Free text and non-English content used as codes](../problems/coding/free-text.md) (`coding:free-text`) |
 | Tables | [infusionDrug](../datasets/eICU.md#table-infusionDrug) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/eicu-code#230](https://github.com/MIT-LCP/eicu-code/issues/230) (open): Finding start and end time for infused drugs from the eICU infusionDrug table |
 
 ## Evidence
 

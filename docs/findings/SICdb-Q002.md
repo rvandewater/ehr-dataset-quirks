@@ -26,6 +26,7 @@ Measured against the 1.0.8 files by the ETL authors: OffsetOfDeath is relative t
 | ETL version read | 0.4.0 (commit 2621a12) |
 | Observed in ETL release | [SICdb_MEDS 0.4.0](../etls.md#SICdb_MEDS-0.4.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/SICdb_MEDS#3](https://github.com/rvandewater/SICdb_MEDS/pull/3) (merged): Migrate to MEDS-Extract 0.8: rebuild the config against real data, pure-config package |
 
 ## Evidence
 

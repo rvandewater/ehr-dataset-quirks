@@ -33,9 +33,6 @@ docs/data_leakage.md at the 0.5.0 tag still says MEDS_DEATH 'is placed at hospit
 
 ## The same problem elsewhere
 
-- Related: [eICU-L004](eICU-L004.md) ([eICU-CRD](../datasets/eICU.md)) MEDS_DEATH time: ICU discharge for most ICU deaths since ETL 0.5.0, hospital discharge before
-- Related: [eICU-E003](eICU-E003.md) ([eICU-CRD](../datasets/eICU.md)) Cancelled medication orders: asserted as started before 0.5.0, separate ORDER_CANCELLED code since
-
 Other datasets with findings under [`etl:version-drift`](../problems/etl/version-drift.md) (19):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L003](MIMIC-IV-L003.md) MEDS-DEV still pins ETL 0.4.0, which places HCPCS codes at midnight of the service date (often before admission); [MIMIC-IV-E001](MIMIC-IV-E001.md) ETL 0.5.0 and 0.5.1 differ from the MEDS-DEV pin 0.4.0 in HCPCS timing, demo NDC codes and three vocabulary parents; [MIMIC-IV-E002](MIMIC-IV-E002.md) Release 0.4.0 renamed most code families, so builds before and after it do not share a vocabulary; [MIMIC-IV-E008](MIMIC-IV-E008.md) The deprecated meds_etl_mimic route produces a different dataset: v2.2 only, other codes, other timing rules; and 3 more
@@ -57,7 +54,7 @@ Other datasets with findings under [`etl:version-drift`](../problems/etl/version
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E002](K-MIMIC-E002.md) The two MEDS conversions differ in codes, lab timing, units, identifiers and splits; [K-MIMIC-E004](K-MIMIC-E004.md) No released version of K_MIMIC_MEDS exists; MEDS-DEV PR #372 pins an unpublished 0.1.0
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-E002](OMOP-E002.md) OMOP_MEDS changed codes and times in 0.7.0; results from 0.6.x builds are not comparable; [OMOP-C003](OMOP-C003.md) Units: a code modifier from unit concept or source value; before 0.7.0 the unit was a concept_id; [OMOP-E001](OMOP-E001.md) meds_etl is superseded: last release 0.3.11 (2025-07), MEDS 0.3.3 only; [OMOP-T001](OMOP-T001.md) Time rules of 0.7.0: unknown times go to 23:59:59 for point events and ends, 00:00 for visit and period starts
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C005](MEDS-DEV-C005.md) Lab predicates are exact code strings that embed item and unit, so an ETL rename silently empties them; [MEDS-DEV-S006](MEDS-DEV-S006.md) Predicate files are written for one pinned ETL release, but nothing checks which release built the data; [MEDS-DEV-S007](MEDS-DEV-S007.md) Results on a removed or changed task are not comparable: task names carry no version; [MEDS-DEV-S013](MEDS-DEV-S013.md) The same task file can give different cohorts under different ACES versions, and a file cannot state its version; and 1 more
-- *This dataset*: [eICU-L004](eICU-L004.md), [eICU-E003](eICU-E003.md), [eICU-E004](eICU-E004.md), [eICU-S001](eICU-S001.md), [eICU-S004](eICU-S004.md)
+- *This dataset*: [eICU-S001](eICU-S001.md), [eICU-S004](eICU-S004.md)
 
 ## Record
 

@@ -26,6 +26,7 @@ ETL 1.2.0 stamps every lab result at labevents.charttime, the specimen time, not
 | ETL version read | 1.2.0 (config read at commit 00f55f9, identical to the 1.2.0 tag) |
 | Observed in ETL release | [NWICU_MEDS 1.2.0](../etls.md#NWICU_MEDS-1.2.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/NWICU_MEDS#23](https://github.com/rvandewater/NWICU_MEDS/pull/23) (open): Time laboratory results at storetime, the specimen's collection at charttime |
 
 ## Evidence
 

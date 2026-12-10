@@ -22,6 +22,7 @@ The only official description is the PhysioNet page; the web search done for thi
 | Category | Identity and versions |
 | Problem | [Data quality](../problems/quality/index.md) › [Documentation disagrees with data or code](../problems/quality/documentation-drift.md) (`quality:documentation-drift`) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-website#209](https://github.com/MIT-LCP/mimic-website/pull/209) (open): Initial federated COVID-rich ICU database documentation. |
 
 ## Evidence
 

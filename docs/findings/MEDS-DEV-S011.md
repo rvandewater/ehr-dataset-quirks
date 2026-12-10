@@ -23,6 +23,7 @@ ACES emits one row for every trigger event that satisfies the windows. A subject
 | Tables | [EventConfig (trigger)](../datasets/MEDS-DEV.md#table-EventConfig-trigger) |
 | ETL version read | ACES 0.8.2 (commit 0634ed5) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#449](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/449) (open): Label leakage: 17 near-perfect AUROC results on phenotyping, ICU-transfer and decompensation tasks<br>[justin13601/ACES#216](https://github.com/justin13601/ACES/issues/216) (open): Select one prediction time per subject (first / last / random eligible) |
 
 ## Evidence
 

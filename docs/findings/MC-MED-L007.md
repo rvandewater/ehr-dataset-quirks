@@ -24,6 +24,7 @@ Because death and discharge times are reconstructed to day accuracy, in-stay vit
 | ETL version read | 0.4.0 (commit 5434ebd) |
 | Observed in ETL release | [MC_MED_MEDS 0.4.0](../etls.md#MC_MED_MEDS-0.4.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/MC_MED_MEDS#3](https://github.com/rvandewater/MC_MED_MEDS/pull/3) (merged): Emit MEDS_DEATH for in-hospital deaths |
 
 ## Evidence
 

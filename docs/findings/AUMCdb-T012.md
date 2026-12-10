@@ -22,6 +22,7 @@ Because nurses mostly validated on the hour, validated values cluster at whole h
 | Problem | [Time representation](../problems/time/index.md) › [Coarse or irregular time resolution](../problems/time/resolution.md) (`time:resolution`)<br>[Time representation](../problems/time/index.md) › [Simultaneous events and ordering](../problems/time/ties-ordering.md) (`time:ties-ordering`) |
 | Tables | [listitems](../datasets/AUMCdb.md#table-listitems), [numericitems](../datasets/AUMCdb.md#table-numericitems) |
 | Verification | verified |
+| Upstream issues | [AmsterdamUMC/AmsterdamUMCdb#106](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/106) (closed): Question regarding ventilator modes |
 
 ## Evidence
 

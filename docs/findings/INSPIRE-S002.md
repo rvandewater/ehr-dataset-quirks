@@ -22,6 +22,7 @@ PR #419 removed INSPIRE from 49 tasks, among them mortality/next_24h/first_24h, 
 | ETL version read | 1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0 |
 | Observed in ETL release | [INSPIRE_MEDS 1.2.0](../etls.md#INSPIRE_MEDS-1.2.0), [INSPIRE_MEDS 1.3.0](../etls.md#INSPIRE_MEDS-1.3.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#419](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419) (merged): Unlist datasets from tasks with fewer than 10 positives or negatives in a split<br>[Medical-Event-Data-Standard/MEDS-DEV#406](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/406) (merged): Add seven FoMoH phenotype tasks |
 
 ## Evidence
 

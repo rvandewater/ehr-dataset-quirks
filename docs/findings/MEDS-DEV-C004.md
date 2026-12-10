@@ -26,6 +26,7 @@ The abnormal-lab task files state a threshold (for example creatinine above 1.3 
 | Tables | [predicates.yaml](../datasets/MEDS-DEV.md#table-predicates.yaml), [abnormal_lab task files](../datasets/MEDS-DEV.md#table-abnormal_lab-task-files) |
 | ETL version read | MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1 |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#265](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/265) (open): Unit conversion with the existing tasks<br>[Medical-Event-Data-Standard/MEDS-DEV#75](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/75) (closed): Abnormal lab predicates should use a revised specification format for codes vs. value ranges |
 
 ## Evidence
 

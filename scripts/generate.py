@@ -243,6 +243,10 @@ class Site(Model):
             if f.get(rel_):
                 p.append(f"| {label} | " + ", ".join(self.nlink("release:" + r) for r in f[rel_]) + " |")
         p.append(f"| Verification | {f['verification']} |")
+        ups = [it for d in self.datasets for it in self.profiles[d["id"]].get("issue_log") or [] if fid in (it.get("findings") or [])]
+        if ups:
+            p.append("| Upstream issues | " + "<br>".join(
+                f"[{cell(it['repo'])}#{it.get('number', '')}]({it['url']}) ({it.get('state') or 'unknown'}): {cell(it['title'])}" for it in ups) + " |")
         p.append("")
 
         p.append("## Evidence\n")

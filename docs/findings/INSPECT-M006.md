@@ -20,6 +20,7 @@ A maintainer explains that scans were found through 'CTPA' and 'PE' strings in p
 | Category | Missing data |
 | Problem | [Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`) |
 | Verification | verified |
+| Upstream issues | [som-shahlab/INSPECT_public#12](https://github.com/som-shahlab/INSPECT_public/issues/12) (closed): some scans seem non-contrast or inconsistent |
 
 ## Evidence
 

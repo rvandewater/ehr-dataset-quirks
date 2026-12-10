@@ -25,6 +25,7 @@ Vitals are extracted with a '>= 0' guard, which removes the -1 sentinel but noth
 | ETL version read | 0.7.0 (commit a7608bc) |
 | Observed in ETL release | [Zigong_MEDS 0.7.0](../etls.md#Zigong_MEDS-0.7.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/Zigong_MEDS#7](https://github.com/rvandewater/Zigong_MEDS/issues/7) (open): Physiologically implausible nursing vitals pass through unfiltered |
 
 ## Evidence
 

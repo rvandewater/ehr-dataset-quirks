@@ -23,6 +23,7 @@ Published 21 September 2022 (DOI 10.13026/8a4q-w170). Stays were selected from i
 | Problem | [Identity and versions](../problems/identity/index.md) › [Changes between dataset versions](../problems/identity/version-change.md) (`identity:version-change`)<br>[Missing data](../problems/missing/index.md) › [Partial cohort](../problems/missing/partial-cohort.md) (`missing:partial-cohort`)<br>[Data quality](../problems/quality/index.md) › [Change of source system or practice](../problems/quality/source-system-change.md) (`quality:source-system-change`) |
 | Tables | [icustays](../datasets/MIMIC-III.md#table-icustays), [labevents](../datasets/MIMIC-III.md#table-labevents), [noteevents](../datasets/MIMIC-III.md#table-noteevents), [inputevents_mv](../datasets/MIMIC-III.md#table-inputevents_mv), [procedureevents_mv](../datasets/MIMIC-III.md#table-procedureevents_mv) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#1331](https://github.com/MIT-LCP/mimic-code/issues/1331) (closed): Are there duplications between patients in CareVue part of MIMIC III and patients in MIMIC IV ? |
 
 ## Evidence
 

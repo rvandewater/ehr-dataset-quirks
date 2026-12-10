@@ -27,6 +27,7 @@ Because the MEDS subject is one hospital stay and later hospital stays of the sa
 | ETL version read | 0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines) |
 | Observed in ETL release | [eICU_MEDS 0.5.0](../etls.md#eICU_MEDS-0.5.0) |
 | Verification | inferred |
+| Upstream issues | [MIT-LCP/eicu-code#149](https://github.com/MIT-LCP/eicu-code/issues/149) (open): Readmission Times in eICU |
 
 ## Evidence
 

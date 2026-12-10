@@ -22,6 +22,7 @@ Since 7 December 2026 a (task, dataset) pair is removed from the task's supporte
 | Tables | [supported_datasets](../datasets/MEDS-DEV.md#table-supported_datasets) |
 | ETL version read | MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1 |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#419](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419) (merged): Unlist datasets from tasks with fewer than 10 positives or negatives in a split<br>[Medical-Event-Data-Standard/MEDS-DEV#531](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/531) (open): Apply the per-split listing rule of #419 to the datasets it did not count: MOVER and Synthetic-SNUH list tasks that cannot meet it |
 
 ## Evidence
 

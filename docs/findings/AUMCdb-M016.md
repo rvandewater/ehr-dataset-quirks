@@ -22,6 +22,7 @@ Blood-gas values (pO2, saturation and so on) do not say whether the sample was a
 | Problem | [Missing data](../problems/missing/index.md) › [Missing or unreliable links](../problems/missing/linkage.md) (`missing:linkage`)<br>[Coding systems, units and values](../problems/coding/index.md) › [Free text and non-English content used as codes](../problems/coding/free-text.md) (`coding:free-text`) |
 | Tables | [numericitems](../datasets/AUMCdb.md#table-numericitems), [freetextitems](../datasets/AUMCdb.md#table-freetextitems) |
 | Verification | verified |
+| Upstream issues | [AmsterdamUMC/AmsterdamUMCdb#99](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/99) (closed): SvO2 measurements |
 
 ## Evidence
 

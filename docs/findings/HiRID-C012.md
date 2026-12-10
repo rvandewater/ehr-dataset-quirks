@@ -25,6 +25,7 @@ Pharma variables are named after products and preparations (strength and form ar
 | ETL version read | 0.3.0 (commit 061b892) |
 | Observed in ETL release | [HIRID_MEDS 0.3.0](../etls.md#HIRID_MEDS-0.3.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/HIRID_MEDS#26](https://github.com/rvandewater/HIRID_MEDS/pull/26) (merged): End every medication code in its dose unit; drop the hirid_unit_keys pre-stage<br>[HIRID/HiRID_v1#3](https://github.com/HIRID/HiRID_v1/issues/3) (open): How to screen patients admitted due to trauma and query blood transfusion information? |
 
 ## Evidence
 

@@ -22,6 +22,7 @@ The 12 numerics measures are HR, RR, SpO2, SBP, DBP, MAP, Temp, Perf, Pain, LPM_
 | Problem | [Missing data](../problems/missing/index.md) › [Clinical concept absent or not identifiable](../problems/missing/concept-absent.md) (`missing:concept-absent`)<br>[Missing data](../problems/missing/index.md) › [Missing modality](../problems/missing/modality.md) (`missing:modality`) |
 | Tables | [numerics](../datasets/MC-MED.md#table-numerics), [rads](../datasets/MC-MED.md#table-rads), [orders](../datasets/MC-MED.md#table-orders) |
 | Verification | verified |
+| Upstream issues | [dkimlab/MCMED#6](https://github.com/dkimlab/MCMED/issues/6) (open): Feature request: Add consciousness assessment data (e.g., GCS score) to the MCMED |
 
 ## Evidence
 

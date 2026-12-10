@@ -22,6 +22,7 @@ Users report unit length of stay longer than hospital length of stay, and the ET
 | Problem | [Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`)<br>[Time representation](../problems/time/index.md) › [Simultaneous events and ordering](../problems/time/ties-ordering.md) (`time:ties-ordering`) |
 | Tables | [patient](../datasets/eICU.md#table-patient) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/eicu-code#110](https://github.com/MIT-LCP/eicu-code/issues/110) (closed): Discrepancy between hospital and ICU Length of stay |
 
 ## Evidence
 
@@ -37,7 +38,6 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-- Related: [eICU-L004](eICU-L004.md) ([eICU-CRD](../datasets/eICU.md)) MEDS_DEATH time: ICU discharge for most ICU deaths since ETL 0.5.0, hospital discharge before
 - Related: [eICU-T005](eICU-T005.md) ([eICU-CRD](../datasets/eICU.md)) Some unit admissions precede the hospital admission (hospitalAdmitOffset > 0 in 0.69% of unit stays)
 
 Other datasets with findings under [`quality:known-errors`](../problems/quality/known-errors.md) (17):

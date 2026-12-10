@@ -21,6 +21,7 @@ Users report implausible admission and discharge weights (misplaced decimal poin
 | Problem | [Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`) |
 | Tables | [patient](../datasets/eICU.md#table-patient) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/eicu-code#155](https://github.com/MIT-LCP/eicu-code/issues/155) (closed): What are the upper values for AST,ALT, and ALP?<br>[MIT-LCP/eicu-code#70](https://github.com/MIT-LCP/eicu-code/issues/70) (closed): weight issues in the patient table |
 
 ## Evidence
 

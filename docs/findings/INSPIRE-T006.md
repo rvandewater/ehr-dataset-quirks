@@ -22,6 +22,7 @@ operations.age is the age on the operation date in five-year levels (the page gi
 | Problem | [Time representation](../problems/time/index.md) › [Age capping and age representation](../problems/time/age-capped.md) (`time:age-capped`)<br>[Missing data](../problems/missing/index.md) › [Censored, binned or clipped values](../problems/missing/censored-values.md) (`missing:censored-values`) |
 | Tables | [operations](../datasets/INSPIRE.md#table-operations) |
 | Verification | verified |
+| Upstream issues | [rvandewater/INSPIRE_MEDS#6](https://github.com/rvandewater/INSPIRE_MEDS/issues/6) (open): 20 subjects get two MEDS_BIRTH events, exactly 5 years apart (age-band boundary) |
 
 ## Evidence
 

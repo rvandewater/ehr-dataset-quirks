@@ -27,6 +27,7 @@ About 73% of dtTransfer rows stay in the same department and record administrati
 | ETL version read | 0.7.0 (commit a7608bc) |
 | Observed in ETL release | [Zigong_MEDS 0.7.0](../etls.md#Zigong_MEDS-0.7.0) |
 | Verification | inferred |
+| Upstream issues | [rvandewater/Zigong_MEDS#3](https://github.com/rvandewater/Zigong_MEDS/issues/3) (open): Most dtTransfer events are administrative changes within one department, not transfers |
 
 ## Evidence
 

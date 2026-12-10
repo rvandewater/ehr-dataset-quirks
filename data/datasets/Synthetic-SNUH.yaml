@@ -151,6 +151,17 @@ issue_log:
   title: Add the Synthetic-SNUH dataset and its predicates
   takeaway: Predicate construction (LOINC, SNOMED from KCD-7), undefined ICU/MAP, task counts.
   findings: [Synthetic-SNUH-C001, Synthetic-SNUH-M002]
+- date: '2026-12-10'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 531
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/531
+  title: >-
+    Apply the per-split listing rule of #419 to the datasets it did not count: MOVER and Synthetic-SNUH list tasks
+    that cannot meet it
+  takeaway: Filed from this knowledge base with a concrete fix; open at the time of writing.
+  findings: [Synthetic-SNUH-S002]
 not_affected:
 - tag: time:date-shifted
   statement: 'No date shifting: the records are synthetic and carry generated dates in 2021-2025.'

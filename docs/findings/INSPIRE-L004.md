@@ -24,6 +24,7 @@ On MEDS-DEV's (now removed) phenotyping tasks INSPIRE reached AUROC 0.9998-0.999
 | ETL version read | 1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0 |
 | Observed in ETL release | [INSPIRE_MEDS 1.2.0](../etls.md#INSPIRE_MEDS-1.2.0), [INSPIRE_MEDS 1.3.0](../etls.md#INSPIRE_MEDS-1.3.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#477](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/477) (merged): Remove the phenotyping tasks: their inputs contain the label (#449) |
 
 ## Evidence
 

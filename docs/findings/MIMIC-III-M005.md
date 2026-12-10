@@ -24,6 +24,7 @@ In inputevents_cv amounts (volumes, charted about hourly, charttime = end time) 
 | Problem | [Missing data](../problems/missing/index.md) › [Clinical concept absent or not identifiable](../problems/missing/concept-absent.md) (`missing:concept-absent`)<br>[Coding systems, units and values](../problems/coding/index.md) › [Value conventions](../problems/coding/value-conventions.md) (`coding:value-conventions`)<br>[Data quality](../problems/quality/index.md) › [Change of source system or practice](../problems/quality/source-system-change.md) (`quality:source-system-change`)<br>[Missing data](../problems/missing/index.md) › [Dropped or unmapped by the ETL](../problems/missing/etl-dropped.md) (`missing:etl-dropped`) |
 | Tables | [inputevents_cv](../datasets/MIMIC-III.md#table-inputevents_cv) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#448](https://github.com/MIT-LCP/mimic-code/issues/448) (closed): inputevents_cv table has rows with 'rate' and 'amount' fields as null |
 
 ## Evidence
 

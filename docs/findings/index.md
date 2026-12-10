@@ -8,7 +8,7 @@ description: Every finding, by dataset.
 
 # All findings
 
-1009 findings. Each has its own page with evidence and graph neighbours. For navigation by problem, start from [Problems](../problems/index.md).
+1006 findings. Each has its own page with evidence and graph neighbours. For navigation by problem, start from [Problems](../problems/index.md).
 
 ## MIMIC-IV
 
@@ -169,7 +169,6 @@ description: Every finding, by dataset.
 |---|---|---|---|---|
 | [eICU-L001](eICU-L001.md) | <span class="sev sev-high">high</span> | etl | ETL pseudo-dates put every hospital discharge on 31 December, so the calendar date reveals time to discharge | [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) [`time:relative-time`](../problems/time/relative-time.md) [`etl:design-choice`](../problems/etl/design-choice.md) |
 | [eICU-L002](eICU-L002.md) | <span class="sev sev-high">high</span> | etl | One patient can be several MEDS subjects, and the random split puts them in different splits | [`leakage:split`](../problems/leakage/split.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) |
-| [eICU-L004](eICU-L004.md) | <span class="sev sev-high">high</span> | etl | MEDS_DEATH time: ICU discharge for most ICU deaths since ETL 0.5.0, hospital discharge before | [`leakage:death-source`](../problems/leakage/death-source.md) [`etl:design-choice`](../problems/etl/design-choice.md) [`etl:version-drift`](../problems/etl/version-drift.md) |
 | [eICU-L005](eICU-L005.md) | <span class="sev sev-high">high</span> | dataset | Deaths are recorded only up to hospital discharge; there is no post-discharge follow-up | [`leakage:death-source`](../problems/leakage/death-source.md) [`missing:death-followup`](../problems/missing/death-followup.md) |
 | [eICU-L011](eICU-L011.md) | <span class="sev sev-high">high</span> | dataset | APACHE tables hold actual outcomes next to predictions and carry no timestamp; the ETL leaves them out | [`leakage:outcome-in-static`](../problems/leakage/outcome-in-static.md) [`missing:etl-dropped`](../problems/missing/etl-dropped.md) |
 | [eICU-L003](eICU-L003.md) | <span class="sev sev-medium">medium</span> | etl | Discharge status and destination are part of the discharge event codes | [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) |
@@ -233,8 +232,6 @@ description: Every finding, by dataset.
 | [eICU-Q002](eICU-Q002.md) | <span class="sev sev-low">low</span> | dataset | Height and weight contain entry errors, and no cleaning is applied by the source or the ETL | [`quality:known-errors`](../problems/quality/known-errors.md) |
 | [eICU-Q003](eICU-Q003.md) | <span class="sev sev-low">low</span> | dataset | Treatment and diagnosis lists are re-documented repeatedly, so the same item recurs as separate events | [`quality:known-errors`](../problems/quality/known-errors.md) [`coding:value-conventions`](../problems/coding/value-conventions.md) |
 | [eICU-E001](eICU-E001.md) | <span class="sev sev-high">high</span> | etl | The MEDS subject is a hospital stay; hadm_id equals subject_id and the hospital is in hospital_id | [`structure:stay-definition`](../problems/structure/stay-definition.md) [`etl:design-choice`](../problems/etl/design-choice.md) |
-| [eICU-E003](eICU-E003.md) | <span class="sev sev-medium">medium</span> | etl | Cancelled medication orders: asserted as started before 0.5.0, separate ORDER_CANCELLED code since | [`etl:design-choice`](../problems/etl/design-choice.md) [`etl:version-drift`](../problems/etl/version-drift.md) [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) |
-| [eICU-E004](eICU-E004.md) | <span class="sev sev-medium">medium</span> | etl | ETL releases before 0.1.0 produced empty vital events, multiple births and wrong birth dates | [`etl:version-drift`](../problems/etl/version-drift.md) [`etl:known-bug`](../problems/etl/known-bug.md) |
 | [eICU-E005](eICU-E005.md) | <span class="sev sev-low">low</span> | etl | The ETL's leakage document lags the 0.5.0 code on death timing and cancelled orders | [`etl:version-drift`](../problems/etl/version-drift.md) |
 | [eICU-E006](eICU-E006.md) | <span class="sev sev-low">low</span> | etl | Code metadata depends on a network enrichment step that can soft-fail | [`etl:design-choice`](../problems/etl/design-choice.md) [`coding:standard-vocab`](../problems/coding/standard-vocab.md) |
 | [eICU-E002](eICU-E002.md) | <span class="sev sev-info">info</span> | etl | The ETL maps 22 of the 31 tables | [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`etl:design-choice`](../problems/etl/design-choice.md) |

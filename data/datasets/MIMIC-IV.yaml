@@ -711,6 +711,36 @@ issue_log:
   title: Many admissions do not have dx code
   takeaway: ICD version by anchor group; v1.0 fixed missing billing rows.
   findings: [MIMIC-IV-L013]
+- date: '2026-12-10'
+  repo: Medical-Event-Data-Standard/MIMIC_IV_MEDS
+  number: 121
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/issues/121
+  title: >-
+    MEDS_DEATH timing: in-hospital deaths can fall after the DIED discharge, dod-only deaths sit at midnight
+  takeaway: Filed from this knowledge base with a concrete fix; open at the time of writing.
+  findings: [MIMIC-IV-L007, MIMIC-IV-L010, MIMIC-IV-L012]
+- date: '2026-12-10'
+  repo: Medical-Event-Data-Standard/MIMIC_IV_MEDS
+  number: 65
+  kind: issue
+  state: open
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/issues/65#issuecomment-7576853169
+  title: 'Comment: Remaining part of #65: omr and date-only pharmacy times at end of day'
+  takeaway: Proposal added to an existing issue with a concrete fix; open at the time of writing.
+  findings: [MIMIC-IV-L011, MIMIC-IV-T004]
+- date: '2026-12-10'
+  repo: Medical-Event-Data-Standard/MIMIC_IV_MEDS
+  number: 122
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/issues/122
+  title: >-
+    HCPCS events are coded by short_description, so distinct CPT codes collapse into their section name
+  takeaway: Filed from this knowledge base with a concrete fix; open at the time of writing.
+  findings: [MIMIC-IV-C005]
 not_affected:
 - tag: time:relative-time
   statement: >-

@@ -24,6 +24,7 @@ general_table has five columns: patientid, admissiontime, sex, age and discharge
 | ETL version read | 0.3.0 (commit 061b892) |
 | Observed in ETL release | [HIRID_MEDS 0.3.0](../etls.md#HIRID_MEDS-0.3.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/HIRID_MEDS#23](https://github.com/rvandewater/HIRID_MEDS/pull/23) (merged): Code ICU stays as ICU_ADMISSION/ICU_DISCHARGE (breaking) |
 
 ## Evidence
 

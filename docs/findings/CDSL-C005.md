@@ -22,6 +22,7 @@ atc7.csv, medication_05.csv and vital_signs_04.csv are Latin-1 encoded; the othe
 | Problem | [Coding systems, units and values](../problems/coding/index.md) › [Free text and non-English content used as codes](../problems/coding/free-text.md) (`coding:free-text`)<br>[Coding systems, units and values](../problems/coding/index.md) › [Value conventions](../problems/coding/value-conventions.md) (`coding:value-conventions`) |
 | Tables | [medication_05](../datasets/CDSL.md#table-medication_05), [vital_signs_04](../datasets/CDSL.md#table-vital_signs_04) |
 | Verification | verified |
+| Upstream issues | [theonesp/covidhm-code#1](https://github.com/theonesp/covidhm-code/issues/1) (open): ER Admission Diagnosis translation |
 
 ## Evidence
 

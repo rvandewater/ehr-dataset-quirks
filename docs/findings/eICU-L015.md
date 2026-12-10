@@ -24,6 +24,7 @@ On the demo, 14.9% of medication events fall after hospital discharge, mostly ME
 | ETL version read | 0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines) |
 | Observed in ETL release | [eICU_MEDS 0.5.0](../etls.md#eICU_MEDS-0.5.0) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/eicu-code#108](https://github.com/MIT-LCP/eicu-code/issues/108) (open): seems some urine output data are missing |
 
 ## Evidence
 
@@ -46,7 +47,6 @@ Limits these capabilities for defining tasks on this dataset:
 ## The same problem elsewhere
 
 - Related: [eICU-T010](eICU-T010.md) ([eICU-CRD](../datasets/eICU.md)) Null date/times were converted to offset 0 by the source ETL, most visibly in medication stop times
-- Related: [eICU-E003](eICU-E003.md) ([eICU-CRD](../datasets/eICU.md)) Cancelled medication orders: asserted as started before 0.5.0, separate ORDER_CANCELLED code since
 
 Other datasets with findings under [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) (17):
 
@@ -67,7 +67,7 @@ Other datasets with findings under [`leakage:end-of-stay-timestamp`](../problems
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-T004](K-MIMIC-T004.md) Diagnoses and ICD procedures are timed at hospital discharge (K_MIMIC_MEDS)
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L004](OMOP-L004.md) meds_etl stores the visit end as an 'end' column on the admission row
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T001](MEDS-DEV-T001.md) ACES merges all rows of a subject at one timestamp into a single event, so order within a timestamp does not exist; [MEDS-DEV-T003](MEDS-DEV-T003.md) prediction_time is inclusive: a prediction at a discharge timestamp may use everything stamped at that timestamp
-- *This dataset*: [eICU-L003](eICU-L003.md), [eICU-E003](eICU-E003.md)
+- *This dataset*: [eICU-L003](eICU-L003.md)
 
 Other datasets with findings under [`quality:known-errors`](../problems/quality/known-errors.md) (17):
 

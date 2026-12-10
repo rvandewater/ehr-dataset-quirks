@@ -22,6 +22,7 @@ d_labitems defines 753 lab items; LOINC codes 'were assigned post-hoc, and may n
 | Problem | [Coding systems, units and values](../problems/coding/index.md) › [Local item identifiers](../problems/coding/local-ids.md) (`coding:local-ids`)<br>[Coding systems, units and values](../problems/coding/index.md) › [Standard vocabularies](../problems/coding/standard-vocab.md) (`coding:standard-vocab`) |
 | Tables | [d_labitems](../datasets/MIMIC-III.md#table-d_labitems), [d_items](../datasets/MIMIC-III.md#table-d_items), [labevents](../datasets/MIMIC-III.md#table-labevents) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#643](https://github.com/MIT-LCP/mimic-code/issues/643) (closed): Lymphocytes and monocytes value and units mismatch? |
 
 ## Evidence
 

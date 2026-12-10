@@ -20,6 +20,7 @@ The mimic.mit.edu documentation source states 'The latest version of MIMIC-IV is
 | Category | Identity and versions |
 | Problem | [Identity and versions](../problems/identity/index.md) › [Changes between dataset versions](../problems/identity/version-change.md) (`identity:version-change`) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#1838](https://github.com/MIT-LCP/mimic-code/issues/1838) (closed): The update 2.2 -> 3.1 added stays with anchor_year_group != '2020 - 2022' |
 
 ## Evidence
 

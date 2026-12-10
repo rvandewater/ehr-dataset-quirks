@@ -24,6 +24,7 @@ INSPECT's tasks predict at the time of the CTPA study, which comes from the coho
 | Category | Information leakage |
 | Problem | [Time representation](../problems/time/index.md) › [Date-only events](../problems/time/date-only.md) (`time:date-only`)<br>[Missing data](../problems/missing/index.md) › [Missing or unreliable links](../problems/missing/linkage.md) (`missing:linkage`)<br>[MEDS-DEV status](../problems/meds-dev/index.md) › [MEDS-DEV task support](../problems/meds-dev/task-support.md) (`meds-dev:task-support`) |
 | Verification | verified |
+| Upstream issues | [som-shahlab/INSPECT_public#13](https://github.com/som-shahlab/INSPECT_public/issues/13) (open): EHR codes for CT<br>[Medical-Event-Data-Standard/MEDS-DEV#533](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/533) (open): INSPECT-OMOP: the *_after_ctpa tasks trigger at the end of the billed visit (32% at hospital discharge), not at the CTPA |
 
 ## Evidence
 

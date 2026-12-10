@@ -24,6 +24,7 @@ MOVER is listed on 42 new_diagnosis and disease_progression tasks with horizons 
 | ETL version read | 0.1.0 |
 | Observed in ETL release | [MOVER_MEDS 0.1.0](../etls.md#MOVER_MEDS-0.1.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#416](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/416) (merged): Add the MOVER dataset and perioperative tasks<br>[Medical-Event-Data-Standard/MEDS-DEV#534](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/534) (open): Follow-up audit for diagnosis outcomes: MOVER is listed on 42 multi-month/multi-year new_diagnosis and disease_progression tasks it can only observe at later surgical stays |
 
 ## Evidence
 

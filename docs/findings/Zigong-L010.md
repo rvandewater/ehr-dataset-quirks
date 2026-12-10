@@ -23,6 +23,7 @@ Labs and nursing rows after discharge are dropped, but dtDrugs is emitted at Dru
 | ETL version read | 0.7.0 (commit a7608bc) |
 | Observed in ETL release | [Zigong_MEDS 0.7.0](../etls.md#Zigong_MEDS-0.7.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/Zigong_MEDS#13](https://github.com/rvandewater/Zigong_MEDS/pull/13) (merged): Move MEDS_DEATH before hospital discharge to discharge |
 
 ## Evidence
 

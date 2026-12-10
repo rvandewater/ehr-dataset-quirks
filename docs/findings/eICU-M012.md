@@ -24,6 +24,7 @@ vitalPeriodic.cvp has a median near 12 but a 95th percentile of 272 on the full 
 | Problem | [Missing data](../problems/missing/index.md) › [Mixed units for one item](../problems/missing/mixed-units.md) (`missing:mixed-units`)<br>[Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`) |
 | Tables | [vitalPeriodic](../datasets/eICU.md#table-vitalPeriodic), [vitalAperiodic](../datasets/eICU.md#table-vitalAperiodic) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/eICU_MEDS#58](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/58) (open): Vital-sign codes have no unit: the eICU-CRD docs state none for 580 M+ numeric events (evidence and options) |
 
 ## Evidence
 

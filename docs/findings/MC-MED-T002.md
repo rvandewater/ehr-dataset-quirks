@@ -23,6 +23,7 @@ visits.Age is a whole number of years to which a random number from {-2,-1,0,1,2
 | Problem | [Time representation](../problems/time/index.md) › [Age capping and age representation](../problems/time/age-capped.md) (`time:age-capped`)<br>[Information leakage](../problems/leakage/index.md) › [De-identification artefacts](../problems/leakage/deid-artefact.md) (`leakage:deid-artefact`)<br>[Data quality](../problems/quality/index.md) › [Documentation disagrees with data or code](../problems/quality/documentation-drift.md) (`quality:documentation-drift`) |
 | Tables | [visits](../datasets/MC-MED.md#table-visits) |
 | Verification | verified |
+| Upstream issues | [rvandewater/MC_MED_MEDS#25](https://github.com/rvandewater/MC_MED_MEDS/issues/25) (closed): Emit an estimated MEDS_BIRTH instead of the per-visit AGE measurement |
 
 ## Evidence
 

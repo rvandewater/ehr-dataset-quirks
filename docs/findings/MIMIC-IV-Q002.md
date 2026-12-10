@@ -22,6 +22,7 @@ Admission, discharge and death times are entered administratively and contain er
 | Problem | [Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`)<br>[Structure](../problems/structure/index.md) › [Definition of patients, admissions and stays](../problems/structure/stay-definition.md) (`structure:stay-definition`) |
 | Tables | [admissions](../datasets/MIMIC-IV.md#table-admissions), [icustays](../datasets/MIMIC-IV.md#table-icustays), [transfers](../datasets/MIMIC-IV.md#table-transfers) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#1717](https://github.com/MIT-LCP/mimic-code/issues/1717) (closed): edstays and hospadmission not matching<br>[MIT-LCP/mimic-code#1691](https://github.com/MIT-LCP/mimic-code/issues/1691) (closed): Discharge time before admit time?<br>[MIT-LCP/mimic-code#966](https://github.com/MIT-LCP/mimic-code/issues/966) (closed): Dischtime and Deathtime |
 
 ## Evidence
 

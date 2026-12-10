@@ -26,6 +26,7 @@ ACES 0.8.2 has no notion of censoring. A fixed-length target window (for example
 | Tables | [WindowConfig (fixed-length target windows)](../datasets/MEDS-DEV.md#table-WindowConfig-fixed-length-target-windows) |
 | ETL version read | ACES 0.8.2 (commit 0634ed5) |
 | Verification | verified |
+| Upstream issues | [justin13601/ACES#215](https://github.com/justin13601/ACES/issues/215) (open): Handle incomplete follow-up (right-censoring) for binary labels in fixed-length target windows<br>[justin13601/ACES#219](https://github.com/justin13601/ACES/pull/219) (closed): Add censoring option for label windows with incomplete follow-up<br>[Medical-Event-Data-Standard/MEDS-DEV#9](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/9) (closed): How should we handle censoring / loss-of-follow-up for readmission risk prediction?<br>[Medical-Event-Data-Standard/MEDS-DEV#534](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/534) (open): Follow-up audit for diagnosis outcomes: MOVER is listed on 42 multi-month/multi-year new_diagnosis and disease_progression tasks it can only observe at later surgical stays |
 
 ## Evidence
 

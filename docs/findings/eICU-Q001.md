@@ -22,6 +22,7 @@ When a lab is revised, the table can hold more than one row for the same patient
 | Problem | [Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`)<br>[Time representation](../problems/time/index.md) › [Measurement time versus recording time](../problems/time/charttime-vs-storetime.md) (`time:charttime-vs-storetime`) |
 | Tables | [lab](../datasets/eICU.md#table-lab) |
 | Verification | inferred |
+| Upstream issues | [MIT-LCP/eicu-code#227](https://github.com/MIT-LCP/eicu-code/issues/227) (open): Differing Lab Results for rows with same patientunitstayid, labresultoffset, and labname<br>[MIT-LCP/eicu-code#13](https://github.com/MIT-LCP/eicu-code/issues/13) (closed): labresults with the same labresultoffset |
 
 ## Evidence
 

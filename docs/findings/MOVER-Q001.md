@@ -23,6 +23,7 @@ MRN and LOG_ID are 16-character hex strings; those that look like numbers were r
 | Tables | [patient_information](../datasets/MOVER.md#table-patient_information), [patient_lda](../datasets/MOVER.md#table-patient_lda), [patient_procedure events](../datasets/MOVER.md#table-patient_procedure-events), [patient_visit](../datasets/MOVER.md#table-patient_visit), [patient_post_op_complications](../datasets/MOVER.md#table-patient_post_op_complications) |
 | Fixed or mitigated by ETL release | [MOVER_MEDS 0.1.0](../etls.md#MOVER_MEDS-0.1.0) |
 | Verification | verified |
+| Upstream issues | [HowieRosier/MOVER_MEDS#4](https://github.com/HowieRosier/MOVER_MEDS/issues/4) (closed): Spreadsheet-mangled IDs (scientific notation) split 2 patients and drop 16.7k rows; the MOVER crosswalk doesn't fix it |
 
 ## Evidence
 

@@ -22,6 +22,7 @@ valueuom is not constant per itemid. Reported examples in labevents: MCHC (51249
 | Problem | [Missing data](../problems/missing/index.md) › [Mixed units for one item](../problems/missing/mixed-units.md) (`missing:mixed-units`)<br>[Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`) |
 | Tables | [labevents](../datasets/MIMIC-IV.md#table-labevents), [chartevents](../datasets/MIMIC-IV.md#table-chartevents) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#1922](https://github.com/MIT-LCP/mimic-code/issues/1922) (open): Incorrect valueuom in hosp.labevents for itemid 51249<br>[MIT-LCP/mimic-code#1768](https://github.com/MIT-LCP/mimic-code/issues/1768) (open): Capitalization of Units of Measure |
 
 ## Evidence
 

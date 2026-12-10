@@ -22,6 +22,7 @@ On the full 1.0.8 build with SICdb-MEDS 0.1.0, MEDS-DEV reported: mortality/in_i
 | ETL version read | MEDS-DEV#363 (SICdb-MEDS 0.1.0) |
 | Observed in ETL release | [SICdb_MEDS 0.1.0](../etls.md#SICdb_MEDS-0.1.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#363](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/363) (merged): Add the SICdb dataset and its predicates |
 
 ## Evidence
 

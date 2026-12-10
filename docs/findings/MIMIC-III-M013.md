@@ -25,6 +25,7 @@ prescriptions comes from the provider order entry system and covers the hospital
 | ETL version read | 0.0.2 (commit ceae407) |
 | Observed in ETL release | [MIMIC_III_MEDS 0.0.2](../etls.md#MIMIC_III_MEDS-0.0.2) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#384](https://github.com/MIT-LCP/mimic-code/issues/384) (closed): meaning of startdate/enddate in table prescriptions<br>[MIT-LCP/mimic-code#206](https://github.com/MIT-LCP/mimic-code/issues/206) (closed): Data source: hospital vs. ICU |
 
 ## Evidence
 

@@ -23,6 +23,7 @@ When HIRID was added, the eight first-24h tasks were extracted on the full relea
 | ETL version read | 0.3.0 (commit 061b892) |
 | Observed in ETL release | [HIRID_MEDS 0.3.0](../etls.md#HIRID_MEDS-0.3.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#419](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419) (merged): Unlist datasets from tasks with fewer than 10 positives or negatives in a split<br>[Medical-Event-Data-Standard/MEDS-DEV#307](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/307) (merged): Add the HIRID dataset |
 
 ## Evidence
 

@@ -24,6 +24,7 @@ For anonymity, weight, height, vital signs and laboratory results were 'categori
 | Problem | [Missing data](../problems/missing/index.md) › [Censored, binned or clipped values](../problems/missing/censored-values.md) (`missing:censored-values`)<br>[Missing data](../problems/missing/index.md) › [Aggregated or downsampled values](../problems/missing/sampling-aggregation.md) (`missing:sampling-aggregation`) |
 | Tables | [labs](../datasets/INSPIRE.md#table-labs), [vitals](../datasets/INSPIRE.md#table-vitals), [ward_vitals](../datasets/INSPIRE.md#table-ward_vitals), [operations](../datasets/INSPIRE.md#table-operations) |
 | Verification | verified |
+| Upstream issues | [rvandewater/INSPIRE_MEDS#31](https://github.com/rvandewater/INSPIRE_MEDS/issues/31) (open): unit holds scale descriptions (0/1, 1/2/3/4, ...) for 7 ward-vital codes; 2 codes have no unit and no public source |
 
 ## Evidence
 

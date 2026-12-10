@@ -26,6 +26,7 @@ procedures_icd and drgcodes carry no time, and cptevents.chartdate is set only f
 | ETL version read | 0.0.2 (commit ceae407) |
 | Observed in ETL release | [MIMIC_III_MEDS 0.0.2](../etls.md#MIMIC_III_MEDS-0.0.2) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#856](https://github.com/MIT-LCP/mimic-code/issues/856) (closed): cptevents has no charttime values<br>[MIT-LCP/mimic-code#655](https://github.com/MIT-LCP/mimic-code/issues/655) (closed): Which attributes can be seen as the pre-admission diagnosis and the discharge diagnosis?<br>[MIT-LCP/mimic-code#207](https://github.com/MIT-LCP/mimic-code/issues/207) (closed): Identify postoperative ICU admissions? |
 
 ## Evidence
 
@@ -83,7 +84,7 @@ Other datasets with findings under [`leakage:late-timestamped-codes`](../problem
 Other datasets with findings under [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) (17):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L002](MIMIC-IV-L002.md) The ETL stamps all billing codes (ICD diagnoses, ICD procedures, DRG, HCPCS) at the hospital discharge time; [MIMIC-IV-L004](MIMIC-IV-L004.md) DRG events carry APR-DRG severity and risk-of-mortality subclasses as extension columns; [MIMIC-IV-S006](MIMIC-IV-S006.md) MEDS-DEV removed its phenotyping tasks after MIMIC-IV scored AUROC 1.0: the stay's diagnoses sit at the discharge trigger; [MIMIC-IV-T005](MIMIC-IV-T005.md) Many events share the admission and discharge timestamps, so their order within the timestamp is arbitrary
-- [eICU-CRD](../datasets/eICU.md): [eICU-E003](eICU-E003.md) Cancelled medication orders: asserted as started before 0.5.0, separate ORDER_CANCELLED code since; [eICU-L003](eICU-L003.md) Discharge status and destination are part of the discharge event codes; [eICU-L015](eICU-L015.md) Events can be stamped after the stay ends, mostly planned medication stop times
+- [eICU-CRD](../datasets/eICU.md): [eICU-L003](eICU-L003.md) Discharge status and destination are part of the discharge event codes; [eICU-L015](eICU-L015.md) Events can be stamped after the stay ends, mostly planned medication stop times
 - [AmsterdamUMCdb](../datasets/AUMCdb.md): [AUMCdb-L002](AUMCdb-L002.md) The ICU discharge code spells out death (ICU_DISCHARGE//Overleden), so discharge-time tasks can read the outcome from the input
 - [HiRID](../datasets/HiRID.md): [HiRID-E001](HiRID-E001.md) ICU_DISCHARGE and MEDS_DEATH are constructed: both sit at the stay's last observation timestamp
 - [SICdb](../datasets/SICdb.md): [SICdb-L006](SICdb-L006.md) DISCHARGE//&lt;state> and HOSPITAL_DISCHARGE//&lt;type> codes carry ICU and hospital survival status; [SICdb-L008](SICdb-L008.md) ICD10Main has no timestamp; the ETL stamps it at case close, while the paper says codes were assigned within two days; [SICdb-L007](SICdb-L007.md) Whole-stay summaries (CRRT hours, KDIGO AKI stage, interventions, hospital stay length) sit on the case row

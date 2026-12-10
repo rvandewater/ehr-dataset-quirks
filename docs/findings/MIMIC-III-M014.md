@@ -23,6 +23,7 @@ microbiologyevents.charttime is the specimen collection time; where no time is k
 | Problem | [Time representation](../problems/time/index.md) › [Measurement time versus recording time](../problems/time/charttime-vs-storetime.md) (`time:charttime-vs-storetime`)<br>[Time representation](../problems/time/index.md) › [Date-only events](../problems/time/date-only.md) (`time:date-only`)<br>[Missing data](../problems/missing/index.md) › [Dropped or unmapped by the ETL](../problems/missing/etl-dropped.md) (`missing:etl-dropped`) |
 | Tables | [microbiologyevents](../datasets/MIMIC-III.md#table-microbiologyevents) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#332](https://github.com/MIT-LCP/mimic-code/issues/332) (closed): When were MicrobiologyEvents data collected |
 
 ## Evidence
 

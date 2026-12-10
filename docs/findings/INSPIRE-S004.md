@@ -23,6 +23,7 @@ INSPIRE lab predicates use single codes (LAB//creatinine//mg/dL, LAB//sodium//mm
 | ETL version read | 1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0 |
 | Observed in ETL release | [INSPIRE_MEDS 1.2.0](../etls.md#INSPIRE_MEDS-1.2.0), [INSPIRE_MEDS 1.3.0](../etls.md#INSPIRE_MEDS-1.3.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#320](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/320) (merged): Add INSPIRE dataset - task-contract predicates + INSPIRE-MEDS 0.1.0 |
 
 ## Evidence
 

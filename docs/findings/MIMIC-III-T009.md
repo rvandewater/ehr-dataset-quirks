@@ -22,6 +22,7 @@ MIMIC-III has no ED module. admissions.edregtime and edouttime give ED registrat
 | Problem | [Missing data](../problems/missing/index.md) › [Table not released or not mapped](../problems/missing/table.md) (`missing:table`)<br>[Time representation](../problems/time/index.md) › [Simultaneous events and ordering](../problems/time/ties-ordering.md) (`time:ties-ordering`) |
 | Tables | [admissions](../datasets/MIMIC-III.md#table-admissions) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#159](https://github.com/MIT-LCP/mimic-code/issues/159) (closed): admittime less than edouttime? |
 
 ## Evidence
 

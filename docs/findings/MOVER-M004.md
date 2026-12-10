@@ -21,6 +21,7 @@ MOVER's headline content, operating-room waveforms (ECG, pulse oximetry, arteria
 | Category | Missing data |
 | Problem | [Missing data](../problems/missing/index.md) › [Missing modality](../problems/missing/modality.md) (`missing:modality`)<br>[Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`) |
 | Verification | verified |
+| Upstream issues | [HowieRosier/MOVER_MEDS#1](https://github.com/HowieRosier/MOVER_MEDS/issues/1) (open): Convert more of the MOVER release: EPIC measurements, billing codes, SIS; waveforms outside MEDS |
 
 ## Evidence
 

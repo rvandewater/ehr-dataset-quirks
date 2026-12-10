@@ -23,6 +23,7 @@ The only pre-ICU data are laboratory results that were stored in the ICU system,
 | Problem | [Time representation](../problems/time/index.md) › [Relative time only](../problems/time/relative-time.md) (`time:relative-time`)<br>[Missing data](../problems/missing/index.md) › [Informative missingness](../problems/missing/informative.md) (`missing:informative`)<br>[Missing data](../problems/missing/index.md) › [Partial cohort](../problems/missing/partial-cohort.md) (`missing:partial-cohort`) |
 | Tables | [numericitems](../datasets/AUMCdb.md#table-numericitems), [listitems](../datasets/AUMCdb.md#table-listitems), [freetextitems](../datasets/AUMCdb.md#table-freetextitems) |
 | Verification | verified |
+| Upstream issues | [AmsterdamUMC/AmsterdamUMCdb#96](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/96) (closed): Pre-ICU admission data |
 
 ## Evidence
 

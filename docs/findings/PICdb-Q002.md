@@ -21,6 +21,7 @@ The documentation warns of typographical discrepancies between DEATHTIME and DIS
 | Problem | [Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`) |
 | Tables | [ADMISSIONS](../datasets/PICdb.md#table-ADMISSIONS), [D_ITEMS](../datasets/PICdb.md#table-D_ITEMS), [D_ICD_DIAGNOSES](../datasets/PICdb.md#table-D_ICD_DIAGNOSES) |
 | Verification | verified |
+| Upstream issues | [rvandewater/PICdb_MEDS#22](https://github.com/rvandewater/PICdb_MEDS/issues/22) (open): 5 codes without a description: MEDS_BIRTH/MEDS_DEATH, blank AB_ITEMID susceptibilities, one admission diagnosis outside D_ICD_DIAGNOSES<br>[Healthink/PIC#32](https://github.com/Healthink/PIC/issues/32) (open): About the itemid in surgical vital signs table |
 
 ## Evidence
 

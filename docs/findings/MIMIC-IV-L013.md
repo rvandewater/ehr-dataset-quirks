@@ -26,6 +26,7 @@ Diagnoses and procedures are coded in ICD-9-CM / ICD-9 procedure codes and, late
 | ETL version read | 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical) |
 | Observed in ETL release | [MIMIC_IV_MEDS 0.5.1](../etls.md#MIMIC_IV_MEDS-0.5.1) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#997](https://github.com/MIT-LCP/mimic-code/issues/997) (closed): Many admissions do not have dx code |
 
 ## Evidence
 

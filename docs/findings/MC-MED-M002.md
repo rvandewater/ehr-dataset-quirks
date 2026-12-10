@@ -22,6 +22,7 @@ Orders, labs and imaging are those 'placed by the ED physician during the visit'
 | Problem | [Missing data](../problems/missing/index.md) › [Partial cohort](../problems/missing/partial-cohort.md) (`missing:partial-cohort`)<br>[Missing data](../problems/missing/index.md) › [Informative missingness](../problems/missing/informative.md) (`missing:informative`) |
 | Tables | [orders](../datasets/MC-MED.md#table-orders), [labs](../datasets/MC-MED.md#table-labs), [numerics](../datasets/MC-MED.md#table-numerics), [rads](../datasets/MC-MED.md#table-rads) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#367](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/367) (merged): Add the MC-MED dataset and its predicates |
 
 ## Evidence
 

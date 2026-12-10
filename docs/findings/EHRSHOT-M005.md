@@ -23,6 +23,7 @@ The maintainers state that visit_id is messy: about half of the events have none
 | Category | Missing data |
 | Problem | [Missing data](../problems/missing/index.md) › [Missing or unreliable links](../problems/missing/linkage.md) (`missing:linkage`)<br>[Structure](../problems/structure/index.md) › [Definition of patients, admissions and stays](../problems/structure/stay-definition.md) (`structure:stay-definition`) |
 | Verification | verified |
+| Upstream issues | [som-shahlab/ehrshot-benchmark#11](https://github.com/som-shahlab/ehrshot-benchmark/issues/11) (closed): visit_id |
 
 ## Evidence
 

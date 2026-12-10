@@ -24,6 +24,7 @@ emar has no drug code column. The ETL builds MEDICATION//{medication}//{event_tx
 | ETL version read | 1.2.0 (config read at commit 00f55f9, identical to the 1.2.0 tag) |
 | Observed in ETL release | [NWICU_MEDS 1.2.0](../etls.md#NWICU_MEDS-1.2.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/NWICU_MEDS#5](https://github.com/rvandewater/NWICU_MEDS/pull/5) (merged): Describe every code family and add NDC and inferred LOINC parent codes |
 
 ## Evidence
 

@@ -38,7 +38,7 @@ Evidence: [EV-0645](../evidence/MIMIC-III.md#EV-0645) ([rvandewater/MIMIC_III_ME
 
 MEDS_BIRTH is a derived pseudo-date: hospital admission minus (age + 0.5) years, with age '> 89' set to 90. It gives age at admission to within a year and caps at 90.5; it is not a birth date. 84 subjects with no recorded age have no MEDS_BIRTH. Builds before 0.1.0 had several births per subject.
 
-Limited by: [eICU-T003](../findings/eICU-T003.md) Age is a string in whole years with '> 89' for the oldest; the ETL sets 90 and derives a pseudo birth date; [eICU-E004](../findings/eICU-E004.md) ETL releases before 0.1.0 produced empty vital events, multiple births and wrong birth dates
+Limited by: [eICU-T003](../findings/eICU-T003.md) Age is a string in whole years with '> 89' for the oldest; the ETL sets 90 and derives a pseudo birth date
 
 Evidence: [EV-0402](../evidence/eICU.md#EV-0402) ([Medical-Event-Data-Standard/eICU_MEDS@afebcb6: src/eICU_MEDS/configs/event_configs.yaml#L97-L120](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/blob/afebcb67053993336c4d26f22533443215f136ea/src/eICU_MEDS/configs/event_configs.yaml#L97-L120)), [EV-0262](../evidence/eICU.md#EV-0262) ([Medical-Event-Data-Standard/eICU_MEDS#17](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/17))
 

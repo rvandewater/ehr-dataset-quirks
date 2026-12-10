@@ -22,6 +22,7 @@ The manually entered creatinine item 6836 ('Kreatinine') is documented as µmol 
 | Problem | [Missing data](../problems/missing/index.md) › [Mixed units for one item](../problems/missing/mixed-units.md) (`missing:mixed-units`)<br>[Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`) |
 | Tables | [numericitems](../datasets/AUMCdb.md#table-numericitems) |
 | Verification | verified |
+| Upstream issues | [AmsterdamUMC/AmsterdamUMCdb#68](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/68) (closed): Questions from sofa script<br>[AmsterdamUMC/AmsterdamUMCdb#5](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/5) (closed): confused numeric items |
 
 ## Evidence
 

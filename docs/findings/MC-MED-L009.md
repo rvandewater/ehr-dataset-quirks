@@ -24,6 +24,7 @@ ED diagnoses are one primary diagnosis per visit, so a chronic disease is often 
 | ETL version read | 0.3.0 (pinned by MEDS-DEV at ec07466) |
 | Observed in ETL release | [MC_MED_MEDS 0.3.0](../etls.md#MC_MED_MEDS-0.3.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#404](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/404) (merged): Task audit 2026-11 (rounds 1-2): definition fixes only, no variant files |
 
 ## Evidence
 

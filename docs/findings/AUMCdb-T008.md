@@ -26,6 +26,7 @@ Monitor, ventilator and other device values were captured every minute, but orig
 | Problem | [Missing data](../problems/missing/index.md) › [Aggregated or downsampled values](../problems/missing/sampling-aggregation.md) (`missing:sampling-aggregation`)<br>[Data quality](../problems/quality/index.md) › [Change of source system or practice](../problems/quality/source-system-change.md) (`quality:source-system-change`)<br>[Time representation](../problems/time/index.md) › [Coarse or irregular time resolution](../problems/time/resolution.md) (`time:resolution`)<br>[Missing data](../problems/missing/index.md) › [Dropped or unmapped by the ETL](../problems/missing/etl-dropped.md) (`missing:etl-dropped`) |
 | Tables | [numericitems](../datasets/AUMCdb.md#table-numericitems), [listitems](../datasets/AUMCdb.md#table-listitems) |
 | Verification | verified |
+| Upstream issues | [AmsterdamUMC/AmsterdamUMCdb#106](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/106) (closed): Question regarding ventilator modes |
 
 ## Evidence
 

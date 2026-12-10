@@ -24,6 +24,7 @@ apachePatientResult stores actualICUMortality, actualHospitalMortality, actual I
 | Problem | [Information leakage](../problems/leakage/index.md) › [Outcome information in admission-time or static rows](../problems/leakage/outcome-in-static.md) (`leakage:outcome-in-static`)<br>[Missing data](../problems/missing/index.md) › [Dropped or unmapped by the ETL](../problems/missing/etl-dropped.md) (`missing:etl-dropped`) |
 | Tables | [apachePatientResult](../datasets/eICU.md#table-apachePatientResult), [apachePredVar](../datasets/eICU.md#table-apachePredVar), [apacheApsVar](../datasets/eICU.md#table-apacheApsVar) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/eicu-code#190](https://github.com/MIT-LCP/eicu-code/issues/190) (open): patient table<br>[MIT-LCP/eicu-code#115](https://github.com/MIT-LCP/eicu-code/issues/115) (closed): At what time is the APACHE mortality and LOS prediction made? |
 
 ## Evidence
 

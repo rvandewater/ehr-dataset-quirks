@@ -25,6 +25,7 @@ ACES matches a plain code string with equality and a {regex: ...} with polars st
 | Tables | [PlainPredicateConfig](../datasets/MEDS-DEV.md#table-PlainPredicateConfig) |
 | ETL version read | ACES 0.8.2 (commit 0634ed5) |
 | Verification | inferred |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#317](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/317) (merged): Validate dataset predicate code coverage against demo data |
 
 ## Evidence
 

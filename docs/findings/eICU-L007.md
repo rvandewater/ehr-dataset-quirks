@@ -27,6 +27,7 @@ The ETL times the single code CAREPLAN_EOL at cplEolDiscussionOffset, but the ro
 | ETL version read | 0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines) |
 | Observed in ETL release | [eICU_MEDS 0.5.0](../etls.md#eICU_MEDS-0.5.0) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/eicu-code#49](https://github.com/MIT-LCP/eicu-code/issues/49) (open): Null date/times in table populated with offset of "0"<br>[Medical-Event-Data-Standard/eICU_MEDS#64](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/64) (open): Implement the timing fixes in docs/data_leakage.md: CAREPLAN_EOL at save time, MEDICATION//START and LAB//RESULT no earlier than order/draw |
 
 ## Evidence
 
@@ -99,7 +100,7 @@ Other datasets with findings under [`etl:known-bug`](../problems/etl/known-bug.m
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E001](K-MIMIC-E001.md) The ji-ch01 conversion stamps diagnoses at admission time, leaking discharge diagnoses
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L002](OMOP-L002.md) The billing guard cannot move rows without a visit_occurrence_id; [OMOP-M002](OMOP-M002.md) Note text is not emitted by OMOP_MEDS; meds_etl writes it as text_value; [OMOP-T003](OMOP-T003.md) Timezone-suffixed or timezone-aware datetimes break or null the conversion (All of Us); [OMOP-E003](OMOP-E003.md) Open follow-ups after 0.7.0
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-M005](MEDS-DEV-M005.md) Stays with no closing event are dropped from event-bound tasks, and before ACES 0.8.1 they produced null rows; [MEDS-DEV-S013](MEDS-DEV-S013.md) The same task file can give different cohorts under different ACES versions, and a file cannot state its version; [MEDS-DEV-T011](MEDS-DEV-T011.md) Zero-length windows are silently ignored or crash in ACES (open bug)
-- *This dataset*: [eICU-M021](eICU-M021.md), [eICU-E004](eICU-E004.md)
+- *This dataset*: [eICU-M021](eICU-M021.md)
 
 ## Record
 

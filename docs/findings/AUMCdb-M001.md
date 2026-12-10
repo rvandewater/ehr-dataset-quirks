@@ -22,6 +22,7 @@ The release has no ICD-9/10, DRG or problem-list codes. The reason for ICU admis
 | Problem | [Missing data](../problems/missing/index.md) › [Clinical concept absent or not identifiable](../problems/missing/concept-absent.md) (`missing:concept-absent`)<br>[Coding systems, units and values](../problems/coding/index.md) › [Standard vocabularies](../problems/coding/standard-vocab.md) (`coding:standard-vocab`) |
 | Tables | [listitems](../datasets/AUMCdb.md#table-listitems) |
 | Verification | verified |
+| Upstream issues | [AmsterdamUMC/AmsterdamUMCdb#14](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/14) (closed): ICD codes |
 
 ## Evidence
 

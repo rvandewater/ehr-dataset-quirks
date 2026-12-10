@@ -23,6 +23,7 @@ PR #419 unlisted PICdb from eight tasks (new-diagnosis and disease-progression t
 | ETL version read | 0.2.0 (pinned by MEDS-DEV ec07466) |
 | Observed in ETL release | [PICdb_MEDS 0.2.0](../etls.md#PICdb_MEDS-0.2.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#419](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419) (merged): Unlist datasets from tasks with fewer than 10 positives or negatives in a split |
 
 ## Evidence
 

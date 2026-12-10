@@ -26,6 +26,7 @@ Tasks that predict 24 or 48 hours after hospital admission (in-hospital mortalit
 | ETL version read | 0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines) |
 | Observed in ETL release | [eICU_MEDS 0.5.0](../etls.md#eICU_MEDS-0.5.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#336](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/336) (closed): Bump eICU ETL to 0.1.0 (MESSY config) and fix eICU lab predicates |
 
 ## Evidence
 

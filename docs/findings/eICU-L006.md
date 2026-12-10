@@ -25,6 +25,7 @@ The ETL emits MEDS_DEATH only when hospitalDischargeStatus is 'Expired'. On the 
 | ETL version read | 0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines) |
 | Observed in ETL release | [eICU_MEDS 0.5.0](../etls.md#eICU_MEDS-0.5.0) |
 | Verification | verified |
+| Upstream issues | [mmcdermott/MEDS_extract#312](https://github.com/mmcdermott/MEDS_extract/issues/312) (open): Literal codes need per-event metadata: MEDS_DEATH has a different definition in each ETL, and sometimes two within one<br>[Medical-Event-Data-Standard/eICU_MEDS#11](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/11) (closed): MEDS_DEATH: validate the 'Expired' interpretation and decide on 222 unit-death records that hospital status contradicts<br>[MIT-LCP/eicu-code#190](https://github.com/MIT-LCP/eicu-code/issues/190) (open): patient table<br>[MIT-LCP/eicu-code#188](https://github.com/MIT-LCP/eicu-code/issues/188) (open): Unitdischargestatus vs hospitaldischargestatus |
 
 ## Evidence
 
@@ -48,7 +49,6 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-- Related: [eICU-L004](eICU-L004.md) ([eICU-CRD](../datasets/eICU.md)) MEDS_DEATH time: ICU discharge for most ICU deaths since ETL 0.5.0, hospital discharge before
 - Related: [eICU-L011](eICU-L011.md) ([eICU-CRD](../datasets/eICU.md)) APACHE tables hold actual outcomes next to predictions and carry no timestamp; the ETL leaves them out
 
 Other datasets with findings under [`leakage:death-source`](../problems/leakage/death-source.md) (19):
@@ -72,7 +72,7 @@ Other datasets with findings under [`leakage:death-source`](../problems/leakage/
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-L002](K-MIMIC-L002.md) Every deceased subject has events after the death time; [K-MIMIC-L003](K-MIMIC-L003.md) 26 admissions flagged as in-hospital deaths have no death time and look alive in MEDS; [K-MIMIC-L005](K-MIMIC-L005.md) Only in-hospital deaths are recorded; 82 of 88 death times fall after ICU discharge; [K-MIMIC-L004](K-MIMIC-L004.md) The discharge location carries the outcome: HOSPITAL_DISCHARGE//Died
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L007](OMOP-L007.md) Deaths without a time are placed at 23:59:59, after any same-day discharge
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-L001](MEDS-DEV-L001.md) In-hospital mortality tasks miss deaths stamped after the discharge that ends the stay; [MEDS-DEV-L002](MEDS-DEV-L002.md) 'death' defaults to MEDS_DEATH, but datasets may override it and its meaning differs by dataset; [MEDS-DEV-L003](MEDS-DEV-L003.md) With date-only deaths, post-discharge mortality counts in-hospital deaths and the dead stay in discharge cohorts; [MEDS-DEV-M003](MEDS-DEV-M003.md) A death inside the target window counts as 'no outcome' for readmission, diagnosis and progression tasks; and 1 more
-- *This dataset*: [eICU-L004](eICU-L004.md), [eICU-L005](eICU-L005.md), [eICU-S004](eICU-S004.md)
+- *This dataset*: [eICU-L005](eICU-L005.md), [eICU-S004](eICU-S004.md)
 
 Other datasets with findings under [`quality:known-errors`](../problems/quality/known-errors.md) (17):
 
@@ -116,7 +116,7 @@ Other datasets with findings under [`etl:design-choice`](../problems/etl/design-
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E002](K-MIMIC-E002.md) The two MEDS conversions differ in codes, lab timing, units, identifiers and splits; [K-MIMIC-T004](K-MIMIC-T004.md) Diagnoses and ICD procedures are timed at hospital discharge (K_MIMIC_MEDS)
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C001](OMOP-C001.md) Standard concepts by default in OMOP_MEDS, source concepts in meds_etl: the same data yields different codes; [OMOP-L008](OMOP-L008.md) Random splits by default; no split in meds_etl output; [OMOP-Q001](OMOP-Q001.md) The CDM version must be set by hand; a wrong version does not fail; [OMOP-T004](OMOP-T004.md) Visits overlap and nest; visit_detail is emitted separately; and 2 more
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-E002](MEDS-DEV-E002.md) MEDS-Extract drops rows whose code has a null component or whose time cannot be parsed leniently; [MEDS-DEV-E003](MEDS-DEV-E003.md) MEDS-Extract's default split is a random 80/10/10 draw of subject IDs with seed 1; [MEDS-DEV-E004](MEDS-DEV-E004.md) meds_etl's OMOP converter places date-only times at 23:59:59 and writes no subject splits; [MEDS-DEV-T002](MEDS-DEV-T002.md) MEDS only requires sorting by time; the order of rows with equal timestamps depends on the ETL tool; and 1 more
-- *This dataset*: [eICU-L001](eICU-L001.md), [eICU-L004](eICU-L004.md), [eICU-L008](eICU-L008.md), [eICU-L009](eICU-L009.md), [eICU-L012](eICU-L012.md), [eICU-M016](eICU-M016.md), [eICU-T003](eICU-T003.md), [eICU-T008](eICU-T008.md), [eICU-C003](eICU-C003.md), [eICU-C010](eICU-C010.md), [eICU-E001](eICU-E001.md), [eICU-E003](eICU-E003.md), [eICU-E006](eICU-E006.md), [eICU-E002](eICU-E002.md)
+- *This dataset*: [eICU-L001](eICU-L001.md), [eICU-L008](eICU-L008.md), [eICU-L009](eICU-L009.md), [eICU-L012](eICU-L012.md), [eICU-M016](eICU-M016.md), [eICU-T003](eICU-T003.md), [eICU-T008](eICU-T008.md), [eICU-C003](eICU-C003.md), [eICU-C010](eICU-C010.md), [eICU-E001](eICU-E001.md), [eICU-E006](eICU-E006.md), [eICU-E002](eICU-E002.md)
 
 ## Record
 

@@ -24,6 +24,7 @@ MIMIC-III is an ICU database: 'we have limited our data collection to patients w
 | Problem | [Missing data](../problems/missing/index.md) › [Partial cohort](../problems/missing/partial-cohort.md) (`missing:partial-cohort`)<br>[Missing data](../problems/missing/index.md) › [Informative missingness](../problems/missing/informative.md) (`missing:informative`) |
 | Tables | [admissions](../datasets/MIMIC-III.md#table-admissions), [icustays](../datasets/MIMIC-III.md#table-icustays) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#547](https://github.com/MIT-LCP/mimic-code/issues/547) (closed): Extract data about patients before first ICU admission after hospital first admission |
 
 ## Evidence
 

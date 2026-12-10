@@ -1025,6 +1025,35 @@
     "findings": [
      "MIMIC-III-T003"
     ]
+   },
+   {
+    "date": "2026-12-10",
+    "repo": "rvandewater/MIMIC_III_MEDS",
+    "number": 1,
+    "kind": "issue",
+    "state": "open",
+    "url": "https://github.com/rvandewater/MIMIC_III_MEDS/issues/1",
+    "title": "Event timing: cap in-hospital deaths at the discharge, and put dod-only deaths and prescription dates at end of day",
+    "takeaway": "Filed from this knowledge base with a concrete fix; open at the time of writing.",
+    "findings": [
+     "MIMIC-III-L007",
+     "MIMIC-III-L010",
+     "MIMIC-III-T010",
+     "MIMIC-III-T004"
+    ]
+   },
+   {
+    "date": "2026-12-10",
+    "repo": "rvandewater/MIMIC_III_MEDS",
+    "number": 2,
+    "kind": "issue",
+    "state": "open",
+    "url": "https://github.com/rvandewater/MIMIC_III_MEDS/issues/2",
+    "title": "INPUTEVENTS_MV: 'Rewritten' rows (never delivered) are emitted as infusions",
+    "takeaway": "Filed from this knowledge base with a concrete fix; open at the time of writing.",
+    "findings": [
+     "MIMIC-III-M006"
+    ]
    }
   ],
   "not_affected": [

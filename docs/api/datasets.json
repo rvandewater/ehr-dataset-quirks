@@ -51,8 +51,8 @@
    "meds_dev_entries": [
     "eICU"
    ],
-   "n_findings": 83,
-   "n_high": 18,
+   "n_findings": 80,
+   "n_high": 17,
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/",
    "page": "datasets/eICU/",
    "json": "api/datasets/eICU.json"

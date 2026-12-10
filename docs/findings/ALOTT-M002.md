@@ -21,6 +21,7 @@ Only 'selected' nursing flowsheets were released. In a full build the flowsheet 
 | Problem | [Missing data](../problems/missing/index.md) › [Clinical concept absent or not identifiable](../problems/missing/concept-absent.md) (`missing:concept-absent`) |
 | Tables | [flowsheet](../datasets/ALOTT.md#table-flowsheet) |
 | Verification | verified |
+| Upstream issues | [rvandewater/ALOTT_MEDS#24](https://github.com/rvandewater/ALOTT_MEDS/issues/24) (open): Flowsheet vitals carry no unit and no public source states one; values show weight in ounces, height in inches, temperature in °F<br>[Medical-Event-Data-Standard/MEDS-DEV#340](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/340) (merged): Add the ALOTT dataset |
 
 ## Evidence
 

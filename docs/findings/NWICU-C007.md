@@ -22,6 +22,7 @@ In NWICU, prescriptions.drug_type contains a therapeutic class (for example an a
 | Problem | [Coding systems, units and values](../problems/coding/index.md) › [Value conventions](../problems/coding/value-conventions.md) (`coding:value-conventions`)<br>[Missing data](../problems/missing/index.md) › [Table not released or not mapped](../problems/missing/table.md) (`missing:table`) |
 | Tables | [prescriptions](../datasets/NWICU.md#table-prescriptions) |
 | Verification | verified |
+| Upstream issues | [rvandewater/NWICU_MEDS#4](https://github.com/rvandewater/NWICU_MEDS/pull/4) (closed): Emit medication orders from prescriptions |
 
 ## Evidence
 

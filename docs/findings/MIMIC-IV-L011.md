@@ -25,6 +25,7 @@ omr has only a chartdate, and hosp/pharmacy start and stop times are sometimes d
 | ETL version read | 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical) |
 | Observed in ETL release | [MIMIC_IV_MEDS 0.5.1](../etls.md#MIMIC_IV_MEDS-0.5.1) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MIMIC_IV_MEDS#65](https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/issues/65#issuecomment-7576853169) (open): Comment: Remaining part of #65: omr and date-only pharmacy times at end of day |
 
 ## Evidence
 

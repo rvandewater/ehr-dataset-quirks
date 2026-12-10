@@ -24,6 +24,7 @@ Each diagnosis row is one custom eICU diagnosis string; the icd9code cell lists 
 | Problem | [Coding systems, units and values](../problems/coding/index.md) › [ICD versions and national variants](../problems/coding/icd-version-mix.md) (`coding:icd-version-mix`)<br>[Coding systems, units and values](../problems/coding/index.md) › [Local item identifiers](../problems/coding/local-ids.md) (`coding:local-ids`) |
 | Tables | [diagnosis](../datasets/eICU.md#table-diagnosis) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/eICU_MEDS#9](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/9) (open): Investigate emitting diagnosisstring / treatmentstring hierarchies as ancestor codes<br>[MIT-LCP/eicu-code#239](https://github.com/MIT-LCP/eicu-code/issues/239) (open): Issue with Misclassification of diagnosisstrings?<br>[MIT-LCP/eicu-code#176](https://github.com/MIT-LCP/eicu-code/issues/176) (open): Unknown ICD9 Codes |
 
 ## Evidence
 

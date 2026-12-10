@@ -24,6 +24,7 @@ The landing page says only 'ICD code', the paper 'ICD-10'. The ETL authors found
 | ETL version read | 0.7.0 (commit a7608bc) |
 | Observed in ETL release | [Zigong_MEDS 0.7.0](../etls.md#Zigong_MEDS-0.7.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/Zigong_MEDS#23](https://github.com/rvandewater/Zigong_MEDS/issues/23) (open): Which ICD edition token for diagnoses: DIAGNOSIS//ICD//10CN// or DIAGNOSIS//ICD//10//?<br>[rvandewater/Zigong_MEDS#1](https://github.com/rvandewater/Zigong_MEDS/issues/1) (open): Map local Chinese-extension ICD-10 diagnosis codes to standard ICD-10 |
 
 ## Evidence
 

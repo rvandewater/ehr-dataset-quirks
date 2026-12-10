@@ -23,6 +23,7 @@ The icu module (chartevents, inputevents, outputevents, procedureevents, datetim
 | Problem | [Missing data](../problems/missing/index.md) › [Partial cohort](../problems/missing/partial-cohort.md) (`missing:partial-cohort`)<br>[Missing data](../problems/missing/index.md) › [Missing modality](../problems/missing/modality.md) (`missing:modality`)<br>[Missing data](../problems/missing/index.md) › [Informative missingness](../problems/missing/informative.md) (`missing:informative`) |
 | Tables | [chartevents](../datasets/MIMIC-IV.md#table-chartevents), [inputevents](../datasets/MIMIC-IV.md#table-inputevents), [outputevents](../datasets/MIMIC-IV.md#table-outputevents), [procedureevents](../datasets/MIMIC-IV.md#table-procedureevents), [labevents](../datasets/MIMIC-IV.md#table-labevents), [omr](../datasets/MIMIC-IV.md#table-omr) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MIMIC_IV_MEDS#81](https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/issues/81) (open): Add optional MIMIC-IV structured notes |
 
 ## Evidence
 

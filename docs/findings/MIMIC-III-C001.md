@@ -24,6 +24,7 @@ MIMIC-III has no ICD-10. Codes are stored without the dot (implied after the thi
 | Problem | [Coding systems, units and values](../problems/coding/index.md) › [ICD versions and national variants](../problems/coding/icd-version-mix.md) (`coding:icd-version-mix`)<br>[Coding systems, units and values](../problems/coding/index.md) › [Standard vocabularies](../problems/coding/standard-vocab.md) (`coding:standard-vocab`) |
 | Tables | [diagnoses_icd](../datasets/MIMIC-III.md#table-diagnoses_icd), [procedures_icd](../datasets/MIMIC-III.md#table-procedures_icd), [d_icd_diagnoses](../datasets/MIMIC-III.md#table-d_icd_diagnoses), [d_icd_procedures](../datasets/MIMIC-III.md#table-d_icd_procedures) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#1479](https://github.com/MIT-LCP/mimic-code/issues/1479) (open): Is there a MIMIC-III and MIMIC-IV overlap for cases annotated with ICD-10? |
 
 ## Evidence
 

@@ -24,6 +24,7 @@ vitalPeriodic.temperature is documented as Celsius and the ETL writes unit Cel, 
 | Problem | [Missing data](../problems/missing/index.md) › [Mixed units for one item](../problems/missing/mixed-units.md) (`missing:mixed-units`)<br>[Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`) |
 | Tables | [vitalPeriodic](../datasets/eICU.md#table-vitalPeriodic), [nurseCharting](../datasets/eICU.md#table-nurseCharting) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/eICU_MEDS#57](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/57) (open): VITALS//PERIODIC//TEMPERATURE: unit Cel, but 2.6% of demo values are in a Fahrenheit range<br>[MIT-LCP/eicu-code#144](https://github.com/MIT-LCP/eicu-code/issues/144) (open): Temperature units in NurseCharting |
 
 ## Evidence
 

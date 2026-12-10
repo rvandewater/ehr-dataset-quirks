@@ -3,7 +3,7 @@
  "last_checked": "2026-12-10",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "schema": "api/finding.schema.json",
- "count": 1009,
+ "count": 1006,
  "findings": [
   {
    "id": "MIMIC-IV-L001",
@@ -11576,116 +11576,6 @@
    ]
   },
   {
-   "id": "eICU-L004",
-   "dataset": "eICU",
-   "dataset_title": "eICU-CRD",
-   "category": "Information leakage",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/",
-   "title": "MEDS_DEATH time: ICU discharge for most ICU deaths since ETL 0.5.0, hospital discharge before",
-   "statement": "eICU records no death time; the only information is the discharge status with the discharge offsets. Up to ETL 0.4.0 MEDS_DEATH was stamped at hospital discharge, which for patients who died in the ICU could fall after the ICU discharge (35 of 121 demo ICU deaths, 1 minute to 5 hours later). Since 0.5.0 the death is stamped at the earlier of the Expired ICU discharge and the hospital discharge when the hospital stay has exactly one Expired unit stay, and at hospital discharge otherwise. On the full release 3,427 of 14,623 deaths moved earlier (median 129 min); 880 deaths stay at a hospital discharge the source records before the ICU discharge.",
-   "scope": "etl",
-   "dataset_version": "2.0",
-   "etl_version": "0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines)",
-   "observed_in": [
-    "eICU_MEDS@0.5.0"
-   ],
-   "mitigated_by": [
-    "eICU_MEDS@0.5.0"
-   ],
-   "tables": [
-    "patient"
-   ],
-   "tags": [
-    "leakage:death-source",
-    "etl:design-choice",
-    "etl:version-drift"
-   ],
-   "severity": "high",
-   "affects_tasks": [
-    "mortality/in_icu",
-    "readmission/icu",
-    "mortality/decompensation/icu_hourly_24h"
-   ],
-   "mitigation": "Use a build of ETL 0.5.0 or later for tasks whose window closes at ICU discharge; with older builds use ICU_DISCHARGE//Expired//* as the in-ICU death marker.",
-   "supported_by": [
-    "EV-0212",
-    "EV-0213",
-    "EV-0211",
-    "EV-0214"
-   ],
-   "related": [
-    {
-     "id": "eICU-L005",
-     "relation": "related_to"
-    },
-    {
-     "id": "eICU-L006",
-     "relation": "related_to"
-    },
-    {
-     "id": "eICU-S004",
-     "relation": "related_to"
-    },
-    {
-     "id": "eICU-S001",
-     "relation": "related_to"
-    },
-    {
-     "id": "eICU-T014",
-     "relation": "related_to"
-    }
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-08",
-   "evidence": [
-    {
-     "id": "EV-0212",
-     "type": "docs",
-     "url": "https://github.com/Medical-Event-Data-Standard/eICU_MEDS/blob/afebcb67053993336c4d26f22533443215f136ea/README.md#L165-L189",
-     "title": "eICU_MEDS README.md",
-     "source": "Medical-Event-Data-Standard/eICU_MEDS",
-     "source_date": "2026-12-04",
-     "accessed": "2026-12-08",
-     "summary": "README 'Death / When': timing rule and table of the 14,623 deaths by where MEDS_DEATH is timed."
-    },
-    {
-     "id": "EV-0213",
-     "type": "code",
-     "url": "https://github.com/Medical-Event-Data-Standard/eICU_MEDS/blob/afebcb67053993336c4d26f22533443215f136ea/src/eICU_MEDS/configs/event_configs.yaml#L101-L112",
-     "title": "eICU_MEDS src/eICU_MEDS/configs/event_configs.yaml (MEDS-Extract event configuration)",
-     "source": "Medical-Event-Data-Standard/eICU_MEDS",
-     "source_date": "2026-12-04",
-     "accessed": "2026-12-08",
-     "summary": "time_of_death expression: earlier of unit and hospital discharge if exactly one Expired unit stay, else hospital discharge, only if hospitaldischargestatus == 'Expired'. time_of_death expression (0.5.0 timing rule)."
-    },
-    {
-     "id": "EV-0211",
-     "type": "issue",
-     "url": "https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/23",
-     "title": "Medical-Event-Data-Standard/eICU_MEDS issue #23: MEDS_DEATH timing: for ICU deaths, the hospital-discharge timestamp can fall after the ICU discharge",
-     "source": "Medical-Event-Data-Standard/eICU_MEDS",
-     "source_date": "2026-10-26",
-     "accessed": "2026-12-08",
-     "summary": "Comment of 2026-11-27: ICU_DISCHARGE//Expired//Death is a top-10 SHAP feature of readmission/icu/30d; 10,905 such events among 192,795 ICU discharges. Demo counts: of 121 ICU deaths with MEDS_DEATH, 76 same time, 35 after (1 min-5 h), 10 before the Expired ICU discharge. 'On the demo, that task gets 35 positives as built, versus 56 when Expired ICU discharges are not treated as discharges'; readmission cohort comment with 10,905 ICU_DISCHARGE//Expired//Death events. ICU deaths stamped after the ICU discharge in builds up to 0.4.0; effect on in-ICU mortality and ICU readmission cohorts. Readmission and in-ICU mortality cohort effects of death timing."
-    },
-    {
-     "id": "EV-0214",
-     "type": "pr",
-     "url": "https://github.com/Medical-Event-Data-Standard/eICU_MEDS/pull/60",
-     "title": "Medical-Event-Data-Standard/eICU_MEDS PR #60: Time MEDS_DEATH at the earlier of the Expired ICU discharge and the hospital discharge",
-     "source": "Medical-Event-Data-Standard/eICU_MEDS",
-     "source_date": "2026-11-27",
-     "accessed": "2026-12-08",
-     "summary": "PR 'Time MEDS_DEATH at the earlier of the Expired ICU discharge and the hospital discharge', merged 2026-11-27."
-    }
-   ],
-   "limits_capabilities": [
-    "icu_discharge",
-    "death",
-    "in_hospital_death"
-   ]
-  },
-  {
    "id": "eICU-L005",
    "dataset": "eICU",
    "dataset_title": "eICU-CRD",
@@ -11716,10 +11606,6 @@
    "related": [
     {
      "id": "eICU-S006",
-     "relation": "related_to"
-    },
-    {
-     "id": "eICU-L004",
      "relation": "related_to"
     }
    ],
@@ -11990,10 +11876,6 @@
    ],
    "related": [
     {
-     "id": "eICU-L004",
-     "relation": "related_to"
-    },
-    {
      "id": "eICU-L011",
      "relation": "related_to"
     }
@@ -12171,10 +12053,6 @@
    "related": [
     {
      "id": "eICU-M005",
-     "relation": "related_to"
-    },
-    {
-     "id": "eICU-E003",
      "relation": "related_to"
     },
     {
@@ -12568,10 +12446,6 @@
    "related": [
     {
      "id": "eICU-T010",
-     "relation": "related_to"
-    },
-    {
-     "id": "eICU-E003",
      "relation": "related_to"
     }
    ],
@@ -15329,10 +15203,6 @@
    ],
    "related": [
     {
-     "id": "eICU-L004",
-     "relation": "related_to"
-    },
-    {
      "id": "eICU-T005",
      "relation": "related_to"
     }
@@ -16473,156 +16343,6 @@
    ]
   },
   {
-   "id": "eICU-E003",
-   "dataset": "eICU",
-   "dataset_title": "eICU-CRD",
-   "category": "ETL particulars",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/",
-   "title": "Cancelled medication orders: asserted as started before 0.5.0, separate ORDER_CANCELLED code since",
-   "statement": "drugOrderCancelled is 'Yes' on 205,273 of 7,301,853 medication rows (2.8%); the source does not say whether a dose was given before cancellation nor when the order was cancelled. Up to ETL 0.4.0 these rows emitted START and END like any order. Since 0.5.0 every order emits MEDICATION//ORDER at drugOrderOffset; cancelled orders emit no START/END but MEDICATION//ORDER_CANCELLED at unit discharge (or their own order or start time if later), so that a prediction during the stay cannot see a future cancellation.",
-   "scope": "etl",
-   "dataset_version": "2.0",
-   "etl_version": "0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines)",
-   "observed_in": [
-    "eICU_MEDS@0.5.0"
-   ],
-   "mitigated_by": [
-    "eICU_MEDS@0.5.0"
-   ],
-   "tables": [
-    "medication"
-   ],
-   "tags": [
-    "etl:design-choice",
-    "etl:version-drift",
-    "leakage:end-of-stay-timestamp"
-   ],
-   "severity": "medium",
-   "supported_by": [
-    "EV-0375",
-    "EV-0376",
-    "EV-0377"
-   ],
-   "related": [
-    {
-     "id": "eICU-L008",
-     "relation": "related_to"
-    },
-    {
-     "id": "eICU-S001",
-     "relation": "related_to"
-    }
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-08",
-   "evidence": [
-    {
-     "id": "EV-0375",
-     "type": "docs",
-     "url": "https://github.com/Medical-Event-Data-Standard/eICU_MEDS/blob/afebcb67053993336c4d26f22533443215f136ea/README.md#L234-L256",
-     "title": "eICU_MEDS README.md",
-     "source": "Medical-Event-Data-Standard/eICU_MEDS",
-     "source_date": "2026-12-04",
-     "accessed": "2026-12-08",
-     "summary": "'Cancelled medication orders' section with counts and the timing rule."
-    },
-    {
-     "id": "EV-0376",
-     "type": "issue",
-     "url": "https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/10",
-     "title": "Medical-Event-Data-Standard/eICU_MEDS issue #10: medication: cancelled drug orders are emitted as administered (drugOrderCancelled is ignored)",
-     "source": "Medical-Event-Data-Standard/eICU_MEDS",
-     "source_date": "2026-07-31",
-     "accessed": "2026-12-08",
-     "summary": "Analysis of cancelled orders: stop offset 0 on 47.2% of cancelled vs 1.7% of live orders; median stop minus start 60 min vs 1,431 min."
-    },
-    {
-     "id": "EV-0377",
-     "type": "docs",
-     "url": "https://github.com/Medical-Event-Data-Standard/eICU_MEDS/blob/afebcb67053993336c4d26f22533443215f136ea/README.md#L661-L672",
-     "title": "eICU_MEDS README.md",
-     "source": "Medical-Event-Data-Standard/eICU_MEDS",
-     "source_date": "2026-12-04",
-     "accessed": "2026-12-08",
-     "summary": "0.5.0 breaking change: ORDER at order time, ORDER_CANCELLED at unit discharge."
-    }
-   ],
-   "limits_capabilities": [
-    "end_of_record",
-    "label_leak_families"
-   ]
-  },
-  {
-   "id": "eICU-E004",
-   "dataset": "eICU",
-   "dataset_title": "eICU-CRD",
-   "category": "ETL particulars",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E004/",
-   "title": "ETL releases before 0.1.0 produced empty vital events, multiple births and wrong birth dates",
-   "statement": "The migration to MEDS-Extract 0.7 (released as 0.1.0 on 2026-10-26) fixed four defects of 0.0.1/0.0.2: every vital-table row emitted events for all vital columns whether filled or not (69.8% of vital events had no value; total rows fell from 2.71 billion to about 0.88 billion), 27,413 subjects had more than one MEDS_BIRTH, birth dates were off by a year in the wrong direction (21 subjects born after admission), and weight/height events without values. Lab results also moved from draw time to revised time. Results from builds older than 0.1.0 are not comparable with current builds.",
-   "scope": "etl",
-   "dataset_version": "2.0",
-   "etl_version": "0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines)",
-   "observed_in": [
-    "eICU_MEDS@0.5.0"
-   ],
-   "mitigated_by": [
-    "eICU_MEDS@0.1.0"
-   ],
-   "tables": [
-    "vitalPeriodic",
-    "vitalAperiodic",
-    "patient"
-   ],
-   "tags": [
-    "etl:version-drift",
-    "etl:known-bug"
-   ],
-   "severity": "medium",
-   "supported_by": [
-    "EV-0378",
-    "EV-0379",
-    "EV-0234"
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-08",
-   "evidence": [
-    {
-     "id": "EV-0378",
-     "type": "pr",
-     "url": "https://github.com/Medical-Event-Data-Standard/eICU_MEDS/pull/8",
-     "title": "Medical-Event-Data-Standard/eICU_MEDS PR #8: Migrate to MEDS-Extract 0.7, and fix four data-correctness defects",
-     "source": "Medical-Event-Data-Standard/eICU_MEDS",
-     "source_date": "2026-07-31",
-     "accessed": "2026-12-08",
-     "summary": "'Migrate to MEDS-Extract 0.7, and fix four data-correctness defects' with before/after aggregates. Demo build: 2,174 subjects."
-    },
-    {
-     "id": "EV-0379",
-     "type": "issue",
-     "url": "https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/13",
-     "title": "Medical-Event-Data-Standard/eICU_MEDS issue #13: Subjects get one MEDS_BIRTH per unit stay, not per subject (27,413 subjects affected at full scale)",
-     "source": "Medical-Event-Data-Standard/eICU_MEDS",
-     "source_date": "2026-08-08",
-     "accessed": "2026-12-08",
-     "summary": "27,413 subjects with more than one MEDS_BIRTH on the full extraction; closed as fixed. Multiple MEDS_BIRTH events per subject and empty vital-sign events are fixed since ETL 0.1.0; current builds have at most one birth per subject."
-    },
-    {
-     "id": "EV-0234",
-     "type": "pr",
-     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/336",
-     "title": "Medical-Event-Data-Standard/MEDS-DEV PR #336: Bump eICU ETL to 0.1.0 (MESSY config) and fix eICU lab predicates",
-     "source": "Medical-Event-Data-Standard/MEDS-DEV",
-     "source_date": "2026-10-26",
-     "accessed": "2026-12-08",
-     "summary": "'in 0.1.0 the LAB//RESULT event is timed at the result (revised) offset rather than the draw time used in 0.0.2, so first-24h labels will shift'. '85% of subjects reach the ICU within 24 h of hospital admission (median 3.5 h); for the ~10% admitted >48 h later the input window holds only pre-ICU data.' MEDS-DEV bump from 0.0.2 to 0.1.0: old lab predicates match 0 events; lab timing changed. 'In-ICU mortality is not enabled. MEDS_DEATH is emitted at hospital discharge' (state in October 2026). Units match the task thresholds; lab timing at revised offset shifts first-24h labels. 'Hospital-admission trigger on ICU-centric data: 85% of subjects reach the ICU within 24 h of hospital admission (median 3.5 h); for the ~10% admitted >48 h later the input window holds only pre-ICU data.'"
-    }
-   ],
-   "limits_capabilities": [
-    "birth"
-   ]
-  },
-  {
    "id": "eICU-E005",
    "dataset": "eICU",
    "dataset_title": "eICU-CRD",
@@ -16648,16 +16368,6 @@
     "EV-0381",
     "EV-0382",
     "EV-0267"
-   ],
-   "related": [
-    {
-     "id": "eICU-L004",
-     "relation": "related_to"
-    },
-    {
-     "id": "eICU-E003",
-     "relation": "related_to"
-    }
    ],
    "verification": "inferred",
    "date_checked": "2026-12-08",
@@ -16871,14 +16581,6 @@
    ],
    "related": [
     {
-     "id": "eICU-L004",
-     "relation": "related_to"
-    },
-    {
-     "id": "eICU-E003",
-     "relation": "related_to"
-    },
-    {
      "id": "eICU-S004",
      "relation": "related_to"
     }
@@ -17075,10 +16777,6 @@
     "EV-0384"
    ],
    "related": [
-    {
-     "id": "eICU-L004",
-     "relation": "related_to"
-    },
     {
      "id": "eICU-S001",
      "relation": "related_to"

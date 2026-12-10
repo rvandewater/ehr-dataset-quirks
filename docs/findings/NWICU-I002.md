@@ -22,6 +22,7 @@ PhysioNet offers no open demo of NWICU. The MEDS-DEV entry therefore defines onl
 | ETL version read | 1.2.0 (config read at commit 00f55f9, identical to the 1.2.0 tag) |
 | Observed in ETL release | [NWICU_MEDS 1.2.0](../etls.md#NWICU_MEDS-1.2.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#324](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/324) (merged): Register NWICU full-data ETL and predicates |
 
 ## Evidence
 

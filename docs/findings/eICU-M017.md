@@ -22,6 +22,7 @@ nurseAssessment has rows for 13,001 and nurseCare for 13,052 of the 200,859 unit
 | Problem | [Missing data](../problems/missing/index.md) › [Table not released or not mapped](../problems/missing/table.md) (`missing:table`)<br>[Missing data](../problems/missing/index.md) › [Informative missingness](../problems/missing/informative.md) (`missing:informative`) |
 | Tables | [nurseAssessment](../datasets/eICU.md#table-nurseAssessment), [nurseCare](../datasets/eICU.md#table-nurseCare) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/eicu-code#256](https://github.com/MIT-LCP/eicu-code/issues/256) (open): The stayID covered by nurseCare is particularly few |
 
 ## Evidence
 

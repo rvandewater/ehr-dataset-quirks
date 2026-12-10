@@ -25,6 +25,7 @@ In vital_signs_04 no value is blank; unmeasured fields are 0. In a full build 59
 | Problem | [Coding systems, units and values](../problems/coding/index.md) › [Value conventions](../problems/coding/value-conventions.md) (`coding:value-conventions`)<br>[Missing data](../problems/missing/index.md) › [Informative missingness](../problems/missing/informative.md) (`missing:informative`)<br>[Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`) |
 | Tables | [vital_signs_04](../datasets/CDSL.md#table-vital_signs_04), [patient_01](../datasets/CDSL.md#table-patient_01) |
 | Verification | verified |
+| Upstream issues | [rvandewater/CDSL_MEDS#26](https://github.com/rvandewater/CDSL_MEDS/issues/26) (open): VITAL codes: no documented unit, and 0 stands for not measured |
 
 ## Evidence
 

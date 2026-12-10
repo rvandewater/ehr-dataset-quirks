@@ -22,6 +22,7 @@ The database was built from patients admitted to any of the five ICUs between 20
 | Problem | [Information leakage](../problems/leakage/index.md) › [Cohort selected on future information](../problems/leakage/cohort-selection.md) (`leakage:cohort-selection`)<br>[Missing data](../problems/missing/index.md) › [Partial cohort](../problems/missing/partial-cohort.md) (`missing:partial-cohort`) |
 | Tables | [ADMISSIONS](../datasets/PICdb.md#table-ADMISSIONS), [ICUSTAYS](../datasets/PICdb.md#table-ICUSTAYS) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#481](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481) (open): Remove ICU-only databases (PICdb, SICdb, eICU) from the ICU-transfer tasks (#449) |
 
 ## Evidence
 

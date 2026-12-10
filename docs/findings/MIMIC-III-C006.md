@@ -22,6 +22,7 @@ seq_num is documented as a priority order that affects reimbursement, but mainta
 | Problem | [Coding systems, units and values](../problems/coding/index.md) › [Value conventions](../problems/coding/value-conventions.md) (`coding:value-conventions`)<br>[Missing data](../problems/missing/index.md) › [Dropped or unmapped by the ETL](../problems/missing/etl-dropped.md) (`missing:etl-dropped`) |
 | Tables | [diagnoses_icd](../datasets/MIMIC-III.md#table-diagnoses_icd), [procedures_icd](../datasets/MIMIC-III.md#table-procedures_icd) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#355](https://github.com/MIT-LCP/mimic-code/issues/355) (closed): Relation between diagnosis and billing<br>[MIT-LCP/mimic-code#199](https://github.com/MIT-LCP/mimic-code/issues/199) (closed): Sequence in diagnoses_icd table<br>[MIT-LCP/mimic-code#24](https://github.com/MIT-LCP/mimic-code/issues/24) (closed): 47 diagnoses_icd.sequence are null. Why? |
 
 ## Evidence
 

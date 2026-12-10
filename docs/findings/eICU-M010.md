@@ -22,6 +22,7 @@ Every row of the patient table is a unit stay, so every hospital stay in eICU in
 | Problem | [Missing data](../problems/missing/index.md) › [Partial cohort](../problems/missing/partial-cohort.md) (`missing:partial-cohort`)<br>[Structure](../problems/structure/index.md) › [Definition of patients, admissions and stays](../problems/structure/stay-definition.md) (`structure:stay-definition`) |
 | Tables | [patient](../datasets/eICU.md#table-patient) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/eICU_MEDS#61](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/61) (open): ICU admissions stamped before the hospital admission (found in a MEDS-DEV audit)<br>[Medical-Event-Data-Standard/MEDS-DEV#481](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481) (open): Remove ICU-only databases (PICdb, SICdb, eICU) from the ICU-transfer tasks (#449) |
 
 ## Evidence
 

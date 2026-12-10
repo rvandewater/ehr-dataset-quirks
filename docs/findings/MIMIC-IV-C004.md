@@ -25,6 +25,7 @@ drgcodes holds two ontologies per admission where billed: HCFA, which for the MI
 | Observed in ETL release | [MIMIC_IV_MEDS 0.5.1](../etls.md#MIMIC_IV_MEDS-0.5.1) |
 | Introduced by ETL release | [MIMIC_IV_MEDS 0.2.0](../etls.md#MIMIC_IV_MEDS-0.2.0) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#1561](https://github.com/MIT-LCP/mimic-code/issues/1561) (open): Question about DRG codes in MIMIC-IV |
 
 ## Evidence
 

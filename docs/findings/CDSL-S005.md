@@ -23,6 +23,7 @@ The 2026-11 audit removed CDSL from mortality/fixed_horizon 28d, 90d and 365d ('
 | ETL version read | 0.2.0 (pinned by MEDS-DEV at ec07466) |
 | Observed in ETL release | [CDSL_MEDS 0.2.0](../etls.md#CDSL_MEDS-0.2.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#404](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/404) (merged): Task audit 2026-11 (rounds 1-2): definition fixes only, no variant files |
 
 ## Evidence
 

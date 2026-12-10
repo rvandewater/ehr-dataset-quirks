@@ -23,6 +23,7 @@ The benchmark paper reports a median ICU length of stay of 0.95 days (range up t
 | ETL version read | 0.3.0 (commit 061b892) |
 | Observed in ETL release | [HIRID_MEDS 0.3.0](../etls.md#HIRID_MEDS-0.3.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#307](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/307) (merged): Add the HIRID dataset |
 
 ## Evidence
 

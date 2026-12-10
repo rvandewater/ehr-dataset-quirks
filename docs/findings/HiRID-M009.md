@@ -24,6 +24,7 @@ The benchmark pipeline discards pharma rows with recordstatus 522, 526, 546 or 7
 | ETL version read | 0.3.0 (commit 061b892) |
 | Observed in ETL release | [HIRID_MEDS 0.3.0](../etls.md#HIRID_MEDS-0.3.0) |
 | Verification | inferred |
+| Upstream issues | [rvandewater/HIRID_MEDS#5](https://github.com/rvandewater/HIRID_MEDS/issues/5) (open): Design: unused validity/status columns in observation and pharma tables<br>[ratschlab/HIRID-ICU-Benchmark#27](https://github.com/ratschlab/HIRID-ICU-Benchmark/issues/27) (closed): Elaboration of pharma type information |
 
 ## Evidence
 

@@ -21,6 +21,7 @@ Both databases preserve the time of day, and the billed diagnoses of an admissio
 | Category | Information leakage |
 | Problem | [Information leakage](../problems/leakage/index.md) › [Split leakage and patient overlap](../problems/leakage/split.md) (`leakage:split`)<br>[Information leakage](../problems/leakage/index.md) › [De-identification artefacts](../problems/leakage/deid-artefact.md) (`leakage:deid-artefact`) |
 | Verification | unverified |
+| Upstream issues | [MIT-LCP/mimic-code#1598](https://github.com/MIT-LCP/mimic-code/issues/1598) (open): missing icustay records<br>[MIT-LCP/mimic-code#644](https://github.com/MIT-LCP/mimic-code/issues/644) (closed): Is the exact time shifted in mimic? |
 
 ## Evidence
 

@@ -24,6 +24,7 @@ The committed statistics of the 1.3.0 build show 99,900 subjects, of which 99,88
 | ETL version read | 1.3.0 (config read at commit eee739f, identical to the 1.3.0 tag) |
 | Observed in ETL release | [INSPIRE_MEDS 1.3.0](../etls.md#INSPIRE_MEDS-1.3.0) |
 | Verification | inferred |
+| Upstream issues | [rvandewater/INSPIRE_MEDS#6](https://github.com/rvandewater/INSPIRE_MEDS/issues/6) (open): 20 subjects get two MEDS_BIRTH events, exactly 5 years apart (age-band boundary) |
 
 ## Evidence
 

@@ -23,6 +23,7 @@ MIMIC-III (2001-2012) and MIMIC-IV (2008 onward) share patients from 2008 to 201
 | Problem | [Information leakage](../problems/leakage/index.md) › [Split leakage and patient overlap](../problems/leakage/split.md) (`leakage:split`) |
 | Tables | [patients](../datasets/MIMIC-IV.md#table-patients) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#1331](https://github.com/MIT-LCP/mimic-code/issues/1331) (closed): Are there duplications between patients in CareVue part of MIMIC III and patients in MIMIC IV ?<br>[MIT-LCP/mimic-code#994](https://github.com/MIT-LCP/mimic-code/issues/994) (closed): subject_ids between mimic iii and mimic iv |
 
 ## Evidence
 

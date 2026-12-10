@@ -22,6 +22,7 @@ PR #419 unlisted CDSL from 15 tasks with fewer than 10 positives or negatives in
 | ETL version read | 0.2.0 (pinned by MEDS-DEV at ec07466) |
 | Observed in ETL release | [CDSL_MEDS 0.2.0](../etls.md#CDSL_MEDS-0.2.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#419](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419) (merged): Unlist datasets from tasks with fewer than 10 positives or negatives in a split<br>[Medical-Event-Data-Standard/MEDS-DEV#341](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/341) (merged): Add the CDSL dataset |
 
 ## Evidence
 

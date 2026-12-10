@@ -23,6 +23,7 @@ The icu table of the release 'keeps only the ICU stay's times, not which unit it
 | Problem | [Structure](../problems/structure/index.md) › [Definition of patients, admissions and stays](../problems/structure/stay-definition.md) (`structure:stay-definition`)<br>[Data quality](../problems/quality/index.md) › [Events outside the stay or after death](../problems/quality/events-outside-stay.md) (`quality:events-outside-stay`)<br>[Time representation](../problems/time/index.md) › [Coarse or irregular time resolution](../problems/time/resolution.md) (`time:resolution`) |
 | Tables | [icu](../datasets/ALOTT.md#table-icu) |
 | Verification | unverified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#481](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481) (open): Remove ICU-only databases (PICdb, SICdb, eICU) from the ICU-transfer tasks (#449) |
 
 ## Evidence
 

@@ -1145,6 +1145,7 @@ Notable issues, pull requests and discussions, newest first.
 
 | Date | Item | State | Takeaway | Findings |
 |---|---|---|---|---|
+| 2026-12-10 | [rvandewater/SICdb_MEDS#32](https://github.com/rvandewater/SICdb_MEDS/issues/32): A case closed as died can have MEDS_DEATH after its DISCHARGE//&lt;state> and HOSPITAL_DISCHARGE//&lt;type> | open | Filed from this knowledge base with a concrete fix; open at the time of writing. | [SICdb-L006](../findings/SICdb-L006.md) [SICdb-L005](../findings/SICdb-L005.md) [SICdb-T007](../findings/SICdb-T007.md) |
 | 2026-12-08 | [Medical-Event-Data-Standard/MEDS-DEV#481](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481): Remove ICU-only databases (PICdb, SICdb, eICU) from the ICU-transfer tasks (#449) | open | Proposes unlisting SICdb from icu_transfer/next_24h/first_24h. | [SICdb-S004](../findings/SICdb-S004.md) |
 | 2026-12-08 | [Medical-Event-Data-Standard/MEDS-DEV#484](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/484): Fail when a dataset was built by another ETL version than the pinned one | open | Records that the SICdb pin (0.3.0) and an audit build (0.4.0) differ. | [SICdb-S001](../findings/SICdb-S001.md) |
 | 2026-12-08 | [eth-mds/ricu#82](https://github.com/eth-mds/ricu/issues/82): SICdb concept mappings: review hr source (DataID 708 vs 707) and improve resp coverage | open | Heart-rate item choice and respiratory-rate coverage. | [SICdb-Q004](../findings/SICdb-Q004.md) [SICdb-M008](../findings/SICdb-M008.md) |

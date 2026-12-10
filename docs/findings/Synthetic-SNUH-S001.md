@@ -22,6 +22,7 @@ Of 261 MEDS-DEV tasks, 189 are definable and 36 list the dataset: 12 next-result
 | ETL version read | OMOP_MEDS v0.7.0 (docs read at commit 5115be6; pinned by MEDS-DEV ec07466) |
 | Observed in ETL release | [OMOP_MEDS v0.7.0](../etls.md#OMOP_MEDS-v0.7.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#415](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/415) (merged): Synthetic-SNUH: list tasks at a cut-off of 10 positives and negatives |
 
 ## Evidence
 

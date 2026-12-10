@@ -23,6 +23,7 @@ inputevents_cv and inputevents_mv can be unioned because observations are not du
 | Problem | [Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`)<br>[Data quality](../problems/quality/index.md) › [Change of source system or practice](../problems/quality/source-system-change.md) (`quality:source-system-change`)<br>[Missing data](../problems/missing/index.md) › [Missing or unreliable links](../problems/missing/linkage.md) (`missing:linkage`) |
 | Tables | [inputevents_cv](../datasets/MIMIC-III.md#table-inputevents_cv), [inputevents_mv](../datasets/MIMIC-III.md#table-inputevents_mv), [chartevents](../datasets/MIMIC-III.md#table-chartevents), [icustays](../datasets/MIMIC-III.md#table-icustays) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#649](https://github.com/MIT-LCP/mimic-code/issues/649) (closed): the overlap ICUSTAY_ID with the difference HADM_ID<br>[MIT-LCP/mimic-code#503](https://github.com/MIT-LCP/mimic-code/issues/503) (closed): some icustay_id appear in inputevents_mv and inputevents_cv both<br>[MIT-LCP/mimic-code#288](https://github.com/MIT-LCP/mimic-code/issues/288) (closed): Multiple hadm_ids for some icustay_ids in chartevents table |
 
 ## Evidence
 

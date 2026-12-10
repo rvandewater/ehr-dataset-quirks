@@ -25,6 +25,7 @@ Lab devices were interfaced over time, so item ids below about 9600 are manually
 | Problem | [Coding systems, units and values](../problems/coding/index.md) › [Local item identifiers](../problems/coding/local-ids.md) (`coding:local-ids`)<br>[Data quality](../problems/quality/index.md) › [Change of source system or practice](../problems/quality/source-system-change.md) (`quality:source-system-change`)<br>[MEDS-DEV status](../problems/meds-dev/index.md) › [MEDS-DEV predicates](../problems/meds-dev/predicates.md) (`meds-dev:predicates`) |
 | Tables | [numericitems](../datasets/AUMCdb.md#table-numericitems) |
 | Verification | verified |
+| Upstream issues | [AmsterdamUMC/AmsterdamUMCdb#59](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/59) (closed): Duplicate measurements<br>[AmsterdamUMC/AmsterdamUMCdb#5](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/5) (closed): confused numeric items |
 
 ## Evidence
 

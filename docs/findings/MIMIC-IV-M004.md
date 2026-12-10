@@ -25,6 +25,7 @@ Emergency department observations (triage, vital signs, ED diagnoses, medication
 | ETL version read | 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical) |
 | Observed in ETL release | [MIMIC_IV_MEDS 0.5.1](../etls.md#MIMIC_IV_MEDS-0.5.1) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MIMIC_IV_MEDS#100](https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/pull/100) (open): All modality extensions in one branch, with one --extensions interface<br>[Medical-Event-Data-Standard/MIMIC_IV_MEDS#74](https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/issues/74) (open): Add optional MIMIC-IV-ED module (opt-in flag)<br>[MIT-LCP/mimic-code#1666](https://github.com/MIT-LCP/mimic-code/issues/1666) (closed): Patients have edregtime in hosp, but no intime in the ED dataset |
 
 ## Evidence
 

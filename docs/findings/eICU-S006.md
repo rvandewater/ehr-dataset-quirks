@@ -24,6 +24,7 @@ eICU remains listed for death within 1, 2, 3 and 7 days of the prediction time (
 | ETL version read | 0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines) |
 | Observed in ETL release | [eICU_MEDS 0.5.0](../etls.md#eICU_MEDS-0.5.0) |
 | Verification | inferred |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#404](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/404) (closed): Task audit 2026-11 (rounds 1-2): definition fixes only, no variant files<br>[Medical-Event-Data-Standard/MEDS-DEV#398](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/398) (open): Task audit 2026-11 (rounds 1-2): definition fixes, follow-up and death-censored variants<br>[MIT-LCP/eicu-code#121](https://github.com/MIT-LCP/eicu-code/issues/121) (closed): How to get the exact death date of each patient? |
 
 ## Evidence
 

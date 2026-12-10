@@ -24,6 +24,7 @@ ICD10_CODE_CN is the local extended ICD-10 (more specific than the standard code
 | ETL version read | 0.3.0 (commit 969c85f) |
 | Observed in ETL release | [PICdb_MEDS 0.3.0](../etls.md#PICdb_MEDS-0.3.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/PICdb_MEDS#1](https://github.com/rvandewater/PICdb_MEDS/issues/1) (open): Map PIC's extended ICD-10 codes to standard ICD-10 when equivalent (needs MEDS-Extract support) |
 
 ## Evidence
 

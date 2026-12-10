@@ -24,6 +24,7 @@ Because there is no ICU admission time, the MEDS-DEV predicate icu_admission mat
 | ETL version read | 0.5.0 (pinned by MEDS-DEV ec07466) |
 | Observed in ETL release | [Zigong_MEDS 0.5.0](../etls.md#Zigong_MEDS-0.5.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#338](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/338) (merged): Add the Zigong dataset |
 
 ## Evidence
 

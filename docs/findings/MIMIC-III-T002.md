@@ -22,6 +22,7 @@ MIMIC-III publishes no year or year group. Maintainers suggest icustays.dbsource
 | Problem | [Time representation](../problems/time/index.md) › [Date shifting](../problems/time/date-shifted.md) (`time:date-shifted`)<br>[Data quality](../problems/quality/index.md) › [Change of source system or practice](../problems/quality/source-system-change.md) (`quality:source-system-change`) |
 | Tables | [icustays](../datasets/MIMIC-III.md#table-icustays), [transfers](../datasets/MIMIC-III.md#table-transfers) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#538](https://github.com/MIT-LCP/mimic-code/issues/538) (closed): Is there any way to determine the patient's hospitalization year?<br>[MIT-LCP/mimic-code#442](https://github.com/MIT-LCP/mimic-code/issues/442) (closed): Date Shift - Ordered Admissions |
 
 ## Evidence
 

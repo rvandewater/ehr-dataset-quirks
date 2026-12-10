@@ -22,6 +22,7 @@ dtBaseline has ICU_discharge_time but no ICU entry time, and the ETL emits ICU_D
 | Problem | [Missing data](../problems/missing/index.md) › [Clinical concept absent or not identifiable](../problems/missing/concept-absent.md) (`missing:concept-absent`)<br>[Structure](../problems/structure/index.md) › [Definition of patients, admissions and stays](../problems/structure/stay-definition.md) (`structure:stay-definition`) |
 | Tables | [dtBaseline](../datasets/Zigong.md#table-dtBaseline), [dtTransfer](../datasets/Zigong.md#table-dtTransfer) |
 | Verification | verified |
+| Upstream issues | [rvandewater/Zigong_MEDS#2](https://github.com/rvandewater/Zigong_MEDS/issues/2) (open): Emit ICU admission events (derive ICU stays from dtTransfer) |
 
 ## Evidence
 

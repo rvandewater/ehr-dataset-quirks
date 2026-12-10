@@ -25,6 +25,7 @@ Data reach the eICU warehouse only where an interface exists. The paper's comple
 | Problem | [Missing data](../problems/missing/index.md) › [Informative missingness](../problems/missing/informative.md) (`missing:informative`)<br>[Missing data](../problems/missing/index.md) › [Table not released or not mapped](../problems/missing/table.md) (`missing:table`)<br>[Data quality](../problems/quality/index.md) › [Change of source system or practice](../problems/quality/source-system-change.md) (`quality:source-system-change`) |
 | Tables | [hospital](../datasets/eICU.md#table-hospital) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/eicu-code#256](https://github.com/MIT-LCP/eicu-code/issues/256) (open): The stayID covered by nurseCare is particularly few |
 
 ## Evidence
 

@@ -24,6 +24,7 @@ Lab result codes are LAB//RESULT//&lt;PROC_ID>//&lt;COMPONENT_NAME>: the Epic pa
 | ETL version read | 0.2.0 (pinned by MEDS-DEV at ec07466) |
 | Observed in ETL release | [ALOTT_MEDS 0.2.0](../etls.md#ALOTT_MEDS-0.2.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#340](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/340) (merged): Add the ALOTT dataset |
 
 ## Evidence
 

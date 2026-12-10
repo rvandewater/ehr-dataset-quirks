@@ -111,6 +111,11 @@ findings:
   - {id: eICU-T014, relation: related_to}
   verification: verified
   date_checked: '2026-12-08'
+  status: resolved
+  resolved_by: ['https://github.com/Medical-Event-Data-Standard/eICU_MEDS/pull/60']
+  resolved_note: >-
+    Since eICU_MEDS 0.5.0 MEDS_DEATH is at the earlier of the Expired ICU discharge and the hospital discharge.
+    MEDS-DEV still pins 0.4.0: see eICU-S004.
 - id: eICU-L005
   title: Deaths are recorded only up to hospital discharge; there is no post-discharge follow-up
   statement: >-
@@ -1452,6 +1457,9 @@ findings:
   - {id: eICU-S001, relation: related_to}
   verification: verified
   date_checked: '2026-12-08'
+  status: resolved
+  resolved_by: ['https://github.com/Medical-Event-Data-Standard/eICU_MEDS/pull/20']
+  resolved_note: Cancelled orders have their own code since eICU_MEDS 0.5.0.
 - id: eICU-E004
   title: >-
     ETL releases before 0.1.0 produced empty vital events, multiple births and wrong birth dates
@@ -1474,6 +1482,9 @@ findings:
   supported_by: [EV-0378, EV-0379, EV-0234]
   verification: verified
   date_checked: '2026-12-08'
+  status: resolved
+  resolved_by: ['https://github.com/Medical-Event-Data-Standard/eICU_MEDS/pull/8']
+  resolved_note: 'Fixed in eICU_MEDS 0.1.0 (also issues #13, #17).'
 - id: eICU-E005
   title: The ETL's leakage document lags the 0.5.0 code on death timing and cancelled orders
   statement: >-

@@ -25,6 +25,7 @@ An open, unanswered report on v3.1 finds that the share of ICU stays with no row
 | Problem | [Missing data](../problems/missing/index.md) › [Table not released or not mapped](../problems/missing/table.md) (`missing:table`)<br>[Data quality](../problems/quality/index.md) › [Change of source system or practice](../problems/quality/source-system-change.md) (`quality:source-system-change`)<br>[Missing data](../problems/missing/index.md) › [Informative missingness](../problems/missing/informative.md) (`missing:informative`) |
 | Tables | [inputevents](../datasets/MIMIC-IV.md#table-inputevents), [ingredientevents](../datasets/MIMIC-IV.md#table-ingredientevents), [procedureevents](../datasets/MIMIC-IV.md#table-procedureevents) |
 | Verification | unverified |
+| Upstream issues | [MIT-LCP/mimic-code#2187](https://github.com/MIT-LCP/mimic-code/issues/2187) (open): Stay-level absence of inputevents, ingredientevents, and procedureevents in post-2020 admissions |
 
 ## Evidence
 

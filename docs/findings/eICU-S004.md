@@ -28,6 +28,7 @@ Tasks that close a window at ICU discharge (in-ICU mortality) or predict at ICU 
 | Observed in ETL release | [eICU_MEDS 0.5.0](../etls.md#eICU_MEDS-0.5.0) |
 | Fixed or mitigated by ETL release | [eICU_MEDS 0.5.0](../etls.md#eICU_MEDS-0.5.0) |
 | Verification | inferred |
+| Upstream issues | [Medical-Event-Data-Standard/eICU_MEDS#23](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/23) (closed): MEDS_DEATH timing: for ICU deaths, the hospital-discharge timestamp can fall after the ICU discharge |
 
 ## Evidence
 
@@ -55,7 +56,6 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-- Related: [eICU-L004](eICU-L004.md) ([eICU-CRD](../datasets/eICU.md)) MEDS_DEATH time: ICU discharge for most ICU deaths since ETL 0.5.0, hospital discharge before
 - Related: [eICU-S001](eICU-S001.md) ([eICU-CRD](../datasets/eICU.md)) MEDS-DEV pins eICU-MEDS 0.4.0 while the latest release is 0.5.0, which moves deaths and medication codes
 - Related: [MEDS-DEV-L001](MEDS-DEV-L001.md) ([MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md)) In-hospital mortality tasks miss deaths stamped after the discharge that ends the stay
 - Related: [MEDS-DEV-T009](MEDS-DEV-T009.md) ([MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md)) Repeated triggers (every/until) run to the end of the record when no 'until' event follows
@@ -82,7 +82,7 @@ Other datasets with findings under [`leakage:death-source`](../problems/leakage/
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-L002](K-MIMIC-L002.md) Every deceased subject has events after the death time; [K-MIMIC-L003](K-MIMIC-L003.md) 26 admissions flagged as in-hospital deaths have no death time and look alive in MEDS; [K-MIMIC-L005](K-MIMIC-L005.md) Only in-hospital deaths are recorded; 82 of 88 death times fall after ICU discharge; [K-MIMIC-L004](K-MIMIC-L004.md) The discharge location carries the outcome: HOSPITAL_DISCHARGE//Died
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L007](OMOP-L007.md) Deaths without a time are placed at 23:59:59, after any same-day discharge
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-L001](MEDS-DEV-L001.md) In-hospital mortality tasks miss deaths stamped after the discharge that ends the stay; [MEDS-DEV-L002](MEDS-DEV-L002.md) 'death' defaults to MEDS_DEATH, but datasets may override it and its meaning differs by dataset; [MEDS-DEV-L003](MEDS-DEV-L003.md) With date-only deaths, post-discharge mortality counts in-hospital deaths and the dead stay in discharge cohorts; [MEDS-DEV-M003](MEDS-DEV-M003.md) A death inside the target window counts as 'no outcome' for readmission, diagnosis and progression tasks; and 1 more
-- *This dataset*: [eICU-L004](eICU-L004.md), [eICU-L005](eICU-L005.md), [eICU-L006](eICU-L006.md)
+- *This dataset*: [eICU-L005](eICU-L005.md), [eICU-L006](eICU-L006.md)
 
 Other datasets with findings under [`etl:version-drift`](../problems/etl/version-drift.md) (19):
 
@@ -105,7 +105,7 @@ Other datasets with findings under [`etl:version-drift`](../problems/etl/version
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E002](K-MIMIC-E002.md) The two MEDS conversions differ in codes, lab timing, units, identifiers and splits; [K-MIMIC-E004](K-MIMIC-E004.md) No released version of K_MIMIC_MEDS exists; MEDS-DEV PR #372 pins an unpublished 0.1.0
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-E002](OMOP-E002.md) OMOP_MEDS changed codes and times in 0.7.0; results from 0.6.x builds are not comparable; [OMOP-C003](OMOP-C003.md) Units: a code modifier from unit concept or source value; before 0.7.0 the unit was a concept_id; [OMOP-E001](OMOP-E001.md) meds_etl is superseded: last release 0.3.11 (2025-07), MEDS 0.3.3 only; [OMOP-T001](OMOP-T001.md) Time rules of 0.7.0: unknown times go to 23:59:59 for point events and ends, 00:00 for visit and period starts
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C005](MEDS-DEV-C005.md) Lab predicates are exact code strings that embed item and unit, so an ETL rename silently empties them; [MEDS-DEV-S006](MEDS-DEV-S006.md) Predicate files are written for one pinned ETL release, but nothing checks which release built the data; [MEDS-DEV-S007](MEDS-DEV-S007.md) Results on a removed or changed task are not comparable: task names carry no version; [MEDS-DEV-S013](MEDS-DEV-S013.md) The same task file can give different cohorts under different ACES versions, and a file cannot state its version; and 1 more
-- *This dataset*: [eICU-L004](eICU-L004.md), [eICU-E003](eICU-E003.md), [eICU-E004](eICU-E004.md), [eICU-E005](eICU-E005.md), [eICU-S001](eICU-S001.md)
+- *This dataset*: [eICU-E005](eICU-E005.md), [eICU-S001](eICU-S001.md)
 
 Other datasets with findings under [`meds-dev:task-support`](../problems/meds-dev/task-support.md) (20):
 

@@ -23,6 +23,7 @@ Every NWICU subject had an ICU admission in the cohort period, but the release a
 | ETL version read | 1.2.0 pinned |
 | Observed in ETL release | [NWICU_MEDS 1.2.0](../etls.md#NWICU_MEDS-1.2.0) |
 | Verification | inferred |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#481](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481) (open): Remove ICU-only databases (PICdb, SICdb, eICU) from the ICU-transfer tasks (#449) |
 
 ## Evidence
 

@@ -24,6 +24,7 @@ The hospital system pushes laboratory results into MetaVision, so many labs appe
 | ETL version read | 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical) |
 | Observed in ETL release | [MIMIC_IV_MEDS 0.5.1](../etls.md#MIMIC_IV_MEDS-0.5.1) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#1781](https://github.com/MIT-LCP/mimic-code/issues/1781) (open): Heights and Weights in MIMIC-IV v2.2 |
 
 ## Evidence
 

@@ -22,6 +22,7 @@ Treatments and diagnoses are drop-down lists of active items that staff re-recor
 | Problem | [Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`)<br>[Coding systems, units and values](../problems/coding/index.md) › [Value conventions](../problems/coding/value-conventions.md) (`coding:value-conventions`) |
 | Tables | [treatment](../datasets/eICU.md#table-treatment), [diagnosis](../datasets/eICU.md#table-diagnosis) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/eicu-code#171](https://github.com/MIT-LCP/eicu-code/issues/171) (open): Duplicates in Treatment table<br>[MIT-LCP/eicu-code#114](https://github.com/MIT-LCP/eicu-code/issues/114) (closed): False/True activeupondischarge |
 
 ## Evidence
 

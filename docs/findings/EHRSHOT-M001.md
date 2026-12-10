@@ -22,6 +22,7 @@ The release contains no note text or images. The chest X-ray findings task uses 
 | Problem | [Missing data](../problems/missing/index.md) › [Missing modality](../problems/missing/modality.md) (`missing:modality`)<br>[MEDS-DEV status](../problems/meds-dev/index.md) › [MEDS-DEV task support](../problems/meds-dev/task-support.md) (`meds-dev:task-support`) |
 | Tables | [note](../datasets/EHRSHOT.md#table-note) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#393](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/393) (open): Support tasks whose labels are supplied by the dataset |
 
 ## Evidence
 

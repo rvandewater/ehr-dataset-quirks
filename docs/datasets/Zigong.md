@@ -728,6 +728,7 @@ Notable issues, pull requests and discussions, newest first.
 
 | Date | Item | State | Takeaway | Findings |
 |---|---|---|---|---|
+| 2026-12-10 | [rvandewater/Zigong_MEDS#34](https://github.com/rvandewater/Zigong_MEDS/issues/34): Two stay-level outcome fields reach model inputs: INFECTION_SITE at admission and Status_Discharge on every diagnosis | open | Filed from this knowledge base with a concrete fix; open at the time of writing. | [Zigong-L002](../findings/Zigong-L002.md) [Zigong-L004](../findings/Zigong-L004.md) |
 | 2026-12-08 | [Medical-Event-Data-Standard/MEDS-DEV#484](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/484): Fail when a dataset was built by another ETL version than the pinned one | open | Pinned ETL version (0.5.0 for Zigong) would become enforced. | [Zigong-S006](../findings/Zigong-S006.md) |
 | 2026-12-05 | [Medical-Event-Data-Standard/MEDS-DEV#419](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419): Unlist datasets from tasks with fewer than 10 positives or negatives in a split | merged | Five Zigong pairs unlisted for too few labels in a split. | [Zigong-S002](../findings/Zigong-S002.md) |
 | 2026-11-30 | [rvandewater/Zigong_MEDS#31](https://github.com/rvandewater/Zigong_MEDS/pull/31): Emit MEDS_BIRTH at admission minus age | merged | 0.7.0 adds a pseudo birth event; ages above 89 are random. | [Zigong-E001](../findings/Zigong-E001.md) [Zigong-T005](../findings/Zigong-T005.md) |

@@ -22,6 +22,7 @@ unitVisitNumber counts unit stays within a hospital stay including step-down uni
 | Problem | [Structure](../problems/structure/index.md) › [Definition of patients, admissions and stays](../problems/structure/stay-definition.md) (`structure:stay-definition`)<br>[Missing data](../problems/missing/index.md) › [Partial cohort](../problems/missing/partial-cohort.md) (`missing:partial-cohort`) |
 | Tables | [patient](../datasets/eICU.md#table-patient) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/eicu-code#16](https://github.com/MIT-LCP/eicu-code/issues/16) (closed): get data with patients' all 1st patientunitstayid (icustay_id) |
 
 ## Evidence
 

@@ -23,6 +23,7 @@ The documentation says only 'ICD-10'; the shipped dictionary is the US ICD-10-CM
 | Problem | [Coding systems, units and values](../problems/coding/index.md) › [Standard vocabularies](../problems/coding/standard-vocab.md) (`coding:standard-vocab`)<br>[Coding systems, units and values](../problems/coding/index.md) › [Value conventions](../problems/coding/value-conventions.md) (`coding:value-conventions`)<br>[Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`) |
 | Tables | [diagnosis_er_02](../datasets/CDSL.md#table-diagnosis_er_02), [diagnosis_hosp_03](../datasets/CDSL.md#table-diagnosis_hosp_03) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#387](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/387) (merged): Datasets: predicates, pins and build commands for the 2026-11 ETL releases |
 
 ## Evidence
 

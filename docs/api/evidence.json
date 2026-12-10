@@ -23370,7 +23370,6 @@
    "summary": "Comment of 2026-11-27: ICU_DISCHARGE//Expired//Death is a top-10 SHAP feature of readmission/icu/30d; 10,905 such events among 192,795 ICU discharges. Demo counts: of 121 ICU deaths with MEDS_DEATH, 76 same time, 35 after (1 min-5 h), 10 before the Expired ICU discharge. 'On the demo, that task gets 35 positives as built, versus 56 when Expired ICU discharges are not treated as discharges'; readmission cohort comment with 10,905 ICU_DISCHARGE//Expired//Death events. ICU deaths stamped after the ICU discharge in builds up to 0.4.0; effect on in-ICU mortality and ICU readmission cohorts. Readmission and in-ICU mortality cohort effects of death timing.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0211",
    "supports": [
-    "eICU-L004",
     "eICU-L003",
     "eICU-S004"
    ],
@@ -23386,9 +23385,7 @@
    "accessed": "2026-12-08",
    "summary": "README 'Death / When': timing rule and table of the 14,623 deaths by where MEDS_DEATH is timed.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0212",
-   "supports": [
-    "eICU-L004"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -23401,9 +23398,7 @@
    "accessed": "2026-12-08",
    "summary": "time_of_death expression: earlier of unit and hospital discharge if exactly one Expired unit stay, else hospital discharge, only if hospitaldischargestatus == 'Expired'. time_of_death expression (0.5.0 timing rule).",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0213",
-   "supports": [
-    "eICU-L004"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -23416,9 +23411,7 @@
    "accessed": "2026-12-08",
    "summary": "PR 'Time MEDS_DEATH at the earlier of the Expired ICU discharge and the hospital discharge', merged 2026-11-27.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0214",
-   "supports": [
-    "eICU-L004"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -23740,7 +23733,6 @@
    "supports": [
     "eICU-L009",
     "eICU-M010",
-    "eICU-E004",
     "eICU-S004",
     "eICU-S007",
     "eICU-S008"
@@ -25911,9 +25903,7 @@
    "accessed": "2026-12-08",
    "summary": "'Cancelled medication orders' section with counts and the timing rule.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0375",
-   "supports": [
-    "eICU-E003"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -25926,9 +25916,7 @@
    "accessed": "2026-12-08",
    "summary": "Analysis of cancelled orders: stop offset 0 on 47.2% of cancelled vs 1.7% of live orders; median stop minus start 60 min vs 1,431 min.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0376",
-   "supports": [
-    "eICU-E003"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -25941,9 +25929,7 @@
    "accessed": "2026-12-08",
    "summary": "0.5.0 breaking change: ORDER at order time, ORDER_CANCELLED at unit discharge.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0377",
-   "supports": [
-    "eICU-E003"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {
@@ -25957,7 +25943,6 @@
    "summary": "'Migrate to MEDS-Extract 0.7, and fix four data-correctness defects' with before/after aggregates. Demo build: 2,174 subjects.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0378",
    "supports": [
-    "eICU-E004",
     "eICU-I003"
    ],
    "contradicts": []
@@ -25972,9 +25957,7 @@
    "accessed": "2026-12-08",
    "summary": "27,413 subjects with more than one MEDS_BIRTH on the full extraction; closed as fixed. Multiple MEDS_BIRTH events per subject and empty vital-sign events are fixed since ETL 0.1.0; current builds have at most one birth per subject.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0379",
-   "supports": [
-    "eICU-E004"
-   ],
+   "supports": [],
    "contradicts": []
   },
   {

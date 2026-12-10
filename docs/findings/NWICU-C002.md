@@ -22,6 +22,7 @@ The landing page says labs, prescriptions, vitals and procedures were mapped to 
 | Problem | [Coding systems, units and values](../problems/coding/index.md) › [Standard vocabularies](../problems/coding/standard-vocab.md) (`coding:standard-vocab`)<br>[Data quality](../problems/quality/index.md) › [Documentation disagrees with data or code](../problems/quality/documentation-drift.md) (`quality:documentation-drift`) |
 | Tables | [d_labitems](../datasets/NWICU.md#table-d_labitems), [d_items](../datasets/NWICU.md#table-d_items) |
 | Verification | verified |
+| Upstream issues | [rvandewater/NWICU_MEDS#5](https://github.com/rvandewater/NWICU_MEDS/pull/5) (merged): Describe every code family and add NDC and inferred LOINC parent codes<br>[MIT-LCP/mimic-code#1930](https://github.com/MIT-LCP/mimic-code/pull/1930) (open): Updates concept mappings for MIMIC-IV and NW datasets. |
 
 ## Evidence
 

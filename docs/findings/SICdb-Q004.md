@@ -26,6 +26,7 @@ Release 1.0.6 fixed 'the invalid mapping of the ecg heart rate signal' (DataID 7
 | ETL version read | 0.4.0 (commit 2621a12) |
 | Observed in ETL release | [SICdb_MEDS 0.4.0](../etls.md#SICdb_MEDS-0.4.0) |
 | Verification | verified |
+| Upstream issues | [eth-mds/ricu#82](https://github.com/eth-mds/ricu/issues/82) (open): SICdb concept mappings: review hr source (DataID 708 vs 707) and improve resp coverage |
 
 ## Evidence
 

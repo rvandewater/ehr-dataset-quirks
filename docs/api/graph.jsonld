@@ -55313,62 +55313,6 @@
    ]
   },
   {
-   "id": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/",
-   "type": [
-    "schema:Claim",
-    "q:Finding"
-   ],
-   "name": "MEDS_DEATH time: ICU discharge for most ICU deaths since ETL 0.5.0, hospital discharge before",
-   "description": "eICU records no death time; the only information is the discharge status with the discharge offsets. Up to ETL 0.4.0 MEDS_DEATH was stamped at hospital discharge, which for patients who died in the ICU could fall after the ICU discharge (35 of 121 demo ICU deaths, 1 minute to 5 hours later). Since 0.5.0 the death is stamped at the earlier of the Expired ICU discharge and the hospital discharge when the hospital stay has exactly one Expired unit stay, and at hospital discharge otherwise. On the full release 3,427 of 14,623 deaths moved earlier (median 129 min); 880 deaths stay at a hospital discharge the source records before the ICU discharge.",
-   "notation": "eICU-L004",
-   "severity": "high",
-   "scope": "etl",
-   "verification": "verified",
-   "category": "Information leakage",
-   "mitigation": "Use a build of ETL 0.5.0 or later for tasks whose window closes at ICU discharge; with older builds use ICU_DISCHARGE//Expired//* as the in-ICU death marker.",
-   "dateChecked": "2026-12-08",
-   "about": [
-    "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/#version-2.0",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/#table-patient"
-   ],
-   "instanceOf": [
-    "https://www.rpvandewater.com/ehr-dataset-quirks/problems/leakage/death-source/",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/problems/etl/design-choice/",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/problems/etl/version-drift/"
-   ],
-   "supportedBy": [
-    "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0212",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0213",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0211",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0214"
-   ],
-   "affects": [
-    "https://www.rpvandewater.com/ehr-dataset-quirks/tasks/#mortality-in_icu",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/tasks/#readmission-icu",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/tasks/mortality/decompensation/icu_hourly_24h/"
-   ],
-   "observedIn": [
-    "https://www.rpvandewater.com/ehr-dataset-quirks/etls/#eICU_MEDS-0.5.0"
-   ],
-   "mitigatedBy": [
-    "https://www.rpvandewater.com/ehr-dataset-quirks/etls/#eICU_MEDS-0.5.0"
-   ],
-   "relatedTo": [
-    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L005/",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L006/",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S004/",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S001/",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-T014/",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E005/"
-   ],
-   "limits": [
-    "https://www.rpvandewater.com/ehr-dataset-quirks/capabilities/icu_discharge/",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/capabilities/death/",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/capabilities/in_hospital_death/"
-   ]
-  },
-  {
    "id": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L005/",
    "type": [
     "schema:Claim",
@@ -55383,11 +55327,6 @@
    "category": "Information leakage",
    "mitigation": "Restrict mortality labels to in-hospital or in-ICU death, or treat post-discharge outcome as censored.",
    "dateChecked": "2026-12-08",
-   "relatedTo": [
-    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S006/",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S002/"
-   ],
    "about": [
     "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/",
     "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/#version-2.0",
@@ -55405,6 +55344,10 @@
    ],
    "affects": [
     "https://www.rpvandewater.com/ehr-dataset-quirks/tasks/#mortality-fixed_horizon"
+   ],
+   "relatedTo": [
+    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S006/",
+    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S002/"
    ],
    "sameProblemAs": [
     "https://www.rpvandewater.com/ehr-dataset-quirks/findings/HiRID-L002/",
@@ -55545,7 +55488,6 @@
    "category": "Information leakage",
    "dateChecked": "2026-12-08",
    "relatedTo": [
-    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/",
     "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L011/"
    ],
    "about": [
@@ -55666,7 +55608,6 @@
    ],
    "relatedTo": [
     "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-M005/",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/",
     "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-T010/"
    ],
    "limits": [
@@ -55929,8 +55870,7 @@
     "https://www.rpvandewater.com/ehr-dataset-quirks/etls/#eICU_MEDS-0.5.0"
    ],
    "relatedTo": [
-    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-T010/",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/"
+    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-T010/"
    ],
    "limits": [
     "https://www.rpvandewater.com/ehr-dataset-quirks/capabilities/hospital_discharge/",
@@ -57415,10 +57355,6 @@
    "verification": "verified",
    "category": "Time and structure",
    "dateChecked": "2026-12-08",
-   "relatedTo": [
-    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-T005/"
-   ],
    "about": [
     "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/",
     "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/#version-2.0",
@@ -57431,6 +57367,9 @@
    "supportedBy": [
     "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0293",
     "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0294"
+   ],
+   "relatedTo": [
+    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-T005/"
    ],
    "limits": [
     "https://www.rpvandewater.com/ehr-dataset-quirks/capabilities/hospital_discharge/",
@@ -58020,92 +57959,6 @@
    ]
   },
   {
-   "id": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/",
-   "type": [
-    "schema:Claim",
-    "q:Finding"
-   ],
-   "name": "Cancelled medication orders: asserted as started before 0.5.0, separate ORDER_CANCELLED code since",
-   "description": "drugOrderCancelled is 'Yes' on 205,273 of 7,301,853 medication rows (2.8%); the source does not say whether a dose was given before cancellation nor when the order was cancelled. Up to ETL 0.4.0 these rows emitted START and END like any order. Since 0.5.0 every order emits MEDICATION//ORDER at drugOrderOffset; cancelled orders emit no START/END but MEDICATION//ORDER_CANCELLED at unit discharge (or their own order or start time if later), so that a prediction during the stay cannot see a future cancellation.",
-   "notation": "eICU-E003",
-   "severity": "medium",
-   "scope": "etl",
-   "verification": "verified",
-   "category": "ETL particulars",
-   "dateChecked": "2026-12-08",
-   "relatedTo": [
-    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L008/",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L015/",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S001/",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E005/"
-   ],
-   "about": [
-    "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/#version-2.0",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/#table-medication"
-   ],
-   "instanceOf": [
-    "https://www.rpvandewater.com/ehr-dataset-quirks/problems/etl/design-choice/",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/problems/etl/version-drift/",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/problems/leakage/end-of-stay-timestamp/"
-   ],
-   "supportedBy": [
-    "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0375",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0376",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0377"
-   ],
-   "observedIn": [
-    "https://www.rpvandewater.com/ehr-dataset-quirks/etls/#eICU_MEDS-0.5.0"
-   ],
-   "mitigatedBy": [
-    "https://www.rpvandewater.com/ehr-dataset-quirks/etls/#eICU_MEDS-0.5.0"
-   ],
-   "limits": [
-    "https://www.rpvandewater.com/ehr-dataset-quirks/capabilities/end_of_record/",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/capabilities/label_leak_families/"
-   ]
-  },
-  {
-   "id": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E004/",
-   "type": [
-    "schema:Claim",
-    "q:Finding"
-   ],
-   "name": "ETL releases before 0.1.0 produced empty vital events, multiple births and wrong birth dates",
-   "description": "The migration to MEDS-Extract 0.7 (released as 0.1.0 on 2026-10-26) fixed four defects of 0.0.1/0.0.2: every vital-table row emitted events for all vital columns whether filled or not (69.8% of vital events had no value; total rows fell from 2.71 billion to about 0.88 billion), 27,413 subjects had more than one MEDS_BIRTH, birth dates were off by a year in the wrong direction (21 subjects born after admission), and weight/height events without values. Lab results also moved from draw time to revised time. Results from builds older than 0.1.0 are not comparable with current builds.",
-   "notation": "eICU-E004",
-   "severity": "medium",
-   "scope": "etl",
-   "verification": "verified",
-   "category": "ETL particulars",
-   "dateChecked": "2026-12-08",
-   "about": [
-    "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/#version-2.0",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/#table-vitalPeriodic",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/#table-vitalAperiodic",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/#table-patient"
-   ],
-   "instanceOf": [
-    "https://www.rpvandewater.com/ehr-dataset-quirks/problems/etl/version-drift/",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/problems/etl/known-bug/"
-   ],
-   "supportedBy": [
-    "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0378",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0379",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0234"
-   ],
-   "observedIn": [
-    "https://www.rpvandewater.com/ehr-dataset-quirks/etls/#eICU_MEDS-0.5.0"
-   ],
-   "mitigatedBy": [
-    "https://www.rpvandewater.com/ehr-dataset-quirks/etls/#eICU_MEDS-0.1.0"
-   ],
-   "limits": [
-    "https://www.rpvandewater.com/ehr-dataset-quirks/capabilities/birth/"
-   ]
-  },
-  {
    "id": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E005/",
    "type": [
     "schema:Claim",
@@ -58135,10 +57988,6 @@
    ],
    "observedIn": [
     "https://www.rpvandewater.com/ehr-dataset-quirks/etls/#eICU_MEDS-0.5.0"
-   ],
-   "relatedTo": [
-    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/"
    ]
   },
   {
@@ -58242,12 +58091,6 @@
    "category": "MEDS-DEV status",
    "mitigation": "Record the dataset_version in metadata/dataset.json with every result and compare only like with like.",
    "dateChecked": "2026-12-08",
-   "relatedTo": [
-    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S004/",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MEDS-DEV-S006/"
-   ],
    "about": [
     "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/",
     "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/#version-2.0",
@@ -58271,6 +58114,10 @@
    ],
    "observedIn": [
     "https://www.rpvandewater.com/ehr-dataset-quirks/etls/#eICU_MEDS-0.5.0"
+   ],
+   "relatedTo": [
+    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S004/",
+    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MEDS-DEV-S006/"
    ],
    "sameProblemAs": [
     "https://www.rpvandewater.com/ehr-dataset-quirks/findings/SICdb-S001/",
@@ -58356,7 +58203,6 @@
    "mitigation": "Build eICU with ETL 0.5.0 or later for these tasks, and state the version.",
    "dateChecked": "2026-12-08",
    "relatedTo": [
-    "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/",
     "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S001/",
     "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MEDS-DEV-L001/",
     "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MEDS-DEV-T009/",

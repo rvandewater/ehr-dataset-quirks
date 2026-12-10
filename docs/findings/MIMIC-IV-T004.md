@@ -23,6 +23,7 @@ Columns with the suffix 'time' are resolved to the minute and those with the suf
 | Problem | [Time representation](../problems/time/index.md) › [Date-only events](../problems/time/date-only.md) (`time:date-only`)<br>[Time representation](../problems/time/index.md) › [Placeholder times (midnight, offset zero)](../problems/time/placeholder-timestamps.md) (`time:placeholder-timestamps`)<br>[Time representation](../problems/time/index.md) › [Coarse or irregular time resolution](../problems/time/resolution.md) (`time:resolution`) |
 | Tables | [omr](../datasets/MIMIC-IV.md#table-omr), [procedures_icd](../datasets/MIMIC-IV.md#table-procedures_icd), [hcpcsevents](../datasets/MIMIC-IV.md#table-hcpcsevents), [patients](../datasets/MIMIC-IV.md#table-patients), [microbiologyevents](../datasets/MIMIC-IV.md#table-microbiologyevents), [chartevents](../datasets/MIMIC-IV.md#table-chartevents) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MIMIC_IV_MEDS#65](https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/issues/65#issuecomment-7576853169) (open): Comment: Remaining part of #65: omr and date-only pharmacy times at end of day |
 
 ## Evidence
 

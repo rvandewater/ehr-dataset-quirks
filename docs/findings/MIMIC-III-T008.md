@@ -24,6 +24,7 @@ icustays is derived from transfers; 'the hospital and ICU databases are not intr
 | Problem | [Structure](../problems/structure/index.md) › [Definition of patients, admissions and stays](../problems/structure/stay-definition.md) (`structure:stay-definition`)<br>[Missing data](../problems/missing/index.md) › [Missing or unreliable links](../problems/missing/linkage.md) (`missing:linkage`) |
 | Tables | [icustays](../datasets/MIMIC-III.md#table-icustays), [transfers](../datasets/MIMIC-III.md#table-transfers) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#874](https://github.com/MIT-LCP/mimic-code/issues/874) (closed): Death in ICU<br>[MIT-LCP/mimic-code#649](https://github.com/MIT-LCP/mimic-code/issues/649) (closed): the overlap ICUSTAY_ID with the difference HADM_ID<br>[MIT-LCP/mimic-code#288](https://github.com/MIT-LCP/mimic-code/issues/288) (closed): Multiple hadm_ids for some icustay_ids in chartevents table |
 
 ## Evidence
 

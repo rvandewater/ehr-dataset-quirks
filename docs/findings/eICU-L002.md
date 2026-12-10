@@ -26,6 +26,7 @@ The MEDS subject_id is the hospital stay (patienthealthsystemstayid), not the pa
 | ETL version read | 0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines) |
 | Observed in ETL release | [eICU_MEDS 0.5.0](../etls.md#eICU_MEDS-0.5.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/eICU_MEDS#36](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/pull/36) (closed): Document data and time leakage across the pipeline<br>[Medical-Event-Data-Standard/eICU_MEDS#63](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/63) (open): subject_splits put stays of the same patient (uniquepid) in train and held_out; split by patient and emit uniquepid |
 
 ## Evidence
 

@@ -28,6 +28,7 @@ STARR-OMOP stores an unknown time of day as 00:00:00 rather than a null datetime
 | Introduced by ETL release | [OMOP_MEDS 0.1.0](../etls.md#OMOP_MEDS-0.1.0) |
 | Fixed or mitigated by ETL release | [OMOP_MEDS v0.7.0](../etls.md#OMOP_MEDS-v0.7.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/OMOP_MEDS#54](https://github.com/rvandewater/OMOP_MEDS/issues/54) (closed): Midnight-filled datetimes are kept at 00:00:00<br>[rvandewater/OMOP_MEDS#125](https://github.com/rvandewater/OMOP_MEDS/issues/125) (open): Default build keeps midnight-filled times at 00:00:00: warn loudly (or default to auto) when the source looks midnight-filled |
 
 ## Evidence
 

@@ -24,6 +24,7 @@ HiRID rows have no unit column for observations: the unit is one value per varia
 | ETL version read | 0.3.0 (commit 061b892) |
 | Observed in ETL release | [HIRID_MEDS 0.3.0](../etls.md#HIRID_MEDS-0.3.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/HIRID_MEDS#18](https://github.com/rvandewater/HIRID_MEDS/pull/18) (merged): Write each code's unit into metadata/codes.parquet |
 
 ## Evidence
 

@@ -25,6 +25,7 @@ noteevents holds 2,083,180 deidentified notes (nursing and physician notes, radi
 | ETL version read | 0.0.2 (commit ceae407) |
 | Observed in ETL release | [MIMIC_III_MEDS 0.0.2](../etls.md#MIMIC_III_MEDS-0.0.2) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#354](https://github.com/MIT-LCP/mimic-code/issues/354) (closed): CHARTDATE timestamp ambiguity |
 
 ## Evidence
 

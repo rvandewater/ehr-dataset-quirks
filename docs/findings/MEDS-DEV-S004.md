@@ -22,6 +22,7 @@ Task files leave dataset-specific predicates as ??? and each dataset's predicate
 | Tables | [predicates.yaml](../datasets/MEDS-DEV.md#table-predicates.yaml), [task predicates block](../datasets/MEDS-DEV.md#table-task-predicates-block) |
 | ETL version read | MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1 |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#375](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/375) (merged): Add 215 literature-cited tasks and diagnosis-group predicates; pin ACES 0.8.2 |
 
 ## Evidence
 

@@ -23,6 +23,7 @@ Which datasets a task supports is a list in the task file's metadata block, intr
 | Tables | [supported_datasets](../datasets/MEDS-DEV.md#table-supported_datasets) |
 | ETL version read | MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1 |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#60](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/60) (closed): We need a codified way to indicate what datasets are suitable for what tasks |
 
 ## Evidence
 

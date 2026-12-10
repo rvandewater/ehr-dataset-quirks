@@ -56,12 +56,12 @@ Repository: [Medical-Event-Data-Standard/eICU_MEDS](https://github.com/Medical-E
 
 | Release | Date | Observed in | Introduced | Fixed or mitigated |
 |---|---|---|---|---|
-| <a id="eICU_MEDS-0.5.0"></a>[0.5.0](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/releases/tag/0.5.0) | 2026-11-27 | 38 findings |  | [eICU-L004](findings/eICU-L004.md) [eICU-E003](findings/eICU-E003.md) [eICU-S004](findings/eICU-S004.md) |
+| <a id="eICU_MEDS-0.5.0"></a>[0.5.0](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/releases/tag/0.5.0) | 2026-11-27 | 35 findings |  | [eICU-S004](findings/eICU-S004.md) |
 | <a id="eICU_MEDS-0.4.0"></a>[0.4.0](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/releases/tag/0.4.0) | 2026-11-21 |  | [eICU-E001](findings/eICU-E001.md) |  |
 | <a id="eICU_MEDS-0.3.0"></a>[0.3.0](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/releases/tag/0.3.0) | 2026-11-12 |  |  |  |
 | <a id="eICU_MEDS-0.2.1"></a>[0.2.1](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/releases/tag/0.2.1) | 2026-11-11 |  |  |  |
 | <a id="eICU_MEDS-0.2.0"></a>[0.2.0](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/releases/tag/0.2.0) | 2026-11-03 |  |  |  |
-| <a id="eICU_MEDS-0.1.0"></a>[0.1.0](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/releases/tag/0.1.0) | 2026-10-26 |  | [eICU-L009](findings/eICU-L009.md) | [eICU-E004](findings/eICU-E004.md) |
+| <a id="eICU_MEDS-0.1.0"></a>[0.1.0](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/releases/tag/0.1.0) | 2026-10-26 |  | [eICU-L009](findings/eICU-L009.md) |  |
 | <a id="eICU_MEDS-0.0.2"></a>[0.0.2](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/releases/tag/0.0.2) | 2025-11-05 |  |  |  |
 | <a id="eICU_MEDS-0.0.1"></a>[0.0.1](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/releases/tag/0.0.1) | 2025-10-16 |  |  |  |
 

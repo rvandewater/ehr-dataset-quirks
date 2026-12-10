@@ -512,6 +512,21 @@
      "SICdb-Q004",
      "SICdb-M008"
     ]
+   },
+   {
+    "date": "2026-12-10",
+    "repo": "rvandewater/SICdb_MEDS",
+    "number": 32,
+    "kind": "issue",
+    "state": "open",
+    "url": "https://github.com/rvandewater/SICdb_MEDS/issues/32",
+    "title": "A case closed as died can have MEDS_DEATH after its DISCHARGE//<state> and HOSPITAL_DISCHARGE//<type>",
+    "takeaway": "Filed from this knowledge base with a concrete fix; open at the time of writing.",
+    "findings": [
+     "SICdb-L006",
+     "SICdb-L005",
+     "SICdb-T007"
+    ]
    }
   ],
   "not_affected": [

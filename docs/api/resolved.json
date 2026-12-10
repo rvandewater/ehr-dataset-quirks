@@ -1,5 +1,41 @@
 [
  {
+  "id": "eICU-L004",
+  "dataset": "eICU",
+  "title": "MEDS_DEATH time: ICU discharge for most ICU deaths since ETL 0.5.0, hospital discharge before",
+  "statement": "eICU records no death time; the only information is the discharge status with the discharge offsets. Up to ETL 0.4.0 MEDS_DEATH was stamped at hospital discharge, which for patients who died in the ICU could fall after the ICU discharge (35 of 121 demo ICU deaths, 1 minute to 5 hours later). Since 0.5.0 the death is stamped at the earlier of the Expired ICU discharge and the hospital discharge when the hospital stay has exactly one Expired unit stay, and at hospital discharge otherwise. On the full release 3,427 of 14,623 deaths moved earlier (median 129 min); 880 deaths stay at a hospital discharge the source records before the ICU discharge.",
+  "scope": "etl",
+  "etl_version": "0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines)",
+  "resolved_by": [
+   "https://github.com/Medical-Event-Data-Standard/eICU_MEDS/pull/60"
+  ],
+  "resolved_note": "Since eICU_MEDS 0.5.0 MEDS_DEATH is at the earlier of the Expired ICU discharge and the hospital discharge. MEDS-DEV still pins 0.4.0: see eICU-S004."
+ },
+ {
+  "id": "eICU-E003",
+  "dataset": "eICU",
+  "title": "Cancelled medication orders: asserted as started before 0.5.0, separate ORDER_CANCELLED code since",
+  "statement": "drugOrderCancelled is 'Yes' on 205,273 of 7,301,853 medication rows (2.8%); the source does not say whether a dose was given before cancellation nor when the order was cancelled. Up to ETL 0.4.0 these rows emitted START and END like any order. Since 0.5.0 every order emits MEDICATION//ORDER at drugOrderOffset; cancelled orders emit no START/END but MEDICATION//ORDER_CANCELLED at unit discharge (or their own order or start time if later), so that a prediction during the stay cannot see a future cancellation.",
+  "scope": "etl",
+  "etl_version": "0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines)",
+  "resolved_by": [
+   "https://github.com/Medical-Event-Data-Standard/eICU_MEDS/pull/20"
+  ],
+  "resolved_note": "Cancelled orders have their own code since eICU_MEDS 0.5.0."
+ },
+ {
+  "id": "eICU-E004",
+  "dataset": "eICU",
+  "title": "ETL releases before 0.1.0 produced empty vital events, multiple births and wrong birth dates",
+  "statement": "The migration to MEDS-Extract 0.7 (released as 0.1.0 on 2026-10-26) fixed four defects of 0.0.1/0.0.2: every vital-table row emitted events for all vital columns whether filled or not (69.8% of vital events had no value; total rows fell from 2.71 billion to about 0.88 billion), 27,413 subjects had more than one MEDS_BIRTH, birth dates were off by a year in the wrong direction (21 subjects born after admission), and weight/height events without values. Lab results also moved from draw time to revised time. Results from builds older than 0.1.0 are not comparable with current builds.",
+  "scope": "etl",
+  "etl_version": "0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines)",
+  "resolved_by": [
+   "https://github.com/Medical-Event-Data-Standard/eICU_MEDS/pull/8"
+  ],
+  "resolved_note": "Fixed in eICU_MEDS 0.1.0 (also issues #13, #17)."
+ },
+ {
   "id": "SICdb-L001",
   "dataset": "SICdb",
   "title": "SURVIVAL_OBSERVATION_WINDOW at admission reveals death within a year in ETL <= 0.3.0, the version MEDS-DEV pins",

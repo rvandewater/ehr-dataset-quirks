@@ -20,6 +20,7 @@ Every subject_id has one random date shift (an offset in days) into the future, 
 | Category | Time and structure |
 | Problem | [Time representation](../problems/time/index.md) › [Date shifting](../problems/time/date-shifted.md) (`time:date-shifted`) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#1760](https://github.com/MIT-LCP/mimic-code/issues/1760) (closed): A question about inter-patient date consistency in MIMIC-IV |
 
 ## Evidence
 

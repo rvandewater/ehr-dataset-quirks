@@ -22,6 +22,7 @@ The paper reports 58,799 patients and 83,468 surgeries in total: SIS, 19,114 pat
 | Category | Identity and versions |
 | Problem | [Data quality](../problems/quality/index.md) › [Change of source system or practice](../problems/quality/source-system-change.md) (`quality:source-system-change`)<br>[Missing data](../problems/missing/index.md) › [Partial cohort](../problems/missing/partial-cohort.md) (`missing:partial-cohort`)<br>[Missing data](../problems/missing/index.md) › [Dropped or unmapped by the ETL](../problems/missing/etl-dropped.md) (`missing:etl-dropped`) |
 | Verification | verified |
+| Upstream issues | [HowieRosier/MOVER_MEDS#6](https://github.com/HowieRosier/MOVER_MEDS/pull/6) (open): Add MOVER_SIS: a separate MEDS dataset for MOVER's SIS EMR (2015-2017) |
 
 ## Evidence
 

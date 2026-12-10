@@ -22,6 +22,7 @@ drugitems rows carry their own doseunit, doserateunit, rateunit and administered
 | Problem | [Missing data](../problems/missing/index.md) › [Mixed units for one item](../problems/missing/mixed-units.md) (`missing:mixed-units`)<br>[Coding systems, units and values](../problems/coding/index.md) › [Value conventions](../problems/coding/value-conventions.md) (`coding:value-conventions`) |
 | Tables | [drugitems](../datasets/AUMCdb.md#table-drugitems) |
 | Verification | verified |
+| Upstream issues | [AmsterdamUMC/AmsterdamUMCdb#84](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/84) (closed): Units for certain drug dosages (steroids) missing |
 
 ## Evidence
 

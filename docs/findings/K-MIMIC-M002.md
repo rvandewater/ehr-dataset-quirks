@@ -22,6 +22,7 @@ Not extracted: hospital_expire_flag and icu_expire_flag, procedureevents.value, 
 | ETL version read | HEAD de3f383b69c0570c63aaf433cf97d7d447581931 |
 | Observed in ETL release | [K_MIMIC_MEDS HEAD](../etls.md#K_MIMIC_MEDS-HEAD) |
 | Verification | verified |
+| Upstream issues | [rvandewater/K_MIMIC_MEDS#2](https://github.com/rvandewater/K_MIMIC_MEDS/issues/2) (open): Emit hospital_expire_flag: 26 admissions flagged as in-hospital deaths have no death event in the output |
 
 ## Evidence
 

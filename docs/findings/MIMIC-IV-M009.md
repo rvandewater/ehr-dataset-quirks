@@ -23,6 +23,7 @@ Barcode-scanned medication administrations (emar, emar_detail) exist only from t
 | Problem | [Data quality](../problems/quality/index.md) › [Change of source system or practice](../problems/quality/source-system-change.md) (`quality:source-system-change`)<br>[Missing data](../problems/missing/index.md) › [Partial cohort](../problems/missing/partial-cohort.md) (`missing:partial-cohort`)<br>[Missing data](../problems/missing/index.md) › [Informative missingness](../problems/missing/informative.md) (`missing:informative`) |
 | Tables | [emar](../datasets/MIMIC-IV.md#table-emar), [emar_detail](../datasets/MIMIC-IV.md#table-emar_detail), [prescriptions](../datasets/MIMIC-IV.md#table-prescriptions), [pharmacy](../datasets/MIMIC-IV.md#table-pharmacy) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#1862](https://github.com/MIT-LCP/mimic-code/issues/1862) (open): How to Accurately Determine Medication Administration in MIMIC-IV v3.1? |
 
 ## Evidence
 

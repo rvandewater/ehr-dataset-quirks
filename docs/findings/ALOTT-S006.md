@@ -23,6 +23,7 @@ An accepted result for phenotyping/hospital_stay/septicemia on ALOTT had AUROC 0
 | ETL version read | 0.2.0 (pinned by MEDS-DEV at ec07466) |
 | Observed in ETL release | [ALOTT_MEDS 0.2.0](../etls.md#ALOTT_MEDS-0.2.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#477](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/477) (merged): Remove the phenotyping tasks: their inputs contain the label (#449)<br>[Medical-Event-Data-Standard/MEDS-DEV#449](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/449) (open): Label leakage: 17 near-perfect AUROC results on phenotyping, ICU-transfer and decompensation tasks |
 
 ## Evidence
 

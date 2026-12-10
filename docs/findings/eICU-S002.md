@@ -22,6 +22,7 @@ At commit ec07466, 37 of 252 task files list eICU under supported_datasets: abno
 | ETL version read | 0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines) |
 | Observed in ETL release | [eICU_MEDS 0.5.0](../etls.md#eICU_MEDS-0.5.0) |
 | Verification | inferred |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#477](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/477) (closed): Remove the phenotyping tasks: their inputs contain the label (#449)<br>[Medical-Event-Data-Standard/MEDS-DEV#419](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419) (closed): Unlist datasets from tasks with fewer than 10 positives or negatives in a split<br>[Medical-Event-Data-Standard/MEDS-DEV#404](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/404) (closed): Task audit 2026-11 (rounds 1-2): definition fixes only, no variant files |
 
 ## Evidence
 

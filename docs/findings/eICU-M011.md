@@ -23,6 +23,7 @@ The eICU documentation gives units only for temperature ('celsius'), weights (kg
 | Problem | [Missing data](../problems/missing/index.md) › [Units missing](../problems/missing/units.md) (`missing:units`) |
 | Tables | [vitalPeriodic](../datasets/eICU.md#table-vitalPeriodic), [vitalAperiodic](../datasets/eICU.md#table-vitalAperiodic) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/eICU_MEDS#59](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/pull/59) (closed): Units for the charted and physical-exam labels that state them without parentheses<br>[Medical-Event-Data-Standard/eICU_MEDS#58](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/58) (open): Vital-sign codes have no unit: the eICU-CRD docs state none for 580 M+ numeric events (evidence and options)<br>[MIT-LCP/eicu-code#152](https://github.com/MIT-LCP/eicu-code/issues/152) (open): Specify measurement units in documentation |
 
 ## Evidence
 

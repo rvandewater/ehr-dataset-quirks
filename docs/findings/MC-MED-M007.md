@@ -22,6 +22,7 @@ The ETL maintainer found 494 patients whose lowest Visit_no in the release is 2 
 | Problem | [Missing data](../problems/missing/index.md) › [Partial cohort](../problems/missing/partial-cohort.md) (`missing:partial-cohort`)<br>[Missing data](../problems/missing/index.md) › [Missing or unreliable links](../problems/missing/linkage.md) (`missing:linkage`) |
 | Tables | [visits](../datasets/MC-MED.md#table-visits) |
 | Verification | verified |
+| Upstream issues | [rvandewater/MC_MED_MEDS#25](https://github.com/rvandewater/MC_MED_MEDS/issues/25) (closed): Emit an estimated MEDS_BIRTH instead of the per-visit AGE measurement |
 
 ## Evidence
 

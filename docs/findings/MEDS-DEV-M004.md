@@ -23,6 +23,7 @@ MEDS-DEV's own READMEs say that fixed-horizon and post-discharge mortality label
 | Tables | [supported_datasets](../datasets/MEDS-DEV.md#table-supported_datasets) |
 | ETL version read | MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1 |
 | Verification | inferred |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#404](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/404) (merged): Task audit 2026-11 (rounds 1-2): definition fixes only, no variant files<br>[Medical-Event-Data-Standard/MEDS-DEV#534](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/534) (open): Follow-up audit for diagnosis outcomes: MOVER is listed on 42 multi-month/multi-year new_diagnosis and disease_progression tasks it can only observe at later surgical stays |
 
 ## Evidence
 

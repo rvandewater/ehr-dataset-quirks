@@ -22,6 +22,7 @@ The MEDS-DEV dataset entry is MIMIC-III-CareVue; full MIMIC-III 'is not offered'
 | ETL version read | 0.0.2 (commit ceae407) |
 | Observed in ETL release | [MIMIC_III_MEDS 0.0.2](../etls.md#MIMIC_III_MEDS-0.0.2) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#477](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/477) (merged): Remove the phenotyping tasks: their inputs contain the label (#449)<br>[Medical-Event-Data-Standard/MEDS-DEV#427](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/427) (merged): Add the MIMIC-III CareVue subset dataset<br>[Medical-Event-Data-Standard/MEDS-DEV#146](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/146) (open): We need to add a more robust collection of public and private datasets |
 
 ## Evidence
 

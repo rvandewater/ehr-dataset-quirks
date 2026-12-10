@@ -23,6 +23,7 @@ The 10-per-split count covered ALOTT, CDSL, HIRID, INSPIRE, MC-MED, MIMIC-IV, NW
 | Tables | [supported_datasets](../datasets/MEDS-DEV.md#table-supported_datasets), [dataset READMEs](../datasets/MEDS-DEV.md#table-dataset-READMEs) |
 | ETL version read | MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1 |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#419](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419) (merged): Unlist datasets from tasks with fewer than 10 positives or negatives in a split<br>[Medical-Event-Data-Standard/MEDS-DEV#415](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/415) (merged): Synthetic-SNUH: list tasks at a cut-off of 10 positives and negatives<br>[Medical-Event-Data-Standard/MEDS-DEV#375](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/375) (merged): Add 215 literature-cited tasks and diagnosis-group predicates; pin ACES 0.8.2<br>[Medical-Event-Data-Standard/MEDS-DEV#531](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/531) (open): Apply the per-split listing rule of #419 to the datasets it did not count: MOVER and Synthetic-SNUH list tasks that cannot meet it |
 
 ## Evidence
 

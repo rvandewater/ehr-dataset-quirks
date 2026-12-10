@@ -24,6 +24,7 @@ Diagnosis descriptions and names were translated from Chinese, while nursing pro
 | ETL version read | 0.7.0 (commit a7608bc) |
 | Observed in ETL release | [Zigong_MEDS 0.7.0](../etls.md#Zigong_MEDS-0.7.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/Zigong_MEDS#5](https://github.com/rvandewater/Zigong_MEDS/issues/5) (open): Normalize inconsistently coded SF-36 follow-up answers |
 
 ## Evidence
 

@@ -158,6 +158,47 @@
      "K-MIMIC-C001",
      "K-MIMIC-Q002"
     ]
+   },
+   {
+    "date": "2026-12-10",
+    "repo": "ji-ch01/K-MIMIC-MEDS",
+    "number": 1,
+    "kind": "issue",
+    "state": "open",
+    "url": "https://github.com/ji-ch01/K-MIMIC-MEDS/issues/1",
+    "title": "Diagnoses are timed at admittime, so the stay's discharge diagnoses are inputs to the 24h mortality task; time them at dischtime",
+    "takeaway": "Filed from this knowledge base with a concrete fix; open at the time of writing.",
+    "findings": [
+     "K-MIMIC-E001",
+     "K-MIMIC-T002"
+    ]
+   },
+   {
+    "date": "2026-12-10",
+    "repo": "rvandewater/K_MIMIC_MEDS",
+    "number": 2,
+    "kind": "issue",
+    "state": "open",
+    "url": "https://github.com/rvandewater/K_MIMIC_MEDS/issues/2",
+    "title": "Emit hospital_expire_flag: 26 admissions flagged as in-hospital deaths have no death event in the output",
+    "takeaway": "Filed from this knowledge base with a concrete fix; open at the time of writing.",
+    "findings": [
+     "K-MIMIC-L003",
+     "K-MIMIC-M002"
+    ]
+   },
+   {
+    "date": "2026-12-10",
+    "repo": "Medical-Event-Data-Standard/MEDS-DEV",
+    "number": 531,
+    "kind": "issue",
+    "state": "open",
+    "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/531",
+    "title": "Apply the per-split listing rule of #419 to the datasets it did not count: MOVER and Synthetic-SNUH list tasks that cannot meet it",
+    "takeaway": "Filed from this knowledge base with a concrete fix; open at the time of writing.",
+    "findings": [
+     "K-MIMIC-S001"
+    ]
    }
   ],
   "not_affected": [

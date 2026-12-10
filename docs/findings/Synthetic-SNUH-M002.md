@@ -22,6 +22,7 @@ The export has no visit_detail table rows and care_site is empty. Visits are onl
 | Problem | [Missing data](../problems/missing/index.md) › [Clinical concept absent or not identifiable](../problems/missing/concept-absent.md) (`missing:concept-absent`)<br>[Structure](../problems/structure/index.md) › [Definition of patients, admissions and stays](../problems/structure/stay-definition.md) (`structure:stay-definition`) |
 | Tables | [visit_occurrence](../datasets/Synthetic-SNUH.md#table-visit_occurrence), [care_site](../datasets/Synthetic-SNUH.md#table-care_site) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#373](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/373) (merged): Add the Synthetic-SNUH dataset and its predicates |
 
 ## Evidence
 

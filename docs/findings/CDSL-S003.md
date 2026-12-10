@@ -23,6 +23,7 @@ mortality/decompensation/icu_hourly_24h, length_of_stay/icu/discharge_in_2h_to_2
 | ETL version read | 0.2.0 (pinned by MEDS-DEV at ec07466) |
 | Observed in ETL release | [CDSL_MEDS 0.2.0](../etls.md#CDSL_MEDS-0.2.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/CDSL_MEDS#32](https://github.com/rvandewater/CDSL_MEDS/issues/32) (open): Medication and death events are stamped at 00:00 of their date (found in a MEDS-DEV audit) |
 
 ## Evidence
 

@@ -21,6 +21,7 @@ Images and impressions are on Stanford AIMI; the EHR is on Redivis (v1.0 2024-06
 | Category | Identity and versions |
 | Problem | [Identity and versions](../problems/identity/index.md) › [Access procedure and obstacles](../problems/identity/access.md) (`identity:access`)<br>[Identity and versions](../problems/identity/index.md) › [Changes between dataset versions](../problems/identity/version-change.md) (`identity:version-change`) |
 | Verification | verified |
+| Upstream issues | [som-shahlab/INSPECT_public#17](https://github.com/som-shahlab/INSPECT_public/issues/17) (closed): What is meds_omop_inspect and meds_reader_omop_inspect |
 
 ## Evidence
 

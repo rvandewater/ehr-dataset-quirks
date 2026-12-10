@@ -20,6 +20,7 @@ Found by the ETL authors: patient_coding is documented with a LOG_ID but has non
 | Category | Data quality |
 | Problem | [Data quality](../problems/quality/index.md) › [Documentation disagrees with data or code](../problems/quality/documentation-drift.md) (`quality:documentation-drift`) |
 | Verification | verified |
+| Upstream issues | [HowieRosier/MOVER_MEDS#1](https://github.com/HowieRosier/MOVER_MEDS/issues/1) (open): Convert more of the MOVER release: EPIC measurements, billing codes, SIS; waveforms outside MEDS |
 
 ## Evidence
 

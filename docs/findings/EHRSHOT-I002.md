@@ -22,6 +22,7 @@ The Redivis API lists v1.0 (2024-05-07), v2.0, v2.1, v2.2, v3.0, v3.1 and v3.2 (
 | Category | Identity and versions |
 | Problem | [Identity and versions](../problems/identity/index.md) › [Changes between dataset versions](../problems/identity/version-change.md) (`identity:version-change`) |
 | Verification | verified |
+| Upstream issues | [som-shahlab/ehrshot-benchmark#2](https://github.com/som-shahlab/ehrshot-benchmark/issues/2) (closed): Splits |
 
 ## Evidence
 

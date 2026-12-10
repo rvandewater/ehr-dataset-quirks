@@ -23,6 +23,7 @@ lab has labMeasureNameSystem and labMeasureNameInterface. The ETL builds codes L
 | Problem | [Missing data](../problems/missing/index.md) › [Units missing](../problems/missing/units.md) (`missing:units`)<br>[Missing data](../problems/missing/index.md) › [Mixed units for one item](../problems/missing/mixed-units.md) (`missing:mixed-units`)<br>[Coding systems, units and values](../problems/coding/index.md) › [Value conventions](../problems/coding/value-conventions.md) (`coding:value-conventions`) |
 | Tables | [lab](../datasets/eICU.md#table-lab) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/eICU_MEDS#58](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/58) (open): Vital-sign codes have no unit: the eICU-CRD docs state none for 580 M+ numeric events (evidence and options)<br>[MIT-LCP/eicu-code#247](https://github.com/MIT-LCP/eicu-code/issues/247) (open): `lab` table - understanding the difference between 'labmeasurenameinterface' and 'labmeasurenamesystem' |
 
 ## Evidence
 

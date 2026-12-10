@@ -22,6 +22,7 @@ Each hospital maps its labs to about 160 standard eICU lab names; unmapped tests
 | Problem | [Missing data](../problems/missing/index.md) › [Clinical concept absent or not identifiable](../problems/missing/concept-absent.md) (`missing:concept-absent`)<br>[Coding systems, units and values](../problems/coding/index.md) › [Local item identifiers](../problems/coding/local-ids.md) (`coding:local-ids`) |
 | Tables | [lab](../datasets/eICU.md#table-lab), [customLab](../datasets/eICU.md#table-customLab) |
 | Verification | inferred |
+| Upstream issues | [MIT-LCP/eicu-code#240](https://github.com/MIT-LCP/eicu-code/issues/240) (open): No data on glycosylated hemoglobin (Hba1c) were available in the database.<br>[MIT-LCP/eicu-code#166](https://github.com/MIT-LCP/eicu-code/issues/166) (open): ICD procedure codes<br>[MIT-LCP/eicu-code#122](https://github.com/MIT-LCP/eicu-code/issues/122) (closed): Neutrophils labtest is missing |
 
 ## Evidence
 

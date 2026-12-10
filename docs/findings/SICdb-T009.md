@@ -24,6 +24,7 @@ OffsetAfterFirstAdmission is the offset in seconds of a case from the patient's 
 | ETL version read | 0.4.0 (commit 2621a12) |
 | Observed in ETL release | [SICdb_MEDS 0.4.0](../etls.md#SICdb_MEDS-0.4.0) |
 | Verification | verified |
+| Upstream issues | [nrodemund/sicdb#3](https://github.com/nrodemund/sicdb/issues/3) (closed): Invalid OffsetAfterFirstAdmission |
 
 ## Evidence
 

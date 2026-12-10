@@ -21,7 +21,7 @@ Every dataset with a MEDS ETL or a MEDS-DEV entry that was found on 2026-12-08. 
 | Dataset | Latest version | Host | MEDS ETL (latest release) | MEDS-DEV entry | Findings | High |
 |---|---|---|---|---|---|---|
 | [MIMIC-III](MIMIC-III.md) | 1.4 (mimiciii 1.4; mimic3-carevue 1.4) | PhysioNet | rvandewater/MIMIC_III_MEDS (0.0.2) | MIMIC-III-CareVue | 71 | 13 |
-| [eICU-CRD](eICU.md) | 2.0 (demo 2.0.1) | PhysioNet | Medical-Event-Data-Standard/eICU_MEDS (0.5.0) | eICU | 83 | 18 |
+| [eICU-CRD](eICU.md) | 2.0 (demo 2.0.1) | PhysioNet | Medical-Event-Data-Standard/eICU_MEDS (0.5.0) | eICU | 80 | 17 |
 | [AmsterdamUMCdb](AUMCdb.md) | 1.0.2 | DANS Data Station Life Sciences (via Amsterdam Medical Data Science) | prockenschaub/AUMCdb_MEDS (0.4.0) | AUMCdb | 75 | 16 |
 | [HiRID](HiRID.md) | 1.1.1 | PhysioNet | rvandewater/HIRID_MEDS (0.3.0) | HIRID | 69 | 9 |
 | [SICdb](SICdb.md) | 1.0.8 | PhysioNet | rvandewater/SICdb_MEDS (0.4.0) | SICdb | 63 | 7 |

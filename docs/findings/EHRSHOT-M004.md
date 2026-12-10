@@ -21,6 +21,7 @@ Only 6,302 patients have at least one label. The maintainers explain that the la
 | Category | Missing data |
 | Problem | [Missing data](../problems/missing/index.md) › [Partial cohort](../problems/missing/partial-cohort.md) (`missing:partial-cohort`)<br>[Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`) |
 | Verification | verified |
+| Upstream issues | [som-shahlab/ehrshot-benchmark#26](https://github.com/som-shahlab/ehrshot-benchmark/issues/26) (closed): Patients without labels |
 
 ## Evidence
 

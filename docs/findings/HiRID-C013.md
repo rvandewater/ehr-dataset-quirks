@@ -24,6 +24,7 @@ Pulse-oximetry saturation is recorded under ids 4000 and 8280 (both 'Peripheral 
 | ETL version read | 0.3.0 (commit 061b892) |
 | Observed in ETL release | [HIRID_MEDS 0.3.0](../etls.md#HIRID_MEDS-0.3.0) |
 | Verification | verified |
+| Upstream issues | [eth-mds/ricu#16](https://github.com/eth-mds/ricu/issues/16) (closed): SaO2 and SpO2 are conflated |
 
 ## Evidence
 

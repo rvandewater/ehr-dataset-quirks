@@ -23,6 +23,7 @@ Each NWICU lab predicate is an or() over exact codes, one per unit spelling (thr
 | ETL version read | 1.2.0 pinned |
 | Observed in ETL release | [NWICU_MEDS 1.2.0](../etls.md#NWICU_MEDS-1.2.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#387](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/387) (merged): Datasets: predicates, pins and build commands for the 2026-11 ETL releases |
 
 ## Evidence
 

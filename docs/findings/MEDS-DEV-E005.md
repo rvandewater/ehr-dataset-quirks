@@ -23,6 +23,7 @@ MEDS 0.4.1 defines no unit field. ETLs record the unit of numeric_value in the c
 | Tables | [DataSchema](../datasets/MEDS-DEV.md#table-DataSchema), [CodeMetadataSchema](../datasets/MEDS-DEV.md#table-CodeMetadataSchema) |
 | ETL version read | meds 0.4.1 (commit 9300f35) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/meds#112](https://github.com/Medical-Event-Data-Standard/meds/issues/112) (open): [Proposal] Recommended unit column in code metadata (codes.parquet): one String per code |
 
 ## Evidence
 

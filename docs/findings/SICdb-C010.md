@@ -23,6 +23,7 @@ cases.AdmissionFormHasSepsis is a mandatory admission-form field. The maintainer
 | ETL version read | 0.4.0 (commit 2621a12) |
 | Observed in ETL release | [SICdb_MEDS 0.4.0](../etls.md#SICdb_MEDS-0.4.0) |
 | Verification | verified |
+| Upstream issues | [nrodemund/sicdb#5](https://github.com/nrodemund/sicdb/issues/5) (open): Issues about the outcome and time related fields of the SICDB v1.0.6 |
 
 ## Evidence
 

@@ -25,6 +25,7 @@ Codes are written as '&lt;vocabulary>/&lt;code>' (LOINC/..., SNOMED/..., Visit/I
 | Problem | [Coding systems, units and values](../problems/coding/index.md) › [Local item identifiers](../problems/coding/local-ids.md) (`coding:local-ids`)<br>[Coding systems, units and values](../problems/coding/index.md) › [Standard vocabularies](../problems/coding/standard-vocab.md) (`coding:standard-vocab`)<br>[Missing data](../problems/missing/index.md) › [Dropped or unmapped by the ETL](../problems/missing/etl-dropped.md) (`missing:etl-dropped`) |
 | ETL version read | EHRSHOT => MEDS ETL 1.0 (official EHRSHOT_MEDS.zip) |
 | Verification | verified |
+| Upstream issues | [som-shahlab/ehrshot-benchmark#32](https://github.com/som-shahlab/ehrshot-benchmark/issues/32) (open): codes.parquet descriptions |
 
 ## Evidence
 

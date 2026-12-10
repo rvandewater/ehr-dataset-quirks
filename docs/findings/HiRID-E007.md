@@ -23,6 +23,7 @@ With polars' default in-memory engine the subject-sharding stage is killed on a 
 | ETL version read | 0.3.0 (commit 061b892) |
 | Observed in ETL release | [HIRID_MEDS 0.3.0](../etls.md#HIRID_MEDS-0.3.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/HIRID_MEDS#9](https://github.com/rvandewater/HIRID_MEDS/issues/9) (open): Full run OOMs without POLARS_ENGINE_AFFINITY=streaming (split stage applies joins) |
 
 ## Evidence
 
@@ -35,7 +36,7 @@ With polars' default in-memory engine the subject-sharding stage is killed on a 
 Other datasets with findings under [`etl:known-bug`](../problems/etl/known-bug.md) (12):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L010](MIMIC-IV-L010.md) Out-of-hospital deaths have a date only; the ETL places them at midnight, before any other event of that day; [MIMIC-IV-E003](MIMIC-IV-E003.md) Seven early ETL releases install a broken pipeline unless their replacement release is used; [MIMIC-IV-E004](MIMIC-IV-E004.md) Demo builds are labelled with dataset_name MIMIC-IV; only dataset_version tells demo from full data; [MIMIC-IV-E005](MIMIC-IV-E005.md) 173 lab codes have no description because 56 lab itemids are missing from the mimic-code LOINC map
-- [eICU-CRD](../datasets/eICU.md): [eICU-E004](eICU-E004.md) ETL releases before 0.1.0 produced empty vital events, multiple births and wrong birth dates; [eICU-L007](eICU-L007.md) CAREPLAN_EOL is stamped at the end-of-life discussion time, usually long before it was saved; [eICU-M021](eICU-M021.md) Most events carry no icustay_id, so labs, vitals and medications cannot be tied to a unit stay
+- [eICU-CRD](../datasets/eICU.md): [eICU-L007](eICU-L007.md) CAREPLAN_EOL is stamped at the end-of-life discussion time, usually long before it was saved; [eICU-M021](eICU-M021.md) Most events carry no icustay_id, so labs, vitals and medications cannot be tied to a unit stay
 - [AmsterdamUMCdb](../datasets/AUMCdb.md): [AUMCdb-M010](AUMCdb-M010.md) The ETL drops numericitems.tag, so base excess loses its minus sign and censored lab values ('&lt;') become plain numbers; [AUMCdb-C002](AUMCdb-C002.md) Six of the seven CSVs are Windows-1252; ETL releases before 0.1.0 read them as lossy UTF-8 and corrupted about 6% of codes; [AUMCdb-E003](AUMCdb-E003.md) ETL 0.3.0 added icustay_id, stripped units in codes, changed parent-code spelling and rebuilt the baseline on the complete data; [AUMCdb-E007](AUMCdb-E007.md) Open ETL issue: DRUG//START codes carry the action, DRUG//END codes do not, so starts and ends do not pair by code; and 1 more
 - [SICdb](../datasets/SICdb.md): [SICdb-E003](SICdb-E003.md) Released cohorts built before the August 2026 hotfix have every subject's sex inverted
 - [NWICU](../datasets/NWICU.md): [NWICU-E003](NWICU-E003.md) A subject could receive two MEDS_DEATH events in a configuration the ETL cannot guard (none in release 0.1.0)

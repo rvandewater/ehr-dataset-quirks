@@ -25,6 +25,7 @@ dtBaseline.InfectionSite is written as INFECTION_SITE//&lt;site> at the admissio
 | ETL version read | 0.7.0 (commit a7608bc) |
 | Observed in ETL release | [Zigong_MEDS 0.7.0](../etls.md#Zigong_MEDS-0.7.0) |
 | Verification | inferred |
+| Upstream issues | [rvandewater/Zigong_MEDS#34](https://github.com/rvandewater/Zigong_MEDS/issues/34) (open): Two stay-level outcome fields reach model inputs: INFECTION_SITE at admission and Status_Discharge on every diagnosis |
 
 ## Evidence
 

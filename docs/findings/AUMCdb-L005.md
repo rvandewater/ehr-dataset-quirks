@@ -27,6 +27,7 @@ The database documents only the ICU/MCU stay; the maintainers state that in-hosp
 | ETL version read | 0.3.0 pinned by MEDS-DEV (commit ec07466); latest 0.4.0 |
 | Observed in ETL release | [AUMCdb_MEDS 0.3.0](../etls.md#AUMCdb_MEDS-0.3.0), [AUMCdb_MEDS 0.4.0](../etls.md#AUMCdb_MEDS-0.4.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#28](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/28) (closed): Task mortality/in_icu/first_24h includes hospital_discharge<br>[justin13601/ACES#146](https://github.com/justin13601/ACES/issues/146) (closed): Add predicate warning or specific error code<br>[AmsterdamUMC/AmsterdamUMCdb#56](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/56) (closed): Best Practice to Extract In-hospital Mortality Label |
 
 ## Evidence
 

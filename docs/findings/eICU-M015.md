@@ -22,6 +22,7 @@ Users report that CRP values in lab do not follow one unit: labResult and labRes
 | Problem | [Missing data](../problems/missing/index.md) › [Mixed units for one item](../problems/missing/mixed-units.md) (`missing:mixed-units`)<br>[Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`) |
 | Tables | [lab](../datasets/eICU.md#table-lab) |
 | Verification | unverified |
+| Upstream issues | [MIT-LCP/eicu-code#247](https://github.com/MIT-LCP/eicu-code/issues/247) (open): `lab` table - understanding the difference between 'labmeasurenameinterface' and 'labmeasurenamesystem'<br>[MIT-LCP/eicu-code#212](https://github.com/MIT-LCP/eicu-code/issues/212) (open): C-Reactive Protein value distribution is abnormal |
 
 ## Evidence
 

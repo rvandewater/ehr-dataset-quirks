@@ -23,6 +23,7 @@ The maintainers state that person IDs are unchanged from the Stanford source dat
 | Category | Identity and versions |
 | Problem | [Information leakage](../problems/leakage/index.md) › [Split leakage and patient overlap](../problems/leakage/split.md) (`leakage:split`)<br>[Information leakage](../problems/leakage/index.md) › [De-identification artefacts](../problems/leakage/deid-artefact.md) (`leakage:deid-artefact`) |
 | Verification | inferred |
+| Upstream issues | [som-shahlab/ehrshot-benchmark#27](https://github.com/som-shahlab/ehrshot-benchmark/issues/27) (closed): Split ratio |
 
 ## Evidence
 

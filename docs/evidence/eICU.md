@@ -88,7 +88,7 @@ Used by: supports [eICU-L003](../findings/eICU-L003.md) (Discharge status and de
 
 Comment of 2026-11-27: ICU_DISCHARGE//Expired//Death is a top-10 SHAP feature of readmission/icu/30d; 10,905 such events among 192,795 ICU discharges. Demo counts: of 121 ICU deaths with MEDS_DEATH, 76 same time, 35 after (1 min-5 h), 10 before the Expired ICU discharge. 'On the demo, that task gets 35 positives as built, versus 56 when Expired ICU discharges are not treated as discharges'; readmission cohort comment with 10,905 ICU_DISCHARGE//Expired//Death events. ICU deaths stamped after the ICU discharge in builds up to 0.4.0; effect on in-ICU mortality and ICU readmission cohorts. Readmission and in-ICU mortality cohort effects of death timing.
 
-Used by: supports [eICU-L004](../findings/eICU-L004.md) (MEDS_DEATH time: ICU discharge for most ICU deaths since ETL 0.5.0, hospital discharge before); supports [eICU-L003](../findings/eICU-L003.md) (Discharge status and destination are part of the discharge event codes); supports [eICU-S004](../findings/eICU-S004.md) (With the pinned 0.4.0 build, in-ICU deaths can fall after the ICU discharge and are mislabelled); [eICU-CRD](../datasets/eICU.md) provides [ICU discharge event](../capabilities/icu_discharge.md); [eICU-CRD](../datasets/eICU.md) provides [Cohort size and prevalence caveats](../capabilities/cohort_size_caveats.md)
+Used by: supports [eICU-L003](../findings/eICU-L003.md) (Discharge status and destination are part of the discharge event codes); supports [eICU-S004](../findings/eICU-S004.md) (With the pinned 0.4.0 build, in-ICU deaths can fall after the ICU discharge and are mislabelled); [eICU-CRD](../datasets/eICU.md) provides [ICU discharge event](../capabilities/icu_discharge.md); [eICU-CRD](../datasets/eICU.md) provides [Cohort size and prevalence caveats](../capabilities/cohort_size_caveats.md)
 
 ### EV-0212 · eICU_MEDS README.md { #EV-0212 }
 
@@ -96,7 +96,7 @@ Used by: supports [eICU-L004](../findings/eICU-L004.md) (MEDS_DEATH time: ICU di
 
 README 'Death / When': timing rule and table of the 14,623 deaths by where MEDS_DEATH is timed.
 
-Used by: supports [eICU-L004](../findings/eICU-L004.md) (MEDS_DEATH time: ICU discharge for most ICU deaths since ETL 0.5.0, hospital discharge before)
+Used by: nothing (unreferenced)
 
 ### EV-0213 · eICU_MEDS src/eICU_MEDS/configs/event_configs.yaml (MEDS-Extract event configuration) { #EV-0213 }
 
@@ -104,7 +104,7 @@ Used by: supports [eICU-L004](../findings/eICU-L004.md) (MEDS_DEATH time: ICU di
 
 time_of_death expression: earlier of unit and hospital discharge if exactly one Expired unit stay, else hospital discharge, only if hospitaldischargestatus == 'Expired'. time_of_death expression (0.5.0 timing rule).
 
-Used by: supports [eICU-L004](../findings/eICU-L004.md) (MEDS_DEATH time: ICU discharge for most ICU deaths since ETL 0.5.0, hospital discharge before); [eICU-CRD](../datasets/eICU.md) provides [Death event](../capabilities/death.md)
+Used by: [eICU-CRD](../datasets/eICU.md) provides [Death event](../capabilities/death.md)
 
 ### EV-0214 · Medical-Event-Data-Standard/eICU_MEDS PR #60: Time MEDS_DEATH at the earlier of the Expired ICU discharge and the hospital discharge { #EV-0214 }
 
@@ -112,7 +112,7 @@ Used by: supports [eICU-L004](../findings/eICU-L004.md) (MEDS_DEATH time: ICU di
 
 PR 'Time MEDS_DEATH at the earlier of the Expired ICU discharge and the hospital discharge', merged 2026-11-27.
 
-Used by: supports [eICU-L004](../findings/eICU-L004.md) (MEDS_DEATH time: ICU discharge for most ICU deaths since ETL 0.5.0, hospital discharge before)
+Used by: nothing (unreferenced)
 
 ### EV-0215 · MIT-LCP/eicu-code issue #105: Is there out of hospital mortality? What are the comorbidities in apachepredvar? { #EV-0215 }
 
@@ -272,7 +272,7 @@ Used by: supports [eICU-L009](../findings/eICU-L009.md) (Lab results are stamped
 
 'in 0.1.0 the LAB//RESULT event is timed at the result (revised) offset rather than the draw time used in 0.0.2, so first-24h labels will shift'. '85% of subjects reach the ICU within 24 h of hospital admission (median 3.5 h); for the ~10% admitted >48 h later the input window holds only pre-ICU data.' MEDS-DEV bump from 0.0.2 to 0.1.0: old lab predicates match 0 events; lab timing changed. 'In-ICU mortality is not enabled. MEDS_DEATH is emitted at hospital discharge' (state in October 2026). Units match the task thresholds; lab timing at revised offset shifts first-24h labels. 'Hospital-admission trigger on ICU-centric data: 85% of subjects reach the ICU within 24 h of hospital admission (median 3.5 h); for the ~10% admitted >48 h later the input window holds only pre-ICU data.'
 
-Used by: supports [eICU-L009](../findings/eICU-L009.md) (Lab results are stamped at labResultRevisedOffset; 5% of results fall before their own specimen draw); supports [eICU-M010](../findings/eICU-M010.md) (ICU-only cohort: nearly every hospital stay has an ICU admission, and ward care is not recorded); supports [eICU-E004](../findings/eICU-E004.md) (ETL releases before 0.1.0 produced empty vital events, multiple births and wrong birth dates); supports [eICU-S004](../findings/eICU-S004.md) (With the pinned 0.4.0 build, in-ICU deaths can fall after the ICU discharge and are mislabelled); supports [eICU-S007](../findings/eICU-S007.md) (MEDS-DEV predicates for eICU are exact code strings: one unit per lab, two names for bicarbonate, enumerated diagnosis paths); supports [eICU-S008](../findings/eICU-S008.md) (Hospital-admission-triggered tasks on eICU see mostly a short pre-ICU window)
+Used by: supports [eICU-L009](../findings/eICU-L009.md) (Lab results are stamped at labResultRevisedOffset; 5% of results fall before their own specimen draw); supports [eICU-M010](../findings/eICU-M010.md) (ICU-only cohort: nearly every hospital stay has an ICU admission, and ward care is not recorded); supports [eICU-S004](../findings/eICU-S004.md) (With the pinned 0.4.0 build, in-ICU deaths can fall after the ICU discharge and are mislabelled); supports [eICU-S007](../findings/eICU-S007.md) (MEDS-DEV predicates for eICU are exact code strings: one unit per lab, two names for bicarbonate, enumerated diagnosis paths); supports [eICU-S008](../findings/eICU-S008.md) (Hospital-admission-triggered tasks on eICU see mostly a short pre-ICU window)
 
 ### EV-0235 · eICU_MEDS docs/data_leakage.md (ETL notes on data leakage) { #EV-0235 }
 
@@ -1400,7 +1400,7 @@ Used by: supports [eICU-E002](../findings/eICU-E002.md) (The ETL maps 22 of the 
 
 'Cancelled medication orders' section with counts and the timing rule.
 
-Used by: supports [eICU-E003](../findings/eICU-E003.md) (Cancelled medication orders: asserted as started before 0.5.0, separate ORDER_CANCELLED code since)
+Used by: nothing (unreferenced)
 
 ### EV-0376 · Medical-Event-Data-Standard/eICU_MEDS issue #10: medication: cancelled drug orders are emitted as administered (drugOrderCancelled is ignored) { #EV-0376 }
 
@@ -1408,7 +1408,7 @@ Used by: supports [eICU-E003](../findings/eICU-E003.md) (Cancelled medication or
 
 Analysis of cancelled orders: stop offset 0 on 47.2% of cancelled vs 1.7% of live orders; median stop minus start 60 min vs 1,431 min.
 
-Used by: supports [eICU-E003](../findings/eICU-E003.md) (Cancelled medication orders: asserted as started before 0.5.0, separate ORDER_CANCELLED code since)
+Used by: nothing (unreferenced)
 
 ### EV-0377 · eICU_MEDS README.md { #EV-0377 }
 
@@ -1416,7 +1416,7 @@ Used by: supports [eICU-E003](../findings/eICU-E003.md) (Cancelled medication or
 
 0.5.0 breaking change: ORDER at order time, ORDER_CANCELLED at unit discharge.
 
-Used by: supports [eICU-E003](../findings/eICU-E003.md) (Cancelled medication orders: asserted as started before 0.5.0, separate ORDER_CANCELLED code since)
+Used by: nothing (unreferenced)
 
 ### EV-0378 · Medical-Event-Data-Standard/eICU_MEDS PR #8: Migrate to MEDS-Extract 0.7, and fix four data-correctness defects { #EV-0378 }
 
@@ -1424,7 +1424,7 @@ Used by: supports [eICU-E003](../findings/eICU-E003.md) (Cancelled medication or
 
 'Migrate to MEDS-Extract 0.7, and fix four data-correctness defects' with before/after aggregates. Demo build: 2,174 subjects.
 
-Used by: supports [eICU-E004](../findings/eICU-E004.md) (ETL releases before 0.1.0 produced empty vital events, multiple births and wrong birth dates); supports [eICU-I003](../findings/eICU-I003.md) (The open demo (v2.0.1) holds about 2,500 unit stays from 20 larger hospitals under ODbL)
+Used by: supports [eICU-I003](../findings/eICU-I003.md) (The open demo (v2.0.1) holds about 2,500 unit stays from 20 larger hospitals under ODbL)
 
 ### EV-0379 · Medical-Event-Data-Standard/eICU_MEDS issue #13: Subjects get one MEDS_BIRTH per unit stay, not per subject (27,413 subjects affected at full scale) { #EV-0379 }
 
@@ -1432,7 +1432,7 @@ Used by: supports [eICU-E004](../findings/eICU-E004.md) (ETL releases before 0.1
 
 27,413 subjects with more than one MEDS_BIRTH on the full extraction; closed as fixed. Multiple MEDS_BIRTH events per subject and empty vital-sign events are fixed since ETL 0.1.0; current builds have at most one birth per subject.
 
-Used by: [eICU-CRD](../datasets/eICU.md) not affected by [Known ETL bug](../problems/etl/known-bug.md); supports [eICU-E004](../findings/eICU-E004.md) (ETL releases before 0.1.0 produced empty vital events, multiple births and wrong birth dates)
+Used by: [eICU-CRD](../datasets/eICU.md) not affected by [Known ETL bug](../problems/etl/known-bug.md)
 
 ### EV-0380 · eICU_MEDS docs/data_leakage.md (ETL notes on data leakage) { #EV-0380 }
 

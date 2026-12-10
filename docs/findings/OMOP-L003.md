@@ -26,6 +26,7 @@ The CDM's general conventions say to store 00:00:00 when the time is unknown; th
 | ETL version read | OMOP_MEDS 0.7.0 |
 | Observed in ETL release | [OMOP_MEDS v0.7.0](../etls.md#OMOP_MEDS-v0.7.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/OMOP_MEDS#54](https://github.com/rvandewater/OMOP_MEDS/issues/54) (closed): Midnight-filled datetimes are kept at 00:00:00 and leak same-day events<br>[Medical-Event-Data-Standard/meds_etl#69](https://github.com/Medical-Event-Data-Standard/meds_etl/issues/69) (open): meds_etl_omop: billing diagnoses stay at visit start, midnight-filled times stay at 00:00, and the visit end sits on the admission row<br>[rvandewater/OMOP_MEDS#125](https://github.com/rvandewater/OMOP_MEDS/issues/125) (open): Default build keeps midnight-filled times at 00:00:00: warn loudly (or default to auto) when the source looks midnight-filled |
 
 ## Evidence
 

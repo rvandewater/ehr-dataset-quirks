@@ -22,6 +22,7 @@ In a full 0.3.0 build, 9 diagnosis codes (331 events) are not valid ICD: values 
 | Problem | [Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`)<br>[Coding systems, units and values](../problems/coding/index.md) › [Standard vocabularies](../problems/coding/standard-vocab.md) (`coding:standard-vocab`) |
 | Tables | [visits](../datasets/MC-MED.md#table-visits), [pmh](../datasets/MC-MED.md#table-pmh) |
 | Verification | verified |
+| Upstream issues | [rvandewater/MC_MED_MEDS#23](https://github.com/rvandewater/MC_MED_MEDS/issues/23) (open): 761 codes without a description: slot-coded chief complaints, and IMO placeholder / invalid ICD values |
 
 ## Evidence
 

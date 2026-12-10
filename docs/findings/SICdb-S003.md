@@ -22,6 +22,7 @@ At MEDS-DEV commit ec07466, 64 of 252 task files have SICdb in supported_dataset
 | ETL version read | MEDS-DEV commit ec07466 (pins SICdb-MEDS 0.3.0) |
 | Observed in ETL release | [SICdb_MEDS 0.3.0](../etls.md#SICdb_MEDS-0.3.0) |
 | Verification | inferred |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#375](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/375) (merged): from Claude: Add 215 literature-cited tasks and diagnosis-group predicates; pin ACES 0.8.2 |
 
 ## Evidence
 

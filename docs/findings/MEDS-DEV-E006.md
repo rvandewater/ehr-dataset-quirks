@@ -23,6 +23,7 @@ MEDS defines no start-of-record or end-of-record code; a 2025 proposal to add on
 | Tables | [DataSchema](../datasets/MEDS-DEV.md#table-DataSchema) |
 | ETL version read | meds 0.4.1 (commit 9300f35); ACES 0.8.2 (commit 0634ed5) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/meds#56](https://github.com/Medical-Event-Data-Standard/meds/issues/56) (closed): [Proposal] We should add to the MEDS standard some mechanism (e.g., a default code) for the start of record and end of record |
 
 ## Evidence
 

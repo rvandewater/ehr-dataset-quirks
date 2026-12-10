@@ -922,7 +922,6 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -930,8 +929,6 @@
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
-      "eICU-E004",
       "eICU-L003",
       "eICU-L006",
       "eICU-L009",
@@ -952,7 +949,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 9
+     "n_high_threats": 8
     }
    }
   },
@@ -1741,7 +1738,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -1766,7 +1762,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -6486,7 +6482,6 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -6494,8 +6489,6 @@
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
-      "eICU-E004",
       "eICU-L003",
       "eICU-L006",
       "eICU-L009",
@@ -6515,7 +6508,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 9
+     "n_high_threats": 8
     }
    }
   },
@@ -9149,7 +9142,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -9174,7 +9166,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -10155,7 +10147,6 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -10165,8 +10156,6 @@
       "eICU-T006",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
-      "eICU-E004",
       "eICU-L003",
       "eICU-L006",
       "eICU-L009",
@@ -10187,7 +10176,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 11
+     "n_high_threats": 10
     }
    }
   },
@@ -11112,7 +11101,6 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -11120,8 +11108,6 @@
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
-      "eICU-E004",
       "eICU-L003",
       "eICU-L006",
       "eICU-L009",
@@ -11141,7 +11127,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 9
+     "n_high_threats": 8
     }
    }
   },
@@ -13795,7 +13781,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -13820,7 +13805,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -14745,7 +14730,6 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -14753,8 +14737,6 @@
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
-      "eICU-E004",
       "eICU-L003",
       "eICU-L006",
       "eICU-L009",
@@ -14774,7 +14756,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 9
+     "n_high_threats": 8
     }
    }
   },
@@ -15563,7 +15545,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -15588,7 +15569,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -16502,7 +16483,6 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -16510,8 +16490,6 @@
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
-      "eICU-E004",
       "eICU-L003",
       "eICU-L006",
       "eICU-L009",
@@ -16531,7 +16509,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 9
+     "n_high_threats": 8
     }
    }
   },
@@ -19150,7 +19128,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -19175,7 +19152,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -20030,7 +20007,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -20056,7 +20032,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 5
+     "n_high_threats": 4
     }
    }
   },
@@ -20994,7 +20970,6 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -21002,8 +20977,6 @@
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
-      "eICU-E004",
       "eICU-L003",
       "eICU-L006",
       "eICU-L009",
@@ -21027,7 +21000,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 9
+     "n_high_threats": 8
     }
    }
   },
@@ -21980,7 +21953,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -22011,7 +21983,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -22960,7 +22932,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -22990,7 +22961,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -23711,7 +23682,6 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -23719,7 +23689,6 @@
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-L010",
@@ -23732,7 +23701,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -24453,7 +24422,6 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -24461,7 +24429,6 @@
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-L010",
@@ -24474,7 +24441,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -25192,7 +25159,6 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -25200,7 +25166,6 @@
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-L010",
@@ -25213,7 +25178,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -25934,7 +25899,6 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -25942,7 +25906,6 @@
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-L010",
@@ -25955,7 +25918,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -26610,14 +26573,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -26627,7 +26588,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -27287,14 +27248,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -27304,7 +27263,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -27960,14 +27919,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -27977,7 +27934,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -28641,14 +28598,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -28658,7 +28613,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -29380,7 +29335,6 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -29388,7 +29342,6 @@
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-L010",
@@ -29401,7 +29354,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -30065,14 +30018,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -30082,7 +30033,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -30803,7 +30754,6 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -30811,7 +30761,6 @@
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-L010",
@@ -30824,7 +30773,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -31493,14 +31442,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -31510,7 +31457,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -32169,14 +32116,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -32186,7 +32131,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -32844,14 +32789,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -32861,7 +32804,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -33518,14 +33461,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -33535,7 +33476,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -34257,7 +34198,6 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -34265,7 +34205,6 @@
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-L010",
@@ -34278,7 +34217,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -34997,7 +34936,6 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -35005,7 +34943,6 @@
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-L010",
@@ -35018,7 +34955,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -35678,14 +35615,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -35695,7 +35630,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -36355,14 +36290,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -36372,7 +36305,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -37041,14 +36974,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -37058,7 +36989,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -37723,14 +37654,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -37740,7 +37669,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -38403,14 +38332,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -38420,7 +38347,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -39139,7 +39066,6 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -39147,7 +39073,6 @@
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-L010",
@@ -39160,7 +39085,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -39824,14 +39749,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -39841,7 +39764,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -40505,14 +40428,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -40522,7 +40443,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -41185,14 +41106,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -41202,7 +41121,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -41928,7 +41847,6 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -41936,7 +41854,6 @@
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-L010",
@@ -41949,7 +41866,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -42615,14 +42532,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -42632,7 +42547,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -43294,14 +43209,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -43311,7 +43224,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -43983,14 +43896,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -44000,7 +43911,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -44666,14 +44577,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -44683,7 +44592,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -45348,14 +45257,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -45365,7 +45272,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -46027,14 +45934,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -46044,7 +45949,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -46763,7 +46668,6 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -46771,7 +46675,6 @@
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-L010",
@@ -46784,7 +46687,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -47443,14 +47346,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -47460,7 +47361,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -48121,14 +48022,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -48138,7 +48037,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -48790,14 +48689,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -48807,7 +48704,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -49465,14 +49362,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -49482,7 +49377,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -50137,14 +50032,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -50154,7 +50047,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -50813,14 +50706,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -50830,7 +50721,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -51492,14 +51383,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -51509,7 +51398,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -52228,7 +52117,6 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -52236,7 +52124,6 @@
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-L010",
@@ -52249,7 +52136,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -52911,14 +52798,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -52928,7 +52813,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -53647,7 +53532,6 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -53655,7 +53539,6 @@
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-L010",
@@ -53668,7 +53551,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -54332,14 +54215,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -54349,7 +54230,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -55070,7 +54951,6 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -55078,7 +54958,6 @@
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-L010",
@@ -55091,7 +54970,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -55759,14 +55638,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -55776,7 +55653,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -56501,7 +56378,6 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -56509,7 +56385,6 @@
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-L010",
@@ -56522,7 +56397,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -57189,14 +57064,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -57206,7 +57079,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -57864,14 +57737,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -57881,7 +57752,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -58547,14 +58418,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -58564,7 +58433,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -59243,14 +59112,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -59260,7 +59127,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -59920,14 +59787,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -59937,7 +59802,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -60600,14 +60465,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -60617,7 +60480,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -61281,14 +61144,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -61298,7 +61159,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -62018,7 +61879,6 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -62026,7 +61886,6 @@
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-L010",
@@ -62039,7 +61898,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -62700,14 +62559,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -62717,7 +62574,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -63436,7 +63293,6 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -63444,7 +63300,6 @@
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-L010",
@@ -63457,7 +63312,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -64125,14 +63980,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -64142,7 +63995,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -64806,14 +64659,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -64823,7 +64674,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -65546,7 +65397,6 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -65554,7 +65404,6 @@
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-L010",
@@ -65567,7 +65416,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -66236,14 +66085,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -66253,7 +66100,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -66913,14 +66760,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -66930,7 +66775,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -67598,14 +67443,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -67615,7 +67458,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -68334,7 +68177,6 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -68342,7 +68184,6 @@
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-L010",
@@ -68355,7 +68196,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -69075,7 +68916,6 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -69083,7 +68923,6 @@
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-L010",
@@ -69096,7 +68935,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -69764,14 +69603,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -69781,7 +69618,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -70447,14 +70284,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -70464,7 +70299,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -71126,14 +70961,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -71143,7 +70976,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -71790,7 +71623,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -71810,7 +71642,7 @@
       "eICU-T007",
       "eICU-T014"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -72450,7 +72282,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -72470,7 +72301,7 @@
       "eICU-T007",
       "eICU-T014"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -73064,7 +72895,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -73080,7 +72910,7 @@
       "eICU-T004",
       "eICU-T014"
      ],
-     "n_high_threats": 6
+     "n_high_threats": 5
     }
    }
   },
@@ -73899,7 +73729,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -73921,7 +73750,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 6
+     "n_high_threats": 5
     }
    }
   },
@@ -74515,7 +74344,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -74531,7 +74359,7 @@
       "eICU-T004",
       "eICU-T014"
      ],
-     "n_high_threats": 6
+     "n_high_threats": 5
     }
    }
   },
@@ -75127,7 +74955,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -75143,7 +74970,7 @@
       "eICU-T004",
       "eICU-T014"
      ],
-     "n_high_threats": 6
+     "n_high_threats": 5
     }
    }
   },
@@ -75740,7 +75567,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-S001",
       "eICU-S004",
@@ -75757,7 +75583,7 @@
       "eICU-T007",
       "eICU-T014"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -76344,7 +76170,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-S001",
       "eICU-S004",
@@ -76361,7 +76186,7 @@
       "eICU-T007",
       "eICU-T014"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -77024,7 +76849,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "eICU-L004",
       "eICU-L005",
       "eICU-S001",
       "eICU-S004",
@@ -77043,7 +76867,7 @@
       "eICU-T007",
       "eICU-T014"
      ],
-     "n_high_threats": 6
+     "n_high_threats": 5
     }
    }
   },
@@ -77786,7 +77610,6 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -77794,7 +77617,6 @@
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-L010",
@@ -77807,7 +77629,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -78424,7 +78246,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "eICU-L004",
       "eICU-L005",
       "eICU-S001",
       "eICU-S004",
@@ -78442,7 +78263,7 @@
       "eICU-T007",
       "eICU-T014"
      ],
-     "n_high_threats": 6
+     "n_high_threats": 5
     }
    }
   },
@@ -79059,7 +78880,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "eICU-L004",
       "eICU-L005",
       "eICU-S001",
       "eICU-S004",
@@ -79077,7 +78897,7 @@
       "eICU-T007",
       "eICU-T014"
      ],
-     "n_high_threats": 6
+     "n_high_threats": 5
     }
    }
   },
@@ -79694,7 +79514,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "eICU-L004",
       "eICU-L005",
       "eICU-S001",
       "eICU-S004",
@@ -79712,7 +79531,7 @@
       "eICU-T007",
       "eICU-T014"
      ],
-     "n_high_threats": 6
+     "n_high_threats": 5
     }
    }
   },
@@ -80352,7 +80171,6 @@
       "diagnosis_codes"
      ],
      "threats": [
-      "eICU-L004",
       "eICU-L005",
       "eICU-S001",
       "eICU-S004",
@@ -80367,7 +80185,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 4
+     "n_high_threats": 3
     }
    }
   },
@@ -81110,7 +80928,6 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -81118,7 +80935,6 @@
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-L010",
@@ -81131,7 +80947,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -81853,7 +81669,6 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -81861,7 +81676,6 @@
       "eICU-T001",
       "eICU-T002",
       "eICU-T006",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-L010",
@@ -81877,7 +81691,7 @@
       "eICU-T012",
       "eICU-T014"
      ],
-     "n_high_threats": 10
+     "n_high_threats": 9
     }
    }
   },
@@ -82494,7 +82308,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "eICU-L004",
       "eICU-L005",
       "eICU-S001",
       "eICU-S004",
@@ -82512,7 +82325,7 @@
       "eICU-T007",
       "eICU-T014"
      ],
-     "n_high_threats": 6
+     "n_high_threats": 5
     }
    }
   },
@@ -83131,7 +82944,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "eICU-L004",
       "eICU-L005",
       "eICU-S001",
       "eICU-S004",
@@ -83149,7 +82961,7 @@
       "eICU-T007",
       "eICU-T014"
      ],
-     "n_high_threats": 6
+     "n_high_threats": 5
     }
    }
   },
@@ -83869,7 +83681,6 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -83877,7 +83688,6 @@
       "eICU-T001",
       "eICU-T002",
       "eICU-T006",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-L010",
@@ -83893,7 +83703,7 @@
       "eICU-T012",
       "eICU-T014"
      ],
-     "n_high_threats": 10
+     "n_high_threats": 9
     }
    }
   },
@@ -84686,7 +84496,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -84708,7 +84517,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 6
+     "n_high_threats": 5
     }
    }
   },
@@ -85349,7 +85158,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-S001",
       "eICU-S004",
@@ -85368,7 +85176,7 @@
       "eICU-T007",
       "eICU-T014"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -85999,7 +85807,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -86018,7 +85825,7 @@
       "eICU-T004",
       "eICU-T014"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -86659,7 +86466,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-S001",
       "eICU-S004",
@@ -86678,7 +86484,7 @@
       "eICU-T007",
       "eICU-T014"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -87309,7 +87115,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -87328,7 +87133,7 @@
       "eICU-T004",
       "eICU-T014"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -87969,7 +87774,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-S001",
       "eICU-S004",
@@ -87988,7 +87792,7 @@
       "eICU-T007",
       "eICU-T014"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -88629,7 +88433,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-S001",
       "eICU-S004",
@@ -88648,7 +88451,7 @@
       "eICU-T007",
       "eICU-T014"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -89333,7 +89136,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -89354,7 +89156,7 @@
       "eICU-T012",
       "eICU-T014"
      ],
-     "n_high_threats": 9
+     "n_high_threats": 8
     }
    }
   },
@@ -90000,7 +89802,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-S001",
       "eICU-S004",
@@ -90018,7 +89819,7 @@
       "eICU-T007",
       "eICU-T014"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -90664,7 +90465,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-S001",
       "eICU-S004",
@@ -90682,7 +90482,7 @@
       "eICU-T007",
       "eICU-T014"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -91328,7 +91128,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-S001",
       "eICU-S004",
@@ -91346,7 +91145,7 @@
       "eICU-T007",
       "eICU-T014"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -91992,7 +91791,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-S001",
       "eICU-S004",
@@ -92010,7 +91808,7 @@
       "eICU-T007",
       "eICU-T014"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -92672,7 +92470,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -92691,7 +92488,7 @@
       "eICU-T004",
       "eICU-T014"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -93290,11 +93087,9 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-S001",
       "eICU-S004",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-L010",
@@ -93303,7 +93098,7 @@
       "eICU-L015",
       "eICU-T014"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -93993,14 +93788,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-S008",
@@ -94013,7 +93806,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -94693,14 +94486,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -94710,7 +94501,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -95400,14 +95191,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -95418,7 +95207,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -96101,14 +95890,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -96119,7 +95906,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -96822,14 +96609,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -96840,7 +96625,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -97526,14 +97311,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -97544,7 +97327,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -98286,14 +98069,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -98304,7 +98085,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -99050,14 +98831,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -99068,7 +98847,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -99813,14 +99592,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -99831,7 +99608,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -100574,14 +100351,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -100592,7 +100367,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -101343,14 +101118,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -101361,7 +101134,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -102110,14 +101883,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -102128,7 +101899,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -102906,15 +102677,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
-      "eICU-E004",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -102926,7 +102694,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -103628,14 +103396,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -103646,7 +103412,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -104331,14 +104097,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -104349,7 +104113,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -105035,14 +104799,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -105053,7 +104815,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -105742,14 +105504,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -105760,7 +105520,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -106461,14 +106221,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -106479,7 +106237,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -107174,14 +106932,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -107192,7 +106948,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -107887,14 +107643,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -107905,7 +107659,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -108600,14 +108354,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -108618,7 +108370,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -109310,14 +109062,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -109328,7 +109078,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -109986,13 +109736,11 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-S004",
       "eICU-T002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-L010",
@@ -110002,7 +109750,7 @@
       "eICU-T012",
       "eICU-T014"
      ],
-     "n_high_threats": 9
+     "n_high_threats": 8
     }
    }
   },
@@ -110694,14 +110442,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -110712,7 +110458,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -111409,14 +111155,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -111427,7 +111171,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -112129,14 +111873,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -112147,7 +111889,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -112839,14 +112581,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -112857,7 +112597,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -113553,14 +113293,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -113571,7 +113309,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -114267,14 +114005,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -114285,7 +114021,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -114980,14 +114716,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -114998,7 +114732,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -115693,14 +115427,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -115711,7 +115443,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -116403,14 +116135,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -116421,7 +116151,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -117114,14 +116844,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -117132,7 +116860,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -117830,14 +117558,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -117848,7 +117574,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -118543,14 +118269,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -118561,7 +118285,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -119258,14 +118982,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -119276,7 +118998,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -119970,14 +119692,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -119988,7 +119708,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -120686,14 +120406,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -120704,7 +120422,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -121400,14 +121118,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -121418,7 +121134,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -122110,14 +121826,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -122128,7 +121842,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -122825,14 +122539,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -122843,7 +122555,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -123540,14 +123252,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -123558,7 +123268,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -124253,14 +123963,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -124271,7 +123979,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -124966,14 +124674,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -124984,7 +124690,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -125678,14 +125384,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -125696,7 +125400,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -126394,14 +126098,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -126412,7 +126114,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -127112,14 +126814,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -127130,7 +126830,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -127825,14 +127525,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -127843,7 +127541,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -128540,14 +128238,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -128558,7 +128254,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -129256,14 +128952,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -129274,7 +128968,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -129973,14 +129667,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -129991,7 +129683,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -130690,14 +130382,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -130708,7 +130398,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -131402,14 +131092,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -131420,7 +131108,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -132119,14 +131807,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -132137,7 +131823,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -132833,14 +132519,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -132851,7 +132535,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -133547,14 +133231,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -133565,7 +133247,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -134255,14 +133937,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -134273,7 +133953,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -134966,14 +134646,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -134984,7 +134662,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -135681,14 +135359,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -135699,7 +135375,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -136388,14 +136064,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -136406,7 +136080,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -137097,14 +136771,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -137115,7 +136787,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -137812,14 +137484,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -137830,7 +137500,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -138528,14 +138198,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -138546,7 +138214,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -139242,14 +138910,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -139260,7 +138926,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -139957,14 +139623,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -139975,7 +139639,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -140671,14 +140335,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -140689,7 +140351,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -141383,14 +141045,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -141401,7 +141061,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -142093,14 +141753,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -142111,7 +141769,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -142805,14 +142463,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -142823,7 +142479,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -143522,14 +143178,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -143540,7 +143194,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -144233,14 +143887,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -144251,7 +143903,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -144950,14 +144602,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -144968,7 +144618,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -145666,14 +145316,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -145684,7 +145332,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -146380,14 +146028,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -146398,7 +146044,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -147092,14 +146738,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -147110,7 +146754,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -147805,14 +147449,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -147823,7 +147465,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -148519,14 +148161,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -148537,7 +148177,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -149234,14 +148874,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -149252,7 +148890,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -149947,14 +149585,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -149965,7 +149601,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -150659,14 +150295,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -150677,7 +150311,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -151376,14 +151010,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -151394,7 +151026,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -152093,14 +151725,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -152111,7 +151741,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -152809,14 +152439,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -152827,7 +152455,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -153524,14 +153152,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -153542,7 +153168,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -154235,14 +153861,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -154253,7 +153877,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -154944,14 +154568,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -154962,7 +154584,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -155655,14 +155277,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -155673,7 +155293,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -156369,14 +155989,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -156387,7 +156005,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -157088,14 +156706,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -157106,7 +156722,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -157803,14 +157419,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -157821,7 +157435,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -158516,14 +158130,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -158534,7 +158146,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -159227,14 +158839,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -159245,7 +158855,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -159939,14 +159549,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -159957,7 +159565,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -160656,14 +160264,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -160674,7 +160280,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -161371,14 +160977,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -161389,7 +160993,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -162082,14 +161686,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -162100,7 +161702,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -162798,14 +162400,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -162816,7 +162416,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -163512,14 +163112,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -163530,7 +163128,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -164225,14 +163823,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -164243,7 +163839,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -164936,14 +164532,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -164954,7 +164548,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -165650,14 +165244,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -165668,7 +165260,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -166361,14 +165953,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -166379,7 +165969,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -167075,14 +166665,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -167093,7 +166681,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -167787,14 +167375,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -167805,7 +167391,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -168500,14 +168086,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -168518,7 +168102,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -169215,14 +168799,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -169233,7 +168815,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -169926,14 +169508,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S007",
@@ -169944,7 +169524,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   },
@@ -170603,14 +170183,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -170620,7 +170198,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -171383,7 +170961,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -171402,7 +170979,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 5
+     "n_high_threats": 4
     }
    }
   },
@@ -172094,14 +171671,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -172111,7 +171686,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -172700,7 +172275,6 @@
       "diagnosis_codes"
      ],
      "threats": [
-      "eICU-L004",
       "eICU-L005",
       "eICU-S001",
       "eICU-C001",
@@ -172711,7 +172285,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 3
+     "n_high_threats": 2
     }
    }
   },
@@ -173403,14 +172977,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-T002",
       "eICU-C001",
       "eICU-C002",
-      "eICU-E003",
       "eICU-L006",
       "eICU-S007",
       "eICU-I005",
@@ -173420,7 +172992,7 @@
       "eICU-T014",
       "eICU-T011"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     }
    }
   },
@@ -174049,14 +173621,12 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
       "eICU-S005",
       "eICU-T002",
       "eICU-T006",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-S008",
@@ -174066,7 +173636,7 @@
       "eICU-L015",
       "eICU-T014"
      ],
-     "n_high_threats": 10
+     "n_high_threats": 9
     }
    }
   },
@@ -174714,7 +174284,6 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -174731,7 +174300,7 @@
       "eICU-T012",
       "eICU-T014"
      ],
-     "n_high_threats": 10
+     "n_high_threats": 9
     }
    }
   },
@@ -175378,7 +174947,6 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -175395,7 +174963,7 @@
       "eICU-T012",
       "eICU-T014"
      ],
-     "n_high_threats": 10
+     "n_high_threats": 9
     }
    }
   },
@@ -176040,7 +175608,6 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -176057,7 +175624,7 @@
       "eICU-T012",
       "eICU-T014"
      ],
-     "n_high_threats": 10
+     "n_high_threats": 9
     }
    }
   },
@@ -176705,7 +176272,6 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -176722,7 +176288,7 @@
       "eICU-T012",
       "eICU-T014"
      ],
-     "n_high_threats": 10
+     "n_high_threats": 9
     }
    }
   },
@@ -177404,7 +176970,6 @@
       "eICU-E001",
       "eICU-L001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-M010",
       "eICU-S001",
@@ -177412,7 +176977,6 @@
       "eICU-S005",
       "eICU-T002",
       "eICU-T006",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-L010",
@@ -177424,7 +176988,7 @@
       "eICU-L015",
       "eICU-T014"
      ],
-     "n_high_threats": 11
+     "n_high_threats": 10
     }
    }
   },
@@ -178010,14 +177574,12 @@
      "threats": [
       "eICU-E001",
       "eICU-L002",
-      "eICU-L004",
       "eICU-L005",
       "eICU-S001",
       "eICU-S004",
       "eICU-S005",
       "eICU-T002",
       "eICU-T006",
-      "eICU-E003",
       "eICU-L003",
       "eICU-L006",
       "eICU-M021",
@@ -178027,7 +177589,7 @@
       "eICU-T007",
       "eICU-T014"
      ],
-     "n_high_threats": 9
+     "n_high_threats": 8
     }
    }
   },
@@ -178644,7 +178206,6 @@
      ],
      "threats": [
       "eICU-L001",
-      "eICU-L004",
       "eICU-L005",
       "eICU-S001",
       "eICU-S004",
@@ -178662,7 +178223,7 @@
       "eICU-T007",
       "eICU-T014"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     }
    }
   }

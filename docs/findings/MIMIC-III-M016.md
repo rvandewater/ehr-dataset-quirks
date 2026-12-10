@@ -22,6 +22,7 @@ cptevents lists codes billed by two cost centres, 'ICU' and 'Resp'. The respirat
 | Problem | [Missing data](../problems/missing/index.md) › [Partial cohort](../problems/missing/partial-cohort.md) (`missing:partial-cohort`)<br>[Coding systems, units and values](../problems/coding/index.md) › [Standard vocabularies](../problems/coding/standard-vocab.md) (`coding:standard-vocab`) |
 | Tables | [cptevents](../datasets/MIMIC-III.md#table-cptevents), [d_cpt](../datasets/MIMIC-III.md#table-d_cpt) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#856](https://github.com/MIT-LCP/mimic-code/issues/856) (closed): cptevents has no charttime values |
 
 ## Evidence
 

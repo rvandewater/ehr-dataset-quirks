@@ -20,6 +20,7 @@ Chronic conditions (diabetes, heart failure, end-stage renal disease and so on) 
 | Category | Missing data |
 | Problem | [Missing data](../problems/missing/index.md) › [Clinical concept absent or not identifiable](../problems/missing/concept-absent.md) (`missing:concept-absent`) |
 | Verification | verified |
+| Upstream issues | [AmsterdamUMC/AmsterdamUMCdb#77](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/77) (closed): Where do I find the patients' medical history? |
 
 ## Evidence
 

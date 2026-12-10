@@ -23,6 +23,7 @@ Every SICdb case is an ICU/IMC admission, so there is no ward population from wh
 | ETL version read | MEDS-DEV commit ec07466 (pins SICdb-MEDS 0.3.0) |
 | Observed in ETL release | [SICdb_MEDS 0.3.0](../etls.md#SICdb_MEDS-0.3.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#449](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/449) (open): Label leakage: 17 near-perfect AUROC results on phenotyping, ICU-transfer and decompensation tasks (exact datasets listed)<br>[Medical-Event-Data-Standard/MEDS-DEV#481](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481) (open): Remove ICU-only databases (PICdb, SICdb, eICU) from the ICU-transfer tasks (#449) |
 
 ## Evidence
 

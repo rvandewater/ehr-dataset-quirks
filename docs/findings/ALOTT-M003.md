@@ -24,6 +24,7 @@ The release records no unit column for flowsheets, labs or orders and its docume
 | Problem | [Missing data](../problems/missing/index.md) › [Units missing](../problems/missing/units.md) (`missing:units`)<br>[Coding systems, units and values](../problems/coding/index.md) › [Value conventions](../problems/coding/value-conventions.md) (`coding:value-conventions`) |
 | Tables | [flowsheet](../datasets/ALOTT.md#table-flowsheet), [labs](../datasets/ALOTT.md#table-labs), [orders](../datasets/ALOTT.md#table-orders) |
 | Verification | verified |
+| Upstream issues | [rvandewater/ALOTT_MEDS#24](https://github.com/rvandewater/ALOTT_MEDS/issues/24) (open): Flowsheet vitals carry no unit and no public source states one; values show weight in ounces, height in inches, temperature in °F |
 
 ## Evidence
 

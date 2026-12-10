@@ -20,6 +20,7 @@ The paper's tables and the landing page give 13,449 admissions for 12,881 patien
 | Category | Data quality |
 | Problem | [Data quality](../problems/quality/index.md) › [Documentation disagrees with data or code](../problems/quality/documentation-drift.md) (`quality:documentation-drift`) |
 | Verification | verified |
+| Upstream issues | [Healthink/PIC#26](https://github.com/Healthink/PIC/issues/26) (open): Version 1.1.0 Updates - PostgreSQL build scripts and data issues |
 
 ## Evidence
 

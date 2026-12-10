@@ -23,6 +23,7 @@ patientid identifies the person, admissionid one ICU or MCU admission, and admis
 | Tables | [admissions](../datasets/AUMCdb.md#table-admissions) |
 | Introduced by ETL release | [AUMCdb_MEDS 0.3.0](../etls.md#AUMCdb_MEDS-0.3.0) |
 | Verification | verified |
+| Upstream issues | [prockenschaub/AUMCdb_MEDS#21](https://github.com/prockenschaub/AUMCdb_MEDS/pull/21) (merged): Write each event's ICU admission as icustay_id |
 
 ## Evidence
 

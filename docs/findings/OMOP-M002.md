@@ -24,6 +24,7 @@ OMOP_MEDS emits a note event with its class, title and note_id but not note_text
 | ETL version read | OMOP_MEDS 0.7.0 |
 | Observed in ETL release | [OMOP_MEDS v0.7.0](../etls.md#OMOP_MEDS-v0.7.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/OMOP_MEDS#116](https://github.com/rvandewater/OMOP_MEDS/issues/116) (open): nlp_features is broken when enabled |
 
 ## Evidence
 
@@ -80,7 +81,7 @@ Other datasets with findings under [`missing:etl-dropped`](../problems/missing/e
 Other datasets with findings under [`etl:known-bug`](../problems/etl/known-bug.md) (12):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L010](MIMIC-IV-L010.md) Out-of-hospital deaths have a date only; the ETL places them at midnight, before any other event of that day; [MIMIC-IV-E003](MIMIC-IV-E003.md) Seven early ETL releases install a broken pipeline unless their replacement release is used; [MIMIC-IV-E004](MIMIC-IV-E004.md) Demo builds are labelled with dataset_name MIMIC-IV; only dataset_version tells demo from full data; [MIMIC-IV-E005](MIMIC-IV-E005.md) 173 lab codes have no description because 56 lab itemids are missing from the mimic-code LOINC map
-- [eICU-CRD](../datasets/eICU.md): [eICU-E004](eICU-E004.md) ETL releases before 0.1.0 produced empty vital events, multiple births and wrong birth dates; [eICU-L007](eICU-L007.md) CAREPLAN_EOL is stamped at the end-of-life discussion time, usually long before it was saved; [eICU-M021](eICU-M021.md) Most events carry no icustay_id, so labs, vitals and medications cannot be tied to a unit stay
+- [eICU-CRD](../datasets/eICU.md): [eICU-L007](eICU-L007.md) CAREPLAN_EOL is stamped at the end-of-life discussion time, usually long before it was saved; [eICU-M021](eICU-M021.md) Most events carry no icustay_id, so labs, vitals and medications cannot be tied to a unit stay
 - [AmsterdamUMCdb](../datasets/AUMCdb.md): [AUMCdb-M010](AUMCdb-M010.md) The ETL drops numericitems.tag, so base excess loses its minus sign and censored lab values ('&lt;') become plain numbers; [AUMCdb-C002](AUMCdb-C002.md) Six of the seven CSVs are Windows-1252; ETL releases before 0.1.0 read them as lossy UTF-8 and corrupted about 6% of codes; [AUMCdb-E003](AUMCdb-E003.md) ETL 0.3.0 added icustay_id, stripped units in codes, changed parent-code spelling and rebuilt the baseline on the complete data; [AUMCdb-E007](AUMCdb-E007.md) Open ETL issue: DRUG//START codes carry the action, DRUG//END codes do not, so starts and ends do not pair by code; and 1 more
 - [HiRID](../datasets/HiRID.md): [HiRID-C005](HiRID-C005.md) Cumulative fluid input and output share one MEDS code ('Fluid balance'), which makes both unusable; [HiRID-E005](HiRID-E005.md) Extracts from HIRID_MEDS 0.0.1-0.0.4 contain duplicated, mislabelled and missing events; [HiRID-C009](HiRID-C009.md) Eleven observation codes carry a descriptor (cummulative, Categorical, Ordinal Score) where a unit belongs; [HiRID-E007](HiRID-E007.md) A full build runs out of memory unless polars' streaming engine is enabled
 - [SICdb](../datasets/SICdb.md): [SICdb-E003](SICdb-E003.md) Released cohorts built before the August 2026 hotfix have every subject's sex inverted

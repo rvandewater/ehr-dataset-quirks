@@ -38,7 +38,7 @@ Evidence: [EV-0614](../evidence/MIMIC-III.md#EV-0614) ([physionet.org/content/mi
 
 A subject's record ends at hospital discharge (HOSPITAL_DISCHARGE//..., with MEDS_DEATH for deaths). Nothing is observed afterwards, so every outcome is censored there. A few events are stamped later (planned medication stop times: 14.9% of medication events on the demo; ORDER_CANCELLED at unit discharge or later), so 'last event' is not a reliable end marker; use the discharge event.
 
-Limited by: [eICU-L005](../findings/eICU-L005.md) Deaths are recorded only up to hospital discharge; there is no post-discharge follow-up; [eICU-L015](../findings/eICU-L015.md) Events can be stamped after the stay ends, mostly planned medication stop times; [eICU-E003](../findings/eICU-E003.md) Cancelled medication orders: asserted as started before 0.5.0, separate ORDER_CANCELLED code since
+Limited by: [eICU-L005](../findings/eICU-L005.md) Deaths are recorded only up to hospital discharge; there is no post-discharge follow-up; [eICU-L015](../findings/eICU-L015.md) Events can be stamped after the stay ends, mostly planned medication stop times
 
 Evidence: [EV-0251](../evidence/eICU.md#EV-0251) ([Medical-Event-Data-Standard/eICU_MEDS@afebcb6: docs/data_leakage.md#L90-L95](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/blob/afebcb67053993336c4d26f22533443215f136ea/docs/data_leakage.md#L90-L95)), [EV-0208](../evidence/eICU.md#EV-0208) ([Medical-Event-Data-Standard/eICU_MEDS@afebcb6: src/eICU_MEDS/configs/event_configs.yaml#L148-L158](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/blob/afebcb67053993336c4d26f22533443215f136ea/src/eICU_MEDS/configs/event_configs.yaml#L148-L158))
 

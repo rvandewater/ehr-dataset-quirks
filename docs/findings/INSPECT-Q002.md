@@ -20,6 +20,7 @@ tags:
 | Category | Data quality |
 | Problem | [Data quality](../problems/quality/index.md) › [Documentation disagrees with data or code](../problems/quality/documentation-drift.md) (`quality:documentation-drift`) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#410](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/410) (open): INSPECT dataset cites the DOI of a different dataset (LERA) |
 
 ## Evidence
 

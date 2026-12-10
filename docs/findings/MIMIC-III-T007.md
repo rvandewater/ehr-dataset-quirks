@@ -24,6 +24,7 @@ Unlike MIMIC-IV, MIMIC-III includes neonatal ICU stays (care units NICU and NWAR
 | Problem | [Time representation](../problems/time/index.md) › [Age capping and age representation](../problems/time/age-capped.md) (`time:age-capped`)<br>[Missing data](../problems/missing/index.md) › [Partial cohort](../problems/missing/partial-cohort.md) (`missing:partial-cohort`) |
 | Tables | [patients](../datasets/MIMIC-III.md#table-patients), [admissions](../datasets/MIMIC-III.md#table-admissions), [icustays](../datasets/MIMIC-III.md#table-icustays) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#1623](https://github.com/MIT-LCP/mimic-code/issues/1623) (open): Incomplete Extraction of Neonatal Blood Pressure and Oxygen Saturation Data - MIMIC III<br>[MIT-LCP/mimic-code#637](https://github.com/MIT-LCP/mimic-code/issues/637) (closed): DOB for patients |
 
 ## Evidence
 

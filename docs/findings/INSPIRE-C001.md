@@ -23,6 +23,7 @@ The page and paper say diagnoses were converted to ICD-10-CM. The INSPIRE team t
 | Problem | [Coding systems, units and values](../problems/coding/index.md) › [ICD versions and national variants](../problems/coding/icd-version-mix.md) (`coding:icd-version-mix`)<br>[Data quality](../problems/quality/index.md) › [Documentation disagrees with data or code](../problems/quality/documentation-drift.md) (`quality:documentation-drift`)<br>[Coding systems, units and values](../problems/coding/index.md) › [Standard vocabularies](../problems/coding/standard-vocab.md) (`coding:standard-vocab`) |
 | Tables | [diagnosis](../datasets/INSPIRE.md#table-diagnosis) |
 | Verification | verified |
+| Upstream issues | [rvandewater/INSPIRE_MEDS#35](https://github.com/rvandewater/INSPIRE_MEDS/pull/35) (open): BREAKING (draft): code diagnoses as KCD, DIAGNOSIS//KCD//UNK//&lt;code><br>[rvandewater/INSPIRE_MEDS#30](https://github.com/rvandewater/INSPIRE_MEDS/issues/30) (open): 71 diagnosis codes without a description: WHO ICD-10/KCD categories that ICD-10-CM does not have |
 
 ## Evidence
 

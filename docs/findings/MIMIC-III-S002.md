@@ -26,6 +26,7 @@ predicates.yaml defines map as ICU_CHART//52//mmHg (Arterial BP Mean), //456 (NB
 | ETL version read | 0.0.2 (commit ceae407) |
 | Observed in ETL release | [MIMIC_III_MEDS 0.0.2](../etls.md#MIMIC_III_MEDS-0.0.2) |
 | Verification | inferred |
+| Upstream issues | [MIT-LCP/mimic-code#1957](https://github.com/MIT-LCP/mimic-code/issues/1957) (open): Spo2 availability in mimic iii<br>[MIT-LCP/mimic-code#1623](https://github.com/MIT-LCP/mimic-code/issues/1623) (open): Incomplete Extraction of Neonatal Blood Pressure and Oxygen Saturation Data - MIMIC III |
 
 ## Evidence
 

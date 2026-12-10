@@ -22,6 +22,7 @@ Several listed tasks sit just above the cut-off: hypoglycemia severe has 10 posi
 | ETL version read | OMOP_MEDS v0.7.0 (docs read at commit 5115be6; pinned by MEDS-DEV ec07466) |
 | Observed in ETL release | [OMOP_MEDS v0.7.0](../etls.md#OMOP_MEDS-v0.7.0) |
 | Verification | inferred |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#415](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/415) (merged): Synthetic-SNUH: list tasks at a cut-off of 10 positives and negatives<br>[Medical-Event-Data-Standard/MEDS-DEV#531](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/531) (open): Apply the per-split listing rule of #419 to the datasets it did not count: MOVER and Synthetic-SNUH list tasks that cannot meet it |
 
 ## Evidence
 

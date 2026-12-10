@@ -21,6 +21,7 @@ The release has eight hosp tables (patients, admissions, d_icd_diagnoses, diagno
 | Problem | [Missing data](../problems/missing/index.md) › [Table not released or not mapped](../problems/missing/table.md) (`missing:table`) |
 | Tables | [transfers](../datasets/NWICU.md#table-transfers), [services](../datasets/NWICU.md#table-services), [procedures_icd](../datasets/NWICU.md#table-procedures_icd), [drgcodes](../datasets/NWICU.md#table-drgcodes), [microbiologyevents](../datasets/NWICU.md#table-microbiologyevents), [inputevents](../datasets/NWICU.md#table-inputevents), [outputevents](../datasets/NWICU.md#table-outputevents), [pharmacy](../datasets/NWICU.md#table-pharmacy), [poe](../datasets/NWICU.md#table-poe), [omr](../datasets/NWICU.md#table-omr) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#1935](https://github.com/MIT-LCP/mimic-code/pull/1935) (open): Adds NW build scripts. |
 
 ## Evidence
 

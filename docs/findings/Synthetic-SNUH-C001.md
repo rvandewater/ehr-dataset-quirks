@@ -25,6 +25,7 @@ Conditions are coded as SNOMED standard concepts (MEDS code SNOMED//&lt;code>//s
 | ETL version read | OMOP_MEDS v0.7.0 (docs read at commit 5115be6; pinned by MEDS-DEV ec07466) |
 | Observed in ETL release | [OMOP_MEDS v0.7.0](../etls.md#OMOP_MEDS-v0.7.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#373](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/373) (merged): Add the Synthetic-SNUH dataset and its predicates |
 
 ## Evidence
 

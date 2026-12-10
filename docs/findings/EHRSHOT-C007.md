@@ -24,6 +24,7 @@ The MEDS release marks ICU through 25 CARE_SITE/&lt;id> codes, whose IDs are the
 | ETL version read | EHRSHOT => MEDS ETL 1.0 (official EHRSHOT_MEDS.zip); OMOP_MEDS 0.7.0 |
 | Observed in ETL release | [OMOP_MEDS v0.7.0](../etls.md#OMOP_MEDS-v0.7.0) |
 | Verification | verified |
+| Upstream issues | [som-shahlab/ehrshot-benchmark#20](https://github.com/som-shahlab/ehrshot-benchmark/issues/20) (closed): Note on identifying visit types |
 
 ## Evidence
 

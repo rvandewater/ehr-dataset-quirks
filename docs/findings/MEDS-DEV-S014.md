@@ -23,6 +23,7 @@ Before 2 December 2026, eight tasks on sex-specific outcomes (prostate, breast, 
 | Tables | [new_diagnosis and disease_progression task files](../datasets/MEDS-DEV.md#table-new_diagnosis-and-disease_progression-task-files) |
 | ETL version read | MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1 |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#404](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/404) (merged): Task audit 2026-11 (rounds 1-2): definition fixes only, no variant files |
 
 ## Evidence
 

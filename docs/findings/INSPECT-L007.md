@@ -23,6 +23,7 @@ The paper splits 80/5/15 by patient and keeps studies overlapping with RSPECT an
 | Category | Information leakage |
 | Problem | [Information leakage](../problems/leakage/index.md) › [Split leakage and patient overlap](../problems/leakage/split.md) (`leakage:split`)<br>[Missing data](../problems/missing/index.md) › [Dropped or unmapped by the ETL](../problems/missing/etl-dropped.md) (`missing:etl-dropped`) |
 | Verification | verified |
+| Upstream issues | [som-shahlab/INSPECT_public#7](https://github.com/som-shahlab/INSPECT_public/issues/7) (open): Request for training, validation and test split |
 
 ## Evidence
 

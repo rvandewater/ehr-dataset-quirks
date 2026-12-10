@@ -22,6 +22,7 @@ ricu loads AUMCdb with the same routine as eICU and treats offsets as relative t
 | Category | Data quality |
 | Problem | [Time representation](../problems/time/index.md) › [Relative time only](../problems/time/relative-time.md) (`time:relative-time`)<br>[Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`)<br>[Structure](../problems/structure/index.md) › [Definition of patients, admissions and stays](../problems/structure/stay-definition.md) (`structure:stay-definition`) |
 | Verification | verified |
+| Upstream issues | [eth-mds/ricu#20](https://github.com/eth-mds/ricu/issues/20) (open): [AUMC] Error in difftimes for second ICU stays |
 
 ## Evidence
 

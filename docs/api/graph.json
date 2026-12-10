@@ -33683,21 +33683,6 @@
    "etl_version": "0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines)"
   },
   {
-   "id": "finding:eICU-L004",
-   "type": "Finding",
-   "label": "MEDS_DEATH time: ICU discharge for most ICU deaths since ETL 0.5.0, hospital discharge before",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/",
-   "notation": "eICU-L004",
-   "description": "eICU records no death time; the only information is the discharge status with the discharge offsets. Up to ETL 0.4.0 MEDS_DEATH was stamped at hospital discharge, which for patients who died in the ICU could fall after the ICU discharge (35 of 121 demo ICU deaths, 1 minute to 5 hours later). Since 0.5.0 the death is stamped at the earlier of the Expired ICU discharge and the hospital discharge when the hospital stay has exactly one Expired unit stay, and at hospital discharge otherwise. On the full release 3,427 of 14,623 deaths moved earlier (median 129 min); 880 deaths stay at a hospital discharge the source records before the ICU discharge.",
-   "severity": "high",
-   "scope": "etl",
-   "verification": "verified",
-   "date_checked": "2026-12-08",
-   "category": "Information leakage",
-   "mitigation": "Use a build of ETL 0.5.0 or later for tasks whose window closes at ICU discharge; with older builds use ICU_DISCHARGE//Expired//* as the in-ICU death marker.",
-   "etl_version": "0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines)"
-  },
-  {
    "id": "finding:eICU-L005",
    "type": "Finding",
    "label": "Deaths are recorded only up to hospital discharge; there is no post-discharge follow-up",
@@ -34729,34 +34714,6 @@
    "notation": "eICU-E001",
    "description": "subject_id is patienthealthsystemstayid. Since 0.4.0, hadm_id holds the same hospital-stay id (before, it held the hospital id, now in hospital_id, declared as a site_id column), icustay_id holds patientunitstayid and ward_id the ward. Subject counts (166,355) are hospital stays, not patients (139,367), so per-subject statistics, prevalence and subject-level metrics are not comparable with datasets whose subject is a patient.",
    "severity": "high",
-   "scope": "etl",
-   "verification": "verified",
-   "date_checked": "2026-12-08",
-   "category": "ETL particulars",
-   "etl_version": "0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines)"
-  },
-  {
-   "id": "finding:eICU-E003",
-   "type": "Finding",
-   "label": "Cancelled medication orders: asserted as started before 0.5.0, separate ORDER_CANCELLED code since",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/",
-   "notation": "eICU-E003",
-   "description": "drugOrderCancelled is 'Yes' on 205,273 of 7,301,853 medication rows (2.8%); the source does not say whether a dose was given before cancellation nor when the order was cancelled. Up to ETL 0.4.0 these rows emitted START and END like any order. Since 0.5.0 every order emits MEDICATION//ORDER at drugOrderOffset; cancelled orders emit no START/END but MEDICATION//ORDER_CANCELLED at unit discharge (or their own order or start time if later), so that a prediction during the stay cannot see a future cancellation.",
-   "severity": "medium",
-   "scope": "etl",
-   "verification": "verified",
-   "date_checked": "2026-12-08",
-   "category": "ETL particulars",
-   "etl_version": "0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines)"
-  },
-  {
-   "id": "finding:eICU-E004",
-   "type": "Finding",
-   "label": "ETL releases before 0.1.0 produced empty vital events, multiple births and wrong birth dates",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E004/",
-   "notation": "eICU-E004",
-   "description": "The migration to MEDS-Extract 0.7 (released as 0.1.0 on 2026-10-26) fixed four defects of 0.0.1/0.0.2: every vital-table row emitted events for all vital columns whether filled or not (69.8% of vital events had no value; total rows fell from 2.71 billion to about 0.88 billion), 27,413 subjects had more than one MEDS_BIRTH, birth dates were off by a year in the wrong direction (21 subjects born after admission), and weight/height events without values. Lab results also moved from draw time to revised time. Results from builds older than 0.1.0 are not comparable with current builds.",
-   "severity": "medium",
    "scope": "etl",
    "verification": "verified",
    "date_checked": "2026-12-08",
@@ -81562,106 +81519,6 @@
    "target": "finding:eICU-I005"
   },
   {
-   "source": "finding:eICU-L004",
-   "relation": "about",
-   "target": "dataset:eICU"
-  },
-  {
-   "source": "finding:eICU-L004",
-   "relation": "about",
-   "target": "version:eICU@2.0"
-  },
-  {
-   "source": "finding:eICU-L004",
-   "relation": "about",
-   "target": "table:eICU/patient"
-  },
-  {
-   "source": "finding:eICU-L004",
-   "relation": "instance_of",
-   "target": "problem:leakage:death-source"
-  },
-  {
-   "source": "finding:eICU-L004",
-   "relation": "instance_of",
-   "target": "problem:etl:design-choice"
-  },
-  {
-   "source": "finding:eICU-L004",
-   "relation": "instance_of",
-   "target": "problem:etl:version-drift"
-  },
-  {
-   "source": "finding:eICU-L004",
-   "relation": "supported_by",
-   "target": "evidence:EV-0212"
-  },
-  {
-   "source": "finding:eICU-L004",
-   "relation": "supported_by",
-   "target": "evidence:EV-0213"
-  },
-  {
-   "source": "finding:eICU-L004",
-   "relation": "supported_by",
-   "target": "evidence:EV-0211"
-  },
-  {
-   "source": "finding:eICU-L004",
-   "relation": "supported_by",
-   "target": "evidence:EV-0214"
-  },
-  {
-   "source": "finding:eICU-L004",
-   "relation": "affects",
-   "target": "taskgroup:mortality/in_icu"
-  },
-  {
-   "source": "finding:eICU-L004",
-   "relation": "affects",
-   "target": "taskgroup:readmission/icu"
-  },
-  {
-   "source": "finding:eICU-L004",
-   "relation": "affects",
-   "target": "task:mortality/decompensation/icu_hourly_24h"
-  },
-  {
-   "source": "finding:eICU-L004",
-   "relation": "observed_in",
-   "target": "release:eICU_MEDS@0.5.0"
-  },
-  {
-   "source": "finding:eICU-L004",
-   "relation": "mitigated_by",
-   "target": "release:eICU_MEDS@0.5.0"
-  },
-  {
-   "source": "finding:eICU-L004",
-   "relation": "related_to",
-   "target": "finding:eICU-L005"
-  },
-  {
-   "source": "finding:eICU-L004",
-   "relation": "related_to",
-   "target": "finding:eICU-L006"
-  },
-  {
-   "source": "finding:eICU-L004",
-   "relation": "related_to",
-   "target": "finding:eICU-S004"
-  },
-  {
-   "source": "finding:eICU-L004",
-   "relation": "related_to",
-   "target": "finding:eICU-S001"
-  },
-  {
-   "source": "finding:eICU-L004",
-   "relation": "related_to",
-   "target": "finding:eICU-T014"
-  },
-  {
    "source": "finding:eICU-L005",
    "relation": "about",
    "target": "dataset:eICU"
@@ -81715,11 +81572,6 @@
    "source": "finding:eICU-L005",
    "relation": "related_to",
    "target": "finding:eICU-S006"
-  },
-  {
-   "source": "finding:eICU-L005",
-   "relation": "related_to",
-   "target": "finding:eICU-L004"
   },
   {
    "source": "finding:eICU-L011",
@@ -81949,11 +81801,6 @@
   {
    "source": "finding:eICU-L006",
    "relation": "related_to",
-   "target": "finding:eICU-L004"
-  },
-  {
-   "source": "finding:eICU-L006",
-   "relation": "related_to",
    "target": "finding:eICU-L011"
   },
   {
@@ -82095,11 +81942,6 @@
    "source": "finding:eICU-L008",
    "relation": "related_to",
    "target": "finding:eICU-M005"
-  },
-  {
-   "source": "finding:eICU-L008",
-   "relation": "related_to",
-   "target": "finding:eICU-E003"
   },
   {
    "source": "finding:eICU-L008",
@@ -82445,11 +82287,6 @@
    "source": "finding:eICU-L015",
    "relation": "related_to",
    "target": "finding:eICU-T010"
-  },
-  {
-   "source": "finding:eICU-L015",
-   "relation": "related_to",
-   "target": "finding:eICU-E003"
   },
   {
    "source": "finding:eICU-L012",
@@ -84609,11 +84446,6 @@
   {
    "source": "finding:eICU-T014",
    "relation": "related_to",
-   "target": "finding:eICU-L004"
-  },
-  {
-   "source": "finding:eICU-T014",
-   "relation": "related_to",
    "target": "finding:eICU-T005"
   },
   {
@@ -85457,131 +85289,6 @@
    "target": "finding:eICU-S005"
   },
   {
-   "source": "finding:eICU-E003",
-   "relation": "about",
-   "target": "dataset:eICU"
-  },
-  {
-   "source": "finding:eICU-E003",
-   "relation": "about",
-   "target": "version:eICU@2.0"
-  },
-  {
-   "source": "finding:eICU-E003",
-   "relation": "about",
-   "target": "table:eICU/medication"
-  },
-  {
-   "source": "finding:eICU-E003",
-   "relation": "instance_of",
-   "target": "problem:etl:design-choice"
-  },
-  {
-   "source": "finding:eICU-E003",
-   "relation": "instance_of",
-   "target": "problem:etl:version-drift"
-  },
-  {
-   "source": "finding:eICU-E003",
-   "relation": "instance_of",
-   "target": "problem:leakage:end-of-stay-timestamp"
-  },
-  {
-   "source": "finding:eICU-E003",
-   "relation": "supported_by",
-   "target": "evidence:EV-0375"
-  },
-  {
-   "source": "finding:eICU-E003",
-   "relation": "supported_by",
-   "target": "evidence:EV-0376"
-  },
-  {
-   "source": "finding:eICU-E003",
-   "relation": "supported_by",
-   "target": "evidence:EV-0377"
-  },
-  {
-   "source": "finding:eICU-E003",
-   "relation": "observed_in",
-   "target": "release:eICU_MEDS@0.5.0"
-  },
-  {
-   "source": "finding:eICU-E003",
-   "relation": "mitigated_by",
-   "target": "release:eICU_MEDS@0.5.0"
-  },
-  {
-   "source": "finding:eICU-E003",
-   "relation": "related_to",
-   "target": "finding:eICU-L008"
-  },
-  {
-   "source": "finding:eICU-E003",
-   "relation": "related_to",
-   "target": "finding:eICU-S001"
-  },
-  {
-   "source": "finding:eICU-E004",
-   "relation": "about",
-   "target": "dataset:eICU"
-  },
-  {
-   "source": "finding:eICU-E004",
-   "relation": "about",
-   "target": "version:eICU@2.0"
-  },
-  {
-   "source": "finding:eICU-E004",
-   "relation": "about",
-   "target": "table:eICU/vitalPeriodic"
-  },
-  {
-   "source": "finding:eICU-E004",
-   "relation": "about",
-   "target": "table:eICU/vitalAperiodic"
-  },
-  {
-   "source": "finding:eICU-E004",
-   "relation": "about",
-   "target": "table:eICU/patient"
-  },
-  {
-   "source": "finding:eICU-E004",
-   "relation": "instance_of",
-   "target": "problem:etl:version-drift"
-  },
-  {
-   "source": "finding:eICU-E004",
-   "relation": "instance_of",
-   "target": "problem:etl:known-bug"
-  },
-  {
-   "source": "finding:eICU-E004",
-   "relation": "supported_by",
-   "target": "evidence:EV-0378"
-  },
-  {
-   "source": "finding:eICU-E004",
-   "relation": "supported_by",
-   "target": "evidence:EV-0379"
-  },
-  {
-   "source": "finding:eICU-E004",
-   "relation": "supported_by",
-   "target": "evidence:EV-0234"
-  },
-  {
-   "source": "finding:eICU-E004",
-   "relation": "observed_in",
-   "target": "release:eICU_MEDS@0.5.0"
-  },
-  {
-   "source": "finding:eICU-E004",
-   "relation": "mitigated_by",
-   "target": "release:eICU_MEDS@0.1.0"
-  },
-  {
    "source": "finding:eICU-E005",
    "relation": "about",
    "target": "dataset:eICU"
@@ -85630,16 +85337,6 @@
    "source": "finding:eICU-E005",
    "relation": "observed_in",
    "target": "release:eICU_MEDS@0.5.0"
-  },
-  {
-   "source": "finding:eICU-E005",
-   "relation": "related_to",
-   "target": "finding:eICU-L004"
-  },
-  {
-   "source": "finding:eICU-E005",
-   "relation": "related_to",
-   "target": "finding:eICU-E003"
   },
   {
    "source": "finding:eICU-E006",
@@ -85834,16 +85531,6 @@
   {
    "source": "finding:eICU-S001",
    "relation": "related_to",
-   "target": "finding:eICU-L004"
-  },
-  {
-   "source": "finding:eICU-S001",
-   "relation": "related_to",
-   "target": "finding:eICU-E003"
-  },
-  {
-   "source": "finding:eICU-S001",
-   "relation": "related_to",
    "target": "finding:eICU-S004"
   },
   {
@@ -86010,11 +85697,6 @@
    "source": "finding:eICU-S004",
    "relation": "mitigated_by",
    "target": "release:eICU_MEDS@0.5.0"
-  },
-  {
-   "source": "finding:eICU-S004",
-   "relation": "related_to",
-   "target": "finding:eICU-L004"
   },
   {
    "source": "finding:eICU-S004",
@@ -132548,11 +132230,6 @@
    "target": "capability:icu_discharge"
   },
   {
-   "source": "finding:eICU-L004",
-   "relation": "limits",
-   "target": "capability:icu_discharge"
-  },
-  {
    "source": "finding:eICU-S004",
    "relation": "limits",
    "target": "capability:icu_discharge"
@@ -132596,11 +132273,6 @@
    "basis": "task_support"
   },
   {
-   "source": "finding:eICU-L004",
-   "relation": "limits",
-   "target": "capability:death"
-  },
-  {
    "source": "finding:eICU-L005",
    "relation": "limits",
    "target": "capability:death"
@@ -132636,11 +132308,6 @@
   },
   {
    "source": "finding:eICU-T003",
-   "relation": "limits",
-   "target": "capability:birth"
-  },
-  {
-   "source": "finding:eICU-E004",
    "relation": "limits",
    "target": "capability:birth"
   },
@@ -132683,11 +132350,6 @@
   },
   {
    "source": "finding:eICU-L003",
-   "relation": "limits",
-   "target": "capability:in_hospital_death"
-  },
-  {
-   "source": "finding:eICU-L004",
    "relation": "limits",
    "target": "capability:in_hospital_death"
   },
@@ -133021,11 +132683,6 @@
   },
   {
    "source": "finding:eICU-L015",
-   "relation": "limits",
-   "target": "capability:end_of_record"
-  },
-  {
-   "source": "finding:eICU-E003",
    "relation": "limits",
    "target": "capability:end_of_record"
   },
@@ -133396,11 +133053,6 @@
   },
   {
    "source": "finding:eICU-L013",
-   "relation": "limits",
-   "target": "capability:label_leak_families"
-  },
-  {
-   "source": "finding:eICU-E003",
    "relation": "limits",
    "target": "capability:label_leak_families"
   },

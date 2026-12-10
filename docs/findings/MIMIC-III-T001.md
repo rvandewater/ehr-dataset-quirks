@@ -22,6 +22,7 @@ Each patient's dates are moved into the future by one random offset, so interval
 | Category | Time and structure |
 | Problem | [Time representation](../problems/time/index.md) › [Date shifting](../problems/time/date-shifted.md) (`time:date-shifted`) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#1572](https://github.com/MIT-LCP/mimic-code/issues/1572) (closed): Is the code that performs date shifting available?<br>[MIT-LCP/mimic-code#690](https://github.com/MIT-LCP/mimic-code/issues/690) (closed): Question about date shifting<br>[MIT-LCP/mimic-code#644](https://github.com/MIT-LCP/mimic-code/issues/644) (closed): Is the exact time shifted in mimic? |
 
 ## Evidence
 

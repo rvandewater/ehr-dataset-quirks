@@ -25,6 +25,7 @@ In v1.3 to v1.4.2 an ICU stay was attached to every operation of the patient. Me
 | Problem | [Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`)<br>[Missing data](../problems/missing/index.md) › [Missing or unreliable links](../problems/missing/linkage.md) (`missing:linkage`)<br>[Structure](../problems/structure/index.md) › [Definition of patients, admissions and stays](../problems/structure/stay-definition.md) (`structure:stay-definition`) |
 | Tables | [operations](../datasets/INSPIRE.md#table-operations) |
 | Verification | verified |
+| Upstream issues | [rvandewater/INSPIRE_MEDS#32](https://github.com/rvandewater/INSPIRE_MEDS/issues/32) (open): ICU stays linked to the wrong operation in 1.4.2 (16.7% of stays): flag them, or wait for v1.5 |
 
 ## Evidence
 

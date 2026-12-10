@@ -24,6 +24,7 @@ ETL 0.5.0 reads patient, hospital (joined for site attributes), admissionDx, all
 | ETL version read | 0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines) |
 | Observed in ETL release | [eICU_MEDS 0.5.0](../etls.md#eICU_MEDS-0.5.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/eICU_MEDS#18](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/18) (open): Extract additional eICU tables (nurseCharting, respiratoryCharting, intakeOutput, pastHistory, microLab, ...) |
 
 ## Evidence
 
@@ -81,7 +82,7 @@ Other datasets with findings under [`etl:design-choice`](../problems/etl/design-
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E002](K-MIMIC-E002.md) The two MEDS conversions differ in codes, lab timing, units, identifiers and splits; [K-MIMIC-T004](K-MIMIC-T004.md) Diagnoses and ICD procedures are timed at hospital discharge (K_MIMIC_MEDS)
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C001](OMOP-C001.md) Standard concepts by default in OMOP_MEDS, source concepts in meds_etl: the same data yields different codes; [OMOP-L008](OMOP-L008.md) Random splits by default; no split in meds_etl output; [OMOP-Q001](OMOP-Q001.md) The CDM version must be set by hand; a wrong version does not fail; [OMOP-T004](OMOP-T004.md) Visits overlap and nest; visit_detail is emitted separately; and 2 more
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-E002](MEDS-DEV-E002.md) MEDS-Extract drops rows whose code has a null component or whose time cannot be parsed leniently; [MEDS-DEV-E003](MEDS-DEV-E003.md) MEDS-Extract's default split is a random 80/10/10 draw of subject IDs with seed 1; [MEDS-DEV-E004](MEDS-DEV-E004.md) meds_etl's OMOP converter places date-only times at 23:59:59 and writes no subject splits; [MEDS-DEV-T002](MEDS-DEV-T002.md) MEDS only requires sorting by time; the order of rows with equal timestamps depends on the ETL tool; and 1 more
-- *This dataset*: [eICU-L001](eICU-L001.md), [eICU-L004](eICU-L004.md), [eICU-L006](eICU-L006.md), [eICU-L008](eICU-L008.md), [eICU-L009](eICU-L009.md), [eICU-L012](eICU-L012.md), [eICU-M016](eICU-M016.md), [eICU-T003](eICU-T003.md), [eICU-T008](eICU-T008.md), [eICU-C003](eICU-C003.md), [eICU-C010](eICU-C010.md), [eICU-E001](eICU-E001.md), [eICU-E003](eICU-E003.md), [eICU-E006](eICU-E006.md)
+- *This dataset*: [eICU-L001](eICU-L001.md), [eICU-L006](eICU-L006.md), [eICU-L008](eICU-L008.md), [eICU-L009](eICU-L009.md), [eICU-L012](eICU-L012.md), [eICU-M016](eICU-M016.md), [eICU-T003](eICU-T003.md), [eICU-T008](eICU-T008.md), [eICU-C003](eICU-C003.md), [eICU-C010](eICU-C010.md), [eICU-E001](eICU-E001.md), [eICU-E006](eICU-E006.md)
 
 ## Record
 

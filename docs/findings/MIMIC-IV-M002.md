@@ -21,6 +21,7 @@ MIMIC-IV includes patients admitted to the emergency department or an intensive 
 | Problem | [Missing data](../problems/missing/index.md) › [Partial cohort](../problems/missing/partial-cohort.md) (`missing:partial-cohort`) |
 | Tables | [patients](../datasets/MIMIC-IV.md#table-patients), [admissions](../datasets/MIMIC-IV.md#table-admissions) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#185](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/185) (open): Further improvements to abnormal_lab tasks |
 
 ## Evidence
 

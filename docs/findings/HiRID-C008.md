@@ -24,6 +24,7 @@ Four observation variables (fluid in, fluid out, crystalloids, colloids) are run
 | ETL version read | 0.3.0 (commit 061b892) |
 | Observed in ETL release | [HIRID_MEDS 0.3.0](../etls.md#HIRID_MEDS-0.3.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/HIRID_MEDS#31](https://github.com/rvandewater/HIRID_MEDS/issues/31) (open): Unit metadata holds data-type descriptors (cummulative, Categorical, Ordinal Score) for 81 M values |
 
 ## Evidence
 

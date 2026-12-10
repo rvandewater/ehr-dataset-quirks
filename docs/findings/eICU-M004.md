@@ -24,6 +24,7 @@ infusionDrug has data for 152 of 208 hospitals (73%); 26.9% of hospitals have no
 | Problem | [Missing data](../problems/missing/index.md) › [Informative missingness](../problems/missing/informative.md) (`missing:informative`)<br>[Missing data](../problems/missing/index.md) › [Clinical concept absent or not identifiable](../problems/missing/concept-absent.md) (`missing:concept-absent`) |
 | Tables | [infusionDrug](../datasets/eICU.md#table-infusionDrug) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/eicu-code#256](https://github.com/MIT-LCP/eicu-code/issues/256) (open): The stayID covered by nurseCare is particularly few |
 
 ## Evidence
 

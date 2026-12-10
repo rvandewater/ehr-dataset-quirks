@@ -21,6 +21,7 @@ Neither the files nor the PhysioNet page give units for vital signs or doses. Fr
 | Problem | [Missing data](../problems/missing/index.md) › [Units missing](../problems/missing/units.md) (`missing:units`) |
 | Tables | [vital_signs_04](../datasets/CDSL.md#table-vital_signs_04), [medication_05](../datasets/CDSL.md#table-medication_05) |
 | Verification | verified |
+| Upstream issues | [rvandewater/CDSL_MEDS#26](https://github.com/rvandewater/CDSL_MEDS/issues/26) (open): VITAL codes: no documented unit, and 0 stands for not measured |
 
 ## Evidence
 

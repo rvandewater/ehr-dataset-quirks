@@ -23,6 +23,7 @@ Free-text discharge summaries (331,794) and radiology reports (2,321,355) are pu
 | ETL version read | 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical) |
 | Observed in ETL release | [MIMIC_IV_MEDS 0.5.1](../etls.md#MIMIC_IV_MEDS-0.5.1) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MIMIC_IV_MEDS#100](https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/pull/100) (open): All modality extensions in one branch, with one --extensions interface<br>[Medical-Event-Data-Standard/MIMIC_IV_MEDS#81](https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/issues/81) (open): Add optional MIMIC-IV structured notes |
 
 ## Evidence
 

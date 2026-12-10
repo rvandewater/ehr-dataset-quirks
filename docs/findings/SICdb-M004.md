@@ -24,6 +24,7 @@ data_float_h has one row per case, signal and hour with Val (the hourly aggregat
 | ETL version read | 0.4.0 (commit 2621a12) |
 | Observed in ETL release | [SICdb_MEDS 0.4.0](../etls.md#SICdb_MEDS-0.4.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/SICdb_MEDS#1](https://github.com/rvandewater/SICdb_MEDS/issues/1) (open): Add a way to aggregate waveform |
 
 ## Evidence
 

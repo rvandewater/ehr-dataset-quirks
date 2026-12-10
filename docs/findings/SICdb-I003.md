@@ -22,6 +22,7 @@ The describing papers and ricu are based on 1.0.6 (27,386 admissions, 21,583 pat
 | Problem | [Identity and versions](../problems/identity/index.md) › [Changes between dataset versions](../problems/identity/version-change.md) (`identity:version-change`)<br>[Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`) |
 | Tables | [cases](../datasets/SICdb.md#table-cases) |
 | Verification | verified |
+| Upstream issues | [nrodemund/sicdb#2](https://github.com/nrodemund/sicdb/issues/2) (closed): Invalid cases |
 
 ## Evidence
 

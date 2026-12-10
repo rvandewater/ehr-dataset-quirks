@@ -25,6 +25,7 @@ hirid_variable_reference.ID is unique within a Source Table (Observation or Phar
 | Observed in ETL release | [HIRID_MEDS 0.3.0](../etls.md#HIRID_MEDS-0.3.0) |
 | Fixed or mitigated by ETL release | [HIRID_MEDS 0.1.0](../etls.md#HIRID_MEDS-0.1.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/HIRID_MEDS#10](https://github.com/rvandewater/HIRID_MEDS/issues/10) (open): Known errors in HiRID MEDS outputs from releases 0.0.1-0.0.4 (variable-reference join) |
 
 ## Evidence
 

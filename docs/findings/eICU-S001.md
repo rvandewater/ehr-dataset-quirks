@@ -26,6 +26,7 @@ At MEDS-DEV commit ec07466 the eICU entry pins eICU-MEDS==0.4.0 (README and requ
 | ETL version read | 0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines) |
 | Observed in ETL release | [eICU_MEDS 0.5.0](../etls.md#eICU_MEDS-0.5.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#484](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/484) (open): Fail when a dataset was built by another ETL version than the pinned one<br>[Medical-Event-Data-Standard/MEDS-DEV#387](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/387) (closed): Datasets: predicates, pins and build commands for the 2026-11 ETL releases |
 
 ## Evidence
 
@@ -49,8 +50,6 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-- Related: [eICU-L004](eICU-L004.md) ([eICU-CRD](../datasets/eICU.md)) MEDS_DEATH time: ICU discharge for most ICU deaths since ETL 0.5.0, hospital discharge before
-- Related: [eICU-E003](eICU-E003.md) ([eICU-CRD](../datasets/eICU.md)) Cancelled medication orders: asserted as started before 0.5.0, separate ORDER_CANCELLED code since
 - Related: [eICU-S004](eICU-S004.md) ([eICU-CRD](../datasets/eICU.md)) With the pinned 0.4.0 build, in-ICU deaths can fall after the ICU discharge and are mislabelled
 - Same problem: [SICdb-S001](SICdb-S001.md) ([SICdb](../datasets/SICdb.md)) MEDS-DEV pins SICdb-MEDS 0.3.0 while 0.4.0 is released; the pinned build has the admission-time survival-window leak. MEDS-DEV pins an older ETL release than the latest, and the two differ in ways that matter for leakage or labels.
 - Same problem: [CDSL-E001](CDSL-E001.md) ([CDSL](../datasets/CDSL.md)) MEDS-DEV pins CDSL-MEDS 0.2.0; the latest release is 0.4.0 and the two differ in leak-relevant ways. MEDS-DEV pins an older ETL release than the latest, and the two differ in ways that matter for leakage or labels.
@@ -79,7 +78,7 @@ Other datasets with findings under [`etl:version-drift`](../problems/etl/version
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E002](K-MIMIC-E002.md) The two MEDS conversions differ in codes, lab timing, units, identifiers and splits; [K-MIMIC-E004](K-MIMIC-E004.md) No released version of K_MIMIC_MEDS exists; MEDS-DEV PR #372 pins an unpublished 0.1.0
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-E002](OMOP-E002.md) OMOP_MEDS changed codes and times in 0.7.0; results from 0.6.x builds are not comparable; [OMOP-C003](OMOP-C003.md) Units: a code modifier from unit concept or source value; before 0.7.0 the unit was a concept_id; [OMOP-E001](OMOP-E001.md) meds_etl is superseded: last release 0.3.11 (2025-07), MEDS 0.3.3 only; [OMOP-T001](OMOP-T001.md) Time rules of 0.7.0: unknown times go to 23:59:59 for point events and ends, 00:00 for visit and period starts
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C005](MEDS-DEV-C005.md) Lab predicates are exact code strings that embed item and unit, so an ETL rename silently empties them; [MEDS-DEV-S006](MEDS-DEV-S006.md) Predicate files are written for one pinned ETL release, but nothing checks which release built the data; [MEDS-DEV-S007](MEDS-DEV-S007.md) Results on a removed or changed task are not comparable: task names carry no version; [MEDS-DEV-S013](MEDS-DEV-S013.md) The same task file can give different cohorts under different ACES versions, and a file cannot state its version; and 1 more
-- *This dataset*: [eICU-L004](eICU-L004.md), [eICU-E003](eICU-E003.md), [eICU-E004](eICU-E004.md), [eICU-E005](eICU-E005.md), [eICU-S004](eICU-S004.md)
+- *This dataset*: [eICU-E005](eICU-E005.md), [eICU-S004](eICU-S004.md)
 
 Other datasets with findings under [`meds-dev:task-support`](../problems/meds-dev/task-support.md) (20):
 

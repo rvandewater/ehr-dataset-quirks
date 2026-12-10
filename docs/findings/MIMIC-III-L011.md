@@ -25,6 +25,7 @@ The hospital sometimes created a new admission for a patient who died so that or
 | Problem | [Data quality](../problems/quality/index.md) › [Events outside the stay or after death](../problems/quality/events-outside-stay.md) (`quality:events-outside-stay`)<br>[Information leakage](../problems/leakage/index.md) › [Label derivable from a code](../problems/leakage/label-in-codes.md) (`leakage:label-in-codes`)<br>[Structure](../problems/structure/index.md) › [Definition of patients, admissions and stays](../problems/structure/stay-definition.md) (`structure:stay-definition`) |
 | Tables | [admissions](../datasets/MIMIC-III.md#table-admissions) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#789](https://github.com/MIT-LCP/mimic-code/issues/789) (open): mortality and mortality day<br>[MIT-LCP/mimic-code#666](https://github.com/MIT-LCP/mimic-code/issues/666) (closed): Time problems in admissions |
 
 ## Evidence
 

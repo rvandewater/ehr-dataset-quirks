@@ -22,6 +22,7 @@ A negative offset means the observation was recorded before the unit admission (
 | Problem | [Time representation](../problems/time/index.md) › [Relative time only](../problems/time/relative-time.md) (`time:relative-time`)<br>[Structure](../problems/structure/index.md) › [Definition of patients, admissions and stays](../problems/structure/stay-definition.md) (`structure:stay-definition`) |
 | Tables | [lab](../datasets/eICU.md#table-lab), [diagnosis](../datasets/eICU.md#table-diagnosis) |
 | Verification | inferred |
+| Upstream issues | [MIT-LCP/eicu-code#224](https://github.com/MIT-LCP/eicu-code/issues/224) (open): Meaning of negative offset in lab table.<br>[MIT-LCP/eicu-code#118](https://github.com/MIT-LCP/eicu-code/issues/118) (closed): Negative values in diagnosisoffset column of diagnosis table<br>[MIT-LCP/eicu-code#67](https://github.com/MIT-LCP/eicu-code/issues/67) (closed): Offsets Question |
 
 ## Evidence
 

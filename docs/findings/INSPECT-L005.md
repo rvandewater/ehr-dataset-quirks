@@ -26,6 +26,7 @@ The MEDS folders on Redivis were made with meds_etl_omop, which moves a value to
 | ETL version read | meds_etl 0.3.9.dev11+gba0eec1 (Stanford's MEDS release on Redivis) |
 | Observed in ETL release | [meds_etl 0.3.9](../etls.md#meds_etl-0.3.9) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/meds_etl#69](https://github.com/Medical-Event-Data-Standard/meds_etl/issues/69) (open): meds_etl_omop: billing diagnoses stay at visit start, midnight-filled times stay at 00:00, and the visit end sits on the admission row<br>[rvandewater/OMOP_MEDS#125](https://github.com/rvandewater/OMOP_MEDS/issues/125) (open): Default build keeps midnight-filled times at 00:00:00: warn loudly (or default to auto) when the source looks midnight-filled |
 
 ## Evidence
 

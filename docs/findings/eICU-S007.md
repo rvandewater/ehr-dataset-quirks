@@ -24,6 +24,7 @@ Lab predicates name a single code including its unit (LAB//RESULT//creatinine//m
 | ETL version read | 0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines) |
 | Observed in ETL release | [eICU_MEDS 0.5.0](../etls.md#eICU_MEDS-0.5.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#387](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/387) (closed): Datasets: predicates, pins and build commands for the 2026-11 ETL releases |
 
 ## Evidence
 

@@ -23,6 +23,7 @@ patient.ethnicity (Asian, Caucasian, African American, Native American, Hispanic
 | ETL version read | 0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines) |
 | Observed in ETL release | [eICU_MEDS 0.5.0](../etls.md#eICU_MEDS-0.5.0) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/eicu-code#197](https://github.com/MIT-LCP/eicu-code/issues/197) (open): Ethnicity of patients |
 
 ## Evidence
 

@@ -22,6 +22,7 @@ A user of the HiRID sample-code repository reported that 42% of patients have no
 | Problem | [Missing data](../problems/missing/index.md) › [Clinical concept absent or not identifiable](../problems/missing/concept-absent.md) (`missing:concept-absent`)<br>[Missing data](../problems/missing/index.md) › [Informative missingness](../problems/missing/informative.md) (`missing:informative`) |
 | Tables | [observation_tables](../datasets/HiRID.md#table-observation_tables) |
 | Verification | unverified |
+| Upstream issues | [HIRID/HiRID_v1#4](https://github.com/HIRID/HiRID_v1/issues/4) (open): No body temperature measurement in ~40% of patients |
 
 ## Evidence
 

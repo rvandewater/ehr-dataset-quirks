@@ -26,6 +26,7 @@ diagnosis.chart_time is 00:00 of the diagnosis date recorded in the EMR (every r
 | Problem | [Time representation](../problems/time/index.md) › [Date-only events](../problems/time/date-only.md) (`time:date-only`)<br>[Time representation](../problems/time/index.md) › [Placeholder times (midnight, offset zero)](../problems/time/placeholder-timestamps.md) (`time:placeholder-timestamps`)<br>[Information leakage](../problems/leakage/index.md) › [Codes recorded after the fact](../problems/leakage/late-timestamped-codes.md) (`leakage:late-timestamped-codes`)<br>[Missing data](../problems/missing/index.md) › [Missing or unreliable links](../problems/missing/linkage.md) (`missing:linkage`) |
 | Tables | [diagnosis](../datasets/INSPIRE.md#table-diagnosis) |
 | Verification | verified |
+| Upstream issues | [rvandewater/INSPIRE_MEDS#30](https://github.com/rvandewater/INSPIRE_MEDS/issues/30) (open): 71 diagnosis codes without a description: WHO ICD-10/KCD categories that ICD-10-CM does not have |
 
 ## Evidence
 

@@ -24,6 +24,7 @@ An accepted MEDS-DEV result for mortality/decompensation/icu_hourly_24h on CDSL 
 | ETL version read | 0.4.0 build audited; MEDS-DEV pins 0.2.0 |
 | Observed in ETL release | [CDSL_MEDS 0.2.0](../etls.md#CDSL_MEDS-0.2.0), [CDSL_MEDS 0.4.0](../etls.md#CDSL_MEDS-0.4.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/CDSL_MEDS#32](https://github.com/rvandewater/CDSL_MEDS/issues/32) (open): Medication and death events are stamped at 00:00 of their date (found in a MEDS-DEV audit)<br>[Medical-Event-Data-Standard/MEDS-DEV#449](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/449) (open): Label leakage: 17 near-perfect AUROC results on phenotyping, ICU-transfer and decompensation tasks |
 
 ## Evidence
 

@@ -25,6 +25,7 @@ MIMIC-III-MEDS 0.0.2 skips NOTEEVENTS at download and does not map CALLOUT, DATE
 | ETL version read | 0.0.2 (commit ceae407) |
 | Observed in ETL release | [MIMIC_III_MEDS 0.0.2](../etls.md#MIMIC_III_MEDS-0.0.2) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#606](https://github.com/MIT-LCP/mimic-code/issues/606) (closed): Callout table questions |
 
 ## Evidence
 

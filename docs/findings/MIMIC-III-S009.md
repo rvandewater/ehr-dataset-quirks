@@ -26,6 +26,7 @@ readmission/hospital/30d labels any HOSPITAL_ADMISSION within 30 days of a disch
 | ETL version read | 0.0.2 (commit ceae407) |
 | Observed in ETL release | [MIMIC_III_MEDS 0.0.2](../etls.md#MIMIC_III_MEDS-0.0.2) |
 | Verification | inferred |
+| Upstream issues | [MIT-LCP/mimic-code#547](https://github.com/MIT-LCP/mimic-code/issues/547) (closed): Extract data about patients before first ICU admission after hospital first admission |
 
 ## Evidence
 

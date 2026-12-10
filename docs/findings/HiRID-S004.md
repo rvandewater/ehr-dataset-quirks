@@ -23,6 +23,7 @@ At the commit read, 34 of 252 task files list HIRID in supported_datasets: 12 ab
 | ETL version read | 0.3.0 (commit 061b892) |
 | Observed in ETL release | [HIRID_MEDS 0.3.0](../etls.md#HIRID_MEDS-0.3.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#439](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/439) (closed): [Result Submission] meds_tab/large on HIRID |
 
 ## Evidence
 

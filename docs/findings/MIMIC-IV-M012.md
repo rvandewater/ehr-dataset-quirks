@@ -23,6 +23,7 @@ labevents includes outpatient and emergency department measurements; hadm_id is 
 | ETL version read | 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical) |
 | Observed in ETL release | [MIMIC_IV_MEDS 0.5.1](../etls.md#MIMIC_IV_MEDS-0.5.1) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#1823](https://github.com/MIT-LCP/mimic-code/issues/1823) (closed): Why are the values of some hadm_id in the labevents table null in MIMIC-IV |
 
 ## Evidence
 

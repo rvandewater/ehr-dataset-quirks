@@ -22,6 +22,7 @@ An open issue reports that itemid 6824 (CK-MB, unit IE/L, an enzymatic activity)
 | Problem | [Coding systems, units and values](../problems/coding/index.md) › [Standard vocabularies](../problems/coding/standard-vocab.md) (`coding:standard-vocab`)<br>[Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`) |
 | Tables | [numericitems](../datasets/AUMCdb.md#table-numericitems) |
 | Verification | verified |
+| Upstream issues | [AmsterdamUMC/AmsterdamUMCdb#137](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/137) (open): Possible incorrect LOINC mapping for CK-MB (itemid 6824) |
 
 ## Evidence
 

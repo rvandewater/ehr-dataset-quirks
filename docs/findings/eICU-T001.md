@@ -23,6 +23,7 @@ eICU has no dates. Every table stores integer offsets in minutes from the unit (
 | Problem | [Time representation](../problems/time/index.md) › [Relative time only](../problems/time/relative-time.md) (`time:relative-time`) |
 | Tables | [patient](../datasets/eICU.md#table-patient) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/eicu-code#91](https://github.com/MIT-LCP/eicu-code/issues/91) (closed): Local time for measurements and events<br>[MIT-LCP/eicu-code#47](https://github.com/MIT-LCP/eicu-code/issues/47) (closed): Column "hospitalAdmitYear" in PATIENT table seems to be missing |
 
 ## Evidence
 

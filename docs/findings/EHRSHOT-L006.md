@@ -22,6 +22,7 @@ EHRSHOT's train/val/test assignment follows a hash-based 70/15/15 split of the f
 | Category | Information leakage |
 | Problem | [Information leakage](../problems/leakage/index.md) › [Split leakage and patient overlap](../problems/leakage/split.md) (`leakage:split`) |
 | Verification | verified |
+| Upstream issues | [som-shahlab/ehrshot-benchmark#27](https://github.com/som-shahlab/ehrshot-benchmark/issues/27) (closed): Split ratio |
 
 ## Evidence
 

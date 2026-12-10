@@ -23,6 +23,7 @@ MEDS-DEV abnormal-lab tasks exclude patients aged 18 or younger and use adult th
 | ETL version read | 0.2.0 (pinned by MEDS-DEV ec07466) |
 | Observed in ETL release | [PICdb_MEDS 0.2.0](../etls.md#PICdb_MEDS-0.2.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#339](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/339) (merged): Add the PICdb dataset |
 
 ## Evidence
 

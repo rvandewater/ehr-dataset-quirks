@@ -22,6 +22,7 @@ Labs, medications, lines and procedure events are exported once per LOG_ID of th
 | Problem | [Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`)<br>[Missing data](../problems/missing/index.md) › [Missing or unreliable links](../problems/missing/linkage.md) (`missing:linkage`) |
 | Tables | [patient_labs](../datasets/MOVER.md#table-patient_labs), [patient_medications](../datasets/MOVER.md#table-patient_medications), [patient_lda](../datasets/MOVER.md#table-patient_lda), [patient_procedure events](../datasets/MOVER.md#table-patient_procedure-events), [Epic_flowsheets_cleaned](../datasets/MOVER.md#table-Epic_flowsheets_cleaned), [patient_coding](../datasets/MOVER.md#table-patient_coding) |
 | Verification | verified |
+| Upstream issues | [HowieRosier/MOVER_MEDS#1](https://github.com/HowieRosier/MOVER_MEDS/issues/1) (open): Convert more of the MOVER release: EPIC measurements, billing codes, SIS; waveforms outside MEDS |
 
 ## Evidence
 

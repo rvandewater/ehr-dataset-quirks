@@ -23,6 +23,7 @@ The maintainers confirm user errors remain: fluid administrations above 500 litr
 | Problem | [Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`) |
 | Tables | [numericitems](../datasets/AUMCdb.md#table-numericitems), [drugitems](../datasets/AUMCdb.md#table-drugitems) |
 | Verification | verified |
+| Upstream issues | [AmsterdamUMC/AmsterdamUMCdb#97](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/97) (closed): Implausible amount of infused crystalloids<br>[AmsterdamUMC/AmsterdamUMCdb#68](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/68) (closed): Questions from sofa script |
 
 ## Evidence
 

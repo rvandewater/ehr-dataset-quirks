@@ -24,6 +24,7 @@ An open ETL issue reports that four lab items carry LOINC codes for differential
 | ETL version read | 0.4.0 (commit 2621a12) |
 | Observed in ETL release | [SICdb_MEDS 0.4.0](../etls.md#SICdb_MEDS-0.4.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#333](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/333) (merged): Fix SICdb predicates to match SICdb-MEDS 0.0.8 output |
 
 ## Evidence
 

@@ -240,6 +240,28 @@ issue_log:
   takeaway: >-
     Inventory of the release, documentation errors, row repetition, outcome items in flowsheets.
   findings: [MOVER-Q004, MOVER-Q002, MOVER-L002, MOVER-M004]
+- date: '2026-12-10'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 531
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/531
+  title: >-
+    Apply the per-split listing rule of #419 to the datasets it did not count: MOVER and Synthetic-SNUH list tasks
+    that cannot meet it
+  takeaway: Filed from this knowledge base with a concrete fix; open at the time of writing.
+  findings: [MOVER-S005]
+- date: '2026-12-10'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 534
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/534
+  title: >-
+    Follow-up audit for diagnosis outcomes: MOVER is listed on 42 multi-month/multi-year new_diagnosis and disease_progression
+    tasks it can only observe at later surgical stays
+  takeaway: Filed from this knowledge base with a concrete fix; open at the time of writing.
+  findings: [MOVER-S002, MOVER-M011, MOVER-M001]
 not_affected:
 - tag: leakage:outcome-in-static
   statement: >-

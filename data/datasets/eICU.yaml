@@ -1044,6 +1044,38 @@ issue_log:
   title: labresults with the same labresultoffset
   takeaway: Two values for one lab at one draw time after revision.
   findings: [eICU-Q001]
+- date: '2026-12-10'
+  repo: Medical-Event-Data-Standard/eICU_MEDS
+  number: 62
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/62
+  title: >-
+    Anchor stays on the hospital admission, not on 31 December at discharge: absolute dates leak the remaining length
+    of stay
+  takeaway: Filed from this knowledge base with a concrete fix; open at the time of writing.
+  findings: [eICU-L001]
+- date: '2026-12-10'
+  repo: Medical-Event-Data-Standard/eICU_MEDS
+  number: 63
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/63
+  title: >-
+    subject_splits put stays of the same patient (uniquepid) in train and held_out; split by patient and emit uniquepid
+  takeaway: Filed from this knowledge base with a concrete fix; open at the time of writing.
+  findings: [eICU-L002]
+- date: '2026-12-10'
+  repo: Medical-Event-Data-Standard/eICU_MEDS
+  number: 64
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/64
+  title: >-
+    Implement the timing fixes in docs/data_leakage.md: CAREPLAN_EOL at save time, MEDICATION//START and LAB//RESULT
+    no earlier than order/draw
+  takeaway: Filed from this knowledge base with a concrete fix; open at the time of writing.
+  findings: [eICU-L007, eICU-L008, eICU-L009, eICU-T010]
 not_affected:
 - tag: leakage:late-timestamped-codes
   statement: >-

@@ -23,6 +23,7 @@ hospitalAdmitOffset should be zero or negative, but 1,377 of 200,859 unit stays 
 | Problem | [Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`)<br>[Time representation](../problems/time/index.md) › [Simultaneous events and ordering](../problems/time/ties-ordering.md) (`time:ties-ordering`)<br>[Structure](../problems/structure/index.md) › [Definition of patients, admissions and stays](../problems/structure/stay-definition.md) (`structure:stay-definition`) |
 | Tables | [patient](../datasets/eICU.md#table-patient) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/eICU_MEDS#61](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/61) (open): ICU admissions stamped before the hospital admission (found in a MEDS-DEV audit)<br>[MIT-LCP/eicu-code#169](https://github.com/MIT-LCP/eicu-code/issues/169) (open): hospitaladmitoffset bigger than 0 |
 
 ## Evidence
 

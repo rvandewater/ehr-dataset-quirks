@@ -22,6 +22,7 @@ MEDS-DEV at ec07466 has no K-MIMIC entry. Open PR #372 proposes listing it on 36
 | ETL version read | HEAD de3f383b69c0570c63aaf433cf97d7d447581931 |
 | Observed in ETL release | [K_MIMIC_MEDS HEAD](../etls.md#K_MIMIC_MEDS-HEAD) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#372](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/372) (open): Add the Synthetic K-MIMIC dataset and its predicates<br>[Medical-Event-Data-Standard/MEDS-DEV#531](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/531) (open): Apply the per-split listing rule of #419 to the datasets it did not count: MOVER and Synthetic-SNUH list tasks that cannot meet it |
 
 ## Evidence
 

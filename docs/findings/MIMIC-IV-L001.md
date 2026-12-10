@@ -24,6 +24,7 @@ diagnoses_icd has no time column: diagnoses are billed on hospital discharge by 
 | Problem | [Information leakage](../problems/leakage/index.md) › [Codes recorded after the fact](../problems/leakage/late-timestamped-codes.md) (`leakage:late-timestamped-codes`)<br>[Time representation](../problems/time/index.md) › [Date-only events](../problems/time/date-only.md) (`time:date-only`) |
 | Tables | [diagnoses_icd](../datasets/MIMIC-IV.md#table-diagnoses_icd), [procedures_icd](../datasets/MIMIC-IV.md#table-procedures_icd), [drgcodes](../datasets/MIMIC-IV.md#table-drgcodes), [hcpcsevents](../datasets/MIMIC-IV.md#table-hcpcsevents) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MIMIC_IV_MEDS#65](https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/issues/65) (open): HCPCS timestamp is chartdate ==> potentially leakage! |
 
 ## Evidence
 

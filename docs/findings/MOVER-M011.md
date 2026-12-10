@@ -21,6 +21,7 @@ In the full build the median time from a subject's first to last event is 31.0 d
 | Category | Missing data |
 | Problem | [Missing data](../problems/missing/index.md) › [No or limited follow-up after discharge](../problems/missing/death-followup.md) (`missing:death-followup`)<br>[Missing data](../problems/missing/index.md) › [Partial cohort](../problems/missing/partial-cohort.md) (`missing:partial-cohort`) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#534](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/534) (open): Follow-up audit for diagnosis outcomes: MOVER is listed on 42 multi-month/multi-year new_diagnosis and disease_progression tasks it can only observe at later surgical stays |
 
 ## Evidence
 

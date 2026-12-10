@@ -24,6 +24,7 @@ The OMOP tables come from the same STARR-OMOP pipeline as EHRSHOT and INSPECT, w
 | Category | Time and structure |
 | Problem | [Time representation](../problems/time/index.md) › [Placeholder times (midnight, offset zero)](../problems/time/placeholder-timestamps.md) (`time:placeholder-timestamps`)<br>[Time representation](../problems/time/index.md) › [Date-only events](../problems/time/date-only.md) (`time:date-only`)<br>[Information leakage](../problems/leakage/index.md) › [Codes recorded after the fact](../problems/leakage/late-timestamped-codes.md) (`leakage:late-timestamped-codes`) |
 | Verification | inferred |
+| Upstream issues | [rvandewater/OMOP_MEDS#125](https://github.com/rvandewater/OMOP_MEDS/issues/125) (open): Default build keeps midnight-filled times at 00:00:00: warn loudly (or default to auto) when the source looks midnight-filled |
 
 ## Evidence
 

@@ -23,6 +23,7 @@ MEDS-DEV leaves MOVER off mortality/post_discharge/32d, readmission/hospital_or_
 | ETL version read | 0.1.0 |
 | Observed in ETL release | [MOVER_MEDS 0.1.0](../etls.md#MOVER_MEDS-0.1.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#531](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/531) (open): Apply the per-split listing rule of #419 to the datasets it did not count: MOVER and Synthetic-SNUH list tasks that cannot meet it |
 
 ## Evidence
 

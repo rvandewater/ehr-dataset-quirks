@@ -24,6 +24,7 @@ Every stay in a different ward or status generates a new patientUnitStayID. A pa
 | Problem | [Structure](../problems/structure/index.md) › [Definition of patients, admissions and stays](../problems/structure/stay-definition.md) (`structure:stay-definition`)<br>[Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`) |
 | Tables | [patient](../datasets/eICU.md#table-patient) |
 | Verification | inferred |
+| Upstream issues | [MIT-LCP/eicu-code#149](https://github.com/MIT-LCP/eicu-code/issues/149) (open): Readmission Times in eICU<br>[MIT-LCP/eicu-code#97](https://github.com/MIT-LCP/eicu-code/issues/97) (closed): Is it kind of strange about the data of discharge in eICU? |
 
 ## Evidence
 

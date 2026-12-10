@@ -22,6 +22,7 @@ mechvent records 'whether the patient was on mechanical ventilation during their
 | Problem | [Missing data](../problems/missing/index.md) › [Clinical concept absent or not identifiable](../problems/missing/concept-absent.md) (`missing:concept-absent`)<br>[Time representation](../problems/time/index.md) › [Placeholder times (midnight, offset zero)](../problems/time/placeholder-timestamps.md) (`time:placeholder-timestamps`) |
 | Tables | [patient_01](../datasets/CDSL.md#table-patient_01) |
 | Verification | verified |
+| Upstream issues | [rvandewater/CDSL_MEDS#28](https://github.com/rvandewater/CDSL_MEDS/issues/28) (closed): MECHANICAL_VENTILATION and INPATIENT_DIAGNOSIS describe the whole stay but are timed at hospital admission |
 
 ## Evidence
 

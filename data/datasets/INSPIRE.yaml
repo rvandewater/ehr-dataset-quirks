@@ -304,6 +304,16 @@ issue_log:
   title: Case IDs are being tracked as codes
   takeaway: Identifier rows exist as codes.
   findings: [INSPIRE-L002]
+- date: '2026-12-10'
+  repo: rvandewater/INSPIRE_MEDS
+  number: 38
+  kind: issue
+  state: open
+  url: https://github.com/rvandewater/INSPIRE_MEDS/issues/38
+  title: >-
+    Static VITALDB_CASE_ID rows (one per operation) tell every prediction how many operations a patient will have
+  takeaway: Filed from this knowledge base with a concrete fix; open at the time of writing.
+  findings: [INSPIRE-L002]
 not_affected:
 - tag: leakage:outcome-in-static
   statement: >-

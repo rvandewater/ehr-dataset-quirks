@@ -23,6 +23,7 @@ Issues report All of Us person tables with extra columns, missing tables, a 'mis
 | Category | Data quality |
 | Problem | [Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`)<br>[MEDS-DEV status](../problems/meds-dev/index.md) › [MEDS-DEV task support](../problems/meds-dev/task-support.md) (`meds-dev:task-support`) |
 | Verification | verified |
+| Upstream issues | [rvandewater/OMOP_MEDS#6](https://github.com/rvandewater/OMOP_MEDS/issues/6) (closed): Make config for All of Us |
 
 ## Evidence
 

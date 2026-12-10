@@ -22,6 +22,7 @@ microLab is entered manually, not interfaced; the paper reports no microLab data
 | Problem | [Missing data](../problems/missing/index.md) › [Missing modality](../problems/missing/modality.md) (`missing:modality`)<br>[Missing data](../problems/missing/index.md) › [Dropped or unmapped by the ETL](../problems/missing/etl-dropped.md) (`missing:etl-dropped`) |
 | Tables | [microLab](../datasets/eICU.md#table-microLab) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/eicu-code#73](https://github.com/MIT-LCP/eicu-code/issues/73) (closed): microlabs incomplete? |
 
 ## Evidence
 

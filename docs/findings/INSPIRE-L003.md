@@ -24,6 +24,7 @@ An end-to-end audit of MEDS-DEV tasks reported that for an hourly in-ICU task on
 | ETL version read | 1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0 |
 | Observed in ETL release | [INSPIRE_MEDS 1.2.0](../etls.md#INSPIRE_MEDS-1.2.0), [INSPIRE_MEDS 1.3.0](../etls.md#INSPIRE_MEDS-1.3.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/INSPIRE_MEDS#32](https://github.com/rvandewater/INSPIRE_MEDS/issues/32) (open): ICU stays linked to the wrong operation in 1.4.2 (16.7% of stays): flag them, or wait for v1.5 |
 
 ## Evidence
 

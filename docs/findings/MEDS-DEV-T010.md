@@ -22,6 +22,7 @@ ACES parses window offsets with pytimeparse into a fixed timedelta, so offsets a
 | Tables | [WindowConfig](../datasets/MEDS-DEV.md#table-WindowConfig) |
 | ETL version read | ACES 0.8.2 (commit 0634ed5) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#19](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/19) (merged): Fix criteria offsets |
 
 ## Evidence
 

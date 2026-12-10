@@ -22,6 +22,7 @@ An open MEDS-DEV issue proposes tasks whose labels are supplied by the dataset, 
 | Problem | [MEDS-DEV status](../problems/meds-dev/index.md) › [MEDS-DEV task support](../problems/meds-dev/task-support.md) (`meds-dev:task-support`)<br>[Data quality](../problems/quality/index.md) › [Documentation disagrees with data or code](../problems/quality/documentation-drift.md) (`quality:documentation-drift`) |
 | ETL version read | EHRSHOT => MEDS ETL 1.0 (official EHRSHOT_MEDS.zip) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#393](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/393) (open): Support tasks whose labels are supplied by the dataset |
 
 ## Evidence
 

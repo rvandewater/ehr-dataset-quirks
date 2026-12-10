@@ -26,6 +26,7 @@ The omr table (added in v2.0) records five kinds of measurement, from inpatient 
 | ETL version read | 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical) |
 | Observed in ETL release | [MIMIC_IV_MEDS 0.5.1](../etls.md#MIMIC_IV_MEDS-0.5.1) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#1918](https://github.com/MIT-LCP/mimic-code/issues/1918) (open): Units of OMR measurements |
 
 ## Evidence
 

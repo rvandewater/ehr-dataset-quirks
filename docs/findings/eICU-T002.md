@@ -25,6 +25,7 @@ The documentation states there is no systematic method for chronologically order
 | Problem | [Structure](../problems/structure/index.md) › [Definition of patients, admissions and stays](../problems/structure/stay-definition.md) (`structure:stay-definition`)<br>[Missing data](../problems/missing/index.md) › [Missing or unreliable links](../problems/missing/linkage.md) (`missing:linkage`)<br>[Information leakage](../problems/leakage/index.md) › [De-identification artefacts](../problems/leakage/deid-artefact.md) (`leakage:deid-artefact`) |
 | Tables | [patient](../datasets/eICU.md#table-patient) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/eicu-code#145](https://github.com/MIT-LCP/eicu-code/issues/145) (open): Get the order of hospital admission<br>[MIT-LCP/eicu-code#79](https://github.com/MIT-LCP/eicu-code/issues/79) (closed): how to define patients first access to the icu stay? |
 
 ## Evidence
 

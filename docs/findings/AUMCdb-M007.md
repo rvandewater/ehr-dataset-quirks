@@ -21,6 +21,7 @@ The data cover the time in the ICU/MCU. Nothing is recorded from the ward before
 | Problem | [Missing data](../problems/missing/index.md) › [Partial cohort](../problems/missing/partial-cohort.md) (`missing:partial-cohort`) |
 | Tables | [admissions](../datasets/AUMCdb.md#table-admissions) |
 | Verification | verified |
+| Upstream issues | [AmsterdamUMC/AmsterdamUMCdb#96](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/96) (closed): Pre-ICU admission data |
 
 ## Evidence
 

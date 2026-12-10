@@ -24,6 +24,7 @@ The paper defines 12-month PH by 29 ICD codes. In the public code the source-cod
 | Category | Missing data |
 | Problem | [Missing data](../problems/missing/index.md) › [Clinical concept absent or not identifiable](../problems/missing/concept-absent.md) (`missing:concept-absent`)<br>[Information leakage](../problems/leakage/index.md) › [Label derivable from a code](../problems/leakage/label-in-codes.md) (`leakage:label-in-codes`)<br>[MEDS-DEV status](../problems/meds-dev/index.md) › [MEDS-DEV predicates](../problems/meds-dev/predicates.md) (`meds-dev:predicates`) |
 | Verification | verified |
+| Upstream issues | [som-shahlab/INSPECT_public#19](https://github.com/som-shahlab/INSPECT_public/issues/19) (open): 12_month_PH: commented SourceCodeLabeler vs PH results in paper |
 
 ## Evidence
 

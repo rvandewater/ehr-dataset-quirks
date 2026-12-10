@@ -23,6 +23,7 @@ ACES counts events, so one MAP below 65 mmHg between OR entry and exit makes a p
 | ETL version read | 0.1.0 |
 | Observed in ETL release | [MOVER_MEDS 0.1.0](../etls.md#MOVER_MEDS-0.1.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#431](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/431) (open): Severe variant of the intraoperative hypotension task (MAP &lt; 55 mmHg) |
 
 ## Evidence
 

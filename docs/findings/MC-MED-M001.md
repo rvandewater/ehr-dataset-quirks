@@ -24,6 +24,7 @@ MC-MED's distinguishing modality is continuous waveforms stored as WFDB records 
 | ETL version read | 0.4.0 (commit 5434ebd) |
 | Observed in ETL release | [MC_MED_MEDS 0.4.0](../etls.md#MC_MED_MEDS-0.4.0) |
 | Verification | verified |
+| Upstream issues | [dkimlab/MCMED#2](https://github.com/dkimlab/MCMED/issues/2) (open): ECG information missing |
 
 ## Evidence
 

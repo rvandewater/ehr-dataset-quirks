@@ -23,6 +23,7 @@ SICdb records no hospital admission time. MEDS-DEV defines hospital_admission as
 | ETL version read | MEDS-DEV commit ec07466 (pins SICdb-MEDS 0.3.0) |
 | Observed in ETL release | [SICdb_MEDS 0.3.0](../etls.md#SICdb_MEDS-0.3.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#363](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/363) (merged): Add the SICdb dataset and its predicates |
 
 ## Evidence
 

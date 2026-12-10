@@ -23,6 +23,7 @@ Every MEDS-DEV task must be an ACES file whose labels derive from events in the 
 | Tables | [task files](../datasets/MEDS-DEV.md#table-task-files) |
 | ETL version read | MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1 |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#393](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/393) (open): Support tasks whose labels are supplied by the dataset (e.g. EHRSHOT CheXpert, INSPECT PE)<br>[justin13601/ACES#167](https://github.com/justin13601/ACES/issues/167) (open): ACES should support "or" constraints over windows, not just "and" constraints |
 
 ## Evidence
 

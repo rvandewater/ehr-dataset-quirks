@@ -301,6 +301,17 @@ issue_log:
   title: Map local Chinese-extension ICD-10 diagnosis codes to standard ICD-10
   takeaway: No WHO ICD-10 codes; Chinese extension, morphology and dagger/asterisk codes.
   findings: [Zigong-C001]
+- date: '2026-12-10'
+  repo: rvandewater/Zigong_MEDS
+  number: 34
+  kind: issue
+  state: open
+  url: https://github.com/rvandewater/Zigong_MEDS/issues/34
+  title: >-
+    Two stay-level outcome fields reach model inputs: INFECTION_SITE at admission and Status_Discharge on every
+    diagnosis
+  takeaway: Filed from this knowledge base with a concrete fix; open at the time of writing.
+  findings: [Zigong-L002, Zigong-L004]
 not_affected:
 - tag: leakage:split
   statement: >-

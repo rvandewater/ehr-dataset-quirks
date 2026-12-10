@@ -24,6 +24,7 @@ MEDS-DEV found 68 admissions of newborns recorded up to a day before the recorde
 | ETL version read | 0.2.0 (pinned by MEDS-DEV ec07466) |
 | Observed in ETL release | [PICdb_MEDS 0.2.0](../etls.md#PICdb_MEDS-0.2.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#339](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/339) (merged): Add the PICdb dataset |
 
 ## Evidence
 

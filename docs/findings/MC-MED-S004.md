@@ -22,6 +22,7 @@ The MC-MED predicates file defines hospital_admission (^HOSPITAL_ADMISSION//.*),
 | ETL version read | 0.3.0 (pinned by MEDS-DEV at ec07466) |
 | Observed in ETL release | [MC_MED_MEDS 0.3.0](../etls.md#MC_MED_MEDS-0.3.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#367](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/367) (merged): Add the MC-MED dataset and its predicates |
 
 ## Evidence
 

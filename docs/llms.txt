@@ -1,6 +1,6 @@
 # EHR dataset quirks
 
-> Sourced catalogue of the particularities (information leakage, missing data, time representation, coding, data quality, ETL choices, MEDS-DEV status, task-definition support) of public and credentialed EHR datasets that have ETLs to the Medical Event Data Standard (MEDS). Every finding is a record with a stable ID, problems (tags), severity, evidence records and a verification status. 21 datasets, 1009 findings, 1690 evidence records, last checked 2026-12-10.
+> Sourced catalogue of the particularities (information leakage, missing data, time representation, coding, data quality, ETL choices, MEDS-DEV status, task-definition support) of public and credentialed EHR datasets that have ETLs to the Medical Event Data Standard (MEDS). Every finding is a record with a stable ID, problems (tags), severity, evidence records and a verification status. 21 datasets, 1006 findings, 1690 evidence records, last checked 2026-12-10.
 
 Use `api/findings.json` for all findings, `api/datasets/<id>.json` for one dataset, `api/matrix.json` for the dataset × problem status, `api/tasks.json` and `api/capabilities.json` for task definition, `api/graph.json` or `api/graph.jsonld` for the whole graph, and `llms-full.txt` for everything as plain text. `not-assessed` and a missing capability record mean unknown. Findings marked `inferred` were concluded from code, not stated in a source.
 
@@ -52,7 +52,7 @@ Given an ACES task configuration and a target dataset, look up, in this order:
 
 - [MIMIC-IV](datasets/MIMIC-IV/): MIMIC-IV (hosp + icu; ED and Note extensions where the ETL touches them; includes the open demo); version 3.1; 72 findings, 8 high. JSON: [MIMIC-IV.json](api/datasets/MIMIC-IV.json)
 - [MIMIC-III](datasets/MIMIC-III/): MIMIC-III (full) and its CareVue subset; version 1.4 (mimiciii 1.4; mimic3-carevue 1.4); 71 findings, 13 high. JSON: [MIMIC-III.json](api/datasets/MIMIC-III.json)
-- [eICU-CRD](datasets/eICU/): eICU Collaborative Research Database (includes the open demo); version 2.0 (demo 2.0.1); 83 findings, 18 high. JSON: [eICU.json](api/datasets/eICU.json)
+- [eICU-CRD](datasets/eICU/): eICU Collaborative Research Database (includes the open demo); version 2.0 (demo 2.0.1); 80 findings, 17 high. JSON: [eICU.json](api/datasets/eICU.json)
 - [AmsterdamUMCdb](datasets/AUMCdb/): AmsterdamUMCdb; version 1.0.2; 75 findings, 16 high. JSON: [AUMCdb.json](api/datasets/AUMCdb.json)
 - [HiRID](datasets/HiRID/): HiRID; version 1.1.1; 69 findings, 9 high. JSON: [HiRID.json](api/datasets/HiRID.json)
 - [SICdb](datasets/SICdb/): Salzburg Intensive Care database (SICdb); version 1.0.8; 63 findings, 7 high. JSON: [SICdb.json](api/datasets/SICdb.json)
@@ -75,10 +75,10 @@ Given an ACES task configuration and a target dataset, look up, in this order:
 ## Problems
 
 - [leakage:late-timestamped-codes](problems/leakage/late-timestamped-codes/): Diagnosis, billing, DRG or procedure codes that are assigned after the care they describe but can be used as features. (37 findings)
-- [leakage:end-of-stay-timestamp](problems/leakage/end-of-stay-timestamp/): Events that the dataset or the ETL places at discharge, at midnight or at the end of the stay and that summarise the stay. (36 findings)
+- [leakage:end-of-stay-timestamp](problems/leakage/end-of-stay-timestamp/): Events that the dataset or the ETL places at discharge, at midnight or at the end of the stay and that summarise the stay. (35 findings)
 - [leakage:outcome-in-static](problems/leakage/outcome-in-static/): Death flags, discharge disposition, length of stay or similar outcome fields stored on the admission or patient row. (16 findings)
 - [leakage:label-in-codes](problems/leakage/label-in-codes/): A task label can be read directly from a code that is present at or before the prediction time. (43 findings)
-- [leakage:death-source](problems/leakage/death-source/): Where death information comes from, whether out-of-hospital deaths are recorded, and until when. (64 findings)
+- [leakage:death-source](problems/leakage/death-source/): Where death information comes from, whether out-of-hospital deaths are recorded, and until when. (63 findings)
 - [leakage:future-info-static](problems/leakage/future-info-static/): Demographic or static fields whose value depends on events later than the prediction time. (13 findings)
 - [leakage:split](problems/leakage/split/): The same person on both sides of a split, through stay-level splits, several IDs per person, or overlap between datasets. (23 findings)
 - [leakage:cohort-selection](problems/leakage/cohort-selection/): Membership of the released cohort depends on what happened to the patient later. (13 findings)
@@ -115,9 +115,9 @@ Given an ACES task configuration and a target dataset, look up, in this order:
 - [quality:events-outside-stay](problems/quality/events-outside-stay/): Events recorded before admission, after discharge or after death. (24 findings)
 - [quality:documentation-drift](problems/quality/documentation-drift/): Official documentation, papers and code disagree with each other or with the released data. (55 findings)
 - [structure:stay-definition](problems/structure/stay-definition/): How patients, hospital admissions and ICU stays are defined, and how transfers and readmissions are represented. (78 findings)
-- [etl:known-bug](problems/etl/known-bug/): An open or recently fixed bug in the MEDS ETL that changes its output. (32 findings)
-- [etl:design-choice](problems/etl/design-choice/): A decision of the ETL that changes what the data mean. (156 findings)
-- [etl:version-drift](problems/etl/version-drift/): Differences between versions of an ETL, or between the version a benchmark pins and the latest release. (69 findings)
+- [etl:known-bug](problems/etl/known-bug/): An open or recently fixed bug in the MEDS ETL that changes its output. (31 findings)
+- [etl:design-choice](problems/etl/design-choice/): A decision of the ETL that changes what the data mean. (154 findings)
+- [etl:version-drift](problems/etl/version-drift/): Differences between versions of an ETL, or between the version a benchmark pins and the latest release. (66 findings)
 - [meds-dev:task-support](problems/meds-dev/task-support/): Which MEDS-DEV tasks list the dataset, which do not, and why. (109 findings)
 - [meds-dev:predicates](problems/meds-dev/predicates/): Predicate definitions that are approximate, dataset-specific or risky. (72 findings)
 - [identity:access](problems/identity/access/): How the dataset is obtained, and what stands in the way of obtaining or sharing it. (17 findings)

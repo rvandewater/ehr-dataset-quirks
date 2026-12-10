@@ -23,6 +23,7 @@ The maintainers deliberately performed no data cleaning. Reported examples in v3
 | Problem | [Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`) |
 | Tables | [chartevents](../datasets/MIMIC-IV.md#table-chartevents), [labevents](../datasets/MIMIC-IV.md#table-labevents) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#2168](https://github.com/MIT-LCP/mimic-code/issues/2168) (open): Implausible values in icu.chartevents and hosp.labevents, MIMIC-IV v3.1<br>[MIT-LCP/mimic-code#1781](https://github.com/MIT-LCP/mimic-code/issues/1781) (open): Heights and Weights in MIMIC-IV v2.2 |
 
 ## Evidence
 

@@ -24,6 +24,7 @@ respiratoryCare (865,381 rows: airway, ventilation start and end offsets) is not
 | ETL version read | 0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines) |
 | Observed in ETL release | [eICU_MEDS 0.5.0](../etls.md#eICU_MEDS-0.5.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/eICU_MEDS#18](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/18) (open): Extract additional eICU tables (nurseCharting, respiratoryCharting, intakeOutput, pastHistory, microLab, ...)<br>[MIT-LCP/eicu-code#231](https://github.com/MIT-LCP/eicu-code/issues/231) (open): Mechanical ventilation start and end times<br>[MIT-LCP/eicu-code#48](https://github.com/MIT-LCP/eicu-code/issues/48) (open): Ventilation in respiratorycare |
 
 ## Evidence
 

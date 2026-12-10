@@ -24,6 +24,7 @@ Only MIMIC-IV, eICU and MIMIC-III-CareVue define a build_demo command; the other
 | Tables | [dataset.yaml](../datasets/MEDS-DEV.md#table-dataset.yaml), [tests](../datasets/MEDS-DEV.md#table-tests) |
 | ETL version read | MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1 |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#400](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/400) (open): meds_tab/lr: training fails on demo tasks with only one label class<br>[Medical-Event-Data-Standard/MEDS-DEV#375](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/375) (merged): Add 215 literature-cited tasks and diagnosis-group predicates; pin ACES 0.8.2<br>[Medical-Event-Data-Standard/MEDS-DEV#317](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/317) (merged): Validate dataset predicate code coverage against demo data<br>[Medical-Event-Data-Standard/MEDS-DEV#312](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/312) (merged): Make build_demo optional, skip demo-less datasets in tests |
 
 ## Evidence
 

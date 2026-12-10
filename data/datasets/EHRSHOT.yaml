@@ -205,6 +205,39 @@ issue_log:
   title: Support tasks whose labels are supplied by the dataset
   takeaway: CheXpert task cannot be expressed in ACES.
   findings: [EHRSHOT-S005, EHRSHOT-M001]
+- date: '2026-12-10'
+  repo: Medical-Event-Data-Standard/meds_etl
+  number: 69
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/meds_etl/issues/69
+  title: >-
+    meds_etl_omop: billing diagnoses stay at visit start, midnight-filled times stay at 00:00, and the visit end
+    sits on the admission row
+  takeaway: Filed from this knowledge base with a concrete fix; open at the time of writing.
+  findings: [EHRSHOT-E006, EHRSHOT-L003]
+- date: '2026-12-10'
+  repo: rvandewater/OMOP_MEDS
+  number: 125
+  kind: issue
+  state: open
+  url: https://github.com/rvandewater/OMOP_MEDS/issues/125
+  title: >-
+    Default build keeps midnight-filled times at 00:00:00: warn loudly (or default to auto) when the source looks
+    midnight-filled
+  takeaway: Filed from this knowledge base with a concrete fix; open at the time of writing.
+  findings: [EHRSHOT-L005]
+- date: '2026-12-10'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 531
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/531
+  title: >-
+    Apply the per-split listing rule of #419 to the datasets it did not count: MOVER and Synthetic-SNUH list tasks
+    that cannot meet it
+  takeaway: Filed from this knowledge base with a concrete fix; open at the time of writing.
+  findings: [EHRSHOT-S002]
 not_affected:
 - tag: time:relative-time
   statement: Timestamps are absolute (shifted) datetimes, not offsets from admission.

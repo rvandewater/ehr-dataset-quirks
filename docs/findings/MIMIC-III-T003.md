@@ -24,6 +24,7 @@ For patients older than 89 the date of birth is replaced so that the age at firs
 | Problem | [Time representation](../problems/time/index.md) › [Age capping and age representation](../problems/time/age-capped.md) (`time:age-capped`)<br>[Information leakage](../problems/leakage/index.md) › [De-identification artefacts](../problems/leakage/deid-artefact.md) (`leakage:deid-artefact`) |
 | Tables | [patients](../datasets/MIMIC-III.md#table-patients) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#637](https://github.com/MIT-LCP/mimic-code/issues/637) (closed): DOB for patients<br>[MIT-LCP/mimic-code#7](https://github.com/MIT-LCP/mimic-code/issues/7) (closed): Potential issue in date shifting - PATIENTS table |
 
 ## Evidence
 

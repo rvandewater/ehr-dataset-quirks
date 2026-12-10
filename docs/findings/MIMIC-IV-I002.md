@@ -22,6 +22,7 @@ MIMIC-IV v3.0 (23 July 2024) added stays between 2020 and 2022: patients went fr
 | Problem | [Identity and versions](../problems/identity/index.md) › [Changes between dataset versions](../problems/identity/version-change.md) (`identity:version-change`)<br>[Data quality](../problems/quality/index.md) › [Change of source system or practice](../problems/quality/source-system-change.md) (`quality:source-system-change`) |
 | Tables | [patients](../datasets/MIMIC-IV.md#table-patients), [admissions](../datasets/MIMIC-IV.md#table-admissions), [icustays](../datasets/MIMIC-IV.md#table-icustays) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#1838](https://github.com/MIT-LCP/mimic-code/issues/1838) (closed): The update 2.2 -> 3.1 added stays with anchor_year_group != '2020 - 2022' |
 
 ## Evidence
 

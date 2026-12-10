@@ -22,6 +22,7 @@ MIMIC-IV (2008-2019) re-released the MetaVision-era admissions of MIMIC-III with
 | Category | Information leakage |
 | Problem | [Information leakage](../problems/leakage/index.md) › [Split leakage and patient overlap](../problems/leakage/split.md) (`leakage:split`) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/mimic-code#1521](https://github.com/MIT-LCP/mimic-code/issues/1521) (open): How much of MIMIC-IV is MIMIC-III?<br>[MIT-LCP/mimic-code#1479](https://github.com/MIT-LCP/mimic-code/issues/1479) (open): Is there a MIMIC-III and MIMIC-IV overlap for cases annotated with ICD-10?<br>[MIT-LCP/mimic-code#1331](https://github.com/MIT-LCP/mimic-code/issues/1331) (closed): Are there duplications between patients in CareVue part of MIMIC III and patients in MIMIC IV ? |
 
 ## Evidence
 

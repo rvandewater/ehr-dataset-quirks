@@ -24,6 +24,7 @@ Observations are keyed by variableid and drugs by pharmaid, looked up in hirid_v
 | ETL version read | 0.3.0 (commit 061b892) |
 | Observed in ETL release | [HIRID_MEDS 0.3.0](../etls.md#HIRID_MEDS-0.3.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/HIRID_MEDS#12](https://github.com/rvandewater/HIRID_MEDS/pull/12) (merged): Describe every code; add LOINC parents for lab observations |
 
 ## Evidence
 

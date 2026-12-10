@@ -24,6 +24,7 @@ In HiRID 1.1.1, 5 variableids (192,082 rows) and 2 pharmaids (10,074 rows) occur
 | ETL version read | 0.3.0 (commit 061b892) |
 | Observed in ETL release | [HIRID_MEDS 0.3.0](../etls.md#HIRID_MEDS-0.3.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/HIRID_MEDS#3](https://github.com/rvandewater/HIRID_MEDS/issues/3) (open): Design: ids missing from their own Source Table in the variable reference |
 
 ## Evidence
 

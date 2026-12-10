@@ -20,6 +20,7 @@ v2.0 was a schema-breaking release: ten tables were added (customLab, intakeOutp
 | Category | Identity and versions |
 | Problem | [Identity and versions](../problems/identity/index.md) › [Changes between dataset versions](../problems/identity/version-change.md) (`identity:version-change`) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/eicu-code#84](https://github.com/MIT-LCP/eicu-code/issues/84) (closed): Data Loss in eICU v2.0 |
 
 ## Evidence
 

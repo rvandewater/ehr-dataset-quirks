@@ -27,6 +27,7 @@ An open ETL issue reports three unit problems that originate in d_references.Ref
 | ETL version read | 0.3.0 (build examined in the issue) |
 | Observed in ETL release | [SICdb_MEDS 0.3.0](../etls.md#SICdb_MEDS-0.3.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/SICdb_MEDS#26](https://github.com/rvandewater/SICdb_MEDS/issues/26) (open): Units: g/L on cell counts is 10*9/L; None/null units on labs and vitals |
 
 ## Evidence
 

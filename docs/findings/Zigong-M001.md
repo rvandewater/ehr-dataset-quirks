@@ -22,6 +22,7 @@ In dtNursingChart the MAP, PSIPAP, R and FIO2 columns contain only unit strings 
 | Problem | [Missing data](../problems/missing/index.md) › [Clinical concept absent or not identifiable](../problems/missing/concept-absent.md) (`missing:concept-absent`)<br>[Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`) |
 | Tables | [dtNursingChart](../datasets/Zigong.md#table-dtNursingChart) |
 | Verification | verified |
+| Upstream issues | [rvandewater/Zigong_MEDS#6](https://github.com/rvandewater/Zigong_MEDS/issues/6) (open): Ventilator columns: F looks like set rate; PS/IPAP, FiO2 and MAP hold only units |
 
 ## Evidence
 

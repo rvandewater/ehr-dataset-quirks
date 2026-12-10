@@ -23,6 +23,7 @@ The expected row counts in the NWICU build script are 25,923 patients, 61,843 ho
 | Problem | [Structure](../problems/structure/index.md) › [Definition of patients, admissions and stays](../problems/structure/stay-definition.md) (`structure:stay-definition`)<br>[Missing data](../problems/missing/index.md) › [Partial cohort](../problems/missing/partial-cohort.md) (`missing:partial-cohort`)<br>[Data quality](../problems/quality/index.md) › [Documentation disagrees with data or code](../problems/quality/documentation-drift.md) (`quality:documentation-drift`) |
 | Tables | [admissions](../datasets/NWICU.md#table-admissions), [icustays](../datasets/NWICU.md#table-icustays) |
 | Verification | inferred |
+| Upstream issues | [MIT-LCP/mimic-code#1935](https://github.com/MIT-LCP/mimic-code/pull/1935) (open): Adds NW build scripts. |
 
 ## Evidence
 

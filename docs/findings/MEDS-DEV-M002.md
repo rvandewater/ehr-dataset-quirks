@@ -23,6 +23,7 @@ The only way to require follow-up in ACES is a further window after the horizon 
 | Tables | [WindowConfig](../datasets/MEDS-DEV.md#table-WindowConfig) |
 | ETL version read | ACES 0.8.2 (commit 0634ed5) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#398](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/398) (open): Task audit 2026-11 (rounds 1-2): definition fixes, follow-up and death-censored variants<br>[justin13601/ACES#215](https://github.com/justin13601/ACES/issues/215) (open): Handle incomplete follow-up (right-censoring) for binary labels in fixed-length target windows<br>[justin13601/ACES#167](https://github.com/justin13601/ACES/issues/167) (open): ACES should support "or" constraints over windows, not just "and" constraints<br>[Medical-Event-Data-Standard/MEDS-DEV#9](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/9) (closed): How should we handle censoring / loss-of-follow-up for readmission risk prediction? |
 
 ## Evidence
 

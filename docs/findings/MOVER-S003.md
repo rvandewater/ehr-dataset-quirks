@@ -24,6 +24,7 @@ postoperative_complication/in_hospital/after_first_surgery predicts at the OR ex
 | ETL version read | 0.1.0 |
 | Observed in ETL release | [MOVER_MEDS 0.1.0](../etls.md#MOVER_MEDS-0.1.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#416](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/416) (merged): Add the MOVER dataset and perioperative tasks |
 
 ## Evidence
 

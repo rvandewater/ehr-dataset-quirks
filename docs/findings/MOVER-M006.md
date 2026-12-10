@@ -23,6 +23,7 @@ tags:
 | Problem | [Missing data](../problems/missing/index.md) › [Clinical concept absent or not identifiable](../problems/missing/concept-absent.md) (`missing:concept-absent`)<br>[Time representation](../problems/time/index.md) › [Placeholder times (midnight, offset zero)](../problems/time/placeholder-timestamps.md) (`time:placeholder-timestamps`)<br>[Time representation](../problems/time/index.md) › [Date-only events](../problems/time/date-only.md) (`time:date-only`) |
 | Tables | [patient_information](../datasets/MOVER.md#table-patient_information) |
 | Verification | verified |
+| Upstream issues | [HowieRosier/MOVER_MEDS#3](https://github.com/HowieRosier/MOVER_MEDS/issues/3) (closed): 10% of surgeries have no IN_OR_DTTM, so their procedure, ASA, height and weight are dropped |
 
 ## Evidence
 

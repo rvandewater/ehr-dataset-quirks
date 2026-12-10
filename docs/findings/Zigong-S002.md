@@ -22,6 +22,7 @@ MEDS-DEV PR #419 removed Zigong from elevated_creatinine/first_24h, hyponatremia
 | ETL version read | 0.5.0 (pinned by MEDS-DEV ec07466) |
 | Observed in ETL release | [Zigong_MEDS 0.5.0](../etls.md#Zigong_MEDS-0.5.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#419](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419) (merged): Unlist datasets from tasks with fewer than 10 positives or negatives in a split |
 
 ## Evidence
 

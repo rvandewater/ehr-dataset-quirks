@@ -22,6 +22,7 @@ Labs are LAB//&lt;item_lab>//&lt;unit>, where the item is a local 'ABBREV -- Eng
 | Problem | [Coding systems, units and values](../problems/coding/index.md) › [Local item identifiers](../problems/coding/local-ids.md) (`coding:local-ids`)<br>[MEDS-DEV status](../problems/meds-dev/index.md) › [MEDS-DEV predicates](../problems/meds-dev/predicates.md) (`meds-dev:predicates`) |
 | Tables | [lab_06](../datasets/CDSL.md#table-lab_06) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#341](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/341) (merged): Add the CDSL dataset |
 
 ## Evidence
 

@@ -48232,56 +48232,6 @@
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E002/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#scope> "etl" .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E002/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#severity> "info" .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E002/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#verification> "verified" .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> <http://purl.org/dc/terms/subject> <https://www.rpvandewater.com/ehr-dataset-quirks/problems/etl/design-choice/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> <http://purl.org/dc/terms/subject> <https://www.rpvandewater.com/ehr-dataset-quirks/problems/etl/version-drift/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> <http://purl.org/dc/terms/subject> <https://www.rpvandewater.com/ehr-dataset-quirks/problems/leakage/end-of-stay-timestamp/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://schema.org/Claim> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#Finding> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> <http://www.w3.org/2004/02/skos/core#notation> "eICU-E003" .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0375> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0376> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0377> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> <https://schema.org/about> <https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/#table-medication> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> <https://schema.org/about> <https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/#version-2.0> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> <https://schema.org/about> <https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> <https://schema.org/description> "drugOrderCancelled is 'Yes' on 205,273 of 7,301,853 medication rows (2.8%); the source does not say whether a dose was given before cancellation nor when the order was cancelled. Up to ETL 0.4.0 these rows emitted START and END like any order. Since 0.5.0 every order emits MEDICATION//ORDER at drugOrderOffset; cancelled orders emit no START/END but MEDICATION//ORDER_CANCELLED at unit discharge (or their own order or start time if later), so that a prediction during the stay cannot see a future cancellation." .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E005/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L008/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L015/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S001/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> <https://schema.org/name> "Cancelled medication orders: asserted as started before 0.5.0, separate ORDER_CANCELLED code since" .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#category> "ETL particulars" .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#dateChecked> "2026-12-08" .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#limits> <https://www.rpvandewater.com/ehr-dataset-quirks/capabilities/end_of_record/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#limits> <https://www.rpvandewater.com/ehr-dataset-quirks/capabilities/label_leak_families/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#mitigatedBy> <https://www.rpvandewater.com/ehr-dataset-quirks/etls/#eICU_MEDS-0.5.0> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#observedIn> <https://www.rpvandewater.com/ehr-dataset-quirks/etls/#eICU_MEDS-0.5.0> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#scope> "etl" .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#severity> "medium" .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#verification> "verified" .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E004/> <http://purl.org/dc/terms/subject> <https://www.rpvandewater.com/ehr-dataset-quirks/problems/etl/known-bug/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E004/> <http://purl.org/dc/terms/subject> <https://www.rpvandewater.com/ehr-dataset-quirks/problems/etl/version-drift/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E004/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://schema.org/Claim> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E004/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#Finding> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E004/> <http://www.w3.org/2004/02/skos/core#notation> "eICU-E004" .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E004/> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0234> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E004/> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0378> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E004/> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0379> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E004/> <https://schema.org/about> <https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/#table-patient> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E004/> <https://schema.org/about> <https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/#table-vitalAperiodic> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E004/> <https://schema.org/about> <https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/#table-vitalPeriodic> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E004/> <https://schema.org/about> <https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/#version-2.0> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E004/> <https://schema.org/about> <https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E004/> <https://schema.org/description> "The migration to MEDS-Extract 0.7 (released as 0.1.0 on 2026-10-26) fixed four defects of 0.0.1/0.0.2: every vital-table row emitted events for all vital columns whether filled or not (69.8% of vital events had no value; total rows fell from 2.71 billion to about 0.88 billion), 27,413 subjects had more than one MEDS_BIRTH, birth dates were off by a year in the wrong direction (21 subjects born after admission), and weight/height events without values. Lab results also moved from draw time to revised time. Results from builds older than 0.1.0 are not comparable with current builds." .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E004/> <https://schema.org/name> "ETL releases before 0.1.0 produced empty vital events, multiple births and wrong birth dates" .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E004/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#category> "ETL particulars" .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E004/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#dateChecked> "2026-12-08" .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E004/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#limits> <https://www.rpvandewater.com/ehr-dataset-quirks/capabilities/birth/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E004/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#mitigatedBy> <https://www.rpvandewater.com/ehr-dataset-quirks/etls/#eICU_MEDS-0.1.0> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E004/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#observedIn> <https://www.rpvandewater.com/ehr-dataset-quirks/etls/#eICU_MEDS-0.5.0> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E004/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#scope> "etl" .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E004/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#severity> "medium" .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E004/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#verification> "verified" .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E005/> <http://purl.org/dc/terms/subject> <https://www.rpvandewater.com/ehr-dataset-quirks/problems/etl/version-drift/> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E005/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://schema.org/Claim> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E005/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#Finding> .
@@ -48294,8 +48244,6 @@
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E005/> <https://schema.org/about> <https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/#version-2.0> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E005/> <https://schema.org/about> <https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E005/> <https://schema.org/description> "docs/data_leakage.md at the 0.5.0 tag still says MEDS_DEATH 'is placed at hospital discharge' and that cancelled orders 'currently emit START and END like any other order', which describes 0.4.0. The README and event config are authoritative for 0.5.0. The README also does not yet mention the positive hospitalAdmitOffset stays (issue 61 promises this), and the event config refers to a README section 'Birth' that does not exist." .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E005/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E005/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E005/> <https://schema.org/name> "The ETL's leakage document lags the 0.5.0 code on death timing and cancelled orders" .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E005/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#category> "ETL particulars" .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E005/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#dateChecked> "2026-12-08" .
@@ -48484,41 +48432,6 @@
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L003/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#scope> "etl" .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L003/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#severity> "medium" .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L003/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#verification> "verified" .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <http://purl.org/dc/terms/subject> <https://www.rpvandewater.com/ehr-dataset-quirks/problems/etl/design-choice/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <http://purl.org/dc/terms/subject> <https://www.rpvandewater.com/ehr-dataset-quirks/problems/etl/version-drift/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <http://purl.org/dc/terms/subject> <https://www.rpvandewater.com/ehr-dataset-quirks/problems/leakage/death-source/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://schema.org/Claim> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#Finding> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <http://www.w3.org/2004/02/skos/core#notation> "eICU-L004" .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0211> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0212> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0213> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0214> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <https://schema.org/about> <https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/#table-patient> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <https://schema.org/about> <https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/#version-2.0> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <https://schema.org/about> <https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <https://schema.org/description> "eICU records no death time; the only information is the discharge status with the discharge offsets. Up to ETL 0.4.0 MEDS_DEATH was stamped at hospital discharge, which for patients who died in the ICU could fall after the ICU discharge (35 of 121 demo ICU deaths, 1 minute to 5 hours later). Since 0.5.0 the death is stamped at the earlier of the Expired ICU discharge and the hospital discharge when the hospital stay has exactly one Expired unit stay, and at hospital discharge otherwise. On the full release 3,427 of 14,623 deaths moved earlier (median 129 min); 880 deaths stay at a hospital discharge the source records before the ICU discharge." .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E005/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L005/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L006/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S001/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S004/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-T014/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <https://schema.org/name> "MEDS_DEATH time: ICU discharge for most ICU deaths since ETL 0.5.0, hospital discharge before" .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#affects> <https://www.rpvandewater.com/ehr-dataset-quirks/tasks/#mortality-in_icu> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#affects> <https://www.rpvandewater.com/ehr-dataset-quirks/tasks/#readmission-icu> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#affects> <https://www.rpvandewater.com/ehr-dataset-quirks/tasks/mortality/decompensation/icu_hourly_24h/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#category> "Information leakage" .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#dateChecked> "2026-12-08" .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#limits> <https://www.rpvandewater.com/ehr-dataset-quirks/capabilities/death/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#limits> <https://www.rpvandewater.com/ehr-dataset-quirks/capabilities/icu_discharge/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#limits> <https://www.rpvandewater.com/ehr-dataset-quirks/capabilities/in_hospital_death/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#mitigatedBy> <https://www.rpvandewater.com/ehr-dataset-quirks/etls/#eICU_MEDS-0.5.0> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#mitigation> "Use a build of ETL 0.5.0 or later for tasks whose window closes at ICU discharge; with older builds use ICU_DISCHARGE//Expired//* as the in-ICU death marker." .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#observedIn> <https://www.rpvandewater.com/ehr-dataset-quirks/etls/#eICU_MEDS-0.5.0> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#scope> "etl" .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#severity> "high" .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#verification> "verified" .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L005/> <http://purl.org/dc/terms/subject> <https://www.rpvandewater.com/ehr-dataset-quirks/problems/leakage/death-source/> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L005/> <http://purl.org/dc/terms/subject> <https://www.rpvandewater.com/ehr-dataset-quirks/problems/missing/death-followup/> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L005/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://schema.org/Claim> .
@@ -48532,7 +48445,6 @@
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L005/> <https://schema.org/about> <https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/#version-2.0> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L005/> <https://schema.org/about> <https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L005/> <https://schema.org/description> "eICU contains no out-of-hospital mortality: the only death information is the unit and hospital discharge status. Any 28-day, 90-day or 1-year mortality label is censored at hospital discharge, and patients discharged alive look like survivors forever. MEDS-DEV removed eICU from the 28-, 90- and 365-day fixed-horizon mortality tasks for this reason." .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L005/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L005/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S002/> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L005/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S006/> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L005/> <https://schema.org/name> "Deaths are recorded only up to hospital discharge; there is no post-discharge follow-up" .
@@ -48568,7 +48480,6 @@
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L006/> <https://schema.org/about> <https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/#version-2.0> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L006/> <https://schema.org/about> <https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L006/> <https://schema.org/description> "The ETL emits MEDS_DEATH only when hospitalDischargeStatus is 'Expired'. On the full release that field agrees with hospitalDischargeLocation == 'Death' on all 18,004 rows, and 7,315 rows are unit-Alive but hospital-Expired. However 222 rows (0.1%) have unitDischargeStatus 'Expired' while the hospital status is Alive or blank, and 1,751 rows have a blank hospital status; none of these produce a MEDS_DEATH. The eICU maintainers call the contradictions data errors and suggest cross-checking against apachePatientResult." .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L006/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L006/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L011/> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L006/> <https://schema.org/name> "MEDS_DEATH comes from hospitalDischargeStatus only; contradictory and blank status rows emit no death" .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L006/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#affects> <https://www.rpvandewater.com/ehr-dataset-quirks/tasks/#mortality-in_hospital> .
@@ -48621,7 +48532,6 @@
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L008/> <https://schema.org/about> <https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/#version-2.0> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L008/> <https://schema.org/about> <https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L008/> <https://schema.org/description> "The medication table is a pharmacy order interface. The ETL times MEDICATION//START//<drug> at drugStartOffset, but in 53.9% of orders the start is earlier than drugOrderOffset (median 31 minutes, 46 hours or more for 10% of those rows), probably because orders are synchronised when the pharmacist verifies them. A model can therefore see a medication start before the order existed in the record. Since 0.5.0 every order also emits MEDICATION//ORDER//<drug> at drugOrderOffset, which is the safe timestamp." .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L008/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L008/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-M005/> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L008/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-T010/> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L008/> <https://schema.org/name> "MEDICATION//START is stamped at drugStartOffset, which precedes the order entry in about half of orders" .
@@ -48796,7 +48706,6 @@
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L015/> <https://schema.org/about> <https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/#version-2.0> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L015/> <https://schema.org/about> <https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L015/> <https://schema.org/description> "On the demo, 14.9% of medication events fall after hospital discharge, mostly MEDICATION//END at a planned stop time (the stop offset looks like a scheduled end, often 60, 120, 240 or 360 minutes after the start or 90 days minus a minute); under 1.5% of every other code family does. The eICU maintainers also note that some tables contain data after unit discharge because documentation continues in step-down wards. Labels defined as 'any event after X' should not count these as care received." .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L015/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L015/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-T010/> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L015/> <https://schema.org/name> "Events can be stamped after the stay ends, mostly planned medication stop times" .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L015/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#affects> <https://www.rpvandewater.com/ehr-dataset-quirks/tasks/#length_of_stay> .
@@ -49377,8 +49286,6 @@
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S001/> <https://schema.org/about> <https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S001/> <https://schema.org/description> "At MEDS-DEV commit ec07466 the eICU entry pins eICU-MEDS==0.4.0 (README and requirements.txt). Release 0.5.0 (2026-11-27) changes MEDS_DEATH timing for 3,427 of 14,623 deaths and replaces START/END of cancelled orders by ORDER_CANCELLED, adding an ORDER event per medication row. An ETL issue filed from a MEDS-DEV audit refers to a build 'eicu_full_0.5.0, the build MEDS-DEV uses', so published results may come from either version; an open MEDS-DEV pull request proposes failing when a dataset was built by another version than the pinned one." .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S001/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/MEDS-DEV-S006/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S001/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-E003/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S001/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S001/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S004/> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S001/> <https://schema.org/name> "MEDS-DEV pins eICU-MEDS 0.4.0 while the latest release is 0.5.0, which moves deaths and medication codes" .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S001/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#affects> <https://www.rpvandewater.com/ehr-dataset-quirks/tasks/#mortality-in_icu> .
@@ -49465,7 +49372,6 @@
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S004/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/MEDS-DEV-L001/> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S004/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/MEDS-DEV-T009/> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S004/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/MIMIC-IV-L007/> .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S004/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S004/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S001/> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S004/> <https://schema.org/name> "With the pinned 0.4.0 build, in-ICU deaths can fall after the ICU discharge and are mislabelled" .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-S004/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#affects> <https://www.rpvandewater.com/ehr-dataset-quirks/tasks/mortality/in_icu/first_24h_gap_2h/> .
@@ -49938,7 +49844,6 @@
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-T014/> <https://schema.org/about> <https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/#version-2.0> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-T014/> <https://schema.org/about> <https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-T014/> <https://schema.org/description> "Users report unit length of stay longer than hospital length of stay, and the ETL found 880 deaths where the source records the hospital discharge before the Expired ICU discharge (median 20 minutes). Maintainers attribute this to administratively documented dates. Event order between ICU_DISCHARGE, HOSPITAL_DISCHARGE and MEDS_DEATH is therefore not guaranteed." .
-<https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-T014/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L004/> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-T014/> <https://schema.org/isRelatedTo> <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-T005/> .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-T014/> <https://schema.org/name> "Hospital and unit offsets are administratively documented and can be mutually inconsistent" .
 <https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-T014/> <https://www.rpvandewater.com/ehr-dataset-quirks/graph/#category> "Time and structure" .

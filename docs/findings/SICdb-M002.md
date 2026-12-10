@@ -24,6 +24,7 @@ cases.ICD10Main/ICD10MainText hold the single primary diagnosis of the case (a v
 | ETL version read | 0.4.0 (commit 2621a12) |
 | Observed in ETL release | [SICdb_MEDS 0.4.0](../etls.md#SICdb_MEDS-0.4.0) |
 | Verification | verified |
+| Upstream issues | [nrodemund/sicdb#9](https://github.com/nrodemund/sicdb/issues/9) (open): Inquiry Regarding Availability of Comprehensive ICD Diagnosis Codes in SICDB (v1.0.8) |
 
 ## Evidence
 

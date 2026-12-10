@@ -24,6 +24,7 @@ patient_information has one row per surgery with the admission and discharge of 
 | Problem | [Missing data](../problems/missing/index.md) › [Partial cohort](../problems/missing/partial-cohort.md) (`missing:partial-cohort`)<br>[Structure](../problems/structure/index.md) › [Definition of patients, admissions and stays](../problems/structure/stay-definition.md) (`structure:stay-definition`) |
 | Tables | [patient_information](../datasets/MOVER.md#table-patient_information) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#534](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/534) (open): Follow-up audit for diagnosis outcomes: MOVER is listed on 42 multi-month/multi-year new_diagnosis and disease_progression tasks it can only observe at later surgical stays |
 
 ## Evidence
 

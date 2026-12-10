@@ -26,6 +26,7 @@ ACES evaluates and()/or() on the per-timestamp sums, not on source rows. and(A, 
 | Tables | [DerivedPredicateConfig](../datasets/MEDS-DEV.md#table-DerivedPredicateConfig) |
 | ETL version read | ACES 0.8.2 (commit 0634ed5) |
 | Verification | verified |
+| Upstream issues | [justin13601/ACES#224](https://github.com/justin13601/ACES/pull/224) (open): Document derived predicate nesting and per-timestamp evaluation<br>[justin13601/ACES#193](https://github.com/justin13601/ACES/issues/193) (open): Addressing issues with abnormal labs from MEDS-DEV<br>[justin13601/ACES#191](https://github.com/justin13601/ACES/issues/191) (open): Documentation needed to state when (subject_id,timestamp) aggregation of predicate_df happens |
 
 ## Evidence
 

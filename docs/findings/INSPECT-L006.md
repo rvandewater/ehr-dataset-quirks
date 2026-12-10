@@ -22,6 +22,7 @@ Each patient's dates are shifted by a random amount, so calendar time is unusabl
 | Category | Information leakage |
 | Problem | [Time representation](../problems/time/index.md) › [Date shifting](../problems/time/date-shifted.md) (`time:date-shifted`)<br>[Missing data](../problems/missing/index.md) › [Missing or unreliable links](../problems/missing/linkage.md) (`missing:linkage`)<br>[Information leakage](../problems/leakage/index.md) › [De-identification artefacts](../problems/leakage/deid-artefact.md) (`leakage:deid-artefact`) |
 | Verification | verified |
+| Upstream issues | [som-shahlab/INSPECT_public#6](https://github.com/som-shahlab/INSPECT_public/issues/6) (open): Missing inspect_cohort.csv<br>[som-shahlab/INSPECT_public#10](https://github.com/som-shahlab/INSPECT_public/issues/10) (closed): The code is not compatible with redivis dataset |
 
 ## Evidence
 

@@ -23,6 +23,7 @@ A survey in the tracker counts 470 CDM table/field pairs, of which 118 were extr
 | ETL version read | OMOP_MEDS 0.7.0 |
 | Observed in ETL release | [OMOP_MEDS v0.7.0](../etls.md#OMOP_MEDS-v0.7.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/OMOP_MEDS#94](https://github.com/rvandewater/OMOP_MEDS/issues/94) (closed): Tracking: extract more from OMOP tables (survey results) |
 
 ## Evidence
 

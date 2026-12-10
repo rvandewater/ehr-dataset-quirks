@@ -869,8 +869,7 @@
     "status": "affected",
     "findings": [
      "eICU-L003",
-     "eICU-L015",
-     "eICU-E003"
+     "eICU-L015"
     ],
     "worst_severity": "medium"
    },
@@ -895,7 +894,6 @@
    "leakage:death-source": {
     "status": "affected",
     "findings": [
-     "eICU-L004",
      "eICU-L005",
      "eICU-L006",
      "eICU-S004"
@@ -1226,8 +1224,7 @@
     "status": "affected",
     "findings": [
      "eICU-L007",
-     "eICU-M021",
-     "eICU-E004"
+     "eICU-M021"
     ],
     "worst_severity": "medium"
    },
@@ -1235,7 +1232,6 @@
     "status": "affected",
     "findings": [
      "eICU-L001",
-     "eICU-L004",
      "eICU-L006",
      "eICU-L008",
      "eICU-L009",
@@ -1246,7 +1242,6 @@
      "eICU-C003",
      "eICU-C010",
      "eICU-E001",
-     "eICU-E003",
      "eICU-E006",
      "eICU-E002"
     ],
@@ -1255,9 +1250,6 @@
    "etl:version-drift": {
     "status": "affected",
     "findings": [
-     "eICU-L004",
-     "eICU-E003",
-     "eICU-E004",
      "eICU-E005",
      "eICU-S001",
      "eICU-S004"

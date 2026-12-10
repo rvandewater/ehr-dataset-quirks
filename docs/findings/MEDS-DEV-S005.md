@@ -24,6 +24,7 @@ Datasets that record no hospital admission or discharge define hospital_admissio
 | Tables | [predicates.yaml](../datasets/MEDS-DEV.md#table-predicates.yaml) |
 | ETL version read | MEDS-DEV commit ec07466 (after release 0.2.0); pins es-aces 0.8.2, meds 0.4.1, meds-eval 0.1.1 |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#481](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481) (open): Remove ICU-only databases (PICdb, SICdb, eICU) from the ICU-transfer tasks (#449)<br>[Medical-Event-Data-Standard/MEDS-DEV#153](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/153) (closed): readmission/general_hospital/30d is actually not suitable for MIMIC-IV, as MIMIC is not general hospital data<br>[Medical-Event-Data-Standard/MEDS-DEV#28](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/28) (closed): Task mortality/in_icu/first_24h includes hospital_discharge<br>[Medical-Event-Data-Standard/MEDS-DEV#532](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/532) (open): HIRID and AUMCdb alias hospital_admission/hospital_discharge to ICU events: 'hospital' tasks there are ICU tasks under another name |
 
 ## Evidence
 

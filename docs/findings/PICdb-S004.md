@@ -23,6 +23,7 @@ icu_transfer/in_hospital/first_24h and icu_transfer/next_24h/first_24h list PICd
 | ETL version read | 0.2.0 (pinned by MEDS-DEV ec07466) |
 | Observed in ETL release | [PICdb_MEDS 0.2.0](../etls.md#PICdb_MEDS-0.2.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#481](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/481) (open): Remove ICU-only databases (PICdb, SICdb, eICU) from the ICU-transfer tasks (#449)<br>[Medical-Event-Data-Standard/MEDS-DEV#449](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/449) (open): Label leakage: 17 near-perfect AUROC results on phenotyping, ICU-transfer and decompensation tasks |
 
 ## Evidence
 

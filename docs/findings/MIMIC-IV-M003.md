@@ -24,6 +24,7 @@ Patients can be in MIMIC-IV through an ED visit without any hospital admission: 
 | ETL version read | 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical) |
 | Observed in ETL release | [MIMIC_IV_MEDS 0.5.1](../etls.md#MIMIC_IV_MEDS-0.5.1) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MIMIC_IV_MEDS#74](https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/issues/74) (open): Add optional MIMIC-IV-ED module (opt-in flag) |
 
 ## Evidence
 

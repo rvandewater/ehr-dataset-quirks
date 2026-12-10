@@ -24,6 +24,7 @@ The 26 VITALS//PERIODIC//... and VITALS//APERIODIC//... codes are column names w
 | ETL version read | 0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines) |
 | Observed in ETL release | [eICU_MEDS 0.5.0](../etls.md#eICU_MEDS-0.5.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/eICU_MEDS#56](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/56) (open): Vital-sign codes have no LOINC parent (8.3M of 11.4M demo events) |
 
 ## Evidence
 

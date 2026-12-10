@@ -23,6 +23,7 @@ The paper states that SIS has a single identifier per surgery and that surgeries
 | Problem | [Structure](../problems/structure/index.md) › [Definition of patients, admissions and stays](../problems/structure/stay-definition.md) (`structure:stay-definition`)<br>[Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`)<br>[Missing data](../problems/missing/index.md) › [Clinical concept absent or not identifiable](../problems/missing/concept-absent.md) (`missing:concept-absent`) |
 | Tables | [SIS (all tables)](../datasets/MOVER.md#table-SIS-all-tables) |
 | Verification | verified |
+| Upstream issues | [HowieRosier/MOVER_MEDS#6](https://github.com/HowieRosier/MOVER_MEDS/pull/6) (open): Add MOVER_SIS: a separate MEDS dataset for MOVER's SIS EMR (2015-2017) |
 
 ## Evidence
 

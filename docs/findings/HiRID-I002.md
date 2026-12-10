@@ -22,6 +22,7 @@ The 1.1 and the 1.1.1 landing pages carry the same release notes ('Changes from 
 | Problem | [Identity and versions](../problems/identity/index.md) › [Changes between dataset versions](../problems/identity/version-change.md) (`identity:version-change`)<br>[Data quality](../problems/quality/index.md) › [Documentation disagrees with data or code](../problems/quality/documentation-drift.md) (`quality:documentation-drift`) |
 | Tables | [general_table](../datasets/HiRID.md#table-general_table), [observation_tables](../datasets/HiRID.md#table-observation_tables) |
 | Verification | verified |
+| Upstream issues | [HIRID/HiRID_v1#1](https://github.com/HIRID/HiRID_v1/issues/1) (open): How to recognize the patients who passed away in ICU? |
 
 ## Evidence
 

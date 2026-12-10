@@ -23,6 +23,7 @@ At commit ec07466 MOVER is listed on 84 of 252 tasks, including six perioperativ
 | ETL version read | 0.1.0 |
 | Observed in ETL release | [MOVER_MEDS 0.1.0](../etls.md#MOVER_MEDS-0.1.0) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#416](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/416) (merged): Add the MOVER dataset and perioperative tasks |
 
 ## Evidence
 

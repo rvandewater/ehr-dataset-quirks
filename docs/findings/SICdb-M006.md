@@ -22,6 +22,7 @@ A user found no Glasgow Coma Scale in 1.0.6. The maintainer answered that GCS is
 | Problem | [Missing data](../problems/missing/index.md) › [Clinical concept absent or not identifiable](../problems/missing/concept-absent.md) (`missing:concept-absent`)<br>[Missing data](../problems/missing/index.md) › [Informative missingness](../problems/missing/informative.md) (`missing:informative`) |
 | Tables | [data_float_h](../datasets/SICdb.md#table-data_float_h) |
 | Verification | verified |
+| Upstream issues | [nrodemund/sicdb#6](https://github.com/nrodemund/sicdb/issues/6) (closed): Issues about the Glasgow Coma Scale (GCS) Score in SICDB v1.0.6 |
 
 ## Evidence
 

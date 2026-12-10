@@ -23,6 +23,7 @@ Body weight (variable 10000400, kg) and height (10000450, cm) are not in the gen
 | Problem | [Missing data](../problems/missing/index.md) › [Censored, binned or clipped values](../problems/missing/censored-values.md) (`missing:censored-values`)<br>[Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`)<br>[Coding systems, units and values](../problems/coding/index.md) › [Value conventions](../problems/coding/value-conventions.md) (`coding:value-conventions`) |
 | Tables | [observation_tables](../datasets/HiRID.md#table-observation_tables) |
 | Verification | verified |
+| Upstream issues | [ratschlab/HIRID-ICU-Benchmark#19](https://github.com/ratschlab/HIRID-ICU-Benchmark/issues/19) (closed): common_stage: arterial measurement labels |
 
 ## Evidence
 

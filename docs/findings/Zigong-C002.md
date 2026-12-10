@@ -25,6 +25,7 @@ Lab codes combine the panel category and the item name (308 codes from 149 items
 | ETL version read | 0.7.0 (commit a7608bc) |
 | Observed in ETL release | [Zigong_MEDS 0.7.0](../etls.md#Zigong_MEDS-0.7.0) |
 | Verification | verified |
+| Upstream issues | [rvandewater/Zigong_MEDS#8](https://github.com/rvandewater/Zigong_MEDS/issues/8) (open): Map lab items to LOINC and drug names to ATC |
 
 ## Evidence
 

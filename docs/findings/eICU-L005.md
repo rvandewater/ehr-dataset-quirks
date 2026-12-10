@@ -24,6 +24,7 @@ eICU contains no out-of-hospital mortality: the only death information is the un
 | Problem | [Information leakage](../problems/leakage/index.md) › [Source and completeness of death information](../problems/leakage/death-source.md) (`leakage:death-source`)<br>[Missing data](../problems/missing/index.md) › [No or limited follow-up after discharge](../problems/missing/death-followup.md) (`missing:death-followup`) |
 | Tables | [patient](../datasets/eICU.md#table-patient) |
 | Verification | verified |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#404](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/404) (closed): Task audit 2026-11 (rounds 1-2): definition fixes only, no variant files<br>[mmcdermott/MEDS_extract#312](https://github.com/mmcdermott/MEDS_extract/issues/312) (open): Literal codes need per-event metadata: MEDS_DEATH has a different definition in each ETL, and sometimes two within one<br>[MIT-LCP/eicu-code#121](https://github.com/MIT-LCP/eicu-code/issues/121) (closed): How to get the exact death date of each patient?<br>[MIT-LCP/eicu-code#105](https://github.com/MIT-LCP/eicu-code/issues/105) (closed): Is there out of hospital mortality? What are the comorbidities in apachepredvar?<br>[MIT-LCP/eicu-code#66](https://github.com/MIT-LCP/eicu-code/issues/66) (closed): about follow-up data |
 
 ## Evidence
 
@@ -47,7 +48,6 @@ Limits these capabilities for defining tasks on this dataset:
 ## The same problem elsewhere
 
 - Related: [eICU-S006](eICU-S006.md) ([eICU-CRD](../datasets/eICU.md)) Short fixed-horizon mortality (1-7 days) is still listed although deaths after discharge are unobserved
-- Related: [eICU-L004](eICU-L004.md) ([eICU-CRD](../datasets/eICU.md)) MEDS_DEATH time: ICU discharge for most ICU deaths since ETL 0.5.0, hospital discharge before
 - Same problem: [HiRID-L002](HiRID-L002.md) ([HiRID](../datasets/HiRID.md)) Mortality is one flag: alive or dead at ICU discharge; no time of death and nothing after the ICU. Deaths are known only up to the end of the stay; there is no follow-up after discharge.
 - Same problem: [NWICU-M007](NWICU-M007.md) ([NWICU](../datasets/NWICU.md)) Deaths outside a Northwestern hospital admission are not collected; dod comes from the hospital record only. Deaths are known only up to the end of the stay; there is no follow-up after discharge.
 - Same problem: [MOVER-M002](MOVER-M002.md) ([MOVER](../datasets/MOVER.md)) Deaths are in-hospital only: a discharge disposition of Expired or Coroner; there is no death date and no registry linkage. Deaths are known only up to the end of the stay; there is no follow-up after discharge.
@@ -77,7 +77,7 @@ Other datasets with findings under [`leakage:death-source`](../problems/leakage/
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-L002](K-MIMIC-L002.md) Every deceased subject has events after the death time; [K-MIMIC-L003](K-MIMIC-L003.md) 26 admissions flagged as in-hospital deaths have no death time and look alive in MEDS; [K-MIMIC-L005](K-MIMIC-L005.md) Only in-hospital deaths are recorded; 82 of 88 death times fall after ICU discharge; [K-MIMIC-L004](K-MIMIC-L004.md) The discharge location carries the outcome: HOSPITAL_DISCHARGE//Died
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L007](OMOP-L007.md) Deaths without a time are placed at 23:59:59, after any same-day discharge
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-L001](MEDS-DEV-L001.md) In-hospital mortality tasks miss deaths stamped after the discharge that ends the stay; [MEDS-DEV-L002](MEDS-DEV-L002.md) 'death' defaults to MEDS_DEATH, but datasets may override it and its meaning differs by dataset; [MEDS-DEV-L003](MEDS-DEV-L003.md) With date-only deaths, post-discharge mortality counts in-hospital deaths and the dead stay in discharge cohorts; [MEDS-DEV-M003](MEDS-DEV-M003.md) A death inside the target window counts as 'no outcome' for readmission, diagnosis and progression tasks; and 1 more
-- *This dataset*: [eICU-L004](eICU-L004.md), [eICU-L006](eICU-L006.md), [eICU-S004](eICU-S004.md)
+- *This dataset*: [eICU-L006](eICU-L006.md), [eICU-S004](eICU-S004.md)
 
 Other datasets with findings under [`missing:death-followup`](../problems/missing/death-followup.md) (20):
 

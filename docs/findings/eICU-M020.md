@@ -23,6 +23,7 @@ intakeOutput rows are flowsheet entries stamped at documentation time; a volume 
 | Problem | [Missing data](../problems/missing/index.md) › [Aggregated or downsampled values](../problems/missing/sampling-aggregation.md) (`missing:sampling-aggregation`)<br>[Coding systems, units and values](../problems/coding/index.md) › [Value conventions](../problems/coding/value-conventions.md) (`coding:value-conventions`)<br>[Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`) |
 | Tables | [intakeOutput](../datasets/eICU.md#table-intakeOutput) |
 | Verification | verified |
+| Upstream issues | [MIT-LCP/eicu-code#244](https://github.com/MIT-LCP/eicu-code/issues/244) (open): Interpreting intakeOutputOffset |
 
 ## Evidence
 

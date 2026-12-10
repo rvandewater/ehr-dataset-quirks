@@ -24,6 +24,7 @@ Every time column (admittedat, dischargedat, dateofdeath, measuredat, registered
 | Problem | [Time representation](../problems/time/index.md) › [Relative time only](../problems/time/relative-time.md) (`time:relative-time`)<br>[Information leakage](../problems/leakage/index.md) › [De-identification artefacts](../problems/leakage/deid-artefact.md) (`leakage:deid-artefact`) |
 | Tables | [admissions](../datasets/AUMCdb.md#table-admissions), [numericitems](../datasets/AUMCdb.md#table-numericitems), [listitems](../datasets/AUMCdb.md#table-listitems), [freetextitems](../datasets/AUMCdb.md#table-freetextitems), [drugitems](../datasets/AUMCdb.md#table-drugitems), [procedureorderitems](../datasets/AUMCdb.md#table-procedureorderitems), [processitems](../datasets/AUMCdb.md#table-processitems) |
 | Verification | verified |
+| Upstream issues | [eth-mds/ricu#20](https://github.com/eth-mds/ricu/issues/20) (open): [AUMC] Error in difftimes for second ICU stays |
 
 ## Evidence
 

@@ -90,6 +90,17 @@ issue_log:
   title: instruction-dataset
   takeaway: Only issue in the repository; body not read.
   findings: []
+- date: '2026-12-10'
+  repo: rvandewater/OMOP_MEDS
+  number: 125
+  kind: issue
+  state: open
+  url: https://github.com/rvandewater/OMOP_MEDS/issues/125
+  title: >-
+    Default build keeps midnight-filled times at 00:00:00: warn loudly (or default to auto) when the source looks
+    midnight-filled
+  takeaway: Filed from this knowledge base with a concrete fix; open at the time of writing.
+  findings: [MedAlign-T001]
 not_affected:
 - tag: time:relative-time
   statement: Timestamps are absolute (jittered) datetimes.

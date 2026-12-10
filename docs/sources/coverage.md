@@ -76,7 +76,7 @@ What this site does not cover, could not fetch, or could not verify. Absence of 
 
 ### eICU-CRD
 
-83 findings: 71 verified, 10 inferred, 2 unverified.
+80 findings: 68 verified, 10 inferred, 2 unverified.
 
 - Per-table row counts and file sizes of the full release from PhysioNet itself. (tried: The PhysioNet files listing needs credentialed access; counts are taken from the paper and from the ETL README instead.)
 - All full-release counts quoted from the ETL (README, data_leakage.md, issues, summary statistics) are as reported by the ETL maintainers. (tried: Not independently verifiable under the no-data constraint; marked by source in each finding.)

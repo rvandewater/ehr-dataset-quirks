@@ -22,6 +22,7 @@ A maintainer posted the admissions per calendar year of the original database: 7
 | Problem | [Time representation](../problems/time/index.md) › [Date shifting](../problems/time/date-shifted.md) (`time:date-shifted`)<br>[Data quality](../problems/quality/index.md) › [Change of source system or practice](../problems/quality/source-system-change.md) (`quality:source-system-change`) |
 | Tables | [admissions](../datasets/AUMCdb.md#table-admissions) |
 | Verification | verified |
+| Upstream issues | [AmsterdamUMC/AmsterdamUMCdb#19](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/19) (closed): Information on AUMC ICUs |
 
 ## Evidence
 
