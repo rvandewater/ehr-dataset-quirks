@@ -17,7 +17,7 @@ Repository: [Medical-Event-Data-Standard/MIMIC_IV_MEDS](https://github.com/Medic
 | Release | Date | Observed in | Introduced | Fixed or mitigated |
 |---|---|---|---|---|
 | <a id="MIMIC_IV_MEDS-HEAD"></a>[HEAD](https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS) |  | [MIMIC-IV-E008](findings/MIMIC-IV-E008.md) |  |  |
-| <a id="MIMIC_IV_MEDS-0.5.1"></a>[0.5.1](https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/releases/tag/0.5.1) | 2026-12-08 | 39 findings |  |  |
+| <a id="MIMIC_IV_MEDS-0.5.1"></a>[0.5.1](https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/releases/tag/0.5.1) | 2026-12-08 | 40 findings |  |  |
 | <a id="MIMIC_IV_MEDS-0.5.0"></a>[0.5.0](https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/releases/tag/0.5.0) | 2026-11-27 |  |  | [MIMIC-IV-L003](findings/MIMIC-IV-L003.md) [MIMIC-IV-L002](findings/MIMIC-IV-L002.md) [MIMIC-IV-E001](findings/MIMIC-IV-E001.md) |
 | <a id="MIMIC_IV_MEDS-0.4.0"></a>[0.4.0](https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/releases/tag/0.4.0) | 2026-11-21 | [MIMIC-IV-L003](findings/MIMIC-IV-L003.md) [MIMIC-IV-L006](findings/MIMIC-IV-L006.md) [MIMIC-IV-L007](findings/MIMIC-IV-L007.md) [MIMIC-IV-S003](findings/MIMIC-IV-S003.md) [MIMIC-IV-S001](findings/MIMIC-IV-S001.md) [MIMIC-IV-S004](findings/MIMIC-IV-S004.md) [MIMIC-IV-S005](findings/MIMIC-IV-S005.md) [MIMIC-IV-S006](findings/MIMIC-IV-S006.md) [MIMIC-IV-S002](findings/MIMIC-IV-S002.md) | [MIMIC-IV-C002](findings/MIMIC-IV-C002.md) [MIMIC-IV-C007](findings/MIMIC-IV-C007.md) [MIMIC-IV-E002](findings/MIMIC-IV-E002.md) |  |
 | <a id="MIMIC_IV_MEDS-0.3.0"></a>[0.3.0](https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/releases/tag/0.3.0) | 2026-11-12 |  |  |  |
@@ -47,7 +47,7 @@ Repository: [rvandewater/MIMIC_III_MEDS](https://github.com/rvandewater/MIMIC_II
 
 | Release | Date | Observed in | Introduced | Fixed or mitigated |
 |---|---|---|---|---|
-| <a id="MIMIC_III_MEDS-0.0.2"></a>[0.0.2](https://github.com/rvandewater/MIMIC_III_MEDS/releases/tag/0.0.2) | 2026-12-06 | 34 findings | [MIMIC-III-E002](findings/MIMIC-III-E002.md) [MIMIC-III-E003](findings/MIMIC-III-E003.md) |  |
+| <a id="MIMIC_III_MEDS-0.0.2"></a>[0.0.2](https://github.com/rvandewater/MIMIC_III_MEDS/releases/tag/0.0.2) | 2026-12-06 | 35 findings | [MIMIC-III-E002](findings/MIMIC-III-E002.md) [MIMIC-III-E003](findings/MIMIC-III-E003.md) |  |
 | <a id="MIMIC_III_MEDS-0.0.1"></a>[0.0.1](https://github.com/rvandewater/MIMIC_III_MEDS/releases/tag/0.0.1) | 2026-12-06 |  | [MIMIC-III-E001](findings/MIMIC-III-E001.md) |  |
 
 ## eICU_MEDS { #eICU_MEDS }
@@ -120,7 +120,7 @@ Repository: [rvandewater/NWICU_MEDS](https://github.com/rvandewater/NWICU_MEDS).
 
 | Release | Date | Observed in | Introduced | Fixed or mitigated |
 |---|---|---|---|---|
-| <a id="NWICU_MEDS-1.2.0"></a>[1.2.0](https://github.com/rvandewater/NWICU_MEDS/releases/tag/1.2.0) | 2026-11-21 | 29 findings | [NWICU-E001](findings/NWICU-E001.md) |  |
+| <a id="NWICU_MEDS-1.2.0"></a>[1.2.0](https://github.com/rvandewater/NWICU_MEDS/releases/tag/1.2.0) | 2026-11-21 | 30 findings | [NWICU-E001](findings/NWICU-E001.md) |  |
 | <a id="NWICU_MEDS-1.1.0"></a>[1.1.0](https://github.com/rvandewater/NWICU_MEDS/releases/tag/1.1.0) | 2026-11-12 |  |  |  |
 | <a id="NWICU_MEDS-1.0.1"></a>[1.0.1](https://github.com/rvandewater/NWICU_MEDS/releases/tag/1.0.1) | 2026-11-11 |  |  |  |
 | <a id="NWICU_MEDS-0.0.13"></a>[0.0.13](https://github.com/rvandewater/NWICU_MEDS/releases/tag/0.0.13) | 2026-07-24 |  |  |  |

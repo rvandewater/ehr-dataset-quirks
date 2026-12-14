@@ -2192,3 +2192,40 @@ evidence:
   summary: >-
     No pre-aggregation to fixed intervals: rows are individual charted or resulted values (though charting itself
     is roughly hourly).
+- id: EV-1691
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/blob/e86c2ba05a0f3901a8d37131d09ab7ab0bc1d52f/src/MIMIC_IV_MEDS/event_configs.yaml#L634-L651
+  title: >-
+    src/MIMIC_IV_MEDS/event_configs.yaml (the MESSY spec that is the whole ETL), icu/chartevents block
+  source: Medical-Event-Data-Standard/MIMIC_IV_MEDS
+  source_date: '2026-12-08'
+  accessed: '2026-12-14'
+  summary: >-
+    Every chartevents row becomes ICU_CHART//{itemid}//{unit} at charttime, numeric_value valuenum, text_value value;
+    no itemid filter. The spec has blocks for admissions, diagnoses_icd, drgcodes, emar, hcpcsevents, labevents,
+    omr, patients, pharmacy, procedures_icd, transfers, icustays, chartevents, procedureevents, inputevents and
+    outputevents, and none for hosp/poe or poe_detail.
+- id: EV-1692
+  type: code
+  url: >-
+    https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iv/concepts/treatment/code_status.sql#L1-L65
+  title: mimic-code mimic-iv/concepts/treatment/code_status.sql
+  source: MIT-LCP/mimic-code
+  source_date: '2026-11-23'
+  accessed: '2026-12-14'
+  summary: >-
+    'There are five distinct values for the code status order in the ICU data': DNR / DNI, DNI (do not intubate),
+    Comfort measures only, Full code, DNR (do not resuscitate); read from mimiciv_icu.chartevents itemid 223758.
+    'Provider order entry contains hospital wide orders for code status changes' (poe/poe_detail, order_type 'General
+    Care', order_subtype 'Code status').
+- id: EV-1693
+  type: code
+  url: >-
+    https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iv/mapping/meas_chartevents_main.csv?plain=1#L118
+  title: mimic-code mimic-iv/mapping/meas_chartevents_main.csv, itemid 223758
+  source: MIT-LCP/mimic-code
+  source_date: '2026-11-23'
+  accessed: '2026-12-14'
+  summary: >-
+    Itemid 223758 'Code Status' is mapped to SNOMED 304251008 'Resuscitation status' (OMOP concept 4127294).

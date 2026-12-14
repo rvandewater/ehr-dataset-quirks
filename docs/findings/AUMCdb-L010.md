@@ -40,6 +40,9 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
+- Related: [MIMIC-IV-L018](MIMIC-IV-L018.md) ([MIMIC-IV](../datasets/MIMIC-IV.md)) Code status (full code, DNR/DNI, comfort measures only) is charted in chartevents and emitted as an ordinary ICU_CHART code
+- Related: [MIMIC-III-L014](MIMIC-III-L014.md) ([MIMIC-III](../datasets/MIMIC-III.md)) Code status (CareVue item 128, MetaVision item 223758) is charted in chartevents and emitted as an ordinary ICU_CHART code
+
 Other datasets with findings under [`missing:informative`](../problems/missing/informative.md) (16):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-M001](MIMIC-IV-M001.md) Bedside vital signs and other charted data exist only for ICU stays; ward patients have labs and medications but no vitals; [MIMIC-IV-M009](MIMIC-IV-M009.md) eMAR (medication administration) exists only after the system's roll-out; sources disagree on when that was; [MIMIC-IV-M010](MIMIC-IV-M010.md) Reported: most 2020-2022 ICU stays have no inputevents, ingredientevents or procedureevents rows; [MIMIC-IV-M011](MIMIC-IV-M011.md) ICU procedure documentation is optional, so absence of a procedure event is not evidence that it was not done; and 1 more

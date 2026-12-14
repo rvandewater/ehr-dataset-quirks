@@ -1,6 +1,6 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-10",
+ "last_checked": "2026-12-14",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "datasets": [
   {
@@ -15,7 +15,7 @@
    "meds_dev_entries": [
     "MIMIC-IV"
    ],
-   "n_findings": 72,
+   "n_findings": 73,
    "n_high": 8,
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/MIMIC-IV/",
    "page": "datasets/MIMIC-IV/",
@@ -33,7 +33,7 @@
    "meds_dev_entries": [
     "MIMIC-III-CareVue"
    ],
-   "n_findings": 71,
+   "n_findings": 72,
    "n_high": 13,
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/MIMIC-III/",
    "page": "datasets/MIMIC-III/",
@@ -123,7 +123,7 @@
    "meds_dev_entries": [
     "NWICU"
    ],
-   "n_findings": 52,
+   "n_findings": 53,
    "n_high": 11,
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/NWICU/",
    "page": "datasets/NWICU/",

@@ -12,7 +12,7 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
 
 ## MIMIC-IV
 
-??? note "213 sources"
+??? note "216 sources"
 
     - *landing-page* [physionet.org/content/mimiciv/3.1](https://physionet.org/content/mimiciv/3.1/): MIMIC-IV v3.1: description, methods, release notes, citation, access.
     - *landing-page* [physionet.org/content/mimic-iv-demo/2.2](https://physionet.org/content/mimic-iv-demo/2.2/): Open demo v2.2.
@@ -227,10 +227,13 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
     - *docs* [MIT-LCP/mimic-website@8182227: docs/iv/about/whatsnew.md#L62](https://github.com/MIT-LCP/mimic-website/blob/81822278432bc33e101116427e05fa4f69265a01/docs/iv/about/whatsnew.md#L62): MIMIC-IV documentation: What's new in MIMIC-IV?
     - *code* [Medical-Event-Data-Standard/MIMIC_IV_MEDS@e86c2ba: src/MIMIC_IV_MEDS/event_configs.yaml#L438-L446](https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/blob/e86c2ba05a0f3901a8d37131d09ab7ab0bc1d52f/src/MIMIC_IV_MEDS/event_configs.yaml#L438-L446): src/MIMIC_IV_MEDS/event_configs.yaml, gender block
     - *docs* [MIT-LCP/mimic-website@8182227: docs/iv/modules/icu/chartevents.md](https://github.com/MIT-LCP/mimic-website/blob/81822278432bc33e101116427e05fa4f69265a01/docs/iv/modules/icu/chartevents.md): MIMIC-IV documentation: chartevents
+    - *code* [Medical-Event-Data-Standard/MIMIC_IV_MEDS@e86c2ba: src/MIMIC_IV_MEDS/event_configs.yaml#L634-L651](https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/blob/e86c2ba05a0f3901a8d37131d09ab7ab0bc1d52f/src/MIMIC_IV_MEDS/event_configs.yaml#L634-L651): src/MIMIC_IV_MEDS/event_configs.yaml (the MESSY spec that is the whole ETL), icu/chartevents block
+    - *code* [MIT-LCP/mimic-code@e3e0310: mimic-iv/concepts/treatment/code_status.sql#L1-L65](https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iv/concepts/treatment/code_status.sql#L1-L65): mimic-code mimic-iv/concepts/treatment/code_status.sql
+    - *code* [MIT-LCP/mimic-code@e3e0310: mimic-iv/mapping/meas_chartevents_main.csv?plain=1#L118](https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iv/mapping/meas_chartevents_main.csv?plain=1#L118): mimic-code mimic-iv/mapping/meas_chartevents_main.csv, itemid 223758
 
 ## MIMIC-III
 
-??? note "179 sources"
+??? note "180 sources"
 
     - *code* [rvandewater/MIMIC_III_MEDS@ceae407: src/MIMIC_III_MEDS/messy.yaml#L19-L40](https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/src/MIMIC_III_MEDS/messy.yaml#L19-L40): src/MIMIC_III_MEDS/messy.yaml (MESSY spec of MIMIC-III-MEDS 0.0.2), sources block
     - *code* [rvandewater/MIMIC_III_MEDS@ceae407: src/MIMIC_III_MEDS/messy.yaml#L42-L92](https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/src/MIMIC_III_MEDS/messy.yaml#L42-L92): src/MIMIC_III_MEDS/messy.yaml (MESSY spec of MIMIC-III-MEDS 0.0.2), etl block
@@ -411,6 +414,7 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
     - *code* [eth-mds/ricu@c0efac7: R/callback-itm.R#L745-L751](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/R/callback-itm.R#L745-L751): ricu R/callback-itm.R, mimic_abx_presc
     - *code* [eth-mds/ricu@c0efac7: inst/extdata/config/data-sources.json](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/data-sources.json): ricu inst/extdata/config/data-sources.json (mimic, mimic_demo)
     - *code* [rvandewater/YAIB-cohorts@74ac699: ricu-extensions/callbacks/callback-icu-mortality.R#L27-L50](https://github.com/rvandewater/YAIB-cohorts/blob/74ac699f5d4117613f9c48bdc4e0852099c42e19/ricu-extensions/callbacks/callback-icu-mortality.R#L27-L50): YAIB-cohorts ricu-extensions/callbacks/callback-icu-mortality.R (ICU death from transfers)
+    - *code* [MIT-LCP/mimic-code@e3e0310: mimic-iii/concepts/code_status.sql#L1-L32](https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iii/concepts/code_status.sql#L1-L32): mimic-code mimic-iii/concepts/code_status.sql
 
 ## eICU-CRD
 
@@ -794,7 +798,7 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
 
 ## HiRID
 
-??? note "114 sources"
+??? note "118 sources"
 
     - *landing-page* [physionet.org/content/hirid/1.1.1](https://physionet.org/content/hirid/1.1.1/): HiRID, a high time-resolution ICU dataset v1.1.1 (PhysioNet project page)
     - *release-notes* [physionet.org/content/hirid/1.1.1/#release-notes](https://physionet.org/content/hirid/1.1.1/#release-notes): HiRID v1.1.1 on PhysioNet, Release Notes section
@@ -910,6 +914,10 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
     - *issue* [github.com/ratschlab/circEWS/issues](https://github.com/ratschlab/circEWS/issues): All 7 circEWS issues listed; #1, #2 and #7 read (code availability and access questions)
     - *pr* [Medical-Event-Data-Standard/MEDS-DEV#398](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/398): Task audit 2026-11 with variant files (open); same HIRID statement as #404
     - *pr* [Medical-Event-Data-Standard/MEDS-DEV#430](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/430): Describe every dataset from its official source (source of the HIRID dataset.yaml description)
+    - *code* [ratschlab/HIRID-ICU-Benchmark@bee7700: preprocessing/resources/varref.tsv?plain=1#L699](https://github.com/ratschlab/HIRID-ICU-Benchmark/blob/bee770094bf8389920bc09823895b87e09a563dd/preprocessing/resources/varref.tsv?plain=1#L699): HIRID-ICU-Benchmark preprocessing/resources/varref.tsv, MCHC row
+    - *code* [rvandewater/SumMEDS@ec22af1: src/sumeds/ontology.py#L41-L51](https://github.com/rvandewater/SumMEDS/blob/ec22af136b92d7ac1c4bc10d26f6aa9f95764452/src/sumeds/ontology.py#L41-L51): suMEDS 0.6.11 src/sumeds/ontology.py, default ontology release
+    - *code* [rvandewater/sumeds-ontologies@69eb655: ontologies/crosswalks/hirid/observation_loinc.csv](https://github.com/rvandewater/sumeds-ontologies/blob/69eb655a4d06f66bb1f276509cffa079483d0a86/ontologies/crosswalks/hirid/observation_loinc.csv): sumeds-ontologies v0.2.0 crosswalks/hirid/observation_loinc.csv
+    - *docs* [rvandewater/sumeds-ontologies@69eb655: ontologies/LOINC/2.83/47.csv.gz](https://github.com/rvandewater/sumeds-ontologies/blob/69eb655a4d06f66bb1f276509cffa079483d0a86/ontologies/LOINC/2.83/47.csv.gz): sumeds-ontologies v0.2.0 LOINC 2.83 pack, shard 47
 
 ## SICdb
 
@@ -1034,7 +1042,7 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
 
 ## NWICU
 
-??? note "48 sources"
+??? note "52 sources"
 
     - *landing-page* [physionet.org/content/nwicu-northwestern-icu/0.1.0](https://physionet.org/content/nwicu-northwestern-icu/0.1.0/): Northwestern ICU (NWICU) database v0.1.0, PhysioNet project page
     - *code* [rvandewater/NWICU_MEDS@00f55f9: src/NWICU_MEDS/messy.yaml#L47-L132](https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/src/NWICU_MEDS/messy.yaml#L47-L132): src/NWICU_MEDS/messy.yaml, admissions block
@@ -1084,6 +1092,10 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
     - *code* [Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/new_diagnosis/after_discharge_30d_blackout/heart_failure_1095d.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/new_diagnosis/after_discharge_30d_blackout/heart_failure_1095d.yaml): MEDS-DEV task new_diagnosis/after_discharge_30d_blackout/heart_failure_1095d
     - *code* [Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/mortality/post_discharge/32d.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/post_discharge/32d.yaml): MEDS-DEV task mortality/post_discharge/32d
     - *code* [Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/icu_transfer/in_hospital/first_24h.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/icu_transfer/in_hospital/first_24h.yaml): MEDS-DEV task icu_transfer/in_hospital/first_24h
+    - *code* [danamouk/mimic-code@d567009: nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L200](https://github.com/danamouk/mimic-code/blob/d5670099bf100da326522427d3b51c62dce056d2/nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L200): mimic-code PR #1930 nw/concepts/concept_map/icu/procedureevents_to_snomed.csv, DNR item
+    - *code* [danamouk/mimic-code@d567009: nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L73-L77](https://github.com/danamouk/mimic-code/blob/d5670099bf100da326522427d3b51c62dce056d2/nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L73-L77): mimic-code PR #1930 nw/concepts/concept_map/icu/procedureevents_to_snomed.csv, diet and NPO items
+    - *code* [danamouk/mimic-code@d567009: nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L303-L306](https://github.com/danamouk/mimic-code/blob/d5670099bf100da326522427d3b51c62dce056d2/nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L303-L306): mimic-code PR #1930 nw/concepts/concept_map/icu/procedureevents_to_snomed.csv, palliative-care consults
+    - *code* [danamouk/mimic-code@d567009: nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L32](https://github.com/danamouk/mimic-code/blob/d5670099bf100da326522427d3b51c62dce056d2/nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L32): mimic-code PR #1930 nw/concepts/concept_map/icu/procedureevents_to_snomed.csv, hospice consult
 
 ## INSPIRE
 

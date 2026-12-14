@@ -994,8 +994,14 @@ findings:
     Some reference names are misleading (arterial lactate labelled as mass/volume but given in mmol/l)
   statement: >-
     The LOINC-style names do not always fit the data: variable 24000524 is named 'Lactate [Mass/volume] in Arterial
-    blood' with unit mmol/l (a molar concentration), and the MCHC variable is named '... in Cord blood'. Name-based
-    LOINC matching, as used for the MEDS code metadata, inherits such slips.
+    blood' with unit mmol/l (a molar concentration), and the MCHC variable 24000170 is named 'MCHC [Mass/volume]
+    in Cord blood' (g/L), although HiRID holds adult ICU patients. Name-based LOINC matching, as used for the MEDS
+    code metadata, inherits such slips. For MCHC the slip stays in the code name and does not reach a LOINC parent:
+    LOINC has no term with that long common name (its cord-blood MCHC term, 47279-5, is 'MCHC [Entitic Mass/volume]
+    in Red Blood Cells from Cord blood'), and the hirid/observation_loinc crosswalk of sumeds-ontologies v0.2.0,
+    the release suMEDS 0.6.11 pins by default, has no row for 24000170. With HIRID_MEDS 0.3.0 and the default suMEDS
+    enrichment, `OBSERVATION//MCHC [Mass/volume] in Cord blood//...` therefore gets no LOINC parent; a reader or
+    a tool that takes the code name at face value still sees a cord-blood measurement.
   scope: dataset
   dataset_version: 1.1.1
   etl_version: 0.3.0 (commit 061b892)
@@ -1003,11 +1009,14 @@ findings:
   tables: [hirid_variable_reference]
   tags: ['quality:known-errors', 'coding:standard-vocab']
   severity: low
-  supported_by: [EV-0533, EV-0573]
+  mitigation: >-
+    Read the HiRID MCHC code as an ordinary (adult) MCHC; when harmonising by name, map it by hand rather than to
+    a cord-blood LOINC term.
+  supported_by: [EV-0533, EV-0573, EV-0527, EV-1695, EV-0575, EV-1696, EV-1697, EV-1698]
   related:
   - {id: HiRID-C001, relation: related_to}
   verification: verified
-  date_checked: '2026-12-08'
+  date_checked: '2026-12-14'
 - id: HiRID-Q002
   title: The raw tables contain exact duplicate rows (3.1M observations); the ETL removes them
   statement: >-

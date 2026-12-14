@@ -8,7 +8,7 @@ description: Evidence records for MIMIC-III.
 
 # Evidence: MIMIC-III
 
-145 records for [MIMIC-III](../datasets/MIMIC-III.md). Dates are those of the source and of access.
+146 records for [MIMIC-III](../datasets/MIMIC-III.md). Dates are those of the source and of access.
 
 ### EV-0612 · MIMIC-III Clinical Database v1.4 (PhysioNet) { #EV-0612 }
 
@@ -496,7 +496,7 @@ Used by: supports [MIMIC-III-M002](../findings/MIMIC-III-M002.md) (The ETL does 
 
 time: $charttime; storetime is not read. code: ICU_CHART//&lt;itemid>//&lt;unit>; D_ITEMS supplies only the label. Rows with error = 1 give a null code and are dropped; 'error ... MetaVision only; null for CareVue'. ICU_CHART//&lt;itemid>//&lt;unit> at $charttime; error = 1 rows dropped.
 
-Used by: supports [MIMIC-III-M004](../findings/MIMIC-III-M004.md) (CareVue and MetaVision use disjoint item ids for the same concept, and CareVue has extra free-text duplicates); supports [MIMIC-III-M007](../findings/MIMIC-III-M007.md) (A charted-in-error flag exists only for MetaVision; the ETL drops flagged rows, CareVue rows cannot be screened); supports [MIMIC-III-T005](../findings/MIMIC-III-T005.md) (Charted values use hourly charttime blocks and are validated later (storetime); the ETL keeps only charttime); [MIMIC-III](../datasets/MIMIC-III.md) provides [Mean arterial pressure](../capabilities/map.md)
+Used by: supports [MIMIC-III-L014](../findings/MIMIC-III-L014.md) (Code status (CareVue item 128, MetaVision item 223758) is charted in chartevents and emitted as an ordinary ICU_CHART code); supports [MIMIC-III-M004](../findings/MIMIC-III-M004.md) (CareVue and MetaVision use disjoint item ids for the same concept, and CareVue has extra free-text duplicates); supports [MIMIC-III-M007](../findings/MIMIC-III-M007.md) (A charted-in-error flag exists only for MetaVision; the ETL drops flagged rows, CareVue rows cannot be screened); supports [MIMIC-III-T005](../findings/MIMIC-III-T005.md) (Charted values use hourly charttime blocks and are validated later (storetime); the ETL keeps only charttime); [MIMIC-III](../datasets/MIMIC-III.md) provides [Mean arterial pressure](../capabilities/map.md)
 
 ### EV-0673 · mimic-code issue #637: DOB for patients { #EV-0673 }
 
@@ -1169,3 +1169,11 @@ Used by: [MIMIC-III](../datasets/MIMIC-III.md) provides [White blood cell count]
 Predicate definition and thresholds.
 
 Used by: [MIMIC-III](../datasets/MIMIC-III.md) provides [Bicarbonate](../capabilities/bicarbonate.md)
+
+### EV-1694 · mimic-code mimic-iii/concepts/code_status.sql { #EV-1694 }
+
+*code* · MIT-LCP/mimic-code, dated 2026-11-23 · accessed 2026-12-14 · <https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iii/concepts/code_status.sql#L1-L32>
+
+Extracts first and last code status and the time of the first DNR or CMO entry from chartevents where itemid in (128, 223758); values include 'Full Code', 'Comfort Measures', 'CPR Not Indicate', 'Do Not Intubate', 'Do Not Resuscita', 'DNR (do not resuscitate)', 'DNR / DNI'.
+
+Used by: supports [MIMIC-III-L014](../findings/MIMIC-III-L014.md) (Code status (CareVue item 128, MetaVision item 223758) is charted in chartevents and emitted as an ordinary ICU_CHART code)

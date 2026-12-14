@@ -1,6 +1,6 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-10",
+ "last_checked": "2026-12-14",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "registry": {
   "id": "HiRID",
@@ -772,6 +772,13 @@
     "what": "GitHub MCP server was unavailable; all GitHub reading was done with the gh CLI",
     "tried": [
      "gh"
+    ]
+   },
+   {
+    "what": "loinc.org term pages (47279-5, 786-4) returned HTTP 403 to automated requests on 2026-12-14; LOINC term names for HiRID-C017 were read from the LOINC 2.83 table published in sumeds-ontologies v0.2.0 instead.",
+    "tried": [
+     "loinc.org",
+     "sumeds-ontologies LOINC pack"
     ]
    }
   ],
@@ -3717,7 +3724,7 @@
      "source": "rvandewater/HIRID_MEDS",
      "source_date": "2026-11-21",
      "accessed": "2026-12-08",
-     "summary": "Crosswalk rules map OBSERVATION//<name>// codes to LOINC via the hirid/observation_loinc table."
+     "summary": "Crosswalk rules map OBSERVATION//<name>// codes to LOINC via the hirid/observation_loinc table: two rules look up the variable name or the variable id ('82 variable ids whose public HiRID variable name is exactly a LOINC long common name'); no other vocabulary rule."
     }
    ]
   },
@@ -4811,7 +4818,7 @@
    "category": "Coding systems, units and values",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/HiRID-C017/",
    "title": "Some reference names are misleading (arterial lactate labelled as mass/volume but given in mmol/l)",
-   "statement": "The LOINC-style names do not always fit the data: variable 24000524 is named 'Lactate [Mass/volume] in Arterial blood' with unit mmol/l (a molar concentration), and the MCHC variable is named '... in Cord blood'. Name-based LOINC matching, as used for the MEDS code metadata, inherits such slips.",
+   "statement": "The LOINC-style names do not always fit the data: variable 24000524 is named 'Lactate [Mass/volume] in Arterial blood' with unit mmol/l (a molar concentration), and the MCHC variable 24000170 is named 'MCHC [Mass/volume] in Cord blood' (g/L), although HiRID holds adult ICU patients. Name-based LOINC matching, as used for the MEDS code metadata, inherits such slips. For MCHC the slip stays in the code name and does not reach a LOINC parent: LOINC has no term with that long common name (its cord-blood MCHC term, 47279-5, is 'MCHC [Entitic Mass/volume] in Red Blood Cells from Cord blood'), and the hirid/observation_loinc crosswalk of sumeds-ontologies v0.2.0, the release suMEDS 0.6.11 pins by default, has no row for 24000170. With HIRID_MEDS 0.3.0 and the default suMEDS enrichment, `OBSERVATION//MCHC [Mass/volume] in Cord blood//...` therefore gets no LOINC parent; a reader or a tool that takes the code name at face value still sees a cord-blood measurement.",
    "scope": "dataset",
    "dataset_version": "1.1.1",
    "etl_version": "0.3.0 (commit 061b892)",
@@ -4826,9 +4833,16 @@
     "coding:standard-vocab"
    ],
    "severity": "low",
+   "mitigation": "Read the HiRID MCHC code as an ordinary (adult) MCHC; when harmonising by name, map it by hand rather than to a cord-blood LOINC term.",
    "supported_by": [
     "EV-0533",
-    "EV-0573"
+    "EV-0573",
+    "EV-0527",
+    "EV-1695",
+    "EV-0575",
+    "EV-1696",
+    "EV-1697",
+    "EV-1698"
    ],
    "related": [
     {
@@ -4837,7 +4851,7 @@
     }
    ],
    "verification": "verified",
-   "date_checked": "2026-12-08",
+   "date_checked": "2026-12-14",
    "evidence": [
     {
      "id": "EV-0533",
@@ -4858,6 +4872,66 @@
      "source_date": "2026-11-21",
      "accessed": "2026-12-08",
      "summary": "'the 82 observation variable ids whose public HiRID variable name ... is exactly the long common name of one LOINC term'; 'On HiRID 1.1.1, 67 of the 123 observation codes get a LOINC parent'. LOINC parents are assigned where the variable name is exactly a LOINC long common name."
+    },
+    {
+     "id": "EV-0527",
+     "type": "landing-page",
+     "url": "https://physionet.org/content/hirid/1.1.1/",
+     "title": "HiRID, a high time-resolution ICU dataset v1.1.1 (PhysioNet project page)",
+     "source": "physionet.org",
+     "source_date": "2021-02-18",
+     "accessed": "2026-12-08",
+     "summary": "Header 'Published Feb. 18, 2021 - Version 1.1.1'; Versions box lists 1.0 May 31, 2020, 1.1 Feb. 4, 2021, 1.1.1 Feb. 18, 2021; DOI (v1.1.1) 10.13026/nkwc-js72, DOI (latest) 10.13026/323r-nk04. Access policy: 'Only credentialed users who sign the DUA can access the files. In addition, users must have individual studies reviewed by the contributor.' License: PhysioNet Contributor Review Health Data License 1.5.0; required training: CITI Data or Specimens Only Research. Abstract: 'a total of 681 routinely collected physiological variables'; Data Description: 'the complete set of available variables (685 variables)'. 'almost 34 thousand patient admissions'. 'Department of Intensive Care Medicine of the Bern University Hospital, Switzerland (ICU), an interdisciplinary 60-bed unit admitting >6,500 patients per year ... for adult patients'; period January 2008 to June 2016. Anonymization procedure: 'Dates were shifted by a random offset such that the admission date lies between 2100 and 2200. We made sure to preserve the seasonality, time of day and the day of week.' 'Measurements and medications with changing units over time were standardized to the latest unit used. This standardization was necessary to make a conclusion about estimated admission times, based on the units used in a specific patient, impossible.' 'The dataset treats each ICU admission uniquely and it is not possible to identify multiple ICU admissions as originating from the same patient. For each ICU (re-)admission a unique \"Patient ID\" is generated.' Multiple ICU admissions of one patient cannot be identified; each (re-)admission has its own Patient ID. 'Patient age, height and weight are binned into bins of size 5. For patient age, the max bin is 90 years and contains also all older patients.' 'k-anonymization was applied on patient age, weight, height and sex.' 'HiRID has a higher time resolution than other published datasets, most importantly for bedside monitoring with most parameters recorded every 2 minutes.' 'The data contains the 18 most predictive meta-variables only'; 'Imputed stage: the data from the merged stage is down sampled to a five-minute time grid. The time grid is filled with imputed values'; 'a patient might be missing in the preprocessed data, because a patient didn't meet the demographic criteria'; 'We recommend using the source data whenever possible'. 'The raw data was only processed if this was necessary for patient de-identification and otherwise left unchanged compared to the original source.' Raw data 'consists of the following tables: observations, pharma records, general data'; 'Free text was removed from the database'. 'Patient age, height and weight are binned into bins of size 5.' Reference tables: 'variable reference (hirid_variable_reference.csv) - reference table for variables (for raw stage)'. Data 'from ICU admission to discharge' of one intensive care department; raw tables are observations, pharma records and general data. Raw tables: observations, pharma records, general data. 'it is not possible to identify multiple ICU admissions as originating from the same patient'. 'For each ICU (re-)admission a unique \"Patient ID\" is generated.' 'Dates were shifted by a random offset such that the admission date lies between 2100 and 2200.' 'We made sure to preserve the seasonality, time of day and the day of week.' There are no diagnosis, billing, DRG or procedure codes at all, so nothing is coded after the fact; the absence itself is recorded as HiRID-M001."
+    },
+    {
+     "id": "EV-1695",
+     "type": "code",
+     "url": "https://github.com/ratschlab/HIRID-ICU-Benchmark/blob/bee770094bf8389920bc09823895b87e09a563dd/preprocessing/resources/varref.tsv?plain=1#L699",
+     "title": "HIRID-ICU-Benchmark preprocessing/resources/varref.tsv, MCHC row",
+     "source": "ratschlab/HIRID-ICU-Benchmark",
+     "source_date": null,
+     "accessed": "2026-12-14",
+     "summary": "Variable 24000170, category 'hematology general', variable name 'MCHC', description 'MCHC [Mass/volume] in Cord blood'."
+    },
+    {
+     "id": "EV-0575",
+     "type": "code",
+     "url": "https://github.com/rvandewater/HIRID_MEDS/blob/061b892160916addd94b6928cab970d7a102d335/src/HIRID_MEDS/sumeds_rules.yaml#L12-L40",
+     "title": "HIRID_MEDS 0.3.0 src/HIRID_MEDS/sumeds_rules.yaml (LOINC crosswalk rules)",
+     "source": "rvandewater/HIRID_MEDS",
+     "source_date": "2026-11-21",
+     "accessed": "2026-12-08",
+     "summary": "Crosswalk rules map OBSERVATION//<name>// codes to LOINC via the hirid/observation_loinc table: two rules look up the variable name or the variable id ('82 variable ids whose public HiRID variable name is exactly a LOINC long common name'); no other vocabulary rule."
+    },
+    {
+     "id": "EV-1696",
+     "type": "code",
+     "url": "https://github.com/rvandewater/SumMEDS/blob/ec22af136b92d7ac1c4bc10d26f6aa9f95764452/src/sumeds/ontology.py#L41-L51",
+     "title": "suMEDS 0.6.11 src/sumeds/ontology.py, default ontology release",
+     "source": "rvandewater/SumMEDS",
+     "source_date": null,
+     "accessed": "2026-12-14",
+     "summary": "DATA_REPOSITORY = 'rvandewater/sumeds-ontologies', DEFAULT_REF = 'v0.2.0', with the sha256 of its index pinned so that a moved tag fails."
+    },
+    {
+     "id": "EV-1697",
+     "type": "code",
+     "url": "https://github.com/rvandewater/sumeds-ontologies/blob/69eb655a4d06f66bb1f276509cffa079483d0a86/ontologies/crosswalks/hirid/observation_loinc.csv",
+     "title": "sumeds-ontologies v0.2.0 crosswalks/hirid/observation_loinc.csv",
+     "source": "rvandewater/sumeds-ontologies",
+     "source_date": "2026-10-31",
+     "accessed": "2026-12-14",
+     "summary": "82 rows (variableid, variable_name, loinc_code, match, source), exact name matches resolved in LOINC 2.80; no row for variable 24000170 (MCHC) and no MCHC or cord-blood term."
+    },
+    {
+     "id": "EV-1698",
+     "type": "docs",
+     "url": "https://github.com/rvandewater/sumeds-ontologies/blob/69eb655a4d06f66bb1f276509cffa079483d0a86/ontologies/LOINC/2.83/47.csv.gz",
+     "title": "sumeds-ontologies v0.2.0 LOINC 2.83 pack, shard 47",
+     "source": "rvandewater/sumeds-ontologies",
+     "source_date": "2026-10-31",
+     "accessed": "2026-12-14",
+     "summary": "LOINC 47279-5: component Hemoglobin, property EntMCnc, system RBC^BldCo, long common name 'MCHC [Entitic Mass/volume] in Red Blood Cells from Cord blood'. No LOINC term in the pack has the long common name 'MCHC [Mass/volume] in Cord blood'."
     }
    ]
   },
@@ -15916,7 +15990,7 @@
    "source": "rvandewater/HIRID_MEDS",
    "source_date": "2026-11-21",
    "accessed": "2026-12-08",
-   "summary": "Crosswalk rules map OBSERVATION//<name>// codes to LOINC via the hirid/observation_loinc table."
+   "summary": "Crosswalk rules map OBSERVATION//<name>// codes to LOINC via the hirid/observation_loinc table: two rules look up the variable name or the variable id ('82 variable ids whose public HiRID variable name is exactly a LOINC long common name'); no other vocabulary rule."
   },
   {
    "id": "EV-0576",
@@ -16277,6 +16351,46 @@
    "source_date": "2026-12-08",
    "accessed": "2026-12-08",
    "summary": "'The invasive signal is recorded as often as every two minutes, so abnormally_low_map flags a single reading below 65 mmHg.' map_1 'OBSERVATION//Invasive mean arterial pressure//mmHg', map_2 'OBSERVATION//Non-invasive mean arterial pressure//mmHg'; thresholds value_max 65; comment on the two-minute signal."
+  },
+  {
+   "id": "EV-1695",
+   "type": "code",
+   "url": "https://github.com/ratschlab/HIRID-ICU-Benchmark/blob/bee770094bf8389920bc09823895b87e09a563dd/preprocessing/resources/varref.tsv?plain=1#L699",
+   "title": "HIRID-ICU-Benchmark preprocessing/resources/varref.tsv, MCHC row",
+   "source": "ratschlab/HIRID-ICU-Benchmark",
+   "source_date": null,
+   "accessed": "2026-12-14",
+   "summary": "Variable 24000170, category 'hematology general', variable name 'MCHC', description 'MCHC [Mass/volume] in Cord blood'."
+  },
+  {
+   "id": "EV-1696",
+   "type": "code",
+   "url": "https://github.com/rvandewater/SumMEDS/blob/ec22af136b92d7ac1c4bc10d26f6aa9f95764452/src/sumeds/ontology.py#L41-L51",
+   "title": "suMEDS 0.6.11 src/sumeds/ontology.py, default ontology release",
+   "source": "rvandewater/SumMEDS",
+   "source_date": null,
+   "accessed": "2026-12-14",
+   "summary": "DATA_REPOSITORY = 'rvandewater/sumeds-ontologies', DEFAULT_REF = 'v0.2.0', with the sha256 of its index pinned so that a moved tag fails."
+  },
+  {
+   "id": "EV-1697",
+   "type": "code",
+   "url": "https://github.com/rvandewater/sumeds-ontologies/blob/69eb655a4d06f66bb1f276509cffa079483d0a86/ontologies/crosswalks/hirid/observation_loinc.csv",
+   "title": "sumeds-ontologies v0.2.0 crosswalks/hirid/observation_loinc.csv",
+   "source": "rvandewater/sumeds-ontologies",
+   "source_date": "2026-10-31",
+   "accessed": "2026-12-14",
+   "summary": "82 rows (variableid, variable_name, loinc_code, match, source), exact name matches resolved in LOINC 2.80; no row for variable 24000170 (MCHC) and no MCHC or cord-blood term."
+  },
+  {
+   "id": "EV-1698",
+   "type": "docs",
+   "url": "https://github.com/rvandewater/sumeds-ontologies/blob/69eb655a4d06f66bb1f276509cffa079483d0a86/ontologies/LOINC/2.83/47.csv.gz",
+   "title": "sumeds-ontologies v0.2.0 LOINC 2.83 pack, shard 47",
+   "source": "rvandewater/sumeds-ontologies",
+   "source_date": "2026-10-31",
+   "accessed": "2026-12-14",
+   "summary": "LOINC 47279-5: component Hemoglobin, property EntMCnc, system RBC^BldCo, long common name 'MCHC [Entitic Mass/volume] in Red Blood Cells from Cord blood'. No LOINC term in the pack has the long common name 'MCHC [Mass/volume] in Cord blood'."
   }
  ]
 }

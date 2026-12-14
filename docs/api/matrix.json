@@ -1,6 +1,6 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-10",
+ "last_checked": "2026-12-14",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "statuses": [
   "affected",
@@ -40,6 +40,7 @@
     "status": "affected",
     "findings": [
      "MIMIC-IV-L006",
+     "MIMIC-IV-L018",
      "MIMIC-IV-S006"
     ],
     "worst_severity": "high"
@@ -463,6 +464,7 @@
     "findings": [
      "MIMIC-III-L005",
      "MIMIC-III-L011",
+     "MIMIC-III-L014",
      "MIMIC-III-M009"
     ],
     "worst_severity": "high"
@@ -2528,6 +2530,7 @@
     "findings": [
      "NWICU-L002",
      "NWICU-L003",
+     "NWICU-L005",
      "NWICU-T007",
      "NWICU-S003"
     ],

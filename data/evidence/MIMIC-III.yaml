@@ -1575,3 +1575,15 @@ evidence:
   source_date: '2026-12-08'
   accessed: '2026-12-08'
   summary: Predicate definition and thresholds.
+- id: EV-1694
+  type: code
+  url: >-
+    https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iii/concepts/code_status.sql#L1-L32
+  title: mimic-code mimic-iii/concepts/code_status.sql
+  source: MIT-LCP/mimic-code
+  source_date: '2026-11-23'
+  accessed: '2026-12-14'
+  summary: >-
+    Extracts first and last code status and the time of the first DNR or CMO entry from chartevents where itemid
+    in (128, 223758); values include 'Full Code', 'Comfort Measures', 'CPR Not Indicate', 'Do Not Intubate', 'Do
+    Not Resuscita', 'DNR (do not resuscitate)', 'DNR / DNI'.
