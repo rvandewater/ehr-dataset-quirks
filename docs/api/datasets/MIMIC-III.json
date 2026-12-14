@@ -1,6 +1,6 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-10",
+ "last_checked": "2026-12-14",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "registry": {
   "id": "MIMIC-III",
@@ -3260,6 +3260,78 @@
     "hospital_admission",
     "death",
     "readmission_linkage",
+    "label_leak_families"
+   ]
+  },
+  {
+   "id": "MIMIC-III-L014",
+   "dataset": "MIMIC-III",
+   "dataset_title": "MIMIC-III",
+   "category": "Information leakage",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MIMIC-III-L014/",
+   "title": "Code status (CareVue item 128, MetaVision item 223758) is charted in chartevents and emitted as an ordinary ICU_CHART code",
+   "statement": "MIMIC-III charts code status in chartevents under itemid 128 (CareVue) and 223758 (MetaVision). mimic-code's code_status concept reads both and recognises values such as 'Full Code', 'Comfort Measures', 'CPR Not Indicate', 'Do Not Intubate', 'Do Not Resuscita', 'DNR (do not resuscitate)' and 'DNR / DNI'. MIMIC_III_MEDS emits every chartevents row not marked as an error as ICU_CHART//{itemid}//{unit} at charttime with the charted value as text_value, so each documented status is an ICU_CHART//128//... or ICU_CHART//223758//... event in the timeline. A change to DNR or comfort measures records the care team's prognosis and plan and nearly fixes the mortality label. In the CareVue subset only item 128 can occur, since CareVue item ids are below 220000.",
+   "scope": "etl",
+   "dataset_version": "1.4",
+   "etl_version": "0.0.2 (commit ceae407)",
+   "observed_in": [
+    "MIMIC_III_MEDS@0.0.2"
+   ],
+   "tables": [
+    "chartevents"
+   ],
+   "tags": [
+    "leakage:label-in-codes"
+   ],
+   "severity": "medium",
+   "affects_tasks": [
+    "mortality",
+    "readmission/hospital_or_death/30d"
+   ],
+   "mitigation": "For mortality-type tasks drop the codes from the inputs (exclude regex `^ICU_CHART//(128|223758)//`) or report results with and without them, and decide explicitly whether patients with a DNR or comfort-measures status at prediction time belong in the cohort. Keep them only where the care team's intent is the point of the task.",
+   "supported_by": [
+    "EV-0672",
+    "EV-1694"
+   ],
+   "related": [
+    {
+     "id": "MIMIC-IV-L018",
+     "relation": "related_to"
+    },
+    {
+     "id": "eICU-L010",
+     "relation": "related_to"
+    },
+    {
+     "id": "AUMCdb-L010",
+     "relation": "related_to"
+    }
+   ],
+   "verification": "inferred",
+   "date_checked": "2026-12-14",
+   "evidence": [
+    {
+     "id": "EV-0672",
+     "type": "code",
+     "url": "https://github.com/rvandewater/MIMIC_III_MEDS/blob/ceae4073d47f4561a733a659931678a00e8fc906/src/MIMIC_III_MEDS/messy.yaml#L469-L495",
+     "title": "src/MIMIC_III_MEDS/messy.yaml (MESSY spec of MIMIC-III-MEDS 0.0.2), CHARTEVENTS block",
+     "source": "rvandewater/MIMIC_III_MEDS",
+     "source_date": "2026-12-06",
+     "accessed": "2026-12-08",
+     "summary": "time: $charttime; storetime is not read. code: ICU_CHART//<itemid>//<unit>; D_ITEMS supplies only the label. Rows with error = 1 give a null code and are dropped; 'error ... MetaVision only; null for CareVue'. ICU_CHART//<itemid>//<unit> at $charttime; error = 1 rows dropped."
+    },
+    {
+     "id": "EV-1694",
+     "type": "code",
+     "url": "https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iii/concepts/code_status.sql#L1-L32",
+     "title": "mimic-code mimic-iii/concepts/code_status.sql",
+     "source": "MIT-LCP/mimic-code",
+     "source_date": "2026-11-23",
+     "accessed": "2026-12-14",
+     "summary": "Extracts first and last code status and the time of the first DNR or CMO entry from chartevents where itemid in (128, 223758); values include 'Full Code', 'Comfort Measures', 'CPR Not Indicate', 'Do Not Intubate', 'Do Not Resuscita', 'DNR (do not resuscitate)', 'DNR / DNI'."
+    }
+   ],
+   "limits_capabilities": [
     "label_leak_families"
    ]
   },
@@ -8517,7 +8589,7 @@
     "capability": "label_leak_families",
     "status": "supported-with-caveat",
     "code_pattern": "^HOSPITAL_DISCHARGE//.* ; ^DIAGNOSIS//ICD//.* ; ^PROCEDURE//ICD//.* ; ^DRG//.* ; ^CPT//.* ; ^TRANSFER_TO//discharge//.*",
-    "caveats": "Families that leak a label if inside the input window: (1) HOSPITAL_DISCHARGE//<location>, which names death and disposition; (2) DIAGNOSIS//ICD, PROCEDURE//ICD, DRG (plus drg_severity, drg_mortality, title text) and CPT, all stamped at dischtime and summarising the stay; (3) TRANSFER_TO//discharge//UNK at the discharge time; (4) MEDS_DEATH at midnight for date-only deaths, which precedes same-day events; (5) LAB//RESULT at collection time and MEDICATION//START at midnight, which precede real availability by hours; (6) HOSPITAL_ADMISSION text_value of organ-donor accounts; (7) for lab-label tasks, charted copies of the analyte in ICU_CHART. Place within-stay prediction times strictly before the discharge timestamp, add a gap for labs, and for discharge-time tasks decide explicitly whether the stay's billing codes are admissible inputs.",
+    "caveats": "Families that leak a label if inside the input window: (1) HOSPITAL_DISCHARGE//<location>, which names death and disposition; (2) DIAGNOSIS//ICD, PROCEDURE//ICD, DRG (plus drg_severity, drg_mortality, title text) and CPT, all stamped at dischtime and summarising the stay; (3) TRANSFER_TO//discharge//UNK at the discharge time; (4) MEDS_DEATH at midnight for date-only deaths, which precedes same-day events; (5) LAB//RESULT at collection time and MEDICATION//START at midnight, which precede real availability by hours; (6) HOSPITAL_ADMISSION text_value of organ-donor accounts; (7) for lab-label tasks, charted copies of the analyte in ICU_CHART; (8) for mortality-type tasks, code status charted as ICU_CHART//128//... or ICU_CHART//223758//... (DNR, comfort measures). Place within-stay prediction times strictly before the discharge timestamp, add a gap for labs, and for discharge-time tasks decide explicitly whether the stay's billing codes are admissible inputs.",
     "findings": [
      "MIMIC-III-L003",
      "MIMIC-III-L004",
@@ -8526,6 +8598,7 @@
      "MIMIC-III-L009",
      "MIMIC-III-L010",
      "MIMIC-III-L011",
+     "MIMIC-III-L014",
      "MIMIC-III-M009"
     ],
     "verification": "inferred",
@@ -12952,6 +13025,7 @@
        "MIMIC-III-L008",
        "MIMIC-III-L010",
        "MIMIC-III-L011",
+       "MIMIC-III-L014",
        "MIMIC-III-T004",
        "MIMIC-III-T008",
        "MIMIC-III-T010",
@@ -12992,6 +13066,7 @@
        "MIMIC-III-L008",
        "MIMIC-III-L010",
        "MIMIC-III-L011",
+       "MIMIC-III-L014",
        "MIMIC-III-M008",
        "MIMIC-III-M011",
        "MIMIC-III-S005",
@@ -13030,6 +13105,7 @@
        "MIMIC-III-L008",
        "MIMIC-III-L010",
        "MIMIC-III-L011",
+       "MIMIC-III-L014",
        "MIMIC-III-T004",
        "MIMIC-III-T008",
        "MIMIC-III-T010",
@@ -13065,6 +13141,7 @@
        "MIMIC-III-L008",
        "MIMIC-III-L010",
        "MIMIC-III-L011",
+       "MIMIC-III-L014",
        "MIMIC-III-T004",
        "MIMIC-III-T008",
        "MIMIC-III-T010",
@@ -13100,6 +13177,7 @@
        "MIMIC-III-L008",
        "MIMIC-III-L010",
        "MIMIC-III-L011",
+       "MIMIC-III-L014",
        "MIMIC-III-T004",
        "MIMIC-III-T008",
        "MIMIC-III-T010",
@@ -13137,6 +13215,7 @@
        "MIMIC-III-L008",
        "MIMIC-III-L010",
        "MIMIC-III-L011",
+       "MIMIC-III-L014",
        "MIMIC-III-S005",
        "MIMIC-III-T010",
        "MIMIC-III-C001",
@@ -13176,6 +13255,7 @@
        "MIMIC-III-L008",
        "MIMIC-III-L010",
        "MIMIC-III-L011",
+       "MIMIC-III-L014",
        "MIMIC-III-M008",
        "MIMIC-III-M011",
        "MIMIC-III-S005",
@@ -13216,6 +13296,7 @@
        "MIMIC-III-L008",
        "MIMIC-III-L010",
        "MIMIC-III-L011",
+       "MIMIC-III-L014",
        "MIMIC-III-M008",
        "MIMIC-III-M011",
        "MIMIC-III-S006",
@@ -13255,6 +13336,7 @@
        "MIMIC-III-L008",
        "MIMIC-III-L010",
        "MIMIC-III-L011",
+       "MIMIC-III-L014",
        "MIMIC-III-T004",
        "MIMIC-III-T008",
        "MIMIC-III-T010",
@@ -13290,6 +13372,7 @@
        "MIMIC-III-L008",
        "MIMIC-III-L010",
        "MIMIC-III-L011",
+       "MIMIC-III-L014",
        "MIMIC-III-T004",
        "MIMIC-III-T008",
        "MIMIC-III-T010",
@@ -13327,6 +13410,7 @@
        "MIMIC-III-L008",
        "MIMIC-III-L010",
        "MIMIC-III-L011",
+       "MIMIC-III-L014",
        "MIMIC-III-M008",
        "MIMIC-III-M011",
        "MIMIC-III-S006",
@@ -13374,6 +13458,7 @@
        "MIMIC-III-L008",
        "MIMIC-III-L010",
        "MIMIC-III-L011",
+       "MIMIC-III-L014",
        "MIMIC-III-S005",
        "MIMIC-III-T010",
        "MIMIC-III-C001",
@@ -13410,6 +13495,7 @@
        "MIMIC-III-L008",
        "MIMIC-III-L010",
        "MIMIC-III-L011",
+       "MIMIC-III-L014",
        "MIMIC-III-T004",
        "MIMIC-III-T008",
        "MIMIC-III-T010",
@@ -13446,6 +13532,7 @@
        "MIMIC-III-L008",
        "MIMIC-III-L010",
        "MIMIC-III-L011",
+       "MIMIC-III-L014",
        "MIMIC-III-T004",
        "MIMIC-III-T010",
        "MIMIC-III-Q001",
@@ -13482,6 +13569,7 @@
        "MIMIC-III-L008",
        "MIMIC-III-L010",
        "MIMIC-III-L011",
+       "MIMIC-III-L014",
        "MIMIC-III-T004",
        "MIMIC-III-T008",
        "MIMIC-III-T010",
@@ -13518,6 +13606,7 @@
        "MIMIC-III-L008",
        "MIMIC-III-L010",
        "MIMIC-III-L011",
+       "MIMIC-III-L014",
        "MIMIC-III-T004",
        "MIMIC-III-T010",
        "MIMIC-III-Q001",
@@ -13554,6 +13643,7 @@
        "MIMIC-III-L008",
        "MIMIC-III-L010",
        "MIMIC-III-L011",
+       "MIMIC-III-L014",
        "MIMIC-III-T004",
        "MIMIC-III-T008",
        "MIMIC-III-T010",
@@ -13591,6 +13681,7 @@
        "MIMIC-III-L008",
        "MIMIC-III-L010",
        "MIMIC-III-L011",
+       "MIMIC-III-L014",
        "MIMIC-III-T004",
        "MIMIC-III-T008",
        "MIMIC-III-T010",
@@ -13627,6 +13718,7 @@
        "MIMIC-III-L008",
        "MIMIC-III-L010",
        "MIMIC-III-L011",
+       "MIMIC-III-L014",
        "MIMIC-III-M008",
        "MIMIC-III-M011",
        "MIMIC-III-T004",
@@ -13664,6 +13756,7 @@
        "MIMIC-III-L008",
        "MIMIC-III-L010",
        "MIMIC-III-L011",
+       "MIMIC-III-L014",
        "MIMIC-III-T004",
        "MIMIC-III-T008",
        "MIMIC-III-T010",
@@ -13699,6 +13792,7 @@
        "MIMIC-III-L008",
        "MIMIC-III-L010",
        "MIMIC-III-L011",
+       "MIMIC-III-L014",
        "MIMIC-III-T004",
        "MIMIC-III-T008",
        "MIMIC-III-T010",
@@ -13734,6 +13828,7 @@
        "MIMIC-III-L008",
        "MIMIC-III-L010",
        "MIMIC-III-L011",
+       "MIMIC-III-L014",
        "MIMIC-III-T004",
        "MIMIC-III-T008",
        "MIMIC-III-T010",
@@ -13769,6 +13864,7 @@
        "MIMIC-III-L008",
        "MIMIC-III-L010",
        "MIMIC-III-L011",
+       "MIMIC-III-L014",
        "MIMIC-III-T004",
        "MIMIC-III-T008",
        "MIMIC-III-T010",
@@ -13806,6 +13902,7 @@
        "MIMIC-III-L008",
        "MIMIC-III-L010",
        "MIMIC-III-L011",
+       "MIMIC-III-L014",
        "MIMIC-III-T004",
        "MIMIC-III-T010",
        "MIMIC-III-Q001",
@@ -13842,6 +13939,7 @@
        "MIMIC-III-L008",
        "MIMIC-III-L010",
        "MIMIC-III-L011",
+       "MIMIC-III-L014",
        "MIMIC-III-M008",
        "MIMIC-III-S006",
        "MIMIC-III-T010",
@@ -18280,6 +18378,7 @@
        "MIMIC-III-L008",
        "MIMIC-III-L010",
        "MIMIC-III-L011",
+       "MIMIC-III-L014",
        "MIMIC-III-M008",
        "MIMIC-III-S006",
        "MIMIC-III-T008",
@@ -19813,6 +19912,16 @@
    "source_date": "2026-12-08",
    "accessed": "2026-12-08",
    "summary": "Predicate definition and thresholds."
+  },
+  {
+   "id": "EV-1694",
+   "type": "code",
+   "url": "https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iii/concepts/code_status.sql#L1-L32",
+   "title": "mimic-code mimic-iii/concepts/code_status.sql",
+   "source": "MIT-LCP/mimic-code",
+   "source_date": "2026-11-23",
+   "accessed": "2026-12-14",
+   "summary": "Extracts first and last code status and the time of the first DNR or CMO entry from chartevents where itemid in (128, 223758); values include 'Full Code', 'Comfort Measures', 'CPR Not Indicate', 'Do Not Intubate', 'Do Not Resuscita', 'DNR (do not resuscitate)', 'DNR / DNI'."
   }
  ]
 }

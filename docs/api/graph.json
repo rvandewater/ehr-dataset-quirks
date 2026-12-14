@@ -1,6 +1,6 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-10",
+ "last_checked": "2026-12-14",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "node_types": [
   "Dataset",
@@ -13502,7 +13502,7 @@
    "source": "rvandewater/HIRID_MEDS",
    "source_date": "2026-11-21",
    "accessed": "2026-12-08",
-   "description": "Crosswalk rules map OBSERVATION//<name>// codes to LOINC via the hirid/observation_loinc table."
+   "description": "Crosswalk rules map OBSERVATION//<name>// codes to LOINC via the hirid/observation_loinc table: two rules look up the variable name or the variable id ('82 variable ids whose public HiRID variable name is exactly a LOINC long common name'); no other vocabulary rule."
   },
   {
    "id": "evidence:EV-0576",
@@ -13934,6 +13934,52 @@
    "source_date": "2026-12-08",
    "accessed": "2026-12-08",
    "description": "'The invasive signal is recorded as often as every two minutes, so abnormally_low_map flags a single reading below 65 mmHg.' map_1 'OBSERVATION//Invasive mean arterial pressure//mmHg', map_2 'OBSERVATION//Non-invasive mean arterial pressure//mmHg'; thresholds value_max 65; comment on the two-minute signal."
+  },
+  {
+   "id": "evidence:EV-1695",
+   "type": "Evidence",
+   "label": "HIRID-ICU-Benchmark preprocessing/resources/varref.tsv, MCHC row",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/HiRID/#EV-1695",
+   "evidence_type": "code",
+   "url": "https://github.com/ratschlab/HIRID-ICU-Benchmark/blob/bee770094bf8389920bc09823895b87e09a563dd/preprocessing/resources/varref.tsv?plain=1#L699",
+   "source": "ratschlab/HIRID-ICU-Benchmark",
+   "accessed": "2026-12-14",
+   "description": "Variable 24000170, category 'hematology general', variable name 'MCHC', description 'MCHC [Mass/volume] in Cord blood'."
+  },
+  {
+   "id": "evidence:EV-1696",
+   "type": "Evidence",
+   "label": "suMEDS 0.6.11 src/sumeds/ontology.py, default ontology release",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/HiRID/#EV-1696",
+   "evidence_type": "code",
+   "url": "https://github.com/rvandewater/SumMEDS/blob/ec22af136b92d7ac1c4bc10d26f6aa9f95764452/src/sumeds/ontology.py#L41-L51",
+   "source": "rvandewater/SumMEDS",
+   "accessed": "2026-12-14",
+   "description": "DATA_REPOSITORY = 'rvandewater/sumeds-ontologies', DEFAULT_REF = 'v0.2.0', with the sha256 of its index pinned so that a moved tag fails."
+  },
+  {
+   "id": "evidence:EV-1697",
+   "type": "Evidence",
+   "label": "sumeds-ontologies v0.2.0 crosswalks/hirid/observation_loinc.csv",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/HiRID/#EV-1697",
+   "evidence_type": "code",
+   "url": "https://github.com/rvandewater/sumeds-ontologies/blob/69eb655a4d06f66bb1f276509cffa079483d0a86/ontologies/crosswalks/hirid/observation_loinc.csv",
+   "source": "rvandewater/sumeds-ontologies",
+   "source_date": "2026-10-31",
+   "accessed": "2026-12-14",
+   "description": "82 rows (variableid, variable_name, loinc_code, match, source), exact name matches resolved in LOINC 2.80; no row for variable 24000170 (MCHC) and no MCHC or cord-blood term."
+  },
+  {
+   "id": "evidence:EV-1698",
+   "type": "Evidence",
+   "label": "sumeds-ontologies v0.2.0 LOINC 2.83 pack, shard 47",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/HiRID/#EV-1698",
+   "evidence_type": "docs",
+   "url": "https://github.com/rvandewater/sumeds-ontologies/blob/69eb655a4d06f66bb1f276509cffa079483d0a86/ontologies/LOINC/2.83/47.csv.gz",
+   "source": "rvandewater/sumeds-ontologies",
+   "source_date": "2026-10-31",
+   "accessed": "2026-12-14",
+   "description": "LOINC 47279-5: component Hemoglobin, property EntMCnc, system RBC^BldCo, long common name 'MCHC [Entitic Mass/volume] in Red Blood Cells from Cord blood'. No LOINC term in the pack has the long common name 'MCHC [Mass/volume] in Cord blood'."
   },
   {
    "id": "evidence:EV-0875",
@@ -19873,6 +19919,18 @@
    "description": "Predicate definition and thresholds."
   },
   {
+   "id": "evidence:EV-1694",
+   "type": "Evidence",
+   "label": "mimic-code mimic-iii/concepts/code_status.sql",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MIMIC-III/#EV-1694",
+   "evidence_type": "code",
+   "url": "https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iii/concepts/code_status.sql#L1-L32",
+   "source": "MIT-LCP/mimic-code",
+   "source_date": "2026-11-23",
+   "accessed": "2026-12-14",
+   "description": "Extracts first and last code status and the time of the first DNR or CMO entry from chartevents where itemid in (128, 223758); values include 'Full Code', 'Comfort Measures', 'CPR Not Indicate', 'Do Not Intubate', 'Do Not Resuscita', 'DNR (do not resuscitate)', 'DNR / DNI'."
+  },
+  {
    "id": "evidence:EV-0001",
    "type": "Evidence",
    "label": "MIMIC-IV v3.1 on PhysioNet, Release Notes section",
@@ -22282,6 +22340,42 @@
    "description": "No pre-aggregation to fixed intervals: rows are individual charted or resulted values (though charting itself is roughly hourly)."
   },
   {
+   "id": "evidence:EV-1691",
+   "type": "Evidence",
+   "label": "src/MIMIC_IV_MEDS/event_configs.yaml (the MESSY spec that is the whole ETL), icu/chartevents block",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MIMIC-IV/#EV-1691",
+   "evidence_type": "code",
+   "url": "https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/blob/e86c2ba05a0f3901a8d37131d09ab7ab0bc1d52f/src/MIMIC_IV_MEDS/event_configs.yaml#L634-L651",
+   "source": "Medical-Event-Data-Standard/MIMIC_IV_MEDS",
+   "source_date": "2026-12-08",
+   "accessed": "2026-12-14",
+   "description": "Every chartevents row becomes ICU_CHART//{itemid}//{unit} at charttime, numeric_value valuenum, text_value value; no itemid filter. The spec has blocks for admissions, diagnoses_icd, drgcodes, emar, hcpcsevents, labevents, omr, patients, pharmacy, procedures_icd, transfers, icustays, chartevents, procedureevents, inputevents and outputevents, and none for hosp/poe or poe_detail."
+  },
+  {
+   "id": "evidence:EV-1692",
+   "type": "Evidence",
+   "label": "mimic-code mimic-iv/concepts/treatment/code_status.sql",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MIMIC-IV/#EV-1692",
+   "evidence_type": "code",
+   "url": "https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iv/concepts/treatment/code_status.sql#L1-L65",
+   "source": "MIT-LCP/mimic-code",
+   "source_date": "2026-11-23",
+   "accessed": "2026-12-14",
+   "description": "'There are five distinct values for the code status order in the ICU data': DNR / DNI, DNI (do not intubate), Comfort measures only, Full code, DNR (do not resuscitate); read from mimiciv_icu.chartevents itemid 223758. 'Provider order entry contains hospital wide orders for code status changes' (poe/poe_detail, order_type 'General Care', order_subtype 'Code status')."
+  },
+  {
+   "id": "evidence:EV-1693",
+   "type": "Evidence",
+   "label": "mimic-code mimic-iv/mapping/meas_chartevents_main.csv, itemid 223758",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MIMIC-IV/#EV-1693",
+   "evidence_type": "code",
+   "url": "https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iv/mapping/meas_chartevents_main.csv?plain=1#L118",
+   "source": "MIT-LCP/mimic-code",
+   "source_date": "2026-11-23",
+   "accessed": "2026-12-14",
+   "description": "Itemid 223758 'Code Status' is mapped to SNOMED 304251008 'Resuscitation status' (OMOP concept 4127294)."
+  },
+  {
    "id": "evidence:EV-1014",
    "type": "Evidence",
    "label": "MOVER download page with the 'UCI-OR Data UCI Agreement' (Internet Archive capture of 2024-07-10)",
@@ -23239,6 +23333,54 @@
    "source_date": "2026-12-08",
    "accessed": "2026-12-09",
    "description": "Trigger hospital_discharge; target window is a fixed 1,065 days after a 30-day gap; no predicate requires the subject's record to extend to the window end."
+  },
+  {
+   "id": "evidence:EV-1699",
+   "type": "Evidence",
+   "label": "mimic-code PR #1930 nw/concepts/concept_map/icu/procedureevents_to_snomed.csv, DNR item",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/NWICU/#EV-1699",
+   "evidence_type": "code",
+   "url": "https://github.com/danamouk/mimic-code/blob/d5670099bf100da326522427d3b51c62dce056d2/nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L200",
+   "source": "danamouk/mimic-code",
+   "source_date": "2026-04-01",
+   "accessed": "2026-12-14",
+   "description": "northwestern-itemid 772190 'DO NOT RESUSCITATE (DNR)', closeMatch SNOMED 304253006 'Not for resuscitation'."
+  },
+  {
+   "id": "evidence:EV-1700",
+   "type": "Evidence",
+   "label": "mimic-code PR #1930 nw/concepts/concept_map/icu/procedureevents_to_snomed.csv, diet and NPO items",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/NWICU/#EV-1700",
+   "evidence_type": "code",
+   "url": "https://github.com/danamouk/mimic-code/blob/d5670099bf100da326522427d3b51c62dce056d2/nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L73-L77",
+   "source": "danamouk/mimic-code",
+   "source_date": "2026-04-01",
+   "accessed": "2026-12-14",
+   "description": "Items 763150 'DIET', 777999 'NPO' (SNOMED 182923009 'Nil by mouth'), 775677 'CONSULT TO DIETARY', 724018 'DIET INSTRUCTIONS TO NURSING'."
+  },
+  {
+   "id": "evidence:EV-1701",
+   "type": "Evidence",
+   "label": "mimic-code PR #1930 nw/concepts/concept_map/icu/procedureevents_to_snomed.csv, palliative-care consults",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/NWICU/#EV-1701",
+   "evidence_type": "code",
+   "url": "https://github.com/danamouk/mimic-code/blob/d5670099bf100da326522427d3b51c62dce056d2/nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L303-L306",
+   "source": "danamouk/mimic-code",
+   "source_date": "2026-04-01",
+   "accessed": "2026-12-14",
+   "description": "Items 731347, 767361, 783684 and 763663, consults to palliative social worker, palliative medicine, palliative medicine inpatient service and palliative care team (SNOMED 713281006 'Consultation for palliative care')."
+  },
+  {
+   "id": "evidence:EV-1702",
+   "type": "Evidence",
+   "label": "mimic-code PR #1930 nw/concepts/concept_map/icu/procedureevents_to_snomed.csv, hospice consult",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/NWICU/#EV-1702",
+   "evidence_type": "code",
+   "url": "https://github.com/danamouk/mimic-code/blob/d5670099bf100da326522427d3b51c62dce056d2/nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L32",
+   "source": "danamouk/mimic-code",
+   "source_date": "2026-04-01",
+   "accessed": "2026-12-14",
+   "description": "Item 795187 'CONSULT TO HOSPICE'."
   },
   {
    "id": "evidence:EV-0913",
@@ -31570,6 +31712,27 @@
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/MIMIC-IV/#table-labevents"
   },
   {
+   "id": "finding:MIMIC-IV-L018",
+   "type": "Finding",
+   "label": "Code status (full code, DNR/DNI, comfort measures only) is charted in chartevents and emitted as an ordinary ICU_CHART code",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MIMIC-IV-L018/",
+   "notation": "MIMIC-IV-L018",
+   "description": "MIMIC-IV charts code status in icu/chartevents under itemid 223758. mimic-code's code_status concept lists its values as 'Full code', 'DNR (do not resuscitate)', 'DNI (do not intubate)', 'DNR / DNI' and 'Comfort measures only', and mimic-code's chartevents map labels the item 'Code Status' (SNOMED 304251008, Resuscitation status). MIMIC_IV_MEDS emits every chartevents row as ICU_CHART//{itemid}//{unit} at charttime with the charted value as text_value, so each documented status appears in the timeline as an ICU_CHART//223758//... event whose text value is the status. A change to DNR or comfort measures records the care team's prognosis and plan and nearly fixes the mortality label; any input window that reaches it contains that information. A featuriser that uses only code presence still sees that a status was charted (and how often); one that uses text values sees the status. The hospital-wide code-status orders in hosp/poe and poe_detail (order_subtype 'Code status') are not read by the ETL, which has no hosp/poe block, so they do not reach the MEDS output.",
+   "severity": "medium",
+   "scope": "etl",
+   "verification": "inferred",
+   "date_checked": "2026-12-14",
+   "category": "Information leakage",
+   "mitigation": "For mortality-type tasks drop the code from the inputs (exclude regex `^ICU_CHART//223758//`) or report results with and without it, and decide explicitly whether patients with a DNR or comfort-measures status at prediction time belong in the cohort. Keep the code only where the care team's intent is the point of the task (for example predicting a transition to comfort care).",
+   "etl_version": "0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)"
+  },
+  {
+   "id": "table:MIMIC-IV/chartevents",
+   "type": "Table",
+   "label": "chartevents",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/MIMIC-IV/#table-chartevents"
+  },
+  {
    "id": "finding:MIMIC-IV-L011",
    "type": "Finding",
    "label": "omr values and date-only pharmacy times are also placed at midnight, ahead of the day's real events",
@@ -31608,12 +31771,6 @@
    "date_checked": "2026-12-08",
    "category": "Information leakage",
    "etl_version": "0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)"
-  },
-  {
-   "id": "table:MIMIC-IV/chartevents",
-   "type": "Table",
-   "label": "chartevents",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/MIMIC-IV/#table-chartevents"
   },
   {
    "id": "table:MIMIC-IV/outputevents",
@@ -32721,6 +32878,27 @@
    "mitigation": "Exclude admissions that start at or after the subject's death, or whose admitting text mentions organ donation."
   },
   {
+   "id": "finding:MIMIC-III-L014",
+   "type": "Finding",
+   "label": "Code status (CareVue item 128, MetaVision item 223758) is charted in chartevents and emitted as an ordinary ICU_CHART code",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MIMIC-III-L014/",
+   "notation": "MIMIC-III-L014",
+   "description": "MIMIC-III charts code status in chartevents under itemid 128 (CareVue) and 223758 (MetaVision). mimic-code's code_status concept reads both and recognises values such as 'Full Code', 'Comfort Measures', 'CPR Not Indicate', 'Do Not Intubate', 'Do Not Resuscita', 'DNR (do not resuscitate)' and 'DNR / DNI'. MIMIC_III_MEDS emits every chartevents row not marked as an error as ICU_CHART//{itemid}//{unit} at charttime with the charted value as text_value, so each documented status is an ICU_CHART//128//... or ICU_CHART//223758//... event in the timeline. A change to DNR or comfort measures records the care team's prognosis and plan and nearly fixes the mortality label. In the CareVue subset only item 128 can occur, since CareVue item ids are below 220000.",
+   "severity": "medium",
+   "scope": "etl",
+   "verification": "inferred",
+   "date_checked": "2026-12-14",
+   "category": "Information leakage",
+   "mitigation": "For mortality-type tasks drop the codes from the inputs (exclude regex `^ICU_CHART//(128|223758)//`) or report results with and without them, and decide explicitly whether patients with a DNR or comfort-measures status at prediction time belong in the cohort. Keep them only where the care team's intent is the point of the task.",
+   "etl_version": "0.0.2 (commit ceae407)"
+  },
+  {
+   "id": "table:MIMIC-III/chartevents",
+   "type": "Table",
+   "label": "chartevents",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/MIMIC-III/#table-chartevents"
+  },
+  {
    "id": "finding:MIMIC-III-L012",
    "type": "Finding",
    "label": "Subject-level splits are safe inside one build, but subject_id values are not comparable across MIMIC-III and MIMIC-IV",
@@ -32786,12 +32964,6 @@
    "type": "Table",
    "label": "d_items",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/MIMIC-III/#table-d_items"
-  },
-  {
-   "id": "table:MIMIC-III/chartevents",
-   "type": "Table",
-   "label": "chartevents",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/MIMIC-III/#table-chartevents"
   },
   {
    "id": "table:MIMIC-III/outputevents",
@@ -36657,12 +36829,13 @@
    "label": "Some reference names are misleading (arterial lactate labelled as mass/volume but given in mmol/l)",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/HiRID-C017/",
    "notation": "HiRID-C017",
-   "description": "The LOINC-style names do not always fit the data: variable 24000524 is named 'Lactate [Mass/volume] in Arterial blood' with unit mmol/l (a molar concentration), and the MCHC variable is named '... in Cord blood'. Name-based LOINC matching, as used for the MEDS code metadata, inherits such slips.",
+   "description": "The LOINC-style names do not always fit the data: variable 24000524 is named 'Lactate [Mass/volume] in Arterial blood' with unit mmol/l (a molar concentration), and the MCHC variable 24000170 is named 'MCHC [Mass/volume] in Cord blood' (g/L), although HiRID holds adult ICU patients. Name-based LOINC matching, as used for the MEDS code metadata, inherits such slips. For MCHC the slip stays in the code name and does not reach a LOINC parent: LOINC has no term with that long common name (its cord-blood MCHC term, 47279-5, is 'MCHC [Entitic Mass/volume] in Red Blood Cells from Cord blood'), and the hirid/observation_loinc crosswalk of sumeds-ontologies v0.2.0, the release suMEDS 0.6.11 pins by default, has no row for 24000170. With HIRID_MEDS 0.3.0 and the default suMEDS enrichment, `OBSERVATION//MCHC [Mass/volume] in Cord blood//...` therefore gets no LOINC parent; a reader or a tool that takes the code name at face value still sees a cord-blood measurement.",
    "severity": "low",
    "scope": "dataset",
    "verification": "verified",
-   "date_checked": "2026-12-08",
+   "date_checked": "2026-12-14",
    "category": "Coding systems, units and values",
+   "mitigation": "Read the HiRID MCHC code as an ordinary (adult) MCHC; when harmonising by name, map it by hand rather than to a cord-blood LOINC term.",
    "etl_version": "0.3.0 (commit 061b892)"
   },
   {
@@ -37995,6 +38168,33 @@
    "etl_version": "1.2.0 (config read at commit 00f55f9, identical to the 1.2.0 tag)"
   },
   {
+   "id": "finding:NWICU-L005",
+   "type": "Finding",
+   "label": "procedureevents holds care orders such as DNR, NPO, diet and palliative-care or hospice consults, emitted as ordinary PROCEDURE codes",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/NWICU-L005/",
+   "notation": "NWICU-L005",
+   "description": "NWICU's procedureevents items are not only procedures. The NWICU concept map proposed in mimic-code PR #1930 (open) labels procedureevents items 772190 'DO NOT RESUSCITATE (DNR)', 777999 'NPO', 763150 'DIET', 724018 'DIET INSTRUCTIONS TO NURSING', 775677 'CONSULT TO DIETARY', 795187 'CONSULT TO HOSPICE' and four palliative-care consults (731347, 767361, 783684, 763663). NWICU_MEDS emits every procedureevents row as PROCEDURE//START//{itemid} at starttime and PROCEDURE//END//{itemid} at endtime, with the d_items label as the code description, so these orders sit in the timeline at the time they were placed. A DNR order or a hospice or palliative-care consult records the care team's prognosis and plan and nearly fixes the mortality label; NPO and diet orders record plans for intubation, procedures or feeding. Because the codes carry only the item id, a filter on code text such as 'DNR' matches nothing; the item ids or the descriptions in metadata/codes.parquet must be used.",
+   "severity": "medium",
+   "scope": "etl",
+   "verification": "inferred",
+   "date_checked": "2026-12-14",
+   "category": "Information leakage",
+   "mitigation": "For mortality-type tasks drop these orders from the inputs, for example with the exclude regex `^PROCEDURE//(START|END)//(772190|777999|763150|724018|775677|795187|731347|767361|783684|763663)$`, and check the d_items descriptions in metadata/codes.parquet for further order items (code status, diet, consults) that the open concept map does not list. Report results with and without them; keep them only where the care team's intent is the point of the task.",
+   "etl_version": "1.2.0 (procedureevents block read at main 2adba20; identical at commit 00f55f9 and the 1.2.0 tag)"
+  },
+  {
+   "id": "table:NWICU/procedureevents",
+   "type": "Table",
+   "label": "procedureevents",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/NWICU/#table-procedureevents"
+  },
+  {
+   "id": "table:NWICU/d_items",
+   "type": "Table",
+   "label": "d_items",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/NWICU/#table-d_items"
+  },
+  {
    "id": "finding:NWICU-L004",
    "type": "Finding",
    "label": "Insurance, language, marital status and race are repeated as events at every admission time",
@@ -38181,12 +38381,6 @@
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/NWICU/#table-chartevents"
   },
   {
-   "id": "table:NWICU/d_items",
-   "type": "Table",
-   "label": "d_items",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/NWICU/#table-d_items"
-  },
-  {
    "id": "finding:NWICU-M006",
    "type": "Finding",
    "label": "chartevents is a small set of numeric vital signs, not the full MIMIC-IV charting",
@@ -38224,12 +38418,6 @@
    "type": "Table",
    "label": "emar",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/NWICU/#table-emar"
-  },
-  {
-   "id": "table:NWICU/procedureevents",
-   "type": "Table",
-   "label": "procedureevents",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/NWICU/#table-procedureevents"
   },
   {
    "id": "table:NWICU/prescriptions",
@@ -73109,6 +73297,81 @@
    "target": "finding:MIMIC-IV-E006"
   },
   {
+   "source": "finding:MIMIC-IV-L018",
+   "relation": "about",
+   "target": "dataset:MIMIC-IV"
+  },
+  {
+   "source": "finding:MIMIC-IV-L018",
+   "relation": "about",
+   "target": "version:MIMIC-IV@3.1"
+  },
+  {
+   "source": "dataset:MIMIC-IV",
+   "relation": "has_table",
+   "target": "table:MIMIC-IV/chartevents"
+  },
+  {
+   "source": "finding:MIMIC-IV-L018",
+   "relation": "about",
+   "target": "table:MIMIC-IV/chartevents"
+  },
+  {
+   "source": "finding:MIMIC-IV-L018",
+   "relation": "instance_of",
+   "target": "problem:leakage:label-in-codes"
+  },
+  {
+   "source": "finding:MIMIC-IV-L018",
+   "relation": "supported_by",
+   "target": "evidence:EV-1691"
+  },
+  {
+   "source": "finding:MIMIC-IV-L018",
+   "relation": "supported_by",
+   "target": "evidence:EV-1692"
+  },
+  {
+   "source": "finding:MIMIC-IV-L018",
+   "relation": "supported_by",
+   "target": "evidence:EV-1693"
+  },
+  {
+   "source": "finding:MIMIC-IV-L018",
+   "relation": "affects",
+   "target": "taskgroup:mortality"
+  },
+  {
+   "source": "finding:MIMIC-IV-L018",
+   "relation": "affects",
+   "target": "task:readmission/hospital_or_death/30d"
+  },
+  {
+   "source": "finding:MIMIC-IV-L018",
+   "relation": "observed_in",
+   "target": "release:MIMIC_IV_MEDS@0.5.1"
+  },
+  {
+   "source": "finding:MIMIC-IV-L018",
+   "relation": "related_to",
+   "target": "finding:MIMIC-III-L014"
+  },
+  {
+   "source": "finding:MIMIC-IV-L018",
+   "relation": "related_to",
+   "target": "finding:eICU-L010"
+  },
+  {
+   "source": "finding:MIMIC-IV-L018",
+   "relation": "related_to",
+   "target": "finding:AUMCdb-L010"
+  },
+  {
+   "source": "finding:MIMIC-IV-L018",
+   "relation": "related_to",
+   "target": "finding:NWICU-L005"
+  },
+  {
    "source": "finding:MIMIC-IV-L011",
    "relation": "about",
    "target": "dataset:MIMIC-IV"
@@ -73212,11 +73475,6 @@
    "source": "finding:MIMIC-IV-L015",
    "relation": "about",
    "target": "version:MIMIC-IV@3.1"
-  },
-  {
-   "source": "dataset:MIMIC-IV",
-   "relation": "has_table",
-   "target": "table:MIMIC-IV/chartevents"
   },
   {
    "source": "finding:MIMIC-IV-L015",
@@ -77674,6 +77932,71 @@
    "target": "finding:MIMIC-III-Q002"
   },
   {
+   "source": "finding:MIMIC-III-L014",
+   "relation": "about",
+   "target": "dataset:MIMIC-III"
+  },
+  {
+   "source": "finding:MIMIC-III-L014",
+   "relation": "about",
+   "target": "version:MIMIC-III@1.4"
+  },
+  {
+   "source": "dataset:MIMIC-III",
+   "relation": "has_table",
+   "target": "table:MIMIC-III/chartevents"
+  },
+  {
+   "source": "finding:MIMIC-III-L014",
+   "relation": "about",
+   "target": "table:MIMIC-III/chartevents"
+  },
+  {
+   "source": "finding:MIMIC-III-L014",
+   "relation": "instance_of",
+   "target": "problem:leakage:label-in-codes"
+  },
+  {
+   "source": "finding:MIMIC-III-L014",
+   "relation": "supported_by",
+   "target": "evidence:EV-0672"
+  },
+  {
+   "source": "finding:MIMIC-III-L014",
+   "relation": "supported_by",
+   "target": "evidence:EV-1694"
+  },
+  {
+   "source": "finding:MIMIC-III-L014",
+   "relation": "affects",
+   "target": "taskgroup:mortality"
+  },
+  {
+   "source": "finding:MIMIC-III-L014",
+   "relation": "affects",
+   "target": "task:readmission/hospital_or_death/30d"
+  },
+  {
+   "source": "finding:MIMIC-III-L014",
+   "relation": "observed_in",
+   "target": "release:MIMIC_III_MEDS@0.0.2"
+  },
+  {
+   "source": "finding:MIMIC-III-L014",
+   "relation": "related_to",
+   "target": "finding:MIMIC-IV-L018"
+  },
+  {
+   "source": "finding:MIMIC-III-L014",
+   "relation": "related_to",
+   "target": "finding:eICU-L010"
+  },
+  {
+   "source": "finding:MIMIC-III-L014",
+   "relation": "related_to",
+   "target": "finding:AUMCdb-L010"
+  },
+  {
    "source": "finding:MIMIC-III-L012",
    "relation": "about",
    "target": "dataset:MIMIC-III"
@@ -77857,11 +78180,6 @@
    "source": "finding:MIMIC-III-M004",
    "relation": "about",
    "target": "table:MIMIC-III/d_items"
-  },
-  {
-   "source": "dataset:MIMIC-III",
-   "relation": "has_table",
-   "target": "table:MIMIC-III/chartevents"
   },
   {
    "source": "finding:MIMIC-III-M004",
@@ -92945,6 +93263,36 @@
   },
   {
    "source": "finding:HiRID-C017",
+   "relation": "supported_by",
+   "target": "evidence:EV-0527"
+  },
+  {
+   "source": "finding:HiRID-C017",
+   "relation": "supported_by",
+   "target": "evidence:EV-1695"
+  },
+  {
+   "source": "finding:HiRID-C017",
+   "relation": "supported_by",
+   "target": "evidence:EV-0575"
+  },
+  {
+   "source": "finding:HiRID-C017",
+   "relation": "supported_by",
+   "target": "evidence:EV-1696"
+  },
+  {
+   "source": "finding:HiRID-C017",
+   "relation": "supported_by",
+   "target": "evidence:EV-1697"
+  },
+  {
+   "source": "finding:HiRID-C017",
+   "relation": "supported_by",
+   "target": "evidence:EV-1698"
+  },
+  {
+   "source": "finding:HiRID-C017",
    "relation": "observed_in",
    "target": "release:HIRID_MEDS@0.3.0"
   },
@@ -98279,6 +98627,101 @@
    "target": "release:NWICU_MEDS@1.2.0"
   },
   {
+   "source": "finding:NWICU-L005",
+   "relation": "about",
+   "target": "dataset:NWICU"
+  },
+  {
+   "source": "finding:NWICU-L005",
+   "relation": "about",
+   "target": "version:NWICU@0.1.0"
+  },
+  {
+   "source": "dataset:NWICU",
+   "relation": "has_table",
+   "target": "table:NWICU/procedureevents"
+  },
+  {
+   "source": "finding:NWICU-L005",
+   "relation": "about",
+   "target": "table:NWICU/procedureevents"
+  },
+  {
+   "source": "dataset:NWICU",
+   "relation": "has_table",
+   "target": "table:NWICU/d_items"
+  },
+  {
+   "source": "finding:NWICU-L005",
+   "relation": "about",
+   "target": "table:NWICU/d_items"
+  },
+  {
+   "source": "finding:NWICU-L005",
+   "relation": "instance_of",
+   "target": "problem:leakage:label-in-codes"
+  },
+  {
+   "source": "finding:NWICU-L005",
+   "relation": "supported_by",
+   "target": "evidence:EV-0959"
+  },
+  {
+   "source": "finding:NWICU-L005",
+   "relation": "supported_by",
+   "target": "evidence:EV-0970"
+  },
+  {
+   "source": "finding:NWICU-L005",
+   "relation": "supported_by",
+   "target": "evidence:EV-1699"
+  },
+  {
+   "source": "finding:NWICU-L005",
+   "relation": "supported_by",
+   "target": "evidence:EV-1700"
+  },
+  {
+   "source": "finding:NWICU-L005",
+   "relation": "supported_by",
+   "target": "evidence:EV-1701"
+  },
+  {
+   "source": "finding:NWICU-L005",
+   "relation": "supported_by",
+   "target": "evidence:EV-1702"
+  },
+  {
+   "source": "finding:NWICU-L005",
+   "relation": "affects",
+   "target": "taskgroup:mortality"
+  },
+  {
+   "source": "finding:NWICU-L005",
+   "relation": "affects",
+   "target": "task:readmission/hospital_or_death/30d"
+  },
+  {
+   "source": "finding:NWICU-L005",
+   "relation": "observed_in",
+   "target": "release:NWICU_MEDS@1.2.0"
+  },
+  {
+   "source": "finding:NWICU-L005",
+   "relation": "related_to",
+   "target": "finding:NWICU-C001"
+  },
+  {
+   "source": "finding:NWICU-L005",
+   "relation": "related_to",
+   "target": "finding:MIMIC-IV-L018"
+  },
+  {
+   "source": "finding:NWICU-L005",
+   "relation": "related_to",
+   "target": "finding:eICU-L010"
+  },
+  {
    "source": "finding:NWICU-L004",
    "relation": "about",
    "target": "dataset:NWICU"
@@ -98734,11 +99177,6 @@
    "target": "table:NWICU/chartevents"
   },
   {
-   "source": "dataset:NWICU",
-   "relation": "has_table",
-   "target": "table:NWICU/d_items"
-  },
-  {
    "source": "finding:NWICU-M005",
    "relation": "about",
    "target": "table:NWICU/d_items"
@@ -98852,11 +99290,6 @@
    "source": "finding:NWICU-M011",
    "relation": "about",
    "target": "table:NWICU/emar"
-  },
-  {
-   "source": "dataset:NWICU",
-   "relation": "has_table",
-   "target": "table:NWICU/procedureevents"
   },
   {
    "source": "finding:NWICU-M011",
@@ -129142,7 +129575,7 @@
    "target": "capability:label_leak_families",
    "status": "supported-with-caveat",
    "code_pattern": "^DIAGNOSIS//ICD//.* | ^PROCEDURE//ICD//.* | ^DRG//.* | ^HCPCS//.* | ^HOSPITAL_DISCHARGE//.* | MEDS_DEATH | ^MEDICATION//END//.*",
-   "caveats": "(1) Billing codes of the index stay (diagnoses, ICD procedures, DRG with severity/mortality columns, HCPCS) all sit at the discharge timestamp: for discharge-time predictions end the input before the trigger or drop them; in ETL 0.4.0 (the MEDS-DEV pin) HCPCS codes instead sit at midnight of the service date and leak into in-stay windows, so drop ^HCPCS// there. (2) The discharge code contains the disposition (DIED, HOSPICE). (3) MEDS_DEATH can lie after the DIED discharge, and date-only deaths sit at midnight before same-day events. (4) Pharmacy MEDICATION//END events sit at the order's stop time, which can be a planned future time or a date at midnight; check that windows do not include them early. (5) omr and date-only events at 00:00 precede the day's admission. (6) Presence of ICU_CHART events reveals ICU care for hospital-level tasks such as ICU transfer. (7) ICD edition (9CM versus 10CM) reveals the calendar era.",
+   "caveats": "(1) Billing codes of the index stay (diagnoses, ICD procedures, DRG with severity/mortality columns, HCPCS) all sit at the discharge timestamp: for discharge-time predictions end the input before the trigger or drop them; in ETL 0.4.0 (the MEDS-DEV pin) HCPCS codes instead sit at midnight of the service date and leak into in-stay windows, so drop ^HCPCS// there. (2) The discharge code contains the disposition (DIED, HOSPICE). (3) MEDS_DEATH can lie after the DIED discharge, and date-only deaths sit at midnight before same-day events. (4) Pharmacy MEDICATION//END events sit at the order's stop time, which can be a planned future time or a date at midnight; check that windows do not include them early. (5) omr and date-only events at 00:00 precede the day's admission. (6) Presence of ICU_CHART events reveals ICU care for hospital-level tasks such as ICU transfer. (7) ICD edition (9CM versus 10CM) reveals the calendar era. (8) Code status (full code, DNR/DNI, comfort measures only) is charted as ICU_CHART//223758//...; for mortality-type tasks exclude ^ICU_CHART//223758//.",
    "verification": "inferred",
    "supported_by": [
     "EV-0190",
@@ -129193,6 +129626,11 @@
   },
   {
    "source": "finding:MIMIC-IV-L013",
+   "relation": "limits",
+   "target": "capability:label_leak_families"
+  },
+  {
+   "source": "finding:MIMIC-IV-L018",
    "relation": "limits",
    "target": "capability:label_leak_families"
   },
@@ -131627,7 +132065,7 @@
    "target": "capability:label_leak_families",
    "status": "supported-with-caveat",
    "code_pattern": "^HOSPITAL_DISCHARGE//.* ; ^DIAGNOSIS//ICD//.* ; ^PROCEDURE//ICD//.* ; ^DRG//.* ; ^CPT//.* ; ^TRANSFER_TO//discharge//.*",
-   "caveats": "Families that leak a label if inside the input window: (1) HOSPITAL_DISCHARGE//<location>, which names death and disposition; (2) DIAGNOSIS//ICD, PROCEDURE//ICD, DRG (plus drg_severity, drg_mortality, title text) and CPT, all stamped at dischtime and summarising the stay; (3) TRANSFER_TO//discharge//UNK at the discharge time; (4) MEDS_DEATH at midnight for date-only deaths, which precedes same-day events; (5) LAB//RESULT at collection time and MEDICATION//START at midnight, which precede real availability by hours; (6) HOSPITAL_ADMISSION text_value of organ-donor accounts; (7) for lab-label tasks, charted copies of the analyte in ICU_CHART. Place within-stay prediction times strictly before the discharge timestamp, add a gap for labs, and for discharge-time tasks decide explicitly whether the stay's billing codes are admissible inputs.",
+   "caveats": "Families that leak a label if inside the input window: (1) HOSPITAL_DISCHARGE//<location>, which names death and disposition; (2) DIAGNOSIS//ICD, PROCEDURE//ICD, DRG (plus drg_severity, drg_mortality, title text) and CPT, all stamped at dischtime and summarising the stay; (3) TRANSFER_TO//discharge//UNK at the discharge time; (4) MEDS_DEATH at midnight for date-only deaths, which precedes same-day events; (5) LAB//RESULT at collection time and MEDICATION//START at midnight, which precede real availability by hours; (6) HOSPITAL_ADMISSION text_value of organ-donor accounts; (7) for lab-label tasks, charted copies of the analyte in ICU_CHART; (8) for mortality-type tasks, code status charted as ICU_CHART//128//... or ICU_CHART//223758//... (DNR, comfort measures). Place within-stay prediction times strictly before the discharge timestamp, add a gap for labs, and for discharge-time tasks decide explicitly whether the stay's billing codes are admissible inputs.",
    "verification": "inferred",
    "supported_by": [
     "EV-0678",
@@ -131668,6 +132106,11 @@
   },
   {
    "source": "finding:MIMIC-III-L011",
+   "relation": "limits",
+   "target": "capability:label_leak_families"
+  },
+  {
+   "source": "finding:MIMIC-III-L014",
    "relation": "limits",
    "target": "capability:label_leak_families"
   },
@@ -138030,7 +138473,7 @@
    "target": "capability:label_leak_families",
    "status": "supported-with-caveat",
    "code_pattern": "^DIAGNOSIS//ICD//.* ; ^HOSPITAL_DISCHARGE//.* ; ^HOSPITAL_ADMISSION//.*",
-   "caveats": "Exclude from inputs or place the prediction time before them: (1) ^DIAGNOSIS//ICD// (all billed codes of a stay sit at its dischtime); (2) ^HOSPITAL_DISCHARGE// (disposition reveals death and hospice); (3) MEDS_DEATH itself and the tie at dischtime; (4) ^HOSPITAL_ADMISSION// suffix for ICU-transfer tasks (department of admission); (5) lab results in the hours before a prediction time, which are timed at collection, not availability.",
+   "caveats": "Exclude from inputs or place the prediction time before them: (1) ^DIAGNOSIS//ICD// (all billed codes of a stay sit at its dischtime); (2) ^HOSPITAL_DISCHARGE// (disposition reveals death and hospice); (3) MEDS_DEATH itself and the tie at dischtime; (4) ^HOSPITAL_ADMISSION// suffix for ICU-transfer tasks (department of admission); (5) lab results in the hours before a prediction time, which are timed at collection, not availability; (6) for mortality-type tasks, care orders in procedureevents (DNR, NPO, diet, palliative-care and hospice consults) emitted as PROCEDURE//START//<itemid> and PROCEDURE//END//<itemid> (item ids in NWICU-L005).",
    "verification": "verified",
    "supported_by": [
     "EV-0958",
@@ -138052,6 +138495,11 @@
   },
   {
    "source": "finding:NWICU-L003",
+   "relation": "limits",
+   "target": "capability:label_leak_families"
+  },
+  {
+   "source": "finding:NWICU-L005",
    "relation": "limits",
    "target": "capability:label_leak_families"
   },

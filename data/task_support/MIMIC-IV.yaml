@@ -399,9 +399,10 @@ capabilities:
     Pharmacy MEDICATION//END events sit at the order's stop time, which can be a planned future time or a date at
     midnight; check that windows do not include them early. (5) omr and date-only events at 00:00 precede the day's
     admission. (6) Presence of ICU_CHART events reveals ICU care for hospital-level tasks such as ICU transfer.
-    (7) ICD edition (9CM versus 10CM) reveals the calendar era.
+    (7) ICD edition (9CM versus 10CM) reveals the calendar era. (8) Code status (full code, DNR/DNI, comfort measures
+    only) is charted as ICU_CHART//223758//...; for mortality-type tasks exclude ^ICU_CHART//223758//.
   findings: [MIMIC-IV-L001, MIMIC-IV-L002, MIMIC-IV-L003, MIMIC-IV-L004, MIMIC-IV-L006, MIMIC-IV-L007, MIMIC-IV-L010,
-    MIMIC-IV-L011, MIMIC-IV-L013, MIMIC-IV-S006, MIMIC-IV-T005]
+    MIMIC-IV-L011, MIMIC-IV-L013, MIMIC-IV-L018, MIMIC-IV-S006, MIMIC-IV-T005]
   verification: inferred
   supported_by: [EV-0190, EV-0166, EV-0023]
 - capability: cohort_size_caveats

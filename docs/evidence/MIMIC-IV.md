@@ -8,7 +8,7 @@ description: Evidence records for MIMIC-IV.
 
 # Evidence: MIMIC-IV
 
-201 records for [MIMIC-IV](../datasets/MIMIC-IV.md). Dates are those of the source and of access.
+204 records for [MIMIC-IV](../datasets/MIMIC-IV.md). Dates are those of the source and of access.
 
 ### EV-0001 · MIMIC-IV v3.1 on PhysioNet, Release Notes section { #EV-0001 }
 
@@ -1617,3 +1617,27 @@ Used by: [MIMIC-IV](../datasets/MIMIC-IV.md) not affected by [Outcome informatio
 No pre-aggregation to fixed intervals: rows are individual charted or resulted values (though charting itself is roughly hourly).
 
 Used by: [MIMIC-IV](../datasets/MIMIC-IV.md) not affected by [Aggregated or downsampled values](../problems/missing/sampling-aggregation.md)
+
+### EV-1691 · src/MIMIC_IV_MEDS/event_configs.yaml (the MESSY spec that is the whole ETL), icu/chartevents block { #EV-1691 }
+
+*code* · Medical-Event-Data-Standard/MIMIC_IV_MEDS, dated 2026-12-08 · accessed 2026-12-14 · <https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/blob/e86c2ba05a0f3901a8d37131d09ab7ab0bc1d52f/src/MIMIC_IV_MEDS/event_configs.yaml#L634-L651>
+
+Every chartevents row becomes ICU_CHART//{itemid}//{unit} at charttime, numeric_value valuenum, text_value value; no itemid filter. The spec has blocks for admissions, diagnoses_icd, drgcodes, emar, hcpcsevents, labevents, omr, patients, pharmacy, procedures_icd, transfers, icustays, chartevents, procedureevents, inputevents and outputevents, and none for hosp/poe or poe_detail.
+
+Used by: supports [MIMIC-IV-L018](../findings/MIMIC-IV-L018.md) (Code status (full code, DNR/DNI, comfort measures only) is charted in chartevents and emitted as an ordinary ICU_CHART code)
+
+### EV-1692 · mimic-code mimic-iv/concepts/treatment/code_status.sql { #EV-1692 }
+
+*code* · MIT-LCP/mimic-code, dated 2026-11-23 · accessed 2026-12-14 · <https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iv/concepts/treatment/code_status.sql#L1-L65>
+
+'There are five distinct values for the code status order in the ICU data': DNR / DNI, DNI (do not intubate), Comfort measures only, Full code, DNR (do not resuscitate); read from mimiciv_icu.chartevents itemid 223758. 'Provider order entry contains hospital wide orders for code status changes' (poe/poe_detail, order_type 'General Care', order_subtype 'Code status').
+
+Used by: supports [MIMIC-IV-L018](../findings/MIMIC-IV-L018.md) (Code status (full code, DNR/DNI, comfort measures only) is charted in chartevents and emitted as an ordinary ICU_CHART code)
+
+### EV-1693 · mimic-code mimic-iv/mapping/meas_chartevents_main.csv, itemid 223758 { #EV-1693 }
+
+*code* · MIT-LCP/mimic-code, dated 2026-11-23 · accessed 2026-12-14 · <https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iv/mapping/meas_chartevents_main.csv?plain=1#L118>
+
+Itemid 223758 'Code Status' is mapped to SNOMED 304251008 'Resuscitation status' (OMOP concept 4127294).
+
+Used by: supports [MIMIC-IV-L018](../findings/MIMIC-IV-L018.md) (Code status (full code, DNR/DNI, comfort measures only) is charted in chartevents and emitted as an ordinary ICU_CHART code)

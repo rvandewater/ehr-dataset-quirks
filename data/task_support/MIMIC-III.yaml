@@ -374,11 +374,12 @@ capabilities:
     CPT, all stamped at dischtime and summarising the stay; (3) TRANSFER_TO//discharge//UNK at the discharge time;
     (4) MEDS_DEATH at midnight for date-only deaths, which precedes same-day events; (5) LAB//RESULT at collection
     time and MEDICATION//START at midnight, which precede real availability by hours; (6) HOSPITAL_ADMISSION text_value
-    of organ-donor accounts; (7) for lab-label tasks, charted copies of the analyte in ICU_CHART. Place within-stay
+    of organ-donor accounts; (7) for lab-label tasks, charted copies of the analyte in ICU_CHART; (8) for mortality-type
+    tasks, code status charted as ICU_CHART//128//... or ICU_CHART//223758//... (DNR, comfort measures). Place within-stay
     prediction times strictly before the discharge timestamp, add a gap for labs, and for discharge-time tasks decide
     explicitly whether the stay's billing codes are admissible inputs.
   findings: [MIMIC-III-L003, MIMIC-III-L004, MIMIC-III-L005, MIMIC-III-L007, MIMIC-III-L009, MIMIC-III-L010, MIMIC-III-L011,
-    MIMIC-III-M009]
+    MIMIC-III-L014, MIMIC-III-M009]
   verification: inferred
   supported_by: [EV-0678, EV-0167, EV-0166]
 - capability: cohort_size_caveats

@@ -1,9 +1,9 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-10",
+ "last_checked": "2026-12-14",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "schema": "api/evidence.schema.json",
- "count": 1690,
+ "count": 1702,
  "evidence": [
   {
    "id": "EV-1242",
@@ -4719,6 +4719,7 @@
     "HiRID-T006",
     "HiRID-T009",
     "HiRID-C001",
+    "HiRID-C017",
     "HiRID-Q001",
     "HiRID-I004",
     "HiRID-I005",
@@ -5578,10 +5579,11 @@
    "source": "rvandewater/HIRID_MEDS",
    "source_date": "2026-11-21",
    "accessed": "2026-12-08",
-   "summary": "Crosswalk rules map OBSERVATION//<name>// codes to LOINC via the hirid/observation_loinc table.",
+   "summary": "Crosswalk rules map OBSERVATION//<name>// codes to LOINC via the hirid/observation_loinc table: two rules look up the variable name or the variable id ('82 variable ids whose public HiRID variable name is exactly a LOINC long common name'); no other vocabulary rule.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/HiRID/#EV-0575",
    "supports": [
-    "HiRID-C001"
+    "HiRID-C001",
+    "HiRID-C017"
    ],
    "contradicts": []
   },
@@ -6157,6 +6159,66 @@
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/HiRID/#EV-0611",
    "supports": [
     "HiRID-S006"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1695",
+   "type": "code",
+   "url": "https://github.com/ratschlab/HIRID-ICU-Benchmark/blob/bee770094bf8389920bc09823895b87e09a563dd/preprocessing/resources/varref.tsv?plain=1#L699",
+   "title": "HIRID-ICU-Benchmark preprocessing/resources/varref.tsv, MCHC row",
+   "source": "ratschlab/HIRID-ICU-Benchmark",
+   "source_date": null,
+   "accessed": "2026-12-14",
+   "summary": "Variable 24000170, category 'hematology general', variable name 'MCHC', description 'MCHC [Mass/volume] in Cord blood'.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/HiRID/#EV-1695",
+   "supports": [
+    "HiRID-C017"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1696",
+   "type": "code",
+   "url": "https://github.com/rvandewater/SumMEDS/blob/ec22af136b92d7ac1c4bc10d26f6aa9f95764452/src/sumeds/ontology.py#L41-L51",
+   "title": "suMEDS 0.6.11 src/sumeds/ontology.py, default ontology release",
+   "source": "rvandewater/SumMEDS",
+   "source_date": null,
+   "accessed": "2026-12-14",
+   "summary": "DATA_REPOSITORY = 'rvandewater/sumeds-ontologies', DEFAULT_REF = 'v0.2.0', with the sha256 of its index pinned so that a moved tag fails.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/HiRID/#EV-1696",
+   "supports": [
+    "HiRID-C017"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1697",
+   "type": "code",
+   "url": "https://github.com/rvandewater/sumeds-ontologies/blob/69eb655a4d06f66bb1f276509cffa079483d0a86/ontologies/crosswalks/hirid/observation_loinc.csv",
+   "title": "sumeds-ontologies v0.2.0 crosswalks/hirid/observation_loinc.csv",
+   "source": "rvandewater/sumeds-ontologies",
+   "source_date": "2026-10-31",
+   "accessed": "2026-12-14",
+   "summary": "82 rows (variableid, variable_name, loinc_code, match, source), exact name matches resolved in LOINC 2.80; no row for variable 24000170 (MCHC) and no MCHC or cord-blood term.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/HiRID/#EV-1697",
+   "supports": [
+    "HiRID-C017"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1698",
+   "type": "docs",
+   "url": "https://github.com/rvandewater/sumeds-ontologies/blob/69eb655a4d06f66bb1f276509cffa079483d0a86/ontologies/LOINC/2.83/47.csv.gz",
+   "title": "sumeds-ontologies v0.2.0 LOINC 2.83 pack, shard 47",
+   "source": "rvandewater/sumeds-ontologies",
+   "source_date": "2026-10-31",
+   "accessed": "2026-12-14",
+   "summary": "LOINC 47279-5: component Hemoglobin, property EntMCnc, system RBC^BldCo, long common name 'MCHC [Entitic Mass/volume] in Red Blood Cells from Cord blood'. No LOINC term in the pack has the long common name 'MCHC [Mass/volume] in Cord blood'.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/HiRID/#EV-1698",
+   "supports": [
+    "HiRID-C017"
    ],
    "contradicts": []
   },
@@ -12583,6 +12645,7 @@
    "summary": "time: $charttime; storetime is not read. code: ICU_CHART//<itemid>//<unit>; D_ITEMS supplies only the label. Rows with error = 1 give a null code and are dropped; 'error ... MetaVision only; null for CareVue'. ICU_CHART//<itemid>//<unit> at $charttime; error = 1 rows dropped.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MIMIC-III/#EV-0672",
    "supports": [
+    "MIMIC-III-L014",
     "MIMIC-III-M004",
     "MIMIC-III-M007",
     "MIMIC-III-T005"
@@ -13867,6 +13930,21 @@
    "summary": "Predicate definition and thresholds.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MIMIC-III/#EV-0756",
    "supports": [],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1694",
+   "type": "code",
+   "url": "https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iii/concepts/code_status.sql#L1-L32",
+   "title": "mimic-code mimic-iii/concepts/code_status.sql",
+   "source": "MIT-LCP/mimic-code",
+   "source_date": "2026-11-23",
+   "accessed": "2026-12-14",
+   "summary": "Extracts first and last code status and the time of the first DNR or CMO entry from chartevents where itemid in (128, 223758); values include 'Full Code', 'Comfort Measures', 'CPR Not Indicate', 'Do Not Intubate', 'Do Not Resuscita', 'DNR (do not resuscitate)', 'DNR / DNI'.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MIMIC-III/#EV-1694",
+   "supports": [
+    "MIMIC-III-L014"
+   ],
    "contradicts": []
   },
   {
@@ -16967,6 +17045,51 @@
    "contradicts": []
   },
   {
+   "id": "EV-1691",
+   "type": "code",
+   "url": "https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/blob/e86c2ba05a0f3901a8d37131d09ab7ab0bc1d52f/src/MIMIC_IV_MEDS/event_configs.yaml#L634-L651",
+   "title": "src/MIMIC_IV_MEDS/event_configs.yaml (the MESSY spec that is the whole ETL), icu/chartevents block",
+   "source": "Medical-Event-Data-Standard/MIMIC_IV_MEDS",
+   "source_date": "2026-12-08",
+   "accessed": "2026-12-14",
+   "summary": "Every chartevents row becomes ICU_CHART//{itemid}//{unit} at charttime, numeric_value valuenum, text_value value; no itemid filter. The spec has blocks for admissions, diagnoses_icd, drgcodes, emar, hcpcsevents, labevents, omr, patients, pharmacy, procedures_icd, transfers, icustays, chartevents, procedureevents, inputevents and outputevents, and none for hosp/poe or poe_detail.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MIMIC-IV/#EV-1691",
+   "supports": [
+    "MIMIC-IV-L018"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1692",
+   "type": "code",
+   "url": "https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iv/concepts/treatment/code_status.sql#L1-L65",
+   "title": "mimic-code mimic-iv/concepts/treatment/code_status.sql",
+   "source": "MIT-LCP/mimic-code",
+   "source_date": "2026-11-23",
+   "accessed": "2026-12-14",
+   "summary": "'There are five distinct values for the code status order in the ICU data': DNR / DNI, DNI (do not intubate), Comfort measures only, Full code, DNR (do not resuscitate); read from mimiciv_icu.chartevents itemid 223758. 'Provider order entry contains hospital wide orders for code status changes' (poe/poe_detail, order_type 'General Care', order_subtype 'Code status').",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MIMIC-IV/#EV-1692",
+   "supports": [
+    "MIMIC-IV-L018"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1693",
+   "type": "code",
+   "url": "https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iv/mapping/meas_chartevents_main.csv?plain=1#L118",
+   "title": "mimic-code mimic-iv/mapping/meas_chartevents_main.csv, itemid 223758",
+   "source": "MIT-LCP/mimic-code",
+   "source_date": "2026-11-23",
+   "accessed": "2026-12-14",
+   "summary": "Itemid 223758 'Code Status' is mapped to SNOMED 304251008 'Resuscitation status' (OMOP concept 4127294).",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MIMIC-IV/#EV-1693",
+   "supports": [
+    "MIMIC-IV-L018"
+   ],
+   "contradicts": []
+  },
+  {
    "id": "EV-1014",
    "type": "landing-page",
    "url": "https://web.archive.org/web/20240710050600/https://mover.ics.uci.edu/download.html",
@@ -18083,6 +18206,7 @@
    "summary": "procedureevents emit PROCEDURE//START//{itemid} at starttime and PROCEDURE//END//{itemid} at endtime.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/NWICU/#EV-0959",
    "supports": [
+    "NWICU-L005",
     "NWICU-M011"
    ],
    "contradicts": []
@@ -18267,6 +18391,7 @@
    "summary": "SSSOM concept maps for NWICU labevents/chartevents/prescriptions/procedureevents to LOINC, RxNorm, SNOMED and OMOP are proposed here and not merged as of 2026-11-30.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/NWICU/#EV-0970",
    "supports": [
+    "NWICU-L005",
     "NWICU-C002"
    ],
    "contradicts": []
@@ -18405,6 +18530,66 @@
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/NWICU/#EV-0979",
    "supports": [
     "NWICU-S004"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1699",
+   "type": "code",
+   "url": "https://github.com/danamouk/mimic-code/blob/d5670099bf100da326522427d3b51c62dce056d2/nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L200",
+   "title": "mimic-code PR #1930 nw/concepts/concept_map/icu/procedureevents_to_snomed.csv, DNR item",
+   "source": "danamouk/mimic-code",
+   "source_date": "2026-04-01",
+   "accessed": "2026-12-14",
+   "summary": "northwestern-itemid 772190 'DO NOT RESUSCITATE (DNR)', closeMatch SNOMED 304253006 'Not for resuscitation'.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/NWICU/#EV-1699",
+   "supports": [
+    "NWICU-L005"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1700",
+   "type": "code",
+   "url": "https://github.com/danamouk/mimic-code/blob/d5670099bf100da326522427d3b51c62dce056d2/nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L73-L77",
+   "title": "mimic-code PR #1930 nw/concepts/concept_map/icu/procedureevents_to_snomed.csv, diet and NPO items",
+   "source": "danamouk/mimic-code",
+   "source_date": "2026-04-01",
+   "accessed": "2026-12-14",
+   "summary": "Items 763150 'DIET', 777999 'NPO' (SNOMED 182923009 'Nil by mouth'), 775677 'CONSULT TO DIETARY', 724018 'DIET INSTRUCTIONS TO NURSING'.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/NWICU/#EV-1700",
+   "supports": [
+    "NWICU-L005"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1701",
+   "type": "code",
+   "url": "https://github.com/danamouk/mimic-code/blob/d5670099bf100da326522427d3b51c62dce056d2/nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L303-L306",
+   "title": "mimic-code PR #1930 nw/concepts/concept_map/icu/procedureevents_to_snomed.csv, palliative-care consults",
+   "source": "danamouk/mimic-code",
+   "source_date": "2026-04-01",
+   "accessed": "2026-12-14",
+   "summary": "Items 731347, 767361, 783684 and 763663, consults to palliative social worker, palliative medicine, palliative medicine inpatient service and palliative care team (SNOMED 713281006 'Consultation for palliative care').",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/NWICU/#EV-1701",
+   "supports": [
+    "NWICU-L005"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1702",
+   "type": "code",
+   "url": "https://github.com/danamouk/mimic-code/blob/d5670099bf100da326522427d3b51c62dce056d2/nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L32",
+   "title": "mimic-code PR #1930 nw/concepts/concept_map/icu/procedureevents_to_snomed.csv, hospice consult",
+   "source": "danamouk/mimic-code",
+   "source_date": "2026-04-01",
+   "accessed": "2026-12-14",
+   "summary": "Item 795187 'CONSULT TO HOSPICE'.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/NWICU/#EV-1702",
+   "supports": [
+    "NWICU-L005"
    ],
    "contradicts": []
   },

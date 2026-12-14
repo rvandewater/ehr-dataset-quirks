@@ -8,7 +8,7 @@ description: Evidence records for NWICU.
 
 # Evidence: NWICU
 
-38 records for [NWICU](../datasets/NWICU.md). Dates are those of the source and of access.
+42 records for [NWICU](../datasets/NWICU.md). Dates are those of the source and of access.
 
 ### EV-0942 · Northwestern ICU (NWICU) database v0.1.0, PhysioNet project page { #EV-0942 }
 
@@ -152,7 +152,7 @@ Used by: supports [NWICU-L001](../findings/NWICU-L001.md) (Diagnosis codes are b
 
 procedureevents emit PROCEDURE//START//{itemid} at starttime and PROCEDURE//END//{itemid} at endtime.
 
-Used by: supports [NWICU-M011](../findings/NWICU-M011.md) (ETL omits several released columns: diagnosis rank, lab flags and reference ranges, eMAR schedule, procedure values); [NWICU](../datasets/NWICU.md) provides [Surgery or anaesthesia events](../capabilities/surgery.md); [NWICU](../datasets/NWICU.md) provides [Procedure codes present](../capabilities/procedure_codes.md)
+Used by: supports [NWICU-L005](../findings/NWICU-L005.md) (procedureevents holds care orders such as DNR, NPO, diet and palliative-care or hospice consults, emitted as ordinary PROCEDURE codes); supports [NWICU-M011](../findings/NWICU-M011.md) (ETL omits several released columns: diagnosis rank, lab flags and reference ranges, eMAR schedule, procedure values); [NWICU](../datasets/NWICU.md) provides [Surgery or anaesthesia events](../capabilities/surgery.md); [NWICU](../datasets/NWICU.md) provides [Procedure codes present](../capabilities/procedure_codes.md)
 
 ### EV-0960 · src/NWICU_MEDS/messy.yaml, prescriptions block { #EV-0960 }
 
@@ -240,7 +240,7 @@ Used by: supports [NWICU-C001](../findings/NWICU-C001.md) (itemids are NWICU's o
 
 SSSOM concept maps for NWICU labevents/chartevents/prescriptions/procedureevents to LOINC, RxNorm, SNOMED and OMOP are proposed here and not merged as of 2026-11-30.
 
-Used by: supports [NWICU-C002](../findings/NWICU-C002.md) (The dictionaries carry no LOINC, RxNorm or SNOMED codes; the announced mappings are an unmerged pull request)
+Used by: supports [NWICU-L005](../findings/NWICU-L005.md) (procedureevents holds care orders such as DNR, NPO, diet and palliative-care or hospice consults, emitted as ordinary PROCEDURE codes); supports [NWICU-C002](../findings/NWICU-C002.md) (The dictionaries carry no LOINC, RxNorm or SNOMED codes; the announced mappings are an unmerged pull request)
 
 ### EV-0971 · NWICU_MEDS README, section Enriching code metadata with suMEDS { #EV-0971 }
 
@@ -313,3 +313,35 @@ Used by: [NWICU](../datasets/NWICU.md) not affected by [Differences between ETL 
 Trigger hospital_discharge; target window is a fixed 1,065 days after a 30-day gap; no predicate requires the subject's record to extend to the window end.
 
 Used by: supports [NWICU-S004](../findings/NWICU-S004.md) (Multi-year outcome windows are listed although observed follow-up after the first event rarely exceeds two years); [NWICU](../datasets/NWICU.md) provides [End of record and censoring](../capabilities/end_of_record.md)
+
+### EV-1699 · mimic-code PR #1930 nw/concepts/concept_map/icu/procedureevents_to_snomed.csv, DNR item { #EV-1699 }
+
+*code* · danamouk/mimic-code, dated 2026-04-01 · accessed 2026-12-14 · <https://github.com/danamouk/mimic-code/blob/d5670099bf100da326522427d3b51c62dce056d2/nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L200>
+
+northwestern-itemid 772190 'DO NOT RESUSCITATE (DNR)', closeMatch SNOMED 304253006 'Not for resuscitation'.
+
+Used by: supports [NWICU-L005](../findings/NWICU-L005.md) (procedureevents holds care orders such as DNR, NPO, diet and palliative-care or hospice consults, emitted as ordinary PROCEDURE codes)
+
+### EV-1700 · mimic-code PR #1930 nw/concepts/concept_map/icu/procedureevents_to_snomed.csv, diet and NPO items { #EV-1700 }
+
+*code* · danamouk/mimic-code, dated 2026-04-01 · accessed 2026-12-14 · <https://github.com/danamouk/mimic-code/blob/d5670099bf100da326522427d3b51c62dce056d2/nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L73-L77>
+
+Items 763150 'DIET', 777999 'NPO' (SNOMED 182923009 'Nil by mouth'), 775677 'CONSULT TO DIETARY', 724018 'DIET INSTRUCTIONS TO NURSING'.
+
+Used by: supports [NWICU-L005](../findings/NWICU-L005.md) (procedureevents holds care orders such as DNR, NPO, diet and palliative-care or hospice consults, emitted as ordinary PROCEDURE codes)
+
+### EV-1701 · mimic-code PR #1930 nw/concepts/concept_map/icu/procedureevents_to_snomed.csv, palliative-care consults { #EV-1701 }
+
+*code* · danamouk/mimic-code, dated 2026-04-01 · accessed 2026-12-14 · <https://github.com/danamouk/mimic-code/blob/d5670099bf100da326522427d3b51c62dce056d2/nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L303-L306>
+
+Items 731347, 767361, 783684 and 763663, consults to palliative social worker, palliative medicine, palliative medicine inpatient service and palliative care team (SNOMED 713281006 'Consultation for palliative care').
+
+Used by: supports [NWICU-L005](../findings/NWICU-L005.md) (procedureevents holds care orders such as DNR, NPO, diet and palliative-care or hospice consults, emitted as ordinary PROCEDURE codes)
+
+### EV-1702 · mimic-code PR #1930 nw/concepts/concept_map/icu/procedureevents_to_snomed.csv, hospice consult { #EV-1702 }
+
+*code* · danamouk/mimic-code, dated 2026-04-01 · accessed 2026-12-14 · <https://github.com/danamouk/mimic-code/blob/d5670099bf100da326522427d3b51c62dce056d2/nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L32>
+
+Item 795187 'CONSULT TO HOSPICE'.
+
+Used by: supports [NWICU-L005](../findings/NWICU-L005.md) (procedureevents holds care orders such as DNR, NPO, diet and palliative-care or hospice consults, emitted as ordinary PROCEDURE codes)

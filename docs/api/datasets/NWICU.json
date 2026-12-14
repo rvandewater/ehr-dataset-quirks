@@ -1,6 +1,6 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-10",
+ "last_checked": "2026-12-14",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "registry": {
   "id": "NWICU",
@@ -471,6 +471,14 @@
     "what": "ricu, YAIB-cohorts and BlendedICU clones contain no NWICU configuration.",
     "tried": [
      "grep of local clones"
+    ]
+   },
+   {
+    "what": "An internal (non-public) audit of models trained on an NWICU MEDS build reported lab values that look rescaled (on a different scale from the units they carry). This cannot be checked from public sources: the PhysioNet page mentions no rescaling (it says lab fields were filtered and 'transformed both in structure and content' to fit MIMIC, and that implausible values may exist), and the NWICU_MEDS README and pull-request titles mention no such issue, so no finding was written. It may be one form of the implausible values of NWICU-Q002.",
+    "tried": [
+     "PhysioNet page",
+     "NWICU_MEDS README",
+     "NWICU_MEDS pull-request list"
     ]
    }
   ],
@@ -967,6 +975,123 @@
    ],
    "limits_capabilities": [
     "hospital_admission",
+    "label_leak_families"
+   ]
+  },
+  {
+   "id": "NWICU-L005",
+   "dataset": "NWICU",
+   "dataset_title": "NWICU",
+   "category": "Information leakage",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/NWICU-L005/",
+   "title": "procedureevents holds care orders such as DNR, NPO, diet and palliative-care or hospice consults, emitted as ordinary PROCEDURE codes",
+   "statement": "NWICU's procedureevents items are not only procedures. The NWICU concept map proposed in mimic-code PR #1930 (open) labels procedureevents items 772190 'DO NOT RESUSCITATE (DNR)', 777999 'NPO', 763150 'DIET', 724018 'DIET INSTRUCTIONS TO NURSING', 775677 'CONSULT TO DIETARY', 795187 'CONSULT TO HOSPICE' and four palliative-care consults (731347, 767361, 783684, 763663). NWICU_MEDS emits every procedureevents row as PROCEDURE//START//{itemid} at starttime and PROCEDURE//END//{itemid} at endtime, with the d_items label as the code description, so these orders sit in the timeline at the time they were placed. A DNR order or a hospice or palliative-care consult records the care team's prognosis and plan and nearly fixes the mortality label; NPO and diet orders record plans for intubation, procedures or feeding. Because the codes carry only the item id, a filter on code text such as 'DNR' matches nothing; the item ids or the descriptions in metadata/codes.parquet must be used.",
+   "scope": "etl",
+   "dataset_version": "0.1.0",
+   "etl_version": "1.2.0 (procedureevents block read at main 2adba20; identical at commit 00f55f9 and the 1.2.0 tag)",
+   "observed_in": [
+    "NWICU_MEDS@1.2.0"
+   ],
+   "tables": [
+    "procedureevents",
+    "d_items"
+   ],
+   "tags": [
+    "leakage:label-in-codes"
+   ],
+   "severity": "medium",
+   "affects_tasks": [
+    "mortality",
+    "readmission/hospital_or_death/30d"
+   ],
+   "mitigation": "For mortality-type tasks drop these orders from the inputs, for example with the exclude regex `^PROCEDURE//(START|END)//(772190|777999|763150|724018|775677|795187|731347|767361|783684|763663)$`, and check the d_items descriptions in metadata/codes.parquet for further order items (code status, diet, consults) that the open concept map does not list. Report results with and without them; keep them only where the care team's intent is the point of the task.",
+   "supported_by": [
+    "EV-0959",
+    "EV-0970",
+    "EV-1699",
+    "EV-1700",
+    "EV-1701",
+    "EV-1702"
+   ],
+   "related": [
+    {
+     "id": "NWICU-C001",
+     "relation": "related_to"
+    },
+    {
+     "id": "MIMIC-IV-L018",
+     "relation": "related_to"
+    },
+    {
+     "id": "eICU-L010",
+     "relation": "related_to"
+    }
+   ],
+   "verification": "inferred",
+   "date_checked": "2026-12-14",
+   "evidence": [
+    {
+     "id": "EV-0959",
+     "type": "code",
+     "url": "https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/src/NWICU_MEDS/messy.yaml#L320-L338",
+     "title": "src/NWICU_MEDS/messy.yaml, procedureevents block",
+     "source": "rvandewater/NWICU_MEDS",
+     "source_date": "2026-11-20",
+     "accessed": "2026-12-09",
+     "summary": "procedureevents emit PROCEDURE//START//{itemid} at starttime and PROCEDURE//END//{itemid} at endtime."
+    },
+    {
+     "id": "EV-0970",
+     "type": "pr",
+     "url": "https://github.com/MIT-LCP/mimic-code/pull/1930",
+     "title": "mimic-code PR #1930 (open): Updates concept mappings for MIMIC-IV and NW datasets",
+     "source": "MIT-LCP/mimic-code",
+     "source_date": "2025-08-31",
+     "accessed": "2026-12-09",
+     "summary": "SSSOM concept maps for NWICU labevents/chartevents/prescriptions/procedureevents to LOINC, RxNorm, SNOMED and OMOP are proposed here and not merged as of 2026-11-30."
+    },
+    {
+     "id": "EV-1699",
+     "type": "code",
+     "url": "https://github.com/danamouk/mimic-code/blob/d5670099bf100da326522427d3b51c62dce056d2/nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L200",
+     "title": "mimic-code PR #1930 nw/concepts/concept_map/icu/procedureevents_to_snomed.csv, DNR item",
+     "source": "danamouk/mimic-code",
+     "source_date": "2026-04-01",
+     "accessed": "2026-12-14",
+     "summary": "northwestern-itemid 772190 'DO NOT RESUSCITATE (DNR)', closeMatch SNOMED 304253006 'Not for resuscitation'."
+    },
+    {
+     "id": "EV-1700",
+     "type": "code",
+     "url": "https://github.com/danamouk/mimic-code/blob/d5670099bf100da326522427d3b51c62dce056d2/nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L73-L77",
+     "title": "mimic-code PR #1930 nw/concepts/concept_map/icu/procedureevents_to_snomed.csv, diet and NPO items",
+     "source": "danamouk/mimic-code",
+     "source_date": "2026-04-01",
+     "accessed": "2026-12-14",
+     "summary": "Items 763150 'DIET', 777999 'NPO' (SNOMED 182923009 'Nil by mouth'), 775677 'CONSULT TO DIETARY', 724018 'DIET INSTRUCTIONS TO NURSING'."
+    },
+    {
+     "id": "EV-1701",
+     "type": "code",
+     "url": "https://github.com/danamouk/mimic-code/blob/d5670099bf100da326522427d3b51c62dce056d2/nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L303-L306",
+     "title": "mimic-code PR #1930 nw/concepts/concept_map/icu/procedureevents_to_snomed.csv, palliative-care consults",
+     "source": "danamouk/mimic-code",
+     "source_date": "2026-04-01",
+     "accessed": "2026-12-14",
+     "summary": "Items 731347, 767361, 783684 and 763663, consults to palliative social worker, palliative medicine, palliative medicine inpatient service and palliative care team (SNOMED 713281006 'Consultation for palliative care')."
+    },
+    {
+     "id": "EV-1702",
+     "type": "code",
+     "url": "https://github.com/danamouk/mimic-code/blob/d5670099bf100da326522427d3b51c62dce056d2/nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L32",
+     "title": "mimic-code PR #1930 nw/concepts/concept_map/icu/procedureevents_to_snomed.csv, hospice consult",
+     "source": "danamouk/mimic-code",
+     "source_date": "2026-04-01",
+     "accessed": "2026-12-14",
+     "summary": "Item 795187 'CONSULT TO HOSPICE'."
+    }
+   ],
+   "limits_capabilities": [
     "label_leak_families"
    ]
   },
@@ -4499,11 +4624,12 @@
     "capability": "label_leak_families",
     "status": "supported-with-caveat",
     "code_pattern": "^DIAGNOSIS//ICD//.* ; ^HOSPITAL_DISCHARGE//.* ; ^HOSPITAL_ADMISSION//.*",
-    "caveats": "Exclude from inputs or place the prediction time before them: (1) ^DIAGNOSIS//ICD// (all billed codes of a stay sit at its dischtime); (2) ^HOSPITAL_DISCHARGE// (disposition reveals death and hospice); (3) MEDS_DEATH itself and the tie at dischtime; (4) ^HOSPITAL_ADMISSION// suffix for ICU-transfer tasks (department of admission); (5) lab results in the hours before a prediction time, which are timed at collection, not availability.",
+    "caveats": "Exclude from inputs or place the prediction time before them: (1) ^DIAGNOSIS//ICD// (all billed codes of a stay sit at its dischtime); (2) ^HOSPITAL_DISCHARGE// (disposition reveals death and hospice); (3) MEDS_DEATH itself and the tie at dischtime; (4) ^HOSPITAL_ADMISSION// suffix for ICU-transfer tasks (department of admission); (5) lab results in the hours before a prediction time, which are timed at collection, not availability; (6) for mortality-type tasks, care orders in procedureevents (DNR, NPO, diet, palliative-care and hospice consults) emitted as PROCEDURE//START//<itemid> and PROCEDURE//END//<itemid> (item ids in NWICU-L005).",
     "findings": [
      "NWICU-L001",
      "NWICU-L002",
      "NWICU-L003",
+     "NWICU-L005",
      "NWICU-T005",
      "NWICU-T007"
     ],
@@ -8854,6 +8980,7 @@
        "NWICU-S004",
        "NWICU-T007",
        "NWICU-E002",
+       "NWICU-L005",
        "NWICU-T003",
        "NWICU-T004",
        "NWICU-T005",
@@ -8888,6 +9015,7 @@
        "NWICU-T007",
        "NWICU-E001",
        "NWICU-E002",
+       "NWICU-L005",
        "NWICU-M011",
        "NWICU-M012",
        "NWICU-T006",
@@ -8916,6 +9044,7 @@
        "NWICU-S004",
        "NWICU-T007",
        "NWICU-E002",
+       "NWICU-L005",
        "NWICU-T003",
        "NWICU-T004",
        "NWICU-T006",
@@ -8943,6 +9072,7 @@
        "NWICU-S004",
        "NWICU-T007",
        "NWICU-E002",
+       "NWICU-L005",
        "NWICU-T003",
        "NWICU-T004",
        "NWICU-T006",
@@ -8970,6 +9100,7 @@
        "NWICU-S004",
        "NWICU-T007",
        "NWICU-E002",
+       "NWICU-L005",
        "NWICU-T003",
        "NWICU-T004",
        "NWICU-T006",
@@ -9001,6 +9132,7 @@
        "NWICU-T007",
        "NWICU-E001",
        "NWICU-E002",
+       "NWICU-L005",
        "NWICU-M011",
        "NWICU-T006",
        "NWICU-C005"
@@ -9033,6 +9165,7 @@
        "NWICU-T007",
        "NWICU-E001",
        "NWICU-E002",
+       "NWICU-L005",
        "NWICU-M011",
        "NWICU-M012",
        "NWICU-T006",
@@ -9063,6 +9196,7 @@
        "NWICU-S004",
        "NWICU-T007",
        "NWICU-E002",
+       "NWICU-L005",
        "NWICU-M012",
        "NWICU-T003",
        "NWICU-T004",
@@ -9092,6 +9226,7 @@
        "NWICU-S004",
        "NWICU-T007",
        "NWICU-E002",
+       "NWICU-L005",
        "NWICU-T003",
        "NWICU-T004",
        "NWICU-T006",
@@ -9119,6 +9254,7 @@
        "NWICU-S004",
        "NWICU-T007",
        "NWICU-E002",
+       "NWICU-L005",
        "NWICU-T003",
        "NWICU-T004",
        "NWICU-T006",
@@ -9148,6 +9284,7 @@
        "NWICU-S004",
        "NWICU-T007",
        "NWICU-E002",
+       "NWICU-L005",
        "NWICU-M012",
        "NWICU-T003",
        "NWICU-T004",
@@ -9185,6 +9322,7 @@
        "NWICU-E001",
        "NWICU-E002",
        "NWICU-L003",
+       "NWICU-L005",
        "NWICU-M011",
        "NWICU-M012",
        "NWICU-T006",
@@ -9212,6 +9350,7 @@
        "NWICU-M008",
        "NWICU-T007",
        "NWICU-E002",
+       "NWICU-L005",
        "NWICU-M012",
        "NWICU-T003",
        "NWICU-T004",
@@ -9239,6 +9378,7 @@
        "NWICU-T007",
        "NWICU-E002",
        "NWICU-L003",
+       "NWICU-L005",
        "NWICU-M012",
        "NWICU-T006",
        "NWICU-L004",
@@ -9265,6 +9405,7 @@
        "NWICU-M008",
        "NWICU-T007",
        "NWICU-E002",
+       "NWICU-L005",
        "NWICU-M012",
        "NWICU-T003",
        "NWICU-T004",
@@ -9292,6 +9433,7 @@
        "NWICU-T007",
        "NWICU-E002",
        "NWICU-L003",
+       "NWICU-L005",
        "NWICU-M012",
        "NWICU-T006",
        "NWICU-L004",
@@ -9318,6 +9460,7 @@
        "NWICU-M008",
        "NWICU-T007",
        "NWICU-E002",
+       "NWICU-L005",
        "NWICU-M012",
        "NWICU-T003",
        "NWICU-T004",
@@ -9345,6 +9488,7 @@
        "NWICU-M008",
        "NWICU-T007",
        "NWICU-E002",
+       "NWICU-L005",
        "NWICU-M012",
        "NWICU-T003",
        "NWICU-T004",
@@ -9373,6 +9517,7 @@
        "NWICU-M008",
        "NWICU-T007",
        "NWICU-E002",
+       "NWICU-L005",
        "NWICU-M012",
        "NWICU-T003",
        "NWICU-T004",
@@ -9401,6 +9546,7 @@
        "NWICU-M008",
        "NWICU-T007",
        "NWICU-E002",
+       "NWICU-L005",
        "NWICU-T003",
        "NWICU-T004",
        "NWICU-T006",
@@ -9427,6 +9573,7 @@
        "NWICU-M008",
        "NWICU-T007",
        "NWICU-E002",
+       "NWICU-L005",
        "NWICU-T003",
        "NWICU-T004",
        "NWICU-T006",
@@ -9453,6 +9600,7 @@
        "NWICU-M008",
        "NWICU-T007",
        "NWICU-E002",
+       "NWICU-L005",
        "NWICU-T003",
        "NWICU-T004",
        "NWICU-T006",
@@ -9479,6 +9627,7 @@
        "NWICU-M008",
        "NWICU-T007",
        "NWICU-E002",
+       "NWICU-L005",
        "NWICU-T003",
        "NWICU-T004",
        "NWICU-T006",
@@ -9507,6 +9656,7 @@
        "NWICU-T007",
        "NWICU-E002",
        "NWICU-L003",
+       "NWICU-L005",
        "NWICU-M012",
        "NWICU-T005",
        "NWICU-T006",
@@ -9535,6 +9685,7 @@
        "NWICU-S004",
        "NWICU-T007",
        "NWICU-E002",
+       "NWICU-L005",
        "NWICU-T006"
       ],
       "n_high_threats": 6
@@ -13307,6 +13458,7 @@
        "NWICU-T007",
        "NWICU-E002",
        "NWICU-L003",
+       "NWICU-L005",
        "NWICU-M012",
        "NWICU-S005",
        "NWICU-T006",
@@ -13750,6 +13902,46 @@
    "source_date": "2026-12-08",
    "accessed": "2026-12-09",
    "summary": "Trigger hospital_discharge; target window is a fixed 1,065 days after a 30-day gap; no predicate requires the subject's record to extend to the window end."
+  },
+  {
+   "id": "EV-1699",
+   "type": "code",
+   "url": "https://github.com/danamouk/mimic-code/blob/d5670099bf100da326522427d3b51c62dce056d2/nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L200",
+   "title": "mimic-code PR #1930 nw/concepts/concept_map/icu/procedureevents_to_snomed.csv, DNR item",
+   "source": "danamouk/mimic-code",
+   "source_date": "2026-04-01",
+   "accessed": "2026-12-14",
+   "summary": "northwestern-itemid 772190 'DO NOT RESUSCITATE (DNR)', closeMatch SNOMED 304253006 'Not for resuscitation'."
+  },
+  {
+   "id": "EV-1700",
+   "type": "code",
+   "url": "https://github.com/danamouk/mimic-code/blob/d5670099bf100da326522427d3b51c62dce056d2/nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L73-L77",
+   "title": "mimic-code PR #1930 nw/concepts/concept_map/icu/procedureevents_to_snomed.csv, diet and NPO items",
+   "source": "danamouk/mimic-code",
+   "source_date": "2026-04-01",
+   "accessed": "2026-12-14",
+   "summary": "Items 763150 'DIET', 777999 'NPO' (SNOMED 182923009 'Nil by mouth'), 775677 'CONSULT TO DIETARY', 724018 'DIET INSTRUCTIONS TO NURSING'."
+  },
+  {
+   "id": "EV-1701",
+   "type": "code",
+   "url": "https://github.com/danamouk/mimic-code/blob/d5670099bf100da326522427d3b51c62dce056d2/nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L303-L306",
+   "title": "mimic-code PR #1930 nw/concepts/concept_map/icu/procedureevents_to_snomed.csv, palliative-care consults",
+   "source": "danamouk/mimic-code",
+   "source_date": "2026-04-01",
+   "accessed": "2026-12-14",
+   "summary": "Items 731347, 767361, 783684 and 763663, consults to palliative social worker, palliative medicine, palliative medicine inpatient service and palliative care team (SNOMED 713281006 'Consultation for palliative care')."
+  },
+  {
+   "id": "EV-1702",
+   "type": "code",
+   "url": "https://github.com/danamouk/mimic-code/blob/d5670099bf100da326522427d3b51c62dce056d2/nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L32",
+   "title": "mimic-code PR #1930 nw/concepts/concept_map/icu/procedureevents_to_snomed.csv, hospice consult",
+   "source": "danamouk/mimic-code",
+   "source_date": "2026-04-01",
+   "accessed": "2026-12-14",
+   "summary": "Item 795187 'CONSULT TO HOSPICE'."
   }
  ]
 }

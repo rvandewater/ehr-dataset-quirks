@@ -1,6 +1,6 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-10",
+ "last_checked": "2026-12-14",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "statuses": [
   "not-possible",
@@ -9887,7 +9887,7 @@
     "MIMIC-IV": {
      "status": "supported-with-caveat",
      "code_pattern": "^DIAGNOSIS//ICD//.* | ^PROCEDURE//ICD//.* | ^DRG//.* | ^HCPCS//.* | ^HOSPITAL_DISCHARGE//.* | MEDS_DEATH | ^MEDICATION//END//.*",
-     "caveats": "(1) Billing codes of the index stay (diagnoses, ICD procedures, DRG with severity/mortality columns, HCPCS) all sit at the discharge timestamp: for discharge-time predictions end the input before the trigger or drop them; in ETL 0.4.0 (the MEDS-DEV pin) HCPCS codes instead sit at midnight of the service date and leak into in-stay windows, so drop ^HCPCS// there. (2) The discharge code contains the disposition (DIED, HOSPICE). (3) MEDS_DEATH can lie after the DIED discharge, and date-only deaths sit at midnight before same-day events. (4) Pharmacy MEDICATION//END events sit at the order's stop time, which can be a planned future time or a date at midnight; check that windows do not include them early. (5) omr and date-only events at 00:00 precede the day's admission. (6) Presence of ICU_CHART events reveals ICU care for hospital-level tasks such as ICU transfer. (7) ICD edition (9CM versus 10CM) reveals the calendar era.",
+     "caveats": "(1) Billing codes of the index stay (diagnoses, ICD procedures, DRG with severity/mortality columns, HCPCS) all sit at the discharge timestamp: for discharge-time predictions end the input before the trigger or drop them; in ETL 0.4.0 (the MEDS-DEV pin) HCPCS codes instead sit at midnight of the service date and leak into in-stay windows, so drop ^HCPCS// there. (2) The discharge code contains the disposition (DIED, HOSPICE). (3) MEDS_DEATH can lie after the DIED discharge, and date-only deaths sit at midnight before same-day events. (4) Pharmacy MEDICATION//END events sit at the order's stop time, which can be a planned future time or a date at midnight; check that windows do not include them early. (5) omr and date-only events at 00:00 precede the day's admission. (6) Presence of ICU_CHART events reveals ICU care for hospital-level tasks such as ICU transfer. (7) ICD edition (9CM versus 10CM) reveals the calendar era. (8) Code status (full code, DNR/DNI, comfort measures only) is charted as ICU_CHART//223758//...; for mortality-type tasks exclude ^ICU_CHART//223758//.",
      "verification": "inferred",
      "supported_by": [
       "EV-0190",
@@ -9899,7 +9899,7 @@
     "MIMIC-III": {
      "status": "supported-with-caveat",
      "code_pattern": "^HOSPITAL_DISCHARGE//.* ; ^DIAGNOSIS//ICD//.* ; ^PROCEDURE//ICD//.* ; ^DRG//.* ; ^CPT//.* ; ^TRANSFER_TO//discharge//.*",
-     "caveats": "Families that leak a label if inside the input window: (1) HOSPITAL_DISCHARGE//<location>, which names death and disposition; (2) DIAGNOSIS//ICD, PROCEDURE//ICD, DRG (plus drg_severity, drg_mortality, title text) and CPT, all stamped at dischtime and summarising the stay; (3) TRANSFER_TO//discharge//UNK at the discharge time; (4) MEDS_DEATH at midnight for date-only deaths, which precedes same-day events; (5) LAB//RESULT at collection time and MEDICATION//START at midnight, which precede real availability by hours; (6) HOSPITAL_ADMISSION text_value of organ-donor accounts; (7) for lab-label tasks, charted copies of the analyte in ICU_CHART. Place within-stay prediction times strictly before the discharge timestamp, add a gap for labs, and for discharge-time tasks decide explicitly whether the stay's billing codes are admissible inputs.",
+     "caveats": "Families that leak a label if inside the input window: (1) HOSPITAL_DISCHARGE//<location>, which names death and disposition; (2) DIAGNOSIS//ICD, PROCEDURE//ICD, DRG (plus drg_severity, drg_mortality, title text) and CPT, all stamped at dischtime and summarising the stay; (3) TRANSFER_TO//discharge//UNK at the discharge time; (4) MEDS_DEATH at midnight for date-only deaths, which precedes same-day events; (5) LAB//RESULT at collection time and MEDICATION//START at midnight, which precede real availability by hours; (6) HOSPITAL_ADMISSION text_value of organ-donor accounts; (7) for lab-label tasks, charted copies of the analyte in ICU_CHART; (8) for mortality-type tasks, code status charted as ICU_CHART//128//... or ICU_CHART//223758//... (DNR, comfort measures). Place within-stay prediction times strictly before the discharge timestamp, add a gap for labs, and for discharge-time tasks decide explicitly whether the stay's billing codes are admissible inputs.",
      "verification": "inferred",
      "supported_by": [
       "EV-0678",
@@ -9961,7 +9961,7 @@
     "NWICU": {
      "status": "supported-with-caveat",
      "code_pattern": "^DIAGNOSIS//ICD//.* ; ^HOSPITAL_DISCHARGE//.* ; ^HOSPITAL_ADMISSION//.*",
-     "caveats": "Exclude from inputs or place the prediction time before them: (1) ^DIAGNOSIS//ICD// (all billed codes of a stay sit at its dischtime); (2) ^HOSPITAL_DISCHARGE// (disposition reveals death and hospice); (3) MEDS_DEATH itself and the tie at dischtime; (4) ^HOSPITAL_ADMISSION// suffix for ICU-transfer tasks (department of admission); (5) lab results in the hours before a prediction time, which are timed at collection, not availability.",
+     "caveats": "Exclude from inputs or place the prediction time before them: (1) ^DIAGNOSIS//ICD// (all billed codes of a stay sit at its dischtime); (2) ^HOSPITAL_DISCHARGE// (disposition reveals death and hospice); (3) MEDS_DEATH itself and the tie at dischtime; (4) ^HOSPITAL_ADMISSION// suffix for ICU-transfer tasks (department of admission); (5) lab results in the hours before a prediction time, which are timed at collection, not availability; (6) for mortality-type tasks, care orders in procedureevents (DNR, NPO, diet, palliative-care and hospice consults) emitted as PROCEDURE//START//<itemid> and PROCEDURE//END//<itemid> (item ids in NWICU-L005).",
      "verification": "verified",
      "supported_by": [
       "EV-0958",
@@ -10127,6 +10127,7 @@
     "MIMIC-IV-L010",
     "MIMIC-IV-L011",
     "MIMIC-IV-L013",
+    "MIMIC-IV-L018",
     "MIMIC-IV-S006",
     "MIMIC-IV-T005",
     "MIMIC-III-L003",
@@ -10136,6 +10137,7 @@
     "MIMIC-III-L009",
     "MIMIC-III-L010",
     "MIMIC-III-L011",
+    "MIMIC-III-L014",
     "MIMIC-III-M009",
     "eICU-L001",
     "eICU-L003",
@@ -10163,6 +10165,7 @@
     "NWICU-L001",
     "NWICU-L002",
     "NWICU-L003",
+    "NWICU-L005",
     "NWICU-T005",
     "NWICU-T007",
     "INSPIRE-T003",

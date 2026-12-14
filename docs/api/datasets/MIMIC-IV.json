@@ -1,6 +1,6 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-10",
+ "last_checked": "2026-12-14",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "registry": {
   "id": "MIMIC-IV",
@@ -2551,6 +2551,93 @@
     "time_of_day_resolution",
     "creatinine",
     "sodium"
+   ]
+  },
+  {
+   "id": "MIMIC-IV-L018",
+   "dataset": "MIMIC-IV",
+   "dataset_title": "MIMIC-IV",
+   "category": "Information leakage",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MIMIC-IV-L018/",
+   "title": "Code status (full code, DNR/DNI, comfort measures only) is charted in chartevents and emitted as an ordinary ICU_CHART code",
+   "statement": "MIMIC-IV charts code status in icu/chartevents under itemid 223758. mimic-code's code_status concept lists its values as 'Full code', 'DNR (do not resuscitate)', 'DNI (do not intubate)', 'DNR / DNI' and 'Comfort measures only', and mimic-code's chartevents map labels the item 'Code Status' (SNOMED 304251008, Resuscitation status). MIMIC_IV_MEDS emits every chartevents row as ICU_CHART//{itemid}//{unit} at charttime with the charted value as text_value, so each documented status appears in the timeline as an ICU_CHART//223758//... event whose text value is the status. A change to DNR or comfort measures records the care team's prognosis and plan and nearly fixes the mortality label; any input window that reaches it contains that information. A featuriser that uses only code presence still sees that a status was charted (and how often); one that uses text values sees the status. The hospital-wide code-status orders in hosp/poe and poe_detail (order_subtype 'Code status') are not read by the ETL, which has no hosp/poe block, so they do not reach the MEDS output.",
+   "scope": "etl",
+   "dataset_version": "3.1",
+   "etl_version": "0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)",
+   "observed_in": [
+    "MIMIC_IV_MEDS@0.5.1"
+   ],
+   "tables": [
+    "chartevents"
+   ],
+   "tags": [
+    "leakage:label-in-codes"
+   ],
+   "severity": "medium",
+   "affects_tasks": [
+    "mortality",
+    "readmission/hospital_or_death/30d"
+   ],
+   "mitigation": "For mortality-type tasks drop the code from the inputs (exclude regex `^ICU_CHART//223758//`) or report results with and without it, and decide explicitly whether patients with a DNR or comfort-measures status at prediction time belong in the cohort. Keep the code only where the care team's intent is the point of the task (for example predicting a transition to comfort care).",
+   "supported_by": [
+    "EV-1691",
+    "EV-1692",
+    "EV-1693"
+   ],
+   "related": [
+    {
+     "id": "MIMIC-III-L014",
+     "relation": "related_to"
+    },
+    {
+     "id": "eICU-L010",
+     "relation": "related_to"
+    },
+    {
+     "id": "AUMCdb-L010",
+     "relation": "related_to"
+    },
+    {
+     "id": "NWICU-L005",
+     "relation": "related_to"
+    }
+   ],
+   "verification": "inferred",
+   "date_checked": "2026-12-14",
+   "evidence": [
+    {
+     "id": "EV-1691",
+     "type": "code",
+     "url": "https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/blob/e86c2ba05a0f3901a8d37131d09ab7ab0bc1d52f/src/MIMIC_IV_MEDS/event_configs.yaml#L634-L651",
+     "title": "src/MIMIC_IV_MEDS/event_configs.yaml (the MESSY spec that is the whole ETL), icu/chartevents block",
+     "source": "Medical-Event-Data-Standard/MIMIC_IV_MEDS",
+     "source_date": "2026-12-08",
+     "accessed": "2026-12-14",
+     "summary": "Every chartevents row becomes ICU_CHART//{itemid}//{unit} at charttime, numeric_value valuenum, text_value value; no itemid filter. The spec has blocks for admissions, diagnoses_icd, drgcodes, emar, hcpcsevents, labevents, omr, patients, pharmacy, procedures_icd, transfers, icustays, chartevents, procedureevents, inputevents and outputevents, and none for hosp/poe or poe_detail."
+    },
+    {
+     "id": "EV-1692",
+     "type": "code",
+     "url": "https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iv/concepts/treatment/code_status.sql#L1-L65",
+     "title": "mimic-code mimic-iv/concepts/treatment/code_status.sql",
+     "source": "MIT-LCP/mimic-code",
+     "source_date": "2026-11-23",
+     "accessed": "2026-12-14",
+     "summary": "'There are five distinct values for the code status order in the ICU data': DNR / DNI, DNI (do not intubate), Comfort measures only, Full code, DNR (do not resuscitate); read from mimiciv_icu.chartevents itemid 223758. 'Provider order entry contains hospital wide orders for code status changes' (poe/poe_detail, order_type 'General Care', order_subtype 'Code status')."
+    },
+    {
+     "id": "EV-1693",
+     "type": "code",
+     "url": "https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iv/mapping/meas_chartevents_main.csv?plain=1#L118",
+     "title": "mimic-code mimic-iv/mapping/meas_chartevents_main.csv, itemid 223758",
+     "source": "MIT-LCP/mimic-code",
+     "source_date": "2026-11-23",
+     "accessed": "2026-12-14",
+     "summary": "Itemid 223758 'Code Status' is mapped to SNOMED 304251008 'Resuscitation status' (OMOP concept 4127294)."
+    }
+   ],
+   "limits_capabilities": [
+    "label_leak_families"
    ]
   },
   {
@@ -7311,7 +7398,7 @@
     "capability": "label_leak_families",
     "status": "supported-with-caveat",
     "code_pattern": "^DIAGNOSIS//ICD//.* | ^PROCEDURE//ICD//.* | ^DRG//.* | ^HCPCS//.* | ^HOSPITAL_DISCHARGE//.* | MEDS_DEATH | ^MEDICATION//END//.*",
-    "caveats": "(1) Billing codes of the index stay (diagnoses, ICD procedures, DRG with severity/mortality columns, HCPCS) all sit at the discharge timestamp: for discharge-time predictions end the input before the trigger or drop them; in ETL 0.4.0 (the MEDS-DEV pin) HCPCS codes instead sit at midnight of the service date and leak into in-stay windows, so drop ^HCPCS// there. (2) The discharge code contains the disposition (DIED, HOSPICE). (3) MEDS_DEATH can lie after the DIED discharge, and date-only deaths sit at midnight before same-day events. (4) Pharmacy MEDICATION//END events sit at the order's stop time, which can be a planned future time or a date at midnight; check that windows do not include them early. (5) omr and date-only events at 00:00 precede the day's admission. (6) Presence of ICU_CHART events reveals ICU care for hospital-level tasks such as ICU transfer. (7) ICD edition (9CM versus 10CM) reveals the calendar era.",
+    "caveats": "(1) Billing codes of the index stay (diagnoses, ICD procedures, DRG with severity/mortality columns, HCPCS) all sit at the discharge timestamp: for discharge-time predictions end the input before the trigger or drop them; in ETL 0.4.0 (the MEDS-DEV pin) HCPCS codes instead sit at midnight of the service date and leak into in-stay windows, so drop ^HCPCS// there. (2) The discharge code contains the disposition (DIED, HOSPICE). (3) MEDS_DEATH can lie after the DIED discharge, and date-only deaths sit at midnight before same-day events. (4) Pharmacy MEDICATION//END events sit at the order's stop time, which can be a planned future time or a date at midnight; check that windows do not include them early. (5) omr and date-only events at 00:00 precede the day's admission. (6) Presence of ICU_CHART events reveals ICU care for hospital-level tasks such as ICU transfer. (7) ICD edition (9CM versus 10CM) reveals the calendar era. (8) Code status (full code, DNR/DNI, comfort measures only) is charted as ICU_CHART//223758//...; for mortality-type tasks exclude ^ICU_CHART//223758//.",
     "findings": [
      "MIMIC-IV-L001",
      "MIMIC-IV-L002",
@@ -7322,6 +7409,7 @@
      "MIMIC-IV-L010",
      "MIMIC-IV-L011",
      "MIMIC-IV-L013",
+     "MIMIC-IV-L018",
      "MIMIC-IV-S006",
      "MIMIC-IV-T005"
     ],
@@ -12599,6 +12687,7 @@
        "MIMIC-IV-L010",
        "MIMIC-IV-L012",
        "MIMIC-IV-L014",
+       "MIMIC-IV-L018",
        "MIMIC-IV-M014",
        "MIMIC-IV-Q002",
        "MIMIC-IV-S005",
@@ -12639,6 +12728,7 @@
        "MIMIC-IV-L010",
        "MIMIC-IV-L012",
        "MIMIC-IV-L013",
+       "MIMIC-IV-L018",
        "MIMIC-IV-M002",
        "MIMIC-IV-M003",
        "MIMIC-IV-M008",
@@ -12678,6 +12768,7 @@
        "MIMIC-IV-L010",
        "MIMIC-IV-L012",
        "MIMIC-IV-L014",
+       "MIMIC-IV-L018",
        "MIMIC-IV-M014",
        "MIMIC-IV-Q002",
        "MIMIC-IV-S005",
@@ -12712,6 +12803,7 @@
        "MIMIC-IV-L010",
        "MIMIC-IV-L012",
        "MIMIC-IV-L014",
+       "MIMIC-IV-L018",
        "MIMIC-IV-M014",
        "MIMIC-IV-Q002",
        "MIMIC-IV-S005",
@@ -12746,6 +12838,7 @@
        "MIMIC-IV-L010",
        "MIMIC-IV-L012",
        "MIMIC-IV-L014",
+       "MIMIC-IV-L018",
        "MIMIC-IV-M014",
        "MIMIC-IV-Q002",
        "MIMIC-IV-S005",
@@ -12782,6 +12875,7 @@
        "MIMIC-IV-L010",
        "MIMIC-IV-L012",
        "MIMIC-IV-L013",
+       "MIMIC-IV-L018",
        "MIMIC-IV-M008",
        "MIMIC-IV-Q002",
        "MIMIC-IV-S005",
@@ -12820,6 +12914,7 @@
        "MIMIC-IV-L010",
        "MIMIC-IV-L012",
        "MIMIC-IV-L013",
+       "MIMIC-IV-L018",
        "MIMIC-IV-M002",
        "MIMIC-IV-M003",
        "MIMIC-IV-M008",
@@ -12863,6 +12958,7 @@
        "MIMIC-IV-L010",
        "MIMIC-IV-L012",
        "MIMIC-IV-L014",
+       "MIMIC-IV-L018",
        "MIMIC-IV-M002",
        "MIMIC-IV-M003",
        "MIMIC-IV-M012",
@@ -12904,6 +13000,7 @@
        "MIMIC-IV-L010",
        "MIMIC-IV-L012",
        "MIMIC-IV-L014",
+       "MIMIC-IV-L018",
        "MIMIC-IV-M014",
        "MIMIC-IV-Q002",
        "MIMIC-IV-S005",
@@ -12938,6 +13035,7 @@
        "MIMIC-IV-L010",
        "MIMIC-IV-L012",
        "MIMIC-IV-L014",
+       "MIMIC-IV-L018",
        "MIMIC-IV-M014",
        "MIMIC-IV-Q002",
        "MIMIC-IV-S005",
@@ -12976,6 +13074,7 @@
        "MIMIC-IV-L010",
        "MIMIC-IV-L012",
        "MIMIC-IV-L014",
+       "MIMIC-IV-L018",
        "MIMIC-IV-M002",
        "MIMIC-IV-M003",
        "MIMIC-IV-M012",
@@ -13024,6 +13123,7 @@
        "MIMIC-IV-L010",
        "MIMIC-IV-L012",
        "MIMIC-IV-L013",
+       "MIMIC-IV-L018",
        "MIMIC-IV-M002",
        "MIMIC-IV-M007",
        "MIMIC-IV-M008",
@@ -13062,6 +13162,7 @@
        "MIMIC-IV-L010",
        "MIMIC-IV-L012",
        "MIMIC-IV-L014",
+       "MIMIC-IV-L018",
        "MIMIC-IV-M014",
        "MIMIC-IV-Q002",
        "MIMIC-IV-S005",
@@ -13098,6 +13199,7 @@
        "MIMIC-IV-L010",
        "MIMIC-IV-L012",
        "MIMIC-IV-L014",
+       "MIMIC-IV-L018",
        "MIMIC-IV-M002",
        "MIMIC-IV-Q002",
        "MIMIC-IV-S005",
@@ -13133,6 +13235,7 @@
        "MIMIC-IV-L010",
        "MIMIC-IV-L012",
        "MIMIC-IV-L014",
+       "MIMIC-IV-L018",
        "MIMIC-IV-M014",
        "MIMIC-IV-Q002",
        "MIMIC-IV-S005",
@@ -13169,6 +13272,7 @@
        "MIMIC-IV-L010",
        "MIMIC-IV-L012",
        "MIMIC-IV-L014",
+       "MIMIC-IV-L018",
        "MIMIC-IV-M002",
        "MIMIC-IV-Q002",
        "MIMIC-IV-S005",
@@ -13204,6 +13308,7 @@
        "MIMIC-IV-L010",
        "MIMIC-IV-L012",
        "MIMIC-IV-L014",
+       "MIMIC-IV-L018",
        "MIMIC-IV-M014",
        "MIMIC-IV-Q002",
        "MIMIC-IV-S005",
@@ -13240,6 +13345,7 @@
        "MIMIC-IV-L010",
        "MIMIC-IV-L012",
        "MIMIC-IV-L014",
+       "MIMIC-IV-L018",
        "MIMIC-IV-M014",
        "MIMIC-IV-Q002",
        "MIMIC-IV-S005",
@@ -13277,6 +13383,7 @@
        "MIMIC-IV-L010",
        "MIMIC-IV-L012",
        "MIMIC-IV-L014",
+       "MIMIC-IV-L018",
        "MIMIC-IV-M002",
        "MIMIC-IV-M003",
        "MIMIC-IV-M012",
@@ -13316,6 +13423,7 @@
        "MIMIC-IV-L010",
        "MIMIC-IV-L012",
        "MIMIC-IV-L014",
+       "MIMIC-IV-L018",
        "MIMIC-IV-M014",
        "MIMIC-IV-Q002",
        "MIMIC-IV-S005",
@@ -13351,6 +13459,7 @@
        "MIMIC-IV-L010",
        "MIMIC-IV-L012",
        "MIMIC-IV-L014",
+       "MIMIC-IV-L018",
        "MIMIC-IV-M014",
        "MIMIC-IV-Q002",
        "MIMIC-IV-S005",
@@ -13386,6 +13495,7 @@
        "MIMIC-IV-L010",
        "MIMIC-IV-L012",
        "MIMIC-IV-L014",
+       "MIMIC-IV-L018",
        "MIMIC-IV-M014",
        "MIMIC-IV-Q002",
        "MIMIC-IV-S005",
@@ -13421,6 +13531,7 @@
        "MIMIC-IV-L010",
        "MIMIC-IV-L012",
        "MIMIC-IV-L014",
+       "MIMIC-IV-L018",
        "MIMIC-IV-M014",
        "MIMIC-IV-Q002",
        "MIMIC-IV-S005",
@@ -13456,6 +13567,7 @@
        "MIMIC-IV-L010",
        "MIMIC-IV-L012",
        "MIMIC-IV-L014",
+       "MIMIC-IV-L018",
        "MIMIC-IV-M002",
        "MIMIC-IV-Q002",
        "MIMIC-IV-S005",
@@ -13493,6 +13605,7 @@
        "MIMIC-IV-L009",
        "MIMIC-IV-L010",
        "MIMIC-IV-L012",
+       "MIMIC-IV-L018",
        "MIMIC-IV-M013",
        "MIMIC-IV-Q002",
        "MIMIC-IV-S005",
@@ -18467,6 +18580,7 @@
        "MIMIC-IV-L009",
        "MIMIC-IV-L010",
        "MIMIC-IV-L012",
+       "MIMIC-IV-L018",
        "MIMIC-IV-M002",
        "MIMIC-IV-M013",
        "MIMIC-IV-Q002",
@@ -20560,6 +20674,36 @@
    "source_date": null,
    "accessed": "2026-12-08",
    "summary": "No pre-aggregation to fixed intervals: rows are individual charted or resulted values (though charting itself is roughly hourly)."
+  },
+  {
+   "id": "EV-1691",
+   "type": "code",
+   "url": "https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/blob/e86c2ba05a0f3901a8d37131d09ab7ab0bc1d52f/src/MIMIC_IV_MEDS/event_configs.yaml#L634-L651",
+   "title": "src/MIMIC_IV_MEDS/event_configs.yaml (the MESSY spec that is the whole ETL), icu/chartevents block",
+   "source": "Medical-Event-Data-Standard/MIMIC_IV_MEDS",
+   "source_date": "2026-12-08",
+   "accessed": "2026-12-14",
+   "summary": "Every chartevents row becomes ICU_CHART//{itemid}//{unit} at charttime, numeric_value valuenum, text_value value; no itemid filter. The spec has blocks for admissions, diagnoses_icd, drgcodes, emar, hcpcsevents, labevents, omr, patients, pharmacy, procedures_icd, transfers, icustays, chartevents, procedureevents, inputevents and outputevents, and none for hosp/poe or poe_detail."
+  },
+  {
+   "id": "EV-1692",
+   "type": "code",
+   "url": "https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iv/concepts/treatment/code_status.sql#L1-L65",
+   "title": "mimic-code mimic-iv/concepts/treatment/code_status.sql",
+   "source": "MIT-LCP/mimic-code",
+   "source_date": "2026-11-23",
+   "accessed": "2026-12-14",
+   "summary": "'There are five distinct values for the code status order in the ICU data': DNR / DNI, DNI (do not intubate), Comfort measures only, Full code, DNR (do not resuscitate); read from mimiciv_icu.chartevents itemid 223758. 'Provider order entry contains hospital wide orders for code status changes' (poe/poe_detail, order_type 'General Care', order_subtype 'Code status')."
+  },
+  {
+   "id": "EV-1693",
+   "type": "code",
+   "url": "https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iv/mapping/meas_chartevents_main.csv?plain=1#L118",
+   "title": "mimic-code mimic-iv/mapping/meas_chartevents_main.csv, itemid 223758",
+   "source": "MIT-LCP/mimic-code",
+   "source_date": "2026-11-23",
+   "accessed": "2026-12-14",
+   "summary": "Itemid 223758 'Code Status' is mapped to SNOMED 304251008 'Resuscitation status' (OMOP concept 4127294)."
   }
  ]
 }

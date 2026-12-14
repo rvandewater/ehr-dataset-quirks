@@ -443,3 +443,47 @@ evidence:
   summary: >-
     Trigger hospital_discharge; target window is a fixed 1,065 days after a 30-day gap; no predicate requires the
     subject's record to extend to the window end.
+- id: EV-1699
+  type: code
+  url: >-
+    https://github.com/danamouk/mimic-code/blob/d5670099bf100da326522427d3b51c62dce056d2/nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L200
+  title: 'mimic-code PR #1930 nw/concepts/concept_map/icu/procedureevents_to_snomed.csv, DNR item'
+  source: danamouk/mimic-code
+  source_date: '2026-04-01'
+  accessed: '2026-12-14'
+  summary: >-
+    northwestern-itemid 772190 'DO NOT RESUSCITATE (DNR)', closeMatch SNOMED 304253006 'Not for resuscitation'.
+- id: EV-1700
+  type: code
+  url: >-
+    https://github.com/danamouk/mimic-code/blob/d5670099bf100da326522427d3b51c62dce056d2/nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L73-L77
+  title: >-
+    mimic-code PR #1930 nw/concepts/concept_map/icu/procedureevents_to_snomed.csv, diet and NPO items
+  source: danamouk/mimic-code
+  source_date: '2026-04-01'
+  accessed: '2026-12-14'
+  summary: >-
+    Items 763150 'DIET', 777999 'NPO' (SNOMED 182923009 'Nil by mouth'), 775677 'CONSULT TO DIETARY', 724018 'DIET
+    INSTRUCTIONS TO NURSING'.
+- id: EV-1701
+  type: code
+  url: >-
+    https://github.com/danamouk/mimic-code/blob/d5670099bf100da326522427d3b51c62dce056d2/nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L303-L306
+  title: >-
+    mimic-code PR #1930 nw/concepts/concept_map/icu/procedureevents_to_snomed.csv, palliative-care consults
+  source: danamouk/mimic-code
+  source_date: '2026-04-01'
+  accessed: '2026-12-14'
+  summary: >-
+    Items 731347, 767361, 783684 and 763663, consults to palliative social worker, palliative medicine, palliative
+    medicine inpatient service and palliative care team (SNOMED 713281006 'Consultation for palliative care').
+- id: EV-1702
+  type: code
+  url: >-
+    https://github.com/danamouk/mimic-code/blob/d5670099bf100da326522427d3b51c62dce056d2/nw/concepts/concept_map/icu/procedureevents_to_snomed.csv?plain=1#L32
+  title: >-
+    mimic-code PR #1930 nw/concepts/concept_map/icu/procedureevents_to_snomed.csv, hospice consult
+  source: danamouk/mimic-code
+  source_date: '2026-04-01'
+  accessed: '2026-12-14'
+  summary: Item 795187 'CONSULT TO HOSPICE'.

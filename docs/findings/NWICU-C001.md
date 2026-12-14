@@ -37,6 +37,8 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
+- Related: [NWICU-L005](NWICU-L005.md) ([NWICU](../datasets/NWICU.md)) procedureevents holds care orders such as DNR, NPO, diet and palliative-care or hospice consults, emitted as ordinary PROCEDURE codes
+
 Other datasets with findings under [`coding:local-ids`](../problems/coding/local-ids.md) (17):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-S003](MIMIC-IV-S003.md) The MEDS-DEV hemoglobin and WBC predicates use rarely used lab itemids instead of the main hematology items; [MIMIC-IV-C001](MIMIC-IV-C001.md) Chart, lab and output items use local itemids; standard vocabularies come only from mimic-code maps with partial coverage; [MIMIC-IV-I008](MIMIC-IV-I008.md) v3.0 shipped with unintentionally changed lab itemids; anything built on v3.0 has a different lab vocabulary; [MIMIC-IV-Q003](MIMIC-IV-Q003.md) Lab values are copied into the ICU chart and heights are charted twice, so the same measurement appears under several codes

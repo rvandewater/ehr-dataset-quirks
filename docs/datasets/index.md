@@ -14,18 +14,18 @@ Every dataset with a MEDS ETL or a MEDS-DEV entry that was found on 2026-12-08. 
 
 | Dataset | Latest version | Host | MEDS ETL (latest release) | MEDS-DEV entry | Findings | High |
 |---|---|---|---|---|---|---|
-| [MIMIC-IV](MIMIC-IV.md) | 3.1 | PhysioNet | Medical-Event-Data-Standard/MIMIC_IV_MEDS (0.5.1) | MIMIC-IV | 72 | 8 |
+| [MIMIC-IV](MIMIC-IV.md) | 3.1 | PhysioNet | Medical-Event-Data-Standard/MIMIC_IV_MEDS (0.5.1) | MIMIC-IV | 73 | 8 |
 
 ## Intensive care
 
 | Dataset | Latest version | Host | MEDS ETL (latest release) | MEDS-DEV entry | Findings | High |
 |---|---|---|---|---|---|---|
-| [MIMIC-III](MIMIC-III.md) | 1.4 (mimiciii 1.4; mimic3-carevue 1.4) | PhysioNet | rvandewater/MIMIC_III_MEDS (0.0.2) | MIMIC-III-CareVue | 71 | 13 |
+| [MIMIC-III](MIMIC-III.md) | 1.4 (mimiciii 1.4; mimic3-carevue 1.4) | PhysioNet | rvandewater/MIMIC_III_MEDS (0.0.2) | MIMIC-III-CareVue | 72 | 13 |
 | [eICU-CRD](eICU.md) | 2.0 (demo 2.0.1) | PhysioNet | Medical-Event-Data-Standard/eICU_MEDS (0.5.0) | eICU | 80 | 17 |
 | [AmsterdamUMCdb](AUMCdb.md) | 1.0.2 | DANS Data Station Life Sciences (via Amsterdam Medical Data Science) | prockenschaub/AUMCdb_MEDS (0.4.0) | AUMCdb | 75 | 16 |
 | [HiRID](HiRID.md) | 1.1.1 | PhysioNet | rvandewater/HIRID_MEDS (0.3.0) | HIRID | 69 | 9 |
 | [SICdb](SICdb.md) | 1.0.8 | PhysioNet | rvandewater/SICdb_MEDS (0.4.0) | SICdb | 63 | 7 |
-| [NWICU](NWICU.md) | 0.1.0 | PhysioNet | rvandewater/NWICU_MEDS (1.2.0) | NWICU | 52 | 11 |
+| [NWICU](NWICU.md) | 0.1.0 | PhysioNet | rvandewater/NWICU_MEDS (1.2.0) | NWICU | 53 | 11 |
 | [PIC](PICdb.md) | 1.1.0 | PhysioNet | rvandewater/PICdb_MEDS (0.3.0) | PICdb | 45 | 9 |
 | [Zigong](Zigong.md) | 1.1 | PhysioNet | rvandewater/Zigong_MEDS (0.7.0) | Zigong | 44 | 13 |
 

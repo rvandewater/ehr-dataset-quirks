@@ -43,7 +43,7 @@ What this site does not cover, could not fetch, or could not verify. Absence of 
 
 ### MIMIC-IV
 
-72 findings: 59 verified, 12 inferred, 1 unverified.
+73 findings: 59 verified, 13 inferred, 1 unverified.
 
 - Exact number of lab rows with null storetime in v3.1 (results that the ETL would drop). (tried: ETL README and config, MIMIC docs, mimic-code issues; no public aggregate found. Non-public data were not inspected.)
 - Maintainer confirmation of the reported absence of inputevents/ingredientevents/procedureevents for 2020-2022 ICU stays (mimic-code #2187). (tried: Issue read on 2026-12-08; no maintainer reply. Finding marked unverified.)
@@ -62,7 +62,7 @@ What this site does not cover, could not fetch, or could not verify. Absence of 
 
 ### MIMIC-III
 
-71 findings: 59 verified, 11 inferred, 1 unverified.
+72 findings: 59 verified, 12 inferred, 1 unverified.
 
 - Unit strings actually recorded for the predicate items (e.g. whether every creatinine row is 'mg/dL', and the unit of CareVue SpO2 item 646) cannot be confirmed from public sources; this needs aggregate counts on the credentialed build. (tried: ETL config, MEDS-DEV predicates.yaml, MIMIC-III docs)
 - The values taken by admissions.discharge_location are not documented (mimic-code issue #525 is open); only 'DEAD/EXPIRED' was confirmed, from mimic-code SQL. (tried: mimic-website docs, mimic-code concepts)
@@ -121,6 +121,7 @@ What this site does not cover, could not fetch, or could not verify. Absence of 
 - The 42% temperature-missingness report (HIRID/HiRID_v1 issue 4) and the specimen source of the several potassium and sodium variable ids could not be confirmed from public sources (tried: GitHub issues, variable spreadsheet, ricu concept dictionary)
 - The 21 HIRID_MEDS pull requests were all listed, but only #11, #12, #18, #23 and #26 were read in full; ETL tests and the pre-0.1.0 pre_MEDS.py were not read (their behaviour is taken from issue #10 and DESIGN_DECISIONS.md) (tried: gh pr list, gh api)
 - GitHub MCP server was unavailable; all GitHub reading was done with the gh CLI (tried: gh)
+- loinc.org term pages (47279-5, 786-4) returned HTTP 403 to automated requests on 2026-12-14; LOINC term names for HiRID-C017 were read from the LOINC 2.83 table published in sumeds-ontologies v0.2.0 instead. (tried: loinc.org, sumeds-ontologies LOINC pack)
 - Unverified findings: [HiRID-M007](../findings/HiRID-M007.md)
 
 ### SICdb
@@ -142,7 +143,7 @@ What this site does not cover, could not fetch, or could not verify. Absence of 
 
 ### NWICU
 
-52 findings: 43 verified, 9 inferred.
+53 findings: 43 verified, 10 inferred.
 
 - No data-descriptor paper or preprint for NWICU was found; statements about column semantics rely on the PhysioNet page, an unmerged draft documentation PR (2023-2024, pre-release schema) and the ETL authors' reports. (tried: WebSearch, PhysioNet page, mimic-website repository)
 - The ETL repository has GitHub issues disabled, so only pull requests could be read (all 23 listed; #23, #12, #5, #4, #3, #2 read). (tried: gh issue list, gh pr list)
@@ -150,6 +151,7 @@ What this site does not cover, could not fetch, or could not verify. Absence of 
 - Reason why NWICU is not listed on first_24h abnormal-lab and elevated-creatinine tasks although predicates exist was not found in MEDS-DEV PRs read. (tried: MEDS-DEV PRs #324, #387, #419, task YAML comments)
 - Unit strings and specimen mix for potassium, glucose and SpO2 items are known only from a third-party mapping (itemids), not from MEDS-DEV or the ETL. (tried: WeavEHR mappings, MEDS-DEV predicates.yaml)
 - ricu, YAIB-cohorts and BlendedICU clones contain no NWICU configuration. (tried: grep of local clones)
+- An internal (non-public) audit of models trained on an NWICU MEDS build reported lab values that look rescaled (on a different scale from the units they carry). This cannot be checked from public sources: the PhysioNet page mentions no rescaling (it says lab fields were filtered and 'transformed both in structure and content' to fit MIMIC, and that implausible values may exist), and the NWICU_MEDS README and pull-request titles mention no such issue, so no finding was written. It may be one form of the implausible values of NWICU-Q002. (tried: PhysioNet page, NWICU_MEDS README, NWICU_MEDS pull-request list)
 
 ### INSPIRE
 

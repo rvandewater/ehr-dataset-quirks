@@ -636,6 +636,10 @@ gaps:
   tried: [gh pr list, gh api]
 - what: GitHub MCP server was unavailable; all GitHub reading was done with the gh CLI
   tried: [gh]
+- what: >-
+    loinc.org term pages (47279-5, 786-4) returned HTTP 403 to automated requests on 2026-12-14; LOINC term names
+    for HiRID-C017 were read from the LOINC 2.83 table published in sumeds-ontologies v0.2.0 instead.
+  tried: [loinc.org, sumeds-ontologies LOINC pack]
 sources_read:
 - {url: 'https://physionet.org/content/hirid/1.1.1/', type: landing-page, note: 'HiRID, a high time-resolution ICU
     dataset v1.1.1 (PhysioNet project page)'}
