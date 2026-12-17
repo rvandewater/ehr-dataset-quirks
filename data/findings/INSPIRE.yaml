@@ -242,21 +242,24 @@ findings:
   verification: unverified
   date_checked: '2026-12-09'
 - id: INSPIRE-M012
-  title: 14 of 99,900 MEDS subjects have no birth event
+  title: 14 of 99,900 subjects have diagnoses only, so no operation, birth, sex or race
   statement: >-
-    The committed statistics of the 1.3.0 build show 99,900 subjects, of which 99,886 have a MEDS_BIRTH. An ETL
-    issue reported the 14 subjects without a birth; their cause is not documented (the README counts 99,886 subjects
-    in operations, so the others would appear only in other tables). Age-dependent features are missing for them.
-  scope: etl
+    The committed statistics of the 1.3.0 build show 99,900 subjects, of which 99,886 have a MEDS_BIRTH. The other
+    14 have no operation at all: in 1.4.2 they appear only in the diagnosis table (in none of labs, medications,
+    vitals or ward_vitals), so the ETL, which derives birth, sex and race from operations, gives them none. All
+    99,886 subjects with operations have a non-null age in their first admission. Why the release holds diagnoses
+    of patients without an operation is not documented. They lack age-dependent features, and tasks indexed on an
+    admission or operation never select them.
+  scope: dataset
   dataset_version: 1.4.2
   etl_version: 1.3.0 (config read at commit eee739f, identical to the 1.3.0 tag)
   observed_in: [INSPIRE_MEDS@1.3.0]
   tables: [operations]
   tags: ['missing:linkage', 'quality:known-errors']
   severity: low
-  supported_by: [EV-0994, EV-0995, EV-0984]
-  verification: inferred
-  date_checked: '2026-12-09'
+  supported_by: [EV-0994, EV-0995, EV-0984, EV-1694]
+  verification: verified
+  date_checked: '2026-12-17'
 - id: INSPIRE-T001
   title: >-
     All times are minutes relative to each patient's first admission; there are no calendar dates at all

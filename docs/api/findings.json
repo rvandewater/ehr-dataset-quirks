@@ -37385,9 +37385,9 @@
    "dataset_title": "INSPIRE",
    "category": "Missing data",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-M012/",
-   "title": "14 of 99,900 MEDS subjects have no birth event",
-   "statement": "The committed statistics of the 1.3.0 build show 99,900 subjects, of which 99,886 have a MEDS_BIRTH. An ETL issue reported the 14 subjects without a birth; their cause is not documented (the README counts 99,886 subjects in operations, so the others would appear only in other tables). Age-dependent features are missing for them.",
-   "scope": "etl",
+   "title": "14 of 99,900 subjects have diagnoses only, so no operation, birth, sex or race",
+   "statement": "The committed statistics of the 1.3.0 build show 99,900 subjects, of which 99,886 have a MEDS_BIRTH. The other 14 have no operation at all: in 1.4.2 they appear only in the diagnosis table (in none of labs, medications, vitals or ward_vitals), so the ETL, which derives birth, sex and race from operations, gives them none. All 99,886 subjects with operations have a non-null age in their first admission. Why the release holds diagnoses of patients without an operation is not documented. They lack age-dependent features, and tasks indexed on an admission or operation never select them.",
+   "scope": "dataset",
    "dataset_version": "1.4.2",
    "etl_version": "1.3.0 (config read at commit eee739f, identical to the 1.3.0 tag)",
    "observed_in": [
@@ -37404,10 +37404,11 @@
    "supported_by": [
     "EV-0994",
     "EV-0995",
-    "EV-0984"
+    "EV-0984",
+    "EV-1694"
    ],
-   "verification": "inferred",
-   "date_checked": "2026-12-09",
+   "verification": "verified",
+   "date_checked": "2026-12-17",
    "evidence": [
     {
      "id": "EV-0994",
@@ -37438,6 +37439,16 @@
      "source_date": "2026-11-27",
      "accessed": "2026-12-09",
      "summary": "Every time column is an offset in minutes anchored per patient at their own first admission (min(admission_time) is 0 for all 99,886 subjects); each anchor is placed at the shared origin 2016-01-01, so absolute dates are not real and cannot be compared across subjects."
+    },
+    {
+     "id": "EV-1694",
+     "type": "issue",
+     "url": "https://github.com/rvandewater/INSPIRE_MEDS/issues/6#issuecomment-7811518013",
+     "title": "INSPIRE_MEDS issue #6, closing comment: the 14 subjects without a birth",
+     "source": "rvandewater/INSPIRE_MEDS",
+     "source_date": "2026-12-17",
+     "accessed": "2026-12-17",
+     "summary": "On 1.4.2, 99,886 of 99,900 subjects are in operations; the other 14 appear only in diagnosis. The 20 subjects with two first-admission ages 5 years apart get one birth since commit 22b8049 (release 1.0.0)."
     }
    ],
    "limits_capabilities": [

@@ -184,6 +184,14 @@ INSPIRE consists of six data tables (operations, diagnosis, vitals, ward_vitals,
 
 Problems: [`missing:modality`](../problems/missing/modality.md) · Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0991](../evidence/INSPIRE.md#EV-0991) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L101-L258](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L101-L258)), [EV-0992](../evidence/INSPIRE.md#EV-0992) ([rvandewater/INSPIRE_MEDS#1](https://github.com/rvandewater/INSPIRE_MEDS/issues/1)) · [finding page](../findings/INSPIRE-M010.md)
 
+#### INSPIRE-M012 · 14 of 99,900 subjects have diagnoses only, so no operation, birth, sex or race { #INSPIRE-M012 }
+
+<span class="sev sev-low">low</span> · scope: dataset · verified · version 1.4.2
+
+The committed statistics of the 1.3.0 build show 99,900 subjects, of which 99,886 have a MEDS_BIRTH. The other 14 have no operation at all: in 1.4.2 they appear only in the diagnosis table (in none of labs, medications, vitals or ward_vitals), so the ETL, which derives birth, sex and race from operations, gives them none. All 99,886 subjects with operations have a non-null age in their first admission. Why the release holds diagnoses of patients without an operation is not documented. They lack age-dependent features, and tasks indexed on an admission or operation never select them.
+
+Problems: [`missing:linkage`](../problems/missing/linkage.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-0994](../evidence/INSPIRE.md#EV-0994) ([rvandewater/INSPIRE_MEDS@eee739f: tests/regression/full_summary_stats.json](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/tests/regression/full_summary_stats.json)), [EV-0995](../evidence/INSPIRE.md#EV-0995) ([rvandewater/INSPIRE_MEDS#6](https://github.com/rvandewater/INSPIRE_MEDS/issues/6)), [EV-0984](../evidence/INSPIRE.md#EV-0984) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L68-L76](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L68-L76)), [EV-1694](../evidence/INSPIRE.md#EV-1694) ([rvandewater/INSPIRE_MEDS#6](https://github.com/rvandewater/INSPIRE_MEDS/issues/6#issuecomment-7811518013)) · [finding page](../findings/INSPIRE-M012.md)
+
 ### Time and structure
 
 #### INSPIRE-T001 · All times are minutes relative to each patient's first admission; there are no calendar dates at all { #INSPIRE-T001 }
@@ -706,14 +714,6 @@ VITALDB_CASE_ID has been an untimed (static) event since the first ETL release (
 
 Problems: [`leakage:future-info-static`](../problems/leakage/future-info-static.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-1002](../evidence/INSPIRE.md#EV-1002) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L440-L504](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L440-L504)), [EV-0991](../evidence/INSPIRE.md#EV-0991) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L101-L258](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L101-L258)), [EV-0992](../evidence/INSPIRE.md#EV-0992) ([rvandewater/INSPIRE_MEDS#1](https://github.com/rvandewater/INSPIRE_MEDS/issues/1)), [EV-1691](../evidence/INSPIRE.md#EV-1691) ([rvandewater/INSPIRE_MEDS#38](https://github.com/rvandewater/INSPIRE_MEDS/issues/38#issuecomment-7809162988)), [EV-1692](../evidence/INSPIRE.md#EV-1692) ([rvandewater/INSPIRE_MEDS#39](https://github.com/rvandewater/INSPIRE_MEDS/pull/39)), [EV-1693](../evidence/INSPIRE.md#EV-1693) ([rvandewater/INSPIRE_MEDS@b1374f4: src/INSPIRE_MEDS/configs/event_configs.yaml#L25-L29](https://github.com/rvandewater/INSPIRE_MEDS/blob/b1374f42dcf4168093be9bbeb4fef2c01fa792f2/src/INSPIRE_MEDS/configs/event_configs.yaml#L25-L29)) · [finding page](../findings/INSPIRE-L002.md)
 
-#### INSPIRE-M012 · 14 of 99,900 MEDS subjects have no birth event { #INSPIRE-M012 }
-
-<span class="sev sev-low">low</span> · scope: etl · inferred · version 1.4.2
-
-The committed statistics of the 1.3.0 build show 99,900 subjects, of which 99,886 have a MEDS_BIRTH. An ETL issue reported the 14 subjects without a birth; their cause is not documented (the README counts 99,886 subjects in operations, so the others would appear only in other tables). Age-dependent features are missing for them.
-
-Problems: [`missing:linkage`](../problems/missing/linkage.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-0994](../evidence/INSPIRE.md#EV-0994) ([rvandewater/INSPIRE_MEDS@eee739f: tests/regression/full_summary_stats.json](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/tests/regression/full_summary_stats.json)), [EV-0995](../evidence/INSPIRE.md#EV-0995) ([rvandewater/INSPIRE_MEDS#6](https://github.com/rvandewater/INSPIRE_MEDS/issues/6)), [EV-0984](../evidence/INSPIRE.md#EV-0984) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L68-L76](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L68-L76)) · [finding page](../findings/INSPIRE-M012.md)
-
 #### INSPIRE-T002 · The ETL anchors every patient's time zero at 2016-01-01, so all first admissions share one timestamp { #INSPIRE-T002 }
 
 <span class="sev sev-high">high</span> · scope: etl · verified · version 1.4.2
@@ -848,7 +848,7 @@ Notable issues, pull requests and discussions, newest first.
 | 2026-11-22 | [rvandewater/INSPIRE_MEDS#32](https://github.com/rvandewater/INSPIRE_MEDS/issues/32): ICU stays linked to the wrong operation in 1.4.2 (16.7% of stays): flag them, or wait for v1.5 | open | Counts of mislinked ICU stays; downstream SHAP symptom. | [INSPIRE-Q001](../findings/INSPIRE-Q001.md) [INSPIRE-L003](../findings/INSPIRE-L003.md) |
 | 2026-11-21 | [rvandewater/INSPIRE_MEDS#31](https://github.com/rvandewater/INSPIRE_MEDS/issues/31): unit holds scale descriptions (0/1, 1/2/3/4, ...) for 7 ward-vital codes; 2 codes have no unit and no public source | open | Scale strings as units; quantile rounding visible. | [INSPIRE-C005](../findings/INSPIRE-C005.md) [INSPIRE-M004](../findings/INSPIRE-M004.md) |
 | 2026-11-21 | [rvandewater/INSPIRE_MEDS#30](https://github.com/rvandewater/INSPIRE_MEDS/issues/30): 71 diagnosis codes without a description: WHO ICD-10/KCD categories that ICD-10-CM does not have | open | Confirmation that diagnoses are KCD and date-only. | [INSPIRE-C001](../findings/INSPIRE-C001.md) [INSPIRE-T003](../findings/INSPIRE-T003.md) |
-| 2026-08-08 | [rvandewater/INSPIRE_MEDS#6](https://github.com/rvandewater/INSPIRE_MEDS/issues/6): 20 subjects get two MEDS_BIRTH events, exactly 5 years apart (age-band boundary) | open | Age bands differ across a patient's operations; 14 subjects without birth. | [INSPIRE-M012](../findings/INSPIRE-M012.md) [INSPIRE-T006](../findings/INSPIRE-T006.md) |
+| 2026-08-08 | [rvandewater/INSPIRE_MEDS#6](https://github.com/rvandewater/INSPIRE_MEDS/issues/6): 20 subjects get two MEDS_BIRTH events, exactly 5 years apart (age-band boundary) | closed | Age bands differ across a patient's operations; one birth and one death per subject since 1.0.0 (commit 22b8049). Closed 2026-12-17; the 14 subjects without a birth have diagnoses only. | [INSPIRE-M012](../findings/INSPIRE-M012.md) [INSPIRE-T006](../findings/INSPIRE-T006.md) |
 | 2026-07-20 | [Medical-Event-Data-Standard/MEDS-DEV#320](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/320): Add INSPIRE dataset - task-contract predicates + INSPIRE-MEDS 0.1.0 | merged | Original predicates matched zero events; no ED. | [INSPIRE-S004](../findings/INSPIRE-S004.md) |
 | 2025-10-21 | [rvandewater/INSPIRE_MEDS#1](https://github.com/rvandewater/INSPIRE_MEDS/issues/1): Case IDs are being tracked as codes | closed | Identifier rows exist as codes. | [INSPIRE-L002](../findings/INSPIRE-L002.md) |
 
@@ -911,4 +911,4 @@ What could not be fetched or verified for this dataset.
 
 ## Evidence
 
-The 37 evidence records of this dataset are listed on [its evidence page](../evidence/INSPIRE.md).
+The 38 evidence records of this dataset are listed on [its evidence page](../evidence/INSPIRE.md).

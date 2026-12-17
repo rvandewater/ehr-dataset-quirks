@@ -8,7 +8,7 @@ description: Evidence records for INSPIRE.
 
 # Evidence: INSPIRE
 
-37 records for [INSPIRE](../datasets/INSPIRE.md). Dates are those of the source and of access.
+38 records for [INSPIRE](../datasets/INSPIRE.md). Dates are those of the source and of access.
 
 ### EV-0980 · INSPIRE, a publicly available research dataset for perioperative medicine v1.4.2, PhysioNet project page { #EV-0980 }
 
@@ -48,7 +48,7 @@ Used by: supports [INSPIRE-M004](../findings/INSPIRE-M004.md) (All measured valu
 
 Every time column is an offset in minutes anchored per patient at their own first admission (min(admission_time) is 0 for all 99,886 subjects); each anchor is placed at the shared origin 2016-01-01, so absolute dates are not real and cannot be compared across subjects.
 
-Used by: supports [INSPIRE-M001](../findings/INSPIRE-M001.md) (The public release is a random 50% of eligible patients of one hospital, adults 18 to 90 having anaesthesia for surgery); supports [INSPIRE-M012](../findings/INSPIRE-M012.md) (14 of 99,900 MEDS subjects have no birth event); supports [INSPIRE-T001](../findings/INSPIRE-T001.md) (All times are minutes relative to each patient's first admission; there are no calendar dates at all); supports [INSPIRE-T002](../findings/INSPIRE-T002.md) (The ETL anchors every patient's time zero at 2016-01-01, so all first admissions share one timestamp); [INSPIRE](../datasets/INSPIRE.md) provides [Hospital admission event](../capabilities/hospital_admission.md); [INSPIRE](../datasets/INSPIRE.md) provides [Absolute timestamps](../capabilities/absolute_time.md)
+Used by: supports [INSPIRE-M001](../findings/INSPIRE-M001.md) (The public release is a random 50% of eligible patients of one hospital, adults 18 to 90 having anaesthesia for surgery); supports [INSPIRE-M012](../findings/INSPIRE-M012.md) (14 of 99,900 subjects have diagnoses only, so no operation, birth, sex or race); supports [INSPIRE-T001](../findings/INSPIRE-T001.md) (All times are minutes relative to each patient's first admission; there are no calendar dates at all); supports [INSPIRE-T002](../findings/INSPIRE-T002.md) (The ETL anchors every patient's time zero at 2016-01-01, so all first admissions share one timestamp); [INSPIRE](../datasets/INSPIRE.md) provides [Hospital admission event](../capabilities/hospital_admission.md); [INSPIRE](../datasets/INSPIRE.md) provides [Absolute timestamps](../capabilities/absolute_time.md)
 
 ### EV-0985 · INSPIRE_MEDS PR #37 (merged 2026-12-17): Place an operation's codes at its OR entry, not at 00:00 of its date { #EV-0985 }
 
@@ -128,7 +128,7 @@ Used by: supports [INSPIRE-L001](../findings/INSPIRE-L001.md) (Death information
 
 Aggregates: 99,900 subjects, 99,886 with a birth, 13,323 with a death, 19,783,903 events, 140,714,606 measurements, 4,515 codes; follow-up days p50 196.5, p95 1,434.6, p99 2,804.
 
-Used by: supports [INSPIRE-L001](../findings/INSPIRE-L001.md) (Death information has two sources with different meaning: EMR in-hospital time and national registration date); supports [INSPIRE-M012](../findings/INSPIRE-M012.md) (14 of 99,900 MEDS subjects have no birth event); supports [INSPIRE-S005](../findings/INSPIRE-S005.md) (Diagnosis-based tasks treat KCD three-character codes as ICD-10-CM and ignore the short follow-up for non-death events); [INSPIRE](../datasets/INSPIRE.md) provides [Birth event](../capabilities/birth.md); [INSPIRE](../datasets/INSPIRE.md) provides [End of record and censoring](../capabilities/end_of_record.md); [INSPIRE](../datasets/INSPIRE.md) provides [Cohort size and prevalence caveats](../capabilities/cohort_size_caveats.md)
+Used by: supports [INSPIRE-L001](../findings/INSPIRE-L001.md) (Death information has two sources with different meaning: EMR in-hospital time and national registration date); supports [INSPIRE-M012](../findings/INSPIRE-M012.md) (14 of 99,900 subjects have diagnoses only, so no operation, birth, sex or race); supports [INSPIRE-S005](../findings/INSPIRE-S005.md) (Diagnosis-based tasks treat KCD three-character codes as ICD-10-CM and ignore the short follow-up for non-death events); [INSPIRE](../datasets/INSPIRE.md) provides [Birth event](../capabilities/birth.md); [INSPIRE](../datasets/INSPIRE.md) provides [End of record and censoring](../capabilities/end_of_record.md); [INSPIRE](../datasets/INSPIRE.md) provides [Cohort size and prevalence caveats](../capabilities/cohort_size_caveats.md)
 
 ### EV-0995 · INSPIRE_MEDS issue #6 (open): 20 subjects get two MEDS_BIRTH events, exactly 5 years apart (age-band boundary) { #EV-0995 }
 
@@ -136,7 +136,7 @@ Used by: supports [INSPIRE-L001](../findings/INSPIRE-L001.md) (Death information
 
 Before the subject-table pre-stage, 20 subjects had two births and 20 two deaths; 14 of 99,900 subjects have no birth event.
 
-Used by: supports [INSPIRE-M012](../findings/INSPIRE-M012.md) (14 of 99,900 MEDS subjects have no birth event)
+Used by: supports [INSPIRE-M012](../findings/INSPIRE-M012.md) (14 of 99,900 subjects have diagnoses only, so no operation, birth, sex or race)
 
 ### EV-0996 · INSPIRE_MEDS PR #35 (open draft): code diagnoses as KCD, DIAGNOSIS//KCD//UNK//&lt;code> { #EV-0996 }
 
@@ -305,3 +305,11 @@ Used by: supports [INSPIRE-L002](../findings/INSPIRE-L002.md) (Each operation ad
 The first release already emits VITALDB_CASE_ID with time null (a static row).
 
 Used by: supports [INSPIRE-L002](../findings/INSPIRE-L002.md) (Each operation adds a static VITALDB_CASE_ID row, so static rows reveal how many operations a patient will have)
+
+### EV-1694 · INSPIRE_MEDS issue #6, closing comment: the 14 subjects without a birth { #EV-1694 }
+
+*issue* · rvandewater/INSPIRE_MEDS, dated 2026-12-17 · accessed 2026-12-17 · <https://github.com/rvandewater/INSPIRE_MEDS/issues/6#issuecomment-7811518013>
+
+On 1.4.2, 99,886 of 99,900 subjects are in operations; the other 14 appear only in diagnosis. The 20 subjects with two first-admission ages 5 years apart get one birth since commit 22b8049 (release 1.0.0).
+
+Used by: supports [INSPIRE-M012](../findings/INSPIRE-M012.md) (14 of 99,900 subjects have diagnoses only, so no operation, birth, sex or race)

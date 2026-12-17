@@ -25036,6 +25036,21 @@
    "sourceName": "rvandewater/INSPIRE_MEDS"
   },
   {
+   "id": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1694",
+   "type": [
+    "prov:Entity",
+    "q:Evidence",
+    "schema:DiscussionForumPosting"
+   ],
+   "name": "INSPIRE_MEDS issue #6, closing comment: the 14 subjects without a birth",
+   "description": "On 1.4.2, 99,886 of 99,900 subjects are in operations; the other 14 appear only in diagnosis. The 20 subjects with two first-admission ages 5 years apart get one birth since commit 22b8049 (release 1.0.0).",
+   "dateAccessed": "2026-12-17",
+   "datePublished": "2026-12-17",
+   "evidenceType": "issue",
+   "url": "https://github.com/rvandewater/INSPIRE_MEDS/issues/6#issuecomment-7811518013",
+   "sourceName": "rvandewater/INSPIRE_MEDS"
+  },
+  {
    "id": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/K-MIMIC/#EV-1632",
    "type": [
     "prov:Entity",
@@ -69644,14 +69659,14 @@
     "schema:Claim",
     "q:Finding"
    ],
-   "name": "14 of 99,900 MEDS subjects have no birth event",
-   "description": "The committed statistics of the 1.3.0 build show 99,900 subjects, of which 99,886 have a MEDS_BIRTH. An ETL issue reported the 14 subjects without a birth; their cause is not documented (the README counts 99,886 subjects in operations, so the others would appear only in other tables). Age-dependent features are missing for them.",
+   "name": "14 of 99,900 subjects have diagnoses only, so no operation, birth, sex or race",
+   "description": "The committed statistics of the 1.3.0 build show 99,900 subjects, of which 99,886 have a MEDS_BIRTH. The other 14 have no operation at all: in 1.4.2 they appear only in the diagnosis table (in none of labs, medications, vitals or ward_vitals), so the ETL, which derives birth, sex and race from operations, gives them none. All 99,886 subjects with operations have a non-null age in their first admission. Why the release holds diagnoses of patients without an operation is not documented. They lack age-dependent features, and tasks indexed on an admission or operation never select them.",
    "notation": "INSPIRE-M012",
    "severity": "low",
-   "scope": "etl",
-   "verification": "inferred",
+   "scope": "dataset",
+   "verification": "verified",
    "category": "Missing data",
-   "dateChecked": "2026-12-09",
+   "dateChecked": "2026-12-17",
    "about": [
     "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/INSPIRE/",
     "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/INSPIRE/#version-1.4.2",
@@ -69664,7 +69679,8 @@
    "supportedBy": [
     "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-0994",
     "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-0995",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-0984"
+    "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-0984",
+    "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1694"
    ],
    "observedIn": [
     "https://www.rpvandewater.com/ehr-dataset-quirks/etls/#INSPIRE_MEDS-1.3.0"

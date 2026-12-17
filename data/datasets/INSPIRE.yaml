@@ -282,10 +282,12 @@ issue_log:
   repo: rvandewater/INSPIRE_MEDS
   number: 6
   kind: issue
-  state: open
+  state: closed
   url: https://github.com/rvandewater/INSPIRE_MEDS/issues/6
   title: 20 subjects get two MEDS_BIRTH events, exactly 5 years apart (age-band boundary)
-  takeaway: Age bands differ across a patient's operations; 14 subjects without birth.
+  takeaway: >-
+    Age bands differ across a patient's operations; one birth and one death per subject since 1.0.0 (commit 22b8049).
+    Closed 2026-12-17; the 14 subjects without a birth have diagnoses only.
   findings: [INSPIRE-M012, INSPIRE-T006]
 - date: '2026-07-20'
   repo: Medical-Event-Data-Standard/MEDS-DEV
@@ -485,7 +487,7 @@ sources_read:
 - url: https://github.com/rvandewater/INSPIRE_MEDS/issues/6
   type: issue
   note: >-
-    INSPIRE_MEDS issue #6 (open): 20 subjects get two MEDS_BIRTH events, exactly 5 years apart (age-band boundary)
+    INSPIRE_MEDS issue #6 (closed): 20 subjects get two MEDS_BIRTH events, exactly 5 years apart (age-band boundary)
 - {url: 'https://github.com/rvandewater/INSPIRE_MEDS/issues/1', type: issue, note: 'INSPIRE_MEDS issue #1 (closed):
     Case IDs are being tracked as codes'}
 - url: >-

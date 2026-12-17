@@ -3,7 +3,7 @@
  "last_checked": "2026-12-17",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "schema": "api/evidence.schema.json",
- "count": 1693,
+ "count": 1694,
  "evidence": [
   {
    "id": "EV-1242",
@@ -7312,6 +7312,21 @@
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1693",
    "supports": [
     "INSPIRE-L002"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1694",
+   "type": "issue",
+   "url": "https://github.com/rvandewater/INSPIRE_MEDS/issues/6#issuecomment-7811518013",
+   "title": "INSPIRE_MEDS issue #6, closing comment: the 14 subjects without a birth",
+   "source": "rvandewater/INSPIRE_MEDS",
+   "source_date": "2026-12-17",
+   "accessed": "2026-12-17",
+   "summary": "On 1.4.2, 99,886 of 99,900 subjects are in operations; the other 14 appear only in diagnosis. The 20 subjects with two first-admission ages 5 years apart get one birth since commit 22b8049 (release 1.0.0).",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1694",
+   "supports": [
+    "INSPIRE-M012"
    ],
    "contradicts": []
   },

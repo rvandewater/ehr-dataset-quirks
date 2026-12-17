@@ -1087,7 +1087,7 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
 
 ## INSPIRE
 
-??? note "45 sources"
+??? note "46 sources"
 
     - *landing-page* [physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/): INSPIRE, a publicly available research dataset for perioperative medicine v1.4.2, PhysioNet project page
     - *paper* [europepmc.org/article/PMC/PMC11192876](https://europepmc.org/article/PMC/PMC11192876): Lim et al. INSPIRE, a publicly available research dataset for perioperative medicine. Sci Data 2024;11:655 (full text via Europe PMC, doi:10.1038/s41597-024-03517-4)
@@ -1116,7 +1116,7 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
     - *issue* [rvandewater/INSPIRE_MEDS#32](https://github.com/rvandewater/INSPIRE_MEDS/issues/32): INSPIRE_MEDS issue #32 (open): ICU stays linked to the wrong operation in 1.4.2 (16.7% of stays)
     - *issue* [rvandewater/INSPIRE_MEDS#31](https://github.com/rvandewater/INSPIRE_MEDS/issues/31): INSPIRE_MEDS issue #31 (open): unit holds scale descriptions (0/1, 1/2/3/4, ...) for 7 ward-vital codes; 2 codes have no unit
     - *issue* [rvandewater/INSPIRE_MEDS#30](https://github.com/rvandewater/INSPIRE_MEDS/issues/30): INSPIRE_MEDS issue #30 (open): 71 diagnosis codes without a description: WHO ICD-10/KCD categories that ICD-10-CM does not have
-    - *issue* [rvandewater/INSPIRE_MEDS#6](https://github.com/rvandewater/INSPIRE_MEDS/issues/6): INSPIRE_MEDS issue #6 (open): 20 subjects get two MEDS_BIRTH events, exactly 5 years apart (age-band boundary)
+    - *issue* [rvandewater/INSPIRE_MEDS#6](https://github.com/rvandewater/INSPIRE_MEDS/issues/6): INSPIRE_MEDS issue #6 (closed): 20 subjects get two MEDS_BIRTH events, exactly 5 years apart (age-band boundary)
     - *issue* [rvandewater/INSPIRE_MEDS#1](https://github.com/rvandewater/INSPIRE_MEDS/issues/1): INSPIRE_MEDS issue #1 (closed): Case IDs are being tracked as codes
     - *code* [Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPIRE/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPIRE/predicates.yaml): MEDS-DEV datasets/INSPIRE/predicates.yaml
     - *docs* [Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPIRE/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPIRE/README.md): MEDS-DEV datasets/INSPIRE/README.md
@@ -1134,6 +1134,7 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
     - *code* [Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/readmission/hospital/30d.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/readmission/hospital/30d.yaml): MEDS-DEV task readmission/hospital/30d
     - *issue* [rvandewater/INSPIRE_MEDS#38](https://github.com/rvandewater/INSPIRE_MEDS/issues/38#issuecomment-7809162988): INSPIRE_MEDS issue #38, comment: measured effect on MEDS-DEV readmission/hospital/30d
     - *code* [rvandewater/INSPIRE_MEDS@b1374f4: src/INSPIRE_MEDS/configs/event_configs.yaml#L25-L29](https://github.com/rvandewater/INSPIRE_MEDS/blob/b1374f42dcf4168093be9bbeb4fef2c01fa792f2/src/INSPIRE_MEDS/configs/event_configs.yaml#L25-L29): INSPIRE_MEDS 0.0.1 event_configs.yaml, case_id block
+    - *issue* [rvandewater/INSPIRE_MEDS#6](https://github.com/rvandewater/INSPIRE_MEDS/issues/6#issuecomment-7811518013): INSPIRE_MEDS issue #6, closing comment: the 14 subjects without a birth
 
 ## MOVER
 

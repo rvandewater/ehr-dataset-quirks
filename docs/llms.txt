@@ -1,6 +1,6 @@
 # EHR dataset quirks
 
-> Sourced catalogue of the particularities (information leakage, missing data, time representation, coding, data quality, ETL choices, MEDS-DEV status, task-definition support) of public and credentialed EHR datasets that have ETLs to the Medical Event Data Standard (MEDS). Every finding is a record with a stable ID, problems (tags), severity, evidence records and a verification status. 21 datasets, 1005 findings, 1693 evidence records, last checked 2026-12-17.
+> Sourced catalogue of the particularities (information leakage, missing data, time representation, coding, data quality, ETL choices, MEDS-DEV status, task-definition support) of public and credentialed EHR datasets that have ETLs to the Medical Event Data Standard (MEDS). Every finding is a record with a stable ID, problems (tags), severity, evidence records and a verification status. 21 datasets, 1005 findings, 1694 evidence records, last checked 2026-12-17.
 
 Use `api/findings.json` for all findings, `api/datasets/<id>.json` for one dataset, `api/matrix.json` for the dataset × problem status, `api/tasks.json` and `api/capabilities.json` for task definition, `api/graph.json` or `api/graph.jsonld` for the whole graph, and `llms-full.txt` for everything as plain text. `not-assessed` and a missing capability record mean unknown. Findings marked `inferred` were concluded from code, not stated in a source.
 
