@@ -33,7 +33,7 @@ Every dataset with a MEDS ETL or a MEDS-DEV entry that was found on 2026-12-08. 
 
 | Dataset | Latest version | Host | MEDS ETL (latest release) | MEDS-DEV entry | Findings | High |
 |---|---|---|---|---|---|---|
-| [INSPIRE](INSPIRE.md) | 1.4.2 | PhysioNet | rvandewater/INSPIRE_MEDS (1.3.0) | INSPIRE | 47 | 12 |
+| [INSPIRE](INSPIRE.md) | 1.4.2 | PhysioNet | rvandewater/INSPIRE_MEDS (1.3.0) | INSPIRE | 46 | 12 |
 | [MOVER](MOVER.md) | unversioned (DOI 10.24432/C5VS5G) | UC Irvine (mover.ics.uci.edu) | HowieRosier/MOVER_MEDS (0.1.0) | MOVER | 52 | 7 |
 
 ## Emergency department

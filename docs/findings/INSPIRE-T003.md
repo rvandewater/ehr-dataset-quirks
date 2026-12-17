@@ -15,7 +15,7 @@ tags:
 
 <span class="sev sev-high">high</span> · scope: dataset · verified · checked 2026-12-09
 
-diagnosis.chart_time is 00:00 of the diagnosis date recorded in the EMR (every row), not the time the diagnosis was made, and a diagnosis entered at or after discharge can carry a late date. Diagnoses have no admission id. By date, 9.2% of rows fall within one of the patient's admissions, 4.8% within 7 days after a discharge, 24.1% before the first admission and the rest are outpatient-dated. The INSPIRE team recommends not using an admission's diagnoses as features during that admission. ETL 1.3.0 emits them at 00:00, i.e. before everything else that day.
+diagnosis.chart_time is 00:00 of the diagnosis date recorded in the EMR (every row), not the time the diagnosis was made, and a diagnosis entered at or after discharge can carry a late date. Diagnoses have no admission id. By date, 9.2% of rows fall within one of the patient's admissions, 4.8% within 7 days after a discharge, 24.1% before the first admission and the rest are outpatient-dated. The INSPIRE team recommends not using an admission's diagnoses as features during that admission. ETL 1.3.0 emits them at 00:00, i.e. before everything else that day; main since pull request #37 (merged 2026-12-17, unreleased) at 23:59:59, after everything else that day.
 
 **Mitigation.** Exclude diagnosis codes dated within the index admission from inputs, or predict only after discharge.
 
@@ -53,7 +53,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-- Related: [INSPIRE-E003](INSPIRE-E003.md) ([INSPIRE](../datasets/INSPIRE.md)) Pending change: operation attributes move to OR_IN / OR_OUT and diagnoses to 23:59:59 of their date
+- Related: [INSPIRE-E003](INSPIRE-E003.md) ([INSPIRE](../datasets/INSPIRE.md)) Unreleased change on main: operation attributes move to OR_IN / OR_OUT and diagnoses to 23:59:59 of their date
 - Related: [INSPIRE-L004](INSPIRE-L004.md) ([INSPIRE](../datasets/INSPIRE.md)) Phenotyping from discharge-time diagnoses leaked on INSPIRE as on other datasets
 - Same problem: [OMOP-L003](OMOP-L003.md) ([OMOP route (generic)](../datasets/OMOP.md)) The CDM has two conventions for an unknown time (00:00:00 or NULL); midnight-filled sources leak unless midnight_is_unknown_time is set. Unknown times are stored as midnight, placing events before the rest of their day.
 
@@ -75,7 +75,7 @@ Other datasets with findings under [`time:date-only`](../problems/time/date-only
 - [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-T001](Synthetic-SNUH-T001.md) The export has dates only: every *_datetime column is empty; [Synthetic-SNUH-S004](Synthetic-SNUH-S004.md) A stay ending on the admission day spans 00:00 to 23:59:59, and length of stay is counted in whole days; [Synthetic-SNUH-T002](Synthetic-SNUH-T002.md) Identical same-day events collapse: events of the same code and value on one date are kept once; [Synthetic-SNUH-T004](Synthetic-SNUH-T004.md) Birth is built from year, month and day of birth at 00:00; all data lie in 2021-2025
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L003](OMOP-L003.md) The CDM has two conventions for an unknown time (00:00:00 or NULL); midnight-filled sources leak unless midnight_is_unknown_time is set; [OMOP-L007](OMOP-L007.md) Deaths without a time are placed at 23:59:59, after any same-day discharge; [OMOP-S002](OMOP-S002.md) What an OMOP source means for ACES tasks: which events are timed decides which tasks are valid; [OMOP-T001](OMOP-T001.md) Time rules of 0.7.0: unknown times go to 23:59:59 for point events and ends, 00:00 for visit and period starts
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-L001](MEDS-DEV-L001.md) In-hospital mortality tasks miss deaths stamped after the discharge that ends the stay; [MEDS-DEV-L003](MEDS-DEV-L003.md) With date-only deaths, post-discharge mortality counts in-hospital deaths and the dead stay in discharge cohorts; [MEDS-DEV-E004](MEDS-DEV-E004.md) meds_etl's OMOP converter places date-only times at 23:59:59 and writes no subject splits
-- *This dataset*: [INSPIRE-T004](INSPIRE-T004.md), [INSPIRE-T005](INSPIRE-T005.md), [INSPIRE-T007](INSPIRE-T007.md)
+- *This dataset*: [INSPIRE-T005](INSPIRE-T005.md), [INSPIRE-T007](INSPIRE-T007.md)
 
 Other datasets with findings under [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) (18):
 
@@ -97,7 +97,7 @@ Other datasets with findings under [`time:placeholder-timestamps`](../problems/t
 - [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-T001](Synthetic-SNUH-T001.md) The export has dates only: every *_datetime column is empty
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L003](OMOP-L003.md) The CDM has two conventions for an unknown time (00:00:00 or NULL); midnight-filled sources leak unless midnight_is_unknown_time is set; [OMOP-T001](OMOP-T001.md) Time rules of 0.7.0: unknown times go to 23:59:59 for point events and ends, 00:00 for visit and period starts; [OMOP-T002](OMOP-T002.md) meds_etl: person demographics as events at birth; birth from birth_datetime or year/month/day defaulting to 1 January
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-L003](MEDS-DEV-L003.md) With date-only deaths, post-discharge mortality counts in-hospital deaths and the dead stay in discharge cohorts; [MEDS-DEV-E004](MEDS-DEV-E004.md) meds_etl's OMOP converter places date-only times at 23:59:59 and writes no subject splits
-- *This dataset*: [INSPIRE-T004](INSPIRE-T004.md), [INSPIRE-T005](INSPIRE-T005.md)
+- *This dataset*: [INSPIRE-T005](INSPIRE-T005.md)
 
 Other datasets with findings under [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) (17):
 

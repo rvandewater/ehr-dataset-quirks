@@ -71,7 +71,7 @@ Evidence: [EV-1003](../../evidence/INSPIRE.md#EV-1003) [INSPIRE_MEDS issue #32 (
 
 **[INSPIRE-Q003](../../findings/INSPIRE-Q003.md)** <span class="sev sev-low">low</span> *dataset, verified* · **81,950 diagnosis rows are exact duplicates; 2,212 diagnosis rows are dated after the patient's death.** A full build has 2,382,670 diagnosis events from 2,464,620 raw rows because 81,950 rows repeat another row exactly. With diagnoses at their date, 1,476 rows are dated after the subject's MEDS_DEATH in 1.3.0 (2,212 rows of 854 patients once day-of-death diagnoses are moved to the end of the day).
 
-Evidence: [EV-0985](../../evidence/INSPIRE.md#EV-0985) [INSPIRE_MEDS PR #37 (open): Place an operation's codes at its OR entry, not at 00:00 of its date](https://github.com/rvandewater/INSPIRE_MEDS/pull/37)
+Evidence: [EV-0985](../../evidence/INSPIRE.md#EV-0985) [INSPIRE_MEDS PR #37 (merged 2026-12-17): Place an operation's codes at its OR entry, not at 00:00 of its date](https://github.com/rvandewater/INSPIRE_MEDS/pull/37)
 
 ### MOVER { #MOVER }
 

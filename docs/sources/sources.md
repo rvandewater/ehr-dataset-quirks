@@ -1087,7 +1087,7 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
 
 ## INSPIRE
 
-??? note "42 sources"
+??? note "45 sources"
 
     - *landing-page* [physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/): INSPIRE, a publicly available research dataset for perioperative medicine v1.4.2, PhysioNet project page
     - *paper* [europepmc.org/article/PMC/PMC11192876](https://europepmc.org/article/PMC/PMC11192876): Lim et al. INSPIRE, a publicly available research dataset for perioperative medicine. Sci Data 2024;11:655 (full text via Europe PMC, doi:10.1038/s41597-024-03517-4)
@@ -1110,7 +1110,8 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
     - *code* [rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/pre_MEDS.py](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/pre_MEDS.py): src/INSPIRE_MEDS/pre_MEDS.py (inspire_subject_table pre-stage)
     - *code* [rvandewater/INSPIRE_MEDS@eee739f: tests/regression/full_summary_stats.json](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/tests/regression/full_summary_stats.json): tests/regression/full_summary_stats.json, committed aggregate statistics of the full INSPIRE 1.4.2 build with ETL 1.3.0
     - *release-notes* [github.com/rvandewater/INSPIRE_MEDS/releases](https://github.com/rvandewater/INSPIRE_MEDS/releases): INSPIRE_MEDS releases (0.0.1 ... 1.3.0)
-    - *pr* [rvandewater/INSPIRE_MEDS#37](https://github.com/rvandewater/INSPIRE_MEDS/pull/37): INSPIRE_MEDS PR #37 (open): Place an operation's codes at its OR entry, not at 00:00 of its date
+    - *pr* [rvandewater/INSPIRE_MEDS#37](https://github.com/rvandewater/INSPIRE_MEDS/pull/37): INSPIRE_MEDS PR #37 (merged 2026-12-17): Place an operation's codes at its OR entry, not at 00:00 of its date
+    - *pr* [rvandewater/INSPIRE_MEDS#39](https://github.com/rvandewater/INSPIRE_MEDS/pull/39): INSPIRE_MEDS PR #39 (open): Time VITALDB_CASE_ID at its operation's OR entry, not as a static row
     - *pr* [rvandewater/INSPIRE_MEDS#35](https://github.com/rvandewater/INSPIRE_MEDS/pull/35): INSPIRE_MEDS PR #35 (open draft): code diagnoses as KCD, DIAGNOSIS//KCD//UNK//&lt;code>
     - *issue* [rvandewater/INSPIRE_MEDS#32](https://github.com/rvandewater/INSPIRE_MEDS/issues/32): INSPIRE_MEDS issue #32 (open): ICU stays linked to the wrong operation in 1.4.2 (16.7% of stays)
     - *issue* [rvandewater/INSPIRE_MEDS#31](https://github.com/rvandewater/INSPIRE_MEDS/issues/31): INSPIRE_MEDS issue #31 (open): unit holds scale descriptions (0/1, 1/2/3/4, ...) for 7 ward-vital codes; 2 codes have no unit
@@ -1131,6 +1132,8 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
     - *issue* [mmcdermott/MEDS_extract#312](https://github.com/mmcdermott/MEDS_extract/issues/312): MEDS_extract issue #312 (open): Literal codes need per-event metadata: MEDS_DEATH has a different definition in each ETL
     - *code* [Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/mortality/in_hospital/after_first_surgery.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/in_hospital/after_first_surgery.yaml): MEDS-DEV task mortality/in_hospital/after_first_surgery
     - *code* [Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/readmission/hospital/30d.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/readmission/hospital/30d.yaml): MEDS-DEV task readmission/hospital/30d
+    - *issue* [rvandewater/INSPIRE_MEDS#38](https://github.com/rvandewater/INSPIRE_MEDS/issues/38#issuecomment-7809162988): INSPIRE_MEDS issue #38, comment: measured effect on MEDS-DEV readmission/hospital/30d
+    - *code* [rvandewater/INSPIRE_MEDS@b1374f4: src/INSPIRE_MEDS/configs/event_configs.yaml#L25-L29](https://github.com/rvandewater/INSPIRE_MEDS/blob/b1374f42dcf4168093be9bbeb4fef2c01fa792f2/src/INSPIRE_MEDS/configs/event_configs.yaml#L25-L29): INSPIRE_MEDS 0.0.1 event_configs.yaml, case_id block
 
 ## MOVER
 

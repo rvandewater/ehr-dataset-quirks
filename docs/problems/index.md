@@ -17,7 +17,7 @@ Ways in which information from after the prediction time, or the label itself, c
 | Problem | What it is | Findings | Datasets affected |
 |---|---|---|---|
 | [Codes recorded after the fact](leakage/late-timestamped-codes.md)<br>`leakage:late-timestamped-codes` | Diagnosis, billing, DRG or procedure codes that are assigned after the care they describe but can be used as features. | 37 | 18 |
-| [Events stamped at the end of the stay](leakage/end-of-stay-timestamp.md)<br>`leakage:end-of-stay-timestamp` | Events that the dataset or the ETL places at discharge, at midnight or at the end of the stay and that summarise the stay. | 35 | 18 |
+| [Events stamped at the end of the stay](leakage/end-of-stay-timestamp.md)<br>`leakage:end-of-stay-timestamp` | Events that the dataset or the ETL places at discharge, at midnight or at the end of the stay and that summarise the stay. | 34 | 17 |
 | [Outcome information in admission-time or static rows](leakage/outcome-in-static.md)<br>`leakage:outcome-in-static` | Death flags, discharge disposition, length of stay or similar outcome fields stored on the admission or patient row. | 16 | 11 |
 | [Label derivable from a code](leakage/label-in-codes.md)<br>`leakage:label-in-codes` | A task label can be read directly from a code that is present at or before the prediction time. | 43 | 16 |
 | [Source and completeness of death information](leakage/death-source.md)<br>`leakage:death-source` | Where death information comes from, whether out-of-hospital deaths are recorded, and until when. | 63 | 20 |
@@ -34,8 +34,8 @@ How time is recorded and altered: date shifting, relative offsets, date-only fie
 |---|---|---|---|
 | [Date shifting](time/date-shifted.md)<br>`time:date-shifted` | Dates are shifted per patient; real calendar time is lost and only intervals within a patient are preserved. | 23 | 16 |
 | [Relative time only](time/relative-time.md)<br>`time:relative-time` | Times are offsets from an admission rather than timestamps; the ETL must invent absolute dates. | 15 | 6 |
-| [Date-only events](time/date-only.md)<br>`time:date-only` | Events recorded with a date but no time of day, and how the ETL places them within the day. | 47 | 17 |
-| [Placeholder times (midnight, offset zero)](time/placeholder-timestamps.md)<br>`time:placeholder-timestamps` | Timestamps at 00:00:00, or offsets of zero, that stand for "time unknown" inside time columns. | 41 | 19 |
+| [Date-only events](time/date-only.md)<br>`time:date-only` | Events recorded with a date but no time of day, and how the ETL places them within the day. | 46 | 17 |
+| [Placeholder times (midnight, offset zero)](time/placeholder-timestamps.md)<br>`time:placeholder-timestamps` | Timestamps at 00:00:00, or offsets of zero, that stand for "time unknown" inside time columns. | 40 | 19 |
 | [Age capping and age representation](time/age-capped.md)<br>`time:age-capped` | Ages that are top-coded, shifted, binned or otherwise altered, and how birth is represented. | 22 | 17 |
 | [Measurement time versus recording time](time/charttime-vs-storetime.md)<br>`time:charttime-vs-storetime` | The difference between when something happened and when it was entered, validated or resulted. | 32 | 12 |
 | [Simultaneous events and ordering](time/ties-ordering.md)<br>`time:ties-ordering` | Events that share a timestamp, so that their order is undefined or set by the ETL. | 42 | 18 |
@@ -99,7 +99,7 @@ Properties of the MEDS ETL rather than of the source data: bugs, design choices 
 
 | Problem | What it is | Findings | Datasets affected |
 |---|---|---|---|
-| [Known ETL bug](etl/known-bug.md)<br>`etl:known-bug` | An open or recently fixed bug in the MEDS ETL that changes its output. | 31 | 13 |
+| [Known ETL bug](etl/known-bug.md)<br>`etl:known-bug` | An open or recently fixed bug in the MEDS ETL that changes its output. | 30 | 13 |
 | [ETL design choice](etl/design-choice.md)<br>`etl:design-choice` | A decision of the ETL that changes what the data mean. | 154 | 20 |
 | [Differences between ETL versions](etl/version-drift.md)<br>`etl:version-drift` | Differences between versions of an ETL, or between the version a benchmark pins and the latest release. | 66 | 20 |
 

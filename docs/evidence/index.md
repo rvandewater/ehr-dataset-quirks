@@ -8,7 +8,7 @@ description: The sources behind the findings, as first-class records.
 
 # Evidence
 
-1690 evidence records: 679 code, 483 docs, 355 issue, 82 pr, 44 landing-page, 29 release-notes, 18 paper. Each record is one source that was opened: what it is, where it is, when it was written and accessed, and a paraphrase of what it says. Findings refer to records by ID; each record lists the findings it supports. All records: [`api/evidence.json`](../api/evidence.json).
+1693 evidence records: 680 code, 483 docs, 356 issue, 83 pr, 44 landing-page, 29 release-notes, 18 paper. Each record is one source that was opened: what it is, where it is, when it was written and accessed, and a paraphrase of what it says. Findings refer to records by ID; each record lists the findings it supports. All records: [`api/evidence.json`](../api/evidence.json).
 
 | Dataset | Records | By type |
 |---|---|---|
@@ -18,7 +18,7 @@ description: The sources behind the findings, as first-class records.
 | [EHRSHOT](EHRSHOT.md) | 35 | 13 issue, 10 code, 9 docs, 2 landing-page, 1 paper |
 | [HiRID](HiRID.md) | 85 | 30 code, 22 docs, 21 issue, 5 pr, 3 landing-page, 2 release-notes, 2 paper |
 | [INSPECT](INSPECT.md) | 31 | 12 issue, 7 code, 6 landing-page, 5 docs, 1 paper |
-| [INSPIRE](INSPIRE.md) | 34 | 14 code, 8 docs, 5 issue, 4 pr, 1 landing-page, 1 paper, 1 release-notes |
+| [INSPIRE](INSPIRE.md) | 37 | 15 code, 8 docs, 6 issue, 5 pr, 1 landing-page, 1 paper, 1 release-notes |
 | [Synthetic K-MIMIC](K-MIMIC.md) | 59 | 35 docs, 20 code, 2 landing-page, 2 pr |
 | [MC-MED](MC-MED.md) | 108 | 73 code, 15 docs, 7 pr, 6 issue, 3 landing-page, 3 release-notes, 1 paper |
 | [MEDS-DEV and ACES (general)](MEDS-DEV.md) | 121 | 40 code, 33 issue, 30 docs, 14 pr, 4 release-notes |

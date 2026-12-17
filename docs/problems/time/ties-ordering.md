@@ -95,9 +95,9 @@ Evidence: [EV-0966](../../evidence/NWICU.md#EV-0966) [Draft MIMIC-NW documentati
 
 ### INSPIRE { #INSPIRE }
 
-**[INSPIRE-E003](../../findings/INSPIRE-E003.md)** <span class="sev sev-medium">medium</span> *etl, verified* · **Pending change: operation attributes move to OR_IN / OR_OUT and diagnoses to 23:59:59 of their date.** Open pull request #37 (unreleased) moves ASA, emergency flag, department, anesthesia type and OPERATION_DATE to the operation's OR_IN, the ICD-10-PCS code to OR_OUT, and diagnoses from 00:00 to 23:59:59 of their date. Event counts change (19,783,903 to 19,953,684) and predictions at OR_IN see the pre-operative codes only with an inclusive window end. Task definitions written for 1.3.0 timing will behave differently after it is released.
+**[INSPIRE-E003](../../findings/INSPIRE-E003.md)** <span class="sev sev-medium">medium</span> *etl, verified* · **Unreleased change on main: operation attributes move to OR_IN / OR_OUT and diagnoses to 23:59:59 of their date.** Pull request #37, merged into main on 2026-12-17 and not yet in a release, moves ASA, emergency flag, department, anesthesia type and OPERATION_DATE to the operation's OR_IN, the ICD-10-PCS code to OR_OUT, and diagnoses from 00:00 to 23:59:59 of their date. Event counts change (19,783,903 to 19,953,684) and predictions at OR_IN see the pre-operative codes only with an inclusive window end. Open pull request #39 also moves VITALDB_CASE_ID from a static row to OR_IN (INSPIRE-L002), which removes 130,960 static rows and adds no event. Task definitions written for 1.3.0 timing will behave differently after the next release.
 
-Evidence: [EV-0985](../../evidence/INSPIRE.md#EV-0985) [INSPIRE_MEDS PR #37 (open): Place an operation's codes at its OR entry, not at 00:00 of its date](https://github.com/rvandewater/INSPIRE_MEDS/pull/37)
+Evidence: [EV-0985](../../evidence/INSPIRE.md#EV-0985) [INSPIRE_MEDS PR #37 (merged 2026-12-17): Place an operation's codes at its OR entry, not at 00:00 of its date](https://github.com/rvandewater/INSPIRE_MEDS/pull/37); [EV-1692](../../evidence/INSPIRE.md#EV-1692) [INSPIRE_MEDS PR #39 (open): Time VITALDB_CASE_ID at its operation's OR entry, not as a static row](https://github.com/rvandewater/INSPIRE_MEDS/pull/39)
 
 ### MOVER { #MOVER }
 

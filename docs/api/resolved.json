@@ -84,6 +84,18 @@
   "resolved_note": "Fixed on main after 0.4.0; not in a release yet."
  },
  {
+  "id": "INSPIRE-T004",
+  "dataset": "INSPIRE",
+  "title": "Operation attributes sit at 00:00 of the operation day, a median of 11.4 hours before the patient enters the OR",
+  "statement": "ETL 1.3.0 places OPERATION_DATE, ASA//, EMERGENCY_OPERATION//, ADMISSION_DEPARTMENT//, ANESTHESIA_TYPE// and ICD//10PCS// at operations.opdate, which is a date (00:00 in every row). OR_IN is a median of 11.4 h later (quartiles 8.1 to 14.2; emergency 15.1 h). From midnight a timeline thus reveals that an operation will happen that day, whether it is an emergency, and the procedure code, which in 1.4.2 is derived after the fact. An open pull request moves the pre-operative codes to OR_IN and the procedure code to OR_OUT.",
+  "scope": "etl",
+  "etl_version": "1.3.0 (config read at commit eee739f, identical to the 1.3.0 tag)",
+  "resolved_by": [
+   "https://github.com/rvandewater/INSPIRE_MEDS/pull/37"
+  ],
+  "resolved_note": "Merged into main on 2026-12-17, not yet released: the five pre-operative codes are at OR_IN and ICD-10-PCS at OR_OUT. Builds with 1.3.0 and earlier, and MEDS-DEV's pin (1.2.0, INSPIRE-E001), still place them at 00:00."
+ },
+ {
   "id": "INSPIRE-E002",
   "dataset": "INSPIRE",
   "title": "In ETL releases up to 1.2.0, a death registered on the day it happened is stamped at 00:00, before the actual death",

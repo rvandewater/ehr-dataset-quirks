@@ -89,7 +89,7 @@ Evidence: [EV-0980](../../evidence/INSPIRE.md#EV-0980) [INSPIRE, a publicly avai
 
 **[INSPIRE-T007](../../findings/INSPIRE-T007.md)** <span class="sev sev-low">low</span> *dataset, inferred* · **Time of day appears to be preserved, but admission-level and date columns are at day resolution.** Operation dates and diagnosis dates are multiples of whole days from time zero (00:00 in every row after the ETL's conversion), and OR entry is a median of 11.4 hours after 00:00 of the operation date, which implies that time zero is a midnight and intra-day clock times are real. This is an inference from published aggregates, not a documented property; whether admission_time and discharge_time carry a time of day is not publicly documented.
 
-Evidence: [EV-0985](../../evidence/INSPIRE.md#EV-0985) [INSPIRE_MEDS PR #37 (open): Place an operation's codes at its OR entry, not at 00:00 of its date](https://github.com/rvandewater/INSPIRE_MEDS/pull/37); [EV-0982](../../evidence/INSPIRE.md#EV-0982) [INSPIRE_MEDS README, section Source caveats (INSPIRE 1.4.2)](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)
+Evidence: [EV-0985](../../evidence/INSPIRE.md#EV-0985) [INSPIRE_MEDS PR #37 (merged 2026-12-17): Place an operation's codes at its OR entry, not at 00:00 of its date](https://github.com/rvandewater/INSPIRE_MEDS/pull/37); [EV-0982](../../evidence/INSPIRE.md#EV-0982) [INSPIRE_MEDS README, section Source caveats (INSPIRE 1.4.2)](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)
 
 ### MOVER { #MOVER }
 

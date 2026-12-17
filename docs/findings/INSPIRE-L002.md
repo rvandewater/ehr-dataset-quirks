@@ -1,6 +1,6 @@
 ---
 title: 'INSPIRE-L002: Each operation adds a static VITALDB_CASE_ID row, so static rows reveal how many operations a patient will have'
-description: 'Since ETL 1.2.0 the untimed (static) VITALDB_CASE_ID event carries operation_id and is written once per operation: 130,960 static rows in the full build. Static rows are visible at every prediction time, so the number of such rows (and their ids) tells a model how many operations, including future o'
+description: 'VITALDB_CASE_ID has been an untimed (static) event since the first ETL release (0.0.1). Up to 1.1.0 it was one row per distinct case id of a subject (106,626 rows on 1.4.2; 5,551 subjects had more than one); since 1.2.0 it carries operation_id and is written once per operation (130,960 rows; 21,565 '
 tags:
 - leakage:future-info-static
 - etl:design-choice
@@ -11,11 +11,11 @@ tags:
 
 # INSPIRE-L002: Each operation adds a static VITALDB_CASE_ID row, so static rows reveal how many operations a patient will have
 
-<span class="sev sev-medium">medium</span> · scope: etl · inferred · checked 2026-12-09
+<span class="sev sev-high">high</span> · scope: etl · verified · checked 2026-12-17
 
-Since ETL 1.2.0 the untimed (static) VITALDB_CASE_ID event carries operation_id and is written once per operation: 130,960 static rows in the full build. Static rows are visible at every prediction time, so the number of such rows (and their ids) tells a model how many operations, including future ones, the patient has in the dataset. This is a property of the MEDS output, not of the source.
+VITALDB_CASE_ID has been an untimed (static) event since the first ETL release (0.0.1). Up to 1.1.0 it was one row per distinct case id of a subject (106,626 rows on 1.4.2; 5,551 subjects had more than one); since 1.2.0 it carries operation_id and is written once per operation (130,960 rows; 21,565 subjects have more than one). Static rows are visible at every prediction time, so their number tells a model how many operations, including future ones, the patient has in the dataset. On 30-day hospital readmission (MEDS-DEV, ETL 1.3.0) the number of rows beyond the operations done by discharge gives an AUROC of 0.905 on its own, and MOTOR reaches about 0.956 when the rows get a token, against 0.831 when they do not. This is a property of the MEDS output, not of the source. Open pull request #39 times the rows at the operation's OR_IN.
 
-**Mitigation.** Drop VITALDB_CASE_ID (and OPERATION_ID) rows before modelling.
+**Mitigation.** Drop the static (time null) VITALDB_CASE_ID rows before modelling, or build with an ETL version that includes pull request #39, which times them at the operation's OR_IN. OPERATION_ID is timed (at the operation start) and needs no handling.
 
 | | |
 |---|---|
@@ -25,15 +25,18 @@ Since ETL 1.2.0 the untimed (static) VITALDB_CASE_ID event carries operation_id 
 | Tables | [operations](../datasets/INSPIRE.md#table-operations) |
 | ETL version read | 1.3.0 (config read at commit eee739f, identical to the 1.3.0 tag) |
 | Observed in ETL release | [INSPIRE_MEDS 1.3.0](../etls.md#INSPIRE_MEDS-1.3.0) |
-| Introduced by ETL release | [INSPIRE_MEDS 1.2.0](../etls.md#INSPIRE_MEDS-1.2.0) |
-| Verification | inferred |
-| Upstream issues | [rvandewater/INSPIRE_MEDS#1](https://github.com/rvandewater/INSPIRE_MEDS/issues/1) (closed): Case IDs are being tracked as codes<br>[rvandewater/INSPIRE_MEDS#38](https://github.com/rvandewater/INSPIRE_MEDS/issues/38) (open): Static VITALDB_CASE_ID rows (one per operation) tell every prediction how many operations a patient will have |
+| Introduced by ETL release | [INSPIRE_MEDS 0.0.1](../etls.md#INSPIRE_MEDS-0.0.1) |
+| Verification | verified |
+| Upstream issues | [rvandewater/INSPIRE_MEDS#1](https://github.com/rvandewater/INSPIRE_MEDS/issues/1) (closed): Case IDs are being tracked as codes<br>[rvandewater/INSPIRE_MEDS#38](https://github.com/rvandewater/INSPIRE_MEDS/issues/38) (open): Static VITALDB_CASE_ID rows (one per operation) tell every prediction how many operations a patient will have<br>[rvandewater/INSPIRE_MEDS#39](https://github.com/rvandewater/INSPIRE_MEDS/pull/39) (open): Time VITALDB_CASE_ID at its operation's OR entry, not as a static row |
 
 ## Evidence
 
 - [EV-1002](../evidence/INSPIRE.md#EV-1002) *docs* [INSPIRE_MEDS README, Breaking changes 1.2.0](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L440-L504) (rvandewater/INSPIRE_MEDS, 2026-11-20): 1.2.0: DIAGNOSIS//ICD//10// -> //10CM//, ICD10_PCS// -> ICD//10PCS//, OPERATION_START -> OPERATION//START etc., unit stripping, new hadm_id/operation_id columns; VITALDB_CASE_ID static rows now one per operation (130,960).
 - [EV-0991](../evidence/INSPIRE.md#EV-0991) *code* [src/INSPIRE_MEDS/messy.yaml, operations events placed at the operation date](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L101-L258) (rvandewater/INSPIRE_MEDS, 2026-11-27): OPERATION_ID at opstart; VITALDB_CASE_ID, SEX and RACE static (time null); WEIGHT/HEIGHT at admission; OPERATION_DATE, ASA//, EMERGENCY_OPERATION//, ADMISSION_DEPARTMENT//, ANESTHESIA_TYPE// and ICD//10PCS// at opdate (00:00 of the operation date). Static rows are SEX, RACE and VITALDB_CASE_ID only; no death flag, length of stay or disposition is placed at admission or as static data (but see the static-row count finding).
 - [EV-0992](../evidence/INSPIRE.md#EV-0992) *issue* [INSPIRE_MEDS issue #1 (closed): Case IDs are being tracked as codes](https://github.com/rvandewater/INSPIRE_MEDS/issues/1) (rvandewater/INSPIRE_MEDS, 2025-10-21): VITALDB_CASE_ID and OPERATION_ID are identifier rows emitted as codes (now with the id in text_value).
+- [EV-1691](../evidence/INSPIRE.md#EV-1691) *issue* [INSPIRE_MEDS issue #38, comment: measured effect on MEDS-DEV readmission/hospital/30d](https://github.com/rvandewater/INSPIRE_MEDS/issues/38#issuecomment-7809162988) (rvandewater/INSPIRE_MEDS, 2026-12-17): On the 1.3.0 train split, discharges with no VITALDB_CASE_ID row beyond the operations done by discharge are never readmitted within 30 days (15-17% with one or more); the row count alone gives AUROC 0.905; MOTOR about 0.956 with a token for the rows, 0.831 without; tabular baselines about 0.85. A causal check was pending.
+- [EV-1692](../evidence/INSPIRE.md#EV-1692) *pr* [INSPIRE_MEDS PR #39 (open): Time VITALDB_CASE_ID at its operation's OR entry, not as a static row](https://github.com/rvandewater/INSPIRE_MEDS/pull/39) (rvandewater/INSPIRE_MEDS, 2026-12-17): Moves VITALDB_CASE_ID to the operation's OR_IN; on the full 1.4.2 build all 130,960 rows move and static rows fall from 330,732 to 199,772 (SEX and RACE). Up to 1.1.0 the rows were one per distinct case id (106,626; 5,551 subjects with more than one); from 1.2.0 one per operation (21,565 subjects with more than one).
+- [EV-1693](../evidence/INSPIRE.md#EV-1693) *code* [INSPIRE_MEDS 0.0.1 event_configs.yaml, case_id block](https://github.com/rvandewater/INSPIRE_MEDS/blob/b1374f42dcf4168093be9bbeb4fef2c01fa792f2/src/INSPIRE_MEDS/configs/event_configs.yaml#L25-L29) (rvandewater/INSPIRE_MEDS, 2025-01-20): The first release already emits VITALDB_CASE_ID with time null (a static row).
 
 ## Tasks and capabilities affected
 
@@ -48,6 +51,8 @@ Limits these capabilities for defining tasks on this dataset:
 - [Code families that leak labels](../capabilities/label_leak_families.md): caveat
 
 ## The same problem elsewhere
+
+- Related: [INSPIRE-E003](INSPIRE-E003.md) ([INSPIRE](../datasets/INSPIRE.md)) Unreleased change on main: operation attributes move to OR_IN / OR_OUT and diagnoses to 23:59:59 of their date
 
 Other datasets with findings under [`leakage:future-info-static`](../problems/leakage/future-info-static.md) (11):
 

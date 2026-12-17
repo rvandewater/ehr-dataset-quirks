@@ -1,6 +1,6 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-10",
+ "last_checked": "2026-12-17",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "statuses": [
   "affected",
@@ -2861,11 +2861,7 @@
     "worst_severity": "high"
    },
    "leakage:end-of-stay-timestamp": {
-    "status": "affected",
-    "findings": [
-     "INSPIRE-T004"
-    ],
-    "worst_severity": "high"
+    "status": "not-assessed"
    },
    "leakage:outcome-in-static": {
     "status": "not-affected"
@@ -2892,7 +2888,7 @@
     "findings": [
      "INSPIRE-L002"
     ],
-    "worst_severity": "medium"
+    "worst_severity": "high"
    },
    "leakage:split": {
     "status": "not-affected"
@@ -2926,7 +2922,6 @@
     "status": "affected",
     "findings": [
      "INSPIRE-T003",
-     "INSPIRE-T004",
      "INSPIRE-T005",
      "INSPIRE-T007"
     ],
@@ -2936,7 +2931,6 @@
     "status": "affected",
     "findings": [
      "INSPIRE-T003",
-     "INSPIRE-T004",
      "INSPIRE-T005"
     ],
     "worst_severity": "high"
@@ -3148,10 +3142,9 @@
    "etl:known-bug": {
     "status": "affected",
     "findings": [
-     "INSPIRE-T004",
      "INSPIRE-C005"
     ],
-    "worst_severity": "high"
+    "worst_severity": "low"
    },
    "etl:design-choice": {
     "status": "affected",

@@ -1,6 +1,6 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-10",
+ "last_checked": "2026-12-17",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "groups": {
   "leakage": {
@@ -134,7 +134,6 @@
     "SICdb-L007",
     "NWICU-L001",
     "NWICU-L002",
-    "INSPIRE-T004",
     "MOVER-L004",
     "MOVER-M003",
     "MOVER-T003",
@@ -161,7 +160,7 @@
     "HiRID": "affected",
     "SICdb": "affected",
     "NWICU": "affected",
-    "INSPIRE": "affected",
+    "INSPIRE": "not-assessed",
     "MOVER": "affected",
     "MC-MED": "affected",
     "CDSL": "affected",
@@ -717,7 +716,6 @@
     "SICdb-T007",
     "NWICU-T006",
     "INSPIRE-T003",
-    "INSPIRE-T004",
     "INSPIRE-T005",
     "INSPIRE-T007",
     "MOVER-M006",
@@ -791,7 +789,6 @@
     "SICdb-T002",
     "NWICU-T006",
     "INSPIRE-T003",
-    "INSPIRE-T004",
     "INSPIRE-T005",
     "MOVER-L001",
     "MOVER-M006",
@@ -2960,7 +2957,6 @@
     "HiRID-E007",
     "SICdb-E003",
     "NWICU-E003",
-    "INSPIRE-T004",
     "INSPIRE-C005",
     "PICdb-L006",
     "PICdb-M007",
