@@ -36343,119 +36343,6 @@
    ]
   },
   {
-   "id": "INSPIRE-L002",
-   "dataset": "INSPIRE",
-   "dataset_title": "INSPIRE",
-   "category": "Information leakage",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-L002/",
-   "title": "Each operation adds a static VITALDB_CASE_ID row, so static rows reveal how many operations a patient will have",
-   "statement": "VITALDB_CASE_ID has been an untimed (static) event since the first ETL release (0.0.1). Up to 1.1.0 it was one row per distinct case id of a subject (106,626 rows on 1.4.2; 5,551 subjects had more than one); since 1.2.0 it carries operation_id and is written once per operation (130,960 rows; 21,565 subjects have more than one). Static rows are visible at every prediction time, so their number tells a model how many operations, including future ones, the patient has in the dataset. On 30-day hospital readmission (MEDS-DEV, ETL 1.3.0) the number of rows beyond the operations done by discharge gives an AUROC of 0.905 on its own, and MOTOR reaches about 0.956 when the rows get a token, against 0.831 when they do not. This is a property of the MEDS output, not of the source. Open pull request #39 times the rows at the operation's OR_IN.",
-   "scope": "etl",
-   "dataset_version": "1.4.2",
-   "etl_version": "1.3.0 (config read at commit eee739f, identical to the 1.3.0 tag)",
-   "observed_in": [
-    "INSPIRE_MEDS@1.3.0"
-   ],
-   "introduced_by": [
-    "INSPIRE_MEDS@0.0.1"
-   ],
-   "tables": [
-    "operations"
-   ],
-   "tags": [
-    "leakage:future-info-static",
-    "etl:design-choice"
-   ],
-   "severity": "high",
-   "affects_tasks": [
-    "readmission",
-    "mortality",
-    "length_of_stay"
-   ],
-   "mitigation": "Drop the static (time null) VITALDB_CASE_ID rows before modelling, or build with an ETL version that includes pull request #39, which times them at the operation's OR_IN. OPERATION_ID is timed (at the operation start) and needs no handling.",
-   "supported_by": [
-    "EV-1002",
-    "EV-0991",
-    "EV-0992",
-    "EV-1691",
-    "EV-1692",
-    "EV-1693"
-   ],
-   "related": [
-    {
-     "id": "INSPIRE-E003",
-     "relation": "related_to"
-    }
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-17",
-   "evidence": [
-    {
-     "id": "EV-1002",
-     "type": "docs",
-     "url": "https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L440-L504",
-     "title": "INSPIRE_MEDS README, Breaking changes 1.2.0",
-     "source": "rvandewater/INSPIRE_MEDS",
-     "source_date": "2026-11-20",
-     "accessed": "2026-12-09",
-     "summary": "1.2.0: DIAGNOSIS//ICD//10// -> //10CM//, ICD10_PCS// -> ICD//10PCS//, OPERATION_START -> OPERATION//START etc., unit stripping, new hadm_id/operation_id columns; VITALDB_CASE_ID static rows now one per operation (130,960)."
-    },
-    {
-     "id": "EV-0991",
-     "type": "code",
-     "url": "https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L101-L258",
-     "title": "src/INSPIRE_MEDS/messy.yaml, operations events placed at the operation date",
-     "source": "rvandewater/INSPIRE_MEDS",
-     "source_date": "2026-11-27",
-     "accessed": "2026-12-09",
-     "summary": "OPERATION_ID at opstart; VITALDB_CASE_ID, SEX and RACE static (time null); WEIGHT/HEIGHT at admission; OPERATION_DATE, ASA//, EMERGENCY_OPERATION//, ADMISSION_DEPARTMENT//, ANESTHESIA_TYPE// and ICD//10PCS// at opdate (00:00 of the operation date). Static rows are SEX, RACE and VITALDB_CASE_ID only; no death flag, length of stay or disposition is placed at admission or as static data (but see the static-row count finding)."
-    },
-    {
-     "id": "EV-0992",
-     "type": "issue",
-     "url": "https://github.com/rvandewater/INSPIRE_MEDS/issues/1",
-     "title": "INSPIRE_MEDS issue #1 (closed): Case IDs are being tracked as codes",
-     "source": "rvandewater/INSPIRE_MEDS",
-     "source_date": "2025-10-21",
-     "accessed": "2026-12-09",
-     "summary": "VITALDB_CASE_ID and OPERATION_ID are identifier rows emitted as codes (now with the id in text_value)."
-    },
-    {
-     "id": "EV-1691",
-     "type": "issue",
-     "url": "https://github.com/rvandewater/INSPIRE_MEDS/issues/38#issuecomment-7809162988",
-     "title": "INSPIRE_MEDS issue #38, comment: measured effect on MEDS-DEV readmission/hospital/30d",
-     "source": "rvandewater/INSPIRE_MEDS",
-     "source_date": "2026-12-17",
-     "accessed": "2026-12-17",
-     "summary": "On the 1.3.0 train split, discharges with no VITALDB_CASE_ID row beyond the operations done by discharge are never readmitted within 30 days (15-17% with one or more); the row count alone gives AUROC 0.905; MOTOR about 0.956 with a token for the rows, 0.831 without; tabular baselines about 0.85. A causal check was pending."
-    },
-    {
-     "id": "EV-1692",
-     "type": "pr",
-     "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/39",
-     "title": "INSPIRE_MEDS PR #39 (open): Time VITALDB_CASE_ID at its operation's OR entry, not as a static row",
-     "source": "rvandewater/INSPIRE_MEDS",
-     "source_date": "2026-12-17",
-     "accessed": "2026-12-17",
-     "summary": "Moves VITALDB_CASE_ID to the operation's OR_IN; on the full 1.4.2 build all 130,960 rows move and static rows fall from 330,732 to 199,772 (SEX and RACE). Up to 1.1.0 the rows were one per distinct case id (106,626; 5,551 subjects with more than one); from 1.2.0 one per operation (21,565 subjects with more than one)."
-    },
-    {
-     "id": "EV-1693",
-     "type": "code",
-     "url": "https://github.com/rvandewater/INSPIRE_MEDS/blob/b1374f42dcf4168093be9bbeb4fef2c01fa792f2/src/INSPIRE_MEDS/configs/event_configs.yaml#L25-L29",
-     "title": "INSPIRE_MEDS 0.0.1 event_configs.yaml, case_id block",
-     "source": "rvandewater/INSPIRE_MEDS",
-     "source_date": "2025-01-20",
-     "accessed": "2026-12-17",
-     "summary": "The first release already emits VITALDB_CASE_ID with time null (a static row)."
-    }
-   ],
-   "limits_capabilities": [
-    "label_leak_families"
-   ]
-  },
-  {
    "id": "INSPIRE-L003",
    "dataset": "INSPIRE",
    "dataset_title": "INSPIRE",
@@ -37700,14 +37587,15 @@
     "readmission/hospital_or_death",
     "new_diagnosis/after_discharge_30d_blackout/all_cause_mortality_365d"
    ],
-   "mitigation": "Use horizons long relative to the registration delay (90 days or more), or report the delay as a limitation.",
+   "mitigation": "Use horizons long relative to the registration delay (90 days or more), or report the delay as a limitation. On INSPIRE_MEDS main since pull request #40 (merged 2026-12-17, unreleased), MEDS_DEATH carries its source in text_value: in-hospital (exact time, 942 deaths) or registry (an upper bound, 12,381 deaths), so a task can keep exact times only or widen its window for registry deaths.",
    "supported_by": [
     "EV-0982",
     "EV-0993",
-    "EV-1000"
+    "EV-1000",
+    "EV-1695"
    ],
    "verification": "unverified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-17",
    "evidence": [
     {
      "id": "EV-0982",
@@ -37738,6 +37626,16 @@
      "source_date": "2026-11-27",
      "accessed": "2026-12-09",
      "summary": "age is rounded to the nearest five years and can differ between a patient's operations; inhosp_death_time appears only on rows of the admission of death, allcause_death_time on all rows; MEDS_BIRTH = date of the earliest operation with the smallest age of the first admission minus that age; MEDS_DEATH = inhosp time, else registration date."
+    },
+    {
+     "id": "EV-1695",
+     "type": "pr",
+     "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/40",
+     "title": "INSPIRE_MEDS PR #40 (merged 2026-12-17): case ids as integers and only where they exist; keep every OPERATION_ID; name the death source",
+     "source": "rvandewater/INSPIRE_MEDS",
+     "source_date": "2026-12-17",
+     "accessed": "2026-12-17",
+     "summary": "On the full 1.4.2 build: VITALDB_CASE_ID only for the 21,099 operations with a case id (130,960 rows before), as integers; 7,261 of the ids are negative, undocumented, kept. 12 operations without opstart_time had no OPERATION_ID row (a null time drops the row) and now have one at OR_IN. MEDS_DEATH text_value is in-hospital (942) or registry (12,381)."
     }
    ],
    "limits_capabilities": [
@@ -38568,13 +38466,59 @@
    ]
   },
   {
+   "id": "INSPIRE-Q006",
+   "dataset": "INSPIRE",
+   "dataset_title": "INSPIRE",
+   "category": "Data quality",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-Q006/",
+   "title": "7,261 of the 21,099 VitalDB case ids are negative, and what that means is not documented",
+   "statement": "operations.case_id, \"A linker to VitalDB Open Dataset\", is set for 21,099 of the 130,960 operations of 1.4.2 and written as a float (1234.0). 7,261 of these ids are negative; neither the release nor the ETL documentation says what a negative id stands for, and the INSPIRE team announces a fix of a case_id issue for v1.5. Linking to VitalDB with these ids may fail or need a rule that is not public.",
+   "scope": "dataset",
+   "dataset_version": "1.4.2",
+   "tables": [
+    "operations"
+   ],
+   "tags": [
+    "missing:linkage",
+    "quality:known-errors"
+   ],
+   "severity": "low",
+   "supported_by": [
+    "EV-1695"
+   ],
+   "related": [
+    {
+     "id": "INSPIRE-M010",
+     "relation": "related_to"
+    },
+    {
+     "id": "INSPIRE-I003",
+     "relation": "related_to"
+    }
+   ],
+   "verification": "verified",
+   "date_checked": "2026-12-17",
+   "evidence": [
+    {
+     "id": "EV-1695",
+     "type": "pr",
+     "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/40",
+     "title": "INSPIRE_MEDS PR #40 (merged 2026-12-17): case ids as integers and only where they exist; keep every OPERATION_ID; name the death source",
+     "source": "rvandewater/INSPIRE_MEDS",
+     "source_date": "2026-12-17",
+     "accessed": "2026-12-17",
+     "summary": "On the full 1.4.2 build: VITALDB_CASE_ID only for the 21,099 operations with a case id (130,960 rows before), as integers; 7,261 of the ids are negative, undocumented, kept. 12 operations without opstart_time had no OPERATION_ID row (a null time drops the row) and now have one at OR_IN. MEDS_DEATH text_value is in-hospital (942) or registry (12,381)."
+    }
+   ]
+  },
+  {
    "id": "INSPIRE-E003",
    "dataset": "INSPIRE",
    "dataset_title": "INSPIRE",
    "category": "ETL particulars",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-E003/",
    "title": "Unreleased change on main: operation attributes move to OR_IN / OR_OUT and diagnoses to 23:59:59 of their date",
-   "statement": "Pull request #37, merged into main on 2026-12-17 and not yet in a release, moves ASA, emergency flag, department, anesthesia type and OPERATION_DATE to the operation's OR_IN, the ICD-10-PCS code to OR_OUT, and diagnoses from 00:00 to 23:59:59 of their date. Event counts change (19,783,903 to 19,953,684) and predictions at OR_IN see the pre-operative codes only with an inclusive window end. Open pull request #39 also moves VITALDB_CASE_ID from a static row to OR_IN (INSPIRE-L002), which removes 130,960 static rows and adds no event. Task definitions written for 1.3.0 timing will behave differently after the next release.",
+   "statement": "Pull request #37, merged into main on 2026-12-17 and not yet in a release, moves ASA, emergency flag, department, anesthesia type and OPERATION_DATE to the operation's OR_IN, the ICD-10-PCS code to OR_OUT, and diagnoses from 00:00 to 23:59:59 of their date. Event counts change (19,783,903 to 19,953,684) and predictions at OR_IN see the pre-operative codes only with an inclusive window end. Pull request #39 (merged 2026-12-17) also moves VITALDB_CASE_ID from a static row to OR_IN (INSPIRE-L002), which removes 130,960 static rows and adds no event; pull request #40 (merged 2026-12-17) keeps VITALDB_CASE_ID only for the 21,099 operations with a case id, as an integer, restores the OPERATION_ID rows of 12 operations without an operation start, and names the source of MEDS_DEATH in text_value. Task definitions written for 1.3.0 timing or rows will behave differently after the next release.",
    "scope": "etl",
    "dataset_version": "1.4.2",
    "etl_version": "1.3.0 (config read at commit eee739f, identical to the 1.3.0 tag)",
@@ -38592,15 +38536,12 @@
    "severity": "medium",
    "supported_by": [
     "EV-0985",
-    "EV-1692"
+    "EV-1692",
+    "EV-1695"
    ],
    "related": [
     {
      "id": "INSPIRE-T003",
-     "relation": "related_to"
-    },
-    {
-     "id": "INSPIRE-L002",
      "relation": "related_to"
     }
    ],
@@ -38621,11 +38562,21 @@
      "id": "EV-1692",
      "type": "pr",
      "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/39",
-     "title": "INSPIRE_MEDS PR #39 (open): Time VITALDB_CASE_ID at its operation's OR entry, not as a static row",
+     "title": "INSPIRE_MEDS PR #39 (merged 2026-12-17): Time VITALDB_CASE_ID at its operation's OR entry, not as a static row",
      "source": "rvandewater/INSPIRE_MEDS",
      "source_date": "2026-12-17",
      "accessed": "2026-12-17",
      "summary": "Moves VITALDB_CASE_ID to the operation's OR_IN; on the full 1.4.2 build all 130,960 rows move and static rows fall from 330,732 to 199,772 (SEX and RACE). Up to 1.1.0 the rows were one per distinct case id (106,626; 5,551 subjects with more than one); from 1.2.0 one per operation (21,565 subjects with more than one)."
+    },
+    {
+     "id": "EV-1695",
+     "type": "pr",
+     "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/40",
+     "title": "INSPIRE_MEDS PR #40 (merged 2026-12-17): case ids as integers and only where they exist; keep every OPERATION_ID; name the death source",
+     "source": "rvandewater/INSPIRE_MEDS",
+     "source_date": "2026-12-17",
+     "accessed": "2026-12-17",
+     "summary": "On the full 1.4.2 build: VITALDB_CASE_ID only for the 21,099 operations with a case id (130,960 rows before), as integers; 7,261 of the ids are negative, undocumented, kept. 12 operations without opstart_time had no OPERATION_ID row (a null time drops the row) and now have one at OR_IN. MEDS_DEATH text_value is in-hospital (942) or registry (12,381)."
     }
    ],
    "limits_capabilities": [

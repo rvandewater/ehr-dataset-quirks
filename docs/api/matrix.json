@@ -2884,11 +2884,7 @@
     "worst_severity": "high"
    },
    "leakage:future-info-static": {
-    "status": "affected",
-    "findings": [
-     "INSPIRE-L002"
-    ],
-    "worst_severity": "high"
+    "status": "not-assessed"
    },
    "leakage:split": {
     "status": "not-affected"
@@ -3041,6 +3037,7 @@
      "INSPIRE-T003",
      "INSPIRE-Q001",
      "INSPIRE-Q002",
+     "INSPIRE-Q006",
      "INSPIRE-E004"
     ],
     "worst_severity": "high"
@@ -3100,7 +3097,8 @@
      "INSPIRE-Q001",
      "INSPIRE-Q002",
      "INSPIRE-Q003",
-     "INSPIRE-Q005"
+     "INSPIRE-Q005",
+     "INSPIRE-Q006"
     ],
     "worst_severity": "high"
    },
@@ -3149,7 +3147,6 @@
    "etl:design-choice": {
     "status": "affected",
     "findings": [
-     "INSPIRE-L002",
      "INSPIRE-T002",
      "INSPIRE-E004",
      "INSPIRE-E005"

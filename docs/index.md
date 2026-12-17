@@ -10,7 +10,7 @@ description: Sourced catalogue of the particularities of EHR datasets that have 
 
 A sourced catalogue of the particularities of public and credentialed EHR datasets that have an ETL to the [Medical Event Data Standard (MEDS)](https://medical-event-data-standard.github.io/) or an entry in [MEDS-DEV](https://github.com/Medical-Event-Data-Standard/MEDS-DEV): where information leaks, what is missing, how time is represented, which codes and units are used, what each ETL does about it, and what that means for defining prediction tasks.
 
-**21 datasets and routes, 1005 findings** (203 high, 446 medium, 276 low, 80 info; 861 verified, 135 inferred, 9 unverified) **backed by 1694 evidence records**, last checked 2026-12-17. Every finding names its sources; nothing here was derived from patient data.
+**21 datasets and routes, 1005 findings** (202 high, 446 medium, 277 low, 80 info; 861 verified, 135 inferred, 9 unverified) **backed by 1695 evidence records**, last checked 2026-12-17. Every finding names its sources; nothing here was derived from patient data.
 
 <div class="grid cards" markdown>
 
@@ -51,7 +51,7 @@ A sourced catalogue of the particularities of public and credentialed EHR datase
 | [HiRID](datasets/HiRID.md) | 1.1.1 | 69 | 9 | [`etl:design-choice`](problems/etl/design-choice.md) [`coding:value-conventions`](problems/coding/value-conventions.md) [`quality:known-errors`](problems/quality/known-errors.md) |
 | [SICdb](datasets/SICdb.md) | 1.0.8 | 63 | 7 | [`quality:known-errors`](problems/quality/known-errors.md) [`etl:design-choice`](problems/etl/design-choice.md) [`structure:stay-definition`](problems/structure/stay-definition.md) |
 | [NWICU](datasets/NWICU.md) | 0.1.0 | 52 | 11 | [`etl:design-choice`](problems/etl/design-choice.md) [`meds-dev:predicates`](problems/meds-dev/predicates.md) [`meds-dev:task-support`](problems/meds-dev/task-support.md) |
-| [INSPIRE](datasets/INSPIRE.md) | 1.4.2 | 46 | 12 | [`missing:linkage`](problems/missing/linkage.md) [`missing:censored-values`](problems/missing/censored-values.md) [`quality:known-errors`](problems/quality/known-errors.md) |
+| [INSPIRE](datasets/INSPIRE.md) | 1.4.2 | 46 | 11 | [`missing:linkage`](problems/missing/linkage.md) [`quality:known-errors`](problems/quality/known-errors.md) [`missing:censored-values`](problems/missing/censored-values.md) |
 | [MOVER](datasets/MOVER.md) | unversioned (DOI 10.24432/C5VS5G) | 52 | 7 | [`etl:design-choice`](problems/etl/design-choice.md) [`quality:known-errors`](problems/quality/known-errors.md) [`time:placeholder-timestamps`](problems/time/placeholder-timestamps.md) |
 | [MC-MED](datasets/MC-MED.md) | 1.0.1 | 48 | 8 | [`etl:design-choice`](problems/etl/design-choice.md) [`leakage:label-in-codes`](problems/leakage/label-in-codes.md) [`meds-dev:task-support`](problems/meds-dev/task-support.md) |
 | [CDSL](datasets/CDSL.md) | 1.0.0 | 42 | 11 | [`etl:version-drift`](problems/etl/version-drift.md) [`etl:design-choice`](problems/etl/design-choice.md) [`meds-dev:task-support`](problems/meds-dev/task-support.md) |

@@ -27,6 +27,8 @@ According to the ETL maintainers' correspondence with the INSPIRE team (2026-11-
 
 ## The same problem elsewhere
 
+- Related: [INSPIRE-Q006](INSPIRE-Q006.md) ([INSPIRE](../datasets/INSPIRE.md)) 7,261 of the 21,099 VitalDB case ids are negative, and what that means is not documented
+
 Other datasets with findings under [`identity:version-change`](../problems/identity/version-change.md) (20):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-I002](MIMIC-IV-I002.md) v3.0 (July 2024) added 2020-2022 stays and grew the cohort from 299,712 to 364,627 patients; [MIMIC-IV-I007](MIMIC-IV-I007.md) The open demo is 100 patients of v2.2; the pre-built MEDS demo on PhysioNet was made with ETL 0.0.6; [MIMIC-IV-I008](MIMIC-IV-I008.md) v3.0 shipped with unintentionally changed lab itemids; anything built on v3.0 has a different lab vocabulary; [MIMIC-IV-I003](MIMIC-IV-I003.md) The official documentation site still describes v2.2; its changelog stops there; and 4 more

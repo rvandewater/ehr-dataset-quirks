@@ -412,7 +412,7 @@ evidence:
   type: pr
   url: https://github.com/rvandewater/INSPIRE_MEDS/pull/39
   title: >-
-    INSPIRE_MEDS PR #39 (open): Time VITALDB_CASE_ID at its operation's OR entry, not as a static row
+    INSPIRE_MEDS PR #39 (merged 2026-12-17): Time VITALDB_CASE_ID at its operation's OR entry, not as a static row
   source: rvandewater/INSPIRE_MEDS
   source_date: '2026-12-17'
   accessed: '2026-12-17'
@@ -439,3 +439,17 @@ evidence:
   summary: >-
     On 1.4.2, 99,886 of 99,900 subjects are in operations; the other 14 appear only in diagnosis. The 20 subjects
     with two first-admission ages 5 years apart get one birth since commit 22b8049 (release 1.0.0).
+- id: EV-1695
+  type: pr
+  url: https://github.com/rvandewater/INSPIRE_MEDS/pull/40
+  title: >-
+    INSPIRE_MEDS PR #40 (merged 2026-12-17): case ids as integers and only where they exist; keep every OPERATION_ID;
+    name the death source
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2026-12-17'
+  accessed: '2026-12-17'
+  summary: >-
+    On the full 1.4.2 build: VITALDB_CASE_ID only for the 21,099 operations with a case id (130,960 rows before),
+    as integers; 7,261 of the ids are negative, undocumented, kept. 12 operations without opstart_time had no OPERATION_ID
+    row (a null time drops the row) and now have one at OR_IN. MEDS_DEATH text_value is in-hospital (942) or registry
+    (12,381).

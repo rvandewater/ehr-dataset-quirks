@@ -365,9 +365,12 @@ findings:
   affects_tasks: [mortality/post_discharge, mortality/fixed_horizon, readmission/hospital_or_death, new_diagnosis/after_discharge_30d_blackout/all_cause_mortality_365d]
   mitigation: >-
     Use horizons long relative to the registration delay (90 days or more), or report the delay as a limitation.
-  supported_by: [EV-0982, EV-0993, EV-1000]
+    On INSPIRE_MEDS main since pull request #40 (merged 2026-12-17, unreleased), MEDS_DEATH carries its source in
+    text_value: in-hospital (exact time, 942 deaths) or registry (an upper bound, 12,381 deaths), so a task can
+    keep exact times only or widen its window for registry deaths.
+  supported_by: [EV-0982, EV-0993, EV-1000, EV-1695]
   verification: unverified
-  date_checked: '2026-12-09'
+  date_checked: '2026-12-17'
 - id: INSPIRE-T006
   title: Ages are rounded to the nearest five years; MEDS_BIRTH is uncertain by up to 2.5 years
   statement: >-
@@ -432,7 +435,7 @@ findings:
     future ones, the patient has in the dataset. On 30-day hospital readmission (MEDS-DEV, ETL 1.3.0) the number
     of rows beyond the operations done by discharge gives an AUROC of 0.905 on its own, and MOTOR reaches about
     0.956 when the rows get a token, against 0.831 when they do not. This is a property of the MEDS output, not
-    of the source. Open pull request #39 times the rows at the operation's OR_IN.
+    of the source. Pull request #39 (merged 2026-12-17) times the rows at the operation's OR_IN.
   scope: etl
   dataset_version: 1.4.2
   etl_version: 1.3.0 (config read at commit eee739f, identical to the 1.3.0 tag)
@@ -445,12 +448,19 @@ findings:
   mitigation: >-
     Drop the static (time null) VITALDB_CASE_ID rows before modelling, or build with an ETL version that includes
     pull request #39, which times them at the operation's OR_IN. OPERATION_ID is timed (at the operation start)
-    and needs no handling.
+    and needs no handling. Even timed, VITALDB_CASE_ID is an identifier; its presence marks the operations with
+    a VitalDB recording, which differ in case mix, so keep it out of model inputs.
   supported_by: [EV-1002, EV-0991, EV-0992, EV-1691, EV-1692, EV-1693]
   related:
   - {id: INSPIRE-E003, relation: related_to}
   verification: verified
   date_checked: '2026-12-17'
+  status: resolved
+  resolved_by: ['https://github.com/rvandewater/INSPIRE_MEDS/pull/39', 'https://github.com/rvandewater/INSPIRE_MEDS/pull/40']
+  resolved_note: >-
+    Merged into main on 2026-12-17, not yet released: VITALDB_CASE_ID is at its operation's OR_IN (#39), only for
+    operations with a case id (#40); the only static rows are SEX and RACE. 1.3.0 and earlier, and MEDS-DEV's pin
+    (1.2.0, INSPIRE-E001), still emit the static rows.
 - id: INSPIRE-L003
   title: >-
     HOSPITAL_DISCHARGE was the top feature inside ICU stays in a MEDS-DEV audit because ICU stays are mislinked
@@ -677,6 +687,24 @@ findings:
   supported_by: [EV-0980, EV-0983]
   verification: verified
   date_checked: '2026-12-09'
+- id: INSPIRE-Q006
+  title: 7,261 of the 21,099 VitalDB case ids are negative, and what that means is not documented
+  statement: >-
+    operations.case_id, "A linker to VitalDB Open Dataset", is set for 21,099 of the 130,960 operations of 1.4.2
+    and written as a float (1234.0). 7,261 of these ids are negative; neither the release nor the ETL documentation
+    says what a negative id stands for, and the INSPIRE team announces a fix of a case_id issue for v1.5. Linking
+    to VitalDB with these ids may fail or need a rule that is not public.
+  scope: dataset
+  dataset_version: 1.4.2
+  tables: [operations]
+  tags: ['missing:linkage', 'quality:known-errors']
+  severity: low
+  supported_by: [EV-1695]
+  related:
+  - {id: INSPIRE-M010, relation: related_to}
+  - {id: INSPIRE-I003, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-17'
 - id: INSPIRE-E001
   title: 'MEDS-DEV pins ETL 1.2.0 while 1.3.0 is the latest: birth and death timing differ'
   statement: >-
@@ -727,9 +755,11 @@ findings:
     Pull request #37, merged into main on 2026-12-17 and not yet in a release, moves ASA, emergency flag, department,
     anesthesia type and OPERATION_DATE to the operation's OR_IN, the ICD-10-PCS code to OR_OUT, and diagnoses from
     00:00 to 23:59:59 of their date. Event counts change (19,783,903 to 19,953,684) and predictions at OR_IN see
-    the pre-operative codes only with an inclusive window end. Open pull request #39 also moves VITALDB_CASE_ID
-    from a static row to OR_IN (INSPIRE-L002), which removes 130,960 static rows and adds no event. Task definitions
-    written for 1.3.0 timing will behave differently after the next release.
+    the pre-operative codes only with an inclusive window end. Pull request #39 (merged 2026-12-17) also moves VITALDB_CASE_ID
+    from a static row to OR_IN (INSPIRE-L002), which removes 130,960 static rows and adds no event; pull request
+    #40 (merged 2026-12-17) keeps VITALDB_CASE_ID only for the 21,099 operations with a case id, as an integer,
+    restores the OPERATION_ID rows of 12 operations without an operation start, and names the source of MEDS_DEATH
+    in text_value. Task definitions written for 1.3.0 timing or rows will behave differently after the next release.
   scope: etl
   dataset_version: 1.4.2
   etl_version: 1.3.0 (config read at commit eee739f, identical to the 1.3.0 tag)
@@ -737,7 +767,7 @@ findings:
   tables: [operations, diagnosis]
   tags: ['etl:version-drift', 'time:ties-ordering']
   severity: medium
-  supported_by: [EV-0985, EV-1692]
+  supported_by: [EV-0985, EV-1692, EV-1695]
   related:
   - {id: INSPIRE-T004, relation: related_to}
   - {id: INSPIRE-T003, relation: related_to}

@@ -12,11 +12,11 @@ tags:
 
 # INSPIRE-T005: Out-of-hospital deaths are timed at the registration date, a median of about 11 days after the death
 
-<span class="sev sev-high">high</span> · scope: dataset · unverified · checked 2026-12-09
+<span class="sev sev-high">high</span> · scope: dataset · unverified · checked 2026-12-17
 
 allcause_death_time is the date the death was registered with the Korean Ministry of the Interior and Safety (linkage snapshot 2023-06-15), stored as 00:00 of that date. For the 923 patients with both times, registration is a median of 10.6 days (5th-95th percentile 2.4 to 33.9) after the in-hospital death time. MEDS_DEATH for deaths without an in-hospital time is therefore late by days to weeks: short-horizon post-discharge mortality is under-counted and events can appear to follow death by less than the true gap.
 
-**Mitigation.** Use horizons long relative to the registration delay (90 days or more), or report the delay as a limitation.
+**Mitigation.** Use horizons long relative to the registration delay (90 days or more), or report the delay as a limitation. On INSPIRE_MEDS main since pull request #40 (merged 2026-12-17, unreleased), MEDS_DEATH carries its source in text_value: in-hospital (exact time, 942 deaths) or registry (an upper bound, 12,381 deaths), so a task can keep exact times only or widen its window for registry deaths.
 
 | | |
 |---|---|
@@ -25,12 +25,14 @@ allcause_death_time is the date the death was registered with the Korean Ministr
 | Problem | [Information leakage](../problems/leakage/index.md) › [Source and completeness of death information](../problems/leakage/death-source.md) (`leakage:death-source`)<br>[Time representation](../problems/time/index.md) › [Date-only events](../problems/time/date-only.md) (`time:date-only`)<br>[Time representation](../problems/time/index.md) › [Placeholder times (midnight, offset zero)](../problems/time/placeholder-timestamps.md) (`time:placeholder-timestamps`) |
 | Tables | [operations](../datasets/INSPIRE.md#table-operations) |
 | Verification | unverified |
+| Upstream issues | [rvandewater/INSPIRE_MEDS#40](https://github.com/rvandewater/INSPIRE_MEDS/pull/40) (merged): Case ids as integers and only where they exist; keep every OPERATION_ID; name the death source |
 
 ## Evidence
 
 - [EV-0982](../evidence/INSPIRE.md#EV-0982) *docs* [INSPIRE_MEDS README, section Source caveats (INSPIRE 1.4.2)](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229) (rvandewater/INSPIRE_MEDS, 2026-11-27): Answers of the INSPIRE team (personal communication, 2026-11-22) with counts measured on 1.4.2: diagnoses are KCD not ICD-10-CM; diagnosis times are dates (9.2% within an admission, 4.8% within 7 days after a discharge, 24.1% before the first admission); icd10_pcs predicted by a model; age rounded to nearest five years, levels 20 to 90, no top-coding; death registration date and follow-up to 2023-06-15, 2.1% unlinked; no LOINC; medications without doses; ICU stays mislinked (4,887 of 19,195 operations' stays begin after the hospital discharge); planned changes in v1.5. Out-of-hospital death follow-up exists (national registry linkage to 2023-06-15), unlike most ICU datasets; caveats are the registration delay and 2% unlinked.
 - [EV-0993](../evidence/INSPIRE.md#EV-0993) *code* [src/INSPIRE_MEDS/messy.yaml, MEDS_DEATH event](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L377-L391) (rvandewater/INSPIRE_MEDS, 2026-11-27): MEDS_DEATH at inhosp_death_time where present, else 00:00 of the date the death was registered (allcause_death_time, median about 11 days after death; follow-up to 2023-06-15); about 2% of patients not linked to the registry.
 - [EV-1000](../evidence/INSPIRE.md#EV-1000) *docs* [INSPIRE_MEDS README, section Birth and death](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L90-L129) (rvandewater/INSPIRE_MEDS, 2026-11-27): age is rounded to the nearest five years and can differ between a patient's operations; inhosp_death_time appears only on rows of the admission of death, allcause_death_time on all rows; MEDS_BIRTH = date of the earliest operation with the smallest age of the first admission minus that age; MEDS_DEATH = inhosp time, else registration date.
+- [EV-1695](../evidence/INSPIRE.md#EV-1695) *pr* [INSPIRE_MEDS PR #40 (merged 2026-12-17): case ids as integers and only where they exist; keep every OPERATION_ID; name the death source](https://github.com/rvandewater/INSPIRE_MEDS/pull/40) (rvandewater/INSPIRE_MEDS, 2026-12-17): On the full 1.4.2 build: VITALDB_CASE_ID only for the 21,099 operations with a case id (130,960 rows before), as integers; 7,261 of the ids are negative, undocumented, kept. 12 operations without opstart_time had no OPERATION_ID row (a null time drops the row) and now have one at OR_IN. MEDS_DEATH text_value is in-hospital (942) or registry (12,381).
 
 ## Tasks and capabilities affected
 

@@ -8,7 +8,7 @@ description: Evidence records for INSPIRE.
 
 # Evidence: INSPIRE
 
-38 records for [INSPIRE](../datasets/INSPIRE.md). Dates are those of the source and of access.
+39 records for [INSPIRE](../datasets/INSPIRE.md). Dates are those of the source and of access.
 
 ### EV-0980 · INSPIRE, a publicly available research dataset for perioperative medicine v1.4.2, PhysioNet project page { #EV-0980 }
 
@@ -104,7 +104,7 @@ Used by: supports [INSPIRE-M007](../findings/INSPIRE-M007.md) (Medications have 
 
 OPERATION_ID at opstart; VITALDB_CASE_ID, SEX and RACE static (time null); WEIGHT/HEIGHT at admission; OPERATION_DATE, ASA//, EMERGENCY_OPERATION//, ADMISSION_DEPARTMENT//, ANESTHESIA_TYPE// and ICD//10PCS// at opdate (00:00 of the operation date). Static rows are SEX, RACE and VITALDB_CASE_ID only; no death flag, length of stay or disposition is placed at admission or as static data (but see the static-row count finding).
 
-Used by: [INSPIRE](../datasets/INSPIRE.md) not affected by [Outcome information in admission-time or static rows](../problems/leakage/outcome-in-static.md); supports [INSPIRE-L002](../findings/INSPIRE-L002.md) (Each operation adds a static VITALDB_CASE_ID row, so static rows reveal how many operations a patient will have); supports [INSPIRE-M010](../findings/INSPIRE-M010.md) (No notes, microbiology, imaging or waveforms in INSPIRE itself (waveforms only via the VitalDB link)); supports [INSPIRE-C003](../findings/INSPIRE-C003.md) (Procedure codes are ICD-10-PCS truncated to five characters and, in 1.4.2, predicted from the procedure name); supports [INSPIRE-E005](../findings/INSPIRE-E005.md) (Hospital admission and discharge events are repeated per operation row and merged; weight and height sit at admission); [INSPIRE](../datasets/INSPIRE.md) provides [Surgery or anaesthesia events](../capabilities/surgery.md); [INSPIRE](../datasets/INSPIRE.md) provides [Procedure codes present](../capabilities/procedure_codes.md)
+Used by: [INSPIRE](../datasets/INSPIRE.md) not affected by [Outcome information in admission-time or static rows](../problems/leakage/outcome-in-static.md); supports [INSPIRE-M010](../findings/INSPIRE-M010.md) (No notes, microbiology, imaging or waveforms in INSPIRE itself (waveforms only via the VitalDB link)); supports [INSPIRE-C003](../findings/INSPIRE-C003.md) (Procedure codes are ICD-10-PCS truncated to five characters and, in 1.4.2, predicted from the procedure name); supports [INSPIRE-E005](../findings/INSPIRE-E005.md) (Hospital admission and discharge events are repeated per operation row and merged; weight and height sit at admission); [INSPIRE](../datasets/INSPIRE.md) provides [Surgery or anaesthesia events](../capabilities/surgery.md); [INSPIRE](../datasets/INSPIRE.md) provides [Procedure codes present](../capabilities/procedure_codes.md)
 
 ### EV-0992 · INSPIRE_MEDS issue #1 (closed): Case IDs are being tracked as codes { #EV-0992 }
 
@@ -112,7 +112,7 @@ Used by: [INSPIRE](../datasets/INSPIRE.md) not affected by [Outcome information 
 
 VITALDB_CASE_ID and OPERATION_ID are identifier rows emitted as codes (now with the id in text_value).
 
-Used by: supports [INSPIRE-L002](../findings/INSPIRE-L002.md) (Each operation adds a static VITALDB_CASE_ID row, so static rows reveal how many operations a patient will have); supports [INSPIRE-M010](../findings/INSPIRE-M010.md) (No notes, microbiology, imaging or waveforms in INSPIRE itself (waveforms only via the VitalDB link))
+Used by: supports [INSPIRE-M010](../findings/INSPIRE-M010.md) (No notes, microbiology, imaging or waveforms in INSPIRE itself (waveforms only via the VitalDB link))
 
 ### EV-0993 · src/INSPIRE_MEDS/messy.yaml, MEDS_DEATH event { #EV-0993 }
 
@@ -192,7 +192,7 @@ Used by: supports [INSPIRE-L001](../findings/INSPIRE-L001.md) (Death information
 
 1.2.0: DIAGNOSIS//ICD//10// -> //10CM//, ICD10_PCS// -> ICD//10PCS//, OPERATION_START -> OPERATION//START etc., unit stripping, new hadm_id/operation_id columns; VITALDB_CASE_ID static rows now one per operation (130,960).
 
-Used by: supports [INSPIRE-L002](../findings/INSPIRE-L002.md) (Each operation adds a static VITALDB_CASE_ID row, so static rows reveal how many operations a patient will have); supports [INSPIRE-E006](../findings/INSPIRE-E006.md) (ETL code names changed in 1.2.0 (ICD layout, OPERATION//START, unit stripping); older extracts need migration); [INSPIRE](../datasets/INSPIRE.md) provides [Code families that leak labels](../capabilities/label_leak_families.md)
+Used by: supports [INSPIRE-E006](../findings/INSPIRE-E006.md) (ETL code names changed in 1.2.0 (ICD layout, OPERATION//START, unit stripping); older extracts need migration); [INSPIRE](../datasets/INSPIRE.md) provides [Code families that leak labels](../capabilities/label_leak_families.md)
 
 ### EV-1003 · INSPIRE_MEDS issue #32 (open): ICU stays linked to the wrong operation in 1.4.2 (16.7% of stays) { #EV-1003 }
 
@@ -288,15 +288,15 @@ Used by: supports [INSPIRE-S004](../findings/INSPIRE-S004.md) (Lab thresholds ar
 
 On the 1.3.0 train split, discharges with no VITALDB_CASE_ID row beyond the operations done by discharge are never readmitted within 30 days (15-17% with one or more); the row count alone gives AUROC 0.905; MOTOR about 0.956 with a token for the rows, 0.831 without; tabular baselines about 0.85. A causal check was pending.
 
-Used by: supports [INSPIRE-L002](../findings/INSPIRE-L002.md) (Each operation adds a static VITALDB_CASE_ID row, so static rows reveal how many operations a patient will have)
+Used by: nothing (unreferenced)
 
-### EV-1692 · INSPIRE_MEDS PR #39 (open): Time VITALDB_CASE_ID at its operation's OR entry, not as a static row { #EV-1692 }
+### EV-1692 · INSPIRE_MEDS PR #39 (merged 2026-12-17): Time VITALDB_CASE_ID at its operation's OR entry, not as a static row { #EV-1692 }
 
 *pr* · rvandewater/INSPIRE_MEDS, dated 2026-12-17 · accessed 2026-12-17 · <https://github.com/rvandewater/INSPIRE_MEDS/pull/39>
 
 Moves VITALDB_CASE_ID to the operation's OR_IN; on the full 1.4.2 build all 130,960 rows move and static rows fall from 330,732 to 199,772 (SEX and RACE). Up to 1.1.0 the rows were one per distinct case id (106,626; 5,551 subjects with more than one); from 1.2.0 one per operation (21,565 subjects with more than one).
 
-Used by: supports [INSPIRE-L002](../findings/INSPIRE-L002.md) (Each operation adds a static VITALDB_CASE_ID row, so static rows reveal how many operations a patient will have); supports [INSPIRE-E003](../findings/INSPIRE-E003.md) (Unreleased change on main: operation attributes move to OR_IN / OR_OUT and diagnoses to 23:59:59 of their date)
+Used by: supports [INSPIRE-E003](../findings/INSPIRE-E003.md) (Unreleased change on main: operation attributes move to OR_IN / OR_OUT and diagnoses to 23:59:59 of their date)
 
 ### EV-1693 · INSPIRE_MEDS 0.0.1 event_configs.yaml, case_id block { #EV-1693 }
 
@@ -304,7 +304,7 @@ Used by: supports [INSPIRE-L002](../findings/INSPIRE-L002.md) (Each operation ad
 
 The first release already emits VITALDB_CASE_ID with time null (a static row).
 
-Used by: supports [INSPIRE-L002](../findings/INSPIRE-L002.md) (Each operation adds a static VITALDB_CASE_ID row, so static rows reveal how many operations a patient will have)
+Used by: nothing (unreferenced)
 
 ### EV-1694 · INSPIRE_MEDS issue #6, closing comment: the 14 subjects without a birth { #EV-1694 }
 
@@ -313,3 +313,11 @@ Used by: supports [INSPIRE-L002](../findings/INSPIRE-L002.md) (Each operation ad
 On 1.4.2, 99,886 of 99,900 subjects are in operations; the other 14 appear only in diagnosis. The 20 subjects with two first-admission ages 5 years apart get one birth since commit 22b8049 (release 1.0.0).
 
 Used by: supports [INSPIRE-M012](../findings/INSPIRE-M012.md) (14 of 99,900 subjects have diagnoses only, so no operation, birth, sex or race)
+
+### EV-1695 · INSPIRE_MEDS PR #40 (merged 2026-12-17): case ids as integers and only where they exist; keep every OPERATION_ID; name the death source { #EV-1695 }
+
+*pr* · rvandewater/INSPIRE_MEDS, dated 2026-12-17 · accessed 2026-12-17 · <https://github.com/rvandewater/INSPIRE_MEDS/pull/40>
+
+On the full 1.4.2 build: VITALDB_CASE_ID only for the 21,099 operations with a case id (130,960 rows before), as integers; 7,261 of the ids are negative, undocumented, kept. 12 operations without opstart_time had no OPERATION_ID row (a null time drops the row) and now have one at OR_IN. MEDS_DEATH text_value is in-hospital (942) or registry (12,381).
+
+Used by: supports [INSPIRE-T005](../findings/INSPIRE-T005.md) (Out-of-hospital deaths are timed at the registration date, a median of about 11 days after the death); supports [INSPIRE-Q006](../findings/INSPIRE-Q006.md) (7,261 of the 21,099 VitalDB case ids are negative, and what that means is not documented); supports [INSPIRE-E003](../findings/INSPIRE-E003.md) (Unreleased change on main: operation attributes move to OR_IN / OR_OUT and diagnoses to 23:59:59 of their date)

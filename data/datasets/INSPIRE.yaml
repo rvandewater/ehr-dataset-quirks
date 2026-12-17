@@ -88,8 +88,9 @@ etl:
     ICU and operation times; puts operation attributes at 00:00 of the operation date; derives one MEDS_BIRTH and
     one MEDS_DEATH per subject in a pre-stage; keeps diagnoses labelled ICD//10CM at 00:00 of their date; emits
     medications by ATC code and route; writes units from parameters.csv into lab and vital codes. Main has since
-    moved operation attributes and diagnoses in time (#37, merged 2026-12-17, unreleased); open PRs would time the
-    static VITALDB_CASE_ID rows at OR_IN (#39) and relabel diagnoses as KCD (#35).
+    moved operation attributes and diagnoses in time (#37), timed VITALDB_CASE_ID at OR_IN (#39), kept it only for
+    operations with a case id, restored every OPERATION_ID row and named the source of MEDS_DEATH (#40), all merged
+    2026-12-17 and unreleased; an open draft would relabel diagnoses as KCD (#35).
   other_routes: []
 meds_dev:
   entry: INSPIRE
@@ -311,29 +312,42 @@ issue_log:
   repo: rvandewater/INSPIRE_MEDS
   number: 38
   kind: issue
-  state: open
+  state: closed
   url: https://github.com/rvandewater/INSPIRE_MEDS/issues/38
   title: >-
     Static VITALDB_CASE_ID rows (one per operation) tell every prediction how many operations a patient will have
   takeaway: >-
     Filed from this knowledge base with a concrete fix. A MEDS-DEV user measured the effect on 30-day readmission
-    (row count alone AUROC 0.905); pull request #39 implements the fix.
+    (row count alone AUROC 0.905); fixed by pull request #39, closed 2026-12-17.
   findings: [INSPIRE-L002]
 - date: '2026-12-17'
   repo: rvandewater/INSPIRE_MEDS
   number: 39
   kind: pr
-  state: open
+  state: merged
   url: https://github.com/rvandewater/INSPIRE_MEDS/pull/39
   title: Time VITALDB_CASE_ID at its operation's OR entry, not as a static row
   takeaway: >-
     Times the 130,960 VITALDB_CASE_ID rows at their operation's OR_IN; static rows fall from 330,732 to 199,772 (SEX
-    and RACE only), events unchanged.
+    and RACE only), events unchanged. Merged 2026-12-17.
   findings: [INSPIRE-L002, INSPIRE-E003]
+- date: '2026-12-17'
+  repo: rvandewater/INSPIRE_MEDS
+  number: 40
+  kind: pr
+  state: merged
+  url: https://github.com/rvandewater/INSPIRE_MEDS/pull/40
+  title: Case ids as integers and only where they exist; keep every OPERATION_ID; name the death source
+  takeaway: >-
+    VITALDB_CASE_ID only for the 21,099 operations with a case id (7,261 negative), as integers; OPERATION_ID rows
+    of 12 operations without an operation start restored; MEDS_DEATH text_value in-hospital or registry. Merged
+    2026-12-17.
+  findings: [INSPIRE-L002, INSPIRE-E003, INSPIRE-T005, INSPIRE-Q006]
 not_affected:
 - tag: leakage:outcome-in-static
   statement: >-
-    Static rows are SEX, RACE and VITALDB_CASE_ID only (SEX and RACE only with pull request #39); no death flag,
+    Static rows are SEX, RACE and VITALDB_CASE_ID only up to 1.3.0 (SEX and RACE only on main since pull request
+    #39); no death flag,
     length of stay or disposition is placed at admission or as static data (but see the static-row count finding,
     INSPIRE-L002).
   supported_by: [EV-0991]
@@ -467,7 +481,12 @@ sources_read:
 - url: https://github.com/rvandewater/INSPIRE_MEDS/pull/39
   type: pr
   note: >-
-    INSPIRE_MEDS PR #39 (open): Time VITALDB_CASE_ID at its operation's OR entry, not as a static row
+    INSPIRE_MEDS PR #39 (merged 2026-12-17): Time VITALDB_CASE_ID at its operation's OR entry, not as a static row
+- url: https://github.com/rvandewater/INSPIRE_MEDS/pull/40
+  type: pr
+  note: >-
+    INSPIRE_MEDS PR #40 (merged 2026-12-17): Case ids as integers and only where they exist; keep every
+    OPERATION_ID; name the death source
 - {url: 'https://github.com/rvandewater/INSPIRE_MEDS/pull/35', type: pr, note: 'INSPIRE_MEDS PR #35 (open draft):
     code diagnoses as KCD, DIAGNOSIS//KCD//UNK//<code>'}
 - url: https://github.com/rvandewater/INSPIRE_MEDS/issues/32

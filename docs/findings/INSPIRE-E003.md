@@ -13,7 +13,7 @@ tags:
 
 <span class="sev sev-medium">medium</span> · scope: etl · verified · checked 2026-12-17
 
-Pull request #37, merged into main on 2026-12-17 and not yet in a release, moves ASA, emergency flag, department, anesthesia type and OPERATION_DATE to the operation's OR_IN, the ICD-10-PCS code to OR_OUT, and diagnoses from 00:00 to 23:59:59 of their date. Event counts change (19,783,903 to 19,953,684) and predictions at OR_IN see the pre-operative codes only with an inclusive window end. Open pull request #39 also moves VITALDB_CASE_ID from a static row to OR_IN (INSPIRE-L002), which removes 130,960 static rows and adds no event. Task definitions written for 1.3.0 timing will behave differently after the next release.
+Pull request #37, merged into main on 2026-12-17 and not yet in a release, moves ASA, emergency flag, department, anesthesia type and OPERATION_DATE to the operation's OR_IN, the ICD-10-PCS code to OR_OUT, and diagnoses from 00:00 to 23:59:59 of their date. Event counts change (19,783,903 to 19,953,684) and predictions at OR_IN see the pre-operative codes only with an inclusive window end. Pull request #39 (merged 2026-12-17) also moves VITALDB_CASE_ID from a static row to OR_IN (INSPIRE-L002), which removes 130,960 static rows and adds no event; pull request #40 (merged 2026-12-17) keeps VITALDB_CASE_ID only for the 21,099 operations with a case id, as an integer, restores the OPERATION_ID rows of 12 operations without an operation start, and names the source of MEDS_DEATH in text_value. Task definitions written for 1.3.0 timing or rows will behave differently after the next release.
 
 | | |
 |---|---|
@@ -24,12 +24,13 @@ Pull request #37, merged into main on 2026-12-17 and not yet in a release, moves
 | ETL version read | 1.3.0 (config read at commit eee739f, identical to the 1.3.0 tag) |
 | Observed in ETL release | [INSPIRE_MEDS 1.3.0](../etls.md#INSPIRE_MEDS-1.3.0) |
 | Verification | verified |
-| Upstream issues | [rvandewater/INSPIRE_MEDS#37](https://github.com/rvandewater/INSPIRE_MEDS/pull/37) (merged): Place an operation's codes at its OR entry, not at 00:00 of its date<br>[rvandewater/INSPIRE_MEDS#39](https://github.com/rvandewater/INSPIRE_MEDS/pull/39) (open): Time VITALDB_CASE_ID at its operation's OR entry, not as a static row |
+| Upstream issues | [rvandewater/INSPIRE_MEDS#37](https://github.com/rvandewater/INSPIRE_MEDS/pull/37) (merged): Place an operation's codes at its OR entry, not at 00:00 of its date<br>[rvandewater/INSPIRE_MEDS#39](https://github.com/rvandewater/INSPIRE_MEDS/pull/39) (merged): Time VITALDB_CASE_ID at its operation's OR entry, not as a static row<br>[rvandewater/INSPIRE_MEDS#40](https://github.com/rvandewater/INSPIRE_MEDS/pull/40) (merged): Case ids as integers and only where they exist; keep every OPERATION_ID; name the death source |
 
 ## Evidence
 
 - [EV-0985](../evidence/INSPIRE.md#EV-0985) *pr* [INSPIRE_MEDS PR #37 (merged 2026-12-17): Place an operation's codes at its OR entry, not at 00:00 of its date](https://github.com/rvandewater/INSPIRE_MEDS/pull/37) (rvandewater/INSPIRE_MEDS, 2026-12-03): opdate is 00:00 in every row; all 130,960 operations have an orin_time; OR_IN is a median of 11.4 h after 00:00 of opdate, so ASA, emergency flag, department, anesthesia type and procedure code are visible hours before the operation. Maintainer commit moves ICD-10-PCS to OR_OUT and diagnoses to 23:59:59 of their date; 81,950 exact duplicate diagnosis rows merge; 2,212 diagnosis rows of 854 patients fall after MEDS_DEATH.
-- [EV-1692](../evidence/INSPIRE.md#EV-1692) *pr* [INSPIRE_MEDS PR #39 (open): Time VITALDB_CASE_ID at its operation's OR entry, not as a static row](https://github.com/rvandewater/INSPIRE_MEDS/pull/39) (rvandewater/INSPIRE_MEDS, 2026-12-17): Moves VITALDB_CASE_ID to the operation's OR_IN; on the full 1.4.2 build all 130,960 rows move and static rows fall from 330,732 to 199,772 (SEX and RACE). Up to 1.1.0 the rows were one per distinct case id (106,626; 5,551 subjects with more than one); from 1.2.0 one per operation (21,565 subjects with more than one).
+- [EV-1692](../evidence/INSPIRE.md#EV-1692) *pr* [INSPIRE_MEDS PR #39 (merged 2026-12-17): Time VITALDB_CASE_ID at its operation's OR entry, not as a static row](https://github.com/rvandewater/INSPIRE_MEDS/pull/39) (rvandewater/INSPIRE_MEDS, 2026-12-17): Moves VITALDB_CASE_ID to the operation's OR_IN; on the full 1.4.2 build all 130,960 rows move and static rows fall from 330,732 to 199,772 (SEX and RACE). Up to 1.1.0 the rows were one per distinct case id (106,626; 5,551 subjects with more than one); from 1.2.0 one per operation (21,565 subjects with more than one).
+- [EV-1695](../evidence/INSPIRE.md#EV-1695) *pr* [INSPIRE_MEDS PR #40 (merged 2026-12-17): case ids as integers and only where they exist; keep every OPERATION_ID; name the death source](https://github.com/rvandewater/INSPIRE_MEDS/pull/40) (rvandewater/INSPIRE_MEDS, 2026-12-17): On the full 1.4.2 build: VITALDB_CASE_ID only for the 21,099 operations with a case id (130,960 rows before), as integers; 7,261 of the ids are negative, undocumented, kept. 12 operations without opstart_time had no OPERATION_ID row (a null time drops the row) and now have one at OR_IN. MEDS_DEATH text_value is in-hospital (942) or registry (12,381).
 
 ## Tasks and capabilities affected
 
@@ -42,7 +43,6 @@ Limits these capabilities for defining tasks on this dataset:
 ## The same problem elsewhere
 
 - Related: [INSPIRE-T003](INSPIRE-T003.md) ([INSPIRE](../datasets/INSPIRE.md)) Diagnosis times are dates at 00:00, not linked to an admission, and may post-date the clinical event
-- Related: [INSPIRE-L002](INSPIRE-L002.md) ([INSPIRE](../datasets/INSPIRE.md)) Each operation adds a static VITALDB_CASE_ID row, so static rows reveal how many operations a patient will have
 
 Other datasets with findings under [`etl:version-drift`](../problems/etl/version-drift.md) (19):
 

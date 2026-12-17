@@ -29,6 +29,8 @@ INSPIRE consists of six data tables (operations, diagnosis, vitals, ward_vitals,
 
 ## The same problem elsewhere
 
+- Related: [INSPIRE-Q006](INSPIRE-Q006.md) ([INSPIRE](../datasets/INSPIRE.md)) 7,261 of the 21,099 VitalDB case ids are negative, and what that means is not documented
+
 Other datasets with findings under [`missing:modality`](../problems/missing/modality.md) (18):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-M001](MIMIC-IV-M001.md) Bedside vital signs and other charted data exist only for ICU stays; ward patients have labs and medications but no vitals; [MIMIC-IV-M004](MIMIC-IV-M004.md) MIMIC-IV-ED is a separate project covering 2011-2019 only, and the released ETL does not map it; [MIMIC-IV-M005](MIMIC-IV-M005.md) Clinical notes are a separate project (MIMIC-IV-Note 2.2) and are not in the MEDS output; [MIMIC-IV-M006](MIMIC-IV-M006.md) Microbiology is in the source but the ETL does not extract it

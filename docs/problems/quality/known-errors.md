@@ -325,6 +325,10 @@ Evidence: [EV-0985](../../evidence/INSPIRE.md#EV-0985) [INSPIRE_MEDS PR #37 (mer
 
 Evidence: [EV-0980](../../evidence/INSPIRE.md#EV-0980) [INSPIRE, a publicly available research dataset for perioperative medicine v1.4.2, PhysioNet project page](https://physionet.org/content/inspire/1.4.2/); [EV-0983](../../evidence/INSPIRE.md#EV-0983) [Lim et al. INSPIRE, a publicly available research dataset for perioperative medicine. Sci Data 2024;11:655 (full text via Europe PMC, doi:10.1038/s41597-024-03517-4)](https://europepmc.org/article/PMC/PMC11192876)
 
+**[INSPIRE-Q006](../../findings/INSPIRE-Q006.md)** <span class="sev sev-low">low</span> *dataset, verified* · **7,261 of the 21,099 VitalDB case ids are negative, and what that means is not documented.** operations.case_id, "A linker to VitalDB Open Dataset", is set for 21,099 of the 130,960 operations of 1.4.2 and written as a float (1234.0). 7,261 of these ids are negative; neither the release nor the ETL documentation says what a negative id stands for, and the INSPIRE team announces a fix of a case_id issue for v1.5. Linking to VitalDB with these ids may fail or need a rule that is not public.
+
+Evidence: [EV-1695](../../evidence/INSPIRE.md#EV-1695) [INSPIRE_MEDS PR #40 (merged 2026-12-17): case ids as integers and only where they exist; keep every OPERATION_ID; name the death source](https://github.com/rvandewater/INSPIRE_MEDS/pull/40)
+
 ### MOVER { #MOVER }
 
 **[MOVER-Q001](../../findings/MOVER-Q001.md)** <span class="sev sev-medium">medium</span> *dataset, verified* · **A spreadsheet rewrote some hashed ids in scientific notation, splitting patients and orphaning rows.** MRN and LOG_ID are 16-character hex strings; those that look like numbers were rewritten as d.ddE+dd in several tables (37 MRN and 69 LOG_ID spellings in the seven tables read). Joined as written, 2 patients split into two subjects each and 16,714 rows of 24 cohort patients (mostly labs and medications) fall outside the cohort. MOVER's crosswalk file is damaged the same way. MOVER-MEDS 0.1.0 repairs all but one spelling; other pipelines must do the same.

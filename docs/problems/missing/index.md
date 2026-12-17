@@ -21,7 +21,7 @@ description: 'What is structurally absent: modalities, tables, concepts, units, 
 | [Censored, binned or clipped values](censored-values.md)<br>`missing:censored-values` | Values that are top- or bottom-coded, given with comparators, binned or clipped. | 28 | 15 | 0 | 6 |
 | [Informative missingness](informative.md)<br>`missing:informative` | Whether something was recorded depends on the patient's state, the unit or the outcome. | 42 | 17 | 0 | 4 |
 | [Partial cohort](partial-cohort.md)<br>`missing:partial-cohort` | The dataset covers a selected part of the population or of each patient's care. | 79 | 19 | 0 | 2 |
-| [Missing or unreliable links](linkage.md)<br>`missing:linkage` | Links between tables, stays or patients that are absent or unreliable. | 44 | 16 | 0 | 5 |
+| [Missing or unreliable links](linkage.md)<br>`missing:linkage` | Links between tables, stays or patients that are absent or unreliable. | 45 | 16 | 0 | 5 |
 | [No or limited follow-up after discharge](death-followup.md)<br>`missing:death-followup` | Post-discharge outcomes (death, readmission elsewhere) are unavailable or limited. | 47 | 21 | 0 | 0 |
 | [Dropped or unmapped by the ETL](etl-dropped.md)<br>`missing:etl-dropped` | Data that is present in the source but dropped, filtered or left unmapped by the MEDS ETL. | 72 | 19 | 0 | 2 |
 

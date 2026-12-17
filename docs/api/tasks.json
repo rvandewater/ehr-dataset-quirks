@@ -72575,7 +72575,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-M002",
       "INSPIRE-T002",
       "INSPIRE-T003",
@@ -72588,7 +72587,7 @@
       "INSPIRE-T007",
       "INSPIRE-E005"
      ],
-     "n_high_threats": 5
+     "n_high_threats": 4
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -73296,7 +73295,6 @@
       "diagnosis_codes_timestamped"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-M002",
       "INSPIRE-T002",
       "INSPIRE-T003",
@@ -73315,7 +73313,7 @@
       "INSPIRE-T007",
       "INSPIRE-E005"
      ],
-     "n_high_threats": 5
+     "n_high_threats": 4
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -74022,7 +74020,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-M002",
       "INSPIRE-T002",
       "INSPIRE-T003",
@@ -74035,7 +74032,7 @@
       "INSPIRE-T007",
       "INSPIRE-E005"
      ],
-     "n_high_threats": 5
+     "n_high_threats": 4
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -74632,7 +74629,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-M002",
       "INSPIRE-T002",
       "INSPIRE-T003",
@@ -74645,7 +74641,7 @@
       "INSPIRE-T007",
       "INSPIRE-E005"
      ],
-     "n_high_threats": 5
+     "n_high_threats": 4
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -75243,7 +75239,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-L003",
       "INSPIRE-M003",
       "INSPIRE-Q001",
@@ -75257,7 +75252,7 @@
       "INSPIRE-E004",
       "INSPIRE-T007"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -75845,7 +75840,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-L003",
       "INSPIRE-M003",
       "INSPIRE-Q001",
@@ -75859,7 +75853,7 @@
       "INSPIRE-E004",
       "INSPIRE-T007"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -76484,7 +76478,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-L003",
       "INSPIRE-M003",
       "INSPIRE-Q001",
@@ -76499,7 +76492,7 @@
       "INSPIRE-M009",
       "INSPIRE-T007"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -77198,7 +77191,6 @@
       "longitudinal_history"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-S005",
       "INSPIRE-T003",
       "INSPIRE-T005",
@@ -77216,7 +77208,7 @@
       "INSPIRE-Q003",
       "INSPIRE-Q004"
      ],
-     "n_high_threats": 4
+     "n_high_threats": 3
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -77897,7 +77889,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-L003",
       "INSPIRE-M003",
       "INSPIRE-Q001",
@@ -77912,7 +77903,7 @@
       "INSPIRE-M009",
       "INSPIRE-T007"
      ],
-     "n_high_threats": 6
+     "n_high_threats": 5
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -78530,7 +78521,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-L003",
       "INSPIRE-M003",
       "INSPIRE-Q001",
@@ -78545,7 +78535,7 @@
       "INSPIRE-M009",
       "INSPIRE-T007"
      ],
-     "n_high_threats": 6
+     "n_high_threats": 5
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -79163,7 +79153,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-L003",
       "INSPIRE-M003",
       "INSPIRE-Q001",
@@ -79178,7 +79167,7 @@
       "INSPIRE-M009",
       "INSPIRE-T007"
      ],
-     "n_high_threats": 6
+     "n_high_threats": 5
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -79815,7 +79804,6 @@
       "diagnosis_codes_timestamped"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-T003",
       "INSPIRE-T005",
       "INSPIRE-C001",
@@ -79830,7 +79818,7 @@
       "INSPIRE-M009",
       "INSPIRE-Q003"
      ],
-     "n_high_threats": 3
+     "n_high_threats": 2
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -80513,7 +80501,6 @@
       "longitudinal_history"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-S005",
       "INSPIRE-T003",
       "INSPIRE-T005",
@@ -80531,7 +80518,7 @@
       "INSPIRE-Q003",
       "INSPIRE-Q004"
      ],
-     "n_high_threats": 4
+     "n_high_threats": 3
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -81258,7 +81245,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-L003",
       "INSPIRE-M003",
       "INSPIRE-Q001",
@@ -81276,7 +81262,7 @@
       "INSPIRE-Q004",
       "INSPIRE-T007"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -81955,7 +81941,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-L003",
       "INSPIRE-M003",
       "INSPIRE-Q001",
@@ -81970,7 +81955,7 @@
       "INSPIRE-M009",
       "INSPIRE-T007"
      ],
-     "n_high_threats": 6
+     "n_high_threats": 5
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -82590,7 +82575,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-L003",
       "INSPIRE-M003",
       "INSPIRE-Q001",
@@ -82605,7 +82589,7 @@
       "INSPIRE-M009",
       "INSPIRE-T007"
      ],
-     "n_high_threats": 6
+     "n_high_threats": 5
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -83267,7 +83251,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-L003",
       "INSPIRE-M003",
       "INSPIRE-Q001",
@@ -83285,7 +83268,7 @@
       "INSPIRE-Q004",
       "INSPIRE-T007"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -84063,7 +84046,6 @@
       "diagnosis_codes_timestamped"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-M002",
       "INSPIRE-T002",
       "INSPIRE-T003",
@@ -84082,7 +84064,7 @@
       "INSPIRE-T007",
       "INSPIRE-E005"
      ],
-     "n_high_threats": 5
+     "n_high_threats": 4
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -84796,7 +84778,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-L003",
       "INSPIRE-M003",
       "INSPIRE-Q001",
@@ -84810,7 +84791,7 @@
       "INSPIRE-M009",
       "INSPIRE-T007"
      ],
-     "n_high_threats": 6
+     "n_high_threats": 5
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -85455,7 +85436,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-M002",
       "INSPIRE-T002",
       "INSPIRE-T003",
@@ -85468,7 +85448,7 @@
       "INSPIRE-T007",
       "INSPIRE-E005"
      ],
-     "n_high_threats": 5
+     "n_high_threats": 4
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -86102,7 +86082,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-L003",
       "INSPIRE-M003",
       "INSPIRE-Q001",
@@ -86116,7 +86095,7 @@
       "INSPIRE-M009",
       "INSPIRE-T007"
      ],
-     "n_high_threats": 6
+     "n_high_threats": 5
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -86761,7 +86740,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-M002",
       "INSPIRE-T002",
       "INSPIRE-T003",
@@ -86774,7 +86752,7 @@
       "INSPIRE-T007",
       "INSPIRE-E005"
      ],
-     "n_high_threats": 5
+     "n_high_threats": 4
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -87408,7 +87386,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-L003",
       "INSPIRE-M003",
       "INSPIRE-Q001",
@@ -87422,7 +87399,7 @@
       "INSPIRE-M009",
       "INSPIRE-T007"
      ],
-     "n_high_threats": 6
+     "n_high_threats": 5
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -88066,7 +88043,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-L003",
       "INSPIRE-M003",
       "INSPIRE-Q001",
@@ -88080,7 +88056,7 @@
       "INSPIRE-M009",
       "INSPIRE-T007"
      ],
-     "n_high_threats": 6
+     "n_high_threats": 5
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -88739,7 +88715,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-L003",
       "INSPIRE-M003",
       "INSPIRE-Q001",
@@ -88756,7 +88731,7 @@
       "INSPIRE-Q004",
       "INSPIRE-T007"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -89438,7 +89413,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-L003",
       "INSPIRE-M003",
       "INSPIRE-Q001",
@@ -89453,7 +89427,7 @@
       "INSPIRE-M009",
       "INSPIRE-T007"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -90100,7 +90074,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-L003",
       "INSPIRE-M003",
       "INSPIRE-Q001",
@@ -90115,7 +90088,7 @@
       "INSPIRE-M009",
       "INSPIRE-T007"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -90762,7 +90735,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-L003",
       "INSPIRE-M003",
       "INSPIRE-Q001",
@@ -90777,7 +90749,7 @@
       "INSPIRE-M009",
       "INSPIRE-T007"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -91424,7 +91396,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-L003",
       "INSPIRE-M003",
       "INSPIRE-Q001",
@@ -91439,7 +91410,7 @@
       "INSPIRE-M009",
       "INSPIRE-T007"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -92089,7 +92060,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-M002",
       "INSPIRE-T002",
       "INSPIRE-T003",
@@ -92103,7 +92073,7 @@
       "INSPIRE-T007",
       "INSPIRE-E005"
      ],
-     "n_high_threats": 5
+     "n_high_threats": 4
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -92737,7 +92707,6 @@
       "end_of_record"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-M002",
       "INSPIRE-S005",
       "INSPIRE-T003",
@@ -92748,7 +92717,7 @@
       "INSPIRE-E001",
       "INSPIRE-M009"
      ],
-     "n_high_threats": 5
+     "n_high_threats": 4
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -171261,7 +171230,6 @@
       "longitudinal_history"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-M002",
       "INSPIRE-S003",
       "INSPIRE-S005",
@@ -171279,7 +171247,7 @@
       "INSPIRE-Q003",
       "INSPIRE-Q004"
      ],
-     "n_high_threats": 6
+     "n_high_threats": 5
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -171925,7 +171893,6 @@
       "diagnosis_codes_timestamped"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-M002",
       "INSPIRE-S003",
       "INSPIRE-T003",
@@ -171940,7 +171907,7 @@
       "INSPIRE-E006",
       "INSPIRE-Q003"
      ],
-     "n_high_threats": 5
+     "n_high_threats": 4
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -172567,7 +172534,6 @@
       "longitudinal_history"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-M002",
       "INSPIRE-S003",
       "INSPIRE-S005",
@@ -172585,7 +172551,7 @@
       "INSPIRE-Q003",
       "INSPIRE-Q004"
      ],
-     "n_high_threats": 6
+     "n_high_threats": 5
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -173248,7 +173214,6 @@
       "end_of_record"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-M002",
       "INSPIRE-S003",
       "INSPIRE-S005",
@@ -173264,7 +173229,7 @@
       "INSPIRE-T007",
       "INSPIRE-E005"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -173898,7 +173863,6 @@
       "longitudinal_history"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-M002",
       "INSPIRE-S003",
       "INSPIRE-T002",
@@ -173914,7 +173878,7 @@
       "INSPIRE-T007",
       "INSPIRE-E005"
      ],
-     "n_high_threats": 6
+     "n_high_threats": 5
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -174561,7 +174525,6 @@
       "longitudinal_history"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-M002",
       "INSPIRE-S003",
       "INSPIRE-T002",
@@ -174577,7 +174540,7 @@
       "INSPIRE-T007",
       "INSPIRE-E005"
      ],
-     "n_high_threats": 6
+     "n_high_threats": 5
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -175222,7 +175185,6 @@
       "longitudinal_history"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-M002",
       "INSPIRE-S003",
       "INSPIRE-T002",
@@ -175238,7 +175200,7 @@
       "INSPIRE-T007",
       "INSPIRE-E005"
      ],
-     "n_high_threats": 6
+     "n_high_threats": 5
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -175888,7 +175850,6 @@
       "longitudinal_history"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-M002",
       "INSPIRE-S003",
       "INSPIRE-T002",
@@ -175904,7 +175865,7 @@
       "INSPIRE-T007",
       "INSPIRE-E005"
      ],
-     "n_high_threats": 6
+     "n_high_threats": 5
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -176573,7 +176534,6 @@
       "end_of_record"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-M002",
       "INSPIRE-S003",
       "INSPIRE-S005",
@@ -176588,7 +176548,7 @@
       "INSPIRE-T007",
       "INSPIRE-E005"
      ],
-     "n_high_threats": 7
+     "n_high_threats": 6
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -177220,7 +177180,6 @@
       "end_of_record"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-L003",
       "INSPIRE-M002",
       "INSPIRE-M003",
@@ -177234,7 +177193,7 @@
       "INSPIRE-E001",
       "INSPIRE-E004"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     },
     "MC-MED": {
      "dataset": "MC-MED",
@@ -177840,7 +177799,6 @@
       "time_of_day_resolution"
      ],
      "threats": [
-      "INSPIRE-L002",
       "INSPIRE-L003",
       "INSPIRE-M002",
       "INSPIRE-M003",
@@ -177856,7 +177814,7 @@
       "INSPIRE-M009",
       "INSPIRE-T007"
      ],
-     "n_high_threats": 8
+     "n_high_threats": 7
     },
     "MC-MED": {
      "dataset": "MC-MED",

@@ -142,7 +142,7 @@
     "INSPIRE"
    ],
    "n_findings": 46,
-   "n_high": 12,
+   "n_high": 11,
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/INSPIRE/",
    "page": "datasets/INSPIRE/",
    "json": "api/datasets/INSPIRE.json"

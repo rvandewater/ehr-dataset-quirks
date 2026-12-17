@@ -58,7 +58,7 @@ Other datasets with findings under [`missing:linkage`](../problems/missing/linka
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M005](EHRSHOT-M005.md) About half of the events have no visit_id, and visits overlap and nest
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L001](INSPECT-L001.md) The CT study time, the benchmark's prediction time, is not in the EHR; only a date-only billing code CPT4/71275 is; [INSPECT-L006](INSPECT-L006.md) Dates are shifted per patient (2100-2200 style); image, report and EHR are linked only through mapping files
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L002](OMOP-L002.md) The billing guard cannot move rows without a visit_occurrence_id
-- *This dataset*: [INSPIRE-M002](INSPIRE-M002.md), [INSPIRE-M011](INSPIRE-M011.md), [INSPIRE-T003](INSPIRE-T003.md), [INSPIRE-Q001](INSPIRE-Q001.md), [INSPIRE-Q002](INSPIRE-Q002.md), [INSPIRE-E004](INSPIRE-E004.md)
+- *This dataset*: [INSPIRE-M002](INSPIRE-M002.md), [INSPIRE-M011](INSPIRE-M011.md), [INSPIRE-T003](INSPIRE-T003.md), [INSPIRE-Q001](INSPIRE-Q001.md), [INSPIRE-Q002](INSPIRE-Q002.md), [INSPIRE-Q006](INSPIRE-Q006.md), [INSPIRE-E004](INSPIRE-E004.md)
 
 Other datasets with findings under [`quality:known-errors`](../problems/quality/known-errors.md) (17):
 
@@ -79,7 +79,7 @@ Other datasets with findings under [`quality:known-errors`](../problems/quality/
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L003](INSPECT-L003.md) PE labels come from an NLP model on report impressions; the paper shifts PE prediction 24 h before the CT to avoid feature leakage; [INSPECT-M006](INSPECT-M006.md) Not all studies are contrast-enhanced CTPA
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-Q002](K-MIMIC-Q002.md) Some glucose results look like mmol/L values recorded under mg/dL; [K-MIMIC-C003](K-MIMIC-C003.md) Every ICD procedure is labelled ICD9CM, but only the dotted codes are; Excel dropped leading zeros
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-Q003](OMOP-Q003.md) All of Us exports deviate from the CDM: extra person columns, partial tables, type inference problems
-- *This dataset*: [INSPIRE-C003](INSPIRE-C003.md), [INSPIRE-Q001](INSPIRE-Q001.md), [INSPIRE-Q002](INSPIRE-Q002.md), [INSPIRE-Q003](INSPIRE-Q003.md), [INSPIRE-Q005](INSPIRE-Q005.md)
+- *This dataset*: [INSPIRE-C003](INSPIRE-C003.md), [INSPIRE-Q001](INSPIRE-Q001.md), [INSPIRE-Q002](INSPIRE-Q002.md), [INSPIRE-Q003](INSPIRE-Q003.md), [INSPIRE-Q005](INSPIRE-Q005.md), [INSPIRE-Q006](INSPIRE-Q006.md)
 
 ## Record
 

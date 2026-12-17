@@ -61,7 +61,7 @@ Other datasets with findings under [`etl:design-choice`](../problems/etl/design-
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E002](K-MIMIC-E002.md) The two MEDS conversions differ in codes, lab timing, units, identifiers and splits; [K-MIMIC-T004](K-MIMIC-T004.md) Diagnoses and ICD procedures are timed at hospital discharge (K_MIMIC_MEDS)
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C001](OMOP-C001.md) Standard concepts by default in OMOP_MEDS, source concepts in meds_etl: the same data yields different codes; [OMOP-L008](OMOP-L008.md) Random splits by default; no split in meds_etl output; [OMOP-Q001](OMOP-Q001.md) The CDM version must be set by hand; a wrong version does not fail; [OMOP-T004](OMOP-T004.md) Visits overlap and nest; visit_detail is emitted separately; and 2 more
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-E002](MEDS-DEV-E002.md) MEDS-Extract drops rows whose code has a null component or whose time cannot be parsed leniently; [MEDS-DEV-E003](MEDS-DEV-E003.md) MEDS-Extract's default split is a random 80/10/10 draw of subject IDs with seed 1; [MEDS-DEV-E004](MEDS-DEV-E004.md) meds_etl's OMOP converter places date-only times at 23:59:59 and writes no subject splits; [MEDS-DEV-T002](MEDS-DEV-T002.md) MEDS only requires sorting by time; the order of rows with equal timestamps depends on the ETL tool; and 1 more
-- *This dataset*: [INSPIRE-L002](INSPIRE-L002.md), [INSPIRE-T002](INSPIRE-T002.md), [INSPIRE-E005](INSPIRE-E005.md)
+- *This dataset*: [INSPIRE-T002](INSPIRE-T002.md), [INSPIRE-E005](INSPIRE-E005.md)
 
 Other datasets with findings under [`missing:linkage`](../problems/missing/linkage.md) (15):
 
@@ -80,7 +80,7 @@ Other datasets with findings under [`missing:linkage`](../problems/missing/linka
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M005](EHRSHOT-M005.md) About half of the events have no visit_id, and visits overlap and nest
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L001](INSPECT-L001.md) The CT study time, the benchmark's prediction time, is not in the EHR; only a date-only billing code CPT4/71275 is; [INSPECT-L006](INSPECT-L006.md) Dates are shifted per patient (2100-2200 style); image, report and EHR are linked only through mapping files
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L002](OMOP-L002.md) The billing guard cannot move rows without a visit_occurrence_id
-- *This dataset*: [INSPIRE-M002](INSPIRE-M002.md), [INSPIRE-M011](INSPIRE-M011.md), [INSPIRE-M012](INSPIRE-M012.md), [INSPIRE-T003](INSPIRE-T003.md), [INSPIRE-Q001](INSPIRE-Q001.md), [INSPIRE-Q002](INSPIRE-Q002.md)
+- *This dataset*: [INSPIRE-M002](INSPIRE-M002.md), [INSPIRE-M011](INSPIRE-M011.md), [INSPIRE-M012](INSPIRE-M012.md), [INSPIRE-T003](INSPIRE-T003.md), [INSPIRE-Q001](INSPIRE-Q001.md), [INSPIRE-Q002](INSPIRE-Q002.md), [INSPIRE-Q006](INSPIRE-Q006.md)
 
 ## Record
 
