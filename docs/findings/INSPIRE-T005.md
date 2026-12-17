@@ -16,7 +16,7 @@ tags:
 
 allcause_death_time is the date the death was registered with the Korean Ministry of the Interior and Safety (linkage snapshot 2023-06-15), stored as 00:00 of that date. For the 923 patients with both times, registration is a median of 10.6 days (5th-95th percentile 2.4 to 33.9) after the in-hospital death time. MEDS_DEATH for deaths without an in-hospital time is therefore late by days to weeks: short-horizon post-discharge mortality is under-counted and events can appear to follow death by less than the true gap.
 
-**Mitigation.** Use horizons long relative to the registration delay (90 days or more), or report the delay as a limitation. On INSPIRE_MEDS main since pull request #40 (merged 2026-12-17, unreleased), MEDS_DEATH carries its source in text_value: in-hospital (exact time, 942 deaths) or registry (an upper bound, 12,381 deaths), so a task can keep exact times only or widen its window for registry deaths.
+**Mitigation.** Use horizons long relative to the registration delay (90 days or more), or report the delay as a limitation. From INSPIRE_MEDS 1.4.0 (pull request #40), MEDS_DEATH carries its source in text_value: in-hospital (exact time, 942 deaths) or registry (an upper bound, 12,381 deaths), so a task can keep exact times only or widen its window for registry deaths.
 
 | | |
 |---|---|

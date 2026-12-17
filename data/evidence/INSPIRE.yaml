@@ -453,3 +453,26 @@ evidence:
     as integers; 7,261 of the ids are negative, undocumented, kept. 12 operations without opstart_time had no OPERATION_ID
     row (a null time drops the row) and now have one at OR_IN. MEDS_DEATH text_value is in-hospital (942) or registry
     (12,381).
+- id: EV-1696
+  type: pr
+  url: https://github.com/rvandewater/INSPIRE_MEDS/pull/41
+  title: >-
+    INSPIRE_MEDS PR #41 (merged 2026-12-17, released in 1.4.0): place a diagnosis dated inside an admission at its
+    discharge
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2026-12-17'
+  accessed: '2026-12-09'
+  summary: >-
+    Following the INSPIRE team's advice not to use an admission's diagnoses during it, a diagnosis dated from an
+    admission's admission date to its discharge date sits at its HOSPITAL_DISCHARGE; any other at 23:59:59 of its
+    date. On the full 1.4.2 build 219,136 diagnosis rows of 92,564 patients move, a median of 4 days.
+- id: EV-1697
+  type: pr
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/673
+  title: 'MEDS-DEV PR #673 (open): pin INSPIRE to INSPIRE-MEDS 1.4.0; add its caveats'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-17'
+  accessed: '2026-12-17'
+  summary: >-
+    Raises the pin from 1.2.0 to 1.4.0; every one of the 98 predicate codes has events in a full 1.4.0 build. Adds
+    caveats: 22 INSPIRE tasks use ICU predicates and include ICU stays not linked to surgery until INSPIRE v1.5.

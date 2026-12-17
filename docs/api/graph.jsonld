@@ -17041,6 +17041,7 @@
    "name": "INSPIRE_MEDS",
    "codeRepository": "https://github.com/rvandewater/INSPIRE_MEDS",
    "hasVersion": [
+    "https://www.rpvandewater.com/ehr-dataset-quirks/etls/#INSPIRE_MEDS-1.4.0",
     "https://www.rpvandewater.com/ehr-dataset-quirks/etls/#INSPIRE_MEDS-1.3.0",
     "https://www.rpvandewater.com/ehr-dataset-quirks/etls/#INSPIRE_MEDS-1.2.0",
     "https://www.rpvandewater.com/ehr-dataset-quirks/etls/#INSPIRE_MEDS-1.1.0",
@@ -17059,6 +17060,17 @@
    "converts": [
     "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/INSPIRE/"
    ]
+  },
+  {
+   "id": "https://www.rpvandewater.com/ehr-dataset-quirks/etls/#INSPIRE_MEDS-1.4.0",
+   "type": [
+    "schema:SoftwareApplication",
+    "q:ETLRelease"
+   ],
+   "name": "INSPIRE_MEDS 1.4.0",
+   "url": "https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/1.4.0",
+   "softwareVersion": "1.4.0",
+   "datePublished": "2026-12-17"
   },
   {
    "id": "https://www.rpvandewater.com/ehr-dataset-quirks/etls/#INSPIRE_MEDS-1.3.0",
@@ -25064,6 +25076,36 @@
    "evidenceType": "pr",
    "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/40",
    "sourceName": "rvandewater/INSPIRE_MEDS"
+  },
+  {
+   "id": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1696",
+   "type": [
+    "prov:Entity",
+    "q:Evidence",
+    "schema:DiscussionForumPosting"
+   ],
+   "name": "INSPIRE_MEDS PR #41 (merged 2026-12-17, released in 1.4.0): place a diagnosis dated inside an admission at its discharge",
+   "description": "Following the INSPIRE team's advice not to use an admission's diagnoses during it, a diagnosis dated from an admission's admission date to its discharge date sits at its HOSPITAL_DISCHARGE; any other at 23:59:59 of its date. On the full 1.4.2 build 219,136 diagnosis rows of 92,564 patients move, a median of 4 days.",
+   "dateAccessed": "2026-12-09",
+   "datePublished": "2026-12-17",
+   "evidenceType": "pr",
+   "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/41",
+   "sourceName": "rvandewater/INSPIRE_MEDS"
+  },
+  {
+   "id": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1697",
+   "type": [
+    "prov:Entity",
+    "q:Evidence",
+    "schema:DiscussionForumPosting"
+   ],
+   "name": "MEDS-DEV PR #673 (open): pin INSPIRE to INSPIRE-MEDS 1.4.0; add its caveats",
+   "description": "Raises the pin from 1.2.0 to 1.4.0; every one of the 98 predicate codes has events in a full 1.4.0 build. Adds caveats: 22 INSPIRE tasks use ICU predicates and include ICU stays not linked to surgery until INSPIRE v1.5.",
+   "dateAccessed": "2026-12-17",
+   "datePublished": "2026-12-17",
+   "evidenceType": "pr",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/673",
+   "sourceName": "Medical-Event-Data-Standard/MEDS-DEV"
   },
   {
    "id": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/K-MIMIC/#EV-1632",
@@ -69740,7 +69782,7 @@
     "q:Finding"
    ],
    "name": "Diagnosis times are dates at 00:00, not linked to an admission, and may post-date the clinical event",
-   "description": "diagnosis.chart_time is 00:00 of the diagnosis date recorded in the EMR (every row), not the time the diagnosis was made, and a diagnosis entered at or after discharge can carry a late date. Diagnoses have no admission id. By date, 9.2% of rows fall within one of the patient's admissions, 4.8% within 7 days after a discharge, 24.1% before the first admission and the rest are outpatient-dated. The INSPIRE team recommends not using an admission's diagnoses as features during that admission. ETL 1.3.0 emits them at 00:00, i.e. before everything else that day; main since pull request #37 (merged 2026-12-17, unreleased) at 23:59:59, after everything else that day.",
+   "description": "diagnosis.chart_time is 00:00 of the diagnosis date recorded in the EMR (every row), not the time the diagnosis was made, and a diagnosis entered at or after discharge can carry a late date. Diagnoses have no admission id. By date, 9.2% of rows fall within one of the patient's admissions, 4.8% within 7 days after a discharge, 24.1% before the first admission and the rest are outpatient-dated. The INSPIRE team recommends not using an admission's diagnoses as features during that admission. ETL 1.3.0 emits them at 00:00, i.e. before everything else that day. ETL 1.4.0 follows the team's advice: a diagnosis dated inside an admission sits at that admission's HOSPITAL_DISCHARGE (pull request #41), any other at 23:59:59 of its date (pull request #37).",
    "notation": "INSPIRE-T003",
    "severity": "high",
    "scope": "dataset",
@@ -69767,7 +69809,8 @@
     "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-0982",
     "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-0998",
     "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-0999",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MIMIC-IV/#EV-0167"
+    "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MIMIC-IV/#EV-0167",
+    "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1696"
    ],
    "affects": [
     "https://www.rpvandewater.com/ehr-dataset-quirks/tasks/#new_diagnosis",
@@ -69798,7 +69841,7 @@
    "scope": "dataset",
    "verification": "unverified",
    "category": "Time and structure",
-   "mitigation": "Use horizons long relative to the registration delay (90 days or more), or report the delay as a limitation. On INSPIRE_MEDS main since pull request #40 (merged 2026-12-17, unreleased), MEDS_DEATH carries its source in text_value: in-hospital (exact time, 942 deaths) or registry (an upper bound, 12,381 deaths), so a task can keep exact times only or widen its window for registry deaths.",
+   "mitigation": "Use horizons long relative to the registration delay (90 days or more), or report the delay as a limitation. From INSPIRE_MEDS 1.4.0 (pull request #40), MEDS_DEATH carries its source in text_value: in-hospital (exact time, 942 deaths) or registry (an upper bound, 12,381 deaths), so a task can keep exact times only or widen its window for registry deaths.",
    "dateChecked": "2026-12-17",
    "relatedTo": [
     "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-L001/"
@@ -70328,8 +70371,8 @@
     "schema:Claim",
     "q:Finding"
    ],
-   "name": "Unreleased change on main: operation attributes move to OR_IN / OR_OUT and diagnoses to 23:59:59 of their date",
-   "description": "Pull request #37, merged into main on 2026-12-17 and not yet in a release, moves ASA, emergency flag, department, anesthesia type and OPERATION_DATE to the operation's OR_IN, the ICD-10-PCS code to OR_OUT, and diagnoses from 00:00 to 23:59:59 of their date. Event counts change (19,783,903 to 19,953,684) and predictions at OR_IN see the pre-operative codes only with an inclusive window end. Pull request #39 (merged 2026-12-17) also moves VITALDB_CASE_ID from a static row to OR_IN (INSPIRE-L002), which removes 130,960 static rows and adds no event; pull request #40 (merged 2026-12-17) keeps VITALDB_CASE_ID only for the 21,099 operations with a case id, as an integer, restores the OPERATION_ID rows of 12 operations without an operation start, and names the source of MEDS_DEATH in text_value. Task definitions written for 1.3.0 timing or rows will behave differently after the next release.",
+   "name": "ETL 1.4.0 moves operation attributes to OR_IN / OR_OUT and diagnoses to their admission's discharge or 23:59:59",
+   "description": "INSPIRE_MEDS 1.4.0 (released 2026-12-17) moves ASA, emergency flag, department, anesthesia type and OPERATION_DATE to the operation's OR_IN and the ICD-10-PCS code to OR_OUT (#37). It places a diagnosis dated inside an admission at that admission's HOSPITAL_DISCHARGE and any other at 23:59:59 of its date, instead of 00:00 (#37, #41). It moves VITALDB_CASE_ID from a static row to OR_IN (#39, INSPIRE-L002) and keeps it only for the 21,099 operations with a case id, as an integer; it restores the OPERATION_ID rows of 12 operations without an operation start and names the source of MEDS_DEATH in text_value (#40). Events go from 19,783,903 (1.3.0) to 19,786,899 and static rows from 330,732 to 199,772. Predictions at OR_IN see the pre-operative codes, and predictions at a discharge see the admission's diagnoses, only with an inclusive window end. Task definitions written for 1.3.0 timing or rows behave differently on 1.4.0; MEDS-DEV still pins 1.2.0 (MEDS-DEV#673 raises it).",
    "notation": "INSPIRE-E003",
    "severity": "medium",
    "scope": "etl",
@@ -70352,10 +70395,12 @@
    "supportedBy": [
     "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-0985",
     "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1692",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1695"
+    "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1695",
+    "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1696",
+    "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1697"
    ],
    "observedIn": [
-    "https://www.rpvandewater.com/ehr-dataset-quirks/etls/#INSPIRE_MEDS-1.3.0"
+    "https://www.rpvandewater.com/ehr-dataset-quirks/etls/#INSPIRE_MEDS-1.4.0"
    ],
    "limits": [
     "https://www.rpvandewater.com/ehr-dataset-quirks/capabilities/surgery/",
@@ -70369,14 +70414,14 @@
     "schema:Claim",
     "q:Finding"
    ],
-   "name": "MEDS-DEV pins ETL 1.2.0 while 1.3.0 is the latest: birth and death timing differ",
-   "description": "Compared with the pinned 1.2.0, release 1.3.0 moves every MEDS_BIRTH about half a year later (median 183.6 days; 1.2.0 subtracted age + 0.5 years from the first admission) and makes MEDS_DEATH prefer the in-hospital time instead of the earlier of the two death columns, which moves fewer than 20 of 13,323 deaths later within the day. Codes are unchanged. Ages computed on a 1.2.0 build are about 0.5 years larger; leaderboard audits have already run on 1.3.0 builds.",
+   "name": "MEDS-DEV pins ETL 1.2.0 while 1.4.0 is the latest: birth, death, operation and diagnosis timing differ",
+   "description": "Compared with the pinned 1.2.0, release 1.3.0 moves every MEDS_BIRTH about half a year later (median 183.6 days; 1.2.0 subtracted age + 0.5 years from the first admission) and makes MEDS_DEATH prefer the in-hospital time instead of the earlier of the two death columns, which moves fewer than 20 of 13,323 deaths later within the day. Release 1.4.0 (2026-12-17) also moves operation attributes, diagnoses and the static VITALDB_CASE_ID rows in time (INSPIRE-E003) and so removes the leaks INSPIRE-T004 and INSPIRE-L002, which the pinned 1.2.0 still has. Codes are unchanged. Ages computed on a 1.2.0 build are about 0.5 years larger; leaderboard audits have already run on 1.3.0 builds. MEDS-DEV pull request #673 (open) raises the pin to 1.4.0.",
    "notation": "INSPIRE-E001",
    "severity": "low",
    "scope": "meds-dev",
    "verification": "verified",
    "category": "ETL particulars",
-   "dateChecked": "2026-12-09",
+   "dateChecked": "2026-12-17",
    "about": [
     "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/INSPIRE/",
     "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/INSPIRE/#version-1.4.2"
@@ -70387,7 +70432,8 @@
    "supportedBy": [
     "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1008",
     "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1009",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MIMIC-IV/#EV-0031"
+    "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MIMIC-IV/#EV-0031",
+    "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1697"
    ],
    "affects": [
     "https://www.rpvandewater.com/ehr-dataset-quirks/tasks/#mortality"
@@ -105360,7 +105406,7 @@
    "type": "q:Clearance",
    "dataset": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/INSPIRE/",
    "problem": "https://www.rpvandewater.com/ehr-dataset-quirks/problems/leakage/outcome-in-static/",
-   "description": "Static rows are SEX, RACE and VITALDB_CASE_ID only up to 1.3.0 (SEX and RACE only on main since pull request #39); no death flag, length of stay or disposition is placed at admission or as static data (but see the static-row count finding, INSPIRE-L002).",
+   "description": "Static rows are SEX, RACE and VITALDB_CASE_ID only up to 1.3.0 (SEX and RACE only from 1.4.0, pull request #39); no death flag, length of stay or disposition is placed at admission or as static data (but see the static-row count finding, INSPIRE-L002).",
    "supportedBy": [
     "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-0991"
    ]
@@ -115056,7 +115102,7 @@
    "capability": "https://www.rpvandewater.com/ehr-dataset-quirks/capabilities/label_leak_families/",
    "status": "supported-with-caveat",
    "codePattern": "^DIAGNOSIS//ICD//10CM//.* ; OPERATION_DATE ; ^ASA//.* ; ^EMERGENCY_OPERATION//.* ; ^ADMISSION_DEPARTMENT//.* ; ^ANESTHESIA_TYPE//.* ; ^ICD//10PCS//.* ; VITALDB_CASE_ID",
-   "caveats": "(1) ^DIAGNOSIS//ICD// dated within the index admission (dates, possibly entered at or after discharge); (2) the six operation-attribute families at 00:00 of the operation day (OPERATION_DATE, ^ASA//, ^EMERGENCY_OPERATION//, ^ADMISSION_DEPARTMENT//, ^ANESTHESIA_TYPE//, ^ICD//10PCS//) for any prediction before the operation, up to 1.3.0 (main moves them to OR_IN / OR_OUT, PR #37); (3) static VITALDB_CASE_ID rows (one per operation, including future ones, up to 1.3.0; on main timed at OR_IN since PR #39, and an identifier to keep out of inputs); OPERATION_ID is timed at the operation start and does not leak; (4) ICU_ADMISSION/ICU_DISCHARGE belonging to other admissions, and HOSPITAL_DISCHARGE inside ICU stays; (5) the timestamp itself, which encodes time since first admission.",
+   "caveats": "(1) ^DIAGNOSIS//ICD// dated within the index admission (dates, possibly entered at or after discharge; 1.4.0 places them at the admission's discharge, PR #41); (2) the six operation-attribute families at 00:00 of the operation day (OPERATION_DATE, ^ASA//, ^EMERGENCY_OPERATION//, ^ADMISSION_DEPARTMENT//, ^ANESTHESIA_TYPE//, ^ICD//10PCS//) for any prediction before the operation, up to 1.3.0 (1.4.0 moves them to OR_IN / OR_OUT, PR #37); (3) static VITALDB_CASE_ID rows (one per operation, including future ones, up to 1.3.0; timed at OR_IN from 1.4.0, PR #39, and an identifier to keep out of inputs); OPERATION_ID is timed at the operation start and does not leak; (4) ICU_ADMISSION/ICU_DISCHARGE belonging to other admissions, and HOSPITAL_DISCHARGE inside ICU stays; (5) the timestamp itself, which encodes time since first admission.",
    "basis": "task_support",
    "verification": "verified",
    "supportedBy": [

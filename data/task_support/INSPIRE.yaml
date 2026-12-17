@@ -274,13 +274,14 @@ capabilities:
     ^DIAGNOSIS//ICD//10CM//.* ; OPERATION_DATE ; ^ASA//.* ; ^EMERGENCY_OPERATION//.* ; ^ADMISSION_DEPARTMENT//.*
     ; ^ANESTHESIA_TYPE//.* ; ^ICD//10PCS//.* ; VITALDB_CASE_ID
   caveats: >-
-    (1) ^DIAGNOSIS//ICD// dated within the index admission (dates, possibly entered at or after discharge); (2)
-    the six operation-attribute families at 00:00 of the operation day (OPERATION_DATE, ^ASA//, ^EMERGENCY_OPERATION//,
-    ^ADMISSION_DEPARTMENT//, ^ANESTHESIA_TYPE//, ^ICD//10PCS//) for any prediction before the operation, up to 1.3.0
-    (main moves them to OR_IN / OR_OUT, PR #37); (3) static VITALDB_CASE_ID rows (one per operation, including future
-    ones, up to 1.3.0; on main timed at OR_IN since PR #39, and an identifier to keep out of inputs); OPERATION_ID
-    is timed at the operation start and does not leak; (4) ICU_ADMISSION/ICU_DISCHARGE belonging to other admissions,
-    and HOSPITAL_DISCHARGE inside ICU stays; (5) the timestamp itself, which encodes time since first admission.
+    (1) ^DIAGNOSIS//ICD// dated within the index admission (dates, possibly entered at or after discharge; 1.4.0
+    places them at the admission's discharge, PR #41); (2) the six operation-attribute families at 00:00 of the
+    operation day (OPERATION_DATE, ^ASA//, ^EMERGENCY_OPERATION//, ^ADMISSION_DEPARTMENT//, ^ANESTHESIA_TYPE//,
+    ^ICD//10PCS//) for any prediction before the operation, up to 1.3.0 (1.4.0 moves them to OR_IN / OR_OUT, PR
+    #37); (3) static VITALDB_CASE_ID rows (one per operation, including future ones, up to 1.3.0; timed at OR_IN
+    from 1.4.0, PR #39, and an identifier to keep out of inputs); OPERATION_ID is timed at the operation start and
+    does not leak; (4) ICU_ADMISSION/ICU_DISCHARGE belonging to other admissions, and HOSPITAL_DISCHARGE inside
+    ICU stays; (5) the timestamp itself, which encodes time since first admission.
   findings: [INSPIRE-T003, INSPIRE-T004, INSPIRE-L002, INSPIRE-L003, INSPIRE-T002]
   verification: verified
   supported_by: [EV-0982, EV-0985, EV-1002, EV-1003, EV-0997]

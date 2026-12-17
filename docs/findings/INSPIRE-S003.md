@@ -23,6 +23,7 @@ MEDS-DEV lists INSPIRE on in-ICU mortality, ICU length of stay, ICU readmission,
 | ETL version read | 1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0 |
 | Observed in ETL release | [INSPIRE_MEDS 1.2.0](../etls.md#INSPIRE_MEDS-1.2.0), [INSPIRE_MEDS 1.3.0](../etls.md#INSPIRE_MEDS-1.3.0) |
 | Verification | inferred |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#673](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/673) (open): Datasets: pin INSPIRE to INSPIRE-MEDS 1.4.0; add its caveats |
 
 ## Evidence
 

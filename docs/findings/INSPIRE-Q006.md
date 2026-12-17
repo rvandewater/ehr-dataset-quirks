@@ -22,7 +22,7 @@ operations.case_id, "A linker to VitalDB Open Dataset", is set for 21,099 of the
 | Problem | [Missing data](../problems/missing/index.md) › [Missing or unreliable links](../problems/missing/linkage.md) (`missing:linkage`)<br>[Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`) |
 | Tables | [operations](../datasets/INSPIRE.md#table-operations) |
 | Verification | verified |
-| Upstream issues | [rvandewater/INSPIRE_MEDS#40](https://github.com/rvandewater/INSPIRE_MEDS/pull/40) (merged): Case ids as integers and only where they exist; keep every OPERATION_ID; name the death source |
+| Upstream issues | [rvandewater/INSPIRE_MEDS#40](https://github.com/rvandewater/INSPIRE_MEDS/pull/40) (merged): Case ids as integers and only where they exist; keep every OPERATION_ID; name the death source<br>[rvandewater/INSPIRE_MEDS#45](https://github.com/rvandewater/INSPIRE_MEDS/issues/45) (open): Update the ETL for INSPIRE v1.5 |
 
 ## Evidence
 

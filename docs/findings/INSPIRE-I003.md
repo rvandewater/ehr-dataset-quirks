@@ -20,6 +20,7 @@ According to the ETL maintainers' correspondence with the INSPIRE team (2026-11-
 | Category | Identity and versions |
 | Problem | [Identity and versions](../problems/identity/index.md) › [Changes between dataset versions](../problems/identity/version-change.md) (`identity:version-change`) |
 | Verification | unverified |
+| Upstream issues | [rvandewater/INSPIRE_MEDS#45](https://github.com/rvandewater/INSPIRE_MEDS/issues/45) (open): Update the ETL for INSPIRE v1.5 |
 
 ## Evidence
 

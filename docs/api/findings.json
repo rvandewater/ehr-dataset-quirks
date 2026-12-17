@@ -37479,7 +37479,7 @@
    "category": "Time and structure",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-T003/",
    "title": "Diagnosis times are dates at 00:00, not linked to an admission, and may post-date the clinical event",
-   "statement": "diagnosis.chart_time is 00:00 of the diagnosis date recorded in the EMR (every row), not the time the diagnosis was made, and a diagnosis entered at or after discharge can carry a late date. Diagnoses have no admission id. By date, 9.2% of rows fall within one of the patient's admissions, 4.8% within 7 days after a discharge, 24.1% before the first admission and the rest are outpatient-dated. The INSPIRE team recommends not using an admission's diagnoses as features during that admission. ETL 1.3.0 emits them at 00:00, i.e. before everything else that day; main since pull request #37 (merged 2026-12-17, unreleased) at 23:59:59, after everything else that day.",
+   "statement": "diagnosis.chart_time is 00:00 of the diagnosis date recorded in the EMR (every row), not the time the diagnosis was made, and a diagnosis entered at or after discharge can carry a late date. Diagnoses have no admission id. By date, 9.2% of rows fall within one of the patient's admissions, 4.8% within 7 days after a discharge, 24.1% before the first admission and the rest are outpatient-dated. The INSPIRE team recommends not using an admission's diagnoses as features during that admission. ETL 1.3.0 emits them at 00:00, i.e. before everything else that day. ETL 1.4.0 follows the team's advice: a diagnosis dated inside an admission sits at that admission's HOSPITAL_DISCHARGE (pull request #41), any other at 23:59:59 of its date (pull request #37).",
    "scope": "dataset",
    "dataset_version": "1.4.2",
    "tables": [
@@ -37503,7 +37503,8 @@
     "EV-0982",
     "EV-0998",
     "EV-0999",
-    "EV-0167"
+    "EV-0167",
+    "EV-1696"
    ],
    "related": [
     {
@@ -37553,6 +37554,16 @@
      "source_date": "2026-12-08",
      "accessed": "2026-12-08",
      "summary": "Merged PR removing the tasks. Merged: 'Remove the phenotyping tasks: their inputs contain the label'. MEDS-DEV removed its phenotyping tasks because stay diagnoses stamped at discharge are inside the inputs of a discharge-time prediction (shown on other datasets). Removes phenotyping/hospital_stay/heart_failure, phenotyping/hospital_stay/septicemia and phenotyping/icu_stay/acute_kidney_failure. MEDS-DEV removed phenotyping tasks because discharge-stamped diagnoses were in the inputs. With the stay's diagnosis codes removed NWICU heart_failure AUROC is 0.916, with them kept 0.999 (top feature DIAGNOSIS//ICD//10CM//I509); septicemia 0.929 vs 1.000. INSPIRE heart_failure phenotyping AUROC 0.975 with the stay's diagnoses removed and 1.000 with them (top feature DIAGNOSIS//ICD//10CM//I50). Leak table: on MC-MED the top feature for the septicemia phenotyping task was ED_DIAGNOSIS//ICD//10CM//A41.9. Rows 'heart_failure | MC-MED | 0.992 | 0.999 | LAB//BNP, NT-PRO' and 'septicemia | MC-MED | 0.979 | 1.000 | ED_DIAGNOSIS//ICD//10CM//A41.9'; 'Past-history codes: on MC-MED, PMH//ICD sepsis and heart-failure codes.' Top leaking features on MC-MED. Rows 'heart_failure | ALOTT | 0.943 | 0.986 | DIAGNOSIS//ICD//10CM//I50.23', 'septicemia | ALOTT | 0.912 | 0.997 | DIAGNOSIS//ICD//10CM//A41.9', 'acute_kidney_failure | ALOTT | 0.926 | 0.982 | DIAGNOSIS//ICD//10CM//N17.9'. Leak table rows for ALOTT with the top diagnosis-code features. ALOTT leak features were DIAGNOSIS//ICD//10CM codes. ALOTT leak features. Merged 2026-12-08. The label lies before the prediction time; 'A task definition can't exclude codes from a model's inputs, so every model sees the label.' Removing diagnosis codes was not enough: past-history codes and discharge dispositions still carried the label."
+    },
+    {
+     "id": "EV-1696",
+     "type": "pr",
+     "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/41",
+     "title": "INSPIRE_MEDS PR #41 (merged 2026-12-17, released in 1.4.0): place a diagnosis dated inside an admission at its discharge",
+     "source": "rvandewater/INSPIRE_MEDS",
+     "source_date": "2026-12-17",
+     "accessed": "2026-12-09",
+     "summary": "Following the INSPIRE team's advice not to use an admission's diagnoses during it, a diagnosis dated from an admission's admission date to its discharge date sits at its HOSPITAL_DISCHARGE; any other at 23:59:59 of its date. On the full 1.4.2 build 219,136 diagnosis rows of 92,564 patients move, a median of 4 days."
     }
    ],
    "limits_capabilities": [
@@ -37587,7 +37598,7 @@
     "readmission/hospital_or_death",
     "new_diagnosis/after_discharge_30d_blackout/all_cause_mortality_365d"
    ],
-   "mitigation": "Use horizons long relative to the registration delay (90 days or more), or report the delay as a limitation. On INSPIRE_MEDS main since pull request #40 (merged 2026-12-17, unreleased), MEDS_DEATH carries its source in text_value: in-hospital (exact time, 942 deaths) or registry (an upper bound, 12,381 deaths), so a task can keep exact times only or widen its window for registry deaths.",
+   "mitigation": "Use horizons long relative to the registration delay (90 days or more), or report the delay as a limitation. From INSPIRE_MEDS 1.4.0 (pull request #40), MEDS_DEATH carries its source in text_value: in-hospital (exact time, 942 deaths) or registry (an upper bound, 12,381 deaths), so a task can keep exact times only or widen its window for registry deaths.",
    "supported_by": [
     "EV-0982",
     "EV-0993",
@@ -38517,13 +38528,13 @@
    "dataset_title": "INSPIRE",
    "category": "ETL particulars",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-E003/",
-   "title": "Unreleased change on main: operation attributes move to OR_IN / OR_OUT and diagnoses to 23:59:59 of their date",
-   "statement": "Pull request #37, merged into main on 2026-12-17 and not yet in a release, moves ASA, emergency flag, department, anesthesia type and OPERATION_DATE to the operation's OR_IN, the ICD-10-PCS code to OR_OUT, and diagnoses from 00:00 to 23:59:59 of their date. Event counts change (19,783,903 to 19,953,684) and predictions at OR_IN see the pre-operative codes only with an inclusive window end. Pull request #39 (merged 2026-12-17) also moves VITALDB_CASE_ID from a static row to OR_IN (INSPIRE-L002), which removes 130,960 static rows and adds no event; pull request #40 (merged 2026-12-17) keeps VITALDB_CASE_ID only for the 21,099 operations with a case id, as an integer, restores the OPERATION_ID rows of 12 operations without an operation start, and names the source of MEDS_DEATH in text_value. Task definitions written for 1.3.0 timing or rows will behave differently after the next release.",
+   "title": "ETL 1.4.0 moves operation attributes to OR_IN / OR_OUT and diagnoses to their admission's discharge or 23:59:59",
+   "statement": "INSPIRE_MEDS 1.4.0 (released 2026-12-17) moves ASA, emergency flag, department, anesthesia type and OPERATION_DATE to the operation's OR_IN and the ICD-10-PCS code to OR_OUT (#37). It places a diagnosis dated inside an admission at that admission's HOSPITAL_DISCHARGE and any other at 23:59:59 of its date, instead of 00:00 (#37, #41). It moves VITALDB_CASE_ID from a static row to OR_IN (#39, INSPIRE-L002) and keeps it only for the 21,099 operations with a case id, as an integer; it restores the OPERATION_ID rows of 12 operations without an operation start and names the source of MEDS_DEATH in text_value (#40). Events go from 19,783,903 (1.3.0) to 19,786,899 and static rows from 330,732 to 199,772. Predictions at OR_IN see the pre-operative codes, and predictions at a discharge see the admission's diagnoses, only with an inclusive window end. Task definitions written for 1.3.0 timing or rows behave differently on 1.4.0; MEDS-DEV still pins 1.2.0 (MEDS-DEV#673 raises it).",
    "scope": "etl",
    "dataset_version": "1.4.2",
-   "etl_version": "1.3.0 (config read at commit eee739f, identical to the 1.3.0 tag)",
+   "etl_version": "1.4.0 (released 2026-12-17)",
    "observed_in": [
-    "INSPIRE_MEDS@1.3.0"
+    "INSPIRE_MEDS@1.4.0"
    ],
    "tables": [
     "operations",
@@ -38537,7 +38548,9 @@
    "supported_by": [
     "EV-0985",
     "EV-1692",
-    "EV-1695"
+    "EV-1695",
+    "EV-1696",
+    "EV-1697"
    ],
    "related": [
     {
@@ -38577,6 +38590,26 @@
      "source_date": "2026-12-17",
      "accessed": "2026-12-17",
      "summary": "On the full 1.4.2 build: VITALDB_CASE_ID only for the 21,099 operations with a case id (130,960 rows before), as integers; 7,261 of the ids are negative, undocumented, kept. 12 operations without opstart_time had no OPERATION_ID row (a null time drops the row) and now have one at OR_IN. MEDS_DEATH text_value is in-hospital (942) or registry (12,381)."
+    },
+    {
+     "id": "EV-1696",
+     "type": "pr",
+     "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/41",
+     "title": "INSPIRE_MEDS PR #41 (merged 2026-12-17, released in 1.4.0): place a diagnosis dated inside an admission at its discharge",
+     "source": "rvandewater/INSPIRE_MEDS",
+     "source_date": "2026-12-17",
+     "accessed": "2026-12-09",
+     "summary": "Following the INSPIRE team's advice not to use an admission's diagnoses during it, a diagnosis dated from an admission's admission date to its discharge date sits at its HOSPITAL_DISCHARGE; any other at 23:59:59 of its date. On the full 1.4.2 build 219,136 diagnosis rows of 92,564 patients move, a median of 4 days."
+    },
+    {
+     "id": "EV-1697",
+     "type": "pr",
+     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/673",
+     "title": "MEDS-DEV PR #673 (open): pin INSPIRE to INSPIRE-MEDS 1.4.0; add its caveats",
+     "source": "Medical-Event-Data-Standard/MEDS-DEV",
+     "source_date": "2026-12-17",
+     "accessed": "2026-12-17",
+     "summary": "Raises the pin from 1.2.0 to 1.4.0; every one of the 98 predicate codes has events in a full 1.4.0 build. Adds caveats: 22 INSPIRE tasks use ICU predicates and include ICU stays not linked to surgery until INSPIRE v1.5."
     }
    ],
    "limits_capabilities": [
@@ -38591,11 +38624,11 @@
    "dataset_title": "INSPIRE",
    "category": "ETL particulars",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-E001/",
-   "title": "MEDS-DEV pins ETL 1.2.0 while 1.3.0 is the latest: birth and death timing differ",
-   "statement": "Compared with the pinned 1.2.0, release 1.3.0 moves every MEDS_BIRTH about half a year later (median 183.6 days; 1.2.0 subtracted age + 0.5 years from the first admission) and makes MEDS_DEATH prefer the in-hospital time instead of the earlier of the two death columns, which moves fewer than 20 of 13,323 deaths later within the day. Codes are unchanged. Ages computed on a 1.2.0 build are about 0.5 years larger; leaderboard audits have already run on 1.3.0 builds.",
+   "title": "MEDS-DEV pins ETL 1.2.0 while 1.4.0 is the latest: birth, death, operation and diagnosis timing differ",
+   "statement": "Compared with the pinned 1.2.0, release 1.3.0 moves every MEDS_BIRTH about half a year later (median 183.6 days; 1.2.0 subtracted age + 0.5 years from the first admission) and makes MEDS_DEATH prefer the in-hospital time instead of the earlier of the two death columns, which moves fewer than 20 of 13,323 deaths later within the day. Release 1.4.0 (2026-12-17) also moves operation attributes, diagnoses and the static VITALDB_CASE_ID rows in time (INSPIRE-E003) and so removes the leaks INSPIRE-T004 and INSPIRE-L002, which the pinned 1.2.0 still has. Codes are unchanged. Ages computed on a 1.2.0 build are about 0.5 years larger; leaderboard audits have already run on 1.3.0 builds. MEDS-DEV pull request #673 (open) raises the pin to 1.4.0.",
    "scope": "meds-dev",
    "dataset_version": "1.4.2",
-   "etl_version": "1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0",
+   "etl_version": "1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.4.0",
    "observed_in": [
     "INSPIRE_MEDS@1.2.0",
     "INSPIRE_MEDS@1.3.0"
@@ -38613,10 +38646,11 @@
    "supported_by": [
     "EV-1008",
     "EV-1009",
-    "EV-0031"
+    "EV-0031",
+    "EV-1697"
    ],
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-17",
    "evidence": [
     {
      "id": "EV-1008",
@@ -38647,6 +38681,16 @@
      "source_date": "2026-12-08",
      "accessed": "2026-12-08",
      "summary": "Lists MIMIC-IV pin 0.4.0 against build 0.5.0 used by an audit; proposes a version check. Table: MIMIC-IV pin 0.4.0, build used by the audit 0.5.0. Open. Open PR titled 'Fail when a dataset was built by another ETL version than the pinned one'. Table: AUMCdb pin 0.3.0, build used by the audit 0.4.0. Open PR; table of pins versus builds used. 'ALOTT, HiRID and NWICU match' (pin equals the build used by the audit). Proposed check reads the ETL version from dataset_version in metadata/dataset.json and compares it with the pin. Table 'Pin / Build used by the audit': SICdb 0.3.0 / 0.4.0; 'Nothing checks that the dataset a task is extracted from, or a model is run on, was built by that version'. INSPIRE is pinned at 1.2.0 while the audit for #449 ran on a 1.3.0 build; nothing currently checks the build version. Table 'Dataset | Pin | Build used by the audit': 'MC-MED | 0.3.0 | 0.5.0'. 'CDSL-MEDS 0.3.0 moved INPATIENT_DIAGNOSIS and MECHANICAL_VENTILATION from the admission to the discharge, because at admission they leaked the stay into every prediction. MEDS-DEV still pins 0.2.0.' Table row 'CDSL | 0.2.0 | 0.4.0' (pinned vs audited build). 'ALOTT, HiRID and NWICU match.' Open PR: fail when a dataset was built by another ETL version than the pinned one. Open. 'Nothing checks that the dataset a task is extracted from, or a model is run on, was built by that version'; table of nine datasets whose audit build was newer than the pin; result.json does not record the ETL version."
+    },
+    {
+     "id": "EV-1697",
+     "type": "pr",
+     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/673",
+     "title": "MEDS-DEV PR #673 (open): pin INSPIRE to INSPIRE-MEDS 1.4.0; add its caveats",
+     "source": "Medical-Event-Data-Standard/MEDS-DEV",
+     "source_date": "2026-12-17",
+     "accessed": "2026-12-17",
+     "summary": "Raises the pin from 1.2.0 to 1.4.0; every one of the 98 predicate codes has events in a full 1.4.0 build. Adds caveats: 22 INSPIRE tasks use ICU predicates and include ICU stays not linked to surgery until INSPIRE v1.5."
     }
    ],
    "limits_capabilities": [

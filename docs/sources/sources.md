@@ -1087,7 +1087,7 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
 
 ## INSPIRE
 
-??? note "47 sources"
+??? note "50 sources"
 
     - *landing-page* [physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/): INSPIRE, a publicly available research dataset for perioperative medicine v1.4.2, PhysioNet project page
     - *paper* [europepmc.org/article/PMC/PMC11192876](https://europepmc.org/article/PMC/PMC11192876): Lim et al. INSPIRE, a publicly available research dataset for perioperative medicine. Sci Data 2024;11:655 (full text via Europe PMC, doi:10.1038/s41597-024-03517-4)
@@ -1113,6 +1113,9 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
     - *pr* [rvandewater/INSPIRE_MEDS#37](https://github.com/rvandewater/INSPIRE_MEDS/pull/37): INSPIRE_MEDS PR #37 (merged 2026-12-17): Place an operation's codes at its OR entry, not at 00:00 of its date
     - *pr* [rvandewater/INSPIRE_MEDS#39](https://github.com/rvandewater/INSPIRE_MEDS/pull/39): INSPIRE_MEDS PR #39 (merged 2026-12-17): Time VITALDB_CASE_ID at its operation's OR entry, not as a static row
     - *pr* [rvandewater/INSPIRE_MEDS#40](https://github.com/rvandewater/INSPIRE_MEDS/pull/40): INSPIRE_MEDS PR #40 (merged 2026-12-17): Case ids as integers and only where they exist; keep every OPERATION_ID; name the death source
+    - *pr* [rvandewater/INSPIRE_MEDS#41](https://github.com/rvandewater/INSPIRE_MEDS/pull/41): INSPIRE_MEDS PR #41 (merged 2026-12-17): Place a diagnosis dated inside an admission at that admission's discharge
+    - *release-notes* [github.com/rvandewater/INSPIRE_MEDS/releases/tag/1.4.0](https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/1.4.0): INSPIRE_MEDS release 1.4.0 (2026-12-17)
+    - *pr* [Medical-Event-Data-Standard/MEDS-DEV#673](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/673): MEDS-DEV PR #673 (open): Datasets: pin INSPIRE to INSPIRE-MEDS 1.4.0; add its caveats
     - *pr* [rvandewater/INSPIRE_MEDS#35](https://github.com/rvandewater/INSPIRE_MEDS/pull/35): INSPIRE_MEDS PR #35 (open draft): code diagnoses as KCD, DIAGNOSIS//KCD//UNK//&lt;code>
     - *issue* [rvandewater/INSPIRE_MEDS#32](https://github.com/rvandewater/INSPIRE_MEDS/issues/32): INSPIRE_MEDS issue #32 (open): ICU stays linked to the wrong operation in 1.4.2 (16.7% of stays)
     - *issue* [rvandewater/INSPIRE_MEDS#31](https://github.com/rvandewater/INSPIRE_MEDS/issues/31): INSPIRE_MEDS issue #31 (open): unit holds scale descriptions (0/1, 1/2/3/4, ...) for 7 ward-vital codes; 2 codes have no unit

@@ -87,14 +87,14 @@
   "id": "INSPIRE-L002",
   "dataset": "INSPIRE",
   "title": "Each operation adds a static VITALDB_CASE_ID row, so static rows reveal how many operations a patient will have",
-  "statement": "VITALDB_CASE_ID has been an untimed (static) event since the first ETL release (0.0.1). Up to 1.1.0 it was one row per distinct case id of a subject (106,626 rows on 1.4.2; 5,551 subjects had more than one); since 1.2.0 it carries operation_id and is written once per operation (130,960 rows; 21,565 subjects have more than one). Static rows are visible at every prediction time, so their number tells a model how many operations, including future ones, the patient has in the dataset. On 30-day hospital readmission (MEDS-DEV, ETL 1.3.0) the number of rows beyond the operations done by discharge gives an AUROC of 0.905 on its own, and MOTOR reaches about 0.956 when the rows get a token, against 0.831 when they do not. This is a property of the MEDS output, not of the source. Pull request #39 (merged 2026-12-17) times the rows at the operation's OR_IN.",
+  "statement": "VITALDB_CASE_ID has been an untimed (static) event since the first ETL release (0.0.1). Up to 1.1.0 it was one row per distinct case id of a subject (106,626 rows on 1.4.2; 5,551 subjects had more than one); since 1.2.0 it carries operation_id and is written once per operation (130,960 rows; 21,565 subjects have more than one). Static rows are visible at every prediction time, so their number tells a model how many operations, including future ones, the patient has in the dataset. On 30-day hospital readmission (MEDS-DEV, ETL 1.3.0) the number of rows beyond the operations done by discharge gives an AUROC of 0.905 on its own, and MOTOR reaches about 0.956 when the rows get a token, against 0.831 when they do not. This is a property of the MEDS output, not of the source. INSPIRE_MEDS 1.4.0 (pull requests #39 and #40) times the rows at the operation's OR_IN.",
   "scope": "etl",
   "etl_version": "1.3.0 (config read at commit eee739f, identical to the 1.3.0 tag)",
   "resolved_by": [
    "https://github.com/rvandewater/INSPIRE_MEDS/pull/39",
    "https://github.com/rvandewater/INSPIRE_MEDS/pull/40"
   ],
-  "resolved_note": "Merged into main on 2026-12-17, not yet released: VITALDB_CASE_ID is at its operation's OR_IN (#39), only for operations with a case id (#40); the only static rows are SEX and RACE. 1.3.0 and earlier, and MEDS-DEV's pin (1.2.0, INSPIRE-E001), still emit the static rows."
+  "resolved_note": "Fixed in INSPIRE_MEDS 1.4.0 (2026-12-17): VITALDB_CASE_ID is at its operation's OR_IN (#39), only for operations with a case id (#40); the only static rows are SEX and RACE. 1.3.0 and earlier, and MEDS-DEV's pin (1.2.0, INSPIRE-E001; MEDS-DEV#673 raises it to 1.4.0), still emit the static rows."
  },
  {
   "id": "INSPIRE-T004",
@@ -106,7 +106,7 @@
   "resolved_by": [
    "https://github.com/rvandewater/INSPIRE_MEDS/pull/37"
   ],
-  "resolved_note": "Merged into main on 2026-12-17, not yet released: the five pre-operative codes are at OR_IN and ICD-10-PCS at OR_OUT. Builds with 1.3.0 and earlier, and MEDS-DEV's pin (1.2.0, INSPIRE-E001), still place them at 00:00."
+  "resolved_note": "Fixed in INSPIRE_MEDS 1.4.0 (2026-12-17): the five pre-operative codes are at OR_IN and ICD-10-PCS at OR_OUT. Builds with 1.3.0 and earlier, and MEDS-DEV's pin (1.2.0, INSPIRE-E001; MEDS-DEV#673 raises it to 1.4.0), still place them at 00:00."
  },
  {
   "id": "INSPIRE-E002",
