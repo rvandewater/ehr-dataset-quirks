@@ -1,6 +1,6 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-10",
+ "last_checked": "2026-12-17",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "node_types": [
   "Dataset",
@@ -8446,6 +8446,15 @@
    "url": "https://github.com/rvandewater/INSPIRE_MEDS"
   },
   {
+   "id": "release:INSPIRE_MEDS@1.4.0",
+   "type": "ETLRelease",
+   "label": "INSPIRE_MEDS 1.4.0",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/etls/#INSPIRE_MEDS-1.4.0",
+   "version": "1.4.0",
+   "date": "2026-12-17",
+   "url": "https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/1.4.0"
+  },
+  {
    "id": "release:INSPIRE_MEDS@1.3.0",
    "type": "ETLRelease",
    "label": "INSPIRE_MEDS 1.3.0",
@@ -14365,7 +14374,7 @@
   {
    "id": "evidence:EV-0985",
    "type": "Evidence",
-   "label": "INSPIRE_MEDS PR #37 (open): Place an operation's codes at its OR entry, not at 00:00 of its date",
+   "label": "INSPIRE_MEDS PR #37 (merged 2026-12-17): Place an operation's codes at its OR entry, not at 00:00 of its date",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-0985",
    "evidence_type": "pr",
    "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/37",
@@ -14709,6 +14718,90 @@
    "source_date": "2026-07-20",
    "accessed": "2026-12-09",
    "description": "Original predicates matched zero events (unit and name reversed, regex suffixes on bare codes); INSPIRE has no ED encounters so ED predicates are omitted."
+  },
+  {
+   "id": "evidence:EV-1691",
+   "type": "Evidence",
+   "label": "INSPIRE_MEDS issue #38, comment: measured effect on MEDS-DEV readmission/hospital/30d",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1691",
+   "evidence_type": "issue",
+   "url": "https://github.com/rvandewater/INSPIRE_MEDS/issues/38#issuecomment-7809162988",
+   "source": "rvandewater/INSPIRE_MEDS",
+   "source_date": "2026-12-17",
+   "accessed": "2026-12-17",
+   "description": "On the 1.3.0 train split, discharges with no VITALDB_CASE_ID row beyond the operations done by discharge are never readmitted within 30 days (15-17% with one or more); the row count alone gives AUROC 0.905; MOTOR about 0.956 with a token for the rows, 0.831 without; tabular baselines about 0.85. A causal check was pending."
+  },
+  {
+   "id": "evidence:EV-1692",
+   "type": "Evidence",
+   "label": "INSPIRE_MEDS PR #39 (merged 2026-12-17): Time VITALDB_CASE_ID at its operation's OR entry, not as a static row",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1692",
+   "evidence_type": "pr",
+   "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/39",
+   "source": "rvandewater/INSPIRE_MEDS",
+   "source_date": "2026-12-17",
+   "accessed": "2026-12-17",
+   "description": "Moves VITALDB_CASE_ID to the operation's OR_IN; on the full 1.4.2 build all 130,960 rows move and static rows fall from 330,732 to 199,772 (SEX and RACE). Up to 1.1.0 the rows were one per distinct case id (106,626; 5,551 subjects with more than one); from 1.2.0 one per operation (21,565 subjects with more than one)."
+  },
+  {
+   "id": "evidence:EV-1693",
+   "type": "Evidence",
+   "label": "INSPIRE_MEDS 0.0.1 event_configs.yaml, case_id block",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1693",
+   "evidence_type": "code",
+   "url": "https://github.com/rvandewater/INSPIRE_MEDS/blob/b1374f42dcf4168093be9bbeb4fef2c01fa792f2/src/INSPIRE_MEDS/configs/event_configs.yaml#L25-L29",
+   "source": "rvandewater/INSPIRE_MEDS",
+   "source_date": "2025-01-20",
+   "accessed": "2026-12-17",
+   "description": "The first release already emits VITALDB_CASE_ID with time null (a static row)."
+  },
+  {
+   "id": "evidence:EV-1694",
+   "type": "Evidence",
+   "label": "INSPIRE_MEDS issue #6, closing comment: the 14 subjects without a birth",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1694",
+   "evidence_type": "issue",
+   "url": "https://github.com/rvandewater/INSPIRE_MEDS/issues/6#issuecomment-7811518013",
+   "source": "rvandewater/INSPIRE_MEDS",
+   "source_date": "2026-12-17",
+   "accessed": "2026-12-17",
+   "description": "On 1.4.2, 99,886 of 99,900 subjects are in operations; the other 14 appear only in diagnosis. The 20 subjects with two first-admission ages 5 years apart get one birth since commit 22b8049 (release 1.0.0)."
+  },
+  {
+   "id": "evidence:EV-1695",
+   "type": "Evidence",
+   "label": "INSPIRE_MEDS PR #40 (merged 2026-12-17): case ids as integers and only where they exist; keep every OPERATION_ID; name the death source",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1695",
+   "evidence_type": "pr",
+   "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/40",
+   "source": "rvandewater/INSPIRE_MEDS",
+   "source_date": "2026-12-17",
+   "accessed": "2026-12-17",
+   "description": "On the full 1.4.2 build: VITALDB_CASE_ID only for the 21,099 operations with a case id (130,960 rows before), as integers; 7,261 of the ids are negative, undocumented, kept. 12 operations without opstart_time had no OPERATION_ID row (a null time drops the row) and now have one at OR_IN. MEDS_DEATH text_value is in-hospital (942) or registry (12,381)."
+  },
+  {
+   "id": "evidence:EV-1696",
+   "type": "Evidence",
+   "label": "INSPIRE_MEDS PR #41 (merged 2026-12-17, released in 1.4.0): place a diagnosis dated inside an admission at its discharge",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1696",
+   "evidence_type": "pr",
+   "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/41",
+   "source": "rvandewater/INSPIRE_MEDS",
+   "source_date": "2026-12-17",
+   "accessed": "2026-12-09",
+   "description": "Following the INSPIRE team's advice not to use an admission's diagnoses during it, a diagnosis dated from an admission's admission date to its discharge date sits at its HOSPITAL_DISCHARGE; any other at 23:59:59 of its date. On the full 1.4.2 build 219,136 diagnosis rows of 92,564 patients move, a median of 4 days."
+  },
+  {
+   "id": "evidence:EV-1697",
+   "type": "Evidence",
+   "label": "MEDS-DEV PR #673 (open): pin INSPIRE to INSPIRE-MEDS 1.4.0; add its caveats",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1697",
+   "evidence_type": "pr",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/673",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-17",
+   "accessed": "2026-12-17",
+   "description": "Raises the pin from 1.2.0 to 1.4.0; every one of the 98 predicate codes has events in a full 1.4.0 build. Adds caveats: 22 INSPIRE tasks use ICU predicates and include ICU stays not linked to surgery until INSPIRE v1.5."
   },
   {
    "id": "evidence:EV-1632",
@@ -38819,21 +38912,6 @@
    "category": "Information leakage"
   },
   {
-   "id": "finding:INSPIRE-L002",
-   "type": "Finding",
-   "label": "Each operation adds a static VITALDB_CASE_ID row, so static rows reveal how many operations a patient will have",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-L002/",
-   "notation": "INSPIRE-L002",
-   "description": "Since ETL 1.2.0 the untimed (static) VITALDB_CASE_ID event carries operation_id and is written once per operation: 130,960 static rows in the full build. Static rows are visible at every prediction time, so the number of such rows (and their ids) tells a model how many operations, including future ones, the patient has in the dataset. This is a property of the MEDS output, not of the source.",
-   "severity": "medium",
-   "scope": "etl",
-   "verification": "inferred",
-   "date_checked": "2026-12-09",
-   "category": "Information leakage",
-   "mitigation": "Drop VITALDB_CASE_ID (and OPERATION_ID) rows before modelling.",
-   "etl_version": "1.3.0 (config read at commit eee739f, identical to the 1.3.0 tag)"
-  },
-  {
    "id": "finding:INSPIRE-L004",
    "type": "Finding",
    "label": "Phenotyping from discharge-time diagnoses leaked on INSPIRE as on other datasets",
@@ -39015,7 +39093,7 @@
    "label": "No notes, microbiology, imaging or waveforms in INSPIRE itself (waveforms only via the VitalDB link)",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-M010/",
    "notation": "INSPIRE-M010",
-   "description": "INSPIRE consists of six data tables (operations, diagnosis, vitals, ward_vitals, labs, medications) plus parameter and department dictionaries. There is no free text, microbiology, imaging or high-frequency waveform; operations.case_id links some cases to the separate open VitalDB dataset, which the ETL keeps as a static VITALDB_CASE_ID row.",
+   "description": "INSPIRE consists of six data tables (operations, diagnosis, vitals, ward_vitals, labs, medications) plus parameter and department dictionaries. There is no free text, microbiology, imaging or high-frequency waveform; operations.case_id links some cases to the separate open VitalDB dataset, which the ETL keeps as a VITALDB_CASE_ID row with the id in text_value (static up to 1.3.0, see INSPIRE-L002).",
    "severity": "low",
    "scope": "dataset",
    "verification": "verified",
@@ -39025,14 +39103,14 @@
   {
    "id": "finding:INSPIRE-M012",
    "type": "Finding",
-   "label": "14 of 99,900 MEDS subjects have no birth event",
+   "label": "14 of 99,900 subjects have diagnoses only, so no operation, birth, sex or race",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-M012/",
    "notation": "INSPIRE-M012",
-   "description": "The committed statistics of the 1.3.0 build show 99,900 subjects, of which 99,886 have a MEDS_BIRTH. An ETL issue reported the 14 subjects without a birth; their cause is not documented (the README counts 99,886 subjects in operations, so the others would appear only in other tables). Age-dependent features are missing for them.",
+   "description": "The committed statistics of the 1.3.0 build show 99,900 subjects, of which 99,886 have a MEDS_BIRTH. The other 14 have no operation at all: in 1.4.2 they appear only in the diagnosis table (in none of labs, medications, vitals or ward_vitals), so the ETL, which derives birth, sex and race from operations, gives them none. All 99,886 subjects with operations have a non-null age in their first admission. Why the release holds diagnoses of patients without an operation is not documented. They lack age-dependent features, and tasks indexed on an admission or operation never select them.",
    "severity": "low",
-   "scope": "etl",
-   "verification": "inferred",
-   "date_checked": "2026-12-09",
+   "scope": "dataset",
+   "verification": "verified",
+   "date_checked": "2026-12-17",
    "category": "Missing data",
    "etl_version": "1.3.0 (config read at commit eee739f, identical to the 1.3.0 tag)"
   },
@@ -39070,28 +39148,13 @@
    "label": "Diagnosis times are dates at 00:00, not linked to an admission, and may post-date the clinical event",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-T003/",
    "notation": "INSPIRE-T003",
-   "description": "diagnosis.chart_time is 00:00 of the diagnosis date recorded in the EMR (every row), not the time the diagnosis was made, and a diagnosis entered at or after discharge can carry a late date. Diagnoses have no admission id. By date, 9.2% of rows fall within one of the patient's admissions, 4.8% within 7 days after a discharge, 24.1% before the first admission and the rest are outpatient-dated. The INSPIRE team recommends not using an admission's diagnoses as features during that admission. ETL 1.3.0 emits them at 00:00, i.e. before everything else that day.",
+   "description": "diagnosis.chart_time is 00:00 of the diagnosis date recorded in the EMR (every row), not the time the diagnosis was made, and a diagnosis entered at or after discharge can carry a late date. Diagnoses have no admission id. By date, 9.2% of rows fall within one of the patient's admissions, 4.8% within 7 days after a discharge, 24.1% before the first admission and the rest are outpatient-dated. The INSPIRE team recommends not using an admission's diagnoses as features during that admission. ETL 1.3.0 emits them at 00:00, i.e. before everything else that day. ETL 1.4.0 follows the team's advice: a diagnosis dated inside an admission sits at that admission's HOSPITAL_DISCHARGE (pull request #41), any other at 23:59:59 of its date (pull request #37).",
    "severity": "high",
    "scope": "dataset",
    "verification": "verified",
    "date_checked": "2026-12-09",
    "category": "Time and structure",
    "mitigation": "Exclude diagnosis codes dated within the index admission from inputs, or predict only after discharge."
-  },
-  {
-   "id": "finding:INSPIRE-T004",
-   "type": "Finding",
-   "label": "Operation attributes sit at 00:00 of the operation day, a median of 11.4 hours before the patient enters the OR",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-T004/",
-   "notation": "INSPIRE-T004",
-   "description": "ETL 1.3.0 places OPERATION_DATE, ASA//, EMERGENCY_OPERATION//, ADMISSION_DEPARTMENT//, ANESTHESIA_TYPE// and ICD//10PCS// at operations.opdate, which is a date (00:00 in every row). OR_IN is a median of 11.4 h later (quartiles 8.1 to 14.2; emergency 15.1 h). From midnight a timeline thus reveals that an operation will happen that day, whether it is an emergency, and the procedure code, which in 1.4.2 is derived after the fact. An open pull request moves the pre-operative codes to OR_IN and the procedure code to OR_OUT.",
-   "severity": "high",
-   "scope": "etl",
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "category": "Time and structure",
-   "mitigation": "Drop these six code families from inputs for predictions made before the operation, or shift them to the operation's OR_IN / OR_OUT.",
-   "etl_version": "1.3.0 (config read at commit eee739f, identical to the 1.3.0 tag)"
   },
   {
    "id": "finding:INSPIRE-T005",
@@ -39103,9 +39166,9 @@
    "severity": "high",
    "scope": "dataset",
    "verification": "unverified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-17",
    "category": "Time and structure",
-   "mitigation": "Use horizons long relative to the registration delay (90 days or more), or report the delay as a limitation."
+   "mitigation": "Use horizons long relative to the registration delay (90 days or more), or report the delay as a limitation. From INSPIRE_MEDS 1.4.0 (pull request #40), MEDS_DEATH carries its source in text_value: in-hospital (exact time, 942 deaths) or registry (an upper bound, 12,381 deaths), so a task can keep exact times only or widen its window for registry deaths."
   },
   {
    "id": "finding:INSPIRE-T006",
@@ -39280,32 +39343,45 @@
    "category": "Data quality"
   },
   {
+   "id": "finding:INSPIRE-Q006",
+   "type": "Finding",
+   "label": "7,261 of the 21,099 VitalDB case ids are negative, and what that means is not documented",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-Q006/",
+   "notation": "INSPIRE-Q006",
+   "description": "operations.case_id, \"A linker to VitalDB Open Dataset\", is set for 21,099 of the 130,960 operations of 1.4.2 and written as a float (1234.0). 7,261 of these ids are negative; neither the release nor the ETL documentation says what a negative id stands for, and the INSPIRE team announces a fix of a case_id issue for v1.5. Linking to VitalDB with these ids may fail or need a rule that is not public.",
+   "severity": "low",
+   "scope": "dataset",
+   "verification": "verified",
+   "date_checked": "2026-12-17",
+   "category": "Data quality"
+  },
+  {
    "id": "finding:INSPIRE-E003",
    "type": "Finding",
-   "label": "Pending change: operation attributes move to OR_IN / OR_OUT and diagnoses to 23:59:59 of their date",
+   "label": "ETL 1.4.0 moves operation attributes to OR_IN / OR_OUT and diagnoses to their admission's discharge or 23:59:59",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-E003/",
    "notation": "INSPIRE-E003",
-   "description": "Open pull request #37 (unreleased) moves ASA, emergency flag, department, anesthesia type and OPERATION_DATE to the operation's OR_IN, the ICD-10-PCS code to OR_OUT, and diagnoses from 00:00 to 23:59:59 of their date. Event counts change (19,783,903 to 19,953,684) and predictions at OR_IN see the pre-operative codes only with an inclusive window end. Task definitions written for 1.3.0 timing will behave differently after it is released.",
+   "description": "INSPIRE_MEDS 1.4.0 (released 2026-12-17) moves ASA, emergency flag, department, anesthesia type and OPERATION_DATE to the operation's OR_IN and the ICD-10-PCS code to OR_OUT (#37). It places a diagnosis dated inside an admission at that admission's HOSPITAL_DISCHARGE and any other at 23:59:59 of its date, instead of 00:00 (#37, #41). It moves VITALDB_CASE_ID from a static row to OR_IN (#39, INSPIRE-L002) and keeps it only for the 21,099 operations with a case id, as an integer; it restores the OPERATION_ID rows of 12 operations without an operation start and names the source of MEDS_DEATH in text_value (#40). Events go from 19,783,903 (1.3.0) to 19,786,899 and static rows from 330,732 to 199,772. Predictions at OR_IN see the pre-operative codes, and predictions at a discharge see the admission's diagnoses, only with an inclusive window end. Task definitions written for 1.3.0 timing or rows behave differently on 1.4.0; MEDS-DEV still pins 1.2.0 (MEDS-DEV#673 raises it).",
    "severity": "medium",
    "scope": "etl",
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-17",
    "category": "ETL particulars",
-   "etl_version": "1.3.0 (config read at commit eee739f, identical to the 1.3.0 tag)"
+   "etl_version": "1.4.0 (released 2026-12-17)"
   },
   {
    "id": "finding:INSPIRE-E001",
    "type": "Finding",
-   "label": "MEDS-DEV pins ETL 1.2.0 while 1.3.0 is the latest: birth and death timing differ",
+   "label": "MEDS-DEV pins ETL 1.2.0 while 1.4.0 is the latest: birth, death, operation and diagnosis timing differ",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-E001/",
    "notation": "INSPIRE-E001",
-   "description": "Compared with the pinned 1.2.0, release 1.3.0 moves every MEDS_BIRTH about half a year later (median 183.6 days; 1.2.0 subtracted age + 0.5 years from the first admission) and makes MEDS_DEATH prefer the in-hospital time instead of the earlier of the two death columns, which moves fewer than 20 of 13,323 deaths later within the day. Codes are unchanged. Ages computed on a 1.2.0 build are about 0.5 years larger; leaderboard audits have already run on 1.3.0 builds.",
+   "description": "Compared with the pinned 1.2.0, release 1.3.0 moves every MEDS_BIRTH about half a year later (median 183.6 days; 1.2.0 subtracted age + 0.5 years from the first admission) and makes MEDS_DEATH prefer the in-hospital time instead of the earlier of the two death columns, which moves fewer than 20 of 13,323 deaths later within the day. Release 1.4.0 (2026-12-17) also moves operation attributes, diagnoses and the static VITALDB_CASE_ID rows in time (INSPIRE-E003) and so removes the leaks INSPIRE-T004 and INSPIRE-L002, which the pinned 1.2.0 still has. Codes are unchanged. Ages computed on a 1.2.0 build are about 0.5 years larger; leaderboard audits have already run on 1.3.0 builds. MEDS-DEV pull request #673 (open) raises the pin to 1.4.0.",
    "severity": "low",
    "scope": "meds-dev",
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-17",
    "category": "ETL particulars",
-   "etl_version": "1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0"
+   "etl_version": "1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.4.0"
   },
   {
    "id": "finding:INSPIRE-E004",
@@ -69643,6 +69719,11 @@
   {
    "source": "etl:INSPIRE_MEDS",
    "relation": "has_version",
+   "target": "release:INSPIRE_MEDS@1.4.0"
+  },
+  {
+   "source": "etl:INSPIRE_MEDS",
+   "relation": "has_version",
    "target": "release:INSPIRE_MEDS@1.3.0"
   },
   {
@@ -70956,7 +71037,7 @@
    "source": "dataset:INSPIRE",
    "relation": "not_affected_by",
    "target": "problem:leakage:outcome-in-static",
-   "statement": "Static rows are SEX, RACE and VITALDB_CASE_ID only; no death flag, length of stay or disposition is placed at admission or as static data (but see the static-row count finding).",
+   "statement": "Static rows are SEX, RACE and VITALDB_CASE_ID only up to 1.3.0 (SEX and RACE only from 1.4.0, pull request #39); no death flag, length of stay or disposition is placed at admission or as static data (but see the static-row count finding, INSPIRE-L002).",
    "supported_by": [
     "EV-0991"
    ]
@@ -100834,71 +100915,6 @@
    "target": "finding:INSPIRE-M011"
   },
   {
-   "source": "finding:INSPIRE-L002",
-   "relation": "about",
-   "target": "dataset:INSPIRE"
-  },
-  {
-   "source": "finding:INSPIRE-L002",
-   "relation": "about",
-   "target": "version:INSPIRE@1.4.2"
-  },
-  {
-   "source": "finding:INSPIRE-L002",
-   "relation": "about",
-   "target": "table:INSPIRE/operations"
-  },
-  {
-   "source": "finding:INSPIRE-L002",
-   "relation": "instance_of",
-   "target": "problem:leakage:future-info-static"
-  },
-  {
-   "source": "finding:INSPIRE-L002",
-   "relation": "instance_of",
-   "target": "problem:etl:design-choice"
-  },
-  {
-   "source": "finding:INSPIRE-L002",
-   "relation": "supported_by",
-   "target": "evidence:EV-1002"
-  },
-  {
-   "source": "finding:INSPIRE-L002",
-   "relation": "supported_by",
-   "target": "evidence:EV-0991"
-  },
-  {
-   "source": "finding:INSPIRE-L002",
-   "relation": "supported_by",
-   "target": "evidence:EV-0992"
-  },
-  {
-   "source": "finding:INSPIRE-L002",
-   "relation": "affects",
-   "target": "taskgroup:readmission"
-  },
-  {
-   "source": "finding:INSPIRE-L002",
-   "relation": "affects",
-   "target": "taskgroup:mortality"
-  },
-  {
-   "source": "finding:INSPIRE-L002",
-   "relation": "affects",
-   "target": "taskgroup:length_of_stay"
-  },
-  {
-   "source": "finding:INSPIRE-L002",
-   "relation": "observed_in",
-   "target": "release:INSPIRE_MEDS@1.3.0"
-  },
-  {
-   "source": "finding:INSPIRE-L002",
-   "relation": "introduced_by",
-   "target": "release:INSPIRE_MEDS@1.2.0"
-  },
-  {
    "source": "finding:INSPIRE-L004",
    "relation": "about",
    "target": "dataset:INSPIRE"
@@ -101570,6 +101586,11 @@
   },
   {
    "source": "finding:INSPIRE-M012",
+   "relation": "supported_by",
+   "target": "evidence:EV-1694"
+  },
+  {
+   "source": "finding:INSPIRE-M012",
    "relation": "observed_in",
    "target": "release:INSPIRE_MEDS@1.3.0"
   },
@@ -101715,6 +101736,11 @@
   },
   {
    "source": "finding:INSPIRE-T003",
+   "relation": "supported_by",
+   "target": "evidence:EV-1696"
+  },
+  {
+   "source": "finding:INSPIRE-T003",
    "relation": "affects",
    "target": "taskgroup:new_diagnosis"
   },
@@ -101737,81 +101763,6 @@
    "source": "finding:INSPIRE-T003",
    "relation": "related_to",
    "target": "finding:INSPIRE-E003"
-  },
-  {
-   "source": "finding:INSPIRE-T004",
-   "relation": "about",
-   "target": "dataset:INSPIRE"
-  },
-  {
-   "source": "finding:INSPIRE-T004",
-   "relation": "about",
-   "target": "version:INSPIRE@1.4.2"
-  },
-  {
-   "source": "finding:INSPIRE-T004",
-   "relation": "about",
-   "target": "table:INSPIRE/operations"
-  },
-  {
-   "source": "finding:INSPIRE-T004",
-   "relation": "instance_of",
-   "target": "problem:leakage:end-of-stay-timestamp"
-  },
-  {
-   "source": "finding:INSPIRE-T004",
-   "relation": "instance_of",
-   "target": "problem:time:date-only"
-  },
-  {
-   "source": "finding:INSPIRE-T004",
-   "relation": "instance_of",
-   "target": "problem:time:placeholder-timestamps"
-  },
-  {
-   "source": "finding:INSPIRE-T004",
-   "relation": "instance_of",
-   "target": "problem:etl:known-bug"
-  },
-  {
-   "source": "finding:INSPIRE-T004",
-   "relation": "supported_by",
-   "target": "evidence:EV-0985"
-  },
-  {
-   "source": "finding:INSPIRE-T004",
-   "relation": "supported_by",
-   "target": "evidence:EV-0991"
-  },
-  {
-   "source": "finding:INSPIRE-T004",
-   "relation": "affects",
-   "target": "taskgroup:mortality/in_hospital"
-  },
-  {
-   "source": "finding:INSPIRE-T004",
-   "relation": "affects",
-   "target": "taskgroup:mortality/next_24h"
-  },
-  {
-   "source": "finding:INSPIRE-T004",
-   "relation": "affects",
-   "target": "taskgroup:length_of_stay/hospital"
-  },
-  {
-   "source": "finding:INSPIRE-T004",
-   "relation": "affects",
-   "target": "taskgroup:icu_transfer"
-  },
-  {
-   "source": "finding:INSPIRE-T004",
-   "relation": "affects",
-   "target": "taskgroup:abnormal_lab"
-  },
-  {
-   "source": "finding:INSPIRE-T004",
-   "relation": "observed_in",
-   "target": "release:INSPIRE_MEDS@1.3.0"
   },
   {
    "source": "finding:INSPIRE-T005",
@@ -101857,6 +101808,11 @@
    "source": "finding:INSPIRE-T005",
    "relation": "supported_by",
    "target": "evidence:EV-1000"
+  },
+  {
+   "source": "finding:INSPIRE-T005",
+   "relation": "supported_by",
+   "target": "evidence:EV-1695"
   },
   {
    "source": "finding:INSPIRE-T005",
@@ -102534,6 +102490,46 @@
    "target": "evidence:EV-0983"
   },
   {
+   "source": "finding:INSPIRE-Q006",
+   "relation": "about",
+   "target": "dataset:INSPIRE"
+  },
+  {
+   "source": "finding:INSPIRE-Q006",
+   "relation": "about",
+   "target": "version:INSPIRE@1.4.2"
+  },
+  {
+   "source": "finding:INSPIRE-Q006",
+   "relation": "about",
+   "target": "table:INSPIRE/operations"
+  },
+  {
+   "source": "finding:INSPIRE-Q006",
+   "relation": "instance_of",
+   "target": "problem:missing:linkage"
+  },
+  {
+   "source": "finding:INSPIRE-Q006",
+   "relation": "instance_of",
+   "target": "problem:quality:known-errors"
+  },
+  {
+   "source": "finding:INSPIRE-Q006",
+   "relation": "supported_by",
+   "target": "evidence:EV-1695"
+  },
+  {
+   "source": "finding:INSPIRE-Q006",
+   "relation": "related_to",
+   "target": "finding:INSPIRE-M010"
+  },
+  {
+   "source": "finding:INSPIRE-Q006",
+   "relation": "related_to",
+   "target": "finding:INSPIRE-I003"
+  },
+  {
    "source": "finding:INSPIRE-E003",
    "relation": "about",
    "target": "dataset:INSPIRE"
@@ -102570,13 +102566,28 @@
   },
   {
    "source": "finding:INSPIRE-E003",
-   "relation": "observed_in",
-   "target": "release:INSPIRE_MEDS@1.3.0"
+   "relation": "supported_by",
+   "target": "evidence:EV-1692"
   },
   {
    "source": "finding:INSPIRE-E003",
-   "relation": "related_to",
-   "target": "finding:INSPIRE-T004"
+   "relation": "supported_by",
+   "target": "evidence:EV-1695"
+  },
+  {
+   "source": "finding:INSPIRE-E003",
+   "relation": "supported_by",
+   "target": "evidence:EV-1696"
+  },
+  {
+   "source": "finding:INSPIRE-E003",
+   "relation": "supported_by",
+   "target": "evidence:EV-1697"
+  },
+  {
+   "source": "finding:INSPIRE-E003",
+   "relation": "observed_in",
+   "target": "release:INSPIRE_MEDS@1.4.0"
   },
   {
    "source": "finding:INSPIRE-E003",
@@ -102612,6 +102623,11 @@
    "source": "finding:INSPIRE-E001",
    "relation": "supported_by",
    "target": "evidence:EV-0031"
+  },
+  {
+   "source": "finding:INSPIRE-E001",
+   "relation": "supported_by",
+   "target": "evidence:EV-1697"
   },
   {
    "source": "finding:INSPIRE-E001",
@@ -140027,11 +140043,6 @@
    "basis": "task_support"
   },
   {
-   "source": "finding:INSPIRE-T004",
-   "relation": "limits",
-   "target": "capability:surgery"
-  },
-  {
    "source": "finding:INSPIRE-S001",
    "relation": "limits",
    "target": "capability:surgery"
@@ -140233,11 +140244,6 @@
    "target": "capability:procedure_codes"
   },
   {
-   "source": "finding:INSPIRE-T004",
-   "relation": "limits",
-   "target": "capability:procedure_codes"
-  },
-  {
    "source": "finding:INSPIRE-E003",
    "relation": "limits",
    "target": "capability:procedure_codes"
@@ -140330,11 +140336,6 @@
   },
   {
    "source": "finding:INSPIRE-T003",
-   "relation": "limits",
-   "target": "capability:time_of_day_resolution"
-  },
-  {
-   "source": "finding:INSPIRE-T004",
    "relation": "limits",
    "target": "capability:time_of_day_resolution"
   },
@@ -140681,8 +140682,8 @@
    "relation": "provides",
    "target": "capability:label_leak_families",
    "status": "supported-with-caveat",
-   "code_pattern": "^DIAGNOSIS//ICD//10CM//.* ; OPERATION_DATE ; ^ASA//.* ; ^EMERGENCY_OPERATION//.* ; ^ADMISSION_DEPARTMENT//.* ; ^ANESTHESIA_TYPE//.* ; ^ICD//10PCS//.* ; VITALDB_CASE_ID ; OPERATION_ID",
-   "caveats": "(1) ^DIAGNOSIS//ICD// dated within the index admission (dates, possibly entered at or after discharge); (2) the six operation-attribute families at 00:00 of the operation day (OPERATION_DATE, ^ASA//, ^EMERGENCY_OPERATION//, ^ADMISSION_DEPARTMENT//, ^ANESTHESIA_TYPE//, ^ICD//10PCS//) for any prediction before the operation; (3) static VITALDB_CASE_ID rows (one per operation, including future ones) and OPERATION_ID; (4) ICU_ADMISSION/ICU_DISCHARGE belonging to other admissions, and HOSPITAL_DISCHARGE inside ICU stays; (5) the timestamp itself, which encodes time since first admission.",
+   "code_pattern": "^DIAGNOSIS//ICD//10CM//.* ; OPERATION_DATE ; ^ASA//.* ; ^EMERGENCY_OPERATION//.* ; ^ADMISSION_DEPARTMENT//.* ; ^ANESTHESIA_TYPE//.* ; ^ICD//10PCS//.* ; VITALDB_CASE_ID",
+   "caveats": "(1) ^DIAGNOSIS//ICD// dated within the index admission (dates, possibly entered at or after discharge; 1.4.0 places them at the admission's discharge, PR #41); (2) the six operation-attribute families at 00:00 of the operation day (OPERATION_DATE, ^ASA//, ^EMERGENCY_OPERATION//, ^ADMISSION_DEPARTMENT//, ^ANESTHESIA_TYPE//, ^ICD//10PCS//) for any prediction before the operation, up to 1.3.0 (1.4.0 moves them to OR_IN / OR_OUT, PR #37); (3) static VITALDB_CASE_ID rows (one per operation, including future ones, up to 1.3.0; timed at OR_IN from 1.4.0, PR #39, and an identifier to keep out of inputs); OPERATION_ID is timed at the operation start and does not leak; (4) ICU_ADMISSION/ICU_DISCHARGE belonging to other admissions, and HOSPITAL_DISCHARGE inside ICU stays; (5) the timestamp itself, which encodes time since first admission.",
    "verification": "verified",
    "supported_by": [
     "EV-0982",
@@ -140695,16 +140696,6 @@
   },
   {
    "source": "finding:INSPIRE-T003",
-   "relation": "limits",
-   "target": "capability:label_leak_families"
-  },
-  {
-   "source": "finding:INSPIRE-T004",
-   "relation": "limits",
-   "target": "capability:label_leak_families"
-  },
-  {
-   "source": "finding:INSPIRE-L002",
    "relation": "limits",
    "target": "capability:label_leak_families"
   },

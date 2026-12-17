@@ -153,7 +153,7 @@ What this site does not cover, could not fetch, or could not verify. Absence of 
 
 ### INSPIRE
 
-47 findings: 37 verified, 7 inferred, 3 unverified.
+46 findings: 38 verified, 5 inferred, 3 unverified.
 
 - Statements attributed to the INSPIRE team (KCD coding, registration-date deaths, 2.1% unlinked, model-predicted ICD-10-PCS, v1.5 plans) are personal communications relayed in the ETL README and issues, not in official INSPIRE documentation; marked unverified where they are the only source. (tried: PhysioNet page, paper, ETL README and issues)
 - parameters.csv (item names and units) and schema.csv are part of the credentialed download and were not read; potassium, glucose and SpO2 item codes are therefore unknown. (tried: PhysioNet page, paper, MEDS-DEV predicates.yaml)

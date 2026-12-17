@@ -15,7 +15,7 @@ tags:
 
 <span class="sev sev-high">high</span> · scope: dataset · verified · checked 2026-12-09
 
-diagnosis.chart_time is 00:00 of the diagnosis date recorded in the EMR (every row), not the time the diagnosis was made, and a diagnosis entered at or after discharge can carry a late date. Diagnoses have no admission id. By date, 9.2% of rows fall within one of the patient's admissions, 4.8% within 7 days after a discharge, 24.1% before the first admission and the rest are outpatient-dated. The INSPIRE team recommends not using an admission's diagnoses as features during that admission. ETL 1.3.0 emits them at 00:00, i.e. before everything else that day.
+diagnosis.chart_time is 00:00 of the diagnosis date recorded in the EMR (every row), not the time the diagnosis was made, and a diagnosis entered at or after discharge can carry a late date. Diagnoses have no admission id. By date, 9.2% of rows fall within one of the patient's admissions, 4.8% within 7 days after a discharge, 24.1% before the first admission and the rest are outpatient-dated. The INSPIRE team recommends not using an admission's diagnoses as features during that admission. ETL 1.3.0 emits them at 00:00, i.e. before everything else that day. ETL 1.4.0 follows the team's advice: a diagnosis dated inside an admission sits at that admission's HOSPITAL_DISCHARGE (pull request #41), any other at 23:59:59 of its date (pull request #37).
 
 **Mitigation.** Exclude diagnosis codes dated within the index admission from inputs, or predict only after discharge.
 
@@ -26,7 +26,7 @@ diagnosis.chart_time is 00:00 of the diagnosis date recorded in the EMR (every r
 | Problem | [Time representation](../problems/time/index.md) › [Date-only events](../problems/time/date-only.md) (`time:date-only`)<br>[Time representation](../problems/time/index.md) › [Placeholder times (midnight, offset zero)](../problems/time/placeholder-timestamps.md) (`time:placeholder-timestamps`)<br>[Information leakage](../problems/leakage/index.md) › [Codes recorded after the fact](../problems/leakage/late-timestamped-codes.md) (`leakage:late-timestamped-codes`)<br>[Missing data](../problems/missing/index.md) › [Missing or unreliable links](../problems/missing/linkage.md) (`missing:linkage`) |
 | Tables | [diagnosis](../datasets/INSPIRE.md#table-diagnosis) |
 | Verification | verified |
-| Upstream issues | [rvandewater/INSPIRE_MEDS#30](https://github.com/rvandewater/INSPIRE_MEDS/issues/30) (open): 71 diagnosis codes without a description: WHO ICD-10/KCD categories that ICD-10-CM does not have |
+| Upstream issues | [rvandewater/INSPIRE_MEDS#30](https://github.com/rvandewater/INSPIRE_MEDS/issues/30) (open): 71 diagnosis codes without a description: WHO ICD-10/KCD categories that ICD-10-CM does not have<br>[rvandewater/INSPIRE_MEDS#41](https://github.com/rvandewater/INSPIRE_MEDS/pull/41) (merged): Place a diagnosis dated inside an admission at that admission's discharge |
 
 ## Evidence
 
@@ -34,6 +34,7 @@ diagnosis.chart_time is 00:00 of the diagnosis date recorded in the EMR (every r
 - [EV-0998](../evidence/INSPIRE.md#EV-0998) *code* [src/INSPIRE_MEDS/messy.yaml, diagnosis block](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L442-L459) (rvandewater/INSPIRE_MEDS, 2026-11-27): DIAGNOSIS//ICD//10CM//{icd10_cm} at chart_time; comment: codes are KCD (KCD-6/7/8 by date) cut to three characters, 71 are not ICD-10-CM categories; chart_time is 00:00 of the diagnosis date recorded in the EMR.
 - [EV-0999](../evidence/INSPIRE.md#EV-0999) *issue* [INSPIRE_MEDS issue #30 (open): 71 diagnosis codes without a description: WHO ICD-10/KCD categories that ICD-10-CM does not have](https://github.com/rvandewater/INSPIRE_MEDS/issues/30) (rvandewater/INSPIRE_MEDS, 2026-11-21): 71 of 1,136 diagnosis codes (59,287 of 2,382,670 diagnosis events) are not ICD-10-CM categories; the INSPIRE team confirmed the column holds KCD codes and that chart_time is date-only, recommending not to use an admission's diagnoses as features during that stay.
 - [EV-0167](../evidence/MIMIC-IV.md#EV-0167) *pr* [MEDS-DEV #477: Remove the phenotyping tasks: their inputs contain the label (#449)](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/477) (Medical-Event-Data-Standard/MEDS-DEV, 2026-12-08): Merged PR removing the tasks. Merged: 'Remove the phenotyping tasks: their inputs contain the label'. MEDS-DEV removed its phenotyping tasks because stay diagnoses stamped at discharge are inside the inputs of a discharge-time prediction (shown on other datasets). Removes phenotyping/hospital_stay/heart_failure, phenotyping/hospital_stay/septicemia and phenotyping/icu_stay/acute_kidney_failure. MEDS-DEV removed phenotyping tasks because discharge-stamped diagnoses were in the inputs. With the stay's diagnosis codes removed NWICU heart_failure AUROC is 0.916, with them kept 0.999 (top feature DIAGNOSIS//ICD//10CM//I509); septicemia 0.929 vs 1.000. INSPIRE heart_failure phenotyping AUROC 0.975 with the stay's diagnoses removed and 1.000 with them (top feature DIAGNOSIS//ICD//10CM//I50). Leak table: on MC-MED the top feature for the septicemia phenotyping task was ED_DIAGNOSIS//ICD//10CM//A41.9. Rows 'heart_failure | MC-MED | 0.992 | 0.999 | LAB//BNP, NT-PRO' and 'septicemia | MC-MED | 0.979 | 1.000 | ED_DIAGNOSIS//ICD//10CM//A41.9'; 'Past-history codes: on MC-MED, PMH//ICD sepsis and heart-failure codes.' Top leaking features on MC-MED. Rows 'heart_failure | ALOTT | 0.943 | 0.986 | DIAGNOSIS//ICD//10CM//I50.23', 'septicemia | ALOTT | 0.912 | 0.997 | DIAGNOSIS//ICD//10CM//A41.9', 'acute_kidney_failure | ALOTT | 0.926 | 0.982 | DIAGNOSIS//ICD//10CM//N17.9'. Leak table rows for ALOTT with the top diagnosis-code features. ALOTT leak features were DIAGNOSIS//ICD//10CM codes. ALOTT leak features. Merged 2026-12-08. The label lies before the prediction time; 'A task definition can't exclude codes from a model's inputs, so every model sees the label.' Removing diagnosis codes was not enough: past-history codes and discharge dispositions still carried the label.
+- [EV-1696](../evidence/INSPIRE.md#EV-1696) *pr* [INSPIRE_MEDS PR #41 (merged 2026-12-17, released in 1.4.0): place a diagnosis dated inside an admission at its discharge](https://github.com/rvandewater/INSPIRE_MEDS/pull/41) (rvandewater/INSPIRE_MEDS, 2026-12-17): Following the INSPIRE team's advice not to use an admission's diagnoses during it, a diagnosis dated from an admission's admission date to its discharge date sits at its HOSPITAL_DISCHARGE; any other at 23:59:59 of its date. On the full 1.4.2 build 219,136 diagnosis rows of 92,564 patients move, a median of 4 days.
 
 ## Tasks and capabilities affected
 
@@ -53,7 +54,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-- Related: [INSPIRE-E003](INSPIRE-E003.md) ([INSPIRE](../datasets/INSPIRE.md)) Pending change: operation attributes move to OR_IN / OR_OUT and diagnoses to 23:59:59 of their date
+- Related: [INSPIRE-E003](INSPIRE-E003.md) ([INSPIRE](../datasets/INSPIRE.md)) ETL 1.4.0 moves operation attributes to OR_IN / OR_OUT and diagnoses to their admission's discharge or 23:59:59
 - Related: [INSPIRE-L004](INSPIRE-L004.md) ([INSPIRE](../datasets/INSPIRE.md)) Phenotyping from discharge-time diagnoses leaked on INSPIRE as on other datasets
 - Same problem: [OMOP-L003](OMOP-L003.md) ([OMOP route (generic)](../datasets/OMOP.md)) The CDM has two conventions for an unknown time (00:00:00 or NULL); midnight-filled sources leak unless midnight_is_unknown_time is set. Unknown times are stored as midnight, placing events before the rest of their day.
 
@@ -75,7 +76,7 @@ Other datasets with findings under [`time:date-only`](../problems/time/date-only
 - [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-T001](Synthetic-SNUH-T001.md) The export has dates only: every *_datetime column is empty; [Synthetic-SNUH-S004](Synthetic-SNUH-S004.md) A stay ending on the admission day spans 00:00 to 23:59:59, and length of stay is counted in whole days; [Synthetic-SNUH-T002](Synthetic-SNUH-T002.md) Identical same-day events collapse: events of the same code and value on one date are kept once; [Synthetic-SNUH-T004](Synthetic-SNUH-T004.md) Birth is built from year, month and day of birth at 00:00; all data lie in 2021-2025
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L003](OMOP-L003.md) The CDM has two conventions for an unknown time (00:00:00 or NULL); midnight-filled sources leak unless midnight_is_unknown_time is set; [OMOP-L007](OMOP-L007.md) Deaths without a time are placed at 23:59:59, after any same-day discharge; [OMOP-S002](OMOP-S002.md) What an OMOP source means for ACES tasks: which events are timed decides which tasks are valid; [OMOP-T001](OMOP-T001.md) Time rules of 0.7.0: unknown times go to 23:59:59 for point events and ends, 00:00 for visit and period starts
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-L001](MEDS-DEV-L001.md) In-hospital mortality tasks miss deaths stamped after the discharge that ends the stay; [MEDS-DEV-L003](MEDS-DEV-L003.md) With date-only deaths, post-discharge mortality counts in-hospital deaths and the dead stay in discharge cohorts; [MEDS-DEV-E004](MEDS-DEV-E004.md) meds_etl's OMOP converter places date-only times at 23:59:59 and writes no subject splits
-- *This dataset*: [INSPIRE-T004](INSPIRE-T004.md), [INSPIRE-T005](INSPIRE-T005.md), [INSPIRE-T007](INSPIRE-T007.md)
+- *This dataset*: [INSPIRE-T005](INSPIRE-T005.md), [INSPIRE-T007](INSPIRE-T007.md)
 
 Other datasets with findings under [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) (18):
 
@@ -97,7 +98,7 @@ Other datasets with findings under [`time:placeholder-timestamps`](../problems/t
 - [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-T001](Synthetic-SNUH-T001.md) The export has dates only: every *_datetime column is empty
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L003](OMOP-L003.md) The CDM has two conventions for an unknown time (00:00:00 or NULL); midnight-filled sources leak unless midnight_is_unknown_time is set; [OMOP-T001](OMOP-T001.md) Time rules of 0.7.0: unknown times go to 23:59:59 for point events and ends, 00:00 for visit and period starts; [OMOP-T002](OMOP-T002.md) meds_etl: person demographics as events at birth; birth from birth_datetime or year/month/day defaulting to 1 January
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-L003](MEDS-DEV-L003.md) With date-only deaths, post-discharge mortality counts in-hospital deaths and the dead stay in discharge cohorts; [MEDS-DEV-E004](MEDS-DEV-E004.md) meds_etl's OMOP converter places date-only times at 23:59:59 and writes no subject splits
-- *This dataset*: [INSPIRE-T004](INSPIRE-T004.md), [INSPIRE-T005](INSPIRE-T005.md)
+- *This dataset*: [INSPIRE-T005](INSPIRE-T005.md)
 
 Other datasets with findings under [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) (17):
 
@@ -137,7 +138,7 @@ Other datasets with findings under [`missing:linkage`](../problems/missing/linka
 - [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-M005](EHRSHOT-M005.md) About half of the events have no visit_id, and visits overlap and nest
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L001](INSPECT-L001.md) The CT study time, the benchmark's prediction time, is not in the EHR; only a date-only billing code CPT4/71275 is; [INSPECT-L006](INSPECT-L006.md) Dates are shifted per patient (2100-2200 style); image, report and EHR are linked only through mapping files
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L002](OMOP-L002.md) The billing guard cannot move rows without a visit_occurrence_id
-- *This dataset*: [INSPIRE-M002](INSPIRE-M002.md), [INSPIRE-M011](INSPIRE-M011.md), [INSPIRE-M012](INSPIRE-M012.md), [INSPIRE-Q001](INSPIRE-Q001.md), [INSPIRE-Q002](INSPIRE-Q002.md), [INSPIRE-E004](INSPIRE-E004.md)
+- *This dataset*: [INSPIRE-M002](INSPIRE-M002.md), [INSPIRE-M011](INSPIRE-M011.md), [INSPIRE-M012](INSPIRE-M012.md), [INSPIRE-Q001](INSPIRE-Q001.md), [INSPIRE-Q002](INSPIRE-Q002.md), [INSPIRE-Q006](INSPIRE-Q006.md), [INSPIRE-E004](INSPIRE-E004.md)
 
 ## Record
 

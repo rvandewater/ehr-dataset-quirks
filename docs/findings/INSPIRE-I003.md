@@ -20,12 +20,15 @@ According to the ETL maintainers' correspondence with the INSPIRE team (2026-11-
 | Category | Identity and versions |
 | Problem | [Identity and versions](../problems/identity/index.md) › [Changes between dataset versions](../problems/identity/version-change.md) (`identity:version-change`) |
 | Verification | unverified |
+| Upstream issues | [rvandewater/INSPIRE_MEDS#45](https://github.com/rvandewater/INSPIRE_MEDS/issues/45) (open): Update the ETL for INSPIRE v1.5 |
 
 ## Evidence
 
 - [EV-0982](../evidence/INSPIRE.md#EV-0982) *docs* [INSPIRE_MEDS README, section Source caveats (INSPIRE 1.4.2)](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229) (rvandewater/INSPIRE_MEDS, 2026-11-27): Answers of the INSPIRE team (personal communication, 2026-11-22) with counts measured on 1.4.2: diagnoses are KCD not ICD-10-CM; diagnosis times are dates (9.2% within an admission, 4.8% within 7 days after a discharge, 24.1% before the first admission); icd10_pcs predicted by a model; age rounded to nearest five years, levels 20 to 90, no top-coding; death registration date and follow-up to 2023-06-15, 2.1% unlinked; no LOINC; medications without doses; ICU stays mislinked (4,887 of 19,195 operations' stays begin after the hospital discharge); planned changes in v1.5. Out-of-hospital death follow-up exists (national registry linkage to 2023-06-15), unlike most ICU datasets; caveats are the registration delay and 2% unlinked.
 
 ## The same problem elsewhere
+
+- Related: [INSPIRE-Q006](INSPIRE-Q006.md) ([INSPIRE](../datasets/INSPIRE.md)) 7,261 of the 21,099 VitalDB case ids are negative, and what that means is not documented
 
 Other datasets with findings under [`identity:version-change`](../problems/identity/version-change.md) (20):
 

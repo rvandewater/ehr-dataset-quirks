@@ -52,13 +52,12 @@ Other datasets with findings under [`leakage:outcome-in-static`](../problems/lea
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T005](MEDS-DEV-T005.md) Static (null-time) rows are dropped by ACES unless used as patient_demographics, but every model sample can read them
 - *This dataset*: [MC-MED-L003](MC-MED-L003.md)
 
-Other datasets with findings under [`leakage:future-info-static`](../problems/leakage/future-info-static.md) (11):
+Other datasets with findings under [`leakage:future-info-static`](../problems/leakage/future-info-static.md) (10):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-T002](MIMIC-IV-T002.md) anchor_year_group is a 3-year window tied to the patient's first encounter, not to each stay
 - [eICU-CRD](../datasets/eICU.md): [eICU-L014](eICU-L014.md) Admission weight and height are stamped at unit admission although eICU has no entry time for them
 - [AmsterdamUMCdb](../datasets/AUMCdb.md): [AUMCdb-L006](AUMCdb-L006.md) The admission code contains 'location' (IC, MC, IC&MC, MC&IC), which describes the whole stay including a later transfer
 - [NWICU](../datasets/NWICU.md): [NWICU-T002](NWICU-T002.md) Birth is approximated as 1 January of anchor_year minus anchor_age; ages above 89 are masked
-- [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-L002](INSPIRE-L002.md) Each operation adds a static VITALDB_CASE_ID row, so static rows reveal how many operations a patient will have
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-T009](ALOTT-T009.md) Demographics and allergies have no time and become static events, visible from the start of the record
 - [Zigong](../datasets/Zigong.md): [Zigong-L002](Zigong-L002.md) INFECTION_SITE is emitted at hospital admission although infection status comes from diagnosis descriptions
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L005](INSPECT-L005.md) Stanford's MEDS release keeps unknown times at midnight and does not move billing diagnoses

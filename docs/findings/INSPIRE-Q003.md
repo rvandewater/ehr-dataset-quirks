@@ -22,11 +22,11 @@ A full build has 2,382,670 diagnosis events from 2,464,620 raw rows because 81,9
 | Problem | [Data quality](../problems/quality/index.md) › [Known data errors](../problems/quality/known-errors.md) (`quality:known-errors`)<br>[Data quality](../problems/quality/index.md) › [Events outside the stay or after death](../problems/quality/events-outside-stay.md) (`quality:events-outside-stay`) |
 | Tables | [diagnosis](../datasets/INSPIRE.md#table-diagnosis) |
 | Verification | verified |
-| Upstream issues | [rvandewater/INSPIRE_MEDS#37](https://github.com/rvandewater/INSPIRE_MEDS/pull/37) (open): Place an operation's codes at its OR entry, not at 00:00 of its date |
+| Upstream issues | [rvandewater/INSPIRE_MEDS#37](https://github.com/rvandewater/INSPIRE_MEDS/pull/37) (merged): Place an operation's codes at its OR entry, not at 00:00 of its date |
 
 ## Evidence
 
-- [EV-0985](../evidence/INSPIRE.md#EV-0985) *pr* [INSPIRE_MEDS PR #37 (open): Place an operation's codes at its OR entry, not at 00:00 of its date](https://github.com/rvandewater/INSPIRE_MEDS/pull/37) (rvandewater/INSPIRE_MEDS, 2026-12-03): opdate is 00:00 in every row; all 130,960 operations have an orin_time; OR_IN is a median of 11.4 h after 00:00 of opdate, so ASA, emergency flag, department, anesthesia type and procedure code are visible hours before the operation. Maintainer commit moves ICD-10-PCS to OR_OUT and diagnoses to 23:59:59 of their date; 81,950 exact duplicate diagnosis rows merge; 2,212 diagnosis rows of 854 patients fall after MEDS_DEATH.
+- [EV-0985](../evidence/INSPIRE.md#EV-0985) *pr* [INSPIRE_MEDS PR #37 (merged 2026-12-17): Place an operation's codes at its OR entry, not at 00:00 of its date](https://github.com/rvandewater/INSPIRE_MEDS/pull/37) (rvandewater/INSPIRE_MEDS, 2026-12-03): opdate is 00:00 in every row; all 130,960 operations have an orin_time; OR_IN is a median of 11.4 h after 00:00 of opdate, so ASA, emergency flag, department, anesthesia type and procedure code are visible hours before the operation. Maintainer commit moves ICD-10-PCS to OR_OUT and diagnoses to 23:59:59 of their date; 81,950 exact duplicate diagnosis rows merge; 2,212 diagnosis rows of 854 patients fall after MEDS_DEATH.
 
 ## Tasks and capabilities affected
 
@@ -55,7 +55,7 @@ Other datasets with findings under [`quality:known-errors`](../problems/quality/
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-L003](INSPECT-L003.md) PE labels come from an NLP model on report impressions; the paper shifts PE prediction 24 h before the CT to avoid feature leakage; [INSPECT-M006](INSPECT-M006.md) Not all studies are contrast-enhanced CTPA
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-Q002](K-MIMIC-Q002.md) Some glucose results look like mmol/L values recorded under mg/dL; [K-MIMIC-C003](K-MIMIC-C003.md) Every ICD procedure is labelled ICD9CM, but only the dotted codes are; Excel dropped leading zeros
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-Q003](OMOP-Q003.md) All of Us exports deviate from the CDM: extra person columns, partial tables, type inference problems
-- *This dataset*: [INSPIRE-M012](INSPIRE-M012.md), [INSPIRE-C003](INSPIRE-C003.md), [INSPIRE-Q001](INSPIRE-Q001.md), [INSPIRE-Q002](INSPIRE-Q002.md), [INSPIRE-Q005](INSPIRE-Q005.md)
+- *This dataset*: [INSPIRE-M012](INSPIRE-M012.md), [INSPIRE-C003](INSPIRE-C003.md), [INSPIRE-Q001](INSPIRE-Q001.md), [INSPIRE-Q002](INSPIRE-Q002.md), [INSPIRE-Q005](INSPIRE-Q005.md), [INSPIRE-Q006](INSPIRE-Q006.md)
 
 Other datasets with findings under [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) (13):
 

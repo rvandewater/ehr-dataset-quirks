@@ -1,6 +1,6 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-10",
+ "last_checked": "2026-12-17",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "registry": {
   "id": "INSPIRE",
@@ -101,13 +101,13 @@
     "icd10_excluded.csv (list of excluded diagnosis codes)",
     "schema.csv (documentation)"
    ],
-   "notes": "HEAD (eee739f, 2026-12-04) differs from the 1.3.0 tag only in the summary-stats script and baseline. The ETL constructs timestamps as 2016-01-01 plus the minute offset; emits bare literal codes for admissions, discharges, ICU and operation times; puts operation attributes at 00:00 of the operation date; derives one MEDS_BIRTH and one MEDS_DEATH per subject in a pre-stage; keeps diagnoses labelled ICD//10CM at 00:00 of their date; emits medications by ATC code and route; writes units from parameters.csv into lab and vital codes. Open PRs would move operation attributes and diagnoses in time (#37) and relabel diagnoses as KCD (#35).",
+   "notes": "HEAD (eee739f, 2026-12-04) differs from the 1.3.0 tag only in the summary-stats script and baseline. The ETL constructs timestamps as 2016-01-01 plus the minute offset; emits bare literal codes for admissions, discharges, ICU and operation times; puts operation attributes at 00:00 of the operation date; derives one MEDS_BIRTH and one MEDS_DEATH per subject in a pre-stage; keeps diagnoses labelled ICD//10CM at 00:00 of their date; emits medications by ATC code and route; writes units from parameters.csv into lab and vital codes. Main has since moved operation attributes and diagnoses in time (#37), timed VITALDB_CASE_ID at OR_IN (#39), kept it only for operations with a case id, restored every OPERATION_ID row and named the source of MEDS_DEATH (#40), and placed a diagnosis dated inside an admission at its discharge (#41), all released in 1.4.0 (2026-12-17); an open draft would relabel diagnoses as KCD (#35).",
    "other_routes": []
   },
   "meds_dev": {
    "entry": "INSPIRE",
    "commit_read": "ec074667122d11295a34cf8743fd713b45f00a81",
-   "etl_version_pinned": "INSPIRE-MEDS==1.2.0 (requirements.txt); latest release is 1.3.0",
+   "etl_version_pinned": "INSPIRE-MEDS==1.2.0 (requirements.txt); latest release is 1.4.0; MEDS-DEV#673 (open) raises the pin to 1.4.0",
    "tasks_listed": [
     "abnormal_lab/blood_chemistry/elevated_creatinine/until_discharge_after_24h",
     "abnormal_lab/blood_chemistry/hyponatremia/until_discharge_after_24h",
@@ -266,12 +266,11 @@
     "repo": "rvandewater/INSPIRE_MEDS",
     "number": 37,
     "kind": "pr",
-    "state": "open",
+    "state": "merged",
     "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/37",
     "title": "Place an operation's codes at its OR entry, not at 00:00 of its date",
-    "takeaway": "Operation attributes are visible a median 11.4 h before OR entry in 1.3.0; pending re-timing of attributes and diagnoses.",
+    "takeaway": "Operation attributes are visible a median 11.4 h before OR entry in 1.3.0; merged 2026-12-17 and released in 1.4.0, moving them to OR_IN / OR_OUT and diagnoses to 23:59:59 of their date.",
     "findings": [
-     "INSPIRE-T004",
      "INSPIRE-E003",
      "INSPIRE-Q003"
     ]
@@ -349,10 +348,10 @@
     "repo": "rvandewater/INSPIRE_MEDS",
     "number": 6,
     "kind": "issue",
-    "state": "open",
+    "state": "closed",
     "url": "https://github.com/rvandewater/INSPIRE_MEDS/issues/6",
     "title": "20 subjects get two MEDS_BIRTH events, exactly 5 years apart (age-band boundary)",
-    "takeaway": "Age bands differ across a patient's operations; 14 subjects without birth.",
+    "takeaway": "Age bands differ across a patient's operations; one birth and one death per subject since 1.0.0 (commit 22b8049). Closed 2026-12-17; the 14 subjects without a birth have diagnoses only.",
     "findings": [
      "INSPIRE-M012",
      "INSPIRE-T006"
@@ -380,28 +379,94 @@
     "url": "https://github.com/rvandewater/INSPIRE_MEDS/issues/1",
     "title": "Case IDs are being tracked as codes",
     "takeaway": "Identifier rows exist as codes.",
-    "findings": [
-     "INSPIRE-L002"
-    ]
+    "findings": []
    },
    {
     "date": "2026-12-10",
     "repo": "rvandewater/INSPIRE_MEDS",
     "number": 38,
     "kind": "issue",
-    "state": "open",
+    "state": "closed",
     "url": "https://github.com/rvandewater/INSPIRE_MEDS/issues/38",
     "title": "Static VITALDB_CASE_ID rows (one per operation) tell every prediction how many operations a patient will have",
-    "takeaway": "Filed from this knowledge base with a concrete fix; open at the time of writing.",
+    "takeaway": "Filed from this knowledge base with a concrete fix. A MEDS-DEV user measured the effect on 30-day readmission (row count alone AUROC 0.905); fixed by pull request #39, closed 2026-12-17.",
+    "findings": []
+   },
+   {
+    "date": "2026-12-17",
+    "repo": "rvandewater/INSPIRE_MEDS",
+    "number": 39,
+    "kind": "pr",
+    "state": "merged",
+    "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/39",
+    "title": "Time VITALDB_CASE_ID at its operation's OR entry, not as a static row",
+    "takeaway": "Times the 130,960 VITALDB_CASE_ID rows at their operation's OR_IN; static rows fall from 330,732 to 199,772 (SEX and RACE only), events unchanged. Merged 2026-12-17.",
     "findings": [
-     "INSPIRE-L002"
+     "INSPIRE-E003"
+    ]
+   },
+   {
+    "date": "2026-12-17",
+    "repo": "rvandewater/INSPIRE_MEDS",
+    "number": 40,
+    "kind": "pr",
+    "state": "merged",
+    "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/40",
+    "title": "Case ids as integers and only where they exist; keep every OPERATION_ID; name the death source",
+    "takeaway": "VITALDB_CASE_ID only for the 21,099 operations with a case id (7,261 negative), as integers; OPERATION_ID rows of 12 operations without an operation start restored; MEDS_DEATH text_value in-hospital or registry. Merged 2026-12-17.",
+    "findings": [
+     "INSPIRE-E003",
+     "INSPIRE-T005",
+     "INSPIRE-Q006"
+    ]
+   },
+   {
+    "date": "2026-12-17",
+    "repo": "rvandewater/INSPIRE_MEDS",
+    "number": 41,
+    "kind": "pr",
+    "state": "merged",
+    "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/41",
+    "title": "Place a diagnosis dated inside an admission at that admission's discharge",
+    "takeaway": "Follows the INSPIRE team's advice not to use an admission's diagnoses during it: 219,136 diagnosis rows move to their admission's discharge. Released in 1.4.0.",
+    "findings": [
+     "INSPIRE-T003",
+     "INSPIRE-E003"
+    ]
+   },
+   {
+    "date": "2026-12-17",
+    "repo": "rvandewater/INSPIRE_MEDS",
+    "number": 45,
+    "kind": "issue",
+    "state": "open",
+    "url": "https://github.com/rvandewater/INSPIRE_MEDS/issues/45",
+    "title": "Update the ETL for INSPIRE v1.5",
+    "takeaway": "Tracks what to revisit with INSPIRE v1.5: ICU linkage (#32), negative case ids (#42), registry linkage (#43), discharges before in-hospital deaths (#44), KCD codes (#30, #35).",
+    "findings": [
+     "INSPIRE-I003",
+     "INSPIRE-Q006"
+    ]
+   },
+   {
+    "date": "2026-12-17",
+    "repo": "Medical-Event-Data-Standard/MEDS-DEV",
+    "number": 673,
+    "kind": "pr",
+    "state": "open",
+    "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/673",
+    "title": "Datasets: pin INSPIRE to INSPIRE-MEDS 1.4.0; add its caveats",
+    "takeaway": "Raises the INSPIRE pin from 1.2.0 to 1.4.0 and adds the ICU, diagnosis and death caveats.",
+    "findings": [
+     "INSPIRE-E001",
+     "INSPIRE-S003"
     ]
    }
   ],
   "not_affected": [
    {
     "tag": "leakage:outcome-in-static",
-    "statement": "Static rows are SEX, RACE and VITALDB_CASE_ID only; no death flag, length of stay or disposition is placed at admission or as static data (but see the static-row count finding).",
+    "statement": "Static rows are SEX, RACE and VITALDB_CASE_ID only up to 1.3.0 (SEX and RACE only from 1.4.0, pull request #39); no death flag, length of stay or disposition is placed at admission or as static data (but see the static-row count finding, INSPIRE-L002).",
     "supported_by": [
      "EV-0991"
     ]
@@ -579,7 +644,32 @@
    {
     "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/37",
     "type": "pr",
-    "note": "INSPIRE_MEDS PR #37 (open): Place an operation's codes at its OR entry, not at 00:00 of its date"
+    "note": "INSPIRE_MEDS PR #37 (merged 2026-12-17): Place an operation's codes at its OR entry, not at 00:00 of its date"
+   },
+   {
+    "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/39",
+    "type": "pr",
+    "note": "INSPIRE_MEDS PR #39 (merged 2026-12-17): Time VITALDB_CASE_ID at its operation's OR entry, not as a static row"
+   },
+   {
+    "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/40",
+    "type": "pr",
+    "note": "INSPIRE_MEDS PR #40 (merged 2026-12-17): Case ids as integers and only where they exist; keep every OPERATION_ID; name the death source"
+   },
+   {
+    "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/41",
+    "type": "pr",
+    "note": "INSPIRE_MEDS PR #41 (merged 2026-12-17): Place a diagnosis dated inside an admission at that admission's discharge"
+   },
+   {
+    "url": "https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/1.4.0",
+    "type": "release-notes",
+    "note": "INSPIRE_MEDS release 1.4.0 (2026-12-17)"
+   },
+   {
+    "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/673",
+    "type": "pr",
+    "note": "MEDS-DEV PR #673 (open): Datasets: pin INSPIRE to INSPIRE-MEDS 1.4.0; add its caveats"
    },
    {
     "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/35",
@@ -604,7 +694,7 @@
    {
     "url": "https://github.com/rvandewater/INSPIRE_MEDS/issues/6",
     "type": "issue",
-    "note": "INSPIRE_MEDS issue #6 (open): 20 subjects get two MEDS_BIRTH events, exactly 5 years apart (age-band boundary)"
+    "note": "INSPIRE_MEDS issue #6 (closed): 20 subjects get two MEDS_BIRTH events, exactly 5 years apart (age-band boundary)"
    },
    {
     "url": "https://github.com/rvandewater/INSPIRE_MEDS/issues/1",
@@ -889,80 +979,6 @@
     "in_hospital_death",
     "post_discharge_death",
     "end_of_record"
-   ]
-  },
-  {
-   "id": "INSPIRE-L002",
-   "dataset": "INSPIRE",
-   "dataset_title": "INSPIRE",
-   "category": "Information leakage",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-L002/",
-   "title": "Each operation adds a static VITALDB_CASE_ID row, so static rows reveal how many operations a patient will have",
-   "statement": "Since ETL 1.2.0 the untimed (static) VITALDB_CASE_ID event carries operation_id and is written once per operation: 130,960 static rows in the full build. Static rows are visible at every prediction time, so the number of such rows (and their ids) tells a model how many operations, including future ones, the patient has in the dataset. This is a property of the MEDS output, not of the source.",
-   "scope": "etl",
-   "dataset_version": "1.4.2",
-   "etl_version": "1.3.0 (config read at commit eee739f, identical to the 1.3.0 tag)",
-   "observed_in": [
-    "INSPIRE_MEDS@1.3.0"
-   ],
-   "introduced_by": [
-    "INSPIRE_MEDS@1.2.0"
-   ],
-   "tables": [
-    "operations"
-   ],
-   "tags": [
-    "leakage:future-info-static",
-    "etl:design-choice"
-   ],
-   "severity": "medium",
-   "affects_tasks": [
-    "readmission",
-    "mortality",
-    "length_of_stay"
-   ],
-   "mitigation": "Drop VITALDB_CASE_ID (and OPERATION_ID) rows before modelling.",
-   "supported_by": [
-    "EV-1002",
-    "EV-0991",
-    "EV-0992"
-   ],
-   "verification": "inferred",
-   "date_checked": "2026-12-09",
-   "evidence": [
-    {
-     "id": "EV-1002",
-     "type": "docs",
-     "url": "https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L440-L504",
-     "title": "INSPIRE_MEDS README, Breaking changes 1.2.0",
-     "source": "rvandewater/INSPIRE_MEDS",
-     "source_date": "2026-11-20",
-     "accessed": "2026-12-09",
-     "summary": "1.2.0: DIAGNOSIS//ICD//10// -> //10CM//, ICD10_PCS// -> ICD//10PCS//, OPERATION_START -> OPERATION//START etc., unit stripping, new hadm_id/operation_id columns; VITALDB_CASE_ID static rows now one per operation (130,960)."
-    },
-    {
-     "id": "EV-0991",
-     "type": "code",
-     "url": "https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L101-L258",
-     "title": "src/INSPIRE_MEDS/messy.yaml, operations events placed at the operation date",
-     "source": "rvandewater/INSPIRE_MEDS",
-     "source_date": "2026-11-27",
-     "accessed": "2026-12-09",
-     "summary": "OPERATION_ID at opstart; VITALDB_CASE_ID, SEX and RACE static (time null); WEIGHT/HEIGHT at admission; OPERATION_DATE, ASA//, EMERGENCY_OPERATION//, ADMISSION_DEPARTMENT//, ANESTHESIA_TYPE// and ICD//10PCS// at opdate (00:00 of the operation date). Static rows are SEX, RACE and VITALDB_CASE_ID only; no death flag, length of stay or disposition is placed at admission or as static data (but see the static-row count finding)."
-    },
-    {
-     "id": "EV-0992",
-     "type": "issue",
-     "url": "https://github.com/rvandewater/INSPIRE_MEDS/issues/1",
-     "title": "INSPIRE_MEDS issue #1 (closed): Case IDs are being tracked as codes",
-     "source": "rvandewater/INSPIRE_MEDS",
-     "source_date": "2025-10-21",
-     "accessed": "2026-12-09",
-     "summary": "VITALDB_CASE_ID and OPERATION_ID are identifier rows emitted as codes (now with the id in text_value)."
-    }
-   ],
-   "limits_capabilities": [
-    "label_leak_families"
    ]
   },
   {
@@ -1311,7 +1327,7 @@
      "id": "EV-0985",
      "type": "pr",
      "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/37",
-     "title": "INSPIRE_MEDS PR #37 (open): Place an operation's codes at its OR entry, not at 00:00 of its date",
+     "title": "INSPIRE_MEDS PR #37 (merged 2026-12-17): Place an operation's codes at its OR entry, not at 00:00 of its date",
      "source": "rvandewater/INSPIRE_MEDS",
      "source_date": "2026-12-03",
      "accessed": "2026-12-09",
@@ -1686,7 +1702,7 @@
    "category": "Missing data",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-M010/",
    "title": "No notes, microbiology, imaging or waveforms in INSPIRE itself (waveforms only via the VitalDB link)",
-   "statement": "INSPIRE consists of six data tables (operations, diagnosis, vitals, ward_vitals, labs, medications) plus parameter and department dictionaries. There is no free text, microbiology, imaging or high-frequency waveform; operations.case_id links some cases to the separate open VitalDB dataset, which the ETL keeps as a static VITALDB_CASE_ID row.",
+   "statement": "INSPIRE consists of six data tables (operations, diagnosis, vitals, ward_vitals, labs, medications) plus parameter and department dictionaries. There is no free text, microbiology, imaging or high-frequency waveform; operations.case_id links some cases to the separate open VitalDB dataset, which the ETL keeps as a VITALDB_CASE_ID row with the id in text_value (static up to 1.3.0, see INSPIRE-L002).",
    "scope": "dataset",
    "dataset_version": "1.4.2",
    "tags": [
@@ -1739,9 +1755,9 @@
    "dataset_title": "INSPIRE",
    "category": "Missing data",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-M012/",
-   "title": "14 of 99,900 MEDS subjects have no birth event",
-   "statement": "The committed statistics of the 1.3.0 build show 99,900 subjects, of which 99,886 have a MEDS_BIRTH. An ETL issue reported the 14 subjects without a birth; their cause is not documented (the README counts 99,886 subjects in operations, so the others would appear only in other tables). Age-dependent features are missing for them.",
-   "scope": "etl",
+   "title": "14 of 99,900 subjects have diagnoses only, so no operation, birth, sex or race",
+   "statement": "The committed statistics of the 1.3.0 build show 99,900 subjects, of which 99,886 have a MEDS_BIRTH. The other 14 have no operation at all: in 1.4.2 they appear only in the diagnosis table (in none of labs, medications, vitals or ward_vitals), so the ETL, which derives birth, sex and race from operations, gives them none. All 99,886 subjects with operations have a non-null age in their first admission. Why the release holds diagnoses of patients without an operation is not documented. They lack age-dependent features, and tasks indexed on an admission or operation never select them.",
+   "scope": "dataset",
    "dataset_version": "1.4.2",
    "etl_version": "1.3.0 (config read at commit eee739f, identical to the 1.3.0 tag)",
    "observed_in": [
@@ -1758,10 +1774,11 @@
    "supported_by": [
     "EV-0994",
     "EV-0995",
-    "EV-0984"
+    "EV-0984",
+    "EV-1694"
    ],
-   "verification": "inferred",
-   "date_checked": "2026-12-09",
+   "verification": "verified",
+   "date_checked": "2026-12-17",
    "evidence": [
     {
      "id": "EV-0994",
@@ -1792,6 +1809,16 @@
      "source_date": "2026-11-27",
      "accessed": "2026-12-09",
      "summary": "Every time column is an offset in minutes anchored per patient at their own first admission (min(admission_time) is 0 for all 99,886 subjects); each anchor is placed at the shared origin 2016-01-01, so absolute dates are not real and cannot be compared across subjects."
+    },
+    {
+     "id": "EV-1694",
+     "type": "issue",
+     "url": "https://github.com/rvandewater/INSPIRE_MEDS/issues/6#issuecomment-7811518013",
+     "title": "INSPIRE_MEDS issue #6, closing comment: the 14 subjects without a birth",
+     "source": "rvandewater/INSPIRE_MEDS",
+     "source_date": "2026-12-17",
+     "accessed": "2026-12-17",
+     "summary": "On 1.4.2, 99,886 of 99,900 subjects are in operations; the other 14 appear only in diagnosis. The 20 subjects with two first-admission ages 5 years apart get one birth since commit 22b8049 (release 1.0.0)."
     }
    ],
    "limits_capabilities": [
@@ -1935,7 +1962,7 @@
    "category": "Time and structure",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-T003/",
    "title": "Diagnosis times are dates at 00:00, not linked to an admission, and may post-date the clinical event",
-   "statement": "diagnosis.chart_time is 00:00 of the diagnosis date recorded in the EMR (every row), not the time the diagnosis was made, and a diagnosis entered at or after discharge can carry a late date. Diagnoses have no admission id. By date, 9.2% of rows fall within one of the patient's admissions, 4.8% within 7 days after a discharge, 24.1% before the first admission and the rest are outpatient-dated. The INSPIRE team recommends not using an admission's diagnoses as features during that admission. ETL 1.3.0 emits them at 00:00, i.e. before everything else that day.",
+   "statement": "diagnosis.chart_time is 00:00 of the diagnosis date recorded in the EMR (every row), not the time the diagnosis was made, and a diagnosis entered at or after discharge can carry a late date. Diagnoses have no admission id. By date, 9.2% of rows fall within one of the patient's admissions, 4.8% within 7 days after a discharge, 24.1% before the first admission and the rest are outpatient-dated. The INSPIRE team recommends not using an admission's diagnoses as features during that admission. ETL 1.3.0 emits them at 00:00, i.e. before everything else that day. ETL 1.4.0 follows the team's advice: a diagnosis dated inside an admission sits at that admission's HOSPITAL_DISCHARGE (pull request #41), any other at 23:59:59 of its date (pull request #37).",
    "scope": "dataset",
    "dataset_version": "1.4.2",
    "tables": [
@@ -1959,7 +1986,8 @@
     "EV-0982",
     "EV-0998",
     "EV-0999",
-    "EV-0167"
+    "EV-0167",
+    "EV-1696"
    ],
    "related": [
     {
@@ -2009,78 +2037,21 @@
      "source_date": "2026-12-08",
      "accessed": "2026-12-08",
      "summary": "Merged PR removing the tasks. Merged: 'Remove the phenotyping tasks: their inputs contain the label'. MEDS-DEV removed its phenotyping tasks because stay diagnoses stamped at discharge are inside the inputs of a discharge-time prediction (shown on other datasets). Removes phenotyping/hospital_stay/heart_failure, phenotyping/hospital_stay/septicemia and phenotyping/icu_stay/acute_kidney_failure. MEDS-DEV removed phenotyping tasks because discharge-stamped diagnoses were in the inputs. With the stay's diagnosis codes removed NWICU heart_failure AUROC is 0.916, with them kept 0.999 (top feature DIAGNOSIS//ICD//10CM//I509); septicemia 0.929 vs 1.000. INSPIRE heart_failure phenotyping AUROC 0.975 with the stay's diagnoses removed and 1.000 with them (top feature DIAGNOSIS//ICD//10CM//I50). Leak table: on MC-MED the top feature for the septicemia phenotyping task was ED_DIAGNOSIS//ICD//10CM//A41.9. Rows 'heart_failure | MC-MED | 0.992 | 0.999 | LAB//BNP, NT-PRO' and 'septicemia | MC-MED | 0.979 | 1.000 | ED_DIAGNOSIS//ICD//10CM//A41.9'; 'Past-history codes: on MC-MED, PMH//ICD sepsis and heart-failure codes.' Top leaking features on MC-MED. Rows 'heart_failure | ALOTT | 0.943 | 0.986 | DIAGNOSIS//ICD//10CM//I50.23', 'septicemia | ALOTT | 0.912 | 0.997 | DIAGNOSIS//ICD//10CM//A41.9', 'acute_kidney_failure | ALOTT | 0.926 | 0.982 | DIAGNOSIS//ICD//10CM//N17.9'. Leak table rows for ALOTT with the top diagnosis-code features. ALOTT leak features were DIAGNOSIS//ICD//10CM codes. ALOTT leak features. Merged 2026-12-08. The label lies before the prediction time; 'A task definition can't exclude codes from a model's inputs, so every model sees the label.' Removing diagnosis codes was not enough: past-history codes and discharge dispositions still carried the label."
+    },
+    {
+     "id": "EV-1696",
+     "type": "pr",
+     "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/41",
+     "title": "INSPIRE_MEDS PR #41 (merged 2026-12-17, released in 1.4.0): place a diagnosis dated inside an admission at its discharge",
+     "source": "rvandewater/INSPIRE_MEDS",
+     "source_date": "2026-12-17",
+     "accessed": "2026-12-09",
+     "summary": "Following the INSPIRE team's advice not to use an admission's diagnoses during it, a diagnosis dated from an admission's admission date to its discharge date sits at its HOSPITAL_DISCHARGE; any other at 23:59:59 of its date. On the full 1.4.2 build 219,136 diagnosis rows of 92,564 patients move, a median of 4 days."
     }
    ],
    "limits_capabilities": [
     "hospital_discharge",
     "diagnosis_codes_timestamped",
-    "time_of_day_resolution",
-    "label_leak_families"
-   ]
-  },
-  {
-   "id": "INSPIRE-T004",
-   "dataset": "INSPIRE",
-   "dataset_title": "INSPIRE",
-   "category": "Time and structure",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-T004/",
-   "title": "Operation attributes sit at 00:00 of the operation day, a median of 11.4 hours before the patient enters the OR",
-   "statement": "ETL 1.3.0 places OPERATION_DATE, ASA//, EMERGENCY_OPERATION//, ADMISSION_DEPARTMENT//, ANESTHESIA_TYPE// and ICD//10PCS// at operations.opdate, which is a date (00:00 in every row). OR_IN is a median of 11.4 h later (quartiles 8.1 to 14.2; emergency 15.1 h). From midnight a timeline thus reveals that an operation will happen that day, whether it is an emergency, and the procedure code, which in 1.4.2 is derived after the fact. An open pull request moves the pre-operative codes to OR_IN and the procedure code to OR_OUT.",
-   "scope": "etl",
-   "dataset_version": "1.4.2",
-   "etl_version": "1.3.0 (config read at commit eee739f, identical to the 1.3.0 tag)",
-   "observed_in": [
-    "INSPIRE_MEDS@1.3.0"
-   ],
-   "tables": [
-    "operations"
-   ],
-   "tags": [
-    "leakage:end-of-stay-timestamp",
-    "time:date-only",
-    "time:placeholder-timestamps",
-    "etl:known-bug"
-   ],
-   "severity": "high",
-   "affects_tasks": [
-    "mortality/in_hospital",
-    "mortality/next_24h",
-    "length_of_stay/hospital",
-    "icu_transfer",
-    "abnormal_lab"
-   ],
-   "mitigation": "Drop these six code families from inputs for predictions made before the operation, or shift them to the operation's OR_IN / OR_OUT.",
-   "supported_by": [
-    "EV-0985",
-    "EV-0991"
-   ],
-   "verification": "verified",
-   "date_checked": "2026-12-09",
-   "evidence": [
-    {
-     "id": "EV-0985",
-     "type": "pr",
-     "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/37",
-     "title": "INSPIRE_MEDS PR #37 (open): Place an operation's codes at its OR entry, not at 00:00 of its date",
-     "source": "rvandewater/INSPIRE_MEDS",
-     "source_date": "2026-12-03",
-     "accessed": "2026-12-09",
-     "summary": "opdate is 00:00 in every row; all 130,960 operations have an orin_time; OR_IN is a median of 11.4 h after 00:00 of opdate, so ASA, emergency flag, department, anesthesia type and procedure code are visible hours before the operation. Maintainer commit moves ICD-10-PCS to OR_OUT and diagnoses to 23:59:59 of their date; 81,950 exact duplicate diagnosis rows merge; 2,212 diagnosis rows of 854 patients fall after MEDS_DEATH."
-    },
-    {
-     "id": "EV-0991",
-     "type": "code",
-     "url": "https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L101-L258",
-     "title": "src/INSPIRE_MEDS/messy.yaml, operations events placed at the operation date",
-     "source": "rvandewater/INSPIRE_MEDS",
-     "source_date": "2026-11-27",
-     "accessed": "2026-12-09",
-     "summary": "OPERATION_ID at opstart; VITALDB_CASE_ID, SEX and RACE static (time null); WEIGHT/HEIGHT at admission; OPERATION_DATE, ASA//, EMERGENCY_OPERATION//, ADMISSION_DEPARTMENT//, ANESTHESIA_TYPE// and ICD//10PCS// at opdate (00:00 of the operation date). Static rows are SEX, RACE and VITALDB_CASE_ID only; no death flag, length of stay or disposition is placed at admission or as static data (but see the static-row count finding)."
-    }
-   ],
-   "limits_capabilities": [
-    "surgery",
-    "procedure_codes",
     "time_of_day_resolution",
     "label_leak_families"
    ]
@@ -2110,14 +2081,15 @@
     "readmission/hospital_or_death",
     "new_diagnosis/after_discharge_30d_blackout/all_cause_mortality_365d"
    ],
-   "mitigation": "Use horizons long relative to the registration delay (90 days or more), or report the delay as a limitation.",
+   "mitigation": "Use horizons long relative to the registration delay (90 days or more), or report the delay as a limitation. From INSPIRE_MEDS 1.4.0 (pull request #40), MEDS_DEATH carries its source in text_value: in-hospital (exact time, 942 deaths) or registry (an upper bound, 12,381 deaths), so a task can keep exact times only or widen its window for registry deaths.",
    "supported_by": [
     "EV-0982",
     "EV-0993",
-    "EV-1000"
+    "EV-1000",
+    "EV-1695"
    ],
    "verification": "unverified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-17",
    "evidence": [
     {
      "id": "EV-0982",
@@ -2148,6 +2120,16 @@
      "source_date": "2026-11-27",
      "accessed": "2026-12-09",
      "summary": "age is rounded to the nearest five years and can differ between a patient's operations; inhosp_death_time appears only on rows of the admission of death, allcause_death_time on all rows; MEDS_BIRTH = date of the earliest operation with the smallest age of the first admission minus that age; MEDS_DEATH = inhosp time, else registration date."
+    },
+    {
+     "id": "EV-1695",
+     "type": "pr",
+     "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/40",
+     "title": "INSPIRE_MEDS PR #40 (merged 2026-12-17): case ids as integers and only where they exist; keep every OPERATION_ID; name the death source",
+     "source": "rvandewater/INSPIRE_MEDS",
+     "source_date": "2026-12-17",
+     "accessed": "2026-12-17",
+     "summary": "On the full 1.4.2 build: VITALDB_CASE_ID only for the 21,099 operations with a case id (130,960 rows before), as integers; 7,261 of the ids are negative, undocumented, kept. 12 operations without opstart_time had no OPERATION_ID row (a null time drops the row) and now have one at OR_IN. MEDS_DEATH text_value is in-hospital (942) or registry (12,381)."
     }
    ],
    "limits_capabilities": [
@@ -2258,7 +2240,7 @@
      "id": "EV-0985",
      "type": "pr",
      "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/37",
-     "title": "INSPIRE_MEDS PR #37 (open): Place an operation's codes at its OR entry, not at 00:00 of its date",
+     "title": "INSPIRE_MEDS PR #37 (merged 2026-12-17): Place an operation's codes at its OR entry, not at 00:00 of its date",
      "source": "rvandewater/INSPIRE_MEDS",
      "source_date": "2026-12-03",
      "accessed": "2026-12-09",
@@ -2857,7 +2839,7 @@
      "id": "EV-0985",
      "type": "pr",
      "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/37",
-     "title": "INSPIRE_MEDS PR #37 (open): Place an operation's codes at its OR entry, not at 00:00 of its date",
+     "title": "INSPIRE_MEDS PR #37 (merged 2026-12-17): Place an operation's codes at its OR entry, not at 00:00 of its date",
      "source": "rvandewater/INSPIRE_MEDS",
      "source_date": "2026-12-03",
      "accessed": "2026-12-09",
@@ -2978,18 +2960,64 @@
    ]
   },
   {
+   "id": "INSPIRE-Q006",
+   "dataset": "INSPIRE",
+   "dataset_title": "INSPIRE",
+   "category": "Data quality",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-Q006/",
+   "title": "7,261 of the 21,099 VitalDB case ids are negative, and what that means is not documented",
+   "statement": "operations.case_id, \"A linker to VitalDB Open Dataset\", is set for 21,099 of the 130,960 operations of 1.4.2 and written as a float (1234.0). 7,261 of these ids are negative; neither the release nor the ETL documentation says what a negative id stands for, and the INSPIRE team announces a fix of a case_id issue for v1.5. Linking to VitalDB with these ids may fail or need a rule that is not public.",
+   "scope": "dataset",
+   "dataset_version": "1.4.2",
+   "tables": [
+    "operations"
+   ],
+   "tags": [
+    "missing:linkage",
+    "quality:known-errors"
+   ],
+   "severity": "low",
+   "supported_by": [
+    "EV-1695"
+   ],
+   "related": [
+    {
+     "id": "INSPIRE-M010",
+     "relation": "related_to"
+    },
+    {
+     "id": "INSPIRE-I003",
+     "relation": "related_to"
+    }
+   ],
+   "verification": "verified",
+   "date_checked": "2026-12-17",
+   "evidence": [
+    {
+     "id": "EV-1695",
+     "type": "pr",
+     "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/40",
+     "title": "INSPIRE_MEDS PR #40 (merged 2026-12-17): case ids as integers and only where they exist; keep every OPERATION_ID; name the death source",
+     "source": "rvandewater/INSPIRE_MEDS",
+     "source_date": "2026-12-17",
+     "accessed": "2026-12-17",
+     "summary": "On the full 1.4.2 build: VITALDB_CASE_ID only for the 21,099 operations with a case id (130,960 rows before), as integers; 7,261 of the ids are negative, undocumented, kept. 12 operations without opstart_time had no OPERATION_ID row (a null time drops the row) and now have one at OR_IN. MEDS_DEATH text_value is in-hospital (942) or registry (12,381)."
+    }
+   ]
+  },
+  {
    "id": "INSPIRE-E003",
    "dataset": "INSPIRE",
    "dataset_title": "INSPIRE",
    "category": "ETL particulars",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-E003/",
-   "title": "Pending change: operation attributes move to OR_IN / OR_OUT and diagnoses to 23:59:59 of their date",
-   "statement": "Open pull request #37 (unreleased) moves ASA, emergency flag, department, anesthesia type and OPERATION_DATE to the operation's OR_IN, the ICD-10-PCS code to OR_OUT, and diagnoses from 00:00 to 23:59:59 of their date. Event counts change (19,783,903 to 19,953,684) and predictions at OR_IN see the pre-operative codes only with an inclusive window end. Task definitions written for 1.3.0 timing will behave differently after it is released.",
+   "title": "ETL 1.4.0 moves operation attributes to OR_IN / OR_OUT and diagnoses to their admission's discharge or 23:59:59",
+   "statement": "INSPIRE_MEDS 1.4.0 (released 2026-12-17) moves ASA, emergency flag, department, anesthesia type and OPERATION_DATE to the operation's OR_IN and the ICD-10-PCS code to OR_OUT (#37). It places a diagnosis dated inside an admission at that admission's HOSPITAL_DISCHARGE and any other at 23:59:59 of its date, instead of 00:00 (#37, #41). It moves VITALDB_CASE_ID from a static row to OR_IN (#39, INSPIRE-L002) and keeps it only for the 21,099 operations with a case id, as an integer; it restores the OPERATION_ID rows of 12 operations without an operation start and names the source of MEDS_DEATH in text_value (#40). Events go from 19,783,903 (1.3.0) to 19,786,899 and static rows from 330,732 to 199,772. Predictions at OR_IN see the pre-operative codes, and predictions at a discharge see the admission's diagnoses, only with an inclusive window end. Task definitions written for 1.3.0 timing or rows behave differently on 1.4.0; MEDS-DEV still pins 1.2.0 (MEDS-DEV#673 raises it).",
    "scope": "etl",
    "dataset_version": "1.4.2",
-   "etl_version": "1.3.0 (config read at commit eee739f, identical to the 1.3.0 tag)",
+   "etl_version": "1.4.0 (released 2026-12-17)",
    "observed_in": [
-    "INSPIRE_MEDS@1.3.0"
+    "INSPIRE_MEDS@1.4.0"
    ],
    "tables": [
     "operations",
@@ -3001,30 +3029,70 @@
    ],
    "severity": "medium",
    "supported_by": [
-    "EV-0985"
+    "EV-0985",
+    "EV-1692",
+    "EV-1695",
+    "EV-1696",
+    "EV-1697"
    ],
    "related": [
-    {
-     "id": "INSPIRE-T004",
-     "relation": "related_to"
-    },
     {
      "id": "INSPIRE-T003",
      "relation": "related_to"
     }
    ],
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-17",
    "evidence": [
     {
      "id": "EV-0985",
      "type": "pr",
      "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/37",
-     "title": "INSPIRE_MEDS PR #37 (open): Place an operation's codes at its OR entry, not at 00:00 of its date",
+     "title": "INSPIRE_MEDS PR #37 (merged 2026-12-17): Place an operation's codes at its OR entry, not at 00:00 of its date",
      "source": "rvandewater/INSPIRE_MEDS",
      "source_date": "2026-12-03",
      "accessed": "2026-12-09",
      "summary": "opdate is 00:00 in every row; all 130,960 operations have an orin_time; OR_IN is a median of 11.4 h after 00:00 of opdate, so ASA, emergency flag, department, anesthesia type and procedure code are visible hours before the operation. Maintainer commit moves ICD-10-PCS to OR_OUT and diagnoses to 23:59:59 of their date; 81,950 exact duplicate diagnosis rows merge; 2,212 diagnosis rows of 854 patients fall after MEDS_DEATH."
+    },
+    {
+     "id": "EV-1692",
+     "type": "pr",
+     "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/39",
+     "title": "INSPIRE_MEDS PR #39 (merged 2026-12-17): Time VITALDB_CASE_ID at its operation's OR entry, not as a static row",
+     "source": "rvandewater/INSPIRE_MEDS",
+     "source_date": "2026-12-17",
+     "accessed": "2026-12-17",
+     "summary": "Moves VITALDB_CASE_ID to the operation's OR_IN; on the full 1.4.2 build all 130,960 rows move and static rows fall from 330,732 to 199,772 (SEX and RACE). Up to 1.1.0 the rows were one per distinct case id (106,626; 5,551 subjects with more than one); from 1.2.0 one per operation (21,565 subjects with more than one)."
+    },
+    {
+     "id": "EV-1695",
+     "type": "pr",
+     "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/40",
+     "title": "INSPIRE_MEDS PR #40 (merged 2026-12-17): case ids as integers and only where they exist; keep every OPERATION_ID; name the death source",
+     "source": "rvandewater/INSPIRE_MEDS",
+     "source_date": "2026-12-17",
+     "accessed": "2026-12-17",
+     "summary": "On the full 1.4.2 build: VITALDB_CASE_ID only for the 21,099 operations with a case id (130,960 rows before), as integers; 7,261 of the ids are negative, undocumented, kept. 12 operations without opstart_time had no OPERATION_ID row (a null time drops the row) and now have one at OR_IN. MEDS_DEATH text_value is in-hospital (942) or registry (12,381)."
+    },
+    {
+     "id": "EV-1696",
+     "type": "pr",
+     "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/41",
+     "title": "INSPIRE_MEDS PR #41 (merged 2026-12-17, released in 1.4.0): place a diagnosis dated inside an admission at its discharge",
+     "source": "rvandewater/INSPIRE_MEDS",
+     "source_date": "2026-12-17",
+     "accessed": "2026-12-09",
+     "summary": "Following the INSPIRE team's advice not to use an admission's diagnoses during it, a diagnosis dated from an admission's admission date to its discharge date sits at its HOSPITAL_DISCHARGE; any other at 23:59:59 of its date. On the full 1.4.2 build 219,136 diagnosis rows of 92,564 patients move, a median of 4 days."
+    },
+    {
+     "id": "EV-1697",
+     "type": "pr",
+     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/673",
+     "title": "MEDS-DEV PR #673 (open): pin INSPIRE to INSPIRE-MEDS 1.4.0; add its caveats",
+     "source": "Medical-Event-Data-Standard/MEDS-DEV",
+     "source_date": "2026-12-17",
+     "accessed": "2026-12-17",
+     "summary": "Raises the pin from 1.2.0 to 1.4.0; every one of the 98 predicate codes has events in a full 1.4.0 build. Adds caveats: 22 INSPIRE tasks use ICU predicates and include ICU stays not linked to surgery until INSPIRE v1.5."
     }
    ],
    "limits_capabilities": [
@@ -3039,11 +3107,11 @@
    "dataset_title": "INSPIRE",
    "category": "ETL particulars",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-E001/",
-   "title": "MEDS-DEV pins ETL 1.2.0 while 1.3.0 is the latest: birth and death timing differ",
-   "statement": "Compared with the pinned 1.2.0, release 1.3.0 moves every MEDS_BIRTH about half a year later (median 183.6 days; 1.2.0 subtracted age + 0.5 years from the first admission) and makes MEDS_DEATH prefer the in-hospital time instead of the earlier of the two death columns, which moves fewer than 20 of 13,323 deaths later within the day. Codes are unchanged. Ages computed on a 1.2.0 build are about 0.5 years larger; leaderboard audits have already run on 1.3.0 builds.",
+   "title": "MEDS-DEV pins ETL 1.2.0 while 1.4.0 is the latest: birth, death, operation and diagnosis timing differ",
+   "statement": "Compared with the pinned 1.2.0, release 1.3.0 moves every MEDS_BIRTH about half a year later (median 183.6 days; 1.2.0 subtracted age + 0.5 years from the first admission) and makes MEDS_DEATH prefer the in-hospital time instead of the earlier of the two death columns, which moves fewer than 20 of 13,323 deaths later within the day. Release 1.4.0 (2026-12-17) also moves operation attributes, diagnoses and the static VITALDB_CASE_ID rows in time (INSPIRE-E003) and so removes the leaks INSPIRE-T004 and INSPIRE-L002, which the pinned 1.2.0 still has. Codes are unchanged. Ages computed on a 1.2.0 build are about 0.5 years larger; leaderboard audits have already run on 1.3.0 builds. MEDS-DEV pull request #673 (open) raises the pin to 1.4.0.",
    "scope": "meds-dev",
    "dataset_version": "1.4.2",
-   "etl_version": "1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0",
+   "etl_version": "1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.4.0",
    "observed_in": [
     "INSPIRE_MEDS@1.2.0",
     "INSPIRE_MEDS@1.3.0"
@@ -3061,10 +3129,11 @@
    "supported_by": [
     "EV-1008",
     "EV-1009",
-    "EV-0031"
+    "EV-0031",
+    "EV-1697"
    ],
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-17",
    "evidence": [
     {
      "id": "EV-1008",
@@ -3095,6 +3164,16 @@
      "source_date": "2026-12-08",
      "accessed": "2026-12-08",
      "summary": "Lists MIMIC-IV pin 0.4.0 against build 0.5.0 used by an audit; proposes a version check. Table: MIMIC-IV pin 0.4.0, build used by the audit 0.5.0. Open. Open PR titled 'Fail when a dataset was built by another ETL version than the pinned one'. Table: AUMCdb pin 0.3.0, build used by the audit 0.4.0. Open PR; table of pins versus builds used. 'ALOTT, HiRID and NWICU match' (pin equals the build used by the audit). Proposed check reads the ETL version from dataset_version in metadata/dataset.json and compares it with the pin. Table 'Pin / Build used by the audit': SICdb 0.3.0 / 0.4.0; 'Nothing checks that the dataset a task is extracted from, or a model is run on, was built by that version'. INSPIRE is pinned at 1.2.0 while the audit for #449 ran on a 1.3.0 build; nothing currently checks the build version. Table 'Dataset | Pin | Build used by the audit': 'MC-MED | 0.3.0 | 0.5.0'. 'CDSL-MEDS 0.3.0 moved INPATIENT_DIAGNOSIS and MECHANICAL_VENTILATION from the admission to the discharge, because at admission they leaked the stay into every prediction. MEDS-DEV still pins 0.2.0.' Table row 'CDSL | 0.2.0 | 0.4.0' (pinned vs audited build). 'ALOTT, HiRID and NWICU match.' Open PR: fail when a dataset was built by another ETL version than the pinned one. Open. 'Nothing checks that the dataset a task is extracted from, or a model is run on, was built by that version'; table of nine datasets whose audit build was newer than the pin; result.json does not record the ETL version."
+    },
+    {
+     "id": "EV-1697",
+     "type": "pr",
+     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/673",
+     "title": "MEDS-DEV PR #673 (open): pin INSPIRE to INSPIRE-MEDS 1.4.0; add its caveats",
+     "source": "Medical-Event-Data-Standard/MEDS-DEV",
+     "source_date": "2026-12-17",
+     "accessed": "2026-12-17",
+     "summary": "Raises the pin from 1.2.0 to 1.4.0; every one of the 98 predicate codes has events in a full 1.4.0 build. Adds caveats: 22 INSPIRE tasks use ICU predicates and include ICU stays not linked to surgery until INSPIRE v1.5."
     }
    ],
    "limits_capabilities": [
@@ -3948,7 +4027,6 @@
     "code_pattern": "OR_IN ; OR_OUT ; OPERATION//START ; OPERATION//END ; ANESTHESIA//START ; ANESTHESIA//END",
     "caveats": "Rich: OR_IN / OR_OUT (operating-room entry and exit), OPERATION//START / OPERATION//END, ANESTHESIA//START / ANESTHESIA//END, CPB_ON / CPB_OFF, OPERATION_ID at operation start, all with operation_id. All 130,960 operations have an orin_time. Operation attributes (ASA, emergency, department, anesthesia type, ICD//10PCS) are at 00:00 of the operation date in 1.3.0, hours before OR_IN. MEDS-DEV defines no surgery predicates for INSPIRE. Names before 1.2.0 were OPERATION_START etc.",
     "findings": [
-     "INSPIRE-T004",
      "INSPIRE-S001",
      "INSPIRE-E003",
      "INSPIRE-E006"
@@ -4064,7 +4142,6 @@
     "caveats": "ICD//10PCS//{first five characters}, one per operation, placed at 00:00 of the operation date in 1.3.0 (before the operation; a pending change moves it to OR_OUT). In 1.4.2 the code was predicted from the procedure name. Before ETL 1.2.0: ICD10_PCS//.",
     "findings": [
      "INSPIRE-C003",
-     "INSPIRE-T004",
      "INSPIRE-E003"
     ],
     "verification": "verified",
@@ -4130,7 +4207,6 @@
     "findings": [
      "INSPIRE-T007",
      "INSPIRE-T003",
-     "INSPIRE-T004",
      "INSPIRE-T005",
      "INSPIRE-M005"
     ],
@@ -4325,12 +4401,10 @@
    {
     "capability": "label_leak_families",
     "status": "supported-with-caveat",
-    "code_pattern": "^DIAGNOSIS//ICD//10CM//.* ; OPERATION_DATE ; ^ASA//.* ; ^EMERGENCY_OPERATION//.* ; ^ADMISSION_DEPARTMENT//.* ; ^ANESTHESIA_TYPE//.* ; ^ICD//10PCS//.* ; VITALDB_CASE_ID ; OPERATION_ID",
-    "caveats": "(1) ^DIAGNOSIS//ICD// dated within the index admission (dates, possibly entered at or after discharge); (2) the six operation-attribute families at 00:00 of the operation day (OPERATION_DATE, ^ASA//, ^EMERGENCY_OPERATION//, ^ADMISSION_DEPARTMENT//, ^ANESTHESIA_TYPE//, ^ICD//10PCS//) for any prediction before the operation; (3) static VITALDB_CASE_ID rows (one per operation, including future ones) and OPERATION_ID; (4) ICU_ADMISSION/ICU_DISCHARGE belonging to other admissions, and HOSPITAL_DISCHARGE inside ICU stays; (5) the timestamp itself, which encodes time since first admission.",
+    "code_pattern": "^DIAGNOSIS//ICD//10CM//.* ; OPERATION_DATE ; ^ASA//.* ; ^EMERGENCY_OPERATION//.* ; ^ADMISSION_DEPARTMENT//.* ; ^ANESTHESIA_TYPE//.* ; ^ICD//10PCS//.* ; VITALDB_CASE_ID",
+    "caveats": "(1) ^DIAGNOSIS//ICD// dated within the index admission (dates, possibly entered at or after discharge; 1.4.0 places them at the admission's discharge, PR #41); (2) the six operation-attribute families at 00:00 of the operation day (OPERATION_DATE, ^ASA//, ^EMERGENCY_OPERATION//, ^ADMISSION_DEPARTMENT//, ^ANESTHESIA_TYPE//, ^ICD//10PCS//) for any prediction before the operation, up to 1.3.0 (1.4.0 moves them to OR_IN / OR_OUT, PR #37); (3) static VITALDB_CASE_ID rows (one per operation, including future ones, up to 1.3.0; timed at OR_IN from 1.4.0, PR #39, and an identifier to keep out of inputs); OPERATION_ID is timed at the operation start and does not leak; (4) ICU_ADMISSION/ICU_DISCHARGE belonging to other admissions, and HOSPITAL_DISCHARGE inside ICU stays; (5) the timestamp itself, which encodes time since first admission.",
     "findings": [
      "INSPIRE-T003",
-     "INSPIRE-T004",
-     "INSPIRE-L002",
      "INSPIRE-L003",
      "INSPIRE-T002"
     ],
@@ -4874,7 +4948,6 @@
        "INSPIRE-S005",
        "INSPIRE-T002",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -4896,7 +4969,7 @@
        "INSPIRE-T007",
        "INSPIRE-E005"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "abnormal_lab/blood_chemistry/elevated_creatinine/until_discharge_after_24h": {
       "status": "listed",
@@ -4917,7 +4990,6 @@
        "INSPIRE-M004",
        "INSPIRE-T002",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -4936,7 +5008,7 @@
        "INSPIRE-T007",
        "INSPIRE-E005"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "abnormal_lab/blood_chemistry/hyperkalemia/next_result_mild_or_worse": {
       "status": "missing-predicates",
@@ -4954,7 +5026,6 @@
       "threats": [
        "INSPIRE-M004",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -4968,7 +5039,7 @@
        "INSPIRE-Q003",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/blood_chemistry/hyperkalemia/next_result_moderate_or_worse": {
       "status": "missing-predicates",
@@ -4986,7 +5057,6 @@
       "threats": [
        "INSPIRE-M004",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -5000,7 +5070,7 @@
        "INSPIRE-Q003",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/blood_chemistry/hyperkalemia/next_result_severe": {
       "status": "missing-predicates",
@@ -5018,7 +5088,6 @@
       "threats": [
        "INSPIRE-M004",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -5032,7 +5101,7 @@
        "INSPIRE-Q003",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/blood_chemistry/hypoglycemia/next_result_mild_or_worse": {
       "status": "missing-predicates",
@@ -5050,7 +5119,6 @@
       "threats": [
        "INSPIRE-M004",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -5063,7 +5131,7 @@
        "INSPIRE-Q003",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/blood_chemistry/hypoglycemia/next_result_moderate_or_worse": {
       "status": "missing-predicates",
@@ -5081,7 +5149,6 @@
       "threats": [
        "INSPIRE-M004",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -5094,7 +5161,7 @@
        "INSPIRE-Q003",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/blood_chemistry/hypoglycemia/next_result_severe": {
       "status": "missing-predicates",
@@ -5112,7 +5179,6 @@
       "threats": [
        "INSPIRE-M004",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -5125,7 +5191,7 @@
        "INSPIRE-Q003",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/blood_chemistry/hyponatremia/first_24h": {
       "status": "predicates-defined",
@@ -5150,7 +5216,6 @@
        "INSPIRE-S005",
        "INSPIRE-T002",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -5172,7 +5237,7 @@
        "INSPIRE-T007",
        "INSPIRE-E005"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "abnormal_lab/blood_chemistry/hyponatremia/next_result_mild_or_worse": {
       "status": "missing-predicates",
@@ -5190,7 +5255,6 @@
       "threats": [
        "INSPIRE-M004",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -5204,7 +5268,7 @@
        "INSPIRE-Q003",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/blood_chemistry/hyponatremia/next_result_moderate_or_worse": {
       "status": "missing-predicates",
@@ -5222,7 +5286,6 @@
       "threats": [
        "INSPIRE-M004",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -5236,7 +5299,7 @@
        "INSPIRE-Q003",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/blood_chemistry/hyponatremia/next_result_severe": {
       "status": "missing-predicates",
@@ -5254,7 +5317,6 @@
       "threats": [
        "INSPIRE-M004",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -5268,7 +5330,7 @@
        "INSPIRE-Q003",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/blood_chemistry/hyponatremia/until_discharge_after_24h": {
       "status": "listed",
@@ -5289,7 +5351,6 @@
        "INSPIRE-M004",
        "INSPIRE-T002",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -5308,7 +5369,7 @@
        "INSPIRE-T007",
        "INSPIRE-E005"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "abnormal_lab/blood_chemistry/metabolic_acidosis/first_24h": {
       "status": "predicates-defined",
@@ -5335,7 +5396,6 @@
        "INSPIRE-Q001",
        "INSPIRE-S005",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -5357,7 +5417,7 @@
        "INSPIRE-Q004",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 8
+      "n_high_threats": 7
      },
      "abnormal_lab/cbc/anemia/first_24h": {
       "status": "predicates-defined",
@@ -5382,7 +5442,6 @@
        "INSPIRE-S005",
        "INSPIRE-T002",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -5404,7 +5463,7 @@
        "INSPIRE-T007",
        "INSPIRE-E005"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "abnormal_lab/cbc/anemia/next_result_mild_or_worse": {
       "status": "missing-predicates",
@@ -5422,7 +5481,6 @@
       "threats": [
        "INSPIRE-M004",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -5436,7 +5494,7 @@
        "INSPIRE-Q003",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/cbc/anemia/next_result_moderate_or_worse": {
       "status": "missing-predicates",
@@ -5454,7 +5512,6 @@
       "threats": [
        "INSPIRE-M004",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -5468,7 +5525,7 @@
        "INSPIRE-Q003",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/cbc/anemia/next_result_severe": {
       "status": "missing-predicates",
@@ -5486,7 +5543,6 @@
       "threats": [
        "INSPIRE-M004",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -5500,7 +5556,7 @@
        "INSPIRE-Q003",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/cbc/anemia/until_discharge_after_24h": {
       "status": "listed",
@@ -5521,7 +5577,6 @@
        "INSPIRE-M004",
        "INSPIRE-T002",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -5540,7 +5595,7 @@
        "INSPIRE-T007",
        "INSPIRE-E005"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "abnormal_lab/cbc/leukocytosis/first_24h": {
       "status": "predicates-defined",
@@ -5565,7 +5620,6 @@
        "INSPIRE-S005",
        "INSPIRE-T002",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -5587,7 +5641,7 @@
        "INSPIRE-T007",
        "INSPIRE-E005"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "abnormal_lab/cbc/leukocytosis/until_discharge_after_24h": {
       "status": "listed",
@@ -5608,7 +5662,6 @@
        "INSPIRE-M004",
        "INSPIRE-T002",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -5627,7 +5680,7 @@
        "INSPIRE-T007",
        "INSPIRE-E005"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "abnormal_lab/cbc/thrombocytopenia/first_24h": {
       "status": "predicates-defined",
@@ -5652,7 +5705,6 @@
        "INSPIRE-S005",
        "INSPIRE-T002",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -5674,7 +5726,7 @@
        "INSPIRE-T007",
        "INSPIRE-E005"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "abnormal_lab/cbc/thrombocytopenia/next_result_mild_or_worse": {
       "status": "missing-predicates",
@@ -5692,7 +5744,6 @@
       "threats": [
        "INSPIRE-M004",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -5706,7 +5757,7 @@
        "INSPIRE-Q003",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/cbc/thrombocytopenia/next_result_moderate_or_worse": {
       "status": "missing-predicates",
@@ -5724,7 +5775,6 @@
       "threats": [
        "INSPIRE-M004",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -5738,7 +5788,7 @@
        "INSPIRE-Q003",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/cbc/thrombocytopenia/next_result_severe": {
       "status": "missing-predicates",
@@ -5756,7 +5806,6 @@
       "threats": [
        "INSPIRE-M004",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -5770,7 +5819,7 @@
        "INSPIRE-Q003",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 4
+      "n_high_threats": 3
      },
      "abnormal_lab/cbc/thrombocytopenia/until_discharge_after_24h": {
       "status": "listed",
@@ -5791,7 +5840,6 @@
        "INSPIRE-M004",
        "INSPIRE-T002",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -5810,7 +5858,7 @@
        "INSPIRE-T007",
        "INSPIRE-E005"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "abnormal_lab/vital/hypotension/during_first_surgery": {
       "status": "missing-predicates",
@@ -5835,7 +5883,6 @@
        "INSPIRE-M004",
        "INSPIRE-T002",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -5854,7 +5901,7 @@
        "INSPIRE-T007",
        "INSPIRE-E005"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "abnormal_lab/vital/hypotension/first_24h": {
       "status": "predicates-defined",
@@ -5879,7 +5926,6 @@
        "INSPIRE-S005",
        "INSPIRE-T002",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -5900,7 +5946,7 @@
        "INSPIRE-T007",
        "INSPIRE-E005"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "abnormal_lab/vital/hypotension/within_24h_after_first_surgery": {
       "status": "missing-predicates",
@@ -5927,7 +5973,6 @@
        "INSPIRE-M004",
        "INSPIRE-T002",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -5947,7 +5992,7 @@
        "INSPIRE-T007",
        "INSPIRE-E005"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "abnormal_lab/vital/hypoxemia/within_24h_after_first_surgery": {
       "status": "missing-predicates",
@@ -5973,7 +6018,6 @@
        "INSPIRE-M004",
        "INSPIRE-T002",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -5993,7 +6037,7 @@
        "INSPIRE-T007",
        "INSPIRE-E005"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "disease_progression/acute_lymphocytic_leukemia_mortality_730d": {
       "status": "missing-predicates",
@@ -8291,7 +8335,6 @@
        "INSPIRE-S003",
        "INSPIRE-T002",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-L001",
        "INSPIRE-M005",
@@ -8302,7 +8345,7 @@
        "INSPIRE-T007",
        "INSPIRE-E005"
       ],
-      "n_high_threats": 9
+      "n_high_threats": 8
      },
      "icu_transfer/next_24h/first_24h": {
       "status": "listed",
@@ -8324,7 +8367,6 @@
        "INSPIRE-S003",
        "INSPIRE-T002",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-L001",
        "INSPIRE-M005",
@@ -8335,7 +8377,7 @@
        "INSPIRE-T007",
        "INSPIRE-E005"
       ],
-      "n_high_threats": 9
+      "n_high_threats": 8
      },
      "length_of_stay/hospital/discharge_within_7d_after_48h": {
       "status": "listed",
@@ -8352,10 +8394,8 @@
        "INSPIRE-M002",
        "INSPIRE-T002",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M005",
        "INSPIRE-M011",
        "INSPIRE-E001",
@@ -8363,7 +8403,7 @@
        "INSPIRE-T007",
        "INSPIRE-E005"
       ],
-      "n_high_threats": 5
+      "n_high_threats": 4
      },
      "length_of_stay/hospital/discharge_within_7d_after_first_surgery": {
       "status": "missing-predicates",
@@ -8388,13 +8428,11 @@
        "INSPIRE-M002",
        "INSPIRE-T002",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
        "INSPIRE-E003",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M006",
        "INSPIRE-M011",
        "INSPIRE-S001",
@@ -8405,7 +8443,7 @@
        "INSPIRE-T007",
        "INSPIRE-E005"
       ],
-      "n_high_threats": 5
+      "n_high_threats": 4
      },
      "length_of_stay/hospital/shorter_than_48h_after_24h": {
       "status": "listed",
@@ -8422,10 +8460,8 @@
        "INSPIRE-M002",
        "INSPIRE-T002",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M005",
        "INSPIRE-M011",
        "INSPIRE-E001",
@@ -8433,7 +8469,7 @@
        "INSPIRE-T007",
        "INSPIRE-E005"
       ],
-      "n_high_threats": 5
+      "n_high_threats": 4
      },
      "length_of_stay/hospital/shorter_than_7d_after_24h": {
       "status": "listed",
@@ -8450,10 +8486,8 @@
        "INSPIRE-M002",
        "INSPIRE-T002",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M005",
        "INSPIRE-M011",
        "INSPIRE-E001",
@@ -8461,7 +8495,7 @@
        "INSPIRE-T007",
        "INSPIRE-E005"
       ],
-      "n_high_threats": 5
+      "n_high_threats": 4
      },
      "length_of_stay/icu/discharge_in_2h_to_24h_hourly": {
       "status": "listed",
@@ -8480,17 +8514,15 @@
        "INSPIRE-Q001",
        "INSPIRE-S003",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M005",
        "INSPIRE-M011",
        "INSPIRE-E001",
        "INSPIRE-E004",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "length_of_stay/icu/shorter_than_3d_after_24h": {
       "status": "listed",
@@ -8509,17 +8541,15 @@
        "INSPIRE-Q001",
        "INSPIRE-S003",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M005",
        "INSPIRE-M011",
        "INSPIRE-E001",
        "INSPIRE-E004",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "mortality/decompensation/icu_hourly_24h": {
       "status": "listed",
@@ -8540,10 +8570,8 @@
        "INSPIRE-Q001",
        "INSPIRE-S003",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M005",
        "INSPIRE-M011",
        "INSPIRE-E001",
@@ -8551,7 +8579,7 @@
        "INSPIRE-M009",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "mortality/fixed_horizon/180d_after_ctpa": {
       "status": "missing-predicates",
@@ -8577,7 +8605,6 @@
        "INSPIRE-C002",
        "INSPIRE-E003",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M006",
        "INSPIRE-M008",
        "INSPIRE-M011",
@@ -8607,10 +8634,8 @@
        "INSPIRE-M003",
        "INSPIRE-Q001",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M005",
        "INSPIRE-M011",
        "INSPIRE-S002",
@@ -8619,7 +8644,7 @@
        "INSPIRE-M009",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "mortality/fixed_horizon/28d_after_first_24h_of_icu": {
       "status": "listed",
@@ -8638,10 +8663,8 @@
        "INSPIRE-M003",
        "INSPIRE-Q001",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M005",
        "INSPIRE-M011",
        "INSPIRE-S002",
@@ -8650,7 +8673,7 @@
        "INSPIRE-M009",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "mortality/fixed_horizon/2d_after_first_24h_of_icu": {
       "status": "predicates-defined",
@@ -8669,10 +8692,8 @@
        "INSPIRE-M003",
        "INSPIRE-Q001",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M005",
        "INSPIRE-M011",
        "INSPIRE-S002",
@@ -8681,7 +8702,7 @@
        "INSPIRE-M009",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "mortality/fixed_horizon/30d_after_ctpa": {
       "status": "missing-predicates",
@@ -8704,7 +8725,6 @@
        "INSPIRE-C002",
        "INSPIRE-E003",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M006",
        "INSPIRE-M011",
        "INSPIRE-S002",
@@ -8739,7 +8759,6 @@
        "INSPIRE-C002",
        "INSPIRE-E003",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M006",
        "INSPIRE-M008",
        "INSPIRE-M011",
@@ -8772,10 +8791,8 @@
        "INSPIRE-Q001",
        "INSPIRE-S005",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M005",
        "INSPIRE-M008",
        "INSPIRE-M011",
@@ -8786,7 +8803,7 @@
        "INSPIRE-Q004",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "mortality/fixed_horizon/3d_after_first_24h_of_icu": {
       "status": "predicates-defined",
@@ -8805,10 +8822,8 @@
        "INSPIRE-M003",
        "INSPIRE-Q001",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M005",
        "INSPIRE-M011",
        "INSPIRE-S002",
@@ -8817,7 +8832,7 @@
        "INSPIRE-M009",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "mortality/fixed_horizon/7d_after_first_24h_of_icu": {
       "status": "listed",
@@ -8836,10 +8851,8 @@
        "INSPIRE-M003",
        "INSPIRE-Q001",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M005",
        "INSPIRE-M011",
        "INSPIRE-S002",
@@ -8848,7 +8861,7 @@
        "INSPIRE-M009",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "mortality/fixed_horizon/90d_after_first_24h_of_icu": {
       "status": "listed",
@@ -8870,10 +8883,8 @@
        "INSPIRE-Q001",
        "INSPIRE-S005",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M005",
        "INSPIRE-M008",
        "INSPIRE-M011",
@@ -8884,7 +8895,7 @@
        "INSPIRE-Q004",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "mortality/in_hospital/after_first_surgery": {
       "status": "missing-predicates",
@@ -8908,13 +8919,11 @@
        "INSPIRE-M002",
        "INSPIRE-T002",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
        "INSPIRE-E003",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M006",
        "INSPIRE-M011",
        "INSPIRE-S001",
@@ -8925,7 +8934,7 @@
        "INSPIRE-T007",
        "INSPIRE-E005"
       ],
-      "n_high_threats": 5
+      "n_high_threats": 4
      },
      "mortality/in_hospital/first_12h_of_icu": {
       "status": "listed",
@@ -8944,10 +8953,8 @@
        "INSPIRE-M003",
        "INSPIRE-Q001",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M005",
        "INSPIRE-M011",
        "INSPIRE-E001",
@@ -8955,7 +8962,7 @@
        "INSPIRE-M009",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "mortality/in_hospital/first_24h": {
       "status": "listed",
@@ -8973,10 +8980,8 @@
        "INSPIRE-M002",
        "INSPIRE-T002",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M005",
        "INSPIRE-M011",
        "INSPIRE-E001",
@@ -8984,7 +8989,7 @@
        "INSPIRE-T007",
        "INSPIRE-E005"
       ],
-      "n_high_threats": 5
+      "n_high_threats": 4
      },
      "mortality/in_hospital/first_24h_of_icu": {
       "status": "listed",
@@ -9003,10 +9008,8 @@
        "INSPIRE-M003",
        "INSPIRE-Q001",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M005",
        "INSPIRE-M011",
        "INSPIRE-E001",
@@ -9014,7 +9017,7 @@
        "INSPIRE-M009",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "mortality/in_hospital/first_48h": {
       "status": "listed",
@@ -9032,10 +9035,8 @@
        "INSPIRE-M002",
        "INSPIRE-T002",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M005",
        "INSPIRE-M011",
        "INSPIRE-E001",
@@ -9043,7 +9044,7 @@
        "INSPIRE-T007",
        "INSPIRE-E005"
       ],
-      "n_high_threats": 5
+      "n_high_threats": 4
      },
      "mortality/in_hospital/first_48h_of_icu": {
       "status": "listed",
@@ -9062,10 +9063,8 @@
        "INSPIRE-M003",
        "INSPIRE-Q001",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M005",
        "INSPIRE-M011",
        "INSPIRE-E001",
@@ -9073,7 +9072,7 @@
        "INSPIRE-M009",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "mortality/in_hospital/first_72h_of_icu": {
       "status": "listed",
@@ -9092,10 +9091,8 @@
        "INSPIRE-M003",
        "INSPIRE-Q001",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M005",
        "INSPIRE-M011",
        "INSPIRE-E001",
@@ -9103,7 +9100,7 @@
        "INSPIRE-M009",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 6
+      "n_high_threats": 5
      },
      "mortality/in_icu/first_24h": {
       "status": "predicates-defined",
@@ -9124,10 +9121,8 @@
        "INSPIRE-Q001",
        "INSPIRE-S003",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M005",
        "INSPIRE-M008",
        "INSPIRE-M011",
@@ -9137,7 +9132,7 @@
        "INSPIRE-Q004",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "mortality/in_icu/first_24h_gap_2h": {
       "status": "listed",
@@ -9157,10 +9152,8 @@
        "INSPIRE-Q001",
        "INSPIRE-S003",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M005",
        "INSPIRE-M011",
        "INSPIRE-E001",
@@ -9168,7 +9161,7 @@
        "INSPIRE-M009",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "mortality/in_icu/first_24h_gap_4h": {
       "status": "listed",
@@ -9188,10 +9181,8 @@
        "INSPIRE-Q001",
        "INSPIRE-S003",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M005",
        "INSPIRE-M011",
        "INSPIRE-E001",
@@ -9199,7 +9190,7 @@
        "INSPIRE-M009",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "mortality/in_icu/first_24h_gap_6h": {
       "status": "listed",
@@ -9219,10 +9210,8 @@
        "INSPIRE-Q001",
        "INSPIRE-S003",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M005",
        "INSPIRE-M011",
        "INSPIRE-E001",
@@ -9230,7 +9219,7 @@
        "INSPIRE-M009",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "mortality/in_icu/first_24h_gap_8h": {
       "status": "listed",
@@ -9250,10 +9239,8 @@
        "INSPIRE-Q001",
        "INSPIRE-S003",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M005",
        "INSPIRE-M011",
        "INSPIRE-E001",
@@ -9261,7 +9248,7 @@
        "INSPIRE-M009",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 7
+      "n_high_threats": 6
      },
      "mortality/next_24h/first_24h": {
       "status": "predicates-defined",
@@ -9280,10 +9267,8 @@
        "INSPIRE-M002",
        "INSPIRE-T002",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M005",
        "INSPIRE-M011",
        "INSPIRE-S002",
@@ -9292,7 +9277,7 @@
        "INSPIRE-T007",
        "INSPIRE-E005"
       ],
-      "n_high_threats": 5
+      "n_high_threats": 4
      },
      "mortality/post_discharge/32d": {
       "status": "listed",
@@ -9312,7 +9297,6 @@
        "INSPIRE-T003",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M008",
        "INSPIRE-M011",
        "INSPIRE-E001",
@@ -13013,7 +12997,6 @@
        "INSPIRE-M002",
        "INSPIRE-T002",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-C001",
        "INSPIRE-C002",
@@ -13029,7 +13012,7 @@
        "INSPIRE-T007",
        "INSPIRE-E005"
       ],
-      "n_high_threats": 5
+      "n_high_threats": 4
      },
      "readmission/after_ctpa/180d": {
       "status": "missing-predicates",
@@ -13056,7 +13039,6 @@
        "INSPIRE-C002",
        "INSPIRE-E003",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M006",
        "INSPIRE-M008",
        "INSPIRE-M011",
@@ -13089,7 +13071,6 @@
        "INSPIRE-C002",
        "INSPIRE-E003",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M006",
        "INSPIRE-M011",
        "INSPIRE-E001",
@@ -13123,7 +13104,6 @@
        "INSPIRE-C002",
        "INSPIRE-E003",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M006",
        "INSPIRE-M008",
        "INSPIRE-M011",
@@ -13154,7 +13134,6 @@
        "INSPIRE-T003",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M008",
        "INSPIRE-M011",
        "INSPIRE-S002",
@@ -13184,7 +13163,6 @@
        "INSPIRE-T003",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M008",
        "INSPIRE-M011",
        "INSPIRE-S002",
@@ -13215,7 +13193,6 @@
        "INSPIRE-T003",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M008",
        "INSPIRE-M011",
        "INSPIRE-S002",
@@ -13246,7 +13223,6 @@
        "INSPIRE-T003",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M008",
        "INSPIRE-M011",
        "INSPIRE-S002",
@@ -13277,7 +13253,6 @@
        "INSPIRE-T003",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M008",
        "INSPIRE-M011",
        "INSPIRE-S002",
@@ -13311,7 +13286,6 @@
        "INSPIRE-T003",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M008",
        "INSPIRE-M011",
        "INSPIRE-E001",
@@ -13341,7 +13315,6 @@
        "INSPIRE-S005",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M008",
        "INSPIRE-M011",
        "INSPIRE-E001",
@@ -13367,10 +13340,8 @@
        "INSPIRE-Q001",
        "INSPIRE-S003",
        "INSPIRE-T003",
-       "INSPIRE-T004",
        "INSPIRE-T005",
        "INSPIRE-L001",
-       "INSPIRE-L002",
        "INSPIRE-M005",
        "INSPIRE-M011",
        "INSPIRE-E001",
@@ -13378,7 +13349,7 @@
        "INSPIRE-M009",
        "INSPIRE-T007"
       ],
-      "n_high_threats": 8
+      "n_high_threats": 7
      }
     }
    }
@@ -13439,7 +13410,7 @@
    "id": "EV-0985",
    "type": "pr",
    "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/37",
-   "title": "INSPIRE_MEDS PR #37 (open): Place an operation's codes at its OR entry, not at 00:00 of its date",
+   "title": "INSPIRE_MEDS PR #37 (merged 2026-12-17): Place an operation's codes at its OR entry, not at 00:00 of its date",
    "source": "rvandewater/INSPIRE_MEDS",
    "source_date": "2026-12-03",
    "accessed": "2026-12-09",
@@ -13724,6 +13695,76 @@
    "source_date": "2026-07-20",
    "accessed": "2026-12-09",
    "summary": "Original predicates matched zero events (unit and name reversed, regex suffixes on bare codes); INSPIRE has no ED encounters so ED predicates are omitted."
+  },
+  {
+   "id": "EV-1691",
+   "type": "issue",
+   "url": "https://github.com/rvandewater/INSPIRE_MEDS/issues/38#issuecomment-7809162988",
+   "title": "INSPIRE_MEDS issue #38, comment: measured effect on MEDS-DEV readmission/hospital/30d",
+   "source": "rvandewater/INSPIRE_MEDS",
+   "source_date": "2026-12-17",
+   "accessed": "2026-12-17",
+   "summary": "On the 1.3.0 train split, discharges with no VITALDB_CASE_ID row beyond the operations done by discharge are never readmitted within 30 days (15-17% with one or more); the row count alone gives AUROC 0.905; MOTOR about 0.956 with a token for the rows, 0.831 without; tabular baselines about 0.85. A causal check was pending."
+  },
+  {
+   "id": "EV-1692",
+   "type": "pr",
+   "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/39",
+   "title": "INSPIRE_MEDS PR #39 (merged 2026-12-17): Time VITALDB_CASE_ID at its operation's OR entry, not as a static row",
+   "source": "rvandewater/INSPIRE_MEDS",
+   "source_date": "2026-12-17",
+   "accessed": "2026-12-17",
+   "summary": "Moves VITALDB_CASE_ID to the operation's OR_IN; on the full 1.4.2 build all 130,960 rows move and static rows fall from 330,732 to 199,772 (SEX and RACE). Up to 1.1.0 the rows were one per distinct case id (106,626; 5,551 subjects with more than one); from 1.2.0 one per operation (21,565 subjects with more than one)."
+  },
+  {
+   "id": "EV-1693",
+   "type": "code",
+   "url": "https://github.com/rvandewater/INSPIRE_MEDS/blob/b1374f42dcf4168093be9bbeb4fef2c01fa792f2/src/INSPIRE_MEDS/configs/event_configs.yaml#L25-L29",
+   "title": "INSPIRE_MEDS 0.0.1 event_configs.yaml, case_id block",
+   "source": "rvandewater/INSPIRE_MEDS",
+   "source_date": "2025-01-20",
+   "accessed": "2026-12-17",
+   "summary": "The first release already emits VITALDB_CASE_ID with time null (a static row)."
+  },
+  {
+   "id": "EV-1694",
+   "type": "issue",
+   "url": "https://github.com/rvandewater/INSPIRE_MEDS/issues/6#issuecomment-7811518013",
+   "title": "INSPIRE_MEDS issue #6, closing comment: the 14 subjects without a birth",
+   "source": "rvandewater/INSPIRE_MEDS",
+   "source_date": "2026-12-17",
+   "accessed": "2026-12-17",
+   "summary": "On 1.4.2, 99,886 of 99,900 subjects are in operations; the other 14 appear only in diagnosis. The 20 subjects with two first-admission ages 5 years apart get one birth since commit 22b8049 (release 1.0.0)."
+  },
+  {
+   "id": "EV-1695",
+   "type": "pr",
+   "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/40",
+   "title": "INSPIRE_MEDS PR #40 (merged 2026-12-17): case ids as integers and only where they exist; keep every OPERATION_ID; name the death source",
+   "source": "rvandewater/INSPIRE_MEDS",
+   "source_date": "2026-12-17",
+   "accessed": "2026-12-17",
+   "summary": "On the full 1.4.2 build: VITALDB_CASE_ID only for the 21,099 operations with a case id (130,960 rows before), as integers; 7,261 of the ids are negative, undocumented, kept. 12 operations without opstart_time had no OPERATION_ID row (a null time drops the row) and now have one at OR_IN. MEDS_DEATH text_value is in-hospital (942) or registry (12,381)."
+  },
+  {
+   "id": "EV-1696",
+   "type": "pr",
+   "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/41",
+   "title": "INSPIRE_MEDS PR #41 (merged 2026-12-17, released in 1.4.0): place a diagnosis dated inside an admission at its discharge",
+   "source": "rvandewater/INSPIRE_MEDS",
+   "source_date": "2026-12-17",
+   "accessed": "2026-12-09",
+   "summary": "Following the INSPIRE team's advice not to use an admission's diagnoses during it, a diagnosis dated from an admission's admission date to its discharge date sits at its HOSPITAL_DISCHARGE; any other at 23:59:59 of its date. On the full 1.4.2 build 219,136 diagnosis rows of 92,564 patients move, a median of 4 days."
+  },
+  {
+   "id": "EV-1697",
+   "type": "pr",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/673",
+   "title": "MEDS-DEV PR #673 (open): pin INSPIRE to INSPIRE-MEDS 1.4.0; add its caveats",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-17",
+   "accessed": "2026-12-17",
+   "summary": "Raises the pin from 1.2.0 to 1.4.0; every one of the 98 predicate codes has events in a full 1.4.0 build. Adds caveats: 22 INSPIRE tasks use ICU predicates and include ICU stays not linked to surgery until INSPIRE v1.5."
   }
  ]
 }

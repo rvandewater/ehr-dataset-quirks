@@ -88,7 +88,7 @@ Evidence: [EV-0959](../evidence/NWICU.md#EV-0959) ([rvandewater/NWICU_MEDS@00f55
 
 ICD//10PCS//{first five characters}, one per operation, placed at 00:00 of the operation date in 1.3.0 (before the operation; a pending change moves it to OR_OUT). In 1.4.2 the code was predicted from the procedure name. Before ETL 1.2.0: ICD10_PCS//.
 
-Limited by: [INSPIRE-C003](../findings/INSPIRE-C003.md) Procedure codes are ICD-10-PCS truncated to five characters and, in 1.4.2, predicted from the procedure name; [INSPIRE-T004](../findings/INSPIRE-T004.md) Operation attributes sit at 00:00 of the operation day, a median of 11.4 hours before the patient enters the OR; [INSPIRE-E003](../findings/INSPIRE-E003.md) Pending change: operation attributes move to OR_IN / OR_OUT and diagnoses to 23:59:59 of their date
+Limited by: [INSPIRE-C003](../findings/INSPIRE-C003.md) Procedure codes are ICD-10-PCS truncated to five characters and, in 1.4.2, predicted from the procedure name; [INSPIRE-E003](../findings/INSPIRE-E003.md) ETL 1.4.0 moves operation attributes to OR_IN / OR_OUT and diagnoses to their admission's discharge or 23:59:59
 
 Evidence: [EV-0991](../evidence/INSPIRE.md#EV-0991) ([rvandewater/INSPIRE_MEDS@eee739f: src/INSPIRE_MEDS/messy.yaml#L101-L258](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L101-L258)), [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)), [EV-0985](../evidence/INSPIRE.md#EV-0985) ([rvandewater/INSPIRE_MEDS#37](https://github.com/rvandewater/INSPIRE_MEDS/pull/37))
 

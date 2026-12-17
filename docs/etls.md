@@ -134,8 +134,9 @@ Repository: [rvandewater/INSPIRE_MEDS](https://github.com/rvandewater/INSPIRE_ME
 
 | Release | Date | Observed in | Introduced | Fixed or mitigated |
 |---|---|---|---|---|
-| <a id="INSPIRE_MEDS-1.3.0"></a>[1.3.0](https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/1.3.0) | 2026-11-27 | 18 findings | [INSPIRE-E001](findings/INSPIRE-E001.md) |  |
-| <a id="INSPIRE_MEDS-1.2.0"></a>[1.2.0](https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/1.2.0) | 2026-11-21 | [INSPIRE-L003](findings/INSPIRE-L003.md) [INSPIRE-L004](findings/INSPIRE-L004.md) [INSPIRE-E001](findings/INSPIRE-E001.md) [INSPIRE-S003](findings/INSPIRE-S003.md) [INSPIRE-S005](findings/INSPIRE-S005.md) [INSPIRE-S001](findings/INSPIRE-S001.md) [INSPIRE-S002](findings/INSPIRE-S002.md) [INSPIRE-S004](findings/INSPIRE-S004.md) | [INSPIRE-L002](findings/INSPIRE-L002.md) [INSPIRE-E006](findings/INSPIRE-E006.md) |  |
+| <a id="INSPIRE_MEDS-1.4.0"></a>[1.4.0](https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/1.4.0) | 2026-12-17 | [INSPIRE-E003](findings/INSPIRE-E003.md) |  |  |
+| <a id="INSPIRE_MEDS-1.3.0"></a>[1.3.0](https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/1.3.0) | 2026-11-27 | 15 findings | [INSPIRE-E001](findings/INSPIRE-E001.md) |  |
+| <a id="INSPIRE_MEDS-1.2.0"></a>[1.2.0](https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/1.2.0) | 2026-11-21 | [INSPIRE-L003](findings/INSPIRE-L003.md) [INSPIRE-L004](findings/INSPIRE-L004.md) [INSPIRE-E001](findings/INSPIRE-E001.md) [INSPIRE-S003](findings/INSPIRE-S003.md) [INSPIRE-S005](findings/INSPIRE-S005.md) [INSPIRE-S001](findings/INSPIRE-S001.md) [INSPIRE-S002](findings/INSPIRE-S002.md) [INSPIRE-S004](findings/INSPIRE-S004.md) | [INSPIRE-E006](findings/INSPIRE-E006.md) |  |
 | <a id="INSPIRE_MEDS-1.1.0"></a>[1.1.0](https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/1.1.0) | 2026-11-12 |  |  |  |
 | <a id="INSPIRE_MEDS-1.0.1"></a>[1.0.1](https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/1.0.1) | 2026-11-11 |  |  |  |
 | <a id="INSPIRE_MEDS-v0.1.0"></a>[v0.1.0](https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/v0.1.0) | 2026-07-17 |  |  |  |

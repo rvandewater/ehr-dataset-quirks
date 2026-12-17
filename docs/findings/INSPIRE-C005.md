@@ -92,7 +92,6 @@ Other datasets with findings under [`etl:known-bug`](../problems/etl/known-bug.m
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E001](K-MIMIC-E001.md) The ji-ch01 conversion stamps diagnoses at admission time, leaking discharge diagnoses
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L002](OMOP-L002.md) The billing guard cannot move rows without a visit_occurrence_id; [OMOP-M002](OMOP-M002.md) Note text is not emitted by OMOP_MEDS; meds_etl writes it as text_value; [OMOP-T003](OMOP-T003.md) Timezone-suffixed or timezone-aware datetimes break or null the conversion (All of Us); [OMOP-E003](OMOP-E003.md) Open follow-ups after 0.7.0
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-M005](MEDS-DEV-M005.md) Stays with no closing event are dropped from event-bound tasks, and before ACES 0.8.1 they produced null rows; [MEDS-DEV-S013](MEDS-DEV-S013.md) The same task file can give different cohorts under different ACES versions, and a file cannot state its version; [MEDS-DEV-T011](MEDS-DEV-T011.md) Zero-length windows are silently ignored or crash in ACES (open bug)
-- *This dataset*: [INSPIRE-T004](INSPIRE-T004.md)
 
 ## Record
 

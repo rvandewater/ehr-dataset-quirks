@@ -12,7 +12,7 @@ tags:
 
 <span class="sev sev-low">low</span> · scope: dataset · verified · checked 2026-12-09
 
-INSPIRE consists of six data tables (operations, diagnosis, vitals, ward_vitals, labs, medications) plus parameter and department dictionaries. There is no free text, microbiology, imaging or high-frequency waveform; operations.case_id links some cases to the separate open VitalDB dataset, which the ETL keeps as a static VITALDB_CASE_ID row.
+INSPIRE consists of six data tables (operations, diagnosis, vitals, ward_vitals, labs, medications) plus parameter and department dictionaries. There is no free text, microbiology, imaging or high-frequency waveform; operations.case_id links some cases to the separate open VitalDB dataset, which the ETL keeps as a VITALDB_CASE_ID row with the id in text_value (static up to 1.3.0, see INSPIRE-L002).
 
 | | |
 |---|---|
@@ -28,6 +28,8 @@ INSPIRE consists of six data tables (operations, diagnosis, vitals, ward_vitals,
 - [EV-0992](../evidence/INSPIRE.md#EV-0992) *issue* [INSPIRE_MEDS issue #1 (closed): Case IDs are being tracked as codes](https://github.com/rvandewater/INSPIRE_MEDS/issues/1) (rvandewater/INSPIRE_MEDS, 2025-10-21): VITALDB_CASE_ID and OPERATION_ID are identifier rows emitted as codes (now with the id in text_value).
 
 ## The same problem elsewhere
+
+- Related: [INSPIRE-Q006](INSPIRE-Q006.md) ([INSPIRE](../datasets/INSPIRE.md)) 7,261 of the 21,099 VitalDB case ids are negative, and what that means is not documented
 
 Other datasets with findings under [`missing:modality`](../problems/missing/modality.md) (18):
 

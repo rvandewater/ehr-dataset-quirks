@@ -1,9 +1,9 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-10",
+ "last_checked": "2026-12-17",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "schema": "api/evidence.schema.json",
- "count": 1690,
+ "count": 1697,
  "evidence": [
   {
    "id": "EV-1242",
@@ -6801,7 +6801,7 @@
    "id": "EV-0985",
    "type": "pr",
    "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/37",
-   "title": "INSPIRE_MEDS PR #37 (open): Place an operation's codes at its OR entry, not at 00:00 of its date",
+   "title": "INSPIRE_MEDS PR #37 (merged 2026-12-17): Place an operation's codes at its OR entry, not at 00:00 of its date",
    "source": "rvandewater/INSPIRE_MEDS",
    "source_date": "2026-12-03",
    "accessed": "2026-12-09",
@@ -6809,7 +6809,6 @@
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-0985",
    "supports": [
     "INSPIRE-M001",
-    "INSPIRE-T004",
     "INSPIRE-T007",
     "INSPIRE-Q003",
     "INSPIRE-E003"
@@ -6913,9 +6912,7 @@
    "summary": "OPERATION_ID at opstart; VITALDB_CASE_ID, SEX and RACE static (time null); WEIGHT/HEIGHT at admission; OPERATION_DATE, ASA//, EMERGENCY_OPERATION//, ADMISSION_DEPARTMENT//, ANESTHESIA_TYPE// and ICD//10PCS// at opdate (00:00 of the operation date). Static rows are SEX, RACE and VITALDB_CASE_ID only; no death flag, length of stay or disposition is placed at admission or as static data (but see the static-row count finding).",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-0991",
    "supports": [
-    "INSPIRE-L002",
     "INSPIRE-M010",
-    "INSPIRE-T004",
     "INSPIRE-C003",
     "INSPIRE-E005"
    ],
@@ -6932,7 +6929,6 @@
    "summary": "VITALDB_CASE_ID and OPERATION_ID are identifier rows emitted as codes (now with the id in text_value).",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-0992",
    "supports": [
-    "INSPIRE-L002",
     "INSPIRE-M010"
    ],
    "contradicts": []
@@ -7093,7 +7089,6 @@
    "summary": "1.2.0: DIAGNOSIS//ICD//10// -> //10CM//, ICD10_PCS// -> ICD//10PCS//, OPERATION_START -> OPERATION//START etc., unit stripping, new hadm_id/operation_id columns; VITALDB_CASE_ID static rows now one per operation (130,960).",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1002",
    "supports": [
-    "INSPIRE-L002",
     "INSPIRE-E006"
    ],
    "contradicts": []
@@ -7268,6 +7263,111 @@
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1013",
    "supports": [
     "INSPIRE-S004"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1691",
+   "type": "issue",
+   "url": "https://github.com/rvandewater/INSPIRE_MEDS/issues/38#issuecomment-7809162988",
+   "title": "INSPIRE_MEDS issue #38, comment: measured effect on MEDS-DEV readmission/hospital/30d",
+   "source": "rvandewater/INSPIRE_MEDS",
+   "source_date": "2026-12-17",
+   "accessed": "2026-12-17",
+   "summary": "On the 1.3.0 train split, discharges with no VITALDB_CASE_ID row beyond the operations done by discharge are never readmitted within 30 days (15-17% with one or more); the row count alone gives AUROC 0.905; MOTOR about 0.956 with a token for the rows, 0.831 without; tabular baselines about 0.85. A causal check was pending.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1691",
+   "supports": [],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1692",
+   "type": "pr",
+   "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/39",
+   "title": "INSPIRE_MEDS PR #39 (merged 2026-12-17): Time VITALDB_CASE_ID at its operation's OR entry, not as a static row",
+   "source": "rvandewater/INSPIRE_MEDS",
+   "source_date": "2026-12-17",
+   "accessed": "2026-12-17",
+   "summary": "Moves VITALDB_CASE_ID to the operation's OR_IN; on the full 1.4.2 build all 130,960 rows move and static rows fall from 330,732 to 199,772 (SEX and RACE). Up to 1.1.0 the rows were one per distinct case id (106,626; 5,551 subjects with more than one); from 1.2.0 one per operation (21,565 subjects with more than one).",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1692",
+   "supports": [
+    "INSPIRE-E003"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1693",
+   "type": "code",
+   "url": "https://github.com/rvandewater/INSPIRE_MEDS/blob/b1374f42dcf4168093be9bbeb4fef2c01fa792f2/src/INSPIRE_MEDS/configs/event_configs.yaml#L25-L29",
+   "title": "INSPIRE_MEDS 0.0.1 event_configs.yaml, case_id block",
+   "source": "rvandewater/INSPIRE_MEDS",
+   "source_date": "2025-01-20",
+   "accessed": "2026-12-17",
+   "summary": "The first release already emits VITALDB_CASE_ID with time null (a static row).",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1693",
+   "supports": [],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1694",
+   "type": "issue",
+   "url": "https://github.com/rvandewater/INSPIRE_MEDS/issues/6#issuecomment-7811518013",
+   "title": "INSPIRE_MEDS issue #6, closing comment: the 14 subjects without a birth",
+   "source": "rvandewater/INSPIRE_MEDS",
+   "source_date": "2026-12-17",
+   "accessed": "2026-12-17",
+   "summary": "On 1.4.2, 99,886 of 99,900 subjects are in operations; the other 14 appear only in diagnosis. The 20 subjects with two first-admission ages 5 years apart get one birth since commit 22b8049 (release 1.0.0).",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1694",
+   "supports": [
+    "INSPIRE-M012"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1695",
+   "type": "pr",
+   "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/40",
+   "title": "INSPIRE_MEDS PR #40 (merged 2026-12-17): case ids as integers and only where they exist; keep every OPERATION_ID; name the death source",
+   "source": "rvandewater/INSPIRE_MEDS",
+   "source_date": "2026-12-17",
+   "accessed": "2026-12-17",
+   "summary": "On the full 1.4.2 build: VITALDB_CASE_ID only for the 21,099 operations with a case id (130,960 rows before), as integers; 7,261 of the ids are negative, undocumented, kept. 12 operations without opstart_time had no OPERATION_ID row (a null time drops the row) and now have one at OR_IN. MEDS_DEATH text_value is in-hospital (942) or registry (12,381).",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1695",
+   "supports": [
+    "INSPIRE-T005",
+    "INSPIRE-Q006",
+    "INSPIRE-E003"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1696",
+   "type": "pr",
+   "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/41",
+   "title": "INSPIRE_MEDS PR #41 (merged 2026-12-17, released in 1.4.0): place a diagnosis dated inside an admission at its discharge",
+   "source": "rvandewater/INSPIRE_MEDS",
+   "source_date": "2026-12-17",
+   "accessed": "2026-12-09",
+   "summary": "Following the INSPIRE team's advice not to use an admission's diagnoses during it, a diagnosis dated from an admission's admission date to its discharge date sits at its HOSPITAL_DISCHARGE; any other at 23:59:59 of its date. On the full 1.4.2 build 219,136 diagnosis rows of 92,564 patients move, a median of 4 days.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1696",
+   "supports": [
+    "INSPIRE-T003",
+    "INSPIRE-E003"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1697",
+   "type": "pr",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/673",
+   "title": "MEDS-DEV PR #673 (open): pin INSPIRE to INSPIRE-MEDS 1.4.0; add its caveats",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-17",
+   "accessed": "2026-12-17",
+   "summary": "Raises the pin from 1.2.0 to 1.4.0; every one of the 98 predicate codes has events in a full 1.4.0 build. Adds caveats: 22 INSPIRE tasks use ICU predicates and include ICU stays not linked to surgery until INSPIRE v1.5.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1697",
+   "supports": [
+    "INSPIRE-E003",
+    "INSPIRE-E001"
    ],
    "contradicts": []
   },
