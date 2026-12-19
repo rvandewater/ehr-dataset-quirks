@@ -1,9 +1,9 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-10",
+ "last_checked": "2026-12-19",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "schema": "api/evidence.schema.json",
- "count": 1690,
+ "count": 1704,
  "evidence": [
   {
    "id": "EV-1242",
@@ -4695,6 +4695,100 @@
     "OMOP-T004",
     "OMOP-C006",
     "OMOP-C007"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1699",
+   "type": "docs",
+   "url": "https://starr.stanford.edu/data-types/death-data",
+   "title": "STARR: Death data",
+   "source": "starr.stanford.edu",
+   "source_date": null,
+   "accessed": "2026-12-19",
+   "summary": "Epic holds a 'known decedent' and a 'possibly decedent' death record. SHC adds an externally reported date of death from the California public death file when the matching score is high enough, unless a date exists. STARR also includes the SSA Limited Access Death Master File. 'Any patient matching algorithm is expected to make mistakes'; 'We recommend that this data be used with extreme caution.'",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/EHRSHOT/#EV-1699",
+   "supports": [
+    "EHRSHOT-Q004",
+    "INSPECT-Q004"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1700",
+   "type": "docs",
+   "url": "https://susom.github.io/starr-oncology-data-lake-arpah/omop_data_dict/omop_data_dict_5.3/death.html",
+   "title": "STARR-OMOP data dictionary (CDM 5.3), death table",
+   "source": "susom.github.io",
+   "source_date": null,
+   "accessed": "2026-12-19",
+   "summary": "death_date is 'the date the person was deceased as reported in the EHR'; its PHI scrubbing operation is 'Jitter'. If the day or month is not known or not allowed, December and the last day of the month are used. death_type_concept_id gives the provenance (EHR, claim, registry such as the Social Security Death Master File).",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/EHRSHOT/#EV-1700",
+   "supports": [
+    "EHRSHOT-Q004",
+    "INSPECT-Q004"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1701",
+   "type": "code",
+   "url": "https://github.com/rvandewater/OMOP_MEDS/blob/d29bc179bd31fb1f318eb9fb3edcb2a4b0c63b68/src/OMOP_MEDS/pre_meds_utils.py#L824-L831",
+   "title": "OMOP_MEDS 0.8.0 src/OMOP_MEDS/pre_meds_utils.py (get_patient_link, date of death)",
+   "source": "rvandewater/OMOP_MEDS",
+   "source_date": "2026-12-19",
+   "accessed": "2026-12-19",
+   "summary": "MEDS_DEATH is death.death_datetime, else death.death_date at the end of the day; no other source of the death time.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/EHRSHOT/#EV-1701",
+   "supports": [
+    "EHRSHOT-Q004",
+    "INSPECT-Q004"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1702",
+   "type": "docs",
+   "url": "https://github.com/rvandewater/OMOP_MEDS/blob/d29bc179bd31fb1f318eb9fb3edcb2a4b0c63b68/docs/convert/postcheck.md#L43",
+   "title": "OMOP_MEDS 0.8.0 docs, post-check",
+   "source": "rvandewater/OMOP_MEDS",
+   "source_date": "2026-12-19",
+   "accessed": "2026-12-19",
+   "summary": "The 'life' check warns on events before birth or more than 30 days after death ('claims and billing can trail it').",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/EHRSHOT/#EV-1702",
+   "supports": [
+    "EHRSHOT-Q004",
+    "INSPECT-Q004"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1703",
+   "type": "docs",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L133-L146",
+   "title": "MEDS-DEV datasets/EHRShot-OMOP/README.md (tasks that use hospital stays)",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-19",
+   "accessed": "2026-12-19",
+   "summary": "Tasks that use hospital_admission or hospital_discharge are definable but none lists the dataset: about 80% of Visit//IP visits start and end on the same day and are inpatient-class appointments, not stays.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/EHRSHOT/#EV-1703",
+   "supports": [
+    "EHRSHOT-T008"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1704",
+   "type": "docs",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L233-L237",
+   "title": "MEDS-DEV datasets/EHRShot-OMOP/README.md (changes with OMOP_MEDS 0.7.0)",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-19",
+   "accessed": "2026-12-19",
+   "summary": "With the billing guard the new-diagnosis-after-discharge tasks have 1.1 to 1.7 times as many positives: 'a diagnosis billed for a stay now sits at the stay's end, likely after the discharges of the same-day inpatient appointments inside the stay'.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/EHRSHOT/#EV-1704",
+   "supports": [
+    "EHRSHOT-T008"
    ],
    "contradicts": []
   },
@@ -17619,6 +17713,66 @@
    "contradicts": []
   },
   {
+   "id": "EV-1695",
+   "type": "code",
+   "url": "https://github.com/HowieRosier/MOVER_MEDS/blob/fd1cf34602800dd48140df8152b79966add77b31/src/MOVER_MEDS/event_configs.yaml#L438-L444",
+   "title": "MOVER_MEDS 0.1.0 src/MOVER_MEDS/event_configs.yaml (lab block)",
+   "source": "HowieRosier/MOVER_MEDS",
+   "source_date": "2026-12-06",
+   "accessed": "2026-12-19",
+   "summary": "lab: code LAB//{Lab Code}//{Measurement Units} at the collection time; numeric_value is $`Observation Value`::?float64, text_value the result as recorded. No placeholder is excluded.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MOVER/#EV-1695",
+   "supports": [
+    "MOVER-Q008"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1696",
+   "type": "code",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/MOVER/predicates.yaml#L50-L62",
+   "title": "MEDS-DEV datasets/MOVER/predicates.yaml (lab predicates)",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-19",
+   "accessed": "2026-12-19",
+   "summary": "'Codes whose values are placeholders are left out.' abnormally_high_creatinine: LAB//2160-0//mg/dL or LAB//38483-4//MG/DL, value_min 1.3 (exclusive), value_max null.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MOVER/#EV-1696",
+   "supports": [
+    "MOVER-Q008"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1697",
+   "type": "docs",
+   "url": "https://github.com/HowieRosier/MOVER_MEDS/blob/fd1cf34602800dd48140df8152b79966add77b31/README.md#L651-L661",
+   "title": "MOVER_MEDS 0.1.0 README (deaths are in-hospital only)",
+   "source": "HowieRosier/MOVER_MEDS",
+   "source_date": "2026-12-06",
+   "accessed": "2026-12-19",
+   "summary": "MEDS_DEATH is a discharge disposition of Expired or Coroner, placed at the hospital discharge, 'the only time MOVER gives for it'; 431 events, each at its stay's discharge time.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MOVER/#EV-1697",
+   "supports": [
+    "MOVER-Q009"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1698",
+   "type": "code",
+   "url": "https://github.com/HowieRosier/MOVER_MEDS/blob/fd1cf34602800dd48140df8152b79966add77b31/src/MOVER_MEDS/event_configs.yaml#L271-L275",
+   "title": "MOVER_MEDS 0.1.0 src/MOVER_MEDS/event_configs.yaml (death block)",
+   "source": "HowieRosier/MOVER_MEDS",
+   "source_date": "2026-12-06",
+   "accessed": "2026-12-19",
+   "summary": "MEDS_DEATH if DISCH_DISP is Expired or Coroner, at the hospital discharge time.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MOVER/#EV-1698",
+   "supports": [
+    "MOVER-Q009"
+   ],
+   "contradicts": []
+  },
+  {
    "id": "EV-0906",
    "type": "docs",
    "url": "https://github.com/som-shahlab/medalign/blob/4a88e4744ea31b1fdea8b191fdc9e4dc05cf624e/README.md",
@@ -18405,6 +18559,68 @@
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/NWICU/#EV-0979",
    "supports": [
     "NWICU-S004"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1691",
+   "type": "issue",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/685",
+   "title": "MEDS-DEV issue #685 (open): MOVER and NWICU: Epic's 9999999 non-numeric placeholder counts as an abnormally high lab result (predicates without value_max)",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-19",
+   "accessed": "2026-12-19",
+   "summary": "Released aggregates (codes in at least 20 subjects; 5th/95th percentiles only with at least 20 subjects in the tail) per affected MOVER and NWICU code. The mean and SD both match a share of results at 9,999,999 (estimates, not counts). Lists the affected predicates and tasks and proposes a value_max or an ETL-side null.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/NWICU/#EV-1691",
+   "supports": [
+    "NWICU-Q004",
+    "MOVER-Q008"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1692",
+   "type": "code",
+   "url": "https://github.com/rvandewater/NWICU_MEDS/blob/bc93a9ed53c187b469c6984cf4e0ad9bf6ffb794/src/NWICU_MEDS/messy.yaml#L182-L188",
+   "title": "NWICU_MEDS 1.2.0 src/NWICU_MEDS/messy.yaml (lab block)",
+   "source": "rvandewater/NWICU_MEDS",
+   "source_date": "2026-11-20",
+   "accessed": "2026-12-19",
+   "summary": "lab: code LAB//{itemid}//{unit} at charttime; numeric_value $valuenum, text_value $value. No placeholder is excluded.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/NWICU/#EV-1692",
+   "supports": [
+    "NWICU-Q004"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1693",
+   "type": "code",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/NWICU/predicates.yaml#L22-L28",
+   "title": "MEDS-DEV datasets/NWICU/predicates.yaml (creatinine predicates)",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-19",
+   "accessed": "2026-12-19",
+   "summary": "abnormally_high_creatinine_1 is LAB//100002//mg/dL with value_min 1.3 (exclusive) and value_max null.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/NWICU/#EV-1693",
+   "supports": [
+    "NWICU-Q004"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1694",
+   "type": "code",
+   "url": "https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/src/ALOTT_MEDS/event_configs.yaml#L328",
+   "title": "ALOTT_MEDS 0.2.0 src/ALOTT_MEDS/event_configs.yaml (lab_result numeric_value)",
+   "source": "rvandewater/ALOTT_MEDS",
+   "source_date": "2026-11-21",
+   "accessed": "2026-12-19",
+   "summary": "Another Epic Clarity ETL sets the placeholder to null: numeric_value '$ORD_NUM_VALUE::?float64 if $ORD_NUM_VALUE::?float64 != 9999999'.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/NWICU/#EV-1694",
+   "supports": [
+    "NWICU-Q004",
+    "MOVER-Q008"
    ],
    "contradicts": []
   },

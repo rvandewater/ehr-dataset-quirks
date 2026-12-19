@@ -120,7 +120,7 @@ Repository: [rvandewater/NWICU_MEDS](https://github.com/rvandewater/NWICU_MEDS).
 
 | Release | Date | Observed in | Introduced | Fixed or mitigated |
 |---|---|---|---|---|
-| <a id="NWICU_MEDS-1.2.0"></a>[1.2.0](https://github.com/rvandewater/NWICU_MEDS/releases/tag/1.2.0) | 2026-11-21 | 29 findings | [NWICU-E001](findings/NWICU-E001.md) |  |
+| <a id="NWICU_MEDS-1.2.0"></a>[1.2.0](https://github.com/rvandewater/NWICU_MEDS/releases/tag/1.2.0) | 2026-11-21 | 30 findings | [NWICU-E001](findings/NWICU-E001.md) |  |
 | <a id="NWICU_MEDS-1.1.0"></a>[1.1.0](https://github.com/rvandewater/NWICU_MEDS/releases/tag/1.1.0) | 2026-11-12 |  |  |  |
 | <a id="NWICU_MEDS-1.0.1"></a>[1.0.1](https://github.com/rvandewater/NWICU_MEDS/releases/tag/1.0.1) | 2026-11-11 |  |  |  |
 | <a id="NWICU_MEDS-0.0.13"></a>[0.0.13](https://github.com/rvandewater/NWICU_MEDS/releases/tag/0.0.13) | 2026-07-24 |  |  |  |
@@ -154,7 +154,7 @@ Repository: [HowieRosier/MOVER_MEDS](https://github.com/HowieRosier/MOVER_MEDS).
 
 | Release | Date | Observed in | Introduced | Fixed or mitigated |
 |---|---|---|---|---|
-| <a id="MOVER_MEDS-0.1.0"></a>[0.1.0](https://github.com/HowieRosier/MOVER_MEDS/releases/tag/0.1.0) | 2026-12-06 | 20 findings | [MOVER-E001](findings/MOVER-E001.md) | [MOVER-Q001](findings/MOVER-Q001.md) |
+| <a id="MOVER_MEDS-0.1.0"></a>[0.1.0](https://github.com/HowieRosier/MOVER_MEDS/releases/tag/0.1.0) | 2026-12-06 | 22 findings | [MOVER-E001](findings/MOVER-E001.md) | [MOVER-Q001](findings/MOVER-Q001.md) |
 
 ## MC_MED_MEDS { #MC_MED_MEDS }
 
@@ -243,6 +243,7 @@ Repository: [rvandewater/OMOP_MEDS](https://github.com/rvandewater/OMOP_MEDS). C
 
 | Release | Date | Observed in | Introduced | Fixed or mitigated |
 |---|---|---|---|---|
+| <a id="OMOP_MEDS-v0.8.0"></a>[v0.8.0](https://github.com/rvandewater/OMOP_MEDS/releases/tag/v0.8.0) | 2026-12-19 | [EHRSHOT-T008](findings/EHRSHOT-T008.md) [EHRSHOT-Q004](findings/EHRSHOT-Q004.md) [INSPECT-Q004](findings/INSPECT-Q004.md) |  |  |
 | <a id="OMOP_MEDS-v0.7.0"></a>[v0.7.0](https://github.com/rvandewater/OMOP_MEDS/releases/tag/v0.7.0) | 2026-12-03 | 44 findings |  | [EHRSHOT-L005](findings/EHRSHOT-L005.md) |
 | <a id="OMOP_MEDS-v0.6.0"></a>[v0.6.0](https://github.com/rvandewater/OMOP_MEDS/releases/tag/v0.6.0) | 2026-11-25 |  |  |  |
 | <a id="OMOP_MEDS-v0.5.0"></a>[v0.5.0](https://github.com/rvandewater/OMOP_MEDS/releases/tag/v0.5.0) | 2026-11-12 |  |  |  |

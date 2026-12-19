@@ -42,6 +42,8 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
+- Related: [EHRSHOT-Q004](EHRSHOT-Q004.md) ([EHRSHOT](../datasets/EHRSHOT.md)) Records continue long after MEDS_DEATH for nearly every decedent; labs follow the death date in a third to half
+
 Other datasets with findings under [`missing:death-followup`](../problems/missing/death-followup.md) (20):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L008](MIMIC-IV-L008.md) Date of death comes from hospital records and the Massachusetts death registry, censored one year after the last discharge; [MIMIC-IV-L009](MIMIC-IV-L009.md) A missing date of death does not prove survival: linkage is probabilistic and limited to one state registry

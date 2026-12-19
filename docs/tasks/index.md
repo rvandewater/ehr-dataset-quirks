@@ -47,7 +47,7 @@ Findings that name this whole group (98): [MIMIC-IV-L003](../findings/MIMIC-IV-L
 
 ##### abnormal_lab/blood_chemistry/elevated_creatinine { #abnormal_lab-blood_chemistry-elevated_creatinine }
 
-Findings that name this whole group (1): [AUMCdb-C002](../findings/AUMCdb-C002.md)
+Findings that name this whole group (2): [AUMCdb-C002](../findings/AUMCdb-C002.md) [MOVER-Q008](../findings/MOVER-Q008.md)
 
 | Task | Listed for | Requires (rule-based in italics) |
 |---|---|---|
@@ -56,7 +56,7 @@ Findings that name this whole group (1): [AUMCdb-C002](../findings/AUMCdb-C002.m
 
 ##### abnormal_lab/blood_chemistry/hyperkalemia { #abnormal_lab-blood_chemistry-hyperkalemia }
 
-Findings that name this whole group (2): [HiRID-S005](../findings/HiRID-S005.md) [NWICU-S006](../findings/NWICU-S006.md)
+Findings that name this whole group (3): [HiRID-S005](../findings/HiRID-S005.md) [NWICU-S006](../findings/NWICU-S006.md) [MOVER-Q008](../findings/MOVER-Q008.md)
 
 | Task | Listed for | Requires (rule-based in italics) |
 |---|---|---|
@@ -66,7 +66,7 @@ Findings that name this whole group (2): [HiRID-S005](../findings/HiRID-S005.md)
 
 ##### abnormal_lab/blood_chemistry/hypoglycemia { #abnormal_lab-blood_chemistry-hypoglycemia }
 
-Findings that name this whole group (5): [MIMIC-III-M009](../findings/MIMIC-III-M009.md) [AUMCdb-S005](../findings/AUMCdb-S005.md) [HiRID-S005](../findings/HiRID-S005.md) [NWICU-S006](../findings/NWICU-S006.md) [K-MIMIC-Q002](../findings/K-MIMIC-Q002.md)
+Findings that name this whole group (6): [MIMIC-III-M009](../findings/MIMIC-III-M009.md) [AUMCdb-S005](../findings/AUMCdb-S005.md) [HiRID-S005](../findings/HiRID-S005.md) [NWICU-S006](../findings/NWICU-S006.md) [MOVER-Q008](../findings/MOVER-Q008.md) [K-MIMIC-Q002](../findings/K-MIMIC-Q002.md)
 
 | Task | Listed for | Requires (rule-based in italics) |
 |---|---|---|
@@ -75,6 +75,8 @@ Findings that name this whole group (5): [MIMIC-III-M009](../findings/MIMIC-III-
 | [next_result_severe](abnormal_lab/blood_chemistry/hypoglycemia/next_result_severe.md) | 5 | `glucose`, `lab_hypoglycemia_severe`, *diagnosis_codes*, *diagnosis_codes_timestamped*, *time_of_day_resolution* |
 
 ##### abnormal_lab/blood_chemistry/hyponatremia { #abnormal_lab-blood_chemistry-hyponatremia }
+
+Findings that name this whole group (1): [MOVER-Q008](../findings/MOVER-Q008.md)
 
 | Task | Listed for | Requires (rule-based in italics) |
 |---|---|---|
@@ -96,7 +98,7 @@ Findings that name this whole group (2): [AUMCdb-M010](../findings/AUMCdb-M010.m
 
 ##### abnormal_lab/cbc/anemia { #abnormal_lab-cbc-anemia }
 
-Findings that name this whole group (2): [MIMIC-IV-S003](../findings/MIMIC-IV-S003.md) [Zigong-M005](../findings/Zigong-M005.md)
+Findings that name this whole group (3): [MIMIC-IV-S003](../findings/MIMIC-IV-S003.md) [MOVER-Q008](../findings/MOVER-Q008.md) [Zigong-M005](../findings/Zigong-M005.md)
 
 | Task | Listed for | Requires (rule-based in italics) |
 |---|---|---|
@@ -108,7 +110,7 @@ Findings that name this whole group (2): [MIMIC-IV-S003](../findings/MIMIC-IV-S0
 
 ##### abnormal_lab/cbc/leukocytosis { #abnormal_lab-cbc-leukocytosis }
 
-Findings that name this whole group (2): [MIMIC-IV-S003](../findings/MIMIC-IV-S003.md) [SICdb-C005](../findings/SICdb-C005.md)
+Findings that name this whole group (4): [MIMIC-IV-S003](../findings/MIMIC-IV-S003.md) [SICdb-C005](../findings/SICdb-C005.md) [NWICU-Q004](../findings/NWICU-Q004.md) [MOVER-Q008](../findings/MOVER-Q008.md)
 
 | Task | Listed for | Requires (rule-based in italics) |
 |---|---|---|
@@ -117,7 +119,7 @@ Findings that name this whole group (2): [MIMIC-IV-S003](../findings/MIMIC-IV-S0
 
 ##### abnormal_lab/cbc/thrombocytopenia { #abnormal_lab-cbc-thrombocytopenia }
 
-Findings that name this whole group (1): [SICdb-C005](../findings/SICdb-C005.md)
+Findings that name this whole group (2): [SICdb-C005](../findings/SICdb-C005.md) [MOVER-Q008](../findings/MOVER-Q008.md)
 
 | Task | Listed for | Requires (rule-based in italics) |
 |---|---|---|
@@ -281,7 +283,7 @@ Findings that name this whole group (9): [HiRID-T005](../findings/HiRID-T005.md)
 
 #### mortality/fixed_horizon { #mortality-fixed_horizon }
 
-Findings that name this whole group (28): [MIMIC-IV-L009](../findings/MIMIC-IV-L009.md) [MIMIC-IV-S005](../findings/MIMIC-IV-S005.md) [MIMIC-III-L006](../findings/MIMIC-III-L006.md) [MIMIC-III-L007](../findings/MIMIC-III-L007.md) [eICU-L005](../findings/eICU-L005.md) [HiRID-L002](../findings/HiRID-L002.md) [HiRID-E001](../findings/HiRID-E001.md) [SICdb-L002](../findings/SICdb-L002.md) [SICdb-L004](../findings/SICdb-L004.md) [NWICU-M007](../findings/NWICU-M007.md) [NWICU-T007](../findings/NWICU-T007.md) [INSPIRE-M011](../findings/INSPIRE-M011.md) [INSPIRE-T005](../findings/INSPIRE-T005.md) [INSPIRE-S002](../findings/INSPIRE-S002.md) [MOVER-M002](../findings/MOVER-M002.md) [MC-MED-L004](../findings/MC-MED-L004.md) [MC-MED-T009](../findings/MC-MED-T009.md) [CDSL-L001](../findings/CDSL-L001.md) [CDSL-S005](../findings/CDSL-S005.md) [PICdb-L003](../findings/PICdb-L003.md) [Zigong-L006](../findings/Zigong-L006.md) [Zigong-L008](../findings/Zigong-L008.md) [Zigong-S003](../findings/Zigong-S003.md) [K-MIMIC-L005](../findings/K-MIMIC-L005.md) [MEDS-DEV-M001](../findings/MEDS-DEV-M001.md) [MEDS-DEV-M004](../findings/MEDS-DEV-M004.md) [MEDS-DEV-T004](../findings/MEDS-DEV-T004.md) [MEDS-DEV-S012](../findings/MEDS-DEV-S012.md)
+Findings that name this whole group (30): [MIMIC-IV-L009](../findings/MIMIC-IV-L009.md) [MIMIC-IV-S005](../findings/MIMIC-IV-S005.md) [MIMIC-III-L006](../findings/MIMIC-III-L006.md) [MIMIC-III-L007](../findings/MIMIC-III-L007.md) [eICU-L005](../findings/eICU-L005.md) [HiRID-L002](../findings/HiRID-L002.md) [HiRID-E001](../findings/HiRID-E001.md) [SICdb-L002](../findings/SICdb-L002.md) [SICdb-L004](../findings/SICdb-L004.md) [NWICU-M007](../findings/NWICU-M007.md) [NWICU-T007](../findings/NWICU-T007.md) [INSPIRE-M011](../findings/INSPIRE-M011.md) [INSPIRE-T005](../findings/INSPIRE-T005.md) [INSPIRE-S002](../findings/INSPIRE-S002.md) [MOVER-M002](../findings/MOVER-M002.md) [MC-MED-L004](../findings/MC-MED-L004.md) [MC-MED-T009](../findings/MC-MED-T009.md) [CDSL-L001](../findings/CDSL-L001.md) [CDSL-S005](../findings/CDSL-S005.md) [PICdb-L003](../findings/PICdb-L003.md) [Zigong-L006](../findings/Zigong-L006.md) [Zigong-L008](../findings/Zigong-L008.md) [Zigong-S003](../findings/Zigong-S003.md) [EHRSHOT-Q004](../findings/EHRSHOT-Q004.md) [INSPECT-Q004](../findings/INSPECT-Q004.md) [K-MIMIC-L005](../findings/K-MIMIC-L005.md) [MEDS-DEV-M001](../findings/MEDS-DEV-M001.md) [MEDS-DEV-M004](../findings/MEDS-DEV-M004.md) [MEDS-DEV-T004](../findings/MEDS-DEV-T004.md) [MEDS-DEV-S012](../findings/MEDS-DEV-S012.md)
 
 | Task | Listed for | Requires (rule-based in italics) |
 |---|---|---|
@@ -360,7 +362,7 @@ Findings that name this whole group (1): [MEDS-DEV-S012](../findings/MEDS-DEV-S0
 
 #### new_diagnosis/after_discharge { #new_diagnosis-after_discharge }
 
-Findings that name this whole group (7): [MIMIC-IV-L006](../findings/MIMIC-IV-L006.md) [INSPIRE-M002](../findings/INSPIRE-M002.md) [MC-MED-L005](../findings/MC-MED-L005.md) [MC-MED-L009](../findings/MC-MED-L009.md) [MC-MED-T004](../findings/MC-MED-T004.md) [ALOTT-S002](../findings/ALOTT-S002.md) [MEDS-DEV-T003](../findings/MEDS-DEV-T003.md)
+Findings that name this whole group (8): [MIMIC-IV-L006](../findings/MIMIC-IV-L006.md) [INSPIRE-M002](../findings/INSPIRE-M002.md) [MC-MED-L005](../findings/MC-MED-L005.md) [MC-MED-L009](../findings/MC-MED-L009.md) [MC-MED-T004](../findings/MC-MED-T004.md) [ALOTT-S002](../findings/ALOTT-S002.md) [EHRSHOT-T008](../findings/EHRSHOT-T008.md) [MEDS-DEV-T003](../findings/MEDS-DEV-T003.md)
 
 | Task | Listed for | Requires (rule-based in italics) |
 |---|---|---|

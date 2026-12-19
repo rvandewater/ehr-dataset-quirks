@@ -98,7 +98,7 @@ Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/insp
 
 No explicit end marker and no death follow-up. The last event is usually a lab, medication or flowsheet row; times after the archive date (2024-01-20, in shifted time) are nulled. After the last discharge absence of events is uninformative.
 
-Limited by: [MOVER-M011](../findings/MOVER-M011.md) Follow-up is short: half of the subjects have at most 31 days between first and last event; [MOVER-T007](../findings/MOVER-T007.md) 3,839 line/drain removal times in 2057-2058 are a placeholder; the ETL nulls every time after the release date; [MOVER-M002](../findings/MOVER-M002.md) Deaths are in-hospital only: a discharge disposition of Expired or Coroner; there is no death date and no registry linkage
+Limited by: [MOVER-M011](../findings/MOVER-M011.md) Follow-up is short: half of the subjects have at most 31 days between first and last event; [MOVER-T007](../findings/MOVER-T007.md) 3,839 line/drain removal times in 2057-2058 are a placeholder; the ETL nulls every time after the release date; [MOVER-M002](../findings/MOVER-M002.md) Deaths are in-hospital only: a discharge disposition of Expired or Coroner; there is no death date and no registry linkage; [MOVER-Q009](../findings/MOVER-Q009.md) 70% of decedents have labs or medication orders after MEDS_DEATH, up to a month later
 
 Evidence: [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1036](../evidence/MOVER.md#EV-1036) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L481-L585](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L481-L585)), [EV-1035](../evidence/MOVER.md#EV-1035) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L397-L479](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L397-L479))
 
@@ -158,7 +158,7 @@ Evidence: [EV-1396](../evidence/Zigong.md#EV-1396) ([rvandewater/Zigong_MEDS@a76
 
 Last event on the MEDS release; observation-period events in the OMOP build.
 
-Limited by: [EHRSHOT-T007](../findings/EHRSHOT-T007.md) The end of a patient's record is the last event; there is no observation-period event in the MEDS release
+Limited by: [EHRSHOT-T007](../findings/EHRSHOT-T007.md) The end of a patient's record is the last event; there is no observation-period event in the MEDS release; [EHRSHOT-Q004](../findings/EHRSHOT-Q004.md) Records continue long after MEDS_DEATH for nearly every decedent; labs follow the death date in a third to half
 
 Evidence: [EV-0854](../evidence/EHRSHOT.md#EV-0854) ([som-shahlab/ehrshot-benchmark@a7cfb52: ehrshot/labelers/core.py](https://github.com/som-shahlab/ehrshot-benchmark/blob/a7cfb5298f99504740387bad8b55b9c9fa4578a3/ehrshot/labelers/core.py)), [EV-0874](../evidence/EHRSHOT.md#EV-0874) ([rvandewater/OMOP_MEDS@5115be6: docs/convert/visits.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/visits.md))
 
@@ -168,7 +168,7 @@ Evidence: [EV-0854](../evidence/EHRSHOT.md#EV-0854) ([som-shahlab/ehrshot-benchm
 
 No event on Stanford's release (meds_etl skips observation_period); observation-period events in INSPECT-OMOP. MEDS-DEV treats censored cases as negatives.
 
-Limited by: [INSPECT-L004](../findings/INSPECT-L004.md) Censored cases are dropped by INSPECT and counted as negatives by MEDS-DEV
+Limited by: [INSPECT-L004](../findings/INSPECT-L004.md) Censored cases are dropped by INSPECT and counted as negatives by MEDS-DEV; [INSPECT-Q004](../findings/INSPECT-Q004.md) Records continue long after MEDS_DEATH for nearly every decedent; labs follow the death date in a third to half
 
 Evidence: [EV-0880](../evidence/INSPECT.md#EV-0880) ([Medical-Event-Data-Standard/meds_etl@319ed76: src/meds_etl/omop.py](https://github.com/Medical-Event-Data-Standard/meds_etl/blob/319ed765ff2b9b9dddd43bfc5693501cb1d738bb/src/meds_etl/omop.py)), [EV-0875](../evidence/INSPECT.md#EV-0875) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT/README.md))
 

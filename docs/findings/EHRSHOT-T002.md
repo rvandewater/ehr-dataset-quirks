@@ -91,7 +91,7 @@ Other datasets with findings under [`structure:stay-definition`](../problems/str
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-T001](K-MIMIC-T001.md) One hospital admission and one ICU stay per subject
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-T004](OMOP-T004.md) Visits overlap and nest; visit_detail is emitted separately
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-L007](MEDS-DEV-L007.md) Splits are per subject, so they protect against leakage only when a subject is a person; [MEDS-DEV-S005](MEDS-DEV-S005.md) Hospital predicates are aliased to ICU events in ICU-only datasets, so 'hospital' tasks become ICU tasks; [MEDS-DEV-S011](MEDS-DEV-S011.md) Every valid trigger is a sample: subjects contribute unequal numbers of rows and ACES cannot pick one per subject
-- *This dataset*: [EHRSHOT-M005](EHRSHOT-M005.md), [EHRSHOT-T003](EHRSHOT-T003.md), [EHRSHOT-T004](EHRSHOT-T004.md), [EHRSHOT-C007](EHRSHOT-C007.md)
+- *This dataset*: [EHRSHOT-M005](EHRSHOT-M005.md), [EHRSHOT-T003](EHRSHOT-T003.md), [EHRSHOT-T004](EHRSHOT-T004.md), [EHRSHOT-T008](EHRSHOT-T008.md), [EHRSHOT-C007](EHRSHOT-C007.md)
 
 ## Record
 

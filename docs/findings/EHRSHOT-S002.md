@@ -43,6 +43,7 @@ Limits these capabilities for defining tasks on this dataset:
 ## The same problem elsewhere
 
 - Related: [EHRSHOT-T004](EHRSHOT-T004.md) ([EHRSHOT](../datasets/EHRSHOT.md)) Most Visit/IP rows are same-day encounters, not hospital stays
+- Related: [EHRSHOT-T008](EHRSHOT-T008.md) ([EHRSHOT](../datasets/EHRSHOT.md)) 60% of inpatient-visit ends lie inside a longer inpatient visit, whose diagnoses then fall 'after discharge'
 
 Other datasets with findings under [`meds-dev:task-support`](../problems/meds-dev/task-support.md) (20):
 

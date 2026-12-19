@@ -1,6 +1,6 @@
 # EHR dataset quirks
 
-> Sourced catalogue of the particularities (information leakage, missing data, time representation, coding, data quality, ETL choices, MEDS-DEV status, task-definition support) of public and credentialed EHR datasets that have ETLs to the Medical Event Data Standard (MEDS). Every finding is a record with a stable ID, problems (tags), severity, evidence records and a verification status. 21 datasets, 1006 findings, 1690 evidence records, last checked 2026-12-10.
+> Sourced catalogue of the particularities (information leakage, missing data, time representation, coding, data quality, ETL choices, MEDS-DEV status, task-definition support) of public and credentialed EHR datasets that have ETLs to the Medical Event Data Standard (MEDS). Every finding is a record with a stable ID, problems (tags), severity, evidence records and a verification status. 21 datasets, 1012 findings, 1704 evidence records, last checked 2026-12-19.
 
 Use `api/findings.json` for all findings, `api/datasets/<id>.json` for one dataset, `api/matrix.json` for the dataset × problem status, `api/tasks.json` and `api/capabilities.json` for task definition, `api/graph.json` or `api/graph.jsonld` for the whole graph, and `llms-full.txt` for everything as plain text. `not-assessed` and a missing capability record mean unknown. Findings marked `inferred` were concluded from code, not stated in a source.
 
@@ -56,16 +56,16 @@ Given an ACES task configuration and a target dataset, look up, in this order:
 - [AmsterdamUMCdb](datasets/AUMCdb/): AmsterdamUMCdb; version 1.0.2; 75 findings, 16 high. JSON: [AUMCdb.json](api/datasets/AUMCdb.json)
 - [HiRID](datasets/HiRID/): HiRID; version 1.1.1; 69 findings, 9 high. JSON: [HiRID.json](api/datasets/HiRID.json)
 - [SICdb](datasets/SICdb/): Salzburg Intensive Care database (SICdb); version 1.0.8; 63 findings, 7 high. JSON: [SICdb.json](api/datasets/SICdb.json)
-- [NWICU](datasets/NWICU/): Northwestern ICU (NWICU) database; version 0.1.0; 52 findings, 11 high. JSON: [NWICU.json](api/datasets/NWICU.json)
+- [NWICU](datasets/NWICU/): Northwestern ICU (NWICU) database; version 0.1.0; 53 findings, 11 high. JSON: [NWICU.json](api/datasets/NWICU.json)
 - [INSPIRE](datasets/INSPIRE/): INSPIRE (perioperative, Seoul National University Hospital); version 1.4.2; 47 findings, 12 high. JSON: [INSPIRE.json](api/datasets/INSPIRE.json)
-- [MOVER](datasets/MOVER/): MOVER (UC Irvine perioperative; EPIC EMR release); version unversioned (DOI 10.24432/C5VS5G); 52 findings, 7 high. JSON: [MOVER.json](api/datasets/MOVER.json)
+- [MOVER](datasets/MOVER/): MOVER (UC Irvine perioperative; EPIC EMR release); version unversioned (DOI 10.24432/C5VS5G); 54 findings, 7 high. JSON: [MOVER.json](api/datasets/MOVER.json)
 - [MC-MED](datasets/MC-MED/): MC-MED (Stanford emergency department); version 1.0.1; 48 findings, 8 high. JSON: [MC-MED.json](api/datasets/MC-MED.json)
 - [CDSL](datasets/CDSL/): COVID Data for Shared Learning (CDSL, HM Hospitales); version 1.0.0; 42 findings, 11 high. JSON: [CDSL.json](api/datasets/CDSL.json)
 - [ALOTT](datasets/ALOTT/): ALOTT (Ohio State telemetry + EMR); version 1.0.0; 37 findings, 9 high. JSON: [ALOTT.json](api/datasets/ALOTT.json)
 - [PIC](datasets/PICdb/): Paediatric Intensive Care (PIC) database; version 1.1.0; 45 findings, 9 high. JSON: [PICdb.json](api/datasets/PICdb.json)
 - [Zigong](datasets/Zigong/): Zigong Fourth People's Hospital ICU infection database; version 1.1; 44 findings, 13 high. JSON: [Zigong.json](api/datasets/Zigong.json)
-- [EHRSHOT](datasets/EHRSHOT/): EHRSHOT (Stanford; native MEDS release and OMOP release); version v3.2 (OMOP tables, per MEDS-DEV); MEDS release EHRSHOT_MEDS.zip; 43 findings, 8 high. JSON: [EHRSHOT.json](api/datasets/EHRSHOT.json)
-- [INSPECT](datasets/INSPECT/): INSPECT (Stanford CTPA cohort; STARR-OMOP tables); version v1.2 (per MEDS-DEV); 27 findings, 7 high. JSON: [INSPECT.json](api/datasets/INSPECT.json)
+- [EHRSHOT](datasets/EHRSHOT/): EHRSHOT (Stanford; native MEDS release and OMOP release); version v3.2 (OMOP tables, per MEDS-DEV); MEDS release EHRSHOT_MEDS.zip; 45 findings, 8 high. JSON: [EHRSHOT.json](api/datasets/EHRSHOT.json)
+- [INSPECT](datasets/INSPECT/): INSPECT (Stanford CTPA cohort; STARR-OMOP tables); version v1.2 (per MEDS-DEV); 28 findings, 7 high. JSON: [INSPECT.json](api/datasets/INSPECT.json)
 - [MedAlign](datasets/MedAlign/): MedAlign (Stanford; OMOP-format EHRs of 275 patients); version v1.3; 20 findings, 3 high. JSON: [MedAlign.json](api/datasets/MedAlign.json)
 - [Synthetic-SNUH](datasets/Synthetic-SNUH/): Synthetic-SNUH (synthetic OMOP CDM 5.4, Seoul National University Hospital); version 4.0.0; 22 findings, 7 high. JSON: [Synthetic-SNUH.json](api/datasets/Synthetic-SNUH.json)
 - [Synthetic K-MIMIC](datasets/K-MIMIC/): Synthetic K-MIMIC (SYN-ICU); version 2.0.0; 25 findings, 8 high. JSON: [K-MIMIC.json](api/datasets/K-MIMIC.json)
@@ -74,11 +74,11 @@ Given an ACES task configuration and a target dataset, look up, in this order:
 
 ## Problems
 
-- [leakage:late-timestamped-codes](problems/leakage/late-timestamped-codes/): Diagnosis, billing, DRG or procedure codes that are assigned after the care they describe but can be used as features. (37 findings)
+- [leakage:late-timestamped-codes](problems/leakage/late-timestamped-codes/): Diagnosis, billing, DRG or procedure codes that are assigned after the care they describe but can be used as features. (38 findings)
 - [leakage:end-of-stay-timestamp](problems/leakage/end-of-stay-timestamp/): Events that the dataset or the ETL places at discharge, at midnight or at the end of the stay and that summarise the stay. (35 findings)
 - [leakage:outcome-in-static](problems/leakage/outcome-in-static/): Death flags, discharge disposition, length of stay or similar outcome fields stored on the admission or patient row. (16 findings)
 - [leakage:label-in-codes](problems/leakage/label-in-codes/): A task label can be read directly from a code that is present at or before the prediction time. (43 findings)
-- [leakage:death-source](problems/leakage/death-source/): Where death information comes from, whether out-of-hospital deaths are recorded, and until when. (63 findings)
+- [leakage:death-source](problems/leakage/death-source/): Where death information comes from, whether out-of-hospital deaths are recorded, and until when. (66 findings)
 - [leakage:future-info-static](problems/leakage/future-info-static/): Demographic or static fields whose value depends on events later than the prediction time. (13 findings)
 - [leakage:split](problems/leakage/split/): The same person on both sides of a split, through stay-level splits, several IDs per person, or overlap between datasets. (23 findings)
 - [leakage:cohort-selection](problems/leakage/cohort-selection/): Membership of the released cohort depends on what happened to the patient later. (13 findings)
@@ -108,18 +108,18 @@ Given an ACES task configuration and a target dataset, look up, in this order:
 - [coding:icd-version-mix](problems/coding/icd-version-mix/): Diagnosis and procedure codes in more than one ICD version or in a national variant. (15 findings)
 - [coding:standard-vocab](problems/coding/standard-vocab/): Whether LOINC, SNOMED CT, RxNorm, ATC or OMOP concepts are available, and how completely. (55 findings)
 - [coding:free-text](problems/coding/free-text/): Free-text or semi-structured fields used as codes, and content in languages other than English. (40 findings)
-- [coding:value-conventions](problems/coding/value-conventions/): Value encodings that need care, such as categorical values as numbers, numbers as text, rates versus amounts. (94 findings)
-- [quality:known-errors](problems/quality/known-errors/): Documented data errors such as implausible values, duplicates, inconsistent records. (100 findings)
+- [coding:value-conventions](problems/coding/value-conventions/): Value encodings that need care, such as categorical values as numbers, numbers as text, rates versus amounts. (96 findings)
+- [quality:known-errors](problems/quality/known-errors/): Documented data errors such as implausible values, duplicates, inconsistent records. (105 findings)
 - [quality:source-system-change](problems/quality/source-system-change/): A change of EHR or ICU system, or of recording practice, within the data period. (19 findings)
 - [quality:synthetic-fidelity](problems/quality/synthetic-fidelity/): What a synthetic dataset's generator does not preserve from real records. (13 findings)
-- [quality:events-outside-stay](problems/quality/events-outside-stay/): Events recorded before admission, after discharge or after death. (24 findings)
+- [quality:events-outside-stay](problems/quality/events-outside-stay/): Events recorded before admission, after discharge or after death. (27 findings)
 - [quality:documentation-drift](problems/quality/documentation-drift/): Official documentation, papers and code disagree with each other or with the released data. (55 findings)
-- [structure:stay-definition](problems/structure/stay-definition/): How patients, hospital admissions and ICU stays are defined, and how transfers and readmissions are represented. (78 findings)
+- [structure:stay-definition](problems/structure/stay-definition/): How patients, hospital admissions and ICU stays are defined, and how transfers and readmissions are represented. (79 findings)
 - [etl:known-bug](problems/etl/known-bug/): An open or recently fixed bug in the MEDS ETL that changes its output. (31 findings)
 - [etl:design-choice](problems/etl/design-choice/): A decision of the ETL that changes what the data mean. (154 findings)
 - [etl:version-drift](problems/etl/version-drift/): Differences between versions of an ETL, or between the version a benchmark pins and the latest release. (66 findings)
 - [meds-dev:task-support](problems/meds-dev/task-support/): Which MEDS-DEV tasks list the dataset, which do not, and why. (109 findings)
-- [meds-dev:predicates](problems/meds-dev/predicates/): Predicate definitions that are approximate, dataset-specific or risky. (72 findings)
+- [meds-dev:predicates](problems/meds-dev/predicates/): Predicate definitions that are approximate, dataset-specific or risky. (74 findings)
 - [identity:access](problems/identity/access/): How the dataset is obtained, and what stands in the way of obtaining or sharing it. (17 findings)
 - [identity:version-change](problems/identity/version-change/): Notable changes between versions of the dataset. (52 findings)
 

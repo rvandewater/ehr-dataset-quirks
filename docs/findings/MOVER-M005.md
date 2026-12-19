@@ -63,7 +63,7 @@ Other datasets with findings under [`missing:linkage`](../problems/missing/linka
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L002](OMOP-L002.md) The billing guard cannot move rows without a visit_occurrence_id
 - *This dataset*: [MOVER-M007](MOVER-M007.md), [MOVER-T008](MOVER-T008.md), [MOVER-Q001](MOVER-Q001.md), [MOVER-Q002](MOVER-Q002.md)
 
-Other datasets with findings under [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) (13):
+Other datasets with findings under [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) (14):
 
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-L011](MIMIC-III-L011.md) Organ-donor accounts are extra admissions after death whose free-text diagnosis names them; [MIMIC-III-Q001](MIMIC-III-Q001.md) Admissions contain administrative time errors: discharge before admission and death before admission
 - [HiRID](../datasets/HiRID.md): [HiRID-T008](HiRID-T008.md) About 9,300 stays have observations before admissiontime; cumulative variables can start at noon
@@ -75,10 +75,11 @@ Other datasets with findings under [`quality:events-outside-stay`](../problems/q
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-T003](ALOTT-T003.md) Labs and orders carry only a date: the ETL places orders and results at 23:59:59 of that day; [ALOTT-T006](ALOTT-T006.md) ICU stays have only a start and an end time (no unit); some ICU stamps precede the hospital admission; [ALOTT-S004](ALOTT-S004.md) ICU-transfer and ICU tasks list ALOTT, but a third of the negatives have an ICU stamp just before admission
 - [PIC](../datasets/PICdb.md): [PICdb-L006](PICdb-L006.md) Most ICU admissions are stamped before their hospital admission, which breaks ICU-transfer task logic; [PICdb-T003](PICdb-T003.md) Some newborn admissions start up to a day before the recorded time of birth
 - [Zigong](../datasets/Zigong.md): [Zigong-L010](Zigong-L010.md) Prescriptions are not bounded by discharge: orders can follow HOSPITAL_DISCHARGE and MEDS_DEATH; [Zigong-T007](Zigong-T007.md) Events before admission are kept down to about 24 h; later-than-discharge labs and nursing rows are dropped
-- [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-T006](EHRSHOT-T006.md) Events before birth are moved to after birth in the official release
+- [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-Q004](EHRSHOT-Q004.md) Records continue long after MEDS_DEATH for nearly every decedent; labs follow the death date in a third to half; [EHRSHOT-T006](EHRSHOT-T006.md) Events before birth are moved to after birth in the official release
+- [INSPECT](../datasets/INSPECT.md): [INSPECT-Q004](INSPECT-Q004.md) Records continue long after MEDS_DEATH for nearly every decedent; labs follow the death date in a third to half
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-L001](K-MIMIC-L001.md) 11-19% of bedside and laboratory events are timestamped after hospital discharge; [K-MIMIC-L002](K-MIMIC-L002.md) Every deceased subject has events after the death time
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T009](MEDS-DEV-T009.md) Repeated triggers (every/until) run to the end of the record when no 'until' event follows
-- *This dataset*: [MOVER-Q006](MOVER-Q006.md)
+- *This dataset*: [MOVER-Q006](MOVER-Q006.md), [MOVER-Q009](MOVER-Q009.md)
 
 Other datasets with findings under [`missing:partial-cohort`](../problems/missing/partial-cohort.md) (18):
 

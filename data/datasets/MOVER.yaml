@@ -262,6 +262,19 @@ issue_log:
     tasks it can only observe at later surgical stays
   takeaway: Filed from this knowledge base with a concrete fix; open at the time of writing.
   findings: [MOVER-S002, MOVER-M011, MOVER-M001]
+- date: '2026-12-19'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 685
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/685
+  title: >-
+    MOVER and NWICU: Epic's 9999999 non-numeric placeholder counts as an abnormally high lab result (predicates
+    without value_max)
+  takeaway: >-
+    Filed from this knowledge base with the released aggregates per code and a proposed value_max (or an ETL-side
+    null, as ALOTT-MEDS does); open at the time of writing.
+  findings: [MOVER-Q008]
 not_affected:
 - tag: leakage:outcome-in-static
   statement: >-

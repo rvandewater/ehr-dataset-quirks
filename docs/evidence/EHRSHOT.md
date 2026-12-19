@@ -8,7 +8,7 @@ description: Evidence records for EHRSHOT.
 
 # Evidence: EHRSHOT
 
-35 records for [EHRSHOT](../datasets/EHRSHOT.md). Dates are those of the source and of access.
+41 records for [EHRSHOT](../datasets/EHRSHOT.md). Dates are those of the source and of access.
 
 ### EV-0840 · Wornow et al., EHRSHOT: An EHR Benchmark for Few-Shot Evaluation of Foundation Models (arXiv 2307.02028v3) { #EV-0840 }
 
@@ -289,3 +289,51 @@ Used by: supports [OMOP-M004](../findings/OMOP-M004.md) (Tables not converted: c
 Observation periods are emitted as events. Visit events and warnings. Visits overlap. Concept 0. Care site.
 
 Used by: supports [OMOP-T004](../findings/OMOP-T004.md) (Visits overlap and nest; visit_detail is emitted separately); supports [OMOP-C006](../findings/OMOP-C006.md) (Concept 0 means both 'home' and 'unknown' for admitted-from and discharged-to); supports [OMOP-C007](../findings/OMOP-C007.md) (Care site only as free text on the visit event); [EHRSHOT](../datasets/EHRSHOT.md) provides [End of record and censoring](../capabilities/end_of_record.md)
+
+### EV-1699 · STARR: Death data { #EV-1699 }
+
+*docs* · starr.stanford.edu · accessed 2026-12-19 · <https://starr.stanford.edu/data-types/death-data>
+
+Epic holds a 'known decedent' and a 'possibly decedent' death record. SHC adds an externally reported date of death from the California public death file when the matching score is high enough, unless a date exists. STARR also includes the SSA Limited Access Death Master File. 'Any patient matching algorithm is expected to make mistakes'; 'We recommend that this data be used with extreme caution.'
+
+Used by: supports [EHRSHOT-Q004](../findings/EHRSHOT-Q004.md) (Records continue long after MEDS_DEATH for nearly every decedent; labs follow the death date in a third to half); supports [INSPECT-Q004](../findings/INSPECT-Q004.md) (Records continue long after MEDS_DEATH for nearly every decedent; labs follow the death date in a third to half)
+
+### EV-1700 · STARR-OMOP data dictionary (CDM 5.3), death table { #EV-1700 }
+
+*docs* · susom.github.io · accessed 2026-12-19 · <https://susom.github.io/starr-oncology-data-lake-arpah/omop_data_dict/omop_data_dict_5.3/death.html>
+
+death_date is 'the date the person was deceased as reported in the EHR'; its PHI scrubbing operation is 'Jitter'. If the day or month is not known or not allowed, December and the last day of the month are used. death_type_concept_id gives the provenance (EHR, claim, registry such as the Social Security Death Master File).
+
+Used by: supports [EHRSHOT-Q004](../findings/EHRSHOT-Q004.md) (Records continue long after MEDS_DEATH for nearly every decedent; labs follow the death date in a third to half); supports [INSPECT-Q004](../findings/INSPECT-Q004.md) (Records continue long after MEDS_DEATH for nearly every decedent; labs follow the death date in a third to half)
+
+### EV-1701 · OMOP_MEDS 0.8.0 src/OMOP_MEDS/pre_meds_utils.py (get_patient_link, date of death) { #EV-1701 }
+
+*code* · rvandewater/OMOP_MEDS, dated 2026-12-19 · accessed 2026-12-19 · <https://github.com/rvandewater/OMOP_MEDS/blob/d29bc179bd31fb1f318eb9fb3edcb2a4b0c63b68/src/OMOP_MEDS/pre_meds_utils.py#L824-L831>
+
+MEDS_DEATH is death.death_datetime, else death.death_date at the end of the day; no other source of the death time.
+
+Used by: supports [EHRSHOT-Q004](../findings/EHRSHOT-Q004.md) (Records continue long after MEDS_DEATH for nearly every decedent; labs follow the death date in a third to half); supports [INSPECT-Q004](../findings/INSPECT-Q004.md) (Records continue long after MEDS_DEATH for nearly every decedent; labs follow the death date in a third to half)
+
+### EV-1702 · OMOP_MEDS 0.8.0 docs, post-check { #EV-1702 }
+
+*docs* · rvandewater/OMOP_MEDS, dated 2026-12-19 · accessed 2026-12-19 · <https://github.com/rvandewater/OMOP_MEDS/blob/d29bc179bd31fb1f318eb9fb3edcb2a4b0c63b68/docs/convert/postcheck.md#L43>
+
+The 'life' check warns on events before birth or more than 30 days after death ('claims and billing can trail it').
+
+Used by: supports [EHRSHOT-Q004](../findings/EHRSHOT-Q004.md) (Records continue long after MEDS_DEATH for nearly every decedent; labs follow the death date in a third to half); supports [INSPECT-Q004](../findings/INSPECT-Q004.md) (Records continue long after MEDS_DEATH for nearly every decedent; labs follow the death date in a third to half)
+
+### EV-1703 · MEDS-DEV datasets/EHRShot-OMOP/README.md (tasks that use hospital stays) { #EV-1703 }
+
+*docs* · Medical-Event-Data-Standard/MEDS-DEV, dated 2026-12-19 · accessed 2026-12-19 · <https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L133-L146>
+
+Tasks that use hospital_admission or hospital_discharge are definable but none lists the dataset: about 80% of Visit//IP visits start and end on the same day and are inpatient-class appointments, not stays.
+
+Used by: supports [EHRSHOT-T008](../findings/EHRSHOT-T008.md) (60% of inpatient-visit ends lie inside a longer inpatient visit, whose diagnoses then fall 'after discharge')
+
+### EV-1704 · MEDS-DEV datasets/EHRShot-OMOP/README.md (changes with OMOP_MEDS 0.7.0) { #EV-1704 }
+
+*docs* · Medical-Event-Data-Standard/MEDS-DEV, dated 2026-12-19 · accessed 2026-12-19 · <https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L233-L237>
+
+With the billing guard the new-diagnosis-after-discharge tasks have 1.1 to 1.7 times as many positives: 'a diagnosis billed for a stay now sits at the stay's end, likely after the discharges of the same-day inpatient appointments inside the stay'.
+
+Used by: supports [EHRSHOT-T008](../findings/EHRSHOT-T008.md) (60% of inpatient-visit ends lie inside a longer inpatient visit, whose diagnoses then fall 'after discharge')

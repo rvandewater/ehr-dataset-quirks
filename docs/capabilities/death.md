@@ -98,7 +98,7 @@ Evidence: [EV-0993](../evidence/INSPIRE.md#EV-0993) ([rvandewater/INSPIRE_MEDS@e
 
 MEDS_DEATH only for in-hospital deaths (disposition Expired or Coroner), at the discharge time; 431 events of 430 subjects. No death after discharge is recorded. The paper's 1,023 counts surgery rows.
 
-Limited by: [MOVER-M002](../findings/MOVER-M002.md) Deaths are in-hospital only: a discharge disposition of Expired or Coroner; there is no death date and no registry linkage; [MOVER-Q003](../findings/MOVER-Q003.md) The paper's 1.6% mortality (1,023) counts surgery rows; the build has 431 death events for 430 patients; [MOVER-T004](../findings/MOVER-T004.md) Death, the Expired discharge code, complication 'Death', the ICU flag and diagnoses share one timestamp
+Limited by: [MOVER-M002](../findings/MOVER-M002.md) Deaths are in-hospital only: a discharge disposition of Expired or Coroner; there is no death date and no registry linkage; [MOVER-Q003](../findings/MOVER-Q003.md) The paper's 1.6% mortality (1,023) counts surgery rows; the build has 431 death events for 430 patients; [MOVER-T004](../findings/MOVER-T004.md) Death, the Expired discharge code, complication 'Death', the ICU flag and diagnoses share one timestamp; [MOVER-Q009](../findings/MOVER-Q009.md) 70% of decedents have labs or medication orders after MEDS_DEATH, up to a month later
 
 Evidence: [EV-1026](../evidence/MOVER.md#EV-1026) ([HowieRosier/MOVER_MEDS@9df0c53: src/MOVER_MEDS/event_configs.yaml#L241-L290](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L241-L290)), [EV-1025](../evidence/MOVER.md#EV-1025) ([HowieRosier/MOVER_MEDS@9df0c53: README.md#L599-L714](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/README.md#L599-L714)), [EV-1027](../evidence/MOVER.md#EV-1027) ([HowieRosier/MOVER_MEDS@9df0c53: tests/regression/full_summary_stats.json](https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/tests/regression/full_summary_stats.json))
 
@@ -160,7 +160,7 @@ Evidence: [EV-1391](../evidence/Zigong.md#EV-1391) ([rvandewater/Zigong_MEDS@a76
 
 Date-only, at end of day; 680 death rows; source of deaths undocumented.
 
-Limited by: [EHRSHOT-M006](../findings/EHRSHOT-M006.md) Deaths: 680 death rows, date-only; in-hospital death cannot be separated from death after discharge; [EHRSHOT-C006](../findings/EHRSHOT-C006.md) Birth and death use pre-MEDS codes in the official release: SNOMED/3950001 and Condition Type/OMOP4822053
+Limited by: [EHRSHOT-M006](../findings/EHRSHOT-M006.md) Deaths: 680 death rows, date-only; in-hospital death cannot be separated from death after discharge; [EHRSHOT-C006](../findings/EHRSHOT-C006.md) Birth and death use pre-MEDS codes in the official release: SNOMED/3950001 and Condition Type/OMOP4822053; [EHRSHOT-Q004](../findings/EHRSHOT-Q004.md) Records continue long after MEDS_DEATH for nearly every decedent; labs follow the death date in a third to half
 
 Evidence: [EV-0860](../evidence/EHRSHOT.md#EV-0860) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot/predicates.yaml)), [EV-0842](../evidence/EHRSHOT.md#EV-0842) ([redivis.com/datasets/53gc-8rhx41kgt](https://redivis.com/datasets/53gc-8rhx41kgt))
 
@@ -172,7 +172,7 @@ MEDS-DEV `EHRShot` predicate: `Condition Type/OMOP4822053`
 
 Date-only; 3,148 death rows; possibly in-hospital deaths only.
 
-Limited by: [INSPECT-T001](../findings/INSPECT-T001.md) Deaths are date-only: 67% of deaths within 32 days of discharge fall on the discharge date
+Limited by: [INSPECT-T001](../findings/INSPECT-T001.md) Deaths are date-only: 67% of deaths within 32 days of discharge fall on the discharge date; [INSPECT-Q004](../findings/INSPECT-Q004.md) Records continue long after MEDS_DEATH for nearly every decedent; labs follow the death date in a third to half
 
 Evidence: [EV-0886](../evidence/INSPECT.md#EV-0886) ([redivis.com/datasets/dzc6-9jyt6gapt](https://redivis.com/datasets/dzc6-9jyt6gapt)), [EV-0877](../evidence/INSPECT.md#EV-0877) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md))
 
