@@ -118,6 +118,7 @@ guides:
       template: ^PROCEDURE//ICD//10PCS//{code}$
       example: PROCEDURE//ICD//10PCS//5A1955Z
       code_form: {strip_dots: false}
+      note: Example from the public demo (MIMIC-IV-MEDS 0.5.0).
       route: direct
       value: {numeric: none}
       expressible: 'yes'
@@ -134,12 +135,13 @@ guides:
       domains: [Procedure]
       namespaces: ['PROCEDURE//START']
       template: ^PROCEDURE//START//{code}$
+      example: PROCEDURE//START//225792
       route: parent_codes
       parent_vocabulary: SNOMED
       value: {numeric: none}
       expressible: with_table
       coverage: 111 of 146 itemids carry a SNOMED parent (mimic-code map).
-      note: ICU only, at starttime; PROCEDURE//END is the interval end, never a label.
+      note: ICU only, at starttime; PROCEDURE//END//225792 is the interval end, never a label. Example from the public demo (0.5.0).
     - vocabulary: HCPCS_SECTION
       domains: [Procedure]
       namespaces: [HCPCS]

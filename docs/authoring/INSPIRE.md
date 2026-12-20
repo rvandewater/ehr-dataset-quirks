@@ -18,14 +18,14 @@ For agents and people who define ACES or MEDS-DEV tasks on INSPIRE without readi
 
 ### Identity { #inspire-meds-1-3-identity }
 
-<small>[`api/authoring/INSPIRE/INSPIRE-MEDS/1.3/identity.json`](../api/authoring/INSPIRE/INSPIRE-MEDS/1.3/identity.json), about 264 tokens.</small>
+<small>[`api/authoring/INSPIRE/INSPIRE-MEDS/1.3/identity.json`](../api/authoring/INSPIRE/INSPIRE-MEDS/1.3/identity.json), about 270 tokens.</small>
 
 | | |
 |---|---|
 | **Package** | `INSPIRE-MEDS` |
 | **ETL** | [rvandewater/INSPIRE_MEDS](https://github.com/rvandewater/INSPIRE_MEDS) |
 | **MEDS-DEV entry** | `INSPIRE` |
-| **MEDS-DEV pin** | INSPIRE-MEDS==1.4.0 (MEDS-DEV main a12e9f34); this guide covers 1.3.x, see the 1.4.0 guide for the pin |
+| **MEDS-DEV pin** | INSPIRE-MEDS==1.4.0 on MEDS-DEV main (a12e9f34), ==1.2.0 on dev; this guide covers 1.3.x, see the 1.4.0 guide for the main pin |
 | **Dataset version** | INSPIRE 1.4.2 (Seoul National University Hospital, 2011-2020) |
 | **Facts checked on** | INSPIRE 1.4.2, INSPIRE-MEDS 1.3.0, MEDS-Transforms 0.7.3 |
 | **MEDS version** | 0.4.1 |
@@ -186,10 +186,10 @@ Links: [Dataset page](../datasets/INSPIRE.md), [MEDS-DEV entry](https://github.c
 
 ### Open questions { #inspire-meds-1-3-open }
 
-<small>[`api/authoring/INSPIRE/INSPIRE-MEDS/1.3/open.json`](../api/authoring/INSPIRE/INSPIRE-MEDS/1.3/open.json), about 305 tokens.</small>
+<small>[`api/authoring/INSPIRE/INSPIRE-MEDS/1.3/open.json`](../api/authoring/INSPIRE/INSPIRE-MEDS/1.3/open.json), about 273 tokens.</small>
 
 - The facts are for 1.3.x; MEDS-DEV pins 1.4.0, which was not built. Recheck on a real 1.4.0 build. ([Medical-Event-Data-Standard/MEDS-DEV#673](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/673))
-- The PhenotypeLibrary after-discharge family keeps INSPIRE on hold; six tasks met the listing rule on this build. List them with a note? ([Medical-Event-Data-Standard/MEDS-DEV#686](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/686))
+- MEDS-DEV ([Medical-Event-Data-Standard/MEDS-DEV#686](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/686))
 - Kidney, breast and prostate cancer meet the rule but most positives follow a same-organ index operation. Leave them out, or list with that note?
 - KCD was checked against ICD-10-CM only (no KCD vocabulary in Athena); a pending ETL change would relabel diagnoses as KCD. ([rvandewater/INSPIRE_MEDS#35](https://github.com/rvandewater/INSPIRE_MEDS/pull/35))
 - The analyte-to-LOINC hand table for labs is proposed from names and not reviewed.
@@ -200,18 +200,18 @@ Links: [Dataset page](../datasets/INSPIRE.md), [MEDS-DEV entry](https://github.c
 
 <span class="sev sev-medium">partial</span> Verified on INSPIRE 1.4.2, INSPIRE-MEDS 1.3.0 build with the 1.4.0 diagnosis re-timing replayed; 1.4.0 changes from its changelog (not built); checked 2026-12-20. MEDS-DEV entry `INSPIRE`.
 
-- **1.4.0** (pin): MEDS-DEV pins 1.4.0 (MEDS-DEV #673). It renames no code, so the spellings and predicates of the 1.3 guide hold. It re-times: a diagnosis dated inside an admission moves to that admission's HOSPITAL_DISCHARGE, any other to 23:59:59 of its date (INSPIRE_MEDS #41); operation attributes move to OR_IN and the ICD-10-PCS code to OR_OUT; VITALDB_CASE_ID is no longer static; MEDS_DEATH names its source in text_value. Only the diagnosis re-timing was replayed on the 1.3.0 build; it reproduces the diagnosis counts PR #41 reports for a real 1.4.0 build.
+- **1.4.0** (pin): MEDS-DEV main pins 1.4.0 (MEDS-DEV #673); the dev branch, which MEDS-DEV #686 targets, still pins 1.2.0, which no guide covers. 1.4.0 renames no code, so the spellings and predicates of the 1.3 guide hold. It re-times: a diagnosis dated inside an admission moves to that admission's HOSPITAL_DISCHARGE, any other to 23:59:59 of its date (INSPIRE_MEDS #41); operation attributes move to OR_IN and the ICD-10-PCS code to OR_OUT; VITALDB_CASE_ID is no longer static; MEDS_DEATH names its source in text_value. Only the diagnosis re-timing was replayed on the 1.3.0 build; it reproduces the diagnosis counts PR #41 reports for a real 1.4.0 build.
 
 ### Identity { #inspire-meds-1-4-0-identity }
 
-<small>[`api/authoring/INSPIRE/INSPIRE-MEDS/1.4.0/identity.json`](../api/authoring/INSPIRE/INSPIRE-MEDS/1.4.0/identity.json), about 255 tokens.</small>
+<small>[`api/authoring/INSPIRE/INSPIRE-MEDS/1.4.0/identity.json`](../api/authoring/INSPIRE/INSPIRE-MEDS/1.4.0/identity.json), about 263 tokens.</small>
 
 | | |
 |---|---|
 | **Package** | `INSPIRE-MEDS` |
 | **ETL** | [rvandewater/INSPIRE_MEDS](https://github.com/rvandewater/INSPIRE_MEDS) |
 | **MEDS-DEV entry** | `INSPIRE` |
-| **MEDS-DEV pin** | INSPIRE-MEDS==1.4.0 (MEDS-DEV main a12e9f34) |
+| **MEDS-DEV pin** | INSPIRE-MEDS==1.4.0 on MEDS-DEV main (a12e9f34), ==1.2.0 on dev (the base of |
 | **Dataset version** | INSPIRE 1.4.2 (Seoul National University Hospital, 2011-2020) |
 | **Facts checked on** | INSPIRE 1.4.2, INSPIRE-MEDS 1.3.0, MEDS-Transforms 0.7.3, with the 1.4.0 diagnosis re-timing replayed; no 1.4.0 build |
 | **MEDS version** | 0.4.1 |

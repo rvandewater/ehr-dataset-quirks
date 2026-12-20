@@ -70,7 +70,7 @@ Links: [Dataset page](../datasets/MIMIC-IV.md), [MEDS-DEV entry](https://github.
 
 ### Code spellings { #mimic-iv-meds-0-4-0-0-5-1-spellings }
 
-<small>[`api/authoring/MIMIC-IV/MIMIC-IV-MEDS/0.4.0-0.5.1/spellings.json`](../api/authoring/MIMIC-IV/MIMIC-IV-MEDS/0.4.0-0.5.1/spellings.json), about 1438 tokens.</small>
+<small>[`api/authoring/MIMIC-IV/MIMIC-IV-MEDS/0.4.0-0.5.1/spellings.json`](../api/authoring/MIMIC-IV/MIMIC-IV-MEDS/0.4.0-0.5.1/spellings.json), about 1474 tokens.</small>
 
 - ICD codes are undotted and $-anchored; a non-ICD segment is followed by (?://|$) so a unit or NDC segment still matches.
 - Values come from LAB//RESULT; ^LAB// alone also matches value-free collection events ([MIMIC-IV-L014](../findings/MIMIC-IV-L014.md)).
@@ -82,9 +82,9 @@ Links: [Dataset page](../datasets/MIMIC-IV.md), [MEDS-DEV entry](https://github.
 |---|---|---|---|---|---|---|---|
 | `ICD10CM` | Condition, Observation, Measurement | `DIAGNOSIS//ICD//10CM` | `^DIAGNOSIS//ICD//10CM//{code}$`<br>e.g. `DIAGNOSIS//ICD//10CM//I509` | maps_to_source | value: none | yes |  |
 | `ICD9CM` | Condition, Observation, Measurement | `DIAGNOSIS//ICD//9CM` | `^DIAGNOSIS//ICD//9CM//{code}$`<br>e.g. `DIAGNOSIS//ICD//9CM//5849` | maps_to_source | value: none | yes |  |
-| `ICD10PCS` | Procedure | `PROCEDURE//ICD//10PCS` | `^PROCEDURE//ICD//10PCS//{code}$`<br>e.g. `PROCEDURE//ICD//10PCS//5A1955Z` | direct | value: none | yes |  |
+| `ICD10PCS` | Procedure | `PROCEDURE//ICD//10PCS` | `^PROCEDURE//ICD//10PCS//{code}$`<br>e.g. `PROCEDURE//ICD//10PCS//5A1955Z` | direct | value: none | yes | Example from the public demo (MIMIC-IV-MEDS 0.5.0). |
 | `ICD9Proc` | Procedure | `PROCEDURE//ICD//9CM` | `^PROCEDURE//ICD//9CM//{code}$` | direct_or_maps_to | value: none | yes | ICD-9-CM volume 3 under a 9CM segment; undot the code yourself. |
-| `MIMIC_ICU_PROCEDURE` | Procedure | `PROCEDURE//START` | `^PROCEDURE//START//{code}$` | parent_codes → SNOMED | value: none | with_table | 111 of 146 itemids carry a SNOMED parent (mimic-code map). ICU only, at starttime; PROCEDURE//END is the interval end, never a label. |
+| `MIMIC_ICU_PROCEDURE` | Procedure | `PROCEDURE//START` | `^PROCEDURE//START//{code}$`<br>e.g. `PROCEDURE//START//225792` | parent_codes → SNOMED | value: none | with_table | 111 of 146 itemids carry a SNOMED parent (mimic-code map). ICU only, at starttime; PROCEDURE//END//225792 is the interval end, never a label. Example from the public demo (0.5.0). |
 | `HCPCS_SECTION` | Procedure | `HCPCS` |  | none |  | no | 29 released HCPCS codes. Keyed on the short description, which for CPT is the section name; CPT/HCPCS sets are not expressible ([MIMIC-IV-C005](../findings/MIMIC-IV-C005.md)). |
 | `NDC_EMAR` | Drug | `MEDICATION` | `^MEDICATION//{name}//{status}//{ndc}$` | parent_codes → NDC | value: none | with_table | 18,315 of 21,957 released eMAR codes carry an NDC parent. Select codes by NDC parent (or name), list them exactly and keep label statuses; the fluoroquinolone task of MEDS-DEV PR label statuses: Administered, Delayed Administered, Administered in Other Location, Started; review statuses: Restarted, Applied, Administered Bolus from IV Drip, Confirmed; excluded statuses: Not Given, Not Given per Sliding Scale, Hold Dose, Not Applied, Not Started, Not Confirmed, Stopped, Flushed, Not Flushed, Assessed, Removed, UNK NDC -> RxNorm via Athena NDC `Maps to`; fallback name_match |
 | `NDC_PRESCRIPTION_HISTORY` | Drug | `MEDICATION//START` (history only) | `^MEDICATION//START//{name}//{ndc}$`<br>e.g. `MEDICATION//START//moxifloxacin//00085173302` | parent_codes → NDC | value: none | with_table | Pharmacy orders; widen a drug history for stays before eMAR, never the label. |
