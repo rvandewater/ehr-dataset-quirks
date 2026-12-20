@@ -12,7 +12,7 @@ description: How patients, admissions and stays are defined and linked.
 
 | Problem | What it is | Findings | Datasets affected | Not affected | Not assessed |
 |---|---|---|---|---|---|
-| [Definition of patients, admissions and stays](stay-definition.md)<br>`structure:stay-definition` | How patients, hospital admissions and ICU stays are defined, and how transfers and readmissions are represented. | 79 | 21 | 0 | 0 |
+| [Definition of patients, admissions and stays](stay-definition.md)<br>`structure:stay-definition` | How patients, hospital admissions and ICU stays are defined, and how transfers and readmissions are represented. | 81 | 21 | 0 | 0 |
 
 ## High-severity findings in this group (35)
 

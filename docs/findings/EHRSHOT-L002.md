@@ -38,6 +38,7 @@ Limits these capabilities for defining tasks on this dataset:
 ## The same problem elsewhere
 
 - Related: [EHRSHOT-I004](EHRSHOT-I004.md) ([EHRSHOT](../datasets/EHRSHOT.md)) Person IDs are the source database's IDs; the same patients may appear in INSPECT and MedAlign
+- Related: [EHRSHOT-Q004](EHRSHOT-Q004.md) ([EHRSHOT](../datasets/EHRSHOT.md)) Nearly every decedent has records long after MEDS_DEATH, almost all administrative (60-day observation-period tail, History and Orders Only encounters)
 
 Other datasets with findings under [`time:date-shifted`](../problems/time/date-shifted.md) (15):
 

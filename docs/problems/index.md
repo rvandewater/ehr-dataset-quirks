@@ -79,7 +79,7 @@ Documented errors and changes of source system or practice within the data perio
 
 | Problem | What it is | Findings | Datasets affected |
 |---|---|---|---|
-| [Known data errors](quality/known-errors.md)<br>`quality:known-errors` | Documented data errors such as implausible values, duplicates, inconsistent records. | 105 | 18 |
+| [Known data errors](quality/known-errors.md)<br>`quality:known-errors` | Documented data errors such as implausible values, duplicates, inconsistent records. | 103 | 18 |
 | [Change of source system or practice](quality/source-system-change.md)<br>`quality:source-system-change` | A change of EHR or ICU system, or of recording practice, within the data period. | 19 | 7 |
 | [Limits of synthetic data](quality/synthetic-fidelity.md)<br>`quality:synthetic-fidelity` | What a synthetic dataset's generator does not preserve from real records. | 13 | 2 |
 | [Events outside the stay or after death](quality/events-outside-stay.md)<br>`quality:events-outside-stay` | Events recorded before admission, after discharge or after death. | 27 | 15 |
@@ -91,7 +91,7 @@ How patients, admissions and stays are defined and linked.
 
 | Problem | What it is | Findings | Datasets affected |
 |---|---|---|---|
-| [Definition of patients, admissions and stays](structure/stay-definition.md)<br>`structure:stay-definition` | How patients, hospital admissions and ICU stays are defined, and how transfers and readmissions are represented. | 79 | 21 |
+| [Definition of patients, admissions and stays](structure/stay-definition.md)<br>`structure:stay-definition` | How patients, hospital admissions and ICU stays are defined, and how transfers and readmissions are represented. | 81 | 21 |
 
 ## [ETL particulars](etl/index.md)
 

@@ -1716,7 +1716,7 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
 
 ## EHRSHOT
 
-??? note "43 sources"
+??? note "45 sources"
 
     - *paper* [arxiv.org/html/2307.02028v3](https://arxiv.org/html/2307.02028v3): Wornow et al., EHRSHOT: An EHR Benchmark for Few-Shot Evaluation of Foundation Models (arXiv 2307.02028v3)
     - *issue* [som-shahlab/ehrshot-benchmark#27](https://github.com/som-shahlab/ehrshot-benchmark/issues/27): ehrshot-benchmark #27 (splits ratio)
@@ -1761,6 +1761,8 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
     - *docs* [rvandewater/OMOP_MEDS@d29bc17: docs/convert/postcheck.md#L43](https://github.com/rvandewater/OMOP_MEDS/blob/d29bc179bd31fb1f318eb9fb3edcb2a4b0c63b68/docs/convert/postcheck.md#L43): OMOP_MEDS 0.8.0 docs, post-check
     - *docs* [Medical-Event-Data-Standard/MEDS-DEV@a12e9f3: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L133-L146](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L133-L146): MEDS-DEV datasets/EHRShot-OMOP/README.md (tasks that use hospital stays)
     - *docs* [Medical-Event-Data-Standard/MEDS-DEV@a12e9f3: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L233-L237](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L233-L237): MEDS-DEV datasets/EHRShot-OMOP/README.md (changes with OMOP_MEDS 0.7.0)
+    - *docs* [docs.google.com/document/d/1wC_ikzVahKUQuGSod4OfFKVPfedAnqO-tDHjo4O2ygY](https://docs.google.com/document/d/1wC_ikzVahKUQuGSod4OfFKVPfedAnqO-tDHjo4O2ygY): STARR-OMOP Documentation: Technical Specifications (November 2025)
+    - *docs* [starr.stanford.edu/methods](https://starr.stanford.edu/methods): STARR: Methods (de-identification)
 
 ## INSPECT
 

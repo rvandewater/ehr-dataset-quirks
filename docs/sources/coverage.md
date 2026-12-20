@@ -240,7 +240,7 @@ What this site does not cover, could not fetch, or could not verify. Absence of 
 
 - Release notes for Redivis versions v1.0-v3.2 (tried: Redivis public API (dataset, versions, tables); no notes exposed; landing page is JS-rendered)
 - Real release dates per version (tried: API createdAt used; the API's releasedAt field shows one identical 2026 date for all versions and was not used)
-- Source of death records (hospital only vs linked registry) and death completeness (tried: Paper, Redivis text, README, MEDS-DEV READMEs)
+- Completeness of death records: the source is Epic only (STARR-OMOP technical specification, EHRSHOT-Q004), but how many out-of-hospital deaths Epic captures is not stated (tried: Paper, Redivis text, README, MEDS-DEV READMEs, STARR-OMOP technical specification)
 - Calendar years covered by the source data (tried: Paper and Redivis text; not stated)
 - Whether EHRSHOT, INSPECT and MedAlign patients overlap or share person IDs (tried: All three papers and Redivis pages; none states it)
 - NeurIPS proceedings BibTeX entry (tried: Only the arXiv BibTeX from the repository README was read)

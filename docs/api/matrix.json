@@ -1,6 +1,6 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-19",
+ "last_checked": "2026-12-20",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "statuses": [
   "affected",
@@ -5600,10 +5600,9 @@
      "EHRSHOT-M004",
      "EHRSHOT-M007",
      "EHRSHOT-T006",
-     "EHRSHOT-C004",
-     "EHRSHOT-Q004"
+     "EHRSHOT-C004"
     ],
-    "worst_severity": "medium"
+    "worst_severity": "low"
    },
    "quality:source-system-change": {
     "status": "not-assessed"
@@ -5637,7 +5636,8 @@
      "EHRSHOT-T004",
      "EHRSHOT-T002",
      "EHRSHOT-T008",
-     "EHRSHOT-C007"
+     "EHRSHOT-C007",
+     "EHRSHOT-Q004"
     ],
     "worst_severity": "high"
    },
@@ -5928,8 +5928,7 @@
     "status": "affected",
     "findings": [
      "INSPECT-L003",
-     "INSPECT-M006",
-     "INSPECT-Q004"
+     "INSPECT-M006"
     ],
     "worst_severity": "high"
    },
@@ -5961,7 +5960,8 @@
     "findings": [
      "INSPECT-T002",
      "INSPECT-T003",
-     "INSPECT-T004"
+     "INSPECT-T004",
+     "INSPECT-Q004"
     ],
     "worst_severity": "high"
    },

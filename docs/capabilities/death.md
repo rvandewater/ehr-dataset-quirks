@@ -158,9 +158,9 @@ Evidence: [EV-1391](../evidence/Zigong.md#EV-1391) ([rvandewater/Zigong_MEDS@a76
 
 <span class="sev sev-medium">caveat</span> · pattern `Condition Type/OMOP4822053 | MEDS_DEATH`
 
-Date-only, at end of day; 680 death rows; source of deaths undocumented.
+Date-only, at end of day; 680 death rows; deaths from Epic only (STARR-OMOP technical specification).
 
-Limited by: [EHRSHOT-M006](../findings/EHRSHOT-M006.md) Deaths: 680 death rows, date-only; in-hospital death cannot be separated from death after discharge; [EHRSHOT-C006](../findings/EHRSHOT-C006.md) Birth and death use pre-MEDS codes in the official release: SNOMED/3950001 and Condition Type/OMOP4822053; [EHRSHOT-Q004](../findings/EHRSHOT-Q004.md) Records continue long after MEDS_DEATH for nearly every decedent; labs follow the death date in a third to half
+Limited by: [EHRSHOT-M006](../findings/EHRSHOT-M006.md) Deaths: 680 death rows, date-only; in-hospital death cannot be separated from death after discharge; [EHRSHOT-C006](../findings/EHRSHOT-C006.md) Birth and death use pre-MEDS codes in the official release: SNOMED/3950001 and Condition Type/OMOP4822053; [EHRSHOT-Q004](../findings/EHRSHOT-Q004.md) Nearly every decedent has records long after MEDS_DEATH, almost all administrative (60-day observation-period tail, History and Orders Only encounters)
 
 Evidence: [EV-0860](../evidence/EHRSHOT.md#EV-0860) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot/predicates.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot/predicates.yaml)), [EV-0842](../evidence/EHRSHOT.md#EV-0842) ([redivis.com/datasets/53gc-8rhx41kgt](https://redivis.com/datasets/53gc-8rhx41kgt))
 
@@ -172,7 +172,7 @@ MEDS-DEV `EHRShot` predicate: `Condition Type/OMOP4822053`
 
 Date-only; 3,148 death rows; possibly in-hospital deaths only.
 
-Limited by: [INSPECT-T001](../findings/INSPECT-T001.md) Deaths are date-only: 67% of deaths within 32 days of discharge fall on the discharge date; [INSPECT-Q004](../findings/INSPECT-Q004.md) Records continue long after MEDS_DEATH for nearly every decedent; labs follow the death date in a third to half
+Limited by: [INSPECT-T001](../findings/INSPECT-T001.md) Deaths are date-only: 67% of deaths within 32 days of discharge fall on the discharge date; [INSPECT-Q004](../findings/INSPECT-Q004.md) Nearly every decedent has records long after MEDS_DEATH, almost all administrative (60-day observation-period tail, History and Orders Only encounters)
 
 Evidence: [EV-0886](../evidence/INSPECT.md#EV-0886) ([redivis.com/datasets/dzc6-9jyt6gapt](https://redivis.com/datasets/dzc6-9jyt6gapt)), [EV-0877](../evidence/INSPECT.md#EV-0877) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md))
 

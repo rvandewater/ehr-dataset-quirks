@@ -42,7 +42,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-- Related: [EHRSHOT-Q004](EHRSHOT-Q004.md) ([EHRSHOT](../datasets/EHRSHOT.md)) Records continue long after MEDS_DEATH for nearly every decedent; labs follow the death date in a third to half
+- Related: [EHRSHOT-Q004](EHRSHOT-Q004.md) ([EHRSHOT](../datasets/EHRSHOT.md)) Nearly every decedent has records long after MEDS_DEATH, almost all administrative (60-day observation-period tail, History and Orders Only encounters)
 
 Other datasets with findings under [`missing:death-followup`](../problems/missing/death-followup.md) (20):
 

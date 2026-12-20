@@ -132,8 +132,8 @@ Each cell gives the number of findings and the worst severity among them. A cell
 | [ALOTT](../datasets/ALOTT.md) | [<span class="sev sev-low">1 low</span>](../findings/ALOTT-C001.md) | · | · | [<span class="sev sev-high">3 high</span>](quality/events-outside-stay.md#ALOTT) | [<span class="sev sev-high">4 high</span>](quality/documentation-drift.md#ALOTT) |
 | [PIC](../datasets/PICdb.md) | [<span class="sev sev-medium">4 medium</span>](quality/known-errors.md#PICdb) | [<span class="sev sev-high">2 high</span>](quality/source-system-change.md#PICdb) | · | [<span class="sev sev-high">2 high</span>](quality/events-outside-stay.md#PICdb) | [<span class="sev sev-medium">4 medium</span>](quality/documentation-drift.md#PICdb) |
 | [Zigong](../datasets/Zigong.md) | [<span class="sev sev-high">4 high</span>](quality/known-errors.md#Zigong) | · | · | [<span class="sev sev-medium">2 medium</span>](quality/events-outside-stay.md#Zigong) | [<span class="sev sev-high">5 high</span>](quality/documentation-drift.md#Zigong) |
-| [EHRSHOT](../datasets/EHRSHOT.md) | [<span class="sev sev-medium">5 medium</span>](quality/known-errors.md#EHRSHOT) | · | · | [<span class="sev sev-medium">2 medium</span>](quality/events-outside-stay.md#EHRSHOT) | [<span class="sev sev-medium">4 medium</span>](quality/documentation-drift.md#EHRSHOT) |
-| [INSPECT](../datasets/INSPECT.md) | [<span class="sev sev-high">3 high</span>](quality/known-errors.md#INSPECT) | · | · | [<span class="sev sev-medium">1 medium</span>](../findings/INSPECT-Q004.md) | [<span class="sev sev-medium">4 medium</span>](quality/documentation-drift.md#INSPECT) |
+| [EHRSHOT](../datasets/EHRSHOT.md) | [<span class="sev sev-low">4 low</span>](quality/known-errors.md#EHRSHOT) | · | · | [<span class="sev sev-medium">2 medium</span>](quality/events-outside-stay.md#EHRSHOT) | [<span class="sev sev-medium">4 medium</span>](quality/documentation-drift.md#EHRSHOT) |
+| [INSPECT](../datasets/INSPECT.md) | [<span class="sev sev-high">2 high</span>](quality/known-errors.md#INSPECT) | · | · | [<span class="sev sev-medium">1 medium</span>](../findings/INSPECT-Q004.md) | [<span class="sev sev-medium">4 medium</span>](quality/documentation-drift.md#INSPECT) |
 | [MedAlign](../datasets/MedAlign.md) | · | · | · | · | [<span class="sev sev-low">2 low</span>](quality/documentation-drift.md#MedAlign) |
 | [Synthetic-SNUH](../datasets/Synthetic-SNUH.md) | · | · | [<span class="sev sev-high">7 high</span>](quality/synthetic-fidelity.md#Synthetic-SNUH) | · | · |
 | [Synthetic K-MIMIC](../datasets/K-MIMIC.md) | [<span class="sev sev-medium">2 medium</span>](quality/known-errors.md#K-MIMIC) | · | [<span class="sev sev-high">6 high</span>](quality/synthetic-fidelity.md#K-MIMIC) | [<span class="sev sev-high">2 high</span>](quality/events-outside-stay.md#K-MIMIC) | [<span class="sev sev-medium">2 medium</span>](quality/documentation-drift.md#K-MIMIC) |
@@ -158,8 +158,8 @@ Each cell gives the number of findings and the worst severity among them. A cell
 | [ALOTT](../datasets/ALOTT.md) | [<span class="sev sev-high">2 high</span>](structure/stay-definition.md#ALOTT) |
 | [PIC](../datasets/PICdb.md) | [<span class="sev sev-high">3 high</span>](structure/stay-definition.md#PICdb) |
 | [Zigong](../datasets/Zigong.md) | [<span class="sev sev-high">5 high</span>](structure/stay-definition.md#Zigong) |
-| [EHRSHOT](../datasets/EHRSHOT.md) | [<span class="sev sev-high">6 high</span>](structure/stay-definition.md#EHRSHOT) |
-| [INSPECT](../datasets/INSPECT.md) | [<span class="sev sev-high">3 high</span>](structure/stay-definition.md#INSPECT) |
+| [EHRSHOT](../datasets/EHRSHOT.md) | [<span class="sev sev-high">7 high</span>](structure/stay-definition.md#EHRSHOT) |
+| [INSPECT](../datasets/INSPECT.md) | [<span class="sev sev-high">4 high</span>](structure/stay-definition.md#INSPECT) |
 | [MedAlign](../datasets/MedAlign.md) | [<span class="sev sev-medium">1 medium</span>](../findings/MedAlign-L003.md) |
 | [Synthetic-SNUH](../datasets/Synthetic-SNUH.md) | [<span class="sev sev-high">2 high</span>](structure/stay-definition.md#Synthetic-SNUH) |
 | [Synthetic K-MIMIC](../datasets/K-MIMIC.md) | [<span class="sev sev-high">1 high</span>](../findings/K-MIMIC-T001.md) |

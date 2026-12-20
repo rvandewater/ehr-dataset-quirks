@@ -250,7 +250,9 @@ links:
 - from: EHRSHOT-Q004
   to: INSPECT-Q004
   relation: same_as
-  note: STARR-OMOP decedents have records long after the recorded death date.
+  note: >-
+    STARR-OMOP decedents have records long after the recorded death date, almost all administrative (60-day
+    observation-period tail, History and Orders Only encounters).
 - from: EHRSHOT-Q004
   to: MOVER-Q009
   relation: related_to

@@ -1,6 +1,6 @@
 # EHR dataset quirks
 
-> Sourced catalogue of the particularities (information leakage, missing data, time representation, coding, data quality, ETL choices, MEDS-DEV status, task-definition support) of public and credentialed EHR datasets that have ETLs to the Medical Event Data Standard (MEDS). Every finding is a record with a stable ID, problems (tags), severity, evidence records and a verification status. 21 datasets, 1012 findings, 1704 evidence records, last checked 2026-12-19.
+> Sourced catalogue of the particularities (information leakage, missing data, time representation, coding, data quality, ETL choices, MEDS-DEV status, task-definition support) of public and credentialed EHR datasets that have ETLs to the Medical Event Data Standard (MEDS). Every finding is a record with a stable ID, problems (tags), severity, evidence records and a verification status. 21 datasets, 1012 findings, 1706 evidence records, last checked 2026-12-20.
 
 Use `api/findings.json` for all findings, `api/datasets/<id>.json` for one dataset, `api/matrix.json` for the dataset × problem status, `api/tasks.json` and `api/capabilities.json` for task definition, `api/graph.json` or `api/graph.jsonld` for the whole graph, and `llms-full.txt` for everything as plain text. `not-assessed` and a missing capability record mean unknown. Findings marked `inferred` were concluded from code, not stated in a source.
 
@@ -109,12 +109,12 @@ Given an ACES task configuration and a target dataset, look up, in this order:
 - [coding:standard-vocab](problems/coding/standard-vocab/): Whether LOINC, SNOMED CT, RxNorm, ATC or OMOP concepts are available, and how completely. (55 findings)
 - [coding:free-text](problems/coding/free-text/): Free-text or semi-structured fields used as codes, and content in languages other than English. (40 findings)
 - [coding:value-conventions](problems/coding/value-conventions/): Value encodings that need care, such as categorical values as numbers, numbers as text, rates versus amounts. (96 findings)
-- [quality:known-errors](problems/quality/known-errors/): Documented data errors such as implausible values, duplicates, inconsistent records. (105 findings)
+- [quality:known-errors](problems/quality/known-errors/): Documented data errors such as implausible values, duplicates, inconsistent records. (103 findings)
 - [quality:source-system-change](problems/quality/source-system-change/): A change of EHR or ICU system, or of recording practice, within the data period. (19 findings)
 - [quality:synthetic-fidelity](problems/quality/synthetic-fidelity/): What a synthetic dataset's generator does not preserve from real records. (13 findings)
 - [quality:events-outside-stay](problems/quality/events-outside-stay/): Events recorded before admission, after discharge or after death. (27 findings)
 - [quality:documentation-drift](problems/quality/documentation-drift/): Official documentation, papers and code disagree with each other or with the released data. (55 findings)
-- [structure:stay-definition](problems/structure/stay-definition/): How patients, hospital admissions and ICU stays are defined, and how transfers and readmissions are represented. (79 findings)
+- [structure:stay-definition](problems/structure/stay-definition/): How patients, hospital admissions and ICU stays are defined, and how transfers and readmissions are represented. (81 findings)
 - [etl:known-bug](problems/etl/known-bug/): An open or recently fixed bug in the MEDS ETL that changes its output. (31 findings)
 - [etl:design-choice](problems/etl/design-choice/): A decision of the ETL that changes what the data mean. (154 findings)
 - [etl:version-drift](problems/etl/version-drift/): Differences between versions of an ETL, or between the version a benchmark pins and the latest release. (66 findings)

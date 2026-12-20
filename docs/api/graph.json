@@ -1,6 +1,6 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-19",
+ "last_checked": "2026-12-20",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "node_types": [
   "Dataset",
@@ -12939,7 +12939,7 @@
    "url": "https://starr.stanford.edu/data-types/death-data",
    "source": "starr.stanford.edu",
    "accessed": "2026-12-19",
-   "description": "Epic holds a 'known decedent' and a 'possibly decedent' death record. SHC adds an externally reported date of death from the California public death file when the matching score is high enough, unless a date exists. STARR also includes the SSA Limited Access Death Master File. 'Any patient matching algorithm is expected to make mistakes'; 'We recommend that this data be used with extreme caution.'"
+   "description": "Epic holds a 'known decedent' and a 'possibly decedent' death record. SHC adds an externally reported date of death from the California public death file when the matching score is high enough, unless a date exists. STARR also includes the SSA Limited Access Death Master File. 'Any patient matching algorithm is expected to make mistakes'; 'We recommend that this data be used with extreme caution.' The page describes STARR's identified data sources; it does not say which of them reach the de-identified OMOP releases. The technical specification (EV-1719) builds the de-identified death table from Epic only, so the California file and SSA matching described here do not apply to EHRSHOT or INSPECT."
   },
   {
    "id": "evidence:EV-1700",
@@ -12999,6 +12999,29 @@
    "source_date": "2026-12-19",
    "accessed": "2026-12-19",
    "description": "With the billing guard the new-diagnosis-after-discharge tasks have 1.1 to 1.7 times as many positives: 'a diagnosis billed for a stay now sits at the stay's end, likely after the discharges of the same-day inpatient appointments inside the stay'."
+  },
+  {
+   "id": "evidence:EV-1719",
+   "type": "Evidence",
+   "label": "STARR-OMOP Documentation: Technical Specifications (November 2025)",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/EHRSHOT/#EV-1719",
+   "evidence_type": "docs",
+   "url": "https://docs.google.com/document/d/1wC_ikzVahKUQuGSod4OfFKVPfedAnqO-tDHjo4O2ygY",
+   "source": "docs.google.com",
+   "source_date": "2025-11-05",
+   "accessed": "2026-12-20",
+   "description": "Death: 'A record is created in the death table for each record in the EPIC Clarity patient table where the death date is populated.' De-identification: a jitter 'unique per patient' is 'applied to every event for the given patient', which 'preserves timeline'; for the confidential (fka de-id) dataset 'time jitter of plus or minus 30 days, never zero', with 'the same jitter for the date of birth, date of death and the hospital events'. December 2023 release (1.50): observation_period end is the earliest of date of death + 60 days ('a CDM convention to allow events after death (autopsy, final notes, etc)'), last clinical event + 60 days and the data pull date. March 2024 release (1.63): SSA Limited Access Death Master File data is part of the identified OMOP dataset (_death_data_external column). The document calls itself accessible with a Stanford SUNetID; the link opened without one."
+  },
+  {
+   "id": "evidence:EV-1720",
+   "type": "Evidence",
+   "label": "STARR: Methods (de-identification)",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/EHRSHOT/#EV-1720",
+   "evidence_type": "docs",
+   "url": "https://starr.stanford.edu/methods",
+   "source": "starr.stanford.edu",
+   "accessed": "2026-12-20",
+   "description": "'The event dates including DoB are consistently jittered by plus or minus 30 days, never zero', to preserve a patient's event timeline; the range was reduced from 90 to 30 days in 2020."
   },
   {
    "id": "evidence:EV-0527",
@@ -44211,23 +44234,23 @@
   {
    "id": "finding:EHRSHOT-Q004",
    "type": "Finding",
-   "label": "Records continue long after MEDS_DEATH for nearly every decedent; labs follow the death date in a third to half",
+   "label": "Nearly every decedent has records long after MEDS_DEATH, almost all administrative (60-day observation-period tail, History and Orders Only encounters)",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/EHRSHOT-Q004/",
    "notation": "EHRSHOT-Q004",
-   "description": "An aggregate check of an OMOP_MEDS 0.8.0 build (counts below 10 suppressed) found records more than a day after MEDS_DEATH for 98% of the 680 decedents. More than 30 days after death: the observation-period end (95% of decedents), drug-exposure end dates (67%; drug starts 3%), LOINC-coded measurements or observations (49%), provider-specialty and visit-specialty events (30-35%), SNOMED-coded records (29%) and condition onsets (13%). A new standard-concept visit starts for only 2%. INSPECT-OMOP and EHRShot-OMOP, both from STARR-OMOP, show the same pattern. The ETL takes MEDS_DEATH from death.death_datetime or death_date, so the gap is in the source. Part of it is benign: observation-period ends and planned drug-exposure ends. Lab and other measurement records more than a month after death are harder to explain: either the death date or the dates of those records are off. STARR draws deaths from Epic, the California death file and the SSA death master file, matched by algorithm, and jitters the death date in de-identified data. Which of these causes the gap is not documented.",
+   "description": "An aggregate check of an OMOP_MEDS 0.8.0 build (counts below 10 suppressed) found records more than 30 days after MEDS_DEATH for 660 of the 680 decedents. Of the decedents, more than 30 days after death: the observation-period end (98%), drug-exposure end dates (69%), a visit start (63%), LOINC-coded records (50%) and drug-exposure starts (3%). The visits are administrative encounters coded Medicare Specialty//A0 (73% 'History', 20% 'Hx Scan') and NUCC//251B00000X (85% 'Orders Only', 15% 'Reconciled Outside Data'), the same types as in INSPECT-OMOP; Visit// codes alone show only 2%. The LOINC records are note-type codes and observations, not lab results: fewer than 10 decedents have a LOINC lab result after death, and 2.8% have any lab result after death. Clinical records after death are rare: fewer than 10 decedents have a clinical visit, a CTPA or an ICU stay starting after death. The observation-period end lies exactly 60 days after death for nearly everyone. That is STARR-OMOP's documented rule (death + 60 days, a CDM convention to allow events after death such as final notes). Deaths come from Epic only: the STARR-OMOP technical specification (November 2025) builds the death table from Epic Clarity, the SSA death file is part of the identified dataset only and its column is empty in this release, and every death row has type 32817 (EHR). The STARR 'Death data' page, which describes California death-file and SSA matching, is about STARR's identified data and does not apply to this de-identified release. STARR shifts each patient's dates by one random offset of ±30 days, never zero, the death date included, and EHRSHOT's further shift into 2100-2200 is also one offset per patient (EHRSHOT-L002). Date shifting therefore keeps the timeline and cannot put records after a death; death dates are as reliable as Epic's. The risk for tasks is diagnoses in Orders Only encounters after death, which 10-13% of decedents have in the two STARR-OMOP releases: they can trigger or label diagnosis-based tasks. The ICU mortality tasks are barely affected.",
    "severity": "medium",
    "scope": "dataset",
    "verification": "inferred",
-   "date_checked": "2026-12-19",
+   "date_checked": "2026-12-20",
    "category": "Data quality",
-   "mitigation": "Do not use MEDS_DEATH as the end of follow-up, and do not read events after it as survival. Discount observation-period and drug-exposure end events when looking for activity after a death. Treat death dates as uncertain by weeks to months in mortality labels.",
+   "mitigation": "Do not read records after MEDS_DEATH as survival or as care, and end follow-up at MEDS_DEATH, not at the observation-period end (death + 60 days). For diagnosis-based tasks, drop events dated after MEDS_DEATH before extraction, or exclude triggers and outcomes that fall after a death. Do not widen the uncertainty of death dates beyond their date-only resolution.",
    "etl_version": "OMOP_MEDS 0.8.0"
   },
   {
-   "id": "table:EHRSHOT/measurement",
+   "id": "table:EHRSHOT/observation_period",
    "type": "Table",
-   "label": "measurement",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/EHRSHOT/#table-measurement"
+   "label": "observation_period",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/EHRSHOT/#table-observation_period"
   },
   {
    "id": "table:EHRSHOT/drug_exposure",
@@ -44236,10 +44259,10 @@
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/EHRSHOT/#table-drug_exposure"
   },
   {
-   "id": "table:EHRSHOT/observation_period",
+   "id": "table:EHRSHOT/observation",
    "type": "Table",
-   "label": "observation_period",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/EHRSHOT/#table-observation_period"
+   "label": "observation",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/EHRSHOT/#table-observation"
   },
   {
    "id": "finding:EHRSHOT-Q001",
@@ -44719,29 +44742,17 @@
   {
    "id": "finding:INSPECT-Q004",
    "type": "Finding",
-   "label": "Records continue long after MEDS_DEATH for nearly every decedent; labs follow the death date in a third to half",
+   "label": "Nearly every decedent has records long after MEDS_DEATH, almost all administrative (60-day observation-period tail, History and Orders Only encounters)",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPECT-Q004/",
    "notation": "INSPECT-Q004",
-   "description": "An aggregate check of an OMOP_MEDS 0.8.0 build (counts below 10 suppressed) found records more than a day after MEDS_DEATH for 99% of the 3,148 decedents. More than 30 days after death: the observation-period end (96% of decedents), drug-exposure end dates (78%; drug starts 5%), LOINC-coded measurements or observations (37%) and ICD diagnosis onsets (4-6%). 56% have a new visit, mostly the Stanford encounter types 'Reconciled Outside Data' (38%), 'History' (14%) and 'Orders Only' (9%). INSPECT-OMOP and EHRShot-OMOP, both from STARR-OMOP, show the same pattern. The ETL takes MEDS_DEATH from death.death_datetime or death_date, so the gap is in the source. Part of it is benign: observation-period ends and planned drug-exposure ends. Lab and other measurement records more than a month after death are harder to explain: either the death date or the dates of those records are off. STARR draws deaths from Epic, the California death file and the SSA death master file, matched by algorithm, and jitters the death date in de-identified data. Which of these causes the gap is not documented.",
+   "description": "An aggregate check of an OMOP_MEDS 0.8.0 build (counts below 10 suppressed) found records more than 30 days after MEDS_DEATH for 3,082 of the 3,148 decedents. Of the decedents, more than 30 days after death: the observation-period end (98%), drug-exposure end dates (79%), a visit start (58%), LOINC-coded records (37%) and drug-exposure starts (5%). The records after death sit in administrative encounters: 92% of the observations in 'History' encounters, 81% of the diagnoses in 'Orders Only' encounters and 61% of the drug starts in 'Refill' encounters, and 44% of the notes have no visit at all. The LOINC records are note-type codes and observations, not lab results: fewer than 10 decedents have a LOINC lab result after death, and 1.2% have any lab result after death. Clinical records after death are rare: 17 decedents have a clinical visit starting after death, and fewer than 10 a CTPA or an ICU stay. The observation-period end lies exactly 60 days after death for nearly everyone. That is STARR-OMOP's documented rule (death + 60 days, a CDM convention to allow events after death such as final notes). Deaths come from Epic only: the STARR-OMOP technical specification (November 2025) builds the death table from Epic Clarity, the SSA death file is part of the identified dataset only and its column is empty in this release, and every death row has type 32817 (EHR). The STARR 'Death data' page, which describes California death-file and SSA matching, is about STARR's identified data and does not apply to this de-identified release. STARR shifts each patient's dates by one random offset of ±30 days, never zero, the death date included, so date shifting keeps the timeline and cannot put records after a death; death dates are as reliable as Epic's. The risk for tasks is diagnoses in Orders Only encounters after death, which 10-13% of decedents have in the two STARR-OMOP releases: they can trigger or label diagnosis-based tasks. The ICU and CTPA mortality tasks are barely affected.",
    "severity": "medium",
    "scope": "dataset",
    "verification": "inferred",
-   "date_checked": "2026-12-19",
+   "date_checked": "2026-12-20",
    "category": "Data quality",
-   "mitigation": "Do not use MEDS_DEATH as the end of follow-up, and do not read events after it as survival. Discount observation-period and drug-exposure end events when looking for activity after a death. Treat death dates as uncertain by weeks to months in mortality labels.",
+   "mitigation": "Do not read records after MEDS_DEATH as survival or as care, and end follow-up at MEDS_DEATH, not at the observation-period end (death + 60 days). For diagnosis-based tasks, drop events dated after MEDS_DEATH before extraction, or exclude triggers and outcomes that fall after a death. Do not widen the uncertainty of death dates beyond their date-only resolution.",
    "etl_version": "OMOP_MEDS 0.8.0"
-  },
-  {
-   "id": "table:INSPECT/measurement",
-   "type": "Table",
-   "label": "measurement",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/INSPECT/#table-measurement"
-  },
-  {
-   "id": "table:INSPECT/drug_exposure",
-   "type": "Table",
-   "label": "drug_exposure",
-   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/INSPECT/#table-drug_exposure"
   },
   {
    "id": "table:INSPECT/observation_period",
@@ -44754,6 +44765,24 @@
    "type": "Table",
    "label": "visit_occurrence",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/INSPECT/#table-visit_occurrence"
+  },
+  {
+   "id": "table:INSPECT/condition_occurrence",
+   "type": "Table",
+   "label": "condition_occurrence",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/INSPECT/#table-condition_occurrence"
+  },
+  {
+   "id": "table:INSPECT/drug_exposure",
+   "type": "Table",
+   "label": "drug_exposure",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/INSPECT/#table-drug_exposure"
+  },
+  {
+   "id": "table:INSPECT/observation",
+   "type": "Table",
+   "label": "observation",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/INSPECT/#table-observation"
   },
   {
    "id": "finding:INSPECT-Q002",
@@ -119463,26 +119492,6 @@
   {
    "source": "dataset:EHRSHOT",
    "relation": "has_table",
-   "target": "table:EHRSHOT/measurement"
-  },
-  {
-   "source": "finding:EHRSHOT-Q004",
-   "relation": "about",
-   "target": "table:EHRSHOT/measurement"
-  },
-  {
-   "source": "dataset:EHRSHOT",
-   "relation": "has_table",
-   "target": "table:EHRSHOT/drug_exposure"
-  },
-  {
-   "source": "finding:EHRSHOT-Q004",
-   "relation": "about",
-   "target": "table:EHRSHOT/drug_exposure"
-  },
-  {
-   "source": "dataset:EHRSHOT",
-   "relation": "has_table",
    "target": "table:EHRSHOT/observation_period"
   },
   {
@@ -119497,8 +119506,33 @@
   },
   {
    "source": "finding:EHRSHOT-Q004",
-   "relation": "instance_of",
-   "target": "problem:leakage:death-source"
+   "relation": "about",
+   "target": "table:EHRSHOT/condition_occurrence"
+  },
+  {
+   "source": "dataset:EHRSHOT",
+   "relation": "has_table",
+   "target": "table:EHRSHOT/drug_exposure"
+  },
+  {
+   "source": "finding:EHRSHOT-Q004",
+   "relation": "about",
+   "target": "table:EHRSHOT/drug_exposure"
+  },
+  {
+   "source": "dataset:EHRSHOT",
+   "relation": "has_table",
+   "target": "table:EHRSHOT/observation"
+  },
+  {
+   "source": "finding:EHRSHOT-Q004",
+   "relation": "about",
+   "target": "table:EHRSHOT/observation"
+  },
+  {
+   "source": "finding:EHRSHOT-Q004",
+   "relation": "about",
+   "target": "table:EHRSHOT/note"
   },
   {
    "source": "finding:EHRSHOT-Q004",
@@ -119508,7 +119542,12 @@
   {
    "source": "finding:EHRSHOT-Q004",
    "relation": "instance_of",
-   "target": "problem:quality:known-errors"
+   "target": "problem:structure:stay-definition"
+  },
+  {
+   "source": "finding:EHRSHOT-Q004",
+   "relation": "instance_of",
+   "target": "problem:leakage:death-source"
   },
   {
    "source": "finding:EHRSHOT-Q004",
@@ -119532,8 +119571,23 @@
   },
   {
    "source": "finding:EHRSHOT-Q004",
+   "relation": "supported_by",
+   "target": "evidence:EV-1719"
+  },
+  {
+   "source": "finding:EHRSHOT-Q004",
+   "relation": "supported_by",
+   "target": "evidence:EV-1720"
+  },
+  {
+   "source": "finding:EHRSHOT-Q004",
    "relation": "affects",
-   "target": "taskgroup:mortality/fixed_horizon"
+   "target": "taskgroup:disease_progression"
+  },
+  {
+   "source": "finding:EHRSHOT-Q004",
+   "relation": "affects",
+   "target": "taskgroup:new_diagnosis"
   },
   {
    "source": "finding:EHRSHOT-Q004",
@@ -119549,6 +119603,11 @@
    "source": "finding:EHRSHOT-Q004",
    "relation": "related_to",
    "target": "finding:EHRSHOT-T007"
+  },
+  {
+   "source": "finding:EHRSHOT-Q004",
+   "relation": "related_to",
+   "target": "finding:EHRSHOT-L002"
   },
   {
    "source": "finding:EHRSHOT-Q001",
@@ -121033,26 +121092,6 @@
   {
    "source": "dataset:INSPECT",
    "relation": "has_table",
-   "target": "table:INSPECT/measurement"
-  },
-  {
-   "source": "finding:INSPECT-Q004",
-   "relation": "about",
-   "target": "table:INSPECT/measurement"
-  },
-  {
-   "source": "dataset:INSPECT",
-   "relation": "has_table",
-   "target": "table:INSPECT/drug_exposure"
-  },
-  {
-   "source": "finding:INSPECT-Q004",
-   "relation": "about",
-   "target": "table:INSPECT/drug_exposure"
-  },
-  {
-   "source": "dataset:INSPECT",
-   "relation": "has_table",
    "target": "table:INSPECT/observation_period"
   },
   {
@@ -121071,9 +121110,39 @@
    "target": "table:INSPECT/visit_occurrence"
   },
   {
+   "source": "dataset:INSPECT",
+   "relation": "has_table",
+   "target": "table:INSPECT/condition_occurrence"
+  },
+  {
    "source": "finding:INSPECT-Q004",
-   "relation": "instance_of",
-   "target": "problem:leakage:death-source"
+   "relation": "about",
+   "target": "table:INSPECT/condition_occurrence"
+  },
+  {
+   "source": "dataset:INSPECT",
+   "relation": "has_table",
+   "target": "table:INSPECT/drug_exposure"
+  },
+  {
+   "source": "finding:INSPECT-Q004",
+   "relation": "about",
+   "target": "table:INSPECT/drug_exposure"
+  },
+  {
+   "source": "dataset:INSPECT",
+   "relation": "has_table",
+   "target": "table:INSPECT/observation"
+  },
+  {
+   "source": "finding:INSPECT-Q004",
+   "relation": "about",
+   "target": "table:INSPECT/observation"
+  },
+  {
+   "source": "finding:INSPECT-Q004",
+   "relation": "about",
+   "target": "table:INSPECT/note"
   },
   {
    "source": "finding:INSPECT-Q004",
@@ -121083,7 +121152,12 @@
   {
    "source": "finding:INSPECT-Q004",
    "relation": "instance_of",
-   "target": "problem:quality:known-errors"
+   "target": "problem:structure:stay-definition"
+  },
+  {
+   "source": "finding:INSPECT-Q004",
+   "relation": "instance_of",
+   "target": "problem:leakage:death-source"
   },
   {
    "source": "finding:INSPECT-Q004",
@@ -121107,8 +121181,23 @@
   },
   {
    "source": "finding:INSPECT-Q004",
+   "relation": "supported_by",
+   "target": "evidence:EV-1719"
+  },
+  {
+   "source": "finding:INSPECT-Q004",
+   "relation": "supported_by",
+   "target": "evidence:EV-1720"
+  },
+  {
+   "source": "finding:INSPECT-Q004",
    "relation": "affects",
-   "target": "taskgroup:mortality/fixed_horizon"
+   "target": "taskgroup:disease_progression"
+  },
+  {
+   "source": "finding:INSPECT-Q004",
+   "relation": "affects",
+   "target": "taskgroup:new_diagnosis"
   },
   {
    "source": "finding:INSPECT-Q004",
@@ -128922,7 +129011,7 @@
    "source": "finding:EHRSHOT-Q004",
    "relation": "same_as",
    "target": "finding:INSPECT-Q004",
-   "note": "STARR-OMOP decedents have records long after the recorded death date."
+   "note": "STARR-OMOP decedents have records long after the recorded death date, almost all administrative (60-day observation-period tail, History and Orders Only encounters)."
   },
   {
    "source": "finding:EHRSHOT-Q004",
@@ -156256,7 +156345,7 @@
    "target": "capability:death",
    "status": "supported-with-caveat",
    "code_pattern": "Condition Type/OMOP4822053 | MEDS_DEATH",
-   "caveats": "Date-only, at end of day; 680 death rows; source of deaths undocumented.",
+   "caveats": "Date-only, at end of day; 680 death rows; deaths from Epic only (STARR-OMOP technical specification).",
    "verification": "verified",
    "supported_by": [
     "EV-0860",

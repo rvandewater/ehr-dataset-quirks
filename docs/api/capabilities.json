@@ -1,6 +1,6 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-19",
+ "last_checked": "2026-12-20",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "statuses": [
   "not-possible",
@@ -1766,7 +1766,7 @@
     "EHRSHOT": {
      "status": "supported-with-caveat",
      "code_pattern": "Condition Type/OMOP4822053 | MEDS_DEATH",
-     "caveats": "Date-only, at end of day; 680 death rows; source of deaths undocumented.",
+     "caveats": "Date-only, at end of day; 680 death rows; deaths from Epic only (STARR-OMOP technical specification).",
      "verification": "verified",
      "supported_by": [
       "EV-0860",
