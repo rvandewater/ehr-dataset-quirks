@@ -33,7 +33,7 @@ Every dataset with a MEDS ETL or a MEDS-DEV entry that was found on 2026-12-08. 
 
 | Dataset | Latest version | Host | MEDS ETL (latest release) | MEDS-DEV entry | Findings | High |
 |---|---|---|---|---|---|---|
-| [INSPIRE](INSPIRE.md) | 1.4.2 | PhysioNet | rvandewater/INSPIRE_MEDS (1.3.0) | INSPIRE | 47 | 12 |
+| [INSPIRE](INSPIRE.md) | 1.4.2 | PhysioNet | rvandewater/INSPIRE_MEDS (1.3.0) | INSPIRE | 48 | 12 |
 | [MOVER](MOVER.md) | unversioned (DOI 10.24432/C5VS5G) | UC Irvine (mover.ics.uci.edu) | HowieRosier/MOVER_MEDS (0.1.0) | MOVER | 54 | 7 |
 
 ## Emergency department
@@ -47,13 +47,13 @@ Every dataset with a MEDS ETL or a MEDS-DEV entry that was found on 2026-12-08. 
 | Dataset | Latest version | Host | MEDS ETL (latest release) | MEDS-DEV entry | Findings | High |
 |---|---|---|---|---|---|---|
 | [CDSL](CDSL.md) | 1.0.0 | PhysioNet | rvandewater/CDSL_MEDS (0.4.0) | CDSL | 42 | 11 |
-| [ALOTT](ALOTT.md) | 1.0.0 | PhysioNet | rvandewater/ALOTT_MEDS (0.2.0) | ALOTT | 37 | 9 |
+| [ALOTT](ALOTT.md) | 1.0.0 | PhysioNet | rvandewater/ALOTT_MEDS (0.2.0) | ALOTT | 38 | 9 |
 
 ## Longitudinal (OMOP-based, Stanford)
 
 | Dataset | Latest version | Host | MEDS ETL (latest release) | MEDS-DEV entry | Findings | High |
 |---|---|---|---|---|---|---|
-| [EHRSHOT](EHRSHOT.md) | v3.2 (OMOP tables, per MEDS-DEV); MEDS release EHRSHOT_MEDS.zip | Redivis (Stanford) | none for the native MEDS release (som-shahlab/ehrshot-benchmark); rvandewater/OMOP_MEDS for the OMOP release (OMOP_MEDS v0.7.0) | EHRShot, EHRShot-OMOP | 45 | 8 |
+| [EHRSHOT](EHRSHOT.md) | v3.2 (OMOP tables, per MEDS-DEV); MEDS release EHRSHOT_MEDS.zip | Redivis (Stanford) | none for the native MEDS release (som-shahlab/ehrshot-benchmark); rvandewater/OMOP_MEDS for the OMOP release (OMOP_MEDS v0.7.0) | EHRShot, EHRShot-OMOP | 46 | 8 |
 | [INSPECT](INSPECT.md) | v1.2 (per MEDS-DEV) | Redivis / Stanford AIMI | Medical-Event-Data-Standard/meds_etl (meds_etl_omop); rvandewater/OMOP_MEDS (meds_etl 0.3.11; OMOP_MEDS v0.7.0) | INSPECT, INSPECT-OMOP | 28 | 7 |
 | [MedAlign](MedAlign.md) | v1.3 | Redivis (Stanford) | no dedicated ETL; OMOP route (meds_etl_omop / OMOP_MEDS) | none | 20 | 3 |
 

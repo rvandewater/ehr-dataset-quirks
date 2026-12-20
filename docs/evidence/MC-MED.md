@@ -8,7 +8,7 @@ description: Evidence records for MC-MED.
 
 # Evidence: MC-MED
 
-108 records for [MC-MED](../datasets/MC-MED.md). Dates are those of the source and of access.
+109 records for [MC-MED](../datasets/MC-MED.md). Dates are those of the source and of access.
 
 ### EV-1049 · PhysioNet: Multimodal Clinical Monitoring in the Emergency Department (MC-MED) v1.0.1 { #EV-1049 }
 
@@ -873,3 +873,11 @@ Used by: [MC-MED](../datasets/MC-MED.md) not affected by [Outcome information in
 Labs and radiology are placed at result time, not order time, so results are not visible before they were reported.
 
 Used by: [MC-MED](../datasets/MC-MED.md) not affected by [Measurement time versus recording time](../problems/time/charttime-vs-storetime.md)
+
+### EV-1715 · MEDS-DEV#689: MC-MED past-medical-history and home-medication lists reveal whether a patient returns { #EV-1715 }
+
+*issue* · Medical-Event-Data-Standard/MEDS-DEV, dated 2026-12-20 · accessed 2026-12-20 · <https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/689>
+
+Filed from aggregates of MC-MED-MEDS 0.4.0: among discharge rows whose patient returns to the ED within a year, 35.2% have a home-medication start dated during the index stay, against below 0.1% for patients who never return. Readmission, new-diagnosis-after-discharge and post-discharge tasks let a model learn 'will come back'; suggests dropping PMH/HOME_MEDICATION from inputs or noting the leak. Open.
+
+Used by: supports [MC-MED-L005](../findings/MC-MED-L005.md) (PMH and home-medication entries dated at or just after a visit appear mostly for patients who later returned)

@@ -128,7 +128,7 @@ Evidence: [EV-1232](../evidence/CDSL.md#EV-1232) ([rvandewater/CDSL_MEDS@0993df8
 
 ICD-10-CM only, primary and secondary per admission (diagnosis_rank column), dotted codes; 26 events carry IMO placeholder values.
 
-Limited by: [ALOTT-C001](../findings/ALOTT-C001.md) Diagnoses are ICD-10-CM only, as primary and secondary lists; about 4% of cells hold several codes
+Limited by: [ALOTT-C001](../findings/ALOTT-C001.md) Diagnoses are ICD-10-CM only, as primary and secondary lists; about 4% of cells hold several codes; [ALOTT-M007](../findings/ALOTT-M007.md) About two diagnoses per stay: one primary and one secondary, so chronic and secondary conditions are rarely coded
 
 Evidence: [EV-1265](../evidence/ALOTT.md#EV-1265) ([rvandewater/ALOTT_MEDS@c040534: src/ALOTT_MEDS/event_configs.yaml#L93-L135](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/src/ALOTT_MEDS/event_configs.yaml#L93-L135)), [EV-1298](../evidence/ALOTT.md#EV-1298) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/ALOTT/predicates.yaml#L522-L526](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/ALOTT/predicates.yaml#L522-L526)), [EV-1276](../evidence/ALOTT.md#EV-1276) ([rvandewater/ALOTT_MEDS#23](https://github.com/rvandewater/ALOTT_MEDS/issues/23))
 

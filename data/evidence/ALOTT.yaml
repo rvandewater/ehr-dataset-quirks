@@ -741,3 +741,16 @@ evidence:
   source_date: '2026-12-08'
   accessed: '2026-12-08'
   summary: '''abnormal_lab/vital/hypotension/first_24h: the EMR flowsheet has no blood pressure.'''
+- id: EV-1716
+  type: issue
+  url: https://github.com/rvandewater/ALOTT_MEDS/issues/25
+  title: >-
+    ALOTT_MEDS#25: Emit MEDS_DEATH for stays discharged with the 'discharge deceased patient' order
+  source: rvandewater/ALOTT_MEDS
+  source_date: '2026-12-20'
+  accessed: '2026-12-20'
+  summary: >-
+    ALOTT-MEDS 0.2.0 has no MEDS_DEATH. ORDER//ORDERED//Discharge//10228843 ('DISCHARGE DECEASED PATIENT') sits
+    on 681 of 29,771 discharges, 679 of them the patient's last; 563 of 699 have status Canceled, like most ordinary
+    discharge orders. Stamped 23:59:59, so a predicate-level death catches only 17 rows. Proposes MEDS_DEATH or
+    HOSPITAL_DISCHARGE//DIED at the discharge time. Open.

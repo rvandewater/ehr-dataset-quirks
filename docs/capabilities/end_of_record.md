@@ -38,7 +38,7 @@ Evidence: [EV-0614](../evidence/MIMIC-III.md#EV-0614) ([physionet.org/content/mi
 
 A subject's record ends at hospital discharge (HOSPITAL_DISCHARGE//..., with MEDS_DEATH for deaths). Nothing is observed afterwards, so every outcome is censored there. A few events are stamped later (planned medication stop times: 14.9% of medication events on the demo; ORDER_CANCELLED at unit discharge or later), so 'last event' is not a reliable end marker; use the discharge event.
 
-Limited by: [eICU-L005](../findings/eICU-L005.md) Deaths are recorded only up to hospital discharge; there is no post-discharge follow-up; [eICU-L015](../findings/eICU-L015.md) Events can be stamped after the stay ends, mostly planned medication stop times
+Limited by: [eICU-L005](../findings/eICU-L005.md) Deaths are recorded only up to hospital discharge; there is no post-discharge follow-up; [eICU-L015](../findings/eICU-L015.md) Events can be stamped after the stay ends: 7.3% of stays have records more than a day after their own discharge
 
 Evidence: [EV-0251](../evidence/eICU.md#EV-0251) ([Medical-Event-Data-Standard/eICU_MEDS@afebcb6: docs/data_leakage.md#L90-L95](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/blob/afebcb67053993336c4d26f22533443215f136ea/docs/data_leakage.md#L90-L95)), [EV-0208](../evidence/eICU.md#EV-0208) ([Medical-Event-Data-Standard/eICU_MEDS@afebcb6: src/eICU_MEDS/configs/event_configs.yaml#L148-L158](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/blob/afebcb67053993336c4d26f22533443215f136ea/src/eICU_MEDS/configs/event_configs.yaml#L148-L158))
 
@@ -88,7 +88,7 @@ Evidence: [EV-0942](../evidence/NWICU.md#EV-0942) ([physionet.org/content/nwicu-
 
 No explicit end marker. Diagnoses, ward vitals and medications stop at the discharge after the last operation, labs six months later; death follow-up continues to 2023-06-15 for linked patients. After the last discharge only death is observable.
 
-Limited by: [INSPIRE-S005](../findings/INSPIRE-S005.md) Diagnosis-based tasks treat KCD three-character codes as ICD-10-CM and ignore the short follow-up for non-death events; [INSPIRE-L001](../findings/INSPIRE-L001.md) Death information has two sources with different meaning: EMR in-hospital time and national registration date; [INSPIRE-M008](../findings/INSPIRE-M008.md) Only pre-defined labs within a window around the surgical episodes are included; the window is documented inconsistently
+Limited by: [INSPIRE-S005](../findings/INSPIRE-S005.md) Diagnosis tasks read KCD categories as ICD-10-CM; after discharge, diagnoses come mostly from outpatient visits; [INSPIRE-L001](../findings/INSPIRE-L001.md) Death information has two sources with different meaning: EMR in-hospital time and national registration date; [INSPIRE-M008](../findings/INSPIRE-M008.md) Only pre-defined labs within a window around the surgical episodes are included; the window is documented inconsistently
 
 Evidence: [EV-0980](../evidence/INSPIRE.md#EV-0980) ([physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/)), [EV-0982](../evidence/INSPIRE.md#EV-0982) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L165-L229](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229)), [EV-0994](../evidence/INSPIRE.md#EV-0994) ([rvandewater/INSPIRE_MEDS@eee739f: tests/regression/full_summary_stats.json](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/tests/regression/full_summary_stats.json))
 
@@ -128,7 +128,7 @@ Evidence: [EV-1177](../evidence/CDSL.md#EV-1177) ([rvandewater/CDSL_MEDS@0993df8
 
 No censoring date and no death. A subject's record ends at their last charted event; with per-patient shifts the collection end (November 2020) cannot be located on a patient's timeline, so follow-up after a discharge is unknown.
 
-Limited by: [ALOTT-T010](../findings/ALOTT-T010.md) Records are short: the median span of a subject's events is 105 days; [ALOTT-L001](../findings/ALOTT-L001.md) No death information at all: no death date, no MEDS_DEATH, and no discharge destination that marks a death; [ALOTT-T001](../findings/ALOTT-T001.md) Dates are shifted by a random -180..+180 days per patient; the time of day is kept
+Limited by: [ALOTT-T010](../findings/ALOTT-T010.md) Records are short: the median span of a subject's events is 105 days; [ALOTT-L001](../findings/ALOTT-L001.md) No death date, no MEDS_DEATH and no death destination; only a date-only Epic order, stamped after the discharge, marks in-hospital deaths; [ALOTT-T001](../findings/ALOTT-T001.md) Dates are shifted by a random -180..+180 days per patient; the time of day is kept
 
 Evidence: [EV-1242](../evidence/ALOTT.md#EV-1242) ([physionet.org/content/alott/1.0.0](https://physionet.org/content/alott/1.0.0/)), [EV-1246](../evidence/ALOTT.md#EV-1246) ([rvandewater/ALOTT_MEDS@52bab1c: tests/regression/full_summary_stats.json](https://github.com/rvandewater/ALOTT_MEDS/blob/52bab1c9bdf137d9a478bd0dca07cc9cc4046ed2/tests/regression/full_summary_stats.json))
 

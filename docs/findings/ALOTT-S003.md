@@ -23,6 +23,7 @@ ALOTT is in supported_datasets of readmission/hospital_or_death/30d, whose label
 | ETL version read | 0.2.0 (pinned by MEDS-DEV at ec07466) |
 | Observed in ETL release | [ALOTT_MEDS 0.2.0](../etls.md#ALOTT_MEDS-0.2.0) |
 | Verification | inferred |
+| Upstream issues | [rvandewater/ALOTT_MEDS#25](https://github.com/rvandewater/ALOTT_MEDS/issues/25) (open): Emit MEDS_DEATH for stays discharged with the 'discharge deceased patient' order |
 
 ## Evidence
 
@@ -44,7 +45,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-- Related: [ALOTT-L001](ALOTT-L001.md) ([ALOTT](../datasets/ALOTT.md)) No death information at all: no death date, no MEDS_DEATH, and no discharge destination that marks a death
+- Related: [ALOTT-L001](ALOTT-L001.md) ([ALOTT](../datasets/ALOTT.md)) No death date, no MEDS_DEATH and no death destination; only a date-only Epic order, stamped after the discharge, marks in-hospital deaths
 - Related: [MEDS-DEV-M004](MEDS-DEV-M004.md) ([MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md)) Tasks that need follow-up the dataset lacks can still be listed: only zero-day death follow-up was audited
 - Same problem: [SICdb-L003](SICdb-L003.md) ([SICdb](../datasets/SICdb.md)) MEDS-DEV lists SICdb for mortality horizons that exceed the 1-year-from-admission death follow-up. MEDS-DEV lists the dataset for outcome horizons longer than its follow-up.
 
@@ -81,7 +82,7 @@ Other datasets with findings under [`missing:death-followup`](../problems/missin
 - [HiRID](../datasets/HiRID.md): [HiRID-L002](HiRID-L002.md) Mortality is one flag: alive or dead at ICU discharge; no time of death and nothing after the ICU; [HiRID-S003](HiRID-S003.md) Fixed-horizon mortality at 1 to 7 days still lists HIRID although deaths after ICU discharge are unknown
 - [SICdb](../datasets/SICdb.md): [SICdb-L002](SICdb-L002.md) Death is 1-year mortality from each admission (PDMS, ORBIS and Statistics Austria); later deaths are absent, not censored; [SICdb-L003](SICdb-L003.md) MEDS-DEV lists SICdb for mortality horizons that exceed the 1-year-from-admission death follow-up; [SICdb-L004](SICdb-L004.md) Out-of-hospital deaths of non-Austrian residents are under-ascertained
 - [NWICU](../datasets/NWICU.md): [NWICU-M007](NWICU-M007.md) Deaths outside a Northwestern hospital admission are not collected; dod comes from the hospital record only; [NWICU-S004](NWICU-S004.md) Multi-year outcome windows are listed although observed follow-up after the first event rarely exceeds two years
-- [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-S005](INSPIRE-S005.md) Diagnosis-based tasks treat KCD three-character codes as ICD-10-CM and ignore the short follow-up for non-death events; [INSPIRE-L001](INSPIRE-L001.md) Death information has two sources with different meaning: EMR in-hospital time and national registration date; [INSPIRE-M011](INSPIRE-M011.md) About 2% of patients could not be linked to the death registry and cannot be told apart from survivors
+- [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-S005](INSPIRE-S005.md) Diagnosis tasks read KCD categories as ICD-10-CM; after discharge, diagnoses come mostly from outpatient visits; [INSPIRE-L001](INSPIRE-L001.md) Death information has two sources with different meaning: EMR in-hospital time and national registration date; [INSPIRE-M011](INSPIRE-M011.md) About 2% of patients could not be linked to the death registry and cannot be told apart from survivors
 - [MOVER](../datasets/MOVER.md): [MOVER-M002](MOVER-M002.md) Deaths are in-hospital only: a discharge disposition of Expired or Coroner; there is no death date and no registry linkage; [MOVER-M011](MOVER-M011.md) Follow-up is short: half of the subjects have at most 31 days between first and last event; [MOVER-S002](MOVER-S002.md) Multi-year new-diagnosis tasks are listed although labels only mean 'recorded at a later surgical stay'; [MOVER-S005](MOVER-S005.md) Tasks needing death after discharge are unlisted, but mortality/next_24h/first_24h is listed with under 20 positives
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-L004](MC-MED-L004.md) Deaths are in-hospital only, derived from the discharge disposition; no death date, no registry link; [MC-MED-S003](MC-MED-S003.md) MC-MED was removed from long-horizon mortality tasks but is still listed for 7-day and 365-day death tasks
 - [CDSL](../datasets/CDSL.md): [CDSL-L001](CDSL-L001.md) Death is known only as discharge destination 'Death': in-hospital deaths, no follow-up after discharge; [CDSL-M001](CDSL-M001.md) One hospital stay per subject: no readmissions, no prior history, no outpatient data; [CDSL-S005](CDSL-S005.md) Fixed-horizon mortality (28/90/365 d) was removed for CDSL; shorter horizons were unlisted for size

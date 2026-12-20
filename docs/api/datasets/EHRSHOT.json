@@ -328,6 +328,20 @@
     "findings": [
      "EHRSHOT-S002"
     ]
+   },
+   {
+    "date": "2026-12-20",
+    "repo": "Medical-Event-Data-Standard/MEDS-DEV",
+    "number": 690,
+    "kind": "issue",
+    "state": "open",
+    "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/690",
+    "title": "EHRShot-OMOP: a hospital_discharge predicate that avoids nested and same-day inpatient visits",
+    "takeaway": "Filed from this knowledge base: and(Visit//(IP|ERIP)//end, LOINC//18842-5 discharge summary) keeps 9,381 of 33,096 discharge rows, almost none nested, and 79% of real stays; open at the time of writing.",
+    "findings": [
+     "EHRSHOT-T008",
+     "EHRSHOT-T009"
+    ]
    }
   ],
   "not_affected": [
@@ -1806,7 +1820,7 @@
    "category": "Time and structure",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/EHRSHOT-T008/",
    "title": "60% of inpatient-visit ends lie inside a longer inpatient visit, whose diagnoses then fall 'after discharge'",
-   "statement": "An aggregate check of an OMOP_MEDS 0.8.0 build (counts below 10 suppressed) found 80% of Visit//IP visits on a single day and 33,096 discharge rows (a subject and a Visit//IP or Visit//ERIP end time). 60.5% of the rows lie strictly inside a longer IP or ERIP visit of the same subject. For 51% that enclosing visit ends 1 to 365 days later, a median of 5 days. Only about a third (32.9%) are multi-day visits not nested in another. With billing_leak_guard, the diagnoses billed for the enclosing stay sit at its end. A task triggered at the inner visit's end therefore finds the same hospitalisation's diagnoses in its 'after discharge' window and counts them as new. MEDS-DEV lists no task that uses hospital_discharge on EHRShot-OMOP for this reason. Its README attributes the 1.1-1.7 times more new-diagnosis positives under OMOP_MEDS 0.7.0 to this placement.",
+   "statement": "An aggregate check of an OMOP_MEDS 0.8.0 build (counts below 10 suppressed) found 80% of Visit//IP visits on a single day and 33,096 discharge rows (a subject and a Visit//IP or Visit//ERIP end time). 60.5% of the rows lie strictly inside a longer IP or ERIP visit of the same subject. For 51% that enclosing visit ends 1 to 365 days later, a median of 5 days. Only about a third (32.9%) are multi-day visits not nested in another. With billing_leak_guard, the diagnoses billed for the enclosing stay sit at its end. A task triggered at the inner visit's end therefore finds the same hospitalisation's diagnoses in its 'after discharge' window and counts them as new. MEDS-DEV lists no task that uses hospital_discharge on EHRShot-OMOP for this reason. Its README attributes the 1.1-1.7 times more new-diagnosis positives under OMOP_MEDS 0.7.0 to this placement. On the same build, a diagnosis of a visit already open at the trigger falls in the (1 d, 365 d] window for 53.3% of the rows. ACES can express a cleaner trigger (MEDS-DEV#690): the end of an IP or ERIP visit with a discharge summary (LOINC//18842-5) at the same timestamp, which works because billing_leak_guard moves a discharge summary to its visit's end. It keeps 9,381 rows, fewer than 10 of them inside a visit that ends more than a day later, and an open visit's diagnosis reaches the window for 2.8% of them, as for an ideal list of stays (3.0%). It keeps 79% of the multi-day, non-nested stays, unevenly across years (EHRSHOT-T009).",
    "scope": "dataset",
    "dataset_version": "v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0",
    "etl_version": "OMOP_MEDS 0.8.0",
@@ -1825,10 +1839,12 @@
    "affects_tasks": [
     "new_diagnosis/after_discharge"
    ],
-   "mitigation": "Do not trigger on Visit//IP|ERIP//end alone. Keep only discharges not nested in a longer inpatient visit, or require the window to start after the end of any enclosing visit. With prefer_source, use Stanford's source visit types to keep hospital encounters.",
+   "mitigation": "Do not trigger on Visit//IP|ERIP//end alone. Keep only discharges not nested in a longer inpatient visit, or require the window to start after the end of any enclosing visit. With prefer_source, use Stanford's source visit types to keep hospital encounters. Without it, use hospital_discharge: and(Visit//(IP|ERIP)//end, LOINC//18842-5) (MEDS-DEV#690) and accept the loss of stays whose summary was signed after the visit end.",
    "supported_by": [
     "EV-1703",
-    "EV-1704"
+    "EV-1704",
+    "EV-1717",
+    "EV-1718"
    ],
    "related": [
     {
@@ -1849,7 +1865,7 @@
     }
    ],
    "verification": "inferred",
-   "date_checked": "2026-12-19",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-1703",
@@ -1870,6 +1886,26 @@
      "source_date": "2026-12-19",
      "accessed": "2026-12-19",
      "summary": "With the billing guard the new-diagnosis-after-discharge tasks have 1.1 to 1.7 times as many positives: 'a diagnosis billed for a stay now sits at the stay's end, likely after the discharges of the same-day inpatient appointments inside the stay'."
+    },
+    {
+     "id": "EV-1717",
+     "type": "issue",
+     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/690",
+     "title": "MEDS-DEV#690: EHRShot-OMOP: a hospital_discharge predicate that avoids nested and same-day inpatient visits",
+     "source": "Medical-Event-Data-Standard/MEDS-DEV",
+     "source_date": "2026-12-20",
+     "accessed": "2026-12-20",
+     "summary": "Proposes and(Visit//(IP|ERIP)//end, LOINC//18842-5); on an OMOP_MEDS 0.8.0 build it gives 9,381 rows instead of 33,096, fewer than 10 rows still inside a visit ending more than a day later (51.0% before), an open visit's diagnosis in a later window for 2.8% (53.3% before; ideal stay list 3.0%), and keeps 79% of real stays (93-95% from 2017, 42-73% before 2014). Open. The discharge-summary trigger keeps 79% of real stays: 93-95% from 2017, 42-73% before 2014, 'when summaries were often signed later'."
+    },
+    {
+     "id": "EV-1718",
+     "type": "code",
+     "url": "https://github.com/rvandewater/OMOP_MEDS/blob/d29bc179bd31fb1f318eb9fb3edcb2a4b0c63b68/src/OMOP_MEDS/configs/pre_MEDS/common.yaml#L12-L24",
+     "title": "OMOP_MEDS 0.8.0 configs/pre_MEDS/common.yaml (known_at_visit_end, billing_leak_guard)",
+     "source": "rvandewater/OMOP_MEDS",
+     "source_date": "2026-12-19",
+     "accessed": "2026-12-20",
+     "summary": "Rows known only at their visit's end are moved by billing_leak_guard (on by default) to max(event time, visit end) when their visit has an end; the type concepts include 32824 'EHR discharge summary', and the list (line 232) includes 44814637 'Note Type: Discharge summary'. Discharge summaries are among the rows moved to max(event time, visit end), so a summary dated after the visit end stays where it is."
     }
    ],
    "limits_capabilities": [
@@ -1918,6 +1954,76 @@
      "accessed": "2026-12-09",
      "summary": "move_billing_codes docstring and the list of Clarity billing tables (pat_enc_dx, hsp_acct_dx_list, arpb_transactions). move_to_day_end and _move_date_to_end. move_visit_start_to_first_event_start docstring. move_pre_birth. move_billing_codes. Billing codes at visit start in the Stanford OMOP extract."
     }
+   ]
+  },
+  {
+   "id": "EHRSHOT-T009",
+   "dataset": "EHRSHOT",
+   "dataset_title": "EHRSHOT",
+   "category": "Time and structure",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/EHRSHOT-T009/",
+   "title": "A fifth of inpatient stays have their discharge summary signed after the stay ends, most often in the early years",
+   "statement": "An aggregate check of an OMOP_MEDS 0.8.0 build (counts below 10 suppressed) took as reference the 10,903 IP or ERIP visits that span more than one calendar day and lie inside no other inpatient visit. 8,588 (79%) have a discharge summary note (LOINC//18842-5) exactly at the visit end, where billing_leak_guard puts a summary written by then. Of the other 2,315, 82.5% have a summary on the same visit dated after the visit end (signed later) and 17.5% have none. The share with a summary at the end rises with the (shifted) calendar year: 42% in 2008, 61-73% in 2009-2013, 77-83% in 2014-2016 and 93-95% from 2017. Kept and missed stays have the same length (median 4.1 vs 3.9 days) and the same ERIP share (40%). Note timing therefore reflects documentation practice that changed over the record. A cohort that needs the discharge summary at the stay's end (the trigger of MEDS-DEV#690, EHRSHOT-T008) under-represents early years, and a model that uses note events sees a summary later in early stays.",
+   "scope": "dataset",
+   "dataset_version": "v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0",
+   "etl_version": "OMOP_MEDS 0.8.0",
+   "observed_in": [
+    "OMOP_MEDS@v0.8.0"
+   ],
+   "tables": [
+    "note",
+    "visit_occurrence"
+   ],
+   "tags": [
+    "quality:source-system-change",
+    "time:charttime-vs-storetime",
+    "structure:stay-definition"
+   ],
+   "severity": "low",
+   "affects_tasks": [
+    "new_diagnosis/after_discharge"
+   ],
+   "mitigation": "When the discharge-summary trigger is used, report the cohort's calendar-year mix and do not compare early-year and late-year prevalence; do not read a missing summary at the visit end as a short or non-inpatient visit.",
+   "supported_by": [
+    "EV-1717",
+    "EV-1718"
+   ],
+   "related": [
+    {
+     "id": "EHRSHOT-T008",
+     "relation": "related_to"
+    },
+    {
+     "id": "EHRSHOT-T004",
+     "relation": "related_to"
+    }
+   ],
+   "verification": "inferred",
+   "date_checked": "2026-12-20",
+   "evidence": [
+    {
+     "id": "EV-1717",
+     "type": "issue",
+     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/690",
+     "title": "MEDS-DEV#690: EHRShot-OMOP: a hospital_discharge predicate that avoids nested and same-day inpatient visits",
+     "source": "Medical-Event-Data-Standard/MEDS-DEV",
+     "source_date": "2026-12-20",
+     "accessed": "2026-12-20",
+     "summary": "Proposes and(Visit//(IP|ERIP)//end, LOINC//18842-5); on an OMOP_MEDS 0.8.0 build it gives 9,381 rows instead of 33,096, fewer than 10 rows still inside a visit ending more than a day later (51.0% before), an open visit's diagnosis in a later window for 2.8% (53.3% before; ideal stay list 3.0%), and keeps 79% of real stays (93-95% from 2017, 42-73% before 2014). Open. The discharge-summary trigger keeps 79% of real stays: 93-95% from 2017, 42-73% before 2014, 'when summaries were often signed later'."
+    },
+    {
+     "id": "EV-1718",
+     "type": "code",
+     "url": "https://github.com/rvandewater/OMOP_MEDS/blob/d29bc179bd31fb1f318eb9fb3edcb2a4b0c63b68/src/OMOP_MEDS/configs/pre_MEDS/common.yaml#L12-L24",
+     "title": "OMOP_MEDS 0.8.0 configs/pre_MEDS/common.yaml (known_at_visit_end, billing_leak_guard)",
+     "source": "rvandewater/OMOP_MEDS",
+     "source_date": "2026-12-19",
+     "accessed": "2026-12-20",
+     "summary": "Rows known only at their visit's end are moved by billing_leak_guard (on by default) to max(event time, visit end) when their visit has an end; the type concepts include 32824 'EHR discharge summary', and the list (line 232) includes 44814637 'Note Type: Discharge summary'. Discharge summaries are among the rows moved to max(event time, visit end), so a summary dated after the visit end stays where it is."
+    }
+   ],
+   "limits_capabilities": [
+    "hospital_discharge"
    ]
   },
   {
@@ -3229,7 +3335,8 @@
     "caveats": "Not possible on the official MEDS release (no end events). OMOP build: Visit//IP//end; date-only ends at 23:59:59.",
     "findings": [
      "EHRSHOT-T003",
-     "EHRSHOT-T008"
+     "EHRSHOT-T008",
+     "EHRSHOT-T009"
     ],
     "verification": "verified",
     "supported_by": [
@@ -4813,7 +4920,8 @@
        "EHRSHOT-T002",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -4844,7 +4952,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -5011,7 +5120,8 @@
        "EHRSHOT-T007",
        "EHRSHOT-T008",
        "EHRSHOT-C008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -5103,7 +5213,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -5141,7 +5252,8 @@
        "EHRSHOT-T007",
        "EHRSHOT-T008",
        "EHRSHOT-C008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 4
      },
@@ -5176,7 +5288,8 @@
        "EHRSHOT-T007",
        "EHRSHOT-T008",
        "EHRSHOT-C003",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -5267,7 +5380,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -5303,7 +5417,8 @@
        "EHRSHOT-T002",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -5333,7 +5448,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -5367,7 +5483,8 @@
        "EHRSHOT-T002",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -5456,7 +5573,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -5488,7 +5606,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T002",
        "EHRSHOT-T008",
-       "EHRSHOT-M007"
+       "EHRSHOT-M007",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 4
      },
@@ -5523,7 +5642,8 @@
        "EHRSHOT-T007",
        "EHRSHOT-T008",
        "EHRSHOT-I004",
-       "EHRSHOT-M007"
+       "EHRSHOT-M007",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -5557,7 +5677,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T002",
        "EHRSHOT-T008",
-       "EHRSHOT-M007"
+       "EHRSHOT-M007",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -5591,7 +5712,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T002",
        "EHRSHOT-T008",
-       "EHRSHOT-M007"
+       "EHRSHOT-M007",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -7365,7 +7487,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -7393,7 +7516,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 4
      },
@@ -7419,7 +7543,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 4
      },
@@ -7453,7 +7578,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 4
      },
@@ -7479,7 +7605,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 4
      },
@@ -7506,7 +7633,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -7874,7 +8002,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 4
      },
@@ -7902,7 +8031,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -7930,7 +8060,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 4
      },
@@ -7958,7 +8089,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -7986,7 +8118,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 4
      },
@@ -8014,7 +8147,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -8042,7 +8176,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -8206,7 +8341,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 4
      },
@@ -8232,7 +8368,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 2
      },
@@ -8314,7 +8451,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -8342,7 +8480,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -8370,7 +8509,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -8398,7 +8538,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -8428,7 +8569,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -8458,7 +8600,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -8488,7 +8631,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -8518,7 +8662,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -8548,7 +8693,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -8578,7 +8724,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -8608,7 +8755,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -8636,7 +8784,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -8664,7 +8813,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -8692,7 +8842,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -8721,7 +8872,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -8749,7 +8901,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -8778,7 +8931,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -8807,7 +8961,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -8836,7 +8991,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -8864,7 +9020,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -8890,7 +9047,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 2
      },
@@ -8918,7 +9076,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -8947,7 +9106,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -8976,7 +9136,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9005,7 +9166,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9034,7 +9196,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9063,7 +9226,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9092,7 +9256,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9120,7 +9285,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9148,7 +9314,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9176,7 +9343,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9205,7 +9373,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9233,7 +9402,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9262,7 +9432,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9290,7 +9461,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9319,7 +9491,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9348,7 +9521,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9376,7 +9550,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9405,7 +9580,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9434,7 +9610,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9462,7 +9639,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9490,7 +9668,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9518,7 +9697,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9547,7 +9727,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9576,7 +9757,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9604,7 +9786,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9632,7 +9815,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9661,7 +9845,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9690,7 +9875,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9718,7 +9904,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9746,7 +9933,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9775,7 +9963,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9804,7 +9993,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9833,7 +10023,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9861,7 +10052,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9889,7 +10081,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9918,7 +10111,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9946,7 +10140,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -9974,7 +10169,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10003,7 +10199,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10032,7 +10229,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10061,7 +10259,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10090,7 +10289,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10119,7 +10319,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10147,7 +10348,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10175,7 +10377,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10203,7 +10406,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10232,7 +10436,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10260,7 +10465,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10289,7 +10495,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10318,7 +10525,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10347,7 +10555,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10376,7 +10585,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10404,7 +10614,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10433,7 +10644,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10462,7 +10674,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10491,7 +10704,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10520,7 +10734,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10549,7 +10764,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10578,7 +10794,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10607,7 +10824,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10636,7 +10854,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10664,7 +10883,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10692,7 +10912,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10720,7 +10941,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10749,7 +10971,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10778,7 +11001,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10807,7 +11031,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10835,7 +11060,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10863,7 +11089,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10892,7 +11119,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10921,7 +11149,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10950,7 +11179,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -10978,7 +11208,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -11007,7 +11238,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -11036,7 +11268,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -11065,7 +11298,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -11093,7 +11327,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -11121,7 +11356,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -11149,7 +11385,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -11177,7 +11414,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -11205,7 +11443,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -11234,7 +11473,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -11263,7 +11503,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -11292,7 +11533,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -11349,7 +11591,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 4
      },
@@ -11454,7 +11697,8 @@
        "EHRSHOT-T002",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -11480,7 +11724,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T002",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -11506,7 +11751,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T002",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -11531,7 +11777,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T002",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -11557,7 +11804,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T002",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -11587,7 +11835,8 @@
        "EHRSHOT-T002",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -11637,7 +11886,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      }
@@ -12481,7 +12731,8 @@
        "EHRSHOT-T002",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -12511,7 +12762,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -12676,7 +12928,8 @@
        "EHRSHOT-T007",
        "EHRSHOT-T008",
        "EHRSHOT-C008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -12766,7 +13019,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -12801,7 +13055,8 @@
        "EHRSHOT-T007",
        "EHRSHOT-T008",
        "EHRSHOT-C008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 4
      },
@@ -12834,7 +13089,8 @@
        "EHRSHOT-T007",
        "EHRSHOT-T008",
        "EHRSHOT-C003",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -12923,7 +13179,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -12957,7 +13214,8 @@
        "EHRSHOT-T002",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -12985,7 +13243,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -13017,7 +13276,8 @@
        "EHRSHOT-T002",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -13104,7 +13364,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -13135,7 +13396,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T002",
        "EHRSHOT-T008",
-       "EHRSHOT-M007"
+       "EHRSHOT-M007",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 4
      },
@@ -13168,7 +13430,8 @@
        "EHRSHOT-T007",
        "EHRSHOT-T008",
        "EHRSHOT-I004",
-       "EHRSHOT-M007"
+       "EHRSHOT-M007",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -13201,7 +13464,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T002",
        "EHRSHOT-T008",
-       "EHRSHOT-M007"
+       "EHRSHOT-M007",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -13234,7 +13498,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T002",
        "EHRSHOT-T008",
-       "EHRSHOT-M007"
+       "EHRSHOT-M007",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -15006,7 +15271,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -15032,7 +15298,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 4
      },
@@ -15056,7 +15323,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 4
      },
@@ -15089,7 +15357,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 4
      },
@@ -15113,7 +15382,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 4
      },
@@ -15138,7 +15408,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -15499,7 +15770,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 4
      },
@@ -15525,7 +15797,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -15551,7 +15824,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 4
      },
@@ -15577,7 +15851,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -15603,7 +15878,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 4
      },
@@ -15629,7 +15905,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -15655,7 +15932,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -15807,7 +16085,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 4
      },
@@ -15831,7 +16110,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 2
      },
@@ -15911,7 +16191,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -15937,7 +16218,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -15963,7 +16245,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -15989,7 +16272,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16018,7 +16302,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16047,7 +16332,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16076,7 +16362,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16105,7 +16392,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16134,7 +16422,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16163,7 +16452,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16192,7 +16482,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16218,7 +16509,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16244,7 +16536,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16270,7 +16563,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16298,7 +16592,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16324,7 +16619,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16352,7 +16648,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16380,7 +16677,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16408,7 +16706,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16434,7 +16733,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16458,7 +16758,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 2
      },
@@ -16484,7 +16785,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16512,7 +16814,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16540,7 +16843,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16568,7 +16872,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16596,7 +16901,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16624,7 +16930,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16652,7 +16959,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16678,7 +16986,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16704,7 +17013,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16730,7 +17040,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16758,7 +17069,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16784,7 +17096,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16812,7 +17125,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16838,7 +17152,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16866,7 +17181,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16894,7 +17210,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16920,7 +17237,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16948,7 +17266,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -16976,7 +17295,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17002,7 +17322,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17028,7 +17349,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17054,7 +17376,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17082,7 +17405,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17110,7 +17434,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17136,7 +17461,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17162,7 +17488,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17190,7 +17517,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17218,7 +17546,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17244,7 +17573,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17270,7 +17600,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17298,7 +17629,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17326,7 +17658,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17354,7 +17687,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17380,7 +17714,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17406,7 +17741,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17434,7 +17770,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17460,7 +17797,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17486,7 +17824,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17514,7 +17853,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17542,7 +17882,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17570,7 +17911,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17598,7 +17940,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17626,7 +17969,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17652,7 +17996,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17678,7 +18023,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17704,7 +18050,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17732,7 +18079,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17758,7 +18106,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17786,7 +18135,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17814,7 +18164,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17842,7 +18193,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17870,7 +18222,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17896,7 +18249,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17924,7 +18278,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17952,7 +18307,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -17980,7 +18336,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18008,7 +18365,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18036,7 +18394,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18064,7 +18423,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18092,7 +18452,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18120,7 +18481,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18146,7 +18508,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18172,7 +18535,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18198,7 +18562,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18226,7 +18591,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18254,7 +18620,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18282,7 +18649,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18308,7 +18676,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18334,7 +18703,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18362,7 +18732,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18390,7 +18761,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18418,7 +18790,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18444,7 +18817,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18472,7 +18846,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18500,7 +18875,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18528,7 +18904,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18554,7 +18931,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18580,7 +18958,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18606,7 +18985,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18632,7 +19012,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18658,7 +19039,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18686,7 +19068,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18714,7 +19097,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18742,7 +19126,8 @@
        "EHRSHOT-T001",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18798,7 +19183,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 4
      },
@@ -18901,7 +19287,8 @@
        "EHRSHOT-T002",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 5
      },
@@ -18926,7 +19313,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T002",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18951,7 +19339,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T002",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18974,7 +19363,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T002",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -18999,7 +19389,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T002",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -19027,7 +19418,8 @@
        "EHRSHOT-T002",
        "EHRSHOT-T007",
        "EHRSHOT-T008",
-       "EHRSHOT-I004"
+       "EHRSHOT-I004",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      },
@@ -19073,7 +19465,8 @@
        "EHRSHOT-Q004",
        "EHRSHOT-T001",
        "EHRSHOT-T002",
-       "EHRSHOT-T008"
+       "EHRSHOT-T008",
+       "EHRSHOT-T009"
       ],
       "n_high_threats": 3
      }
@@ -19491,6 +19884,26 @@
    "source_date": "2026-12-19",
    "accessed": "2026-12-19",
    "summary": "With the billing guard the new-diagnosis-after-discharge tasks have 1.1 to 1.7 times as many positives: 'a diagnosis billed for a stay now sits at the stay's end, likely after the discharges of the same-day inpatient appointments inside the stay'."
+  },
+  {
+   "id": "EV-1717",
+   "type": "issue",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/690",
+   "title": "MEDS-DEV#690: EHRShot-OMOP: a hospital_discharge predicate that avoids nested and same-day inpatient visits",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-20",
+   "accessed": "2026-12-20",
+   "summary": "Proposes and(Visit//(IP|ERIP)//end, LOINC//18842-5); on an OMOP_MEDS 0.8.0 build it gives 9,381 rows instead of 33,096, fewer than 10 rows still inside a visit ending more than a day later (51.0% before), an open visit's diagnosis in a later window for 2.8% (53.3% before; ideal stay list 3.0%), and keeps 79% of real stays (93-95% from 2017, 42-73% before 2014). Open. The discharge-summary trigger keeps 79% of real stays: 93-95% from 2017, 42-73% before 2014, 'when summaries were often signed later'."
+  },
+  {
+   "id": "EV-1718",
+   "type": "code",
+   "url": "https://github.com/rvandewater/OMOP_MEDS/blob/d29bc179bd31fb1f318eb9fb3edcb2a4b0c63b68/src/OMOP_MEDS/configs/pre_MEDS/common.yaml#L12-L24",
+   "title": "OMOP_MEDS 0.8.0 configs/pre_MEDS/common.yaml (known_at_visit_end, billing_leak_guard)",
+   "source": "rvandewater/OMOP_MEDS",
+   "source_date": "2026-12-19",
+   "accessed": "2026-12-20",
+   "summary": "Rows known only at their visit's end are moved by billing_leak_guard (on by default) to max(event time, visit end) when their visit has an end; the type concepts include 32824 'EHR discharge summary', and the list (line 232) includes 44814637 'Note Type: Discharge summary'. Discharge summaries are among the rows moved to max(event time, visit end), so a summary dated after the visit end stays where it is."
   },
   {
    "id": "EV-1719",

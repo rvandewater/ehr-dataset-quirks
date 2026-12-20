@@ -64,7 +64,7 @@ Other datasets with findings under [`missing:etl-dropped`](../problems/missing/e
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-E002](MEDS-DEV-E002.md) MEDS-Extract drops rows whose code has a null component or whose time cannot be parsed leniently
 - *This dataset*: [MIMIC-IV-M003](MIMIC-IV-M003.md), [MIMIC-IV-M004](MIMIC-IV-M004.md), [MIMIC-IV-M005](MIMIC-IV-M005.md), [MIMIC-IV-M006](MIMIC-IV-M006.md), [MIMIC-IV-M007](MIMIC-IV-M007.md), [MIMIC-IV-M008](MIMIC-IV-M008.md), [MIMIC-IV-M013](MIMIC-IV-M013.md), [MIMIC-IV-C005](MIMIC-IV-C005.md)
 
-Other datasets with findings under [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) (11):
+Other datasets with findings under [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) (12):
 
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-L009](MIMIC-III-L009.md) Lab results are stamped at specimen collection; MIMIC-III has no result time, so labs appear hours before they were known; [MIMIC-III-M014](MIMIC-III-M014.md) Microbiology has collection time only, sometimes only a date, and no result time; it is absent from the MEDS build; [MIMIC-III-T005](MIMIC-III-T005.md) Charted values use hourly charttime blocks and are validated later (storetime); the ETL keeps only charttime
 - [eICU-CRD](../datasets/eICU.md): [eICU-L007](eICU-L007.md) CAREPLAN_EOL is stamped at the end-of-life discussion time, usually long before it was saved; [eICU-L008](eICU-L008.md) MEDICATION//START is stamped at drugStartOffset, which precedes the order entry in about half of orders; [eICU-L009](eICU-L009.md) Lab results are stamped at labResultRevisedOffset; 5% of results fall before their own specimen draw; [eICU-T008](eICU-T008.md) Charted tables are stamped at entry time, not at the charted time (stricter than the MIMIC-IV MEDS ETL); and 4 more
@@ -77,6 +77,7 @@ Other datasets with findings under [`time:charttime-vs-storetime`](../problems/t
 - [CDSL](../datasets/CDSL.md): [CDSL-T004](CDSL-T004.md) Lab time is the time of the request, and a time of day exists only for emergency labs
 - [PIC](../datasets/PICdb.md): [PICdb-L008](PICdb-L008.md) Lab CHARTTIME is the specimen collection time; results came back 4 to 12 hours later; [PICdb-L009](PICdb-L009.md) EMR_SYMPTOMS are NLP extractions from notes including discharge summaries, timed at note recording time; [PICdb-T009](PICdb-T009.md) Prescriptions are order validity periods, and the CSV column names differ from the documentation; [PICdb-E003](PICdb-E003.md) OR_EXAM_REPORTS events fall back to the report time when the exam time is missing; and 1 more
 - [Zigong](../datasets/Zigong.md): [Zigong-T008](Zigong-T008.md) Drug events are order times, not administrations
+- [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-T009](EHRSHOT-T009.md) A fifth of inpatient stays have their discharge summary signed after the stay ends, most often in the early years
 - *This dataset*: [MIMIC-IV-L014](MIMIC-IV-L014.md), [MIMIC-IV-L015](MIMIC-IV-L015.md)
 
 ## Record

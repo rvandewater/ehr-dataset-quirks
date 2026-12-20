@@ -3,7 +3,7 @@
  "last_checked": "2026-12-20",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "schema": "api/evidence.schema.json",
- "count": 1706,
+ "count": 1712,
  "evidence": [
   {
    "id": "EV-1242",
@@ -21,6 +21,7 @@
     "ALOTT-M001",
     "ALOTT-M002",
     "ALOTT-M006",
+    "ALOTT-M007",
     "ALOTT-T002",
     "ALOTT-T010",
     "ALOTT-T001",
@@ -550,6 +551,7 @@
    "summary": "Diagnoses section; Validation: '1,536 ICD-10 codes occur as both primary and secondary diagnoses, and some cells list several codes'; Breaking changes 0.2.0: 'DIAGNOSIS//ICD//10//<code> are now DIAGNOSIS//ICD//10CM//<code>'.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/ALOTT/#EV-1275",
    "supports": [
+    "ALOTT-M007",
     "ALOTT-C001"
    ],
    "contradicts": []
@@ -581,6 +583,7 @@
    "summary": "primary_diagnosis_4 .. secondary_diagnosis blocks.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/ALOTT/#EV-1277",
    "supports": [
+    "ALOTT-M007",
     "ALOTT-C001"
    ],
    "contradicts": []
@@ -1017,6 +1020,21 @@
    "summary": "'abnormal_lab/vital/hypotension/first_24h: the EMR flowsheet has no blood pressure.'",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/ALOTT/#EV-1308",
    "supports": [],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1716",
+   "type": "issue",
+   "url": "https://github.com/rvandewater/ALOTT_MEDS/issues/25",
+   "title": "ALOTT_MEDS#25: Emit MEDS_DEATH for stays discharged with the 'discharge deceased patient' order",
+   "source": "rvandewater/ALOTT_MEDS",
+   "source_date": "2026-12-20",
+   "accessed": "2026-12-20",
+   "summary": "ALOTT-MEDS 0.2.0 has no MEDS_DEATH. ORDER//ORDERED//Discharge//10228843 ('DISCHARGE DECEASED PATIENT') sits on 681 of 29,771 discharges, 679 of them the patient's last; 563 of 699 have status Canceled, like most ordinary discharge orders. Stamped 23:59:59, so a predicate-level death catches only 17 rows. Proposes MEDS_DEATH or HOSPITAL_DISCHARGE//DIED at the discharge time. Open.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/ALOTT/#EV-1716",
+   "supports": [
+    "ALOTT-L001"
+   ],
    "contradicts": []
   },
   {
@@ -4793,6 +4811,38 @@
    "contradicts": []
   },
   {
+   "id": "EV-1717",
+   "type": "issue",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/690",
+   "title": "MEDS-DEV#690: EHRShot-OMOP: a hospital_discharge predicate that avoids nested and same-day inpatient visits",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-20",
+   "accessed": "2026-12-20",
+   "summary": "Proposes and(Visit//(IP|ERIP)//end, LOINC//18842-5); on an OMOP_MEDS 0.8.0 build it gives 9,381 rows instead of 33,096, fewer than 10 rows still inside a visit ending more than a day later (51.0% before), an open visit's diagnosis in a later window for 2.8% (53.3% before; ideal stay list 3.0%), and keeps 79% of real stays (93-95% from 2017, 42-73% before 2014). Open. The discharge-summary trigger keeps 79% of real stays: 93-95% from 2017, 42-73% before 2014, 'when summaries were often signed later'.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/EHRSHOT/#EV-1717",
+   "supports": [
+    "EHRSHOT-T008",
+    "EHRSHOT-T009"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1718",
+   "type": "code",
+   "url": "https://github.com/rvandewater/OMOP_MEDS/blob/d29bc179bd31fb1f318eb9fb3edcb2a4b0c63b68/src/OMOP_MEDS/configs/pre_MEDS/common.yaml#L12-L24",
+   "title": "OMOP_MEDS 0.8.0 configs/pre_MEDS/common.yaml (known_at_visit_end, billing_leak_guard)",
+   "source": "rvandewater/OMOP_MEDS",
+   "source_date": "2026-12-19",
+   "accessed": "2026-12-20",
+   "summary": "Rows known only at their visit's end are moved by billing_leak_guard (on by default) to max(event time, visit end) when their visit has an end; the type concepts include 32824 'EHR discharge summary', and the list (line 232) includes 44814637 'Note Type: Discharge summary'. Discharge summaries are among the rows moved to max(event time, visit end), so a summary dated after the visit end stays where it is.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/EHRSHOT/#EV-1718",
+   "supports": [
+    "EHRSHOT-T008",
+    "EHRSHOT-T009"
+   ],
+   "contradicts": []
+  },
+  {
    "id": "EV-1719",
    "type": "docs",
    "url": "https://docs.google.com/document/d/1wC_ikzVahKUQuGSod4OfFKVPfedAnqO-tDHjo4O2ygY",
@@ -6859,6 +6909,7 @@
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-0982",
    "supports": [
     "INSPIRE-L001",
+    "INSPIRE-L005",
     "INSPIRE-M003",
     "INSPIRE-M006",
     "INSPIRE-M007",
@@ -7394,6 +7445,21 @@
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1013",
    "supports": [
     "INSPIRE-S004"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1714",
+   "type": "pr",
+   "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/41",
+   "title": "INSPIRE_MEDS#41: Place a diagnosis dated inside an admission at that admission's discharge",
+   "source": "rvandewater/INSPIRE_MEDS",
+   "source_date": "2026-12-17",
+   "accessed": "2026-12-20",
+   "summary": "Merged. Diagnoses have only a date and no admission id; one dated inside an admission (admission date to discharge date) moves to that admission's discharge, any other stays at 23:59:59 of its date. 'A diagnosis entered at or after discharge can carry a date inside the stay'; 9.2% of diagnosis rows are dated inside an admission.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1714",
+   "supports": [
+    "INSPIRE-L005"
    ],
    "contradicts": []
   },
@@ -9883,6 +9949,21 @@
    "summary": "Labs and radiology are placed at result time, not order time, so results are not visible before they were reported.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MC-MED/#EV-1156",
    "supports": [],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1715",
+   "type": "issue",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/689",
+   "title": "MEDS-DEV#689: MC-MED past-medical-history and home-medication lists reveal whether a patient returns",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-20",
+   "accessed": "2026-12-20",
+   "summary": "Filed from aggregates of MC-MED-MEDS 0.4.0: among discharge rows whose patient returns to the ED within a year, 35.2% have a home-medication start dated during the index stay, against below 0.1% for patients who never return. Readmission, new-diagnosis-after-discharge and post-discharge tasks let a model learn 'will come back'; suggests dropping PMH/HOME_MEDICATION from inputs or noting the leak. Open.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MC-MED/#EV-1715",
+   "supports": [
+    "MC-MED-L005"
+   ],
    "contradicts": []
   },
   {
@@ -21530,6 +21611,21 @@
    "summary": "map_1: VITAL//703; map_2: VITAL//706; value_max: 65; 'hourly aggregates of the minute-resolution signal: 703 is the invasive arterial mean pressure and 706 the non-invasive mean pressure (mmHg)'.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/SICdb/#EV-0839",
    "supports": [],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1713",
+   "type": "docs",
+   "url": "https://www.gesundheit.gv.at/OID_Frontend/oid-static/1/2/40/0/34/5/231.html",
+   "title": "gesundheit.gv.at: OID 1.2.40.0.34.5.231, ICD-10 BMSGPK 2026",
+   "source": "gesundheit.gv.at",
+   "source_date": null,
+   "accessed": "2026-12-20",
+   "summary": "'ICD-10 BMSGPK 2026 is in use for documentation of diagnosis within the Austrian DRG-system since 01/2026': the Austrian national ICD-10 edition used for hospital diagnosis coding.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/SICdb/#EV-1713",
+   "supports": [
+    "SICdb-C004"
+   ],
    "contradicts": []
   },
   {

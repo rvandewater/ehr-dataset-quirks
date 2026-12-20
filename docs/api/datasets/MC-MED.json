@@ -143,6 +143,19 @@
   ],
   "issue_log": [
    {
+    "date": "2026-12-20",
+    "repo": "Medical-Event-Data-Standard/MEDS-DEV",
+    "number": 689,
+    "kind": "issue",
+    "state": "open",
+    "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/689",
+    "title": "MC-MED: past-medical-history and home-medication lists reveal whether a patient returns",
+    "takeaway": "Filed from this knowledge base with aggregates of MC-MED-MEDS 0.4.0 (35.2% vs below 0.1%); suggests dropping PMH and HOME_MEDICATION from inputs or noting the leak; open at the time of writing.",
+    "findings": [
+     "MC-MED-L005"
+    ]
+   },
+   {
     "date": "2026-12-08",
     "repo": "Medical-Event-Data-Standard/MEDS-DEV",
     "number": 484,
@@ -907,7 +920,7 @@
    "category": "Information leakage",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MC-MED-L005/",
    "title": "PMH and home-medication entries dated at or just after a visit appear mostly for patients who later returned",
-   "statement": "An open ETL issue (2026-12-07) reports, from aggregates over 25,619 hospital admissions that follow an ED visit, that a home-medication start dated on the admission day is present for 20.4% of admissions with a later MC-MED visit, for fewer than 20 admissions without one, and for none of the 599 in-hospital deaths; a PMH entry dated the day after admission is about twice as frequent when a later visit exists. The per-patient pmh.csv and meds.csv lists appear to reflect the record as of a later encounter, so the mere presence of such an entry tells a model that the patient came back, and therefore survived. No fix exists in any ETL release.",
+   "statement": "An open ETL issue (2026-12-07) reports, from aggregates over 25,619 hospital admissions that follow an ED visit, that a home-medication start dated on the admission day is present for 20.4% of admissions with a later MC-MED visit, for fewer than 20 admissions without one, and for none of the 599 in-hospital deaths; a PMH entry dated the day after admission is about twice as frequent when a later visit exists. The per-patient pmh.csv and meds.csv lists appear to reflect the record as of a later encounter, so the mere presence of such an entry tells a model that the patient came back, and therefore survived. No fix exists in any ETL release. An aggregate check of a full MC-MED-MEDS 0.4.0 build (whose events equal those of the 0.3.0 pin; counts below 10 suppressed) over 47,123 hospital discharges of living patients found a HOME_MEDICATION//START dated in the index visit (arrival day to the reconstructed discharge) for 35.2% of discharges followed by an ED return within a year, 1.4% of discharges without such a return, and 0.05% (14 of 25,705) of discharges of patients who never come back. A PMH entry dated after the arrival day but by the discharge is present for 41.2%, 13.0% and 11.6% of these groups. In after-discharge new-diagnosis tasks, whose positives need a return visit, the PMH part of the 'no earlier record' exclusion removes 40% of would-be positive rows against 5% of would-be negatives, partly through these later-recorded entries. Filed as MEDS-DEV#689.",
    "scope": "dataset",
    "dataset_version": "1.0.1",
    "tables": [
@@ -927,10 +940,11 @@
     "length_of_stay/hospital",
     "new_diagnosis/after_discharge"
    ],
-   "mitigation": "For predictions made during a stay, drop PMH// and HOME_MEDICATION// events dated on or after the day before the visit's arrival, or restrict history to entries dated well before the visit.",
+   "mitigation": "For predictions made during a stay, drop PMH// and HOME_MEDICATION// events dated on or after the day before the visit's arrival, or restrict history to entries dated well before the visit. For after-discharge tasks no ACES predicate can do this (the inputs are all events up to the discharge); drop these codes from model inputs, or do not list MC-MED for tasks whose label needs a later visit.",
    "supported_by": [
     "EV-1069",
-    "EV-1049"
+    "EV-1049",
+    "EV-1715"
    ],
    "related": [
     {
@@ -943,7 +957,7 @@
     }
    ],
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-1069",
@@ -964,6 +978,16 @@
      "source_date": "2025-09-25",
      "accessed": "2026-12-09",
      "summary": "Header 'Published Sept. 25, 2025 · Version 1.0.1'; Discovery: DOI (v1.0.1) 10.13026/wvyw-g663, DOI (latest) 10.13026/xgx1-7x47; Versions: 1.0.0 March 3, 2025; 1.0.1 Sept. 25, 2025. Access box: 'Only credentialed users who sign the DUA can access the files'; License 'PhysioNet Credentialed Health Data License 1.5.0'; Required training 'CITI Data or Specimens Only Research'. Background: '118,385 adult ED visits to monitored beds of the Stanford adult ED between September 2020 and September 2022'; Methods: '70,545 unique patients aged 18 or older', STARR / Epic, Philips IntelliVue; Table 11 ED Disposition counts. Deidentification: 'Datetime fields are shifted by a random interval for each patient (MRN) ... anchored between 2150 and 2350, preserving seasonality'; lists the shifted fields per table. Table 1: Age 'Patient age in years at time of visit (Random perturbation of age +/- 2 years, Ages greater than 90 set to 90)'; Deidentification: 'ages and date-times were randomly shifted at the patient level'. Table 1: Hosp_LOS 'Length of hospital stay (including post-ED admission), days'; the listed shifted timestamps are Arrival_time, Roomed_time, Dispo_time, Admit_time, Departure_time only. Visits: 'Data available at the time of patient arrival include: patient demographics ..., triage vital signs ..., triage acuity ... and chief complaint'. Table 3 (Meds): Entry_date, Start_date, End_date of data type 'date'; Table 4 (PMH): Noted_date 'Date when the diagnosis was recorded', data type 'date'; both tables 'organized by patient (MRN)'. Table 11: ED Disposition 'Discharge 70246 (59.34%)'. Table 1: Admit_time 'For admitted patients, time of admission order'; Dispo_time 'Time of disposition decision'. Numerics: 'Where underlying observations are made more frequently than once per minute, they are aggregated to the mean value over the 60 seconds preceding the timestamp'; Source 'recorded by nursing (Chart) or derived directly from the monitoring database (Monitor)'; Methods: monitor data 'are associated with ED beds rather than patient visits'. Labs: 'Order_time is the shifted time the test was ordered (which may not exactly match the timestamps in the orders table ...), and Result_time gives the time the result was reported'; Rads: Result_time 'reflects when the attending radiologist's impression was posted'. Visits: 'Data summarizing the visit itself include ED disposition ..., and primary diagnosis, by ICD9 ... and ICD10 ... codes, accompanied by free-text descriptions (Dx_name)'; Table 1: Dx_ICD9/Dx_ICD10 'Primary visit diagnosis'. Table 11: ED Disposition groups Discharge, Inpatient, Observation, ICU. Table 1: DC_dispo 'Final disposition of patient from the hospital'; Hosp_LOS; both are columns of visits.csv. Meds: 'Active indicates whether a patient was thought to be using the medication at the time of the visit'; meds and PMH are 'organized by patient (MRN)', i.e. one list per patient, not per visit. Visits: 'the visits table includes the number of visits from a given patient in the dataset (Visits), the sequence of a given visit (Visit_no), the hours from ED departure until a patient's next ED visit (Hours_to_next_visit), and the disposition of the next ED visit'; Table 1 rows. Methods, Train-Validation-Test Splits: random patient-level split and chronological split; 'This results in 13,007 visits being removed from these sets, and exact splits of 78%, 11%, and 11%'. Data Description: waveform folder structure with II/, Pleth/, Resp/ subfolders; Methods: 'waveform segments with constant values for 10 seconds or longer were removed'. Orders: 'all orders placed by the ED physician during the visit'; Labs: 'results for lab tests ordered during the ED visit (CSN)'; Numerics: 'by visit (CSN)' from ED monitors. Table 11: ED Disposition ICU 2766 (2.34%). Numerics: 'Measure indicates one of 12 measurements' (listed); Data Description lists the seven tables visits, pmh, meds, orders, labs, rads, numerics. Table 5: Component_result 'Lab result (Removed results containing dates or names)'; Component_value 'Lab value (Sometimes identical to result, sometimes different, e.g. result may be categorical and value numeric ...)', type string; Deidentification: 'Laboratory results with qualitative free-text interpretations unique to a specific patient were removed.' Tables 2-6 list the source columns, including NDC, Med_class, Med_subclass, Active, Start_date, CCS, DescCCS, Abnormal, Component_abnormal, Component_nml_low/high. Table 1: Visit_no 'The visit number for this patient in the dataset'; cohort 'visits to monitored beds'. Table 1: Dx_ICD9 'Primary visit diagnosis, ICD9 code'; Dx_ICD10 'Primary visit diagnosis, ICD10 code'; Table 4: CodeType 'Whether code is ICD9 or ICD10'. Table 2: Procedure_ID 'Identifier for order (Mapped to CPT codes)'; Table 3: Med_ID 'Medication identifier (mapped to NDC id)', NDC 'National Drug Code identifier'. Table 1: Triage_Temp 'Temperature at triage (C)'; Table 7: 'Temp Body temperature, degrees Fahrenheit'. Rads: 'Impression gives the de-identified free text summary of the resulting radiology report'; Deidentification: 'Radiology reports were deidentified with the Stanford MIDRC Penn Deidentifier ... Any PHI was replaced with three underscores'. Orders: 'First_admin_time when a medication order is administered to a patient'; Table 2 has no dose or route column. Cohort: 'adult ED visits to monitored beds of the Stanford adult ED between September 2020 and September 2022'. Data Description lists only visits, pmh, meds, orders, labs, rads, numerics and waveforms. Table 4: Noted_date 'Date when the diagnosis was recorded', type date. Table 2: Procedure_ID 'Identifier for order (Mapped to CPT codes)'. Data Description: no DRG or billing table among the seven tables. Tables 3-4 date types; Numerics one-minute means. Collection period and per-patient date shifting. Table 7: 'SpO2 Oxygen saturation by pulse oximetry, %'. Times are absolute (shifted) ISO-8601 datetimes, not offsets from admission."
+    },
+    {
+     "id": "EV-1715",
+     "type": "issue",
+     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/689",
+     "title": "MEDS-DEV#689: MC-MED past-medical-history and home-medication lists reveal whether a patient returns",
+     "source": "Medical-Event-Data-Standard/MEDS-DEV",
+     "source_date": "2026-12-20",
+     "accessed": "2026-12-20",
+     "summary": "Filed from aggregates of MC-MED-MEDS 0.4.0: among discharge rows whose patient returns to the ED within a year, 35.2% have a home-medication start dated during the index stay, against below 0.1% for patients who never return. Readmission, new-diagnosis-after-discharge and post-discharge tasks let a model learn 'will come back'; suggests dropping PMH/HOME_MEDICATION from inputs or noting the leak. Open."
     }
    ],
    "limits_capabilities": [
@@ -2104,7 +2128,7 @@
    "category": "Time and structure",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MC-MED-T004/",
    "title": "No hospital discharge timestamp: only a whole-day Hosp_LOS; the ETL reconstructs discharge to about one day",
-   "statement": "visits.csv has timestamps for arrival, rooming, disposition decision, admission order and ED departure, but none for hospital discharge; admitted visits carry only Hosp_LOS, 'Length of hospital stay (including post-ED admission), days', which the ETL found to be whole days (0 for about 4% of admissions). The ETL places HOSPITAL_DISCHARGE//{DC_dispo} at Arrival_time + Hosp_LOS days, clamped to no earlier than ED departure, assuming Hosp_LOS spans the whole encounter. The result keeps the clock time of the arrival and is 'only accurate to about a day'. Any ACES window anchored on hospital_discharge (length of stay, readmission gaps, in-hospital mortality end, post-discharge windows) inherits that error, and short horizons such as 48 h are comparable in size to it.",
+   "statement": "visits.csv has timestamps for arrival, rooming, disposition decision, admission order and ED departure, but none for hospital discharge; admitted visits carry only Hosp_LOS, 'Length of hospital stay (including post-ED admission), days', which the ETL found to be whole days (0 for about 4% of admissions). The ETL places HOSPITAL_DISCHARGE//{DC_dispo} at Arrival_time + Hosp_LOS days, clamped to no earlier than ED departure, assuming Hosp_LOS spans the whole encounter. The result keeps the clock time of the arrival and is 'only accurate to about a day'. Any ACES window anchored on hospital_discharge (length of stay, readmission gaps, in-hospital mortality end, post-discharge windows) inherits that error, and short horizons such as 48 h are comparable in size to it. An aggregate check of a full 0.4.0 build (counts below 10 suppressed) found 45,750 of the 47,737 discharges with both visit times (95.8%) at arrival + Hosp_LOS x 24 h and 1,987 (4.2%) clamped to ED departure. ED arrivals are spread evenly over the 24 hours, so the de-identified clock time carries no information and the error cannot be estimated from timestamps. The reconstruction overshoots in some stays: for 57 discharges (0.12%) the patient's next ED arrival lies at or before the reconstructed discharge (28 of them more than 12 hours before), which fits a calendar-day Hosp_LOS with an error of up to about a day. 2.6% of discharges have their first ED return within two days, where the boundary of a one-day gap is therefore uncertain.",
    "scope": "etl",
    "dataset_version": "1.0.1",
    "etl_version": "0.4.0 (commit 5434ebd)",
@@ -2146,7 +2170,7 @@
     }
    ],
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-1049",
@@ -2835,7 +2859,7 @@
    "category": "Coding systems, units and values",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MC-MED-C001/",
    "title": "The visit diagnosis is given in both ICD-9-CM and ICD-10-CM; the ETL emits both, so each diagnosis appears twice",
-   "statement": "Dx_ICD9 and Dx_ICD10 are parallel columns for the same primary visit diagnosis (the data are from 2020-2022, so ICD-9 is a mapped code, not a coding era). The ETL emits one event per listed code in each column: up to four ED_DIAGNOSIS//ICD//10CM//<code> and four ED_DIAGNOSIS//ICD//9CM//<code> events per visit, dotted. PMH codes are ICD-10 ('Dx10') or ICD-9 ('Dx9') per row (754,115 vs 1,226 rows). A predicate should match both editions or deliberately one; counting diagnosis events double-counts.",
+   "statement": "Dx_ICD9 and Dx_ICD10 are parallel columns for the same primary visit diagnosis (the data are from 2020-2022, so ICD-9 is a mapped code, not a coding era). The ETL emits one event per listed code in each column: up to four ED_DIAGNOSIS//ICD//10CM//<code> and four ED_DIAGNOSIS//ICD//9CM//<code> events per visit, dotted. PMH codes are ICD-10 ('Dx10') or ICD-9 ('Dx9') per row (754,115 vs 1,226 rows). A predicate should match both editions or deliberately one; counting diagnosis events double-counts. The two editions are not equivalent for a reviewed code list. An aggregate check of a full 0.4.0 build (counts below 10 suppressed) found both editions on 99.98% of the 118,045 visits with a diagnosis, all at one time; 93.6% of visits have the same number of codes in both, as expected of a crosswalk. Over 234 reviewed ICD-10-CM/ICD-9-CM phenotype lists, 5.9% of the visits a list matches match only through its ICD-9-CM part, for 15 lists over a quarter (cerebrovascular disease 66%, jaundice 52%). Such a visit's own ICD-10-CM code is outside the list: the mapped ICD-9-CM code is broader and re-admits diagnoses the ICD-10-CM list leaves out on purpose.",
    "scope": "dataset",
    "dataset_version": "1.0.1",
    "tables": [
@@ -2850,6 +2874,7 @@
     "new_diagnosis",
     "disease_progression"
    ],
+   "mitigation": "Label on the ICD-10-CM codes only (the coded edition of 2020-2022); use the ICD-9-CM codes, if at all, only to widen a history exclusion.",
    "supported_by": [
     "EV-1049",
     "EV-1083",
@@ -2857,7 +2882,7 @@
     "EV-1107"
    ],
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-1049",
@@ -15396,6 +15421,16 @@
    "source_date": null,
    "accessed": "2026-12-08",
    "summary": "Labs and radiology are placed at result time, not order time, so results are not visible before they were reported."
+  },
+  {
+   "id": "EV-1715",
+   "type": "issue",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/689",
+   "title": "MEDS-DEV#689: MC-MED past-medical-history and home-medication lists reveal whether a patient returns",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-20",
+   "accessed": "2026-12-20",
+   "summary": "Filed from aggregates of MC-MED-MEDS 0.4.0: among discharge rows whose patient returns to the ED within a year, 35.2% have a home-medication start dated during the index stay, against below 0.1% for patients who never return. Readmission, new-diagnosis-after-discharge and post-discharge tasks let a model learn 'will come back'; suggests dropping PMH/HOME_MEDICATION from inputs or noting the leak. Open."
   }
  ]
 }

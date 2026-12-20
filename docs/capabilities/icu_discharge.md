@@ -146,7 +146,7 @@ MEDS-DEV `CDSL` predicate: `ICU_DISCHARGE`
 
 Bare ICU_DISCHARGE at the ICU stay end; same timing doubts as ICU_ADMISSION. No death information, so ICU deaths look like ICU discharges.
 
-Limited by: [ALOTT-T006](../findings/ALOTT-T006.md) ICU stays have only a start and an end time (no unit); some ICU stamps precede the hospital admission; [ALOTT-L001](../findings/ALOTT-L001.md) No death information at all: no death date, no MEDS_DEATH, and no discharge destination that marks a death
+Limited by: [ALOTT-T006](../findings/ALOTT-T006.md) ICU stays have only a start and an end time (no unit); some ICU stamps precede the hospital admission; [ALOTT-L001](../findings/ALOTT-L001.md) No death date, no MEDS_DEATH and no death destination; only a date-only Epic order, stamped after the discharge, marks in-hospital deaths
 
 Evidence: [EV-1257](../evidence/ALOTT.md#EV-1257) ([rvandewater/ALOTT_MEDS@c040534: src/ALOTT_MEDS/event_configs.yaml#L215-L233](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/src/ALOTT_MEDS/event_configs.yaml#L215-L233)), [EV-1263](../evidence/ALOTT.md#EV-1263) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/ALOTT/predicates.yaml#L14-L19](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/ALOTT/predicates.yaml#L14-L19))
 

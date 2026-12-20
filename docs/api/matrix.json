@@ -474,6 +474,7 @@
      "MIMIC-III-L006",
      "MIMIC-III-L007",
      "MIMIC-III-L008",
+     "MIMIC-III-T010",
      "MIMIC-III-I004"
     ],
     "worst_severity": "high"
@@ -2141,6 +2142,7 @@
      "SICdb-L002",
      "SICdb-L003",
      "SICdb-L005",
+     "SICdb-T007",
      "SICdb-Q001",
      "SICdb-E005",
      "SICdb-I004"
@@ -2859,6 +2861,7 @@
     "status": "affected",
     "findings": [
      "INSPIRE-L004",
+     "INSPIRE-L005",
      "INSPIRE-T003"
     ],
     "worst_severity": "high"
@@ -2928,6 +2931,7 @@
    "time:date-only": {
     "status": "affected",
     "findings": [
+     "INSPIRE-L005",
      "INSPIRE-T003",
      "INSPIRE-T004",
      "INSPIRE-T005",
@@ -4442,6 +4446,7 @@
      "ALOTT-L001",
      "ALOTT-M002",
      "ALOTT-M006",
+     "ALOTT-M007",
      "ALOTT-T002",
      "ALOTT-T007"
     ],
@@ -4468,7 +4473,11 @@
     "worst_severity": "medium"
    },
    "missing:informative": {
-    "status": "not-assessed"
+    "status": "affected",
+    "findings": [
+     "ALOTT-M007"
+    ],
+    "worst_severity": "medium"
    },
    "missing:partial-cohort": {
     "status": "affected",
@@ -5455,7 +5464,11 @@
     "worst_severity": "medium"
    },
    "time:charttime-vs-storetime": {
-    "status": "not-assessed"
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-T009"
+    ],
+    "worst_severity": "low"
    },
    "time:ties-ordering": {
     "status": "affected",
@@ -5605,7 +5618,11 @@
     "worst_severity": "low"
    },
    "quality:source-system-change": {
-    "status": "not-assessed"
+    "status": "affected",
+    "findings": [
+     "EHRSHOT-T009"
+    ],
+    "worst_severity": "low"
    },
    "quality:synthetic-fidelity": {
     "status": "not-assessed"
@@ -5636,6 +5653,7 @@
      "EHRSHOT-T004",
      "EHRSHOT-T002",
      "EHRSHOT-T008",
+     "EHRSHOT-T009",
      "EHRSHOT-C007",
      "EHRSHOT-Q004"
     ],

@@ -46,7 +46,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) (11):
+Other datasets with findings under [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) (12):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L014](MIMIC-IV-L014.md) Lab results are available at storetime, not charttime; the ETL splits each lab row into a collection and a result event; [MIMIC-IV-E006](MIMIC-IV-E006.md) A lab row with no storetime yields no result event; [MIMIC-IV-L015](MIMIC-IV-L015.md) ICU chart, output and eMAR events are timed at charttime although they were entered or validated later
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-L009](MIMIC-III-L009.md) Lab results are stamped at specimen collection; MIMIC-III has no result time, so labs appear hours before they were known; [MIMIC-III-M014](MIMIC-III-M014.md) Microbiology has collection time only, sometimes only a date, and no result time; it is absent from the MEDS build; [MIMIC-III-T005](MIMIC-III-T005.md) Charted values use hourly charttime blocks and are validated later (storetime); the ETL keeps only charttime
@@ -59,6 +59,7 @@ Other datasets with findings under [`time:charttime-vs-storetime`](../problems/t
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-T011](MC-MED-T011.md) Labs and radiology are timed at result time; order time is a separate ORDER event and there is no collection time
 - [CDSL](../datasets/CDSL.md): [CDSL-T004](CDSL-T004.md) Lab time is the time of the request, and a time of day exists only for emergency labs
 - [Zigong](../datasets/Zigong.md): [Zigong-T008](Zigong-T008.md) Drug events are order times, not administrations
+- [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-T009](EHRSHOT-T009.md) A fifth of inpatient stays have their discharge summary signed after the stay ends, most often in the early years
 - *This dataset*: [PICdb-L009](PICdb-L009.md), [PICdb-T009](PICdb-T009.md), [PICdb-T007](PICdb-T007.md), [PICdb-E003](PICdb-E003.md)
 
 Other datasets with findings under [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) (17):
@@ -68,7 +69,7 @@ Other datasets with findings under [`leakage:late-timestamped-codes`](../problem
 - [AmsterdamUMCdb](../datasets/AUMCdb.md): [AUMCdb-L009](AUMCdb-L009.md) Admission diagnoses and severity-score items are registry forms inside listitems/numericitems and can be filled in or revised later
 - [SICdb](../datasets/SICdb.md): [SICdb-L008](SICdb-L008.md) ICD10Main has no timestamp; the ETL stamps it at case close, while the paper says codes were assigned within two days
 - [NWICU](../datasets/NWICU.md): [NWICU-L001](NWICU-L001.md) Diagnosis codes are billed at discharge and the ETL stamps every one at dischtime; [NWICU-T005](NWICU-T005.md) Lab results are timed at specimen collection (charttime) in ETL 1.2.0, before the result existed
-- [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-T003](INSPIRE-T003.md) Diagnosis times are dates at 00:00, not linked to an admission, and may post-date the clinical event; [INSPIRE-L004](INSPIRE-L004.md) Phenotyping from discharge-time diagnoses leaked on INSPIRE as on other datasets
+- [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-T003](INSPIRE-T003.md) Diagnosis times are dates at 00:00, not linked to an admission, and may post-date the clinical event; [INSPIRE-L004](INSPIRE-L004.md) Phenotyping from discharge-time diagnoses leaked on INSPIRE as on other datasets; [INSPIRE-L005](INSPIRE-L005.md) Diagnoses of a surgical stay are often dated at the follow-up visit after discharge, so the operated organ's cancer appears as a new diagnosis
 - [MOVER](../datasets/MOVER.md): [MOVER-L001](MOVER-L001.md) Opt-in spec MOVER_with_billing puts all billing codes and the diagnosis history at each subject's last event
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-L001](MC-MED-L001.md) The primary ED diagnosis (ICD-9 and ICD-10) and its free-text name are stamped at ED departure
 - [CDSL](../datasets/CDSL.md): [CDSL-L003](CDSL-L003.md) Hourly ICU decompensation on CDSL reaches AUROC 0.994 through day-stamped medication ends and the midnight death; [CDSL-L005](CDSL-L005.md) Coded diagnoses, procedures and neoplasms have no time; stamped at discharge since 0.2.0 (1970-01-01 before); [CDSL-T003](CDSL-T003.md) Medication start and end are dates stamped at 00:00, before the day's other events; [CDSL-L007](CDSL-L007.md) The medication start event carries the course's average daily dose, a quantity known only when the course ends

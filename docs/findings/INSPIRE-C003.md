@@ -39,6 +39,8 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
+- Related: [INSPIRE-L005](INSPIRE-L005.md) ([INSPIRE](../datasets/INSPIRE.md)) Diagnoses of a surgical stay are often dated at the follow-up visit after discharge, so the operated organ's cancer appears as a new diagnosis
+
 Other datasets with findings under [`coding:standard-vocab`](../problems/coding/standard-vocab.md) (19):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-C001](MIMIC-IV-C001.md) Chart, lab and output items use local itemids; standard vocabularies come only from mimic-code maps with partial coverage; [MIMIC-IV-C006](MIMIC-IV-C006.md) Medication codes are free-text drug names plus NDC; eMAR codes include non-administration events such as 'Not Given'; [MIMIC-IV-C004](MIMIC-IV-C004.md) drg_type HCFA means MS-DRG; the yearly grouper version is not released and titles vary in spelling; [MIMIC-IV-E005](MIMIC-IV-E005.md) 173 lab codes have no description because 56 lab itemids are missing from the mimic-code LOINC map

@@ -130,7 +130,7 @@ MEDS-DEV `CDSL` predicate: `HOSPITAL_DISCHARGE//Death`
 
 No death date or flag in the release; no MEDS_DEATH (0 subjects with a death in a full build).
 
-Limited by: [ALOTT-L001](../findings/ALOTT-L001.md) No death information at all: no death date, no MEDS_DEATH, and no discharge destination that marks a death
+Limited by: [ALOTT-L001](../findings/ALOTT-L001.md) No death date, no MEDS_DEATH and no death destination; only a date-only Epic order, stamped after the discharge, marks in-hospital deaths
 
 Evidence: [EV-1246](../evidence/ALOTT.md#EV-1246) ([rvandewater/ALOTT_MEDS@52bab1c: tests/regression/full_summary_stats.json](https://github.com/rvandewater/ALOTT_MEDS/blob/52bab1c9bdf137d9a478bd0dca07cc9cc4046ed2/tests/regression/full_summary_stats.json)), [EV-1295](../evidence/ALOTT.md#EV-1295) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/ALOTT/README.md#L63](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/ALOTT/README.md#L63))
 
