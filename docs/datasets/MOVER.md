@@ -60,6 +60,7 @@ tags:
     | **MEDS-DEV entry** | `MOVER` |
     | **Findings** | 54 (7 high, 28 medium, 17 low, 2 info) |
     | **Machine-readable** | [`api/datasets/MOVER.json`](../api/datasets/MOVER.json) |
+    | **Authoring guide** | [for task authors](../authoring/MOVER.md) |
 
 ## Read this first
 

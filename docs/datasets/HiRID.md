@@ -59,6 +59,7 @@ tags:
     | **MEDS-DEV entry** | `HIRID` |
     | **Findings** | 69 (9 high, 23 medium, 30 low, 7 info) |
     | **Machine-readable** | [`api/datasets/HiRID.json`](../api/datasets/HiRID.json) |
+    | **Authoring guide** | [for task authors](../authoring/HiRID.md) |
 
 ## Read this first
 

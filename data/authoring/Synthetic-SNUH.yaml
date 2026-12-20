@@ -1,0 +1,25 @@
+# Authoring guide stub: Synthetic-SNUH through OMOP_MEDS. Not yet checked on a build; identity and links only.
+dataset: Synthetic-SNUH
+guides:
+- package: OMOP_MEDS
+  label: 0.7.0
+  versions: ==0.7.0
+  meds_dev_entry: Synthetic-SNUH
+  status: stub
+  verified_on: not checked on a build
+  date_checked: '2026-12-20'
+  identity:
+    package: OMOP_MEDS
+    etl_repo: rvandewater/OMOP_MEDS
+    meds_dev_entry: Synthetic-SNUH
+    meds_dev_pin: OMOP_MEDS==0.7.0 (MEDS-DEV main a12e9f34)
+    dataset_version: Synthetic-SNUH 4.0.0 (OMOP CDM 5.4)
+    facts_build: none
+    meds_version: null
+    links:
+    - {title: Dataset page, url: datasets/Synthetic-SNUH/}
+    - {title: MEDS-DEV entry, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/main/src/MEDS_DEV/datasets/Synthetic-SNUH'}
+    - {title: OMOP route, url: datasets/OMOP/}
+    notes:
+    - Generic OMOP_MEDS spelling (<vocabulary>//<code>, //start and //end on intervals); the INSPECT and EHRSHOT guides describe the same layout on 0.7.0 and 0.8.0.
+    - Synthetic data; no real patient record.

@@ -63,6 +63,7 @@ tags:
     | **MEDS-DEV entry** | `MIMIC-III-CareVue` |
     | **Findings** | 71 (13 high, 26 medium, 24 low, 8 info) |
     | **Machine-readable** | [`api/datasets/MIMIC-III.json`](../api/datasets/MIMIC-III.json) |
+    | **Authoring guide** | [for task authors](../authoring/MIMIC-III.md) |
 
 ## Read this first
 

@@ -25,8 +25,9 @@ landing pages, papers, issues). No patient data was read to produce it, and none
 | `data/capabilities.yaml` | Capabilities that tasks require and datasets provide. |
 | `data/etls.yaml` | ETL repositories and releases. |
 | `data/meds_dev.yaml` | Tasks and per-dataset predicates copied from MEDS-DEV at a stated commit (generated). |
+| `data/authoring/<dataset>.yaml` | Authoring guides for task authors: per ETL package and version range, fixed sections (spellings, timing, predicates, framings, pitfalls, ...). |
 | `data/checklist.yaml`, `data/links.yaml`, `data/gaps.yaml`, `data/shared_citations.yaml` | Porting checklist, cross-dataset links, site-wide gaps, shared citations. |
-| `schema/` | JSON Schemas for findings, evidence, profiles, task support and tags. |
+| `schema/` | JSON Schemas for findings, evidence, profiles, task support, tags and authoring guides. |
 | `scripts/` | `normalize.py`, `validate.py`, `generate.py`, `extract_meds_dev.py` (and `model.py`, `common.py`). |
 | `docs/` | The site sources. Everything is generated except `docs/sources/method.md`, `docs/graph/visual.md`, `docs/javascripts/` and `docs/stylesheets/`. |
 | `zensical.toml` | Site configuration. The `nav` block between the `GENERATED NAV` markers is generated. |

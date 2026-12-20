@@ -64,6 +64,7 @@ tags:
     | **MEDS-DEV entry** | `PICdb` |
     | **Findings** | 45 (9 high, 22 medium, 12 low, 2 info) |
     | **Machine-readable** | [`api/datasets/PICdb.json`](../api/datasets/PICdb.json) |
+    | **Authoring guide** | [for task authors](../authoring/PICdb.md) |
 
 ## Read this first
 

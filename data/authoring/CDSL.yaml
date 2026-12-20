@@ -1,0 +1,262 @@
+# Authoring guide: CDSL (COVID Data for Shared Learning, HM Hospitales) with CDSL-MEDS. Schema: schema/authoring.schema.json.
+# Facts checked on full CDSL 1.0.0 builds with CDSL-MEDS 0.4.0 (and 0.3.0 for the after-discharge checks). MEDS-DEV pins
+# 0.2.0, which differs in the time of two stay-level codes and has no MEDS_DEATH or MEDS_BIRTH (CDSL-E001); it has its own
+# partial entry. Figures are aggregate checks with counts below 10 withheld.
+dataset: CDSL
+guides:
+- package: CDSL-MEDS
+  label: 0.3.0-0.4.0
+  versions: '>=0.3.0,<0.5.0'
+  meds_dev_entry: CDSL
+  status: full
+  verified_on: CDSL 1.0.0, CDSL-MEDS 0.4.0 (full build)
+  date_checked: '2026-12-20'
+  version_notes:
+  - version: 0.4.0
+    relation: checked
+    note: Every figure, timing share and spelling below was checked on this build.
+  - version: 0.3.0
+    relation: checked
+    note: >-
+      A full 0.3.0 build gave the same after-discharge checks. 0.4.0 only adds MEDS_BIRTH at admission minus age
+      (CDSL-E002, CDSL-T006).
+  identity:
+    package: CDSL-MEDS
+    etl_repo: rvandewater/CDSL_MEDS
+    meds_dev_entry: CDSL
+    meds_dev_pin: CDSL-MEDS==0.2.0 (MEDS-DEV main a12e9f34)
+    dataset_version: CDSL 1.0.0 (COVID-19 admissions, HM Hospitales, Spain)
+    facts_build: CDSL 1.0.0, CDSL-MEDS 0.4.0, MEDS-Transforms 0.7.3
+    meds_version: 0.4.1
+    links: &cdsl_links
+    - {title: Dataset page, url: datasets/CDSL/}
+    - {title: MEDS-DEV entry, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/main/src/MEDS_DEV/datasets/CDSL'}
+    - {title: ETL, url: 'https://github.com/rvandewater/CDSL_MEDS'}
+  structure: &cdsl_structure
+    subject: one COVID-19 hospitalisation (patient_id is an episode; one person may be several subjects, CDSL-I003)
+    stays_per_subject: Exactly one hospital stay per subject (4,479 subjects); no readmissions, prior history or outpatient data (CDSL-M001).
+    absolute_timeline:
+      value: shifted
+      note: Shifted per patient into 2100-2195; time of day kept, but hospital admission and discharge are dates at 00:00 (CDSL-T001, CDSL-T002).
+    follow_up: None after the discharge. Earlier admissions exist only as two source columns the ETL does not extract (CDSL-M007).
+    deaths:
+      in_hospital: >-
+        Only as the discharge destination HOSPITAL_DISCHARGE//Death at 00:00 of the discharge date; from 0.3.0 also
+        MEDS_DEATH at the same time (CDSL-L002, CDSL-L006).
+      out_of_hospital: None (CDSL-L001).
+    splits: Random subject split drawn by the ETL; 448 held-out subjects (CDSL-E004).
+    notes:
+    - COVID-19 patients of one private hospital group, Dec 2019 to Feb 2021 (CDSL-I004).
+  timing:
+    items:
+    - &cdsl_t_dx {domain: diagnosis, namespaces: ['DIAGNOSIS//ICD//10CM'], stamped: at_discharge, note: 'Untimed slot tables stamped at the 00:00 discharge, ED diagnoses too.',
+       findings: [CDSL-L005, CDSL-C002]}
+    - &cdsl_t_px {domain: procedure, namespaces: ['PROCEDURE//ICD//10PCS', 'NEOPLASM//ICDO//3'], stamped: at_discharge, findings: [CDSL-L005]}
+    - &cdsl_t_drug {domain: drug, namespaces: ['MEDICATION//START', 'MEDICATION//END'], stamped: date_only_midnight, kind: other,
+       note: 'Courses with start and end dates at 00:00; the start carries the average daily dose.', findings: [CDSL-T003, CDSL-L007, CDSL-C004]}
+    - &cdsl_t_lab {domain: lab, namespaces: [LAB], stamped: mixed, note: 'Request time; 92% of lab events are date-only, a time of day exists only for emergency labs.',
+       findings: [CDSL-T004]}
+    - &cdsl_t_adm {domain: admission, namespaces: [HOSPITAL_ADMISSION, HOSPITAL_DISCHARGE], stamped: date_only_midnight, note: 'ED events of the admission day can precede the admission stamp.',
+       findings: [CDSL-T002]}
+    - &cdsl_t_icu {domain: other, namespaces: [ICU_ADMISSION, ICU_DISCHARGE], stamped: own_time, note: 'One in/out pair per subject with a time of day; some ICU discharges are dated after the hospital discharge.',
+       findings: [CDSL-M006]}
+    - &cdsl_t_vital {domain: vital, namespaces: [VITAL], stamped: own_time, note: 'Value 0 means not measured.', findings: [CDSL-M002]}
+    - &cdsl_t_death {domain: death, namespaces: [HOSPITAL_DISCHARGE//Death, MEDS_DEATH], stamped: date_only_midnight, note: 'Before the ICU discharge and the last day''s events.',
+       findings: [CDSL-L002]}
+    - {domain: other, namespaces: [MECHANICAL_VENTILATION, INPATIENT_DIAGNOSIS], stamped: at_discharge, note: 'Stay-level summaries, at the discharge since 0.3.0.'}
+  spellings: &cdsl_spellings
+    conventions:
+    - 'Diagnoses are dotted ICD-10-CM (CIE-10-ES): an ICD-10-CM list renders directly, $-anchored. U07.1 is absent, so COVID status is INPATIENT_DIAGNOSIS free text (CDSL-C001).'
+    - Labs are local items with the unit as last segment; one analyte has several items, so take all of them (MEDS-DEV creatinine uses CREA and POCCREA).
+    - VITAL value 0 means not measured; bound vital predicates above 0.
+    - Codes are the same on 0.2.0, 0.3.0 and 0.4.0 (CDSL-E001); builds before 0.2.0 spell them differently (CDSL-E002).
+    items:
+    - vocabulary: ICD10CM
+      domains: [Condition, Observation, Measurement]
+      namespaces: ['DIAGNOSIS//ICD//10CM']
+      template: ^DIAGNOSIS//ICD//10CM//{code}$
+      example: DIAGNOSIS//ICD//10CM//J12.89
+      dotted: true
+      code_form: {dotted: true, case: upper}
+      route: maps_to_source
+      value: {numeric: none}
+      expressible: 'yes'
+      coverage: 297 released codes.
+      note: Some slots hold ICD-O morphology codes under this prefix (CDSL-C001).
+    - vocabulary: ICD10PCS
+      domains: [Procedure]
+      namespaces: ['PROCEDURE//ICD//10PCS']
+      template: ^PROCEDURE//ICD//10PCS//{code}$
+      example: PROCEDURE//ICD//10PCS//BW03ZZZ
+      code_form: {dotted: false, case: upper}
+      route: direct
+      value: {numeric: none}
+      expressible: 'yes'
+      coverage: 76 released codes (Spanish edition).
+    - vocabulary: ATC
+      domains: [Drug]
+      namespaces: ['MEDICATION//START//ATC5', 'MEDICATION//END//ATC5']
+      template: ^MEDICATION//START//ATC5//{atc5}//ATC7//{atc7}$
+      example: MEDICATION//START//ATC5//B05BB//ATC7//B05BB01
+      route: parent_codes
+      parent_vocabulary: ATC
+      value: {numeric: numeric_value, unit: none, sentinels: []}
+      expressible: with_table
+      coverage: 250 of 258 released codes carry an ATC parent (97% of events).
+      note: 'A course with day-precision start and end at 00:00, not an administration (CDSL-C004); dose has no unit.'
+    - vocabulary: CDSL_LAB
+      domains: [Measurement]
+      namespaces: [LAB]
+      template: ^LAB//{item_lab}//{unit}$
+      example: LAB//CREA -- Creatinine//mg/dL
+      route: name_match
+      value: {numeric: numeric_value, unit: in_code_last_segment, sentinels: []}
+      expressible: name_match
+      coverage: No LOINC parent on any of 273 released lab codes.
+      note: Blank unit is UNK; non-ASCII units such as x10e3/µL (CDSL-C003).
+    - vocabulary: CDSL_VITAL
+      domains: [Measurement]
+      namespaces: [VITAL]
+      template: ^VITAL//{NAME}$
+      example: VITAL//HEART_RATE
+      route: none
+      value: {numeric: numeric_value, unit: none, sentinels: [0]}
+      expressible: 'no'
+      note: No units; systolic and diastolic pressure only, no MAP (CDSL-M003, CDSL-M004).
+  predicates: &cdsl_predicates
+    items:
+    - name: hospital_discharge
+      definition: {code: {regex: '^HOSPITAL_DISCHARGE//.*'}}
+      origin: meds-dev
+      use_when: 'One per subject, at 00:00 of the discharge date; the destination (including Death) is in the code.'
+      evidence: CDSL-L006, CDSL-T002
+    - name: death
+      definition: {code: HOSPITAL_DISCHARGE//Death}
+      origin: meds-dev
+      use_when: In-hospital death. Do not OR it with MEDS_DEATH (0.3.0+); that counts each death twice.
+      evidence: CDSL-E003, CDSL-L006
+    - name: died_by_discharge
+      definition: {expr: 'or(death, death)'}
+      origin: family-override
+      use_when: Default; every death is the discharge event itself.
+    - name: index_discharge
+      definition: {expr: 'or(hospital_discharge, hospital_discharge)'}
+      origin: family-override
+      use_when: Default; one stay per subject.
+    - name: history
+      definition: '<x>_history: or(<x>, <x>)'
+      origin: family-override
+      use_when: Default; history can only be earlier in the same stay, and diagnoses sit at its discharge.
+    - name: hospital_admission
+      definition: {code: HOSPITAL_ADMISSION}
+      origin: meds-dev
+      use_when: Day-stamped at 00:00; within-stay trigger.
+    - name: icu_admission
+      definition: {code: ICU_ADMISSION}
+      origin: meds-dev
+      use_when: One per subject, with a time of day (CDSL-M006).
+    - name: birth
+      definition: {code: AGE_AT_ADMISSION, value_min: null, value_max: 18, value_max_inclusive: false}
+      origin: meds-dev
+      use_when: Excludes children in the abnormal-lab tasks; the age event sits at admission.
+      evidence: CDSL-E003, CDSL-T005
+  framings: &cdsl_framings
+    after_discharge:
+      verdict: not
+      reason: One stay per subject and nothing recorded after the discharge, so no row can have a later record.
+    within_stay:
+      verdict: not
+      reason: Diagnoses and procedures all sit at the discharge, so a diagnosis cannot be dated inside the stay.
+    lab_outcome:
+      verdict: with_note
+      reason: 'Labs are in-stay with their unit in the code, but mostly date-only at the request time; use whole-day windows.'
+    drug_outcome:
+      verdict: not
+      reason: Medications are courses with 00:00 dates, not administrations.
+    procedure_outcome:
+      verdict: not
+      reason: ICD-10-PCS codes sit at the discharge, like diagnoses.
+  pitfalls:
+    items: &cdsl_pitfalls
+    - {id: CDSL-M001, effect: 'One stay per subject: readmission, after-discharge and new-diagnosis tasks cannot be defined.'}
+    - {id: CDSL-I003, effect: One person can be several subjects; splits can leak across a patient's stays.}
+    - {id: CDSL-L005, effect: Diagnoses and procedures sit at the discharge; usable as history at discharge only.}
+    - {id: CDSL-T002, effect: 'Admission and discharge are dates at 00:00; first-24h windows are calendar days.'}
+    - {id: CDSL-L002, effect: 'Death sits at 00:00 of the discharge date, before that day''s events and the ICU discharge.'}
+    - {id: CDSL-L006, effect: The discharge code reveals death; never use it as an input for mortality at discharge.}
+    - {id: CDSL-T003, effect: 'Medication courses start at 00:00, before the day''s other events.'}
+    - {id: CDSL-T004, effect: Lab time is the request date for most labs; hour-level lab windows are not meaningful.}
+    - {id: CDSL-L001, effect: No death after discharge is recorded.}
+    - {id: CDSL-C001, effect: ICD-10-CM spelling; COVID-19 status is not coded.}
+    - {id: CDSL-C003, effect: Several items per analyte; a predicate on one item misses the others.}
+    - {id: CDSL-M002, effect: Vital value 0 means not measured; a low-value threshold must exclude it.}
+    - {id: CDSL-S003, effect: Sub-day tasks on CDSL measure day-stamp artefacts.}
+    - {id: CDSL-E001, effect: 'The 0.2.0 pin times ventilation and inpatient diagnosis at admission and has no MEDS_DEATH.'}
+  aggregates:
+    label: aggregate check of a full CDSL 1.0.0 build with CDSL-MEDS 0.4.0 (counts below 10 withheld)
+    items:
+    - {id: discharge_rows, figure: Hospital discharges (= subjects), value: 4479, note: 'One per subject; the 0.3.0 build is identical.'}
+    - {id: later_stay_365d, figure: 'Rows with a later admission within 365 days', value: 0%}
+    - {id: deaths, figure: HOSPITAL_DISCHARGE//Death events, value: 550, note: Equal to MEDS_DEATH on 0.4.0; no death after a discharge.}
+    - {id: dx_at_discharge, figure: Diagnosis events at the hospital discharge, value: '51,237 (100%)'}
+    - {id: dx_lab_label_window, figure: 'Rows with a diagnosis or lab event in (t+1d, t+365d]', value: 0%}
+    - {id: any_event_label_window, figure: 'Rows with any non-death event in (t+1d, t+365d]', value: 42, note: '32 of them an ICU_DISCHARGE dated after the hospital discharge; medication rows fewer than 10.'}
+    - {id: lab_date_only, figure: LAB events without a time of day, value: 92.2%}
+    - {id: icu_stays, figure: Subjects with an ICU admission, value: 366, note: 214 of them more than 24 h after the hospital admission.}
+  open:
+    items: &cdsl_open
+    - question: Medication and death events are stamped at 00:00 of their date.
+      ref: https://github.com/rvandewater/CDSL_MEDS/issues/32
+    - question: VITAL codes have no documented unit and 0 stands for not measured.
+      ref: https://github.com/rvandewater/CDSL_MEDS/issues/26
+    - question: MEDS-DEV pins 0.2.0; a version check is proposed.
+      ref: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/484
+    - question: Within-stay lab outcomes would need whole-day windows; the within-stay pilot has not been run on CDSL.
+- package: CDSL-MEDS
+  label: 0.2.0
+  versions: '>=0.2.0,<0.3.0'
+  meds_dev_entry: CDSL
+  status: partial
+  verified_on: not built; carried over from CDSL 1.0.0 with CDSL-MEDS 0.4.0 where CDSL-E001 shows no change
+  date_checked: '2026-12-20'
+  version_notes:
+  - version: 0.2.0
+    relation: pin
+    note: >-
+      MEDS-DEV pins 0.2.0. Against 0.4.0 its codes, values and other times are the same, but MECHANICAL_VENTILATION and
+      INPATIENT_DIAGNOSIS//* sit at the hospital admission (a leak into in-stay tasks), there is no MEDS_DEATH (death is
+      HOSPITAL_DISCHARGE//Death only) and no MEDS_BIRTH (CDSL-E001). Not built; no figures.
+  identity:
+    package: CDSL-MEDS
+    etl_repo: rvandewater/CDSL_MEDS
+    meds_dev_entry: CDSL
+    meds_dev_pin: CDSL-MEDS==0.2.0 (MEDS-DEV main a12e9f34)
+    dataset_version: CDSL 1.0.0 (COVID-19 admissions, HM Hospitales, Spain)
+    facts_build: 'not built; facts carried over from CDSL 1.0.0, CDSL-MEDS 0.4.0, MEDS-Transforms 0.7.3'
+    meds_version: null
+    links: *cdsl_links
+  structure: *cdsl_structure
+  timing:
+    verified_on: CDSL-MEDS 0.2.0 event configuration as described by CDSL-E001 (not built)
+    items:
+    - *cdsl_t_dx
+    - *cdsl_t_px
+    - *cdsl_t_drug
+    - *cdsl_t_lab
+    - *cdsl_t_adm
+    - *cdsl_t_icu
+    - *cdsl_t_vital
+    - {domain: death, namespaces: [HOSPITAL_DISCHARGE//Death], stamped: date_only_midnight, note: 'No MEDS_DEATH on 0.2.0.', findings: [CDSL-L002, CDSL-E001]}
+    - {domain: other, namespaces: [MECHANICAL_VENTILATION, INPATIENT_DIAGNOSIS], stamped: at_admission, note: 'Stay-level summaries at admission: drop them from inputs of in-stay tasks.',
+       findings: [CDSL-E001]}
+  spellings: *cdsl_spellings
+  predicates: *cdsl_predicates
+  framings: *cdsl_framings
+  pitfalls:
+    items: *cdsl_pitfalls
+  open:
+    items:
+    - question: No 0.2.0 build was checked; every figure is from 0.4.0. Bump the pin to 0.4.0?
+      ref: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/484
+    - question: Medication and death events are stamped at 00:00 of their date.
+      ref: https://github.com/rvandewater/CDSL_MEDS/issues/32

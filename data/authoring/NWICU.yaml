@@ -1,0 +1,235 @@
+# Authoring guide: NWICU with NWICU-MEDS. Schema: schema/authoring.schema.json.
+# Facts checked on a full NWICU 0.1.0 build with NWICU-MEDS 1.2.0, which is also the MEDS-DEV pin. A later ETL
+# release renames lab codes (NWICU-E004), so this guide covers 1.2.0 only. Figures are aggregate checks with counts
+# below 10 withheld.
+dataset: NWICU
+guides:
+- package: NWICU-MEDS
+  label: 1.2.0
+  versions: ==1.2.0
+  meds_dev_entry: NWICU
+  status: full
+  verified_on: NWICU 0.1.0, NWICU-MEDS 1.2.0 (full build)
+  date_checked: '2026-12-20'
+  version_notes:
+  - version: 1.2.0
+    relation: checked
+    note: Every figure and spelling below was checked on this build.
+  - version: 1.2.0
+    relation: pin
+    note: MEDS-DEV pins the same release, so there is no pin drift (NWICU-S001).
+  identity:
+    package: NWICU-MEDS
+    etl_repo: rvandewater/NWICU_MEDS
+    meds_dev_entry: NWICU
+    meds_dev_pin: NWICU-MEDS==1.2.0 (MEDS-DEV main a12e9f34)
+    dataset_version: NWICU 0.1.0 (the only release; cohort period 2020-2022, see NWICU-I004)
+    facts_build: NWICU 0.1.0, NWICU-MEDS 1.2.0, MEDS-Transforms 0.7.3
+    meds_version: 0.4.1
+    links:
+    - {title: Dataset page, url: datasets/NWICU/}
+    - {title: MEDS-DEV entry, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/main/src/MEDS_DEV/datasets/NWICU'}
+    - {title: ETL, url: 'https://github.com/rvandewater/NWICU_MEDS'}
+    notes:
+    - No open demo exists; MEDS-DEV defines only the full build (NWICU-I002).
+    - 1.2.0 renamed diagnosis and prescription-end codes; builds from 1.0.x/1.1.0 need regex migrations (NWICU-E001).
+    - A pending release moves lab results to LAB//RESULT//... at storetime; it is not covered here (NWICU-E004).
+    - The schema mirrors MIMIC-IV but itemids are NWICU's own (NWICU-C001).
+  structure:
+    subject: a patient (subject_id)
+    stays_per_subject: >-
+      61,843 hospital stays for 25,923 subjects (about 2.4); every subject had an ICU stay in the cohort period, but
+      only 35.2% of stays contain an ICU admission (NWICU-M012, NWICU-S005).
+    absolute_timeline:
+      value: shifted
+      note: One random day shift per patient into future years; intervals kept, season and weekday lost (NWICU-T001).
+    follow_up: >-
+      Short: per-subject follow-up median 32 days, p75 185, p99 671 in the committed summary statistics; windows
+      beyond a year are mostly unobserved (NWICU-S004).
+    deaths:
+      in_hospital: Earliest deathtime; else dischtime of an EXPIRED discharge (NWICU-E002, NWICU-M008). deathtime may differ from dischtime (NWICU-T007).
+      out_of_hospital: Not collected; dod comes from the hospital record only and sits at 00:00 (NWICU-M007, NWICU-T006).
+    splits: Subject-level train/tuning/held_out in the build; ratios not checked here.
+    notes:
+    - Adults with an ICU admission at Northwestern Medicine in the COVID-19 period, plus their other stays (NWICU-M001).
+    - Only 12 tables; no ICD procedures, DRG, microbiology, inputs or outputs (NWICU-M002).
+    - ICU stays less than 24 h apart are merged; care units include overflow and non-ICU units (NWICU-T003, NWICU-T004).
+  timing:
+    items:
+    - {domain: discharge, namespaces: [HOSPITAL_DISCHARGE], stamped: own_time, note: 'dischtime; the code carries the disposition, including EXPIRED and EXPIRED - HOSPICE.',
+       findings: [NWICU-L002, NWICU-T007]}
+    - {domain: diagnosis, namespaces: ['DIAGNOSIS//ICD//10CM'], stamped: at_discharge, kind: billing,
+       note: '94.2% of diagnosis events sit exactly at the discharge; fewer than 10 fall after hour 24 and before it.', findings: [NWICU-L001]}
+    - {domain: lab, namespaces: [LAB], stamped: own_time, kind: collection,
+       note: 'charttime (specimen), before the result; 4.6% fall after a discharge and 3.4% before the first admission.',
+       findings: [NWICU-T005, NWICU-M010, NWICU-E005]}
+    - {domain: vital, namespaces: [LAB], stamped: own_time, note: 'ICU chart items (itemids 3xxxxx) share the LAB// prefix; charttime.', findings: [NWICU-C004, NWICU-M006]}
+    - {domain: drug, namespaces: [MEDICATION], stamped: own_time, kind: administrations, note: 'eMAR charttime, status in the code; 27.3% fall after a discharge.',
+       findings: [NWICU-C006]}
+    - {domain: drug, namespaces: ['MEDICATION//START', 'MEDICATION//END'], stamped: own_time, kind: orders, note: Prescription start and stop; dose on START.,
+       findings: [NWICU-E006, NWICU-C007]}
+    - {domain: procedure, namespaces: ['PROCEDURE//START', 'PROCEDURE//END'], stamped: own_time, kind: other, note: ICU procedureevents only.}
+    - {domain: admission, namespaces: [ICU_ADMISSION], stamped: own_time, note: '18.9% of ICU admissions lie outside any hospital stay (11.7% before the first one).',
+       findings: [NWICU-T003, NWICU-T004]}
+    - {domain: death, namespaces: [MEDS_DEATH], stamped: mixed, note: '28.2% date-only at midnight; 33.7% after a discharge, 22.2% at one.',
+       findings: [NWICU-E002, NWICU-T006]}
+  spellings:
+    conventions:
+    - ICD codes are undotted and $-anchored; a non-ICD segment is followed by (?://|$).
+    - 'Every value predicate needs an upper bound below 9999999: a reviewed ceiling (ALT 50000 U/L, inclusive) or value_max 9999999 exclusive (NWICU-Q004).'
+    - The unit is the last segment and one item has several spellings; list each unit code and decide on //UNK (NWICU-C003, NWICU-S007).
+    - ^LAB// selects lab results (1xxxxx) and ICU chart items (3xxxxx) alike (NWICU-C004).
+    - MIMIC-IV itemids and maps do not transfer (NWICU-C001).
+    items:
+    - vocabulary: ICD10CM
+      domains: [Condition, Observation, Measurement]
+      namespaces: ['DIAGNOSIS//ICD//10CM']
+      template: ^DIAGNOSIS//ICD//10CM//{code}$
+      example: DIAGNOSIS//ICD//10CM//I509
+      dotted: false
+      code_form: {strip_dots: true}
+      route: maps_to_source
+      expressible: 'yes'
+      note: The ETL could also emit DIAGNOSIS//ICD//9CM, but no ICD-9-CM code is released at the summary floor; label on ICD-10-CM (NWICU-C005).
+    - vocabulary: NWICU_ICU_PROCEDURE
+      domains: [Procedure]
+      namespaces: ['PROCEDURE//START']
+      template: ^PROCEDURE//START//{itemid}$
+      route: none
+      expressible: 'no'
+      coverage: 327 released local itemids (7xxxxx), none with a parent.
+      note: ICU procedureevents only; a hand map from descriptions would be a manual review.
+    - vocabulary: NWICU_EMAR
+      domains: [Drug]
+      namespaces: [MEDICATION]
+      template: ^MEDICATION//{product}//{status}$
+      example: MEDICATION//LEVOFLOXACIN 500 MG ORAL TAB//Applied
+      route: name_match
+      statuses:
+        label: [Applied]
+        review: [Confirmed]
+        excluded: [Not Given]
+      value: {numeric: none}
+      expressible: name_match
+      coverage: 9,932 distinct eMAR codes on a full build; no NDC (NWICU-C006).
+      note: Epic product names; review every name match. MEDICATION//START|END are prescriptions.
+    - vocabulary: NWICU_PRESCRIPTION_HISTORY
+      domains: [Drug]
+      history_namespaces: ['MEDICATION//START']
+      template: ^MEDICATION//START//{product}//{route}//{dose_unit}$
+      route: name_match
+      role: history_only
+      value: {numeric: numeric_value, unit: in_code_last_segment}
+      expressible: name_match
+      coverage: 4,497 START codes on a full build (NWICU-E006).
+      note: Orders; may widen a drug history, never the label.
+    - vocabulary: LOINC_LAB
+      domains: [Measurement]
+      namespaces: [LAB]
+      template: ^LAB//{itemid}//{unit}$
+      example: LAB//100002//mg/dL
+      route: parent_codes
+      parent_vocabulary: LOINC
+      value: {numeric: numeric_value, unit: in_code_last_segment, sentinels: [9999999]}
+      expressible: with_table
+      coverage: 115 of 375 lab and 10 of 22 chart codes carry a LOINC parent; 235 of 369 numeric LAB codes show the 9999999 signature.
+      note: Itemids 1xxxxx are labs, 3xxxxx ICU chart items. Bound every value predicate below 9999999.
+  predicates:
+    items:
+    - name: hospital_discharge
+      definition: {code: {regex: '^HOSPITAL_DISCHARGE//.*'}}
+      origin: meds-dev
+      use_when: Trigger of after-discharge tasks; it includes EXPIRED and EXPIRED - HOSPICE, so exclude them with died_by_discharge.
+      evidence: NWICU-L002
+    - name: death
+      definition: {code: {regex: MEDS_DEATH.*}}
+      origin: meds-dev
+      use_when: Death label or exclusion (task default). In-hospital deaths only in practice; absence after discharge is not survival.
+      evidence: NWICU-E002, NWICU-M007
+    - name: died_by_discharge
+      definition: {expr: 'or(death, hospital_discharge_expired)'}
+      supporting:
+        hospital_discharge_expired: {code: {regex: '^HOSPITAL_DISCHARGE//EXPIRED(?: - HOSPICE)?$'}}
+      origin: family-override
+      use_when: Input-window exclusion '(None, 0)' of an after-discharge task; keeps MEDS-DEV's shared death unchanged.
+      evidence: 'NWICU-T007; aggregates.expired_discharge_death_after; https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/686'
+    - name: index_discharge
+      definition: {expr: 'or(hospital_discharge, hospital_discharge)'}
+      origin: family-override
+      use_when: Family default; no discharge repair is proposed for NWICU.
+    - name: history
+      definition: '<x>_history: or(<x>, <x>)'
+      origin: family-override
+      use_when: Default for 'no earlier record'. Name-matched prescription starts may widen a drug history, never the label.
+    - name: alanine_aminotransferase_elevated
+      definition: {code: {regex: '^(?:LAB//(?:100042(?://|$)))'}, value_min: 40, value_min_inclusive: false, value_max: 50000, value_max_inclusive: true}
+      origin: family-override
+      use_when: Pattern for any NWICU lab-value outcome; the inclusive ceiling keeps the 9999999 placeholder out.
+      evidence: 'NWICU-Q004; https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/685'
+    - name: icu_admission
+      definition: {code: {regex: '^ICU_ADMISSION//.*'}}
+      origin: meds-dev
+      use_when: ICU trigger; filter the care unit for a strict ICU (NWICU-T004).
+      evidence: NWICU-T004
+  framings:
+    after_discharge:
+      verdict: with_note
+      reason: A positive is a later stay ending in the window; out-of-hospital deaths are not recorded and median follow-up is about a month, so most negatives are unobserved.
+    within_stay:
+      verdict: not
+      reason: 94.2% of diagnoses sit at the discharge and fewer than 10 after hour 24 within a stay.
+    lab_outcome:
+      verdict: with_note
+      reason: Labs carry their own time but at specimen collection; bound values below 9999999 and list every unit spelling.
+    drug_outcome:
+      verdict: with_note
+      reason: eMAR administrations are timed with a status, but only by Epic product name; every name match needs review.
+    procedure_outcome:
+      verdict: not
+      reason: No ICD procedure or CPT table; ICU procedure itemids have no public map.
+  pitfalls:
+    items:
+    - {id: NWICU-L001, effect: Diagnosis labels and history move to the discharge of the stay that carries them.}
+    - {id: NWICU-L002, effect: The discharge code reveals in-hospital death; never an input for mortality at discharge.}
+    - {id: NWICU-T007, effect: Some in-hospital deaths sit after the EXPIRED discharge; exclude them with died_by_discharge.}
+    - {id: NWICU-M007, effect: 'Deaths after discharge are not recorded; mortality labels are a lower bound and dying patients are negatives.'}
+    - {id: NWICU-S004, effect: Windows beyond a few months are mostly unobserved; absent outcomes count as negatives.}
+    - {id: NWICU-Q004, effect: An unbounded high-value lab predicate counts the 9999999 placeholder as abnormal.}
+    - {id: NWICU-C003, effect: A predicate on one unit spelling misses most of the item's results.}
+    - {id: NWICU-T005, effect: Lab windows that end at a time see results before they were available.}
+    - {id: NWICU-C004, effect: A ^LAB// regex selects bedside vitals too.}
+    - {id: NWICU-C006, effect: A drug-name regex counts Not Given; filter the status segment.}
+    - {id: NWICU-C005, effect: 'ICD-9-CM codes, if any, are ignored by ICD-10-CM lists; none are released.'}
+    - {id: NWICU-E004, effect: The next ETL release renames labs; 1.2.0 lab predicates would then match nothing.}
+    - {id: NWICU-S005, effect: Every subject was selected for an ICU stay; non-ICU stays exist only for them.}
+    - {id: NWICU-T006, effect: Date-only deaths sit at midnight and precede that day's events.}
+  aggregates:
+    label: aggregate check of a full NWICU 0.1.0 build with NWICU-MEDS 1.2.0 (counts below 10 withheld)
+    items:
+    - {id: subjects, figure: Subjects, value: 25923}
+    - {id: hospital_stays, figure: Hospital stays (HOSPITAL_ADMISSION), value: 61843}
+    - {id: stays_with_icu, figure: Stays containing an ICU_ADMISSION, value: '21,785 (35.2%)'}
+    - {id: dx_at_discharge, figure: DIAGNOSIS//ICD events at the stay's discharge, value: 94.2%}
+    - {id: dx_after_24h_in_stay, figure: DIAGNOSIS//ICD events after hour 24 and before the discharge, value: '<10'}
+    - {id: expired_discharges, figure: HOSPITAL_DISCHARGE//EXPIRED discharges, value: 3130}
+    - {id: expired_discharge_death_after, figure: EXPIRED discharges with MEDS_DEATH only within 1 day after the discharge, value: 60,
+       note: Fewer than 10 have MEDS_DEATH later or none.}
+    - {id: hospice_expired_discharges, figure: 'HOSPITAL_DISCHARGE//EXPIRED - HOSPICE discharges', value: 323, note: Fewer than 10 have MEDS_DEATH after the discharge.}
+    - {id: hospice_discharges, figure: Hospice discharges in the released summary, value: 1686}
+    - {id: meds_death_events, figure: MEDS_DEATH events (one per subject), value: 5213}
+    - {id: death_date_only, figure: MEDS_DEATH events at midnight (date-only), value: 28.2%}
+    - {id: death_after_discharge, figure: MEDS_DEATH events after a discharge, value: 33.7%}
+    - {id: emar_after_discharge, figure: eMAR (MEDICATION) events after a discharge, value: 27.3%}
+    - {id: placeholder_codes, figure: Numeric LAB codes with the 9999999 signature, value: 235 of 369}
+  open:
+    items:
+    - question: Share of discharges with a later stay in (t+1d, t+365d] and of unobserved negatives not computed for NWICU (MIMIC-IV 44.1% and 30.7%).
+    - question: The pending lab rename to LAB//RESULT at storetime changes spellings and lab timing; a new guide is needed when MEDS-DEV moves the pin.
+      ref: https://github.com/rvandewater/NWICU_MEDS/pull/23
+    - question: MEDS-DEV's abnormally_high_creatinine and WBC predicates have no upper bound and count the placeholder.
+      ref: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/685
+    - question: Adopt died_by_discharge into the shared NWICU predicates (it would change in-hospital mortality labels)?
+      ref: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/686
+    - question: Why 18.9% of ICU admissions lie outside a hospital stay was not checked.
+    - question: Whether ICD-9-CM codes exist below the release floor is unknown.
+      ref: NWICU-C005

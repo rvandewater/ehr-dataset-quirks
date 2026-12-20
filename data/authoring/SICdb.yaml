@@ -1,0 +1,238 @@
+# Authoring guide: SICdb with SICdb-MEDS. Schema: schema/authoring.schema.json.
+# Facts checked on a full SICdb 1.0.8 build with SICdb-MEDS 0.4.0; MEDS-DEV pins 0.3.0, which differs only in the
+# time of SURVIVAL_OBSERVATION_WINDOW (no predicate below uses it). Figures are aggregate checks with counts below 10
+# withheld.
+dataset: SICdb
+guides:
+- package: SICdb-MEDS
+  label: 0.3.0-0.4.0
+  versions: '>=0.3.0,<0.5.0'
+  meds_dev_entry: SICdb
+  status: full
+  verified_on: SICdb 1.0.8, SICdb-MEDS 0.4.0 (full build)
+  date_checked: '2026-12-20'
+  version_notes:
+  - version: 0.4.0
+    relation: checked
+    note: >-
+      Every figure and spelling below was checked on this build (PyPI release). A build from the ETL's main branch also
+      reports 0.4.0 but moves medication amounts, rate units and vital times (SICdb-E002).
+  - version: 0.3.0
+    relation: pin
+    note: >-
+      MEDS-DEV pins 0.3.0. Its changelog to 0.4.0 only moves SURVIVAL_OBSERVATION_WINDOW//* from the case admission to
+      the death; codes, values, rows and other times are unchanged. No predicate here uses that code, but on 0.3.0 it
+      sits at admission and reveals death within a year, so drop it from model inputs (SICdb-S001). Not rebuilt.
+  identity:
+    package: SICdb-MEDS
+    etl_repo: rvandewater/SICdb_MEDS
+    meds_dev_entry: SICdb
+    meds_dev_pin: SICdb-MEDS==0.3.0 (MEDS-DEV main a12e9f34)
+    dataset_version: SICdb 1.0.8 (Salzburg University Hospital ICU/IMC, 2013-2021)
+    facts_build: SICdb 1.0.8, SICdb-MEDS 0.4.0, MEDS-Transforms 0.7.3
+    meds_version: 0.4.1
+    links:
+    - {title: Dataset page, url: datasets/SICdb/}
+    - {title: MEDS-DEV entry, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/main/src/MEDS_DEV/datasets/SICdb'}
+    - {title: ETL, url: 'https://github.com/rvandewater/SICdb_MEDS'}
+    notes:
+    - 'Code names changed before 0.3.0 (DIAGNOSIS//ICD10GM//, MEDICATION//<id>); predicates are not portable to older builds (SICdb-E004).'
+  structure:
+    subject: a patient (PatientID); a case is one ICU/IMC admission with any preceding surgery (SICdb-T006)
+    stays_per_subject: >-
+      27,350 cases for 21,566 subjects (18.4% have two or more). Each case emits its own HOSPITAL_DISCHARGE, so two ICU
+      cases of one hospital stay give two discharge events hours apart (SICdb-S007).
+    absolute_timeline:
+      value: relative
+      note: >-
+        Every subject's first case starts at 2017-07-02 00:00 and later cases keep their offset; only within-subject
+        differences are real. The real year is the ADMISSION_YEAR//<yyyy> event (SICdb-T002, SICdb-T003).
+    follow_up: >-
+      ICU/IMC care only: a hospital readmission without ICU/IMC care leaves no trace (SICdb-M009). Nothing marks the end
+      of follow-up; 79.4% of discharge rows are the subject's last.
+    deaths:
+      in_hospital: >-
+        MEDS_DEATH, one per subject. The hospital discharge type 3130 also names a death in hospital, at day
+        resolution, so it can precede MEDS_DEATH (SICdb-T007, SICdb-L006).
+      out_of_hospital: >-
+        Linked from Statistics Austria up to one year after each admission; later deaths are absent, not censored
+        (SICdb-L002); non-residents are under-ascertained (SICdb-L004).
+    splits: Subject-level train/tuning/held_out in the build (about 80/10/10 of rows); all cases of a patient share a split.
+    notes:
+    - 'hospital_admission is the PDMS case start, not the hospital admission; the ward stay before the case is not recorded (SICdb-S002).'
+  timing:
+    items:
+    - {domain: diagnosis, namespaces: ['DIAGNOSIS//ICD//10GM'], stamped: at_case_end, note: 'One main diagnosis per case at the case close (ICU discharge), before the hospital discharge; onset unknown.',
+       findings: [SICdb-L008, SICdb-M002]}
+    - {domain: lab, namespaces: [LAB], stamped: own_time, note: 'Results of neighbouring cases are repeated, so labs appear before the case start and after its close.',
+       findings: [SICdb-T011]}
+    - {domain: drug, namespaces: ['MEDICATION_ADMINISTRATION//START', 'MEDICATION_ADMINISTRATION//END', MEDICATION_RATE], stamped: own_time, kind: administrations,
+       note: 'ICU administrations entered by hand (minutes off); no orders table, no route.', findings: [SICdb-T012]}
+    - {domain: vital, namespaces: [VITAL], stamped: own_time, note: 'Hourly aggregates, stamped at the start of the hour in released 0.3.0 and 0.4.0.',
+       findings: [SICdb-M004, SICdb-E002]}
+    - {domain: admission, namespaces: [ADMISSION, ICU_ADMISSION], stamped: own_time, note: 'ADMISSION//<urgency> opens the case (may be a preceding surgery); ICU_ADMISSION is arrival on the unit.',
+       findings: [SICdb-T004]}
+    - {domain: discharge, namespaces: [HOSPITAL_DISCHARGE], stamped: own_time, note: 'Day resolution: case admission + discharge day + 12 h; DISCHARGE//<state> is the case close.',
+       findings: [SICdb-T007, SICdb-T010]}
+    - {domain: death, namespaces: [MEDS_DEATH], stamped: mixed, note: 'Case-relative offset; in-hospital deaths can be documented late, out-of-hospital deaths to the day.',
+       findings: [SICdb-L005, SICdb-E005]}
+    - {domain: other, namespaces: [SURVIVAL_OBSERVATION_WINDOW], stamped: mixed, note: 'At the death from 0.4.0; at the case admission on 0.3.0, where it leaks death.',
+       findings: [SICdb-S001]}
+  spellings:
+    conventions:
+    - 'Diagnoses are Austrian ICD-10 (WHO structure, national 5th characters) labelled 10GM. Write an ICD-10-CM list as whole WHO nodes, ^DIAGNOSIS//ICD//10GM//(?:C99(?:$|[.])|C99\.9), and only when every CM code lies in a node whose CM codes are all in the list (69 of 234 generated lists qualify).'
+    - Lab codes carry no unit; read it from metadata/codes.parquet and check the analyte's scale (SICdb-C005).
+    - 'LAB//<id>//ARTERIAL is the blood-gas analyser; UNSPEC is everything else, not venous (SICdb-C006).'
+    - Code spellings are the same on 0.3.0 and 0.4.0 (SICdb-E004).
+    items:
+    - vocabulary: ICD10GM
+      domains: [Condition, Observation, Measurement]
+      namespaces: ['DIAGNOSIS//ICD//10GM']
+      template: ^DIAGNOSIS//ICD//10GM//{code}$
+      example: DIAGNOSIS//ICD//10GM//I10
+      code_form: {dotted: true, case: upper}
+      route: athena_vocabulary
+      value: {numeric: none}
+      expressible: with_table
+      coverage: 236 of 240 released codes carry an ICD10GM parent.
+      note: One main diagnosis per ICU case; no secondary codes and no Z85 history codes (SICdb-M002, SICdb-C004).
+    - vocabulary: SICDB_LAB
+      domains: [Measurement]
+      namespaces: [LAB]
+      template: ^LAB//{laboratory_id}//(?:ARTERIAL|UNSPEC)$
+      example: LAB//617//UNSPEC
+      route: parent_codes
+      parent_vocabulary: LOINC
+      value: {numeric: numeric_value, sentinels: []}
+      expressible: with_table
+      coverage: 299 of 321 released lab codes carry a LOINC parent (97% of lab events).
+      note: 'Unit only in codes.parquet. Some LOINC assignments are wrong (SICdb-Q003). No placeholder values seen.'
+    - vocabulary: SICDB_VITAL
+      domains: [Measurement]
+      namespaces: [VITAL]
+      template: ^VITAL//{data_id}$
+      example: VITAL//703
+      route: parent_codes
+      parent_vocabulary: LOINC
+      value: {numeric: numeric_value, sentinels: []}
+      expressible: with_table
+      coverage: 12 of 90 released vital codes carry a LOINC parent.
+      note: 'Hourly aggregates, not single readings; unit only in codes.parquet.'
+    - vocabulary: SICDB_DRUG
+      domains: [Drug]
+      namespaces: ['MEDICATION_ADMINISTRATION//START', 'MEDICATION_ADMINISTRATION//END', MEDICATION_RATE]
+      template: ^MEDICATION_ADMINISTRATION//START//{drug_id}$
+      example: MEDICATION_ADMINISTRATION//START//1422
+      route: name_match
+      value: {numeric: numeric_value, sentinels: []}
+      expressible: name_match
+      note: 'Local DrugIDs with German product names; no ATC, RxNorm or route (SICdb-C003). Unit only in codes.parquet.'
+    - vocabulary: SICDB_PROCEDURE
+      domains: [Procedure]
+      namespaces: [HEART_SURGERY, DEVICE, CRRT_HOURS, SURGICAL_SITE]
+      template: ^(?:HEART_SURGERY//START|DEVICE//START//{data_id})$
+      route: none
+      expressible: 'no'
+      note: No procedure codes, DRG or billing; a few case-level flags only (SICdb-M003).
+    - vocabulary: SICDB_OBSERVATION
+      domains: [Observation]
+      namespaces: [CASE_ATTR]
+      template: ^CASE_ATTR//{field_id}//{value}$
+      route: none
+      expressible: 'no'
+  predicates:
+    items:
+    - name: hospital_discharge
+      definition: {code: {regex: '^HOSPITAL_DISCHARGE//.*'}}
+      origin: meds-dev
+      use_when: Trigger of after-discharge tasks. Includes type 3130 (death in hospital) and one event per ICU case; exclude deaths with died_by_discharge.
+      evidence: SICdb-T007, SICdb-S007
+    - name: death
+      definition: {code: {regex: MEDS_DEATH.*}}
+      origin: meds-dev
+      use_when: Death as a label or exclusion (task default; MEDS-DEV defines none for SICdb). Covers one year after each admission only.
+      evidence: SICdb-L002
+    - name: died_by_discharge
+      definition: {expr: 'or(death, hospital_discharge_death)'}
+      supporting:
+        hospital_discharge_death: {code: HOSPITAL_DISCHARGE//3130}
+      origin: family-override
+      use_when: Input-window exclusion '(None, 0)' of an after-discharge task; keeps the shared hospital_discharge and death unchanged.
+      evidence: 'SICdb-T007, SICdb-L006; aggregates.dead_discharge_not_excluded; https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/429; https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/686'
+    - name: index_discharge
+      definition: {expr: 'or(hospital_discharge, hospital_discharge)'}
+      origin: family-override
+      use_when: 'Default, not repaired: 6.2% of rows are a discharge that follows a later case''s start (two cases of one hospital stay).'
+      evidence: SICdb-S007, aggregates.discharge_after_next_case
+    - name: history
+      definition: '<x>_history: or(<x>, <x>)'
+      origin: family-override
+      use_when: Default. No orders table and no past-history codes, so nothing widens a history.
+    - name: hospital_admission
+      definition: {code: {regex: '^ADMISSION//.*'}}
+      origin: meds-dev
+      use_when: Case start (PDMS admission), used as the hospital admission; the within-stay trigger.
+      evidence: SICdb-S002
+    - name: icu_admission
+      definition: {code: ICU_ADMISSION}
+      origin: meds-dev
+      use_when: Arrival on the ICU/IMC ward inside a case; does not separate ICU from IMC (SICdb-T005).
+  framings:
+    after_discharge:
+      verdict: with_note
+      reason: 'Lab and drug labels (ALT, INR, fluoroquinolones) meet the rule, but a positive is in practice a later ICU case with the finding; no diagnosis list does.'
+    within_stay:
+      verdict: not
+      reason: The only diagnosis is the case's main diagnosis, stamped at the case close; it is not a new event later in the stay.
+    lab_outcome:
+      verdict: with_note
+      reason: Labs carry their own time and LOINC parents; check units in codes.parquet and bound labs to the stay by time.
+    drug_outcome:
+      verdict: with_note
+      reason: ICU administrations with their own time exist, but drugs are local ids chosen by name and have no route.
+    procedure_outcome:
+      verdict: not
+      reason: No procedure codes (SICdb-M003).
+  pitfalls:
+    items:
+    - {id: SICdb-M009, effect: 'ICU/IMC data only: an after-discharge positive needs an ICU readmission; most negatives are unobserved.'}
+    - {id: SICdb-T007, effect: Day-resolution discharge; death-type discharges can precede MEDS_DEATH and become negative rows without died_by_discharge.}
+    - {id: SICdb-L006, effect: 'DISCHARGE//<state> and HOSPITAL_DISCHARGE//<type> reveal death; never use them as inputs for mortality at discharge.'}
+    - {id: SICdb-L002, effect: Deaths more than a year after every admission are missing; keep mortality horizons within a year of admission.}
+    - {id: SICdb-S006, effect: Diagnosis tasks rest on one main diagnosis per ICU case; history means an earlier case with that main diagnosis.}
+    - {id: SICdb-C004, effect: Austrian ICD-10 labelled 10GM; ICD-10-CM lists carry over only as whole WHO categories or subcategories.}
+    - {id: SICdb-L008, effect: The diagnosis sits at the case close; it cannot be an in-stay input or a dated in-stay outcome.}
+    - {id: SICdb-S007, effect: Each case has its own hospital discharge; one hospital stay can give two discharge rows hours apart.}
+    - {id: SICdb-S001, effect: 'On the pinned 0.3.0, SURVIVAL_OBSERVATION_WINDOW//* at admission reveals death; exclude it from inputs.'}
+    - {id: SICdb-T002, effect: 'Calendar time is constructed; never use dates, weekdays or hours of the MEDS time column.'}
+    - {id: SICdb-T011, effect: Labs reach outside the case; attribute them to a stay by time window.}
+    - {id: SICdb-C005, effect: 'Units are not in the code and g/L on cell counts means 10^9/L; check before setting a threshold.'}
+    - {id: SICdb-S002, effect: 'hospital_admission is the case start; first-24h-of-admission windows begin at PDMS admission.'}
+    - {id: SICdb-E002, effect: A main-branch build reports 0.4.0 but has different medication and vital events; record the commit.}
+  aggregates:
+    label: aggregate check of a full SICdb 1.0.8 build with SICdb-MEDS 0.4.0 (counts below 10 withheld)
+    items:
+    - {id: discharge_rows, figure: 'Hospital discharges alive at the discharge (died_by_discharge excluded)', value: 25075, note: 1.26 per subject.}
+    - {id: discharge_after_next_case, figure: Rows that are a discharge following a later case's start, value: 6.2%}
+    - {id: later_case_365d, figure: 'Rows with a later case in (t+1d, t+365d]', value: 10.0%}
+    - {id: death_365d, figure: 'Rows with MEDS_DEATH in (t+1d, t+365d]', value: 11.9%}
+    - {id: last_discharge, figure: Rows that are the subject's last discharge, value: 79.4%}
+    - {id: data_beyond_365d, figure: Rows with any event after t+365d, value: 9.3%}
+    - {id: dead_discharge_not_excluded, figure: 'Type-3130 discharges that MEDS_DEATH alone would keep as rows', value: 155,
+       note: 'Of 2,118: 131 with MEDS_DEATH in (t, t+1d], 18 without MEDS_DEATH, fewer than 10 later.'}
+    - {id: dx_at_case_close, figure: Diagnosis events at the ICU case close, value: '27,259 (100%)'}
+    - {id: label_in_later_case, figure: 'ALT > 40 U/L positives whose first label follows a new ICU case', value: '236 of 246'}
+    - {id: lab_after_24h, figure: LAB events more than 24 h after the case start and before the hospital discharge, value: 65.7%}
+  open:
+    items:
+    - question: Adopt the type-3130 death into shared SICdb predicates? Other SICdb tasks use hospital_discharge and death.
+      ref: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/429
+    - question: A case closed as died can have MEDS_DEATH after its discharge events.
+      ref: https://github.com/rvandewater/SICdb_MEDS/issues/32
+    - question: 'The pinned 0.3.0 was not built; its changelog moves only SURVIVAL_OBSERVATION_WINDOW.'
+      ref: https://github.com/rvandewater/SICdb_MEDS/issues/27
+    - question: What are the vitals and labs recorded after a discharge outside any ICU case (ward data or offset artefacts)?
+    - question: 'Patient-level rule for the ALT, INR and fluoroquinolone tasks: tuning and held_out positive-subject counts are withheld.'
+    - question: Native lab and drug code lists need a human terminology check (no route for fluoroquinolones).
+    - question: Lab units are not in the code.
+      ref: https://github.com/rvandewater/SICdb_MEDS/issues/26

@@ -1,0 +1,347 @@
+# Authoring guide: INSPIRE with INSPIRE-MEDS. Schema: schema/authoring.schema.json.
+# Facts checked on a full INSPIRE 1.4.2 build with INSPIRE-MEDS 1.3.0. MEDS-DEV pins 1.4.0, which renames no code but
+# re-times diagnoses, operation attributes and the ICD-10-PCS code (MEDS-DEV #673, INSPIRE_MEDS #41). No 1.4.0 build
+# was made: its diagnosis re-timing was replayed on the 1.3.0 build. So 1.3.x has a full guide and 1.4.0 a partial
+# one that shares the unchanged sections. Figures are aggregate checks with counts below 10 withheld.
+dataset: INSPIRE
+guides:
+- package: INSPIRE-MEDS
+  label: '1.3'
+  versions: '>=1.3.0,<1.4.0'
+  meds_dev_entry: INSPIRE
+  status: full
+  verified_on: INSPIRE 1.4.2, INSPIRE-MEDS 1.3.0 (full build)
+  date_checked: '2026-12-20'
+  version_notes:
+  - version: 1.3.0
+    relation: checked
+    note: Every figure, spelling and timing below was checked on this build.
+  identity:
+    package: INSPIRE-MEDS
+    etl_repo: rvandewater/INSPIRE_MEDS
+    meds_dev_entry: INSPIRE
+    meds_dev_pin: INSPIRE-MEDS==1.4.0 (MEDS-DEV main a12e9f34); this guide covers 1.3.x, see the 1.4.0 guide for the pin
+    dataset_version: INSPIRE 1.4.2 (Seoul National University Hospital, 2011-2020)
+    facts_build: INSPIRE 1.4.2, INSPIRE-MEDS 1.3.0, MEDS-Transforms 0.7.3
+    meds_version: 0.4.1
+    links:
+    - {title: Dataset page, url: datasets/INSPIRE/}
+    - {title: MEDS-DEV entry, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/main/src/MEDS_DEV/datasets/INSPIRE'}
+    - {title: ETL, url: 'https://github.com/rvandewater/INSPIRE_MEDS'}
+    - {title: 'INSPIRE_MEDS #41 (1.4.0 diagnosis re-timing)', url: 'https://github.com/rvandewater/INSPIRE_MEDS/pull/41'}
+    notes:
+    - 'A surgical cohort: a random half of adults aged 18 to 90 who had anaesthesia for surgery (INSPIRE-M001).'
+    - 1.3.0 and 1.4.0 spell every code the same; they differ in where diagnoses and operation codes sit in time.
+  structure:
+    subject: a patient (subject_id); 99,900 subjects
+    stays_per_subject: >-
+      126,673 hospital admissions, about 1.27 per subject; every admission holds an operation under anaesthesia, so a
+      non-surgical stay or readmission does not exist (INSPIRE-M002).
+    absolute_timeline:
+      value: fake
+      note: Source times are minutes from the first admission; the ETL puts every first admission at 2016-01-01 00:00 (INSPIRE-T001, INSPIRE-T002).
+    follow_up: >-
+      Diagnoses and labs extend beyond admissions: diagnoses are dated at outpatient visits too (a third after the
+      last discharge), labs run about 6 months before and after the surgical episodes (INSPIRE-M008). Medications,
+      vitals and ward vitals exist only during admissions.
+    deaths:
+      in_hospital: In-hospital death time from the EMR (preferred since 1.3.0); the discharge has no disposition, so only MEDS_DEATH marks it (INSPIRE-M009).
+      out_of_hospital: National registry registration date at 00:00, a median of about 11 days after the death (INSPIRE-T005); about 2% of patients are unlinked and look alive (INSPIRE-M011).
+    splits: Subject-level train/tuning/held_out; 100,770 / 12,724 / 12,549 death-free discharge rows.
+    notes:
+    - ICU stays are linked to operations by patient only; some ICU stays belong to no released admission (INSPIRE-Q001).
+    - One static VITALDB_CASE_ID row per operation reveals how many operations a patient will have (INSPIRE-L002).
+  timing:
+    items:
+    - {domain: diagnosis, namespaces: ['DIAGNOSIS//ICD//10CM'], stamped: date_only_midnight, kind: other,
+       note: 'Dated, no admission id; 00:00 of the date, so before every other event that day. 66% of rows fall after a discharge, 24% before the first admission.',
+       findings: [INSPIRE-T003, INSPIRE-L005]}
+    - {domain: procedure, namespaces: ['ICD//10PCS'], stamped: date_only_midnight, kind: other,
+       note: 'One 5-character code per operation at 00:00 of the operation date, hours before OR entry.', findings: [INSPIRE-T004, INSPIRE-C003]}
+    - {domain: other, namespaces: [ASA, EMERGENCY_OPERATION, ADMISSION_DEPARTMENT, ANESTHESIA_TYPE, OPERATION_DATE], stamped: date_only_midnight,
+       note: Operation attributes at 00:00 of the operation date., findings: [INSPIRE-T004]}
+    - {domain: other, namespaces: ['OPERATION//START', 'OPERATION//END', 'ANESTHESIA//START', 'ANESTHESIA//END', OR_IN, OR_OUT], stamped: own_time}
+    - {domain: lab, namespaces: [LAB], stamped: own_time, note: 'Percentile-categorised values; whether the time is collection or result is not documented. 12.5% of lab events precede the first admission.',
+       findings: [INSPIRE-M004, INSPIRE-M008]}
+    - {domain: drug, namespaces: [MEDICATION], stamped: own_time, kind: administrations, note: 'In-hospital only, no dose; 97% of events after hour 24 of a stay.',
+       findings: [INSPIRE-M007]}
+    - {domain: vital, namespaces: [VITAL, WARD_VITAL], stamped: own_time, findings: [INSPIRE-M005]}
+    - {domain: admission, namespaces: [HOSPITAL_ADMISSION], stamped: date_only_midnight, note: 'Every admission sits at 00:00; repeated per operation and merged.',
+       findings: [INSPIRE-E005]}
+    - {domain: discharge, namespaces: [HOSPITAL_DISCHARGE], stamped: own_time, note: 'Bare code, no disposition; no discharge sits at 00:00.', findings: [INSPIRE-M009]}
+    - {domain: death, namespaces: [MEDS_DEATH], stamped: mixed, note: 'In-hospital time, else registration date at 00:00 (93% of deaths at 00:00).',
+       findings: [INSPIRE-T005, INSPIRE-L001]}
+    - {domain: other, namespaces: [ICU_ADMISSION, ICU_DISCHARGE], stamped: own_time, note: '12.6% of ICU admissions fall outside every released admission.',
+       findings: [INSPIRE-Q001]}
+    - {domain: static, namespaces: ['SEX', 'RACE', VITALDB_CASE_ID], stamped: unknown, note: 'Static rows; WEIGHT and HEIGHT sit at the admission.', findings: [INSPIRE-L002]}
+  spellings: &inspire_spellings
+    conventions:
+    - Diagnoses are KCD (Korean ICD-10) cut to 3 characters under an ICD-10-CM label. Write whole categories as a prefix, ^(DIAGNOSIS//ICD//10CM//(M10|M1A)); on this namespace a 3-character prefix is exactly the category.
+    - 'Coarse-code rule: a list is expressible only if, for every category it uses, it covers every ICD-10-CM code under it (ignoring retired pre-2015 drafts and fully covered headers). 25 of 234 generated PhenotypeLibrary lists pass.'
+    - Mental, perinatal and congenital categories (F, P, Q) are absent from the release, so tasks on them can never be positive (INSPIRE-M006).
+    - Lab and vital codes are followed by (//|$); LAB//wbc///nL has three slashes because the unit is /nL.
+    - Values are percentile levels (about 20 per item, tails clipped); no sentinel, so no upper bound is needed. Check that a threshold lies inside the released range (ALT 7-126 IU/L, INR 0.9-2.19).
+    items:
+    - vocabulary: ICD10CM
+      domains: [Condition, Observation, Measurement]
+      namespaces: ['DIAGNOSIS//ICD//10CM']
+      template: ^DIAGNOSIS//ICD//10CM//{code3}$
+      example: DIAGNOSIS//ICD//10CM//I48
+      dotted: false
+      code_length: 3
+      route: maps_to_source
+      then: truncate to 3 characters; a category is expressible only if the cohort's list covers it (coarsening is a human decision)
+      expressible: 'yes'
+      coverage: 21 released categories are not ICD-10-CM categories (e.g. E14, I64); M1A (chronic gout) is CM-only, KCD codes it under M10.
+      note: Category level only. KCD content was checked against ICD-10-CM only; no ICD-9-CM namespace (INSPIRE-C001, INSPIRE-C002).
+    - vocabulary: ICD10PCS
+      domains: [Procedure]
+      namespaces: ['ICD//10PCS']
+      template: ^ICD//10PCS//{code5}$
+      code_form: {truncate: 5}
+      route: direct
+      then: a 5-character prefix is exact only when every valid 7-character ICD10PCS code under it is in the resolved set; otherwise report not_expressible_at_granularity or a reviewed coarsening
+      value: {numeric: none}
+      expressible: 'yes'
+      coverage: 488 released 5-character prefixes.
+      note: 5-character level only; one approximate (model-predicted) code per operation; truncate PCS yourself (INSPIRE-C003).
+    - vocabulary: ATC
+      domains: [Drug]
+      namespaces: [MEDICATION]
+      template: ^MEDICATION//{atc}//{route}$
+      example: MEDICATION//A04AA02//iv
+      route: maps_to_source
+      mapping_table: Athena ATC Maps to RxNorm Ingredient; ATC by WHOCC, distributed in Athena
+      value: {numeric: none}
+      expressible: with_table
+      note: In-hospital administrations only. A 5-character ATC class code counts only if every ingredient of the class is in the set. MEDICATION//UNK//<route> is unmapped (INSPIRE-C006).
+    - vocabulary: INSPIRE_LAB
+      domains: [Measurement]
+      namespaces: [LAB]
+      template: ^LAB//{analyte}//{unit}$
+      example: LAB//creatinine//mg/dL
+      route: hand_table
+      mapping_table: '{''glucose'': ''2345-7'', ''hct'': ''4544-3'', ''potassium'': ''2823-3'', ''sodium'': ''2951-2'', ''creatinine'': ''2160-0'', ''hb'': ''718-7'', ''wbc'': ''6690-2'', ''platelet'': ''777-3'', ''chloride'': ''2075-0'', ''lymphocyte'': ''736-9'', ''seg'': ''770-8'', ''bun'': ''3094-0'', ''calcium'': ''17861-6'', ''phosphorus'': ''2777-1'', ''albumin'': ''1751-7'', ''total_bilirubin'': ''1975-2'', ''alt'': ''1742-6'', ''ast'': ''1920-8'', ''total_protein'': ''2885-2'', ''alp'': ''6768-6'', ''crp'': ''1988-5'', ''sao2'': ''2708-6'', ''hco3'': ''1960-4'', ''ptinr'': ''6301-6'', ''ph'': ''2744-1'', ''pao2'': ''2703-7'', ''paco2'': ''2019-8'', ''aptt'': ''3173-2'', ''ica'': ''1994-3'', ''fibrinogen'': ''3255-7'', ''be'': ''1925-7'', ''lacate'': ''2524-7'', ''ckmb'': ''13969-1'', ''ck'': ''2157-6'', ''troponin_i'': ''10839-9'', ''hba1c'': ''4548-4'', ''troponin_t'': ''6598-7'', ''d_dimer'': ''48065-7''}'
+      value: {numeric: numeric_value, unit: in_code_last_segment, unknown_unit: UNK, sentinels: []}
+      expressible: with_table
+      coverage: All 38 analytes are in the hand table; the table is proposed from analyte names and not reviewed.
+      note: 'Units: alt/ast/alp/ck IU/L, wbc and platelet /nL, crp mg/dL, troponins ug/L, d_dimer mg/L. No LOINC ships with the data (INSPIRE-C004).'
+    - vocabulary: INSPIRE_VITAL
+      domains: [Measurement]
+      namespaces: [VITAL, WARD_VITAL]
+      example: VITAL//art_mbp//mmHg
+      route: name_match
+      value: {numeric: numeric_value}
+      expressible: name_match
+      note: Seven ward-vital codes carry a value scale as unit (INSPIRE-C005).
+  predicates: &inspire_predicates
+    items:
+    - name: hospital_discharge
+      definition: {code: HOSPITAL_DISCHARGE}
+      origin: meds-dev
+      use_when: Trigger of after-discharge tasks. Always the end of a surgical admission; no disposition to filter.
+      evidence: INSPIRE-M002, INSPIRE-M009
+    - name: death
+      definition: {code: {regex: MEDS_DEATH.*}}
+      origin: meds-dev
+      use_when: Death as label or exclusion (task default). Registry deaths are late; unlinked patients look alive.
+      evidence: INSPIRE-T005, INSPIRE-M011
+    - name: died_by_discharge
+      definition: {expr: 'or(death, death)'}
+      origin: family-override
+      use_when: Default; no death disposition exists. In-hospital deaths at or before the discharge exclude their row, and fewer than 10 rows have a death in the first day after it.
+      evidence: aggregates.excluded_by_death, aggregates.death_in_gap
+    - name: index_discharge
+      definition: {expr: 'or(hospital_discharge, hospital_discharge)'}
+      origin: family-override
+      use_when: No repair needed; identical admission and discharge rows of several operations are merged.
+      evidence: INSPIRE-E005
+    - name: history
+      definition: '<x>_history: or(<x>, <x>)'
+      origin: family-override
+      use_when: Default. An index-stay diagnosis dated at the follow-up visit lies after t, so no history override can reach it; only a longer gap would.
+      evidence: INSPIRE-L005, aggregates.pos_first_week
+    - name: hospital_admission
+      definition: {code: HOSPITAL_ADMISSION}
+      origin: meds-dev
+      use_when: Admission-anchored tasks; every admission is surgical.
+      evidence: INSPIRE-M002
+    - name: icu_admission
+      definition: {code: ICU_ADMISSION}
+      origin: meds-dev
+      use_when: Avoid for perioperative claims; ICU stays are mislinked and include stays outside released admissions.
+      evidence: INSPIRE-Q001, INSPIRE-L003
+  framings:
+    after_discharge:
+      verdict: with_note
+      reason: >-
+        A positive is mostly a first record at the hospital at an outpatient visit (a later surgical stay holds about 3%
+        of positives); index-stay diagnoses dated at follow-up become positives (operated-organ cancers most); lists
+        must pass the coarse-code rule.
+    within_stay:
+      verdict: not
+      reason: Diagnoses are date-only and unlinked; those dated inside a stay are the stay's own (1.4.0 moves them to the discharge). Only 2% of diagnosis rows fall after hour 24 of a stay.
+    lab_outcome:
+      verdict: with_note
+      reason: Labs carry their own time and continue between admissions (57% of rows have one in the year window), but values are percentile levels with clipped tails.
+    drug_outcome:
+      verdict: with_note
+      reason: In-hospital administrations only, so a positive needs a later surgical admission; no dose. The fluoroquinolone task was left out pending an unexplained release volume of one code.
+    procedure_outcome:
+      verdict: with_note
+      reason: One 5-character ICD-10-PCS code per operation, model-predicted and dated at 00:00 of the operation day; every later admission has one by construction.
+  pitfalls:
+    items:
+    - {id: INSPIRE-M002, effect: Only surgical admissions exist; readmission and later-stay labels count only stays with an operation.}
+    - {id: INSPIRE-T003, effect: Diagnoses are dates without an admission; a stay's diagnoses can be dated before or after it.}
+    - {id: INSPIRE-L005, effect: 'Index-stay diagnoses dated at the follow-up visit become new positives, most for cancers of the operated organ.'}
+    - {id: INSPIRE-S005, effect: Most diagnosis positives and negatives come from outpatient visits; describe the label as first recorded at the hospital.}
+    - {id: INSPIRE-C001, effect: Codes are KCD categories read as ICD-10-CM; some categories have no ICD-10-CM twin.}
+    - {id: INSPIRE-C002, effect: A list needing a 4th character is not expressible; coarsening it changes the phenotype.}
+    - {id: INSPIRE-M006, effect: 'Mental, perinatal, congenital and listed rare-disease diagnoses are removed; such tasks have no positives.'}
+    - {id: INSPIRE-M004, effect: Values are percentile levels; tail thresholds may never be crossed.}
+    - {id: INSPIRE-M008, effect: Labs exist only in windows around surgical episodes; absence outside them is structural.}
+    - {id: INSPIRE-T004, effect: 'Operation attributes and the PCS code sit at 00:00, hours before the operation; they leak into windows ending that morning.'}
+    - {id: INSPIRE-T005, effect: Registry deaths are about 11 days late; short post-discharge mortality windows miss deaths.}
+    - {id: INSPIRE-M011, effect: About 2% of patients cannot be linked to the registry and count as survivors.}
+    - {id: INSPIRE-Q001, effect: ICU stays are mislinked; ICU-anchored tasks include stays that follow no operation.}
+    - {id: INSPIRE-L002, effect: Static VITALDB_CASE_ID rows tell a model how many operations the patient will have.}
+  aggregates:
+    label: aggregate check of a full INSPIRE 1.4.2 build with INSPIRE-MEDS 1.3.0 (counts below 10 withheld)
+    items:
+    - {id: discharge_rows, figure: Hospital discharge rows, value: 126672}
+    - {id: excluded_by_death, figure: Rows excluded by a MEDS_DEATH at or before the discharge, value: 629}
+    - {id: death_in_gap, figure: 'Death-free rows with a death in (t, t+1d]', value: '<10'}
+    - {id: death_365d, figure: Death-free rows with MEDS_DEATH within 365 days, value: 3.1%, note: Registry dates; labelled negative.}
+    - {id: last_discharge, figure: Death-free rows that are the subject's last discharge, value: 78.9%}
+    - {id: later_admission_365d, figure: 'Death-free rows with a later admission starting in (t+1d, t+365d]', value: 12.1%}
+    - {id: dx_in_window, figure: 'Death-free rows with any diagnosis dated in (t+1d, t+365d]', value: 93.7%, note: 57% have a lab in that window.}
+    - {id: dx_placement, figure: 'Diagnosis rows (2,382,670) dated inside an admission / after the last discharge / before the first admission', value: 9.2% / 32.8% / 24.2%}
+    - {id: pos_later_stay, figure: Positives of the atrial fibrillation task recorded at a later admission, value: 2.7%, note: 'Of 514 positives; other listed diagnosis tasks: fewer than 10 positives.'}
+    - {id: pos_first_week, figure: 'Positives of six listed tasks first recorded in (t+1d, t+7d]', value: 9.1% to 31.4%}
+    - {id: same_organ_operation, figure: Kidney-cancer positives after an index operation on the urinary system (ICD-10-PCS 0T), value: 90.6%, note: 6.3% of all rows.}
+  open:
+    items:
+    - question: The facts are for 1.3.x; MEDS-DEV pins 1.4.0, which was not built. Recheck on a real 1.4.0 build.
+      ref: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/673
+    - question: The PhenotypeLibrary after-discharge family keeps INSPIRE on hold; six tasks met the listing rule on this build. List them with a note?
+      ref: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/686
+    - question: Kidney, breast and prostate cancer meet the rule but most positives follow a same-organ index operation. Leave them out, or list with that note?
+    - question: KCD was checked against ICD-10-CM only (no KCD vocabulary in Athena); a pending ETL change would relabel diagnoses as KCD.
+      ref: https://github.com/rvandewater/INSPIRE_MEDS/pull/35
+    - question: The analyte-to-LOINC hand table for labs is proposed from names and not reviewed.
+    - question: Should lists that miss three or fewer ICD-10-CM codes of a category get a reviewed exception path?
+    - question: INSPIRE v1.5 is announced to link ICU stays to operations and admissions (INSPIRE-I003).
+      ref: https://github.com/rvandewater/INSPIRE_MEDS/issues/32
+- package: INSPIRE-MEDS
+  label: 1.4.0
+  versions: ==1.4.0
+  meds_dev_entry: INSPIRE
+  status: partial
+  verified_on: INSPIRE 1.4.2, INSPIRE-MEDS 1.3.0 build with the 1.4.0 diagnosis re-timing replayed; 1.4.0 changes from its changelog (not built)
+  date_checked: '2026-12-20'
+  version_notes:
+  - version: 1.4.0
+    relation: pin
+    note: >-
+      MEDS-DEV pins 1.4.0 (MEDS-DEV #673). It renames no code, so the spellings and predicates of the 1.3 guide hold.
+      It re-times: a diagnosis dated inside an admission moves to that admission's HOSPITAL_DISCHARGE, any other to
+      23:59:59 of its date (INSPIRE_MEDS #41); operation attributes move to OR_IN and the ICD-10-PCS code to OR_OUT;
+      VITALDB_CASE_ID is no longer static; MEDS_DEATH names its source in text_value. Only the diagnosis re-timing was
+      replayed on the 1.3.0 build; it reproduces the diagnosis counts PR #41 reports for a real 1.4.0 build.
+  identity:
+    package: INSPIRE-MEDS
+    etl_repo: rvandewater/INSPIRE_MEDS
+    meds_dev_entry: INSPIRE
+    meds_dev_pin: INSPIRE-MEDS==1.4.0 (MEDS-DEV main a12e9f34)
+    dataset_version: INSPIRE 1.4.2 (Seoul National University Hospital, 2011-2020)
+    facts_build: INSPIRE 1.4.2, INSPIRE-MEDS 1.3.0, MEDS-Transforms 0.7.3, with the 1.4.0 diagnosis re-timing replayed; no 1.4.0 build
+    meds_version: 0.4.1
+    links:
+    - {title: Dataset page, url: datasets/INSPIRE/}
+    - {title: MEDS-DEV entry, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/main/src/MEDS_DEV/datasets/INSPIRE'}
+    - {title: ETL, url: 'https://github.com/rvandewater/INSPIRE_MEDS'}
+    - {title: 'INSPIRE_MEDS #41 (diagnosis re-timing)', url: 'https://github.com/rvandewater/INSPIRE_MEDS/pull/41'}
+    - {title: 'MEDS-DEV #673 (pin 1.4.0)', url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/673'}
+  structure:
+    subject: a patient (subject_id); 99,900 subjects
+    stays_per_subject: 126,673 surgical admissions, about 1.27 per subject; non-surgical stays do not exist (INSPIRE-M002).
+    absolute_timeline:
+      value: fake
+      note: Every first admission at 2016-01-01 00:00 plus the source's minute offsets (INSPIRE-T002).
+    follow_up: Diagnoses dated outside admissions stay at their date (23:59:59) and labs extend about 6 months around surgical episodes; medications and vitals are in-hospital only.
+    deaths:
+      in_hospital: EMR death time; text_value in-hospital. The discharge has no disposition.
+      out_of_hospital: Registry registration date at 00:00, about 11 days late; text_value registry (INSPIRE-T005, INSPIRE-M011).
+    splits: Subject-level train/tuning/held_out (as in 1.3.0, by subject).
+    notes:
+    - VITALDB_CASE_ID is no longer static; the only static rows are SEX and RACE.
+  timing:
+    verified_on: MEDS-DEV INSPIRE README at a12e9f34 and INSPIRE_MEDS #41; diagnosis placement replayed on the 1.3.0 build
+    items:
+    - {domain: diagnosis, namespaces: ['DIAGNOSIS//ICD//10CM'], stamped: mixed, kind: other,
+       note: 'Dated inside an admission: at its HOSPITAL_DISCHARGE (8.4% of rows after merging); any other: 23:59:59 of its date. Follow-up-dated index-stay diagnoses stay after t.',
+       findings: [INSPIRE-T003, INSPIRE-L005]}
+    - {domain: procedure, namespaces: ['ICD//10PCS'], stamped: own_time, kind: other, note: At the operation's OR_OUT., findings: [INSPIRE-C003]}
+    - {domain: other, namespaces: [ASA, EMERGENCY_OPERATION, ADMISSION_DEPARTMENT, ANESTHESIA_TYPE, OPERATION_DATE], stamped: own_time, note: At the operation's OR_IN.}
+    - {domain: lab, namespaces: [LAB], stamped: own_time, note: Not re-timed by 1.4.0., findings: [INSPIRE-M004, INSPIRE-M008]}
+    - {domain: drug, namespaces: [MEDICATION], stamped: own_time, kind: administrations, note: Not re-timed; in-hospital only., findings: [INSPIRE-M007]}
+    - {domain: discharge, namespaces: [HOSPITAL_DISCHARGE], stamped: own_time, note: 'Not re-timed; now shares its time with the stay''s diagnoses.'}
+    - {domain: death, namespaces: [MEDS_DEATH], stamped: mixed, note: 'Not re-timed; text_value in-hospital or registry.', findings: [INSPIRE-T005]}
+  spellings:
+    <<: *inspire_spellings
+    verified_on: INSPIRE-MEDS 1.3.0 build; 1.4.0 renames no code, and MEDS-DEV reports every one of its 98 predicate codes with events in a full 1.4.0 build
+  predicates:
+    <<: *inspire_predicates
+    verified_on: INSPIRE-MEDS 1.3.0 build and the replayed 1.4.0 diagnosis timing; the death and discharge figures are unchanged by it
+  framings:
+    after_discharge:
+      verdict: with_note
+      reason: >-
+        As on 1.3.x: under the replayed 1.4.0 timing every screened task keeps its listing result and no split's
+        positive count changes by 10 or more. Diagnoses dated inside the index stay now sit at t (history); those
+        dated at the follow-up visit are still positives.
+    within_stay:
+      verdict: not
+      reason: Diagnoses dated inside a stay sit at its discharge, so none can be a label later in the stay.
+    lab_outcome:
+      verdict: with_note
+      reason: Labs are not re-timed; percentile levels with clipped tails, as on 1.3.x.
+    drug_outcome:
+      verdict: with_note
+      reason: Not re-timed; in-hospital administrations only, as on 1.3.x.
+    procedure_outcome:
+      verdict: pending
+      reason: The PCS code now sits at OR_OUT; not checked on a 1.4.0 build.
+  pitfalls:
+    items:
+    - {id: INSPIRE-M002, effect: Only surgical admissions exist; later-stay labels count only stays with an operation.}
+    - {id: INSPIRE-L005, effect: Follow-up-dated index-stay diagnoses still become new positives after the 1.4.0 re-timing.}
+    - {id: INSPIRE-S005, effect: Most diagnosis positives and negatives come from outpatient visits.}
+    - {id: INSPIRE-C001, effect: Codes are KCD categories read as ICD-10-CM.}
+    - {id: INSPIRE-C002, effect: A list needing a 4th character is not expressible.}
+    - {id: INSPIRE-M006, effect: 'Mental, perinatal and congenital diagnoses are removed; such tasks have no positives.'}
+    - {id: INSPIRE-M004, effect: Values are percentile levels; tail thresholds may never be crossed.}
+    - {id: INSPIRE-T005, effect: Registry deaths are about 11 days late.}
+    - {id: INSPIRE-M011, effect: About 2% of patients cannot be linked to the registry and count as survivors.}
+    - {id: INSPIRE-Q001, effect: ICU stays are mislinked; 1.4.0 does not change that.}
+    - {id: INSPIRE-E003, effect: 'The re-timing this finding announces shipped in 1.4.0, with diagnoses inside an admission at its discharge rather than 23:59:59.'}
+  aggregates:
+    label: aggregate check of a full INSPIRE 1.4.2 build with INSPIRE-MEDS 1.3.0, 1.4.0 diagnosis re-timing replayed (counts below 10 withheld)
+    items:
+    - {id: dx_rows_moved, figure: Diagnosis rows dated inside an admission (moved to its discharge), value: '219,136 (9.2%)', note: 'Of 2,382,670; 92,564 patients; equals INSPIRE_MEDS #41.'}
+    - {id: dx_rows_after_merge, figure: Diagnosis rows after merging identical events, value: 2361438}
+    - {id: dx_on_discharge_day, figure: Diagnosis rows dated on a discharge day, value: 24855}
+    - {id: shift_days, figure: Median / 75th / 95th percentile shift of a moved diagnosis (days), value: 5 / 10 / 31}
+    - {id: excluded_by_death, figure: Rows excluded by a MEDS_DEATH at or before the discharge, value: 629, note: Unchanged from 1.3.0.}
+    - {id: death_in_gap, figure: 'Death-free rows with a death in (t, t+1d]', value: '<10'}
+    - {id: later_admission_365d, figure: 'Death-free rows with a later admission starting in (t+1d, t+365d]', value: 12.1%}
+    - {id: dx_after_last_discharge, figure: Diagnosis rows after the subject's last discharge, value: 33.1%}
+  open:
+    items:
+    - question: No 1.4.0 build was made; the replay covers diagnoses only. Confirm counts and the OR_IN / OR_OUT timing on a real 1.4.0 build.
+      ref: https://github.com/rvandewater/INSPIRE_MEDS/pull/41
+    - question: Procedure-outcome tasks with the PCS code at OR_OUT were not checked.
+    - question: The analyte-to-LOINC hand table for labs is not reviewed.
+    - question: Registry-unlinked patients could be marked once INSPIRE v1.5 adds a linkage column.
+      ref: https://github.com/rvandewater/INSPIRE_MEDS/issues/43

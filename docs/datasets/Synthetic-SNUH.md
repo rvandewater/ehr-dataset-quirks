@@ -42,6 +42,7 @@ tags:
     | **MEDS-DEV entry** | `Synthetic-SNUH` |
     | **Findings** | 22 (7 high, 9 medium, 3 low, 3 info) |
     | **Machine-readable** | [`api/datasets/Synthetic-SNUH.json`](../api/datasets/Synthetic-SNUH.json) |
+    | **Authoring guide** | [for task authors](../authoring/Synthetic-SNUH.md) |
 
 ## Read this first
 

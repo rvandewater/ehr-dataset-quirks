@@ -32,6 +32,38 @@ Given an ACES task configuration and a target dataset, look up, in this order:
    inferred rather than stated, and what is unknown. Do not claim a task is valid on the strength of this site
    alone: findings are dated and versioned, and absence of a finding is not evidence of absence.
 
+## Authoring guides (defining tasks without reading data)
+
+Read `api/authoring/index.json` first. It maps dataset (or MEDS-DEV entry) → ETL package → version ranges → sections, with sizes. Take the range that contains your ETL version (the MEDS-DEV pin by default), then fetch only the sections you need from `api/authoring/<dataset>/<package>/<label>/<section>.json`, each under about 1,500 tokens: `spellings`, `timing` and `pitfalls` for writing predicates; `structure`, `framings` and `aggregates` for choosing a framing; `predicates` for trigger and death recipes. Do not load whole dataset files for this.
+
+- [MIMIC-IV MIMIC-IV-MEDS >=0.4.0,<=0.5.1](authoring/MIMIC-IV/#mimic-iv-meds-0-4-0-0-5-1): full, MEDS-DEV `MIMIC-IV`; sections at api/authoring/MIMIC-IV/MIMIC-IV-MEDS/0.4.0-0.5.1/
+- [MIMIC-III MIMIC-III-MEDS >=0.0.1,<0.0.3](authoring/MIMIC-III/#mimic-iii-meds-0-0-1-0-0-2): full, MEDS-DEV `MIMIC-III-CareVue`; sections at api/authoring/MIMIC-III/MIMIC-III-MEDS/0.0.1-0.0.2/
+- [eICU-CRD eICU-MEDS >=0.5.0,<0.6.0](authoring/eICU/#eicu-meds-0-5-0): full, MEDS-DEV `eICU`; sections at api/authoring/eICU/eICU-MEDS/0.5.0/
+- [eICU-CRD eICU-MEDS >=0.4.0,<0.5.0](authoring/eICU/#eicu-meds-0-4-0): partial, MEDS-DEV `eICU`; sections at api/authoring/eICU/eICU-MEDS/0.4.0/
+- [AmsterdamUMCdb AUMCdb-MEDS ==0.4.0](authoring/AUMCdb/#aumcdb-meds-0-4-0): full, MEDS-DEV `AUMCdb`; sections at api/authoring/AUMCdb/AUMCdb-MEDS/0.4.0/
+- [AmsterdamUMCdb AUMCdb-MEDS ==0.3.0](authoring/AUMCdb/#aumcdb-meds-0-3-0): partial, MEDS-DEV `AUMCdb`; sections at api/authoring/AUMCdb/AUMCdb-MEDS/0.3.0/
+- [HiRID HIRID-MEDS ==0.3.0](authoring/HiRID/#hirid-meds-0-3-0): full, MEDS-DEV `HIRID`; sections at api/authoring/HiRID/HIRID-MEDS/0.3.0/
+- [SICdb SICdb-MEDS >=0.3.0,<0.5.0](authoring/SICdb/#sicdb-meds-0-3-0-0-4-0): full, MEDS-DEV `SICdb`; sections at api/authoring/SICdb/SICdb-MEDS/0.3.0-0.4.0/
+- [NWICU NWICU-MEDS ==1.2.0](authoring/NWICU/#nwicu-meds-1-2-0): full, MEDS-DEV `NWICU`; sections at api/authoring/NWICU/NWICU-MEDS/1.2.0/
+- [INSPIRE INSPIRE-MEDS >=1.3.0,<1.4.0](authoring/INSPIRE/#inspire-meds-1-3): full, MEDS-DEV `INSPIRE`; sections at api/authoring/INSPIRE/INSPIRE-MEDS/1.3/
+- [INSPIRE INSPIRE-MEDS ==1.4.0](authoring/INSPIRE/#inspire-meds-1-4-0): partial, MEDS-DEV `INSPIRE`; sections at api/authoring/INSPIRE/INSPIRE-MEDS/1.4.0/
+- [MOVER MOVER-MEDS ==0.1.0](authoring/MOVER/#mover-meds-0-1-0): full, MEDS-DEV `MOVER`; sections at api/authoring/MOVER/MOVER-MEDS/0.1.0/
+- [MC-MED MC-MED-MEDS >=0.3.0,<0.5.0](authoring/MC-MED/#mc-med-meds-0-3-0-0-4-0): full, MEDS-DEV `MC-MED`; sections at api/authoring/MC-MED/MC-MED-MEDS/0.3.0-0.4.0/
+- [CDSL CDSL-MEDS >=0.3.0,<0.5.0](authoring/CDSL/#cdsl-meds-0-3-0-0-4-0): full, MEDS-DEV `CDSL`; sections at api/authoring/CDSL/CDSL-MEDS/0.3.0-0.4.0/
+- [CDSL CDSL-MEDS >=0.2.0,<0.3.0](authoring/CDSL/#cdsl-meds-0-2-0): partial, MEDS-DEV `CDSL`; sections at api/authoring/CDSL/CDSL-MEDS/0.2.0/
+- [ALOTT ALOTT-MEDS ==0.2.0](authoring/ALOTT/#alott-meds-0-2-0): full, MEDS-DEV `ALOTT`; sections at api/authoring/ALOTT/ALOTT-MEDS/0.2.0/
+- [PIC PICdb-MEDS >=0.2.0,<0.4.0](authoring/PICdb/#picdb-meds-0-2-0-0-3-0): full, MEDS-DEV `PICdb`; sections at api/authoring/PICdb/PICdb-MEDS/0.2.0-0.3.0/
+- [Zigong Zigong-MEDS >=0.5.0,<0.8.0](authoring/Zigong/#zigong-meds-0-5-0-0-7-0): full, MEDS-DEV `Zigong`; sections at api/authoring/Zigong/Zigong-MEDS/0.5.0-0.7.0/
+- [EHRSHOT OMOP_MEDS >=0.8.0,<0.9.0](authoring/EHRSHOT/#omop_meds-0-8): full, MEDS-DEV `EHRShot-OMOP`; sections at api/authoring/EHRSHOT/OMOP_MEDS/0.8/
+- [EHRSHOT OMOP_MEDS ==0.7.0](authoring/EHRSHOT/#omop_meds-0-7-0): partial, MEDS-DEV `EHRShot-OMOP`; sections at api/authoring/EHRSHOT/OMOP_MEDS/0.7.0/
+- [EHRSHOT ehrshot-benchmark ==1.0](authoring/EHRSHOT/#ehrshot-benchmark-1-0): stub, MEDS-DEV `EHRShot`; sections at api/authoring/EHRSHOT/ehrshot-benchmark/1.0/
+- [INSPECT OMOP_MEDS >=0.8.0,<0.9.0](authoring/INSPECT/#omop_meds-0-8): full, MEDS-DEV `INSPECT-OMOP`; sections at api/authoring/INSPECT/OMOP_MEDS/0.8/
+- [INSPECT OMOP_MEDS ==0.7.0](authoring/INSPECT/#omop_meds-0-7-0): partial, MEDS-DEV `INSPECT-OMOP`; sections at api/authoring/INSPECT/OMOP_MEDS/0.7.0/
+- [INSPECT meds_etl ==0.3.9.dev11](authoring/INSPECT/#meds_etl-0-3-9-dev11): stub, MEDS-DEV `INSPECT`; sections at api/authoring/INSPECT/meds_etl/0.3.9.dev11/
+- [MedAlign OMOP_MEDS >=0.7.0](authoring/MedAlign/#omop_meds-omop-route): stub; sections at api/authoring/MedAlign/OMOP_MEDS/omop-route/
+- [Synthetic-SNUH OMOP_MEDS ==0.7.0](authoring/Synthetic-SNUH/#omop_meds-0-7-0): stub, MEDS-DEV `Synthetic-SNUH`; sections at api/authoring/Synthetic-SNUH/OMOP_MEDS/0.7.0/
+- [Synthetic K-MIMIC K-MIMIC-MEDS ==0.1.0](authoring/K-MIMIC/#k-mimic-meds-0-1-0): stub; sections at api/authoring/K-MIMIC/K-MIMIC-MEDS/0.1.0/
+
 ## Machine-readable files
 
 - [llms-full.txt](llms-full.txt): all findings as plain text

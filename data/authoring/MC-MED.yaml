@@ -1,0 +1,256 @@
+# Authoring guide: MC-MED with MC-MED-MEDS. Schema: schema/authoring.schema.json.
+# Facts checked on a full MC-MED 1.0.1 build with MC-MED-MEDS 0.4.0; MEDS-DEV pins 0.3.0, whose codes and events are
+# identical (MC-MED-E001). Figures are aggregate checks with counts below 10 withheld.
+dataset: MC-MED
+guides:
+- package: MC-MED-MEDS
+  label: 0.3.0-0.4.0
+  versions: '>=0.3.0,<0.5.0'
+  meds_dev_entry: MC-MED
+  status: full
+  verified_on: MC-MED 1.0.1, MC-MED-MEDS 0.4.0 (full build)
+  date_checked: '2026-12-20'
+  version_notes:
+  - version: 0.4.0
+    relation: checked
+    note: >-
+      Every figure below was checked on this build. A build of the unreleased main branch (pyproject 0.5.0, no tag or
+      PyPI release) gave the same trigger, death, diagnosis and lab events (fewer than 10 rows differ per code family);
+      it replaces AGE by MEDS_BIRTH and moves 47 undated PMH rows (MC-MED-E003). Not covered here.
+  - version: 0.3.0
+    relation: pin
+    note: >-
+      MEDS-DEV pins 0.3.0. The 0.4.0 release only adds chief-complaint descriptions; "codes and events are unchanged"
+      (MC-MED-E001), so spellings, timing and figures carry over. Not built.
+  identity:
+    package: MC-MED-MEDS
+    etl_repo: rvandewater/MC_MED_MEDS
+    meds_dev_entry: MC-MED
+    meds_dev_pin: MC-MED-MEDS==0.3.0 (MEDS-DEV main a12e9f34)
+    dataset_version: MC-MED 1.0.1 (Stanford ED, Sept 2020 - Sept 2022)
+    facts_build: MC-MED 1.0.1, MC-MED-MEDS 0.4.0, MEDS-Transforms 0.7.3
+    meds_version: 0.4.1
+    links:
+    - {title: Dataset page, url: datasets/MC-MED/}
+    - {title: MEDS-DEV entry, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/main/src/MEDS_DEV/datasets/MC-MED'}
+    - {title: ETL, url: 'https://github.com/rvandewater/MC_MED_MEDS'}
+    notes:
+    - "Releases before 0.3.0 spell diagnoses ED_DIAGNOSIS//ICD10CM//<code>, which matches nothing here; the MEDS-DEV README still quotes that spelling (MC-MED-E002)."
+    - A fix for the PMH/home-medication leak is pending (MC_MED_MEDS PR 29, proposed release 0.6.0); see open.
+  structure:
+    subject: a patient (MRN); every ED visit (CSN) is a hadm_id (MC-MED-T008)
+    stays_per_subject: >-
+      ED visits to monitored beds of one ED (MC-MED-I003); 47,930 hospital discharges follow an admission through
+      that ED. Non-admitted visits have no admission or discharge event (MC-MED-M009).
+    absolute_timeline:
+      value: shifted
+      note: Per-patient shift into 2150-2350, keeping only the quarter of the first visit; clock times are randomised (MC-MED-T001).
+    follow_up: >-
+      Data end at ED departure (MC-MED-M002); later care is seen only as a return to the same ED. 54.6% of discharges
+      have no later ED visit; 42.7% have one in (t+1d, t+365d].
+    deaths:
+      in_hospital: MEDS_DEATH from an Expired discharge disposition, at the reconstructed discharge time (MC-MED-L004).
+      out_of_hospital: Not recorded (MC-MED-L004).
+    splits: Random subject-level split drawn by the ETL; the authors' splits are ignored (MC-MED-L008).
+    notes:
+    - No birth date; age is perturbed per visit (MC-MED-T002). This range has an AGE event per visit and no MEDS_BIRTH.
+    - No ICU stay; ED_DISPOSITION//ICU is the ED's decision (MC-MED-M003, MC-MED-T009).
+  timing:
+    items:
+    - {domain: diagnosis, namespaces: ['ED_DIAGNOSIS//ICD//10CM', 'ED_DIAGNOSIS//ICD//9CM'], stamped: at_visit_end, kind: other,
+       note: 'Primary ED diagnosis at ED departure (99.8% of visits); both editions share one time.', findings: [MC-MED-L001, MC-MED-C001]}
+    - {domain: diagnosis, namespaces: ['PMH//ICD//10CM', 'PMH//ICD//9CM'], stamped: date_only_midnight, kind: problem_list,
+       note: 'Per-patient snapshot from the last visit, back-dated to entry dates; reveals a later return.', findings: [MC-MED-T006, MC-MED-L005]}
+    - {domain: drug, namespaces: ['HOME_MEDICATION//START', 'HOME_MEDICATION//END'], stamped: date_only_midnight, kind: home_medication,
+       note: Same snapshot problem as PMH., findings: [MC-MED-T006, MC-MED-L005]}
+    - {domain: drug, namespaces: ['MEDICATION_ADMINISTRATION'], stamped: own_time, kind: administrations, note: 'First administration per ED order only.',
+       findings: [MC-MED-E004]}
+    - {domain: drug, namespaces: ['ORDER//Medications'], stamped: own_time, kind: orders, findings: [MC-MED-E004]}
+    - {domain: lab, namespaces: ['LAB'], stamped: own_time, kind: results, note: 'Result time; ED only, no inpatient labs.', findings: [MC-MED-T011, MC-MED-M002]}
+    - {domain: vital, namespaces: ['VITAL', 'TRIAGE'], stamped: mixed, note: 'VITAL at its time (monitor values are 1-minute means); TRIAGE at ED arrival.',
+       findings: [MC-MED-T010, MC-MED-T005]}
+    - {domain: admission, namespaces: ['HOSPITAL_ADMISSION'], stamped: own_time, note: Admission order time in the ED., findings: [MC-MED-T009]}
+    - {domain: discharge, namespaces: ['HOSPITAL_DISCHARGE'], stamped: mixed, note: 'Reconstructed: ED arrival plus whole-day LOS (95.8%), else ED departure; about +-1 day.',
+       findings: [MC-MED-T004, MC-MED-L003]}
+    - {domain: death, namespaces: [MEDS_DEATH], stamped: at_discharge, findings: [MC-MED-L004]}
+  spellings:
+    verified_on: MC-MED 1.0.1 with MC-MED-MEDS 0.4.0; released-code counts from a build of unreleased main (0.5.0), whose codes in these namespaces equal 0.4.0's
+    conventions:
+    - ICD codes are dotted and $-anchored (escape the dot); ICD-9-CM E/V codes keep their letter (E880.9, V12.51).
+    - Label diagnoses on ICD-10-CM only. The ICD-9-CM codes are the EHR's crosswalk of the same diagnosis and, with PMH, enter <x>_history only.
+    - 'Lab component names contain ( ) , : and spaces; regex-escape them.'
+    items:
+    - vocabulary: ICD10CM
+      domains: [Condition, Observation, Measurement]
+      namespaces: ['ED_DIAGNOSIS//ICD//10CM']
+      history_namespaces: ['PMH//ICD//10CM']
+      template: ^ED_DIAGNOSIS//ICD//10CM//{code}$
+      example: ED_DIAGNOSIS//ICD//10CM//I26.01
+      dotted: true
+      route: maps_to_source
+      expressible: 'yes'
+      coverage: Every ED visit with a diagnosis has ICD-10-CM codes (up to four).
+      note: IMO placeholders occur in these namespaces and never match an ICD list (MC-MED-C002). PMH is stored undotted; the ETL re-inserts the dot (MC-MED-C003).
+    - vocabulary: ICD9CM
+      domains: [Condition, Observation, Measurement]
+      history_namespaces: ['ED_DIAGNOSIS//ICD//9CM', 'PMH//ICD//9CM']
+      template: ^(?:ED_DIAGNOSIS|PMH)//ICD//9CM//{code}$
+      example: ED_DIAGNOSIS//ICD//9CM//415.11
+      dotted: true
+      route: maps_to_source
+      role: history_only
+      expressible: 'yes'
+      coverage: 99.98% of ED visits with a diagnosis also carry ICD-9-CM; ICD-9-CM-only matches are 5.9% of list matches.
+      note: As a label it re-admits codes a reviewed ICD-10-CM list leaves out (MC-MED-C001).
+    - vocabulary: NDC_ED_ADMIN
+      domains: [Drug]
+      namespaces: [MEDICATION_ADMINISTRATION]
+      template: ^MEDICATION_ADMINISTRATION//{ndc_hyphenated}$
+      code_form: {ndc: 'hyphenated 10-digit (4-4-2, 5-3-2 or 5-4-1) as recorded; normalise to 11 digits (pad the short segment) to join Athena NDC.concept_code'}
+      route: public_table
+      mapping_table: Athena NDC vocabulary `Maps to` RxNorm (OHDSI Athena; NDC is FDA public domain, RxNorm NLM public)
+      fallback: {route: name_match, field: 'code is a product name where the record has no NDC (143 of 899 released codes); description holds the product name'}
+      value: {numeric: none}
+      expressible: with_table
+      coverage: 756 of 899 released administration codes are NDCs.
+      note: ED administrations only, first administration time per order (MC-MED-E004).
+    - vocabulary: NDC_ED_ORDER_HISTORY
+      domains: [Drug]
+      history_namespaces: ['ORDER//Medications']
+      template: ^ORDER//Medications//{ndc_hyphenated}$
+      route: public_table
+      mapping_table: Athena NDC -> RxNorm
+      role: history_only
+      expressible: with_table
+    - vocabulary: MCMED_HOME_MED_HISTORY
+      domains: [Drug]
+      history_namespaces: ['HOME_MEDICATION//START']
+      template: ^HOME_MEDICATION//START//{medication_id}$
+      route: name_match
+      role: history_only
+      expressible: name_match
+      note: Back-dated snapshot that reveals a later return (MC-MED-L005).
+    - vocabulary: CPT4_IMAGING_ORDER
+      domains: [Procedure]
+      namespaces: ['ORDER//Imaging']
+      template: ^ORDER//Imaging//{cpt}$
+      route: direct
+      expressible: 'yes'
+      coverage: 138 of 222 released imaging order codes are CPT codes; the rest are local or composite.
+      note: ED orders, not performed procedures; performed studies are RADIOLOGY//<study name>.
+    - vocabulary: MCMED_RADIOLOGY
+      domains: [Procedure]
+      namespaces: [RADIOLOGY]
+      template: ^RADIOLOGY//{study_name}$
+      route: name_match
+      expressible: name_match
+    - vocabulary: MCMED_LAB
+      domains: [Measurement]
+      namespaces: [LAB]
+      template: ^LAB//{component_name}//{unit}$
+      example: LAB//CREATININE//mg/dL
+      route: name_match
+      value: {numeric: numeric_value, unit: in_code_last_segment, unknown_unit: UNK, sentinels: []}
+      expressible: name_match
+      coverage: 391 released lab codes; no LOINC (MC-MED-C004).
+      note: ED labs only; point-of-care variants are separate codes (LAB//POC:CREATININE,ISTAT//mg/dL). No placeholder value seen.
+    - vocabulary: MCMED_VITAL
+      domains: [Measurement, Observation]
+      namespaces: [VITAL, TRIAGE]
+      route: name_match
+      value: {numeric: numeric_value}
+      expressible: name_match
+      note: Temperature is Celsius at triage, Fahrenheit in VITAL (MC-MED-C005); chief complaints are free text (MC-MED-C006).
+  predicates:
+    items:
+    - name: hospital_discharge
+      definition: {code: {regex: '^HOSPITAL_DISCHARGE//.*'}}
+      origin: meds-dev
+      use_when: Trigger of after-discharge tasks; accurate to about a day, so keep a gap of at least a day after it.
+      evidence: MC-MED-T004, MC-MED-L003
+    - name: death
+      definition: {code: {regex: MEDS_DEATH.*}}
+      origin: meds-dev
+      use_when: Task default; in-hospital deaths only, at the reconstructed discharge.
+      evidence: MC-MED-L004
+    - name: died_by_discharge
+      definition: {expr: 'or(death, death)'}
+      origin: family-override
+      use_when: Family default; every Expired discharge carries MEDS_DEATH at the same time, so no override is needed.
+      evidence: aggregates.expired_with_death
+    - name: index_discharge
+      definition: {expr: 'or(hospital_discharge, hospital_discharge)'}
+      origin: family-override
+      use_when: Family default.
+    - name: history
+      definition: "<x>_history: {code: {regex: '^(?:ED_DIAGNOSIS//ICD//10CM//(?:<icd10>)|PMH//ICD//10CM//(?:<icd10>)|ED_DIAGNOSIS//ICD//9CM//(?:<icd9>)|PMH//ICD//9CM//(?:<icd9>))'}}"
+      origin: family-override
+      use_when: Every diagnosis task overrides the default; the label is ICD-10-CM ED diagnoses only. Drug history may add HOME_MEDICATION//START.
+      evidence: 'MC-MED-L009, MC-MED-C001; aggregates.pmh_exclusion'
+    - name: hospital_admission
+      definition: {code: {regex: '^HOSPITAL_ADMISSION//.*'}}
+      origin: meds-dev
+      use_when: Admission order in the ED, not arrival on the ward.
+      evidence: MC-MED-T009
+    - name: icu_admission
+      definition: {code: ED_DISPOSITION//ICU}
+      origin: meds-dev
+      use_when: The ED's decision to admit to ICU; there is no icu_discharge.
+      evidence: MC-MED-S004
+  framings:
+    after_discharge:
+      verdict: not
+      reason: "Back-dated PMH/home-medication lists reveal a later return, which every positive needs; pending MC_MED_MEDS #28/#29 and a pin bump."
+    within_stay:
+      verdict: not
+      reason: Nothing is recorded after ED departure; the stay's only diagnosis is the ED diagnosis (MC-MED-M002).
+    lab_outcome:
+      verdict: with_note
+      reason: ED results at result time, name-matched codes, no inpatient labs; after a discharge it inherits the list leak.
+    drug_outcome:
+      verdict: with_note
+      reason: ED administrations with NDC (mapped through Athena), first administration per order only.
+    procedure_outcome:
+      verdict: with_note
+      reason: Only imaging orders in the ED carry CPT; no performed procedures or DRG (MC-MED-M004).
+  pitfalls:
+    items:
+    - {id: MC-MED-L005, effect: Back-dated PMH and home-medication entries tell a model the patient returns; inputs leak the label's precondition.}
+    - {id: MC-MED-M002, effect: Data stop at ED departure; a positive is an outcome recorded at a return ED visit.}
+    - {id: MC-MED-T004, effect: Discharge time is off by up to a day; the 1-day gap and short horizons are uncertain.}
+    - {id: MC-MED-L001, effect: ED diagnoses sit at ED departure; they are inside windows anchored on admission plus 24 h.}
+    - {id: MC-MED-C001, effect: Each diagnosis appears in both editions; labelling on both widens a list through the ICD-9-CM crosswalk.}
+    - {id: MC-MED-L009, effect: 'Without PMH in the history, prevalent disease counts as new.'}
+    - {id: MC-MED-T006, effect: PMH and home-medication dates are midnight; same-day entries are visible before arrival.}
+    - {id: MC-MED-L004, effect: Only in-hospital deaths; patients who die elsewhere are negatives.}
+    - {id: MC-MED-T009, effect: Hospital admission is an order time and ICU admission a disposition decision.}
+    - {id: MC-MED-C004, effect: Labs and drugs have local names; lists need name matching or the NDC table.}
+    - {id: MC-MED-L002, effect: ED disposition and departure events encode the visit outcome.}
+    - {id: MC-MED-S005, effect: Readmissions are seen only through the same ED's monitored beds.}
+    - {id: MC-MED-E003, effect: "Results labelled '0.5.0' come from unreleased main; check the build before comparing."}
+  aggregates:
+    label: aggregate check of a full MC-MED 1.0.1 build with MC-MED-MEDS 0.4.0 (counts below 10 withheld)
+    items:
+    - {id: discharge_rows, figure: Distinct hospital discharges, value: 47930}
+    - {id: expired_with_death, figure: Expired discharges carrying MEDS_DEATH at the same time, value: 807, note: Fewer than 10 Expired discharges lack it.}
+    - {id: return_in_window, figure: 'Rows of living patients with an ED visit in (t+1d, t+365d]', value: 42.7%, note: 54.6% have no later ED visit at all.}
+    - {id: discharge_reconstructed, figure: Discharges at ED arrival plus whole-day LOS, value: 95.8%, note: The other 4.2% are clamped to ED departure.}
+    - {id: next_arrival_before_t, figure: Rows whose next ED arrival is at or before the reconstructed discharge, value: '57 (0.12%)'}
+    - {id: first_return_within_2d, figure: Rows whose first return arrives within 2 days, value: 2.6%}
+    - {id: dual_coded_visits, figure: ED visits with a diagnosis that carry both ICD editions, value: 99.98%}
+    - {id: icd9_only_matches, figure: List matches reached only through the ICD-9-CM crosswalk, value: 5.9%, note: Over 25% for 15 of 234 lists.}
+    - {id: home_med_start_in_stay, figure: 'Rows with a HOME_MEDICATION//START dated in the index stay: return in window / no return / never return', value: 35.2% / 1.4% / 0.05%}
+    - {id: pmh_exclusion, figure: 'Would-be positive / negative train rows removed by PMH and ICD-9-CM history', value: 39.9% / 5.0%, note: Over 102 lists.}
+    - {id: inpatient_labs, figure: Lab results of admitted visits more than 1 h after ED departure, value: '<10', note: Of 2975913.}
+    - {id: death_in_window_later_admission, figure: Rows whose patient dies at a later MC-MED admission in the window, value: '716 (1.5%)'}
+  open:
+    items:
+    - question: Release the PMH/home-medication re-dating (lists placed after the patient's last event) and bump the MEDS-DEV pin (proposed 0.6.0)?
+      ref: https://github.com/rvandewater/MC_MED_MEDS/pull/29
+    - question: The same leak affects MEDS-DEV's listed MC-MED readmission tasks.
+      ref: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/689
+    - question: "On a fixed build 'new' means new to ED diagnoses; 50-82% of positives of chronic outcomes already have them in PMH. Which tasks to list?"
+      ref: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/686
+    - question: MEDS-DEV's existing MC-MED predicates OR both ICD editions in the label; should they move to ICD-10-CM only?
+    - question: A 0.3.0 build was not made; the changelog says none is needed.
+    - question: Unreleased main (0.5.0) adds MEDS_BIRTH and moves undated PMH; not covered until released.

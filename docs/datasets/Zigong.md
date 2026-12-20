@@ -63,6 +63,7 @@ tags:
     | **MEDS-DEV entry** | `Zigong` |
     | **Findings** | 44 (13 high, 16 medium, 13 low, 2 info) |
     | **Machine-readable** | [`api/datasets/Zigong.json`](../api/datasets/Zigong.json) |
+    | **Authoring guide** | [for task authors](../authoring/Zigong.md) |
 
 ## Read this first
 

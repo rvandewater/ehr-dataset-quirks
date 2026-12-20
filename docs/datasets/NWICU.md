@@ -59,6 +59,7 @@ tags:
     | **MEDS-DEV entry** | `NWICU` |
     | **Findings** | 53 (11 high, 24 medium, 14 low, 4 info) |
     | **Machine-readable** | [`api/datasets/NWICU.json`](../api/datasets/NWICU.json) |
+    | **Authoring guide** | [for task authors](../authoring/NWICU.md) |
 
 ## Read this first
 

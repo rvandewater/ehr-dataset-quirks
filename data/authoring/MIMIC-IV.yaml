@@ -1,0 +1,315 @@
+# Authoring guide: MIMIC-IV with MIMIC-IV-MEDS. Schema: schema/authoring.schema.json.
+# Facts checked on a full MIMIC-IV 3.1 build with MIMIC-IV-MEDS 0.5.0; MEDS-DEV pins 0.4.0, whose changelog to 0.5.0
+# changes HCPCS timing only (plus demo-only NDC padding and code metadata) (MIMIC-IV-E001). Figures are aggregate
+# checks with counts below 10 withheld; figures marked "public demo" come from the open 100-patient demo.
+dataset: MIMIC-IV
+guides:
+- package: MIMIC-IV-MEDS
+  label: 0.4.0-0.5.1
+  versions: '>=0.4.0,<=0.5.1'
+  meds_dev_entry: MIMIC-IV
+  status: full
+  verified_on: MIMIC-IV 3.1, MIMIC-IV-MEDS 0.5.0 (full build)
+  date_checked: '2026-12-20'
+  version_notes:
+  - version: 0.5.0
+    relation: checked
+    note: Every figure and spelling below was checked on this build.
+  - version: 0.4.0
+    relation: pin
+    note: >-
+      MEDS-DEV pins 0.4.0. 0.5.0 moved HCPCS events from chartdate midnight to the discharge, kept NDC leading zeros
+      (changes demo codes only, no full-release code) and repaired three parent codes (metadata). Diagnosis, lab,
+      medication, discharge and death codes and times are the same, so everything here holds on 0.4.0 except HCPCS
+      timing, stated per version in timing (MIMIC-IV-E001, MIMIC-IV-L003). Not rebuilt.
+  - version: 0.5.1
+    relation: carried-over
+    note: Changes only CI and summary-statistics baselines; no event configuration changed (MIMIC-IV-E001).
+  identity:
+    package: MIMIC-IV-MEDS
+    etl_repo: Medical-Event-Data-Standard/MIMIC_IV_MEDS
+    meds_dev_entry: MIMIC-IV
+    meds_dev_pin: MIMIC-IV-MEDS==0.4.0 (MEDS-DEV main a12e9f34)
+    dataset_version: MIMIC-IV 3.1 (2008-2022)
+    facts_build: MIMIC-IV 3.1, MIMIC-IV-MEDS 0.5.0, MEDS-Transforms 0.7.3
+    meds_version: 0.4.1
+    links:
+    - {title: Dataset page, url: datasets/MIMIC-IV/}
+    - {title: MEDS-DEV entry, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/main/src/MEDS_DEV/datasets/MIMIC-IV'}
+    - {title: ETL, url: 'https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS'}
+    notes:
+    - Builds before 0.4.0 spell most codes differently (no ICU_CHART, ICD without edition); this guide does not cover them (MIMIC-IV-E002).
+    - The open demo (v2.2, 100 patients) builds with the same ETL; the pre-built MEDS demo on PhysioNet is ETL 0.0.6 and differs (MIMIC-IV-I007).
+    - Patients overlap MIMIC-III for 2008-2012 and cannot be linked; MEDS-DEV's MIMIC-III entry is the non-overlapping CareVue subset (MIMIC-IV-L016).
+  structure:
+    subject: a patient (subject_id, a merged medical record number)
+    stays_per_subject: >-
+      546,028 hospital stays; 141,175 of 364,627 subjects were seen only in the ED and have almost empty timelines
+      (MIMIC-IV-M003); 39.8% of eligible discharges are the subject's last.
+    absolute_timeline:
+      value: shifted
+      note: Per-patient shift into 2100-2200; intervals kept, calendar time lost; the ICD-9/ICD-10 edition is the only period proxy (MIMIC-IV-T001, MIMIC-IV-L013).
+    follow_up: >-
+      All BIDMC stays of a patient across 2008-2022 are present, so later stays are observed; 48.0% of eligible
+      discharges have an event after t+365d. Deaths are known only up to a year after the last discharge (MIMIC-IV-L008).
+    deaths:
+      in_hospital: Earliest admissions.deathtime (minute); it can fall after the DIED discharge (MIMIC-IV-L007).
+      out_of_hospital: patients.dod (hospital records plus the Massachusetts registry) at 00:00, up to one year after the last hospital or ED discharge (MIMIC-IV-L008, MIMIC-IV-L010); a missing dod is not survival (MIMIC-IV-L009).
+    splits: Subject-level 80/10/10 train/tuning/held_out (MIMIC-IV-L017).
+    notes:
+    - Adults ever in the ED or an ICU, not a general hospital population (MIMIC-IV-M002).
+    - Bedside charting exists only for ICU stays (MIMIC-IV-M001).
+    - One MEDS_DEATH per subject; organ-donor admissions can follow it (MIMIC-IV-L012).
+  timing:
+    items:
+    - {domain: discharge, namespaces: [HOSPITAL_DISCHARGE], stamped: own_time, note: 'dischtime; the code carries the disposition (DIED, HOSPICE) and shares its time with billing codes.',
+       findings: [MIMIC-IV-L006, MIMIC-IV-T005]}
+    - {domain: diagnosis, namespaces: ['DIAGNOSIS//ICD//9CM', 'DIAGNOSIS//ICD//10CM'], stamped: at_discharge, kind: billing,
+       note: 'Billed per stay at dischtime; public demo: 93% of diagnosis events sit exactly at the discharge.', findings: [MIMIC-IV-L001, MIMIC-IV-L002]}
+    - {domain: procedure, namespaces: ['PROCEDURE//ICD//9CM', 'PROCEDURE//ICD//10PCS', DRG], stamped: at_discharge, kind: billing, findings: [MIMIC-IV-L002, MIMIC-IV-L004]}
+    - {domain: procedure, namespaces: [HCPCS], stamped: mixed, kind: billing, note: '0.5.x: at dischtime (service date in a chartdate column). 0.4.0 pin: chartdate midnight, often before admittime.',
+       findings: [MIMIC-IV-L003, MIMIC-IV-E001]}
+    - {domain: procedure, namespaces: ['PROCEDURE//START', 'PROCEDURE//END'], stamped: own_time, kind: other, note: ICU procedureevents start and end; documentation is optional.,
+       findings: [MIMIC-IV-M011]}
+    - {domain: lab, namespaces: ['LAB//RESULT', 'LAB//SPECIMEN_COLLECTED'], stamped: own_time, kind: results,
+       note: 'RESULT at storetime with the value; SPECIMEN_COLLECTED at charttime without one. Public demo: 22% of results fall after the discharge of a stay.',
+       findings: [MIMIC-IV-L014, MIMIC-IV-E006]}
+    - {domain: drug, namespaces: [MEDICATION], stamped: own_time, kind: administrations, note: 'eMAR at charttime, status in the code; absent before the eMAR roll-out.',
+       findings: [MIMIC-IV-L015, MIMIC-IV-M009, MIMIC-IV-C006]}
+    - {domain: drug, namespaces: ['MEDICATION//START', 'MEDICATION//END'], stamped: mixed, kind: orders, note: 'Pharmacy starttime; date-only times at midnight.',
+       findings: [MIMIC-IV-L011]}
+    - {domain: drug, namespaces: ['INFUSION//START', 'INFUSION//END'], stamped: own_time, kind: administrations, note: ICU inputevents; rate on START.,
+       findings: [MIMIC-IV-C007]}
+    - {domain: vital, namespaces: [ICU_CHART], stamped: own_time, note: ICU charttime only., findings: [MIMIC-IV-L015, MIMIC-IV-M016]}
+    - {domain: other, namespaces: ['BMI (kg/m2)', 'Weight (Lbs)', 'Blood Pressure'], stamped: date_only_midnight, note: Outpatient omr at chartdate midnight.,
+       findings: [MIMIC-IV-L011, MIMIC-IV-C008]}
+    - {domain: death, namespaces: [MEDS_DEATH], stamped: mixed, note: 'Earliest deathtime, else dod at midnight.', findings: [MIMIC-IV-L010, MIMIC-IV-L012]}
+  spellings:
+    conventions:
+    - ICD codes are undotted and $-anchored; a non-ICD segment is followed by (?://|$) so a unit or NDC segment still matches.
+    - Values come from LAB//RESULT; ^LAB// alone also matches value-free collection events (MIMIC-IV-L014).
+    - The unit is the last segment (UNK if none) and one item can have several unit codes; select every unit code of the item (MIMIC-IV-C002).
+    - No placeholder value; MEDS-DEV's ALT predicate has no upper bound here.
+    - List both ICD editions; each covers only its era (MIMIC-IV-L013).
+    items:
+    - vocabulary: ICD10CM
+      domains: [Condition, Observation, Measurement]
+      namespaces: ['DIAGNOSIS//ICD//10CM']
+      template: ^DIAGNOSIS//ICD//10CM//{code}$
+      example: DIAGNOSIS//ICD//10CM//I509
+      dotted: false
+      code_form: {strip_dots: true}
+      route: maps_to_source
+      value: {numeric: none}
+      expressible: 'yes'
+    - vocabulary: ICD9CM
+      domains: [Condition, Observation, Measurement]
+      namespaces: ['DIAGNOSIS//ICD//9CM']
+      template: ^DIAGNOSIS//ICD//9CM//{code}$
+      example: DIAGNOSIS//ICD//9CM//5849
+      dotted: false
+      code_form: {strip_dots: true}
+      route: maps_to_source
+      value: {numeric: none}
+      expressible: 'yes'
+    - vocabulary: ICD10PCS
+      domains: [Procedure]
+      namespaces: ['PROCEDURE//ICD//10PCS']
+      template: ^PROCEDURE//ICD//10PCS//{code}$
+      example: PROCEDURE//ICD//10PCS//5A1955Z
+      code_form: {strip_dots: false}
+      route: direct
+      value: {numeric: none}
+      expressible: 'yes'
+    - vocabulary: ICD9Proc
+      domains: [Procedure]
+      namespaces: ['PROCEDURE//ICD//9CM']
+      template: ^PROCEDURE//ICD//9CM//{code}$
+      code_form: {strip_dots: true}
+      route: direct_or_maps_to
+      value: {numeric: none}
+      expressible: 'yes'
+      note: ICD-9-CM volume 3 under a 9CM segment; undot the code yourself.
+    - vocabulary: MIMIC_ICU_PROCEDURE
+      domains: [Procedure]
+      namespaces: ['PROCEDURE//START']
+      template: ^PROCEDURE//START//{code}$
+      route: parent_codes
+      parent_vocabulary: SNOMED
+      value: {numeric: none}
+      expressible: with_table
+      coverage: 111 of 146 itemids carry a SNOMED parent (mimic-code map).
+      note: ICU only, at starttime; PROCEDURE//END is the interval end, never a label.
+    - vocabulary: HCPCS_SECTION
+      domains: [Procedure]
+      namespaces: [HCPCS]
+      route: none
+      expressible: 'no'
+      coverage: 29 released HCPCS codes.
+      note: Keyed on the short description, which for CPT is the section name; CPT/HCPCS sets are not expressible (MIMIC-IV-C005).
+    - vocabulary: NDC_EMAR
+      domains: [Drug]
+      namespaces: [MEDICATION]
+      template: ^MEDICATION//{name}//{status}//{ndc}$
+      route: parent_codes
+      parent_vocabulary: NDC
+      then: NDC -> RxNorm via Athena NDC `Maps to`
+      fallback: {route: name_match, field: segment 2 (eMAR medication name), when: 'NDC segment is UNK (3,642 of 21,957 released eMAR codes)'}
+      statuses:
+        label: [Administered, Delayed Administered, Administered in Other Location, Started]
+        review: [Restarted, Applied, Administered Bolus from IV Drip, Confirmed]
+        excluded: [Not Given, Not Given per Sliding Scale, Hold Dose, Not Applied, Not Started, Not Confirmed, Stopped, Flushed,
+          Not Flushed, Assessed, Removed, UNK]
+      value: {numeric: none}
+      expressible: with_table
+      coverage: 18,315 of 21,957 released eMAR codes carry an NDC parent.
+      note: Select codes by NDC parent (or name), list them exactly and keep label statuses; the fluoroquinolone task of MEDS-DEV PR #686 writes MEDICATION//<name>//<status>(?://|$).
+    - vocabulary: NDC_PRESCRIPTION_HISTORY
+      domains: [Drug]
+      history_namespaces: ['MEDICATION//START']
+      template: ^MEDICATION//START//{name}//{ndc}$
+      example: MEDICATION//START//moxifloxacin//00085173302
+      route: parent_codes
+      parent_vocabulary: NDC
+      role: history_only
+      value: {numeric: none}
+      expressible: with_table
+      note: Pharmacy orders; widen a drug history for stays before eMAR, never the label.
+    - vocabulary: MIMIC_INFUSION
+      domains: [Drug]
+      namespaces: ['INFUSION//START']
+      template: ^INFUSION//START//{itemid}//{rate_unit}$
+      route: parent_codes
+      parent_vocabulary: RxNorm
+      value: {numeric: numeric_value, unit: in_code_last_segment}
+      expressible: with_table
+      coverage: 187 of 291 released codes carry an RxNorm parent.
+      note: ICU only; overlaps eMAR for ICU stays.
+    - vocabulary: LOINC_LAB
+      domains: [Measurement]
+      namespaces: ['LAB//RESULT']
+      template: ^LAB//RESULT//{itemid}//{unit}$
+      example: LAB//RESULT//50912//mg/dL
+      route: parent_codes
+      parent_vocabulary: LOINC
+      mapping_table: mimic-code mimic-iv/mapping/d_labitems_to_loinc.csv @ e3e0310, MIT
+      value: {numeric: numeric_value, unit: in_code_last_segment, unknown_unit: UNK, sentinels: []}
+      expressible: with_table
+      coverage: 851 of 969 released LAB//RESULT codes carry a LOINC parent.
+      note: LAB//SPECIMEN_COLLECTED has no value; never a measurement label.
+    - vocabulary: LOINC_ICU_CHART
+      domains: [Measurement, Observation]
+      namespaces: [ICU_CHART]
+      template: ^ICU_CHART//{itemid}//{unit}$
+      example: ICU_CHART//220645//mEq/L
+      route: parent_codes
+      parent_vocabulary: LOINC
+      mapping_table: mimic-code mimic-iv/mapping/meas_chartevents_main.csv @ e3e0310, MIT
+      value: {numeric: numeric_value, unit: in_code_last_segment, unknown_unit: UNK}
+      expressible: with_table
+      coverage: 163 of 2,056 released chart codes carry a LOINC parent.
+      note: ICU stays only.
+    - vocabulary: MIMIC_OMR
+      domains: [Measurement]
+      namespaces: [BMI (kg/m2), Weight (Lbs), Height (Inches), Blood Pressure, eGFR]
+      template: ^{name}$
+      example: BMI (kg/m2)
+      route: name_match
+      value: {numeric: numeric_value, unit: codes_parquet_only}
+      expressible: name_match
+      note: Outpatient omr at midnight; Blood Pressure//SYSTOLIC|DIASTOLIC.
+  predicates:
+    items:
+    - name: hospital_discharge
+      definition: {code: {regex: '^HOSPITAL_DISCHARGE//.*'}}
+      origin: meds-dev
+      use_when: Trigger of after-discharge tasks; it includes DIED and HOSPICE, so exclude in-hospital deaths with died_by_discharge.
+      evidence: MIMIC-IV-L006
+    - name: death
+      definition: {code: {regex: MEDS_DEATH.*}}
+      origin: meds-dev
+      use_when: Death label or exclusion (task default). Includes deaths up to a year after the last discharge.
+      evidence: MIMIC-IV-L007, MIMIC-IV-L010, MIMIC-IV-S005
+    - name: died_by_discharge
+      definition: {expr: 'or(death, hospital_discharge_died)'}
+      supporting:
+        hospital_discharge_died: {code: HOSPITAL_DISCHARGE//DIED}
+      origin: family-override
+      use_when: Input-window exclusion '(None, 0)' of an after-discharge task; keeps MEDS-DEV's shared death unchanged.
+      evidence: 'MIMIC-IV-L007; aggregates.died_discharge_death_after; https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/429; https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/686'
+    - name: index_discharge
+      definition: {expr: 'or(hospital_discharge, hospital_discharge)'}
+      origin: family-override
+      use_when: Family default; no discharge repair is proposed for MIMIC-IV.
+    - name: history
+      definition: '<x>_history: or(<x>, <x>)'
+      origin: family-override
+      use_when: Default for 'no earlier record'. A drug history may add pharmacy MEDICATION//START codes (eMAR starts late), never the label.
+      evidence: MIMIC-IV-M009
+    - name: hospital_admission
+      definition: {code: {regex: '^HOSPITAL_ADMISSION//.*'}}
+      origin: meds-dev
+      use_when: Admission trigger; the code also names admission type and location.
+    - name: icu_admission
+      definition: {code: {regex: '^ICU_ADMISSION//.*'}}
+      origin: meds-dev
+      use_when: ICU trigger; the care unit is in the code.
+      evidence: MIMIC-IV-M015
+  framings:
+    after_discharge:
+      verdict: with_note
+      reason: 'A positive is a later stay ending in the window (diagnoses at discharge); 44.1% of eligible rows have one, 30.7% are unobserved negatives.'
+    within_stay:
+      verdict: not
+      reason: Diagnoses and ICD procedures sit at the discharge (public demo 93%), so a diagnosis cannot be dated inside the stay.
+    lab_outcome:
+      verdict: defensible
+      reason: LAB//RESULT carries the result time and value, no placeholder; match every unit code of the item.
+    drug_outcome:
+      verdict: with_note
+      reason: eMAR administrations have their own time and status, but exist only after the 2011-2016 roll-out (MIMIC-IV-M009).
+    procedure_outcome:
+      verdict: with_note
+      reason: ICD procedures are billed at discharge like diagnoses; ICU procedureevents are timed but ICU-only and optional; CPT is not expressible.
+  pitfalls:
+    items:
+    - {id: MIMIC-IV-L002, effect: Diagnosis and procedure labels and history move to the discharge of the stay that carries them.}
+    - {id: MIMIC-IV-L006, effect: The discharge code reveals in-hospital death and hospice; never an input for mortality or readmission at discharge.}
+    - {id: MIMIC-IV-L007, effect: Some in-hospital deaths sit after the DIED discharge; exclude them with died_by_discharge.}
+    - {id: MIMIC-IV-L008, effect: Deaths more than a year after the last discharge are missing; longer mortality horizons undercount.}
+    - {id: MIMIC-IV-L010, effect: Out-of-hospital deaths sit at midnight and precede that day's events.}
+    - {id: MIMIC-IV-L003, effect: 'On the 0.4.0 pin, HCPCS billing can precede the admission; an early-stay input window sees it.'}
+    - {id: MIMIC-IV-L014, effect: A ^LAB// predicate matches value-free collection events; use LAB//RESULT.}
+    - {id: MIMIC-IV-L013, effect: An ICD-10-only list ignores pre-2015 stays; list both editions.}
+    - {id: MIMIC-IV-M009, effect: No eMAR before the roll-out; drug history and labels miss earlier stays.}
+    - {id: MIMIC-IV-C006, effect: A medication name prefix counts doses not given; filter the status segment.}
+    - {id: MIMIC-IV-C002, effect: A predicate on one unit code misses the item's rows with another or no unit.}
+    - {id: MIMIC-IV-S003, effect: MEDS-DEV's hemoglobin and WBC predicates use rarely used itemids; do not copy them.}
+    - {id: MIMIC-IV-M003, effect: ED-only subjects fill splits but cannot trigger admission-based tasks.}
+    - {id: MIMIC-IV-L012, effect: Organ-donor admissions after death can count as readmissions.}
+  aggregates:
+    label: aggregate check of a full MIMIC-IV 3.1 build with MIMIC-IV-MEDS 0.5.0 (counts below 10 withheld)
+    items:
+    - {id: discharge_rows, figure: Hospital discharges (distinct subject and time), value: 546028}
+    - {id: eligible_rows, figure: Discharges without MEDS_DEATH at or before them, value: '534,652 (97.9%)'}
+    - {id: later_discharge_365d, figure: 'Eligible rows with a later discharge in (t+1d, t+365d]', value: 44.1%, note: MIMIC-III CareVue has 10.2%.}
+    - {id: death_365d, figure: Eligible rows with MEDS_DEATH within 365 days, value: 12.2%}
+    - {id: event_after_365d, figure: Eligible rows whose record has an event after t+365d, value: 48.0%}
+    - {id: unobserved_negative, figure: 'Eligible rows with no later stay, no death and a record ending before t+365d', value: 30.7%, note: MIMIC-III CareVue 62.4%.}
+    - {id: last_discharge, figure: Eligible rows that are the subject's last discharge, value: 39.8%}
+    - {id: died_discharges, figure: HOSPITAL_DISCHARGE//DIED discharges, value: 11721}
+    - {id: died_discharge_death_after, figure: DIED discharges with MEDS_DEATH after the discharge, value: 754,
+       note: '738 within 1 day and 16 later; 722 (96%) lag 1-24 h; 96 of the leaked rows have a later admission.'}
+    - {id: died_discharge_no_death, figure: DIED discharges with no MEDS_DEATH, value: 12}
+    - {id: hospice_discharges, figure: HOSPITAL_DISCHARGE//HOSPICE events in the released summary, value: 5397}
+  open:
+    items:
+    - question: A pinned 0.4.0 build was not made; the changelog says only HCPCS timing differs. Recheck counts on 0.4.0 or bump the pin to 0.5.x?
+      ref: MIMIC-IV-S001
+    - question: Adopt died_by_discharge into the shared MIMIC-IV predicates (it would change in-hospital mortality labels)?
+      ref: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/429
+    - question: How many index-stay lab results are stored more than a day after the discharge and so count as new positives? Not measured.
+    - question: Date-only deaths at midnight versus end of day is an open ETL question.
+      ref: MIMIC-IV-L010
+    - question: How many lab rows lack a storetime and lose their result event? Not publicly documented.
+      ref: MIMIC-IV-E006

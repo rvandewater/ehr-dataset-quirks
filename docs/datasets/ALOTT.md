@@ -58,6 +58,7 @@ tags:
     | **MEDS-DEV entry** | `ALOTT` |
     | **Findings** | 38 (9 high, 15 medium, 10 low, 4 info) |
     | **Machine-readable** | [`api/datasets/ALOTT.json`](../api/datasets/ALOTT.json) |
+    | **Authoring guide** | [for task authors](../authoring/ALOTT.md) |
 
 ## Read this first
 

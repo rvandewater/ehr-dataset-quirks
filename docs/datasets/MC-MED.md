@@ -63,6 +63,7 @@ tags:
     | **MEDS-DEV entry** | `MC-MED` |
     | **Findings** | 48 (8 high, 24 medium, 12 low, 4 info) |
     | **Machine-readable** | [`api/datasets/MC-MED.json`](../api/datasets/MC-MED.json) |
+    | **Authoring guide** | [for task authors](../authoring/MC-MED.md) |
 
 ## Read this first
 

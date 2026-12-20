@@ -64,6 +64,7 @@ tags:
     | **MEDS-DEV entry** | `SICdb` |
     | **Findings** | 63 (7 high, 35 medium, 15 low, 6 info) |
     | **Machine-readable** | [`api/datasets/SICdb.json`](../api/datasets/SICdb.json) |
+    | **Authoring guide** | [for task authors](../authoring/SICdb.md) |
 
 ## Read this first
 

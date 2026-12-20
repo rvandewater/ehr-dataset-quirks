@@ -61,6 +61,7 @@ tags:
     | **MEDS-DEV entry** | `EHRShot`, `EHRShot-OMOP` |
     | **Findings** | 46 (8 high, 24 medium, 12 low, 2 info) |
     | **Machine-readable** | [`api/datasets/EHRSHOT.json`](../api/datasets/EHRSHOT.json) |
+    | **Authoring guide** | [for task authors](../authoring/EHRSHOT.md) |
 
 ## Read this first
 

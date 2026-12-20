@@ -63,6 +63,7 @@ tags:
     | **MEDS-DEV entry** | `MIMIC-IV` |
     | **Findings** | 72 (8 high, 41 medium, 19 low, 4 info) |
     | **Machine-readable** | [`api/datasets/MIMIC-IV.json`](../api/datasets/MIMIC-IV.json) |
+    | **Authoring guide** | [for task authors](../authoring/MIMIC-IV.md) |
 
 ## Read this first
 

@@ -59,6 +59,7 @@ tags:
     | **MEDS-DEV entry** | `INSPIRE` |
     | **Findings** | 48 (12 high, 20 medium, 13 low, 3 info) |
     | **Machine-readable** | [`api/datasets/INSPIRE.json`](../api/datasets/INSPIRE.json) |
+    | **Authoring guide** | [for task authors](../authoring/INSPIRE.md) |
 
 ## Read this first
 

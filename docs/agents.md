@@ -27,6 +27,8 @@ Everything on this site is generated from structured records, and the same recor
 | [`api/context.jsonld`](api/context.jsonld) | The JSON-LD context alone. |
 | [`api/finding.schema.json`](api/finding.schema.json) | JSON Schema (2020-12) of a finding record; `evidence.schema.json`, `task_support.schema.json` and `dataset.schema.json` sit next to it. |
 | [`references.bib`](references.bib) | All citations. |
+| [`api/authoring/index.json`](api/authoring/index.json) | Authoring guides: dataset → ETL package → version ranges → sections, with sizes. Read it first, then fetch only the sections you need. |
+| `api/authoring/<id>/<package>/<label>/<section>.json` | One section of one authoring guide (under about 1,500 tokens). |
 | `api/datasets/<id>.json` | One dataset: profile, findings, evidence, task support, MEDS-DEV predicates and task portability. |
 
 ## Task: check whether an ACES task is valid on a dataset

@@ -58,6 +58,7 @@ tags:
     | **MEDS-DEV entry** | `CDSL` |
     | **Findings** | 42 (11 high, 19 medium, 8 low, 4 info) |
     | **Machine-readable** | [`api/datasets/CDSL.json`](../api/datasets/CDSL.json) |
+    | **Authoring guide** | [for task authors](../authoring/CDSL.md) |
 
 ## Read this first
 

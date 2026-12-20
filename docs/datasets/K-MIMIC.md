@@ -47,6 +47,7 @@ tags:
     | **MEDS-DEV entry** | none |
     | **Findings** | 25 (8 high, 12 medium, 5 low) |
     | **Machine-readable** | [`api/datasets/K-MIMIC.json`](../api/datasets/K-MIMIC.json) |
+    | **Authoring guide** | [for task authors](../authoring/K-MIMIC.md) |
 
 ## Read this first
 

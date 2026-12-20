@@ -7,12 +7,13 @@ missing node, a finding without evidence): run ``scripts/validate.py`` for the f
 Generated (all under ``docs/``; the only hand-written files there are ``sources/method.md``,
 ``graph/visual.md``, ``javascripts/`` and ``stylesheets/``):
 
-- pages: ``index.md``, ``datasets/``, ``findings/``, ``problems/``, ``evidence/``, ``tasks/``, ``capabilities/``,
+- pages: ``index.md``, ``datasets/``, ``findings/``, ``problems/``, ``evidence/``, ``tasks/``, ``capabilities/``, ``authoring/``,
   ``porting-checklist.md``, ``etls.md``, ``cite.md``, ``agents.md``, ``graph/index.md``, ``sources/*`` (except method)
 - ``references.bib`` (also copied to the repository root), ``llms.txt``, ``llms-full.txt``
 - ``api/``: ``findings.json``, ``evidence.json``, ``datasets.json``, ``datasets/<id>.json``, ``tags.json``,
   ``matrix.json``, ``tasks.json``, ``capabilities.json``, ``graph.json``, ``graph.jsonld``, ``graph.nt``,
-  ``context.jsonld``, and the JSON Schemas
+  ``context.jsonld``, the JSON Schemas, and ``authoring/index.json`` with one file per guide section
+  (``authoring/<dataset>/<package>/<label>/<section>.json``)
 - the navigation block of ``zensical.toml`` (between the GENERATED NAV markers)
 
 ``--check`` regenerates in memory and fails if any file on disk differs (used in CI to detect drift).
@@ -30,6 +31,7 @@ from pathlib import Path
 
 import yaml
 
+import authoring as guides_mod
 from common import CATEGORY, CATEGORY_ORDER, DOCS, ROOT, SCHEMA, SCOPE_LABEL, SCOPE_ORDER, SEVERITY_ORDER, STATUS_ORDER, category_of, slug
 from model import EDGE_TYPES, NODE_TYPES, Model
 
@@ -158,6 +160,7 @@ class Site(Model):
         self.index_edges()
         self.out: dict[Path, str] = {}
         self.cur = "index.md"  # page being written; links are made relative to it
+        self.guides = {k: v for k, v in guides_mod.load_guides().items() if k in self.ds_by_id}
         self.evidence_backlinks = defaultdict(list)
         for e in self.edges:
             if e["relation"] in ("supported_by", "contradicted_by") and e["target"].startswith("evidence:"):
@@ -456,6 +459,7 @@ class Site(Model):
             ("MEDS-DEV entry", ", ".join(f"`{e}`" for e in d.get("meds_dev_entries") or []) or "none"),
             ("Findings", f"{len(fs)} ({', '.join(f'{sev[s]} {s}' for s in SEVERITY_ORDER if sev[s])})" if fs else "0"),
             ("Machine-readable", f"[`api/datasets/{did}.json`](../api/datasets/{did}.json)"),
+            ("Authoring guide", f"[for task authors](../authoring/{did}.md)" if did in self.guides else ""),
         ]
         p.append(indent("| | |\n|---|---|\n" + "\n".join(f"| **{k}** | {v} |" for k, v in rows if v)) + "\n")
         high = sorted((f for f in fs if f["severity"] == "high"), key=lambda f: SCOPE_ORDER.index(f["scope"]))
@@ -1272,8 +1276,10 @@ class Site(Model):
             ("api/context.jsonld", "The JSON-LD context alone."),
             ("api/finding.schema.json", "JSON Schema (2020-12) of a finding record; `evidence.schema.json`, `task_support.schema.json` and `dataset.schema.json` sit next to it."),
             ("references.bib", "All citations."),
+            ("api/authoring/index.json", "Authoring guides: dataset → ETL package → version ranges → sections, with sizes. Read it first, then fetch only the sections you need."),
         ]
         p += [f"| [`{f}`]({f}) | {d} |" for f, d in rows]
+        p.append("| `api/authoring/<id>/<package>/<label>/<section>.json` | One section of one authoring guide (under about 1,500 tokens). |")
         p.append("| `api/datasets/<id>.json` | One dataset: profile, findings, evidence, task support, MEDS-DEV predicates and task portability. |")
         p.append("")
         p.append("## Task: check whether an ACES task is valid on a dataset\n")
@@ -1363,6 +1369,227 @@ class Site(Model):
         self.write(self.cur, "\n".join(p))
 
     # ---- exports ---------------------------------------------------------------------------------------------
+    # ==========================================================================================================
+    # authoring guides
+    # ==========================================================================================================
+    def guide_order(self) -> list[str]:
+        return [d["id"] for d in self.datasets if d["id"] in self.guides]
+
+    def guide_anchor(self, g: dict, section: str | None = None) -> str:
+        base = slug(f"{g['package']}-{g['label']}").replace(".", "-").lower()
+        return f"{base}-{section}" if section else base
+
+    def linkify(self, text) -> str:
+        """Free text with finding IDs turned into links and URLs into short links."""
+        out = esc(one_line(text))
+        out = re.sub(r"https?://[^\s;,)]+", lambda m: ext(m.group(0)), out)
+        return re.sub(r"(?<![\w/#-])([A-Za-z0-9]+(?:-[A-Za-z0-9]+)*-[LMTCQESI]\d{3})\b",
+                      lambda m: self.flink(m.group(1)) if m.group(1) in self.finding_by_id else m.group(1), out)
+
+    def guide_section_md(self, did: str, g: dict, name: str) -> list[str]:
+        sec = g[name]
+        p = []
+        if name == "identity":
+            rows = [("Package", code(sec.get("package"))), ("ETL", ext(f"https://github.com/{sec['etl_repo']}", sec["etl_repo"]) if sec.get("etl_repo") else ""),
+                    ("MEDS-DEV entry", code(sec["meds_dev_entry"]) if sec.get("meds_dev_entry") else "none"),
+                    ("MEDS-DEV pin", cell(sec.get("meds_dev_pin") or "none")), ("Dataset version", cell(sec.get("dataset_version"))),
+                    ("Facts checked on", cell(sec.get("facts_build"))), ("MEDS version", cell(sec.get("meds_version") or "unknown"))]
+            p.append("| | |\n|---|---|\n" + "\n".join(f"| **{k}** | {v} |" for k, v in rows if v) + "\n")
+            links = sec.get("links") or []
+            if links:
+                p.append("Links: " + ", ".join(f"[{cell(x['title'])}]({x['url'] if x['url'].startswith('http') else self.rel(x['url'].rstrip('/') + '.md')})" for x in links) + "\n")
+        elif name == "structure":
+            tl = sec["absolute_timeline"]
+            rows = [("Subject", sec.get("subject")), ("Stays per subject", sec["stays_per_subject"]),
+                    ("Absolute timeline", f"**{tl['value']}**: {tl['note']}"), ("Follow-up", sec["follow_up"]),
+                    ("Deaths in hospital", sec["deaths"]["in_hospital"]), ("Deaths out of hospital", sec["deaths"]["out_of_hospital"]),
+                    ("Splits", sec["splits"])]
+            p += [f"- **{k}.** {self.linkify(v)}" for k, v in rows if v]
+            p += [f"- {self.linkify(n)}" for n in sec.get("notes") or []]
+            p.append("")
+        elif name == "timing":
+            p.append("| Domain | Namespaces | Stamped | Kind | Note |\n|---|---|---|---|---|")
+            for t in sec["items"]:
+                note = self.linkify(t.get("note") or "") + ((" " if t.get("note") else "") + ", ".join(self.flink(f) for f in t.get("findings") or []))
+                p.append(f"| {t['domain']} | {', '.join(code(n) for n in t['namespaces'])} | `{t['stamped']}` | {t.get('kind') or ''} | {note} |")
+            p.append("")
+        elif name == "spellings":
+            p += [f"- {self.linkify(c)}" for c in sec.get("conventions") or []]
+            if sec.get("conventions"):
+                p.append("")
+            p.append("| Vocabulary | Domains | Namespaces | Template and example | Route | Value | Expressible | Note |\n|---|---|---|---|---|---|---|---|")
+            for it in sec["items"]:
+                ns = [code(n) for n in it.get("namespaces") or []] + [code(n) + " (history only)" for n in it.get("history_namespaces") or []]
+                tmpl = "<br>".join(x for x in [code(it["template"]) if it.get("template") else "", ("e.g. " + code(it["example"])) if it.get("example") else ""] if x)
+                route = it["route"] + (f" → {it['parent_vocabulary']}" if it.get("parent_vocabulary") else "")
+                extra = "; ".join(x for x in [it.get("mapping_table"), it.get("then"),
+                                              ("fallback " + it["fallback"].get("route", "")) if it.get("fallback") else ""] if x)
+                val = it.get("value") or {}
+                vtext = "; ".join(x for x in [val.get("numeric") and f"value: {val['numeric']}", val.get("unit") and f"unit: {val['unit']}",
+                                              val.get("unknown_unit") and f"unknown unit `{val['unknown_unit']}`",
+                                              val.get("sentinels") and "sentinels: " + ", ".join(str(x) for x in val["sentinels"]),
+                                              val.get("bounds") and f"bounds: {val['bounds']}"] if x)
+                st = it.get("statuses") or {}
+                stext = "; ".join(f"{k} statuses: " + ", ".join(v) for k, v in st.items() if v)
+                note = " ".join(x for x in [it.get("coverage"), it.get("note"), stext, extra] if x)
+                p.append(f"| {code(it['vocabulary'])} | {', '.join(it.get('domains') or [])} | {', '.join(ns)} | {tmpl} | {cell(route)} | {cell(vtext)} | "
+                         f"{it['expressible']} | {self.linkify(note)} |")
+            p.append("")
+        elif name == "predicates":
+            for it in sec["items"]:
+                p.append(f"- **`{it['name']}`** ({it['origin']}): {self.linkify(it['use_when'])}" + (f" Evidence: {self.linkify(it['evidence'])}." if it.get("evidence") else ""))
+                body = {}
+                if isinstance(it.get("definition"), str):
+                    p.append("\n" + indent("```text\n" + it["definition"] + "\n```") + "\n")
+                elif it.get("definition") is not None:
+                    body[it["name"]] = it["definition"]
+                body.update(it.get("supporting") or {})
+                if body:
+                    text = yaml.safe_dump(body, sort_keys=False, allow_unicode=True, width=200, default_flow_style=None).rstrip()
+                    p.append("\n" + indent("```yaml\n" + text + "\n```") + "\n")
+            p.append("")
+        elif name == "framings":
+            p.append("| Framing | Verdict | Reason |\n|---|---|---|")
+            for k in ("after_discharge", "within_stay", "lab_outcome", "drug_outcome", "procedure_outcome"):
+                if sec.get(k):
+                    p.append(f"| {k.replace('_', ' ')} | **{sec[k]['verdict'].replace('_', ' ')}** | {self.linkify(sec[k]['reason'])} |")
+            p.append("")
+        elif name == "pitfalls":
+            p.append("| Finding | Severity | What it does to a task |\n|---|---|---|")
+            for it in sec["items"]:
+                f = self.finding_by_id.get(it["id"])
+                p.append(f"| {self.flink(it['id'])} | {badge(f['severity']) if f else ''} | {self.linkify(it['effect'])} |")
+            p.append("")
+        elif name == "aggregates":
+            p.append(f"*{esc(sec['label'][0].upper() + sec['label'][1:])}.*\n")
+            if sec["items"]:
+                p.append("| Figure | Value | Note |\n|---|---|---|")
+                p += [f"| {self.linkify(it['figure'])} | {cell(it['value'])} | {self.linkify(it.get('note') or '')} |" for it in sec["items"]]
+            p.append("")
+        elif name == "open":
+            p += [f"- {self.linkify(it['question'])}" + (f" ({self.linkify(it['ref'])})" if it.get("ref") else "") for it in sec["items"]] or ["None."]
+            p.append("")
+        return p
+
+    def authoring_pages(self) -> None:
+        for did in self.guide_order():
+            d = self.ds_by_id[did]
+            p = self.page(f"authoring/{did}.md")
+            p.append(front_matter(f"Authoring guide: {d['title']}", f"How {d['title']}'s MEDS build behaves for task authors: spellings, timing, predicate recipes, framings, pitfalls."))
+            p.append(f"# Authoring guide: {esc(d['title'])}\n")
+            p.append(f"For agents and people who define ACES or MEDS-DEV tasks on {esc(d['title'])} without reading its data. One guide per ETL "
+                     f"package and version range; each section is also a JSON file. Findings are linked by ID; the [dataset page]({self.rel(f'datasets/{did}.md')}) "
+                     "has all of them. Figures are aggregate checks on the named build with counts below 10 withheld.\n")
+            for g in self.guides[did]["guides"]:
+                p.append(f"## {esc(g['package'])} {esc(g['versions'])} {{ #{self.guide_anchor(g)} }}\n")
+                p.append(f"{badge('info' if g['status'] == 'full' else 'medium' if g['status'] == 'partial' else 'low', g['status'])} "
+                         f"Verified on {esc(g['verified_on'])}; checked {g['date_checked']}. "
+                         + (f"MEDS-DEV entry `{g['meds_dev_entry']}`." if g.get("meds_dev_entry") else "No MEDS-DEV entry.") + "\n")
+                for v in g.get("version_notes") or []:
+                    p.append(f"- **{esc(v['version'])}** ({v['relation']}): {self.linkify(v['note'])}")
+                if g.get("version_notes"):
+                    p.append("")
+                for name in guides_mod.present_sections(g):
+                    sec = g[name]
+                    path = guides_mod.section_path(did, g, name)
+                    own = f" Verified on {esc(sec['verified_on'])}." if sec.get("verified_on") and sec["verified_on"] != g["verified_on"] else ""
+                    p.append(f"### {guides_mod.SECTION_TITLES[name]} {{ #{self.guide_anchor(g, name)} }}\n")
+                    p.append(f"<small>[`{path}`]({self.rel(path)}), about {guides_mod.approx_tokens(guides_mod.section_content(g, name))} tokens.{own}</small>\n")
+                    p += self.guide_section_md(did, g, name)
+            self.write(self.cur, "\n".join(p))
+        p = self.page("authoring/index.md")
+        p.append(front_matter("Authoring guides", "Versioned guides for agents that define ACES/MEDS-DEV tasks from aggregate statistics only."))
+        p.append("# Authoring guides\n")
+        p.append("A guide tells an agent that defines ACES or MEDS-DEV tasks how one dataset's MEDS build behaves: how codes are spelled, where "
+                 "events sit on the timeline, which predicate recipes were tested, which framings hold, and which findings bite. There is one "
+                 "guide per dataset, ETL package and version range; a range covers a version only where the ETL changelog shows that the facts "
+                 "did not change. Each section is a separate JSON file under about "
+                 f"{guides_mod.BUDGET_TOKENS:,} tokens, so an agent loads only the dataset, version and section it needs.\n")
+        p.append("## How an agent uses them\n")
+        p.append("1. Read [`api/authoring/index.json`](../api/authoring/index.json): dataset → package → version ranges → sections, with sizes. "
+                 "`entries` maps a MEDS-DEV dataset entry to its dataset and package; `meds_dev_pin_version` is the version MEDS-DEV pins.\n"
+                 "2. Pick the range that contains the ETL version you target (the MEDS-DEV pin by default).\n"
+                 "3. Fetch only the sections you need: `spellings`, `timing` and `pitfalls` for writing predicates; `structure`, `framings` and "
+                 "`aggregates` for choosing a framing; `predicates` for trigger and death recipes.\n"
+                 "4. Open the findings a pitfall names only when you act on it (`findings/<ID>/`).\n")
+        p.append("| Section | Content |\n|---|---|")
+        p += [f"| `{s}` | {guides_mod.SECTION_HELP[s]} |" for s in guides_mod.SECTIONS]
+        p.append("")
+        p.append("Statuses: **full** every section filled; **partial** some sections, for a version that differs from the one checked; "
+                 "**stub** identity and links only, not yet checked.\n")
+        p.append("## Guides\n")
+        p.append("| Dataset | Package | Versions | MEDS-DEV entry (pin) | Status | Sections (about tokens) |\n|---|---|---|---|---|---|")
+        for did in self.guide_order():
+            for g in self.guides[did]["guides"]:
+                secs = ", ".join(f"[{s}]({did}.md#{self.guide_anchor(g, s)}) {guides_mod.approx_tokens(guides_mod.section_content(g, s))}"
+                                 for s in guides_mod.present_sections(g))
+                entry = f"`{g['meds_dev_entry']}` ({cell((g['identity'].get('meds_dev_pin') or 'no pin').split(' (')[0])})" if g.get("meds_dev_entry") else "none"
+                p.append(f"| [{self.ds_by_id[did]['title']}]({did}.md#{self.guide_anchor(g)}) | `{g['package']}` | `{cell(g['versions'])}` | {entry} | {g['status']} | {secs} |")
+        p.append("")
+        p.append("The guides are written from aggregate checks of full builds (counts below 10 withheld), the ETL configurations and changelogs, "
+                 "MEDS-DEV's dataset entries and the findings on this site. They name what each fact was verified on; check a newer version against "
+                 "its changelog before relying on them. The JSON Schema is [`api/authoring.schema.json`](../api/authoring.schema.json).")
+        self.write(self.cur, "\n".join(p))
+
+    def guide_index(self) -> dict:
+        datasets: dict = {}
+        entries: dict = {}
+        for did in self.guide_order():
+            pk: dict = {}
+            for g in self.guides[did]["guides"]:
+                pin = (g["identity"].get("meds_dev_pin") or "")
+                m = re.search(r"==\s*([0-9][^\s(,]*)", pin)
+                rec = {"label": g["label"], "versions": g["versions"], "status": g["status"], "meds_dev_entry": g.get("meds_dev_entry"),
+                       "meds_dev_pin": pin.split(" (")[0] or None, "meds_dev_pin_version": m.group(1) if m else None,
+                       "verified_on": g["verified_on"],
+                       "sections": {s: guides_mod.approx_tokens(guides_mod.section_content(g, s)) for s in guides_mod.present_sections(g)}}
+                pk.setdefault(g["package"], []).append(rec)
+                if g.get("meds_dev_entry"):
+                    e = entries.setdefault(g["meds_dev_entry"], {"dataset": did, "package": g["package"], "labels": []})
+                    e["labels"].append(g["label"])
+            datasets[did] = {"page": f"authoring/{did}/", "packages": pk}
+        return {"entries": entries, "datasets": datasets}
+
+    def authoring_exports(self) -> None:
+        api = DOCS / "api"
+        idx = self.guide_index()
+        self.out[api / "authoring" / "index.json"] = guides_mod.compact({
+            "generated_from": "data/authoring/", "last_checked": self.date, "site": self.base, "schema": "api/authoring.schema.json",
+            "usage": "Pick dataset (or a MEDS-DEV entry via `entries`), package and the range containing your ETL version "
+                     "(meds_dev_pin_version by default); fetch only the sections you need from `path` with the guide's label. "
+                     "`sections` gives each section's size in approximate tokens. Pitfalls are finding IDs (findings/<ID>/). "
+                     "Figures are aggregate checks with counts below 10 withheld.",
+            "path": "api/authoring/{dataset}/{package}/{label}/{section}.json",
+            "sections": {s: guides_mod.SECTION_HELP[s] for s in guides_mod.SECTIONS}, "budget_tokens": guides_mod.BUDGET_TOKENS,
+            "statuses": {"full": "every section filled", "partial": "some sections, for a version that differs from the one checked",
+                         "stub": "identity and links only, not yet checked"},
+            **idx}) + "\n"
+        for did in self.guide_order():
+            for g in self.guides[did]["guides"]:
+                for s in guides_mod.present_sections(g):
+                    content = guides_mod.section_content(g, s)
+                    verified = content.pop("verified_on")
+                    self.out[DOCS / guides_mod.section_path(did, g, s)] = guides_mod.compact({
+                        "dataset": did, "package": g["package"], "label": g["label"], "versions": g["versions"],
+                        "meds_dev_entry": g.get("meds_dev_entry"), "status": g["status"], "section": s, "verified_on": verified,
+                        "date_checked": str(g["date_checked"]), "approx_tokens": guides_mod.approx_tokens(guides_mod.section_content(g, s)),
+                        "page": f"authoring/{did}/#{self.guide_anchor(g, s)}", "content": content}) + "\n"
+
+    def llms_authoring(self) -> list[str]:
+        p = ["## Authoring guides (defining tasks without reading data)\n",
+             "Read `api/authoring/index.json` first. It maps dataset (or MEDS-DEV entry) → ETL package → version ranges → sections, with "
+             "sizes. Take the range that contains your ETL version (the MEDS-DEV pin by default), then fetch only the sections you need from "
+             "`api/authoring/<dataset>/<package>/<label>/<section>.json`, each under about "
+             f"{guides_mod.BUDGET_TOKENS:,} tokens: `spellings`, `timing` and `pitfalls` for writing predicates; `structure`, `framings` and "
+             "`aggregates` for choosing a framing; `predicates` for trigger and death recipes. Do not load whole dataset files for this.\n"]
+        for did in self.guide_order():
+            for g in self.guides[did]["guides"]:
+                p.append(f"- [{self.ds_by_id[did]['title']} {g['package']} {g['versions']}](authoring/{did}/#{self.guide_anchor(g)}): {g['status']}"
+                         + (f", MEDS-DEV `{g['meds_dev_entry']}`" if g.get("meds_dev_entry") else "")
+                         + f"; sections at api/authoring/{did}/{g['package']}/{g['label']}/")
+        p.append("")
+        return p
+
     def record(self, f: dict) -> dict:
         rec = {"id": f["id"], "dataset": f["dataset"], "dataset_title": self.ds_by_id[f["dataset"]]["title"],
                "category": CATEGORY[category_of(f["id"])], "iri": self.nodes["finding:" + f["id"]]["iri"]}
@@ -1548,7 +1775,7 @@ class Site(Model):
 
         lines = sorted({f"{iri(s)} {iri(p_)} {iri(o) if is_iri else lit(o)} ." for s, p_, o, is_iri in triples})
         self.out[api / "graph.nt"] = "\n".join(lines) + "\n"
-        for name in ("finding", "evidence", "task_support", "dataset", "tags"):
+        for name in ("finding", "evidence", "task_support", "dataset", "tags", "authoring"):
             self.out[api / f"{name}.schema.json"] = (SCHEMA / f"{name}.schema.json").read_text()
 
     def llms(self) -> None:
@@ -1564,6 +1791,7 @@ class Site(Model):
                  "missing capability record mean unknown. Findings marked `inferred` were concluded from code, not stated in a source.\n")
         p.append("## Checking an ACES task on a dataset\n")
         p.append((self.checklist.get("agent") or "").strip() + "\n")
+        p += self.llms_authoring()
         p.append("## Machine-readable files\n")
         for path, desc in [("llms-full.txt", "all findings as plain text"), ("api/findings.json", "all findings"), ("api/evidence.json", "all evidence records"),
                            ("api/datasets.json", "dataset registry with counts"), ("api/tags.json", "problem hierarchy and per-problem statuses"),
@@ -1638,7 +1866,8 @@ class Site(Model):
                 for ns, meta in self.tags_doc["namespaces"].items() if any(t["tag"].split(":")[0] == ns for t in self.tags)]
              + [{"All findings": "findings/index.md"}, {"Tag index": "problems/tags.md"}]},
             {"Datasets": ["datasets/index.md"] + [{d["title"]: f"datasets/{d['id']}.md"} for d in self.datasets]},
-            {"Defining tasks": [{"Porting a task: checklist": "porting-checklist.md"},
+            {"Defining tasks": [{"Authoring guides": ["authoring/index.md"] + [{self.ds_by_id[did]["title"]: f"authoring/{did}.md"} for did in self.guide_order()]},
+                                {"Porting a task: checklist": "porting-checklist.md"},
                                 {"Capabilities": ["capabilities/index.md"] + [{c["title"]: f"capabilities/{cid}.md"} for cid, c in self.curated_caps.items()]
                                  + [{"Other MEDS-DEV predicates": "capabilities/predicates.md"}]},
                                 {"MEDS-DEV tasks": "tasks/index.md"}, {"Dataset × task matrix": "tasks/matrix.md"}, {"ETLs and releases": "etls.md"}]},
@@ -1697,8 +1926,10 @@ class Site(Model):
         self.cite_page()
         self.agents_page()
         self.graph_page()
+        self.authoring_pages()
         self.llms()
         self.exports()
+        self.authoring_exports()
         self.nav()
 
 
@@ -1714,7 +1945,7 @@ def main() -> int:
         return 1
     site.build()
 
-    generated_dirs = [DOCS / x for x in ("datasets", "findings", "problems", "evidence", "tasks", "capabilities", "api")]
+    generated_dirs = [DOCS / x for x in ("datasets", "findings", "problems", "evidence", "tasks", "capabilities", "api", "authoring")]
     stale = [p for d in generated_dirs if d.exists() for p in d.rglob("*") if p.is_file() and p not in site.out]
     if args.check:
         bad = [str(p.relative_to(ROOT)) for p, text in site.out.items() if not p.exists() or p.read_text(encoding="utf-8") != text]

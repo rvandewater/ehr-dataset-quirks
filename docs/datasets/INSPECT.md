@@ -58,6 +58,7 @@ tags:
     | **MEDS-DEV entry** | `INSPECT`, `INSPECT-OMOP` |
     | **Findings** | 28 (7 high, 14 medium, 6 low, 1 info) |
     | **Machine-readable** | [`api/datasets/INSPECT.json`](../api/datasets/INSPECT.json) |
+    | **Authoring guide** | [for task authors](../authoring/INSPECT.md) |
 
 ## Read this first
 

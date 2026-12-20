@@ -47,6 +47,7 @@ tags:
     | **MEDS-DEV entry** | none |
     | **Findings** | 20 (3 high, 8 medium, 6 low, 3 info) |
     | **Machine-readable** | [`api/datasets/MedAlign.json`](../api/datasets/MedAlign.json) |
+    | **Authoring guide** | [for task authors](../authoring/MedAlign.md) |
 
 ## Read this first
 

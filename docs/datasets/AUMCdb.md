@@ -61,6 +61,7 @@ tags:
     | **MEDS-DEV entry** | `AUMCdb` |
     | **Findings** | 75 (16 high, 25 medium, 21 low, 13 info) |
     | **Machine-readable** | [`api/datasets/AUMCdb.json`](../api/datasets/AUMCdb.json) |
+    | **Authoring guide** | [for task authors](../authoring/AUMCdb.md) |
 
 ## Read this first
 

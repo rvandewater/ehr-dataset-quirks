@@ -61,6 +61,7 @@ tags:
     | **MEDS-DEV entry** | `eICU` |
     | **Findings** | 80 (17 high, 30 medium, 27 low, 6 info) |
     | **Machine-readable** | [`api/datasets/eICU.json`](../api/datasets/eICU.json) |
+    | **Authoring guide** | [for task authors](../authoring/eICU.md) |
 
 ## Read this first
 

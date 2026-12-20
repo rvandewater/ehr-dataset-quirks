@@ -1,0 +1,283 @@
+# Authoring guide: eICU-CRD with eICU-MEDS. Schema: schema/authoring.schema.json.
+# Facts checked on a full eICU-CRD 2.0 build with eICU-MEDS 0.5.0; timing shares come from the public demo built with
+# the same ETL. MEDS-DEV pins 0.4.0, which times deaths and medication orders differently (eICU-S001); it has its own
+# partial entry. Figures are aggregate checks with counts below 10 withheld.
+dataset: eICU
+guides:
+- package: eICU-MEDS
+  label: 0.5.0
+  versions: '>=0.5.0,<0.6.0'
+  meds_dev_entry: eICU
+  status: full
+  verified_on: eICU-CRD 2.0, eICU-MEDS 0.5.0 (full build); timing shares on the public demo 2.0.1 with eICU-MEDS 0.5.0
+  date_checked: '2026-12-20'
+  version_notes:
+  - version: 0.5.0
+    relation: checked
+    note: >-
+      Figures were checked on a full build; within-stay timing shares on the public demo (eICU-CRD demo 2.0.1) built
+      with the same release.
+  identity:
+    package: eICU-MEDS
+    etl_repo: Medical-Event-Data-Standard/eICU_MEDS
+    meds_dev_entry: eICU
+    meds_dev_pin: eICU-MEDS==0.4.0 (MEDS-DEV main a12e9f34)
+    dataset_version: eICU-CRD 2.0 (US tele-ICU programme, 2014-2015)
+    facts_build: eICU-CRD 2.0, eICU-MEDS 0.5.0, MEDS-Transforms 0.7.3
+    meds_version: 0.4.1
+    links: &eicu_links
+    - {title: Dataset page, url: datasets/eICU/}
+    - {title: MEDS-DEV entry, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/main/src/MEDS_DEV/datasets/eICU'}
+    - {title: ETL, url: 'https://github.com/Medical-Event-Data-Standard/eICU_MEDS'}
+  structure: &eicu_structure
+    subject: one hospital stay (patienthealthsystemstayid); hadm_id equals subject_id and uniquepid is not emitted (eICU-E001)
+    stays_per_subject: >-
+      Exactly one hospital stay per subject (166,355). A stay can hold several unit stays, some created by bed changes
+      (eICU-T006).
+    absolute_timeline:
+      value: fake
+      note: >-
+        Minute offsets from the unit admission, placed so that every hospital discharge falls on 31 December of its
+        year; the calendar date reveals the remaining length of stay (eICU-L001, eICU-T001).
+    follow_up: None after the hospital discharge; a patient's stays are separate subjects and cannot be ordered (eICU-T002).
+    deaths:
+      in_hospital: >-
+        MEDS_DEATH from hospitalDischargeStatus Expired. From 0.5.0 at the earlier of the Expired ICU discharge and the
+        hospital discharge; on 0.4.0 at the hospital discharge (eICU-S004).
+      out_of_hospital: None (eICU-L005).
+    splits: Random subject split; stays of one patient can fall in different splits (eICU-L002).
+    notes:
+    - ICU-only cohort from a stratified tele-ICU sample; ward care is not recorded (eICU-M010, eICU-M009).
+  timing:
+    items:
+    - &eicu_t_dx {domain: diagnosis, namespaces: [DIAGNOSIS], stamped: own_time, kind: problem_list, note: 'Clinician-entered ICU problem list at entry time, not onset or billing.',
+       findings: [eICU-T011]}
+    - &eicu_t_lab {domain: lab, namespaces: ['LAB//RESULT', 'LAB//SPECIMEN_DRAWN'], stamped: own_time, kind: results, note: 'RESULT at the last revision (5% before the draw); SPECIMEN_DRAWN carries no value.',
+       findings: [eICU-L009]}
+    - {domain: drug, namespaces: ['MEDICATION//START', 'MEDICATION//END', 'MEDICATION//ORDER', 'MEDICATION//ORDER_CANCELLED'], stamped: own_time, kind: orders,
+       note: 'Pharmacy orders; START precedes the order entry in about half, ORDER is the safe time; ENDs often fall after discharge.', findings: [eICU-L008, eICU-M005, eICU-L015]}
+    - &eicu_t_inf {domain: drug, namespaces: [INFUSION_DRUG], stamped: own_time, note: 'One code for every infusion; the drug name is in text_value.', findings: [eICU-C003, eICU-M004]}
+    - &eicu_t_vital {domain: vital, namespaces: [VITALS, NURSE_CHARTING, RESPIRATORY_CHARTING], stamped: own_time, note: 'Charted tables at entry time, not charted time.',
+       findings: [eICU-T008, eICU-T013]}
+    - &eicu_t_adm {domain: admission, namespaces: [HOSPITAL_ADMISSION, ICU_ADMISSION], stamped: own_time, note: 'Some unit admissions precede the hospital admission.',
+       findings: [eICU-T005, eICU-T009]}
+    - &eicu_t_dis {domain: discharge, namespaces: [HOSPITAL_DISCHARGE, ICU_DISCHARGE], stamped: own_time, note: 'Status and destination are in the code; records of the same stay continue after it.',
+       findings: [eICU-L003, eICU-L015]}
+    - {domain: death, namespaces: [MEDS_DEATH], stamped: at_discharge, note: 'Earlier of the Expired ICU discharge and the hospital discharge.', findings: [eICU-L006]}
+  spellings:
+    conventions: &eicu_conventions
+    - 'Diagnoses are picklist paths; select paths whose ICD10CM/ICD9CM parent (codes.parquet) is in the list, then write the exact strings, escaping | and regex metacharacters. Paths contain commas; ICD parents are mapped from the strings, not coded (eICU-C002).'
+    - Lab units are the last code segment; MEDS-DEV names one unit per lab (eICU-S007).
+    - Drug names are free text and can be UNK; infusions need an ACES other_cols match on text_value.
+    items:
+    - &eicu_s_dx
+      vocabulary: EICU_DIAGNOSIS_PATH
+      domains: [Condition, Observation, Measurement]
+      namespaces: [DIAGNOSIS]
+      template: ^DIAGNOSIS//{diagnosis_string}$
+      example: DIAGNOSIS//renal|disorder of kidney|acute renal failure
+      route: parent_codes
+      parent_vocabulary: ICD10CM, ICD9CM
+      value: {numeric: none}
+      expressible: with_table
+      coverage: 2,249 of 2,877 released paths carry an ICD10CM or ICD9CM parent (84% of events).
+      note: Escape '|' and '/' in the path when rendering. 16% of diagnosis rows have no ICD (eICU-C002).
+    - &eicu_s_lab
+      vocabulary: EICU_LAB
+      domains: [Measurement]
+      namespaces: ['LAB//RESULT']
+      template: ^LAB//RESULT//{labname}//{unit}$
+      example: LAB//RESULT//creatinine//mg/dL
+      route: parent_codes
+      parent_vocabulary: LOINC
+      value:
+        numeric: numeric_value
+        unit: in_code_last_segment
+        sentinels: ['no placeholder; CRP mixes mg/dL and mg/L (eICU-M015); CVP/ST mix scales']
+      expressible: with_table
+      coverage: 50 of 153 lab names carry a LOINC parent through an inferred crosswalk (87% of result events).
+    - vocabulary: EICU_DRUG
+      domains: [Drug]
+      namespaces: ['MEDICATION//START', 'MEDICATION//ORDER', INFUSION_DRUG]
+      template: ^MEDICATION//START//{drugname}$
+      route: name_match
+      value: {numeric: numeric_value, unit: none, sentinels: []}
+      expressible: name_match
+      note: 'Orders, not administrations (eICU-M005). INFUSION_DRUG is one code for every infusion: the drug name is in text_value, so it needs ACES other_cols {text_value: {regex: ...}} (es-aces 0.8.2).'
+    - &eicu_s_tx
+      vocabulary: EICU_TREATMENT
+      domains: [Procedure]
+      namespaces: ['TREATMENT//ENTERED']
+      template: ^TREATMENT//ENTERED//{treatment_string}$
+      example: TREATMENT//ENTERED//pulmonary|ventilation and oxygenation|mechanical ventilation
+      route: none
+      expressible: 'no'
+      note: 1,557 local paths; a handful (ventilation, dialysis) could be hand-mapped.
+    - &eicu_s_obs
+      vocabulary: EICU_OBSERVATION
+      domains: [Observation]
+      namespaces: [PAST_HISTORY, ALLERGY, ADMISSION_DIAGNOSIS]
+      template: ^PAST_HISTORY//{path}$
+      route: none
+      expressible: 'no'
+      note: Pre-admission facts that appear only when entered, hours into the stay (eICU-T012).
+  predicates: &eicu_predicates
+    items:
+    - name: hospital_discharge
+      definition: {code: {regex: '^HOSPITAL_DISCHARGE//.*'}}
+      origin: meds-dev
+      use_when: One per subject; status and destination are in the code (eICU-L003).
+    - name: death
+      definition: {code: {regex: MEDS_DEATH.*}}
+      origin: meds-dev
+      use_when: Task default; in-hospital deaths only (eICU-L005).
+    - name: died_by_discharge
+      definition: {expr: 'or(death, death)'}
+      origin: family-override
+      use_when: Default; no death falls after its discharge.
+      evidence: aggregates.deaths
+    - name: index_discharge
+      definition: {expr: 'or(hospital_discharge, hospital_discharge)'}
+      origin: family-override
+      use_when: Default; one stay per subject.
+    - name: history
+      definition: '<x>_history: or(<x>, <x>)'
+      origin: family-override
+      use_when: Default; history is earlier in the same stay only.
+    - name: icu_admission
+      definition: {code: {regex: '^ICU_ADMISSION//.*'}}
+      origin: meds-dev
+      use_when: Unit admission; prefer it to hospital_admission as a trigger, since ward care before the ICU is not recorded (eICU-S008).
+    - name: index_admission
+      definition: {expr: 'or(icu_admission, icu_admission)'}
+      origin: proposed
+      use_when: Trigger of within-stay tasks on eICU (pilot); the record starts at the unit.
+  framings: &eicu_framings
+    after_discharge:
+      verdict: not
+      reason: One stay per subject; any post-discharge record is a late record of the same stay (7.3% of stays), not a later encounter.
+    within_stay:
+      verdict: with_note
+      reason: 'Pilot: diagnoses carry their own entry offsets (public demo: 61.9% after hour 24), unit-relative; entry is not onset.'
+    lab_outcome:
+      verdict: with_note
+      reason: Results carry their own (revised) time and the unit in the code; CRP mixes scales.
+    drug_outcome:
+      verdict: not
+      reason: Pharmacy orders, not administrations; infusions share one code and are missing for a quarter of hospitals.
+    procedure_outcome:
+      verdict: not
+      reason: Treatments are local picklist paths without a procedure vocabulary.
+  pitfalls:
+    items:
+    - &eicu_p1 {id: eICU-E001, effect: 'The subject is a hospital stay, not a patient; prevalence and subject counts are per stay.'}
+    - &eicu_p2 {id: eICU-L002, effect: A patient's stays are separate subjects and can fall in different splits.}
+    - &eicu_p3 {id: eICU-T002, effect: 'Stays cannot be ordered within a year: no readmission or after-discharge task.'}
+    - &eicu_p4 {id: eICU-L015, effect: 'Late records of the same stay follow its discharge; an after-discharge label would count them.'}
+    - &eicu_p5 {id: eICU-L001, effect: 'The calendar date reveals the remaining length of stay; never use date features.'}
+    - &eicu_p6 {id: eICU-L005, effect: No death after discharge is recorded.}
+    - &eicu_p7 {id: eICU-L003, effect: Discharge codes reveal death; never use them as inputs for mortality at discharge.}
+    - &eicu_p8 {id: eICU-T011, effect: Diagnoses are entry times of a problem list; a new entry is not a new onset.}
+    - &eicu_p9 {id: eICU-C002, effect: ICD parents are mapped from diagnosis strings; select by parent and by path.}
+    - {id: eICU-L008, effect: MEDICATION//START can precede the order entry; use MEDICATION//ORDER as the visible time.}
+    - &eicu_p11 {id: eICU-L009, effect: Results sit at the last revision; 5% fall before their own draw.}
+    - &eicu_p12 {id: eICU-M005, effect: 'Medication rows are orders; a drug label means ordered, not given.'}
+    - &eicu_p13 {id: eICU-S008, effect: Hospital-admission triggers mostly see a short pre-ICU window; trigger on the ICU admission.}
+    - &eicu_p14 {id: eICU-T008, effect: Charted values sit at entry time and arrive later than in MIMIC-IV.}
+  aggregates:
+    label: aggregate check of a full eICU-CRD 2.0 build with eICU-MEDS 0.5.0 (counts below 10 withheld)
+    items:
+    - {id: discharge_rows, figure: Hospital discharges (= subjects = stays), value: 166355, note: One per subject.}
+    - {id: discharge_dec31, figure: Discharges dated 31 December, value: 100%, note: In 2014 or 2015.}
+    - {id: deaths, figure: MEDS_DEATH events, value: 14623, note: 'Equal to HOSPITAL_DISCHARGE//Expired//Death; none after a discharge.'}
+    - {id: late_records, figure: 'Stays with a non-death event in (t+1d, t+365d] after their own discharge', value: '12,099 (7.3%)'}
+    - {id: late_med_start, figure: Stays with a MEDICATION//START in that window, value: 5224, note: 'MEDICATION//END 6,782; LAB//RESULT 345; DIAGNOSIS 27.'}
+    - {id: dx_after_24h, figure: DIAGNOSIS events more than 24 h after the hospital admission and before the discharge, value: 61.9%, note: Public demo built with eICU-MEDS 0.5.0.}
+    - {id: med_end_after_discharge, figure: MEDICATION//END events after the hospital discharge, value: 27.6%, note: Public demo.}
+  open:
+    items:
+    - question: 'Within-stay pilot on eICU: checked on the public demo only; full-build verdict pending.'
+    - question: 'Late same-stay records after discharge are not reported to the ETL; state them in the MEDS-DEV eICU README?'
+    - question: Anchor stays on the hospital admission instead of 31 December.
+      ref: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/62
+    - question: Split by patient and emit uniquepid.
+      ref: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/63
+    - question: Timing fixes for care-plan, medication start and lab result events.
+      ref: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/64
+    - question: MEDS-DEV pins 0.4.0; a version check is proposed.
+      ref: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/484
+- package: eICU-MEDS
+  label: 0.4.0
+  versions: '>=0.4.0,<0.5.0'
+  meds_dev_entry: eICU
+  status: partial
+  verified_on: not built; carried over from eICU-CRD 2.0 with eICU-MEDS 0.5.0 where eICU-S001 shows no change
+  date_checked: '2026-12-20'
+  version_notes:
+  - version: 0.4.0
+    relation: pin
+    note: >-
+      MEDS-DEV pins 0.4.0. Against 0.5.0 it stamps every MEDS_DEATH at the hospital discharge (in-ICU deaths can fall
+      after the ICU discharge), emits no MEDICATION//ORDER or ORDER_CANCELLED, and gives cancelled orders START and END
+      events (eICU-S001, eICU-S004). Other codes and times are as on 0.5.0. Not built; no figures.
+  identity:
+    package: eICU-MEDS
+    etl_repo: Medical-Event-Data-Standard/eICU_MEDS
+    meds_dev_entry: eICU
+    meds_dev_pin: eICU-MEDS==0.4.0 (MEDS-DEV main a12e9f34)
+    dataset_version: eICU-CRD 2.0 (US tele-ICU programme, 2014-2015)
+    facts_build: 'not built; facts carried over from eICU-CRD 2.0, eICU-MEDS 0.5.0, MEDS-Transforms 0.7.3'
+    meds_version: null
+    links: *eicu_links
+  structure: *eicu_structure
+  timing:
+    verified_on: eICU-MEDS 0.4.0 changes as described by eICU-S001 and eICU-S004 (not built)
+    items:
+    - *eicu_t_dx
+    - *eicu_t_lab
+    - {domain: drug, namespaces: ['MEDICATION//START', 'MEDICATION//END'], stamped: own_time, kind: orders,
+       note: 'Pharmacy orders; START can precede the order entry and no ORDER event exists; cancelled orders still emit START and END.', findings: [eICU-L008, eICU-M005]}
+    - *eicu_t_inf
+    - *eicu_t_vital
+    - *eicu_t_adm
+    - *eicu_t_dis
+    - {domain: death, namespaces: [MEDS_DEATH], stamped: at_discharge, note: 'At the hospital discharge, which can follow the ICU discharge of an in-ICU death.',
+       findings: [eICU-S004]}
+  spellings:
+    verified_on: eICU-MEDS 0.4.0 code names as described by eICU-S001 (not built)
+    conventions: *eicu_conventions
+    items:
+    - *eicu_s_dx
+    - *eicu_s_lab
+    - vocabulary: EICU_DRUG
+      domains: [Drug]
+      namespaces: ['MEDICATION//START', INFUSION_DRUG]
+      template: ^MEDICATION//START//{drugname}$
+      route: name_match
+      value: {numeric: numeric_value, unit: none, sentinels: []}
+      expressible: name_match
+      note: 'Orders, not administrations; no MEDICATION//ORDER on 0.4.0, and cancelled orders look started. INFUSION_DRUG needs an other_cols match on text_value.'
+    - *eicu_s_tx
+    - *eicu_s_obs
+  predicates: *eicu_predicates
+  framings: *eicu_framings
+  pitfalls:
+    items:
+    - {id: eICU-S004, effect: 'In-ICU deaths can fall after the ICU discharge; in-ICU mortality and ICU-readmission labels are wrong on 0.4.0.'}
+    - {id: eICU-S001, effect: 'Deaths and medication codes differ from 0.5.0; compare results only within one ETL version.'}
+    - *eicu_p1
+    - *eicu_p2
+    - *eicu_p3
+    - *eicu_p4
+    - *eicu_p5
+    - *eicu_p6
+    - *eicu_p7
+    - *eicu_p8
+    - *eicu_p9
+    - *eicu_p11
+    - *eicu_p12
+    - *eicu_p13
+  open:
+    items:
+    - question: No 0.4.0 build was checked; every figure is from 0.5.0. Bump the pin to 0.5.0?
+      ref: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/484
