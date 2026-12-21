@@ -12,9 +12,9 @@ tags:
 
 # MOVER-C001: Visit diagnoses are ICD-9-CM although the data are from 2017-2022; ICD-10 exists only in the untimed billing table
 
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · checked 2026-12-09
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · checked 2026-12-20
 
-patient_visit codes are dotted ICD-9-CM (e.g. 428.0; 99.97% ICD-9-like per the ETL authors) and patient_history is 99.9% ICD-9-CM, while patient_coding has ICD-10-CM and ICD-10-PCS. Phenotype definitions written in ICD-10 cannot be applied to the default build: MEDS-DEV leaves 63 tasks' diagnosis groups undefined for MOVER. Rows without a code become DIAGNOSIS//NAME//{dx_name}.
+patient_visit codes are dotted ICD-9-CM (e.g. 428.0; 99.97% ICD-9-like per the ETL authors) and patient_history is 99.9% ICD-9-CM, while patient_coding has ICD-10-CM and ICD-10-PCS. Phenotype definitions written in ICD-10 cannot be applied to the default build: MEDS-DEV leaves 63 tasks' diagnosis groups undefined for MOVER. Rows without a code become DIAGNOSIS//NAME//{dx_name}. In a full 0.1.0 build 29.5% of diagnosis events are DIAGNOSIS//NAME//&lt;text> (Epic display names, not ICD descriptions); of 200 released names, fewer than 10 equal an ICD-9-CM name exactly. A code-list definition misses these diagnoses, so some positives are lost and some 'new' outcomes were recorded earlier by name.
 
 | | |
 |---|---|

@@ -129,7 +129,7 @@ capabilities:
     Each diagnosis has a date (00:00 of the EMR diagnosis date), not a time, and no admission id. The date can be
     later than the clinical event; the source team advises against using an admission's diagnoses as features during
     that admission.
-  findings: [INSPIRE-T003, INSPIRE-E003, INSPIRE-Q003]
+  findings: [INSPIRE-T003, INSPIRE-E003, INSPIRE-Q003, INSPIRE-L005]
   verification: verified
   supported_by: [EV-0982, EV-0998, EV-0985]
 - capability: procedure_codes

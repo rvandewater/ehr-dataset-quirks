@@ -8,7 +8,7 @@ description: Evidence records for SICdb.
 
 # Evidence: SICdb
 
-83 records for [SICdb](../datasets/SICdb.md). Dates are those of the source and of access.
+84 records for [SICdb](../datasets/SICdb.md). Dates are those of the source and of access.
 
 ### EV-0757 · PhysioNet: Salzburg Intensive Care database (SICdb), a freely accessible intensive care database v1.0.8 { #EV-0757 }
 
@@ -673,3 +673,11 @@ Used by: [SICdb](../datasets/SICdb.md) provides [History before the index stay](
 map_1: VITAL//703; map_2: VITAL//706; value_max: 65; 'hourly aggregates of the minute-resolution signal: 703 is the invasive arterial mean pressure and 706 the non-invasive mean pressure (mmHg)'.
 
 Used by: [SICdb](../datasets/SICdb.md) provides [Mean arterial pressure](../capabilities/map.md)
+
+### EV-1713 · gesundheit.gv.at: OID 1.2.40.0.34.5.231, ICD-10 BMSGPK 2026 { #EV-1713 }
+
+*docs* · gesundheit.gv.at · accessed 2026-12-20 · <https://www.gesundheit.gv.at/OID_Frontend/oid-static/1/2/40/0/34/5/231.html>
+
+'ICD-10 BMSGPK 2026 is in use for documentation of diagnosis within the Austrian DRG-system since 01/2026': the Austrian national ICD-10 edition used for hospital diagnosis coding.
+
+Used by: supports [SICdb-C004](../findings/SICdb-C004.md) (Diagnoses are dotted ICD-10 codes that the ETL labels ICD-10-GM; a few values are non-canonical)

@@ -32,7 +32,7 @@ CHARTTIME is the time an observation was made and STORETIME the time it was ente
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) (11):
+Other datasets with findings under [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) (12):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L014](MIMIC-IV-L014.md) Lab results are available at storetime, not charttime; the ETL splits each lab row into a collection and a result event; [MIMIC-IV-E006](MIMIC-IV-E006.md) A lab row with no storetime yields no result event; [MIMIC-IV-L015](MIMIC-IV-L015.md) ICU chart, output and eMAR events are timed at charttime although they were entered or validated later
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-L009](MIMIC-III-L009.md) Lab results are stamped at specimen collection; MIMIC-III has no result time, so labs appear hours before they were known; [MIMIC-III-M014](MIMIC-III-M014.md) Microbiology has collection time only, sometimes only a date, and no result time; it is absent from the MEDS build; [MIMIC-III-T005](MIMIC-III-T005.md) Charted values use hourly charttime blocks and are validated later (storetime); the ETL keeps only charttime
@@ -45,6 +45,7 @@ Other datasets with findings under [`time:charttime-vs-storetime`](../problems/t
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-T011](MC-MED-T011.md) Labs and radiology are timed at result time; order time is a separate ORDER event and there is no collection time
 - [CDSL](../datasets/CDSL.md): [CDSL-T004](CDSL-T004.md) Lab time is the time of the request, and a time of day exists only for emergency labs
 - [Zigong](../datasets/Zigong.md): [Zigong-T008](Zigong-T008.md) Drug events are order times, not administrations
+- [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-T009](EHRSHOT-T009.md) A fifth of inpatient stays have their discharge summary signed after the stay ends, most often in the early years
 - *This dataset*: [PICdb-L008](PICdb-L008.md), [PICdb-L009](PICdb-L009.md), [PICdb-T009](PICdb-T009.md), [PICdb-E003](PICdb-E003.md)
 
 Other datasets with findings under [`missing:etl-dropped`](../problems/missing/etl-dropped.md) (18):

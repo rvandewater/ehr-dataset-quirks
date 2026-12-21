@@ -71,7 +71,7 @@ Other datasets with findings under [`coding:local-ids`](../problems/coding/local
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-M001](OMOP-M001.md) Rows with concept 0 and no source mapping are dropped by meds_etl; OMOP_MEDS emits OMOP_&lt;table>//UNK; [OMOP-C007](OMOP-C007.md) Care site only as free text on the visit event
 - *This dataset*: [MIMIC-III-M009](MIMIC-III-M009.md), [MIMIC-III-C004](MIMIC-III-C004.md), [MIMIC-III-S002](MIMIC-III-S002.md)
 
-Other datasets with findings under [`quality:source-system-change`](../problems/quality/source-system-change.md) (6):
+Other datasets with findings under [`quality:source-system-change`](../problems/quality/source-system-change.md) (7):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-I002](MIMIC-IV-I002.md) v3.0 (July 2024) added 2020-2022 stays and grew the cohort from 299,712 to 364,627 patients; [MIMIC-IV-M009](MIMIC-IV-M009.md) eMAR (medication administration) exists only after the system's roll-out; sources disagree on when that was; [MIMIC-IV-M010](MIMIC-IV-M010.md) Reported: most 2020-2022 ICU stays have no inputevents, ingredientevents or procedureevents rows
 - [eICU-CRD](../datasets/eICU.md): [eICU-M001](eICU-M001.md) What is recorded depends on each hospital's interfaces: absence of data is not absence of care
@@ -79,6 +79,7 @@ Other datasets with findings under [`quality:source-system-change`](../problems/
 - [HiRID](../datasets/HiRID.md): [HiRID-T002](HiRID-T002.md) Units were rewritten to the latest unit in use so that the admission period cannot be inferred
 - [MOVER](../datasets/MOVER.md): [MOVER-I003](MOVER-I003.md) MOVER is two unlinked datasets: EPIC (2017-2022) and SIS (2015-2017); the MEDS ETL and MEDS-DEV cover EPIC only
 - [PIC](../datasets/PICdb.md): [PICdb-M001](PICdb-M001.md) Table coverage varies widely by admission: outputs 11.7%, symptoms 6.7%, inputs 41.1%, prescriptions 51.5%; [PICdb-M002](PICdb-M002.md) Nursing and EMR system vendors changed during the collection period
+- [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-T009](EHRSHOT-T009.md) A fifth of inpatient stays have their discharge summary signed after the stay ends, most often in the early years
 - *This dataset*: [MIMIC-III-M005](MIMIC-III-M005.md), [MIMIC-III-M007](MIMIC-III-M007.md), [MIMIC-III-T002](MIMIC-III-T002.md), [MIMIC-III-Q003](MIMIC-III-Q003.md), [MIMIC-III-E002](MIMIC-III-E002.md), [MIMIC-III-I002](MIMIC-III-I002.md)
 
 Other datasets with findings under [`coding:standard-vocab`](../problems/coding/standard-vocab.md) (19):

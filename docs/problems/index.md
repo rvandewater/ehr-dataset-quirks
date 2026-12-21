@@ -16,11 +16,11 @@ Ways in which information from after the prediction time, or the label itself, c
 
 | Problem | What it is | Findings | Datasets affected |
 |---|---|---|---|
-| [Codes recorded after the fact](leakage/late-timestamped-codes.md)<br>`leakage:late-timestamped-codes` | Diagnosis, billing, DRG or procedure codes that are assigned after the care they describe but can be used as features. | 38 | 18 |
+| [Codes recorded after the fact](leakage/late-timestamped-codes.md)<br>`leakage:late-timestamped-codes` | Diagnosis, billing, DRG or procedure codes that are assigned after the care they describe but can be used as features. | 39 | 18 |
 | [Events stamped at the end of the stay](leakage/end-of-stay-timestamp.md)<br>`leakage:end-of-stay-timestamp` | Events that the dataset or the ETL places at discharge, at midnight or at the end of the stay and that summarise the stay. | 35 | 18 |
 | [Outcome information in admission-time or static rows](leakage/outcome-in-static.md)<br>`leakage:outcome-in-static` | Death flags, discharge disposition, length of stay or similar outcome fields stored on the admission or patient row. | 16 | 11 |
 | [Label derivable from a code](leakage/label-in-codes.md)<br>`leakage:label-in-codes` | A task label can be read directly from a code that is present at or before the prediction time. | 43 | 16 |
-| [Source and completeness of death information](leakage/death-source.md)<br>`leakage:death-source` | Where death information comes from, whether out-of-hospital deaths are recorded, and until when. | 66 | 20 |
+| [Source and completeness of death information](leakage/death-source.md)<br>`leakage:death-source` | Where death information comes from, whether out-of-hospital deaths are recorded, and until when. | 68 | 20 |
 | [Static fields computed with future information](leakage/future-info-static.md)<br>`leakage:future-info-static` | Demographic or static fields whose value depends on events later than the prediction time. | 13 | 12 |
 | [Split leakage and patient overlap](leakage/split.md)<br>`leakage:split` | The same person on both sides of a split, through stay-level splits, several IDs per person, or overlap between datasets. | 23 | 13 |
 | [Cohort selected on future information](leakage/cohort-selection.md)<br>`leakage:cohort-selection` | Membership of the released cohort depends on what happened to the patient later. | 13 | 8 |
@@ -34,10 +34,10 @@ How time is recorded and altered: date shifting, relative offsets, date-only fie
 |---|---|---|---|
 | [Date shifting](time/date-shifted.md)<br>`time:date-shifted` | Dates are shifted per patient; real calendar time is lost and only intervals within a patient are preserved. | 23 | 16 |
 | [Relative time only](time/relative-time.md)<br>`time:relative-time` | Times are offsets from an admission rather than timestamps; the ETL must invent absolute dates. | 15 | 6 |
-| [Date-only events](time/date-only.md)<br>`time:date-only` | Events recorded with a date but no time of day, and how the ETL places them within the day. | 47 | 17 |
+| [Date-only events](time/date-only.md)<br>`time:date-only` | Events recorded with a date but no time of day, and how the ETL places them within the day. | 48 | 17 |
 | [Placeholder times (midnight, offset zero)](time/placeholder-timestamps.md)<br>`time:placeholder-timestamps` | Timestamps at 00:00:00, or offsets of zero, that stand for "time unknown" inside time columns. | 41 | 19 |
 | [Age capping and age representation](time/age-capped.md)<br>`time:age-capped` | Ages that are top-coded, shifted, binned or otherwise altered, and how birth is represented. | 22 | 17 |
-| [Measurement time versus recording time](time/charttime-vs-storetime.md)<br>`time:charttime-vs-storetime` | The difference between when something happened and when it was entered, validated or resulted. | 32 | 12 |
+| [Measurement time versus recording time](time/charttime-vs-storetime.md)<br>`time:charttime-vs-storetime` | The difference between when something happened and when it was entered, validated or resulted. | 33 | 13 |
 | [Simultaneous events and ordering](time/ties-ordering.md)<br>`time:ties-ordering` | Events that share a timestamp, so that their order is undefined or set by the ETL. | 42 | 18 |
 | [Time zones and daylight saving](time/timezone.md)<br>`time:timezone` | Time zone, daylight-saving or clock problems in recorded times. | 3 | 3 |
 | [Coarse or irregular time resolution](time/resolution.md)<br>`time:resolution` | Timestamped data whose real resolution is coarser than its format suggests. | 29 | 17 |
@@ -50,12 +50,12 @@ What is structurally absent: modalities, tables, concepts, units, raw resolution
 |---|---|---|---|
 | [Missing modality](missing/modality.md)<br>`missing:modality` | A whole kind of data is absent from the dataset or from its MEDS build (notes, waveforms, imaging, microbiology). | 32 | 19 |
 | [Table not released or not mapped](missing/table.md)<br>`missing:table` | A specific table that exists in the source or in the documentation but is not released, or not mapped by the ETL. | 20 | 12 |
-| [Clinical concept absent or not identifiable](missing/concept-absent.md)<br>`missing:concept-absent` | A clinical concept that is structurally missing, or present but not identifiable, in a dataset. | 65 | 18 |
+| [Clinical concept absent or not identifiable](missing/concept-absent.md)<br>`missing:concept-absent` | A clinical concept that is structurally missing, or present but not identifiable, in a dataset. | 66 | 18 |
 | [Units missing](missing/units.md)<br>`missing:units` | Units of measurement that are absent, NULL or not carried into the MEDS build. | 32 | 18 |
 | [Mixed units for one item](missing/mixed-units.md)<br>`missing:mixed-units` | Several units for the same item, or unit conventions that differ between datasets or change over time. | 33 | 16 |
 | [Aggregated or downsampled values](missing/sampling-aggregation.md)<br>`missing:sampling-aggregation` | Values that are medians, averages, validated subsets or downsampled versions of what was measured. | 20 | 14 |
 | [Censored, binned or clipped values](missing/censored-values.md)<br>`missing:censored-values` | Values that are top- or bottom-coded, given with comparators, binned or clipped. | 28 | 15 |
-| [Informative missingness](missing/informative.md)<br>`missing:informative` | Whether something was recorded depends on the patient's state, the unit or the outcome. | 42 | 17 |
+| [Informative missingness](missing/informative.md)<br>`missing:informative` | Whether something was recorded depends on the patient's state, the unit or the outcome. | 43 | 18 |
 | [Partial cohort](missing/partial-cohort.md)<br>`missing:partial-cohort` | The dataset covers a selected part of the population or of each patient's care. | 79 | 19 |
 | [Missing or unreliable links](missing/linkage.md)<br>`missing:linkage` | Links between tables, stays or patients that are absent or unreliable. | 44 | 16 |
 | [No or limited follow-up after discharge](missing/death-followup.md)<br>`missing:death-followup` | Post-discharge outcomes (death, readmission elsewhere) are unavailable or limited. | 47 | 21 |
@@ -80,7 +80,7 @@ Documented errors and changes of source system or practice within the data perio
 | Problem | What it is | Findings | Datasets affected |
 |---|---|---|---|
 | [Known data errors](quality/known-errors.md)<br>`quality:known-errors` | Documented data errors such as implausible values, duplicates, inconsistent records. | 103 | 18 |
-| [Change of source system or practice](quality/source-system-change.md)<br>`quality:source-system-change` | A change of EHR or ICU system, or of recording practice, within the data period. | 19 | 7 |
+| [Change of source system or practice](quality/source-system-change.md)<br>`quality:source-system-change` | A change of EHR or ICU system, or of recording practice, within the data period. | 20 | 8 |
 | [Limits of synthetic data](quality/synthetic-fidelity.md)<br>`quality:synthetic-fidelity` | What a synthetic dataset's generator does not preserve from real records. | 13 | 2 |
 | [Events outside the stay or after death](quality/events-outside-stay.md)<br>`quality:events-outside-stay` | Events recorded before admission, after discharge or after death. | 27 | 15 |
 | [Documentation disagrees with data or code](quality/documentation-drift.md)<br>`quality:documentation-drift` | Official documentation, papers and code disagree with each other or with the released data. | 55 | 16 |
@@ -91,7 +91,7 @@ How patients, admissions and stays are defined and linked.
 
 | Problem | What it is | Findings | Datasets affected |
 |---|---|---|---|
-| [Definition of patients, admissions and stays](structure/stay-definition.md)<br>`structure:stay-definition` | How patients, hospital admissions and ICU stays are defined, and how transfers and readmissions are represented. | 81 | 21 |
+| [Definition of patients, admissions and stays](structure/stay-definition.md)<br>`structure:stay-definition` | How patients, hospital admissions and ICU stays are defined, and how transfers and readmissions are represented. | 82 | 21 |
 
 ## [ETL particulars](etl/index.md)
 

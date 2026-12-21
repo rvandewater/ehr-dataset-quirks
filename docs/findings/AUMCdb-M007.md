@@ -46,7 +46,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-- Related: [AUMCdb-T006](AUMCdb-T006.md) ([AmsterdamUMCdb](../datasets/AUMCdb.md)) Laboratory results from before the first ICU admission are included with negative offsets, up to years earlier
+- Related: [AUMCdb-T006](AUMCdb-T006.md) ([AmsterdamUMCdb](../datasets/AUMCdb.md)) Laboratory results from before an ICU admission are included: up to years before the first, up to a month before later ones
 - Related: [AUMCdb-L005](AUMCdb-L005.md) ([AmsterdamUMCdb](../datasets/AUMCdb.md)) There is no hospital stay: MEDS-DEV's hospital_admission and hospital_discharge predicates are the ICU admission and discharge
 - Related: [AUMCdb-S006](AUMCdb-S006.md) ([AmsterdamUMCdb](../datasets/AUMCdb.md)) No diagnosis, ICU-transfer, 'next result' or first-24h abnormal-lab tasks are available for AUMCdb
 - Same problem: [MIMIC-III-M001](MIMIC-III-M001.md) ([MIMIC-III](../datasets/MIMIC-III.md)) Only hospital admissions that include an ICU stay are in MIMIC-III. Only stays that include ICU care are recorded.

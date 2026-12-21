@@ -469,7 +469,7 @@
     "ALOTT": {
      "status": "supported-with-caveat",
      "code_pattern": "^HOSPITAL_DISCHARGE//.*",
-     "caveats": "HOSPITAL_DISCHARGE//{Discharge_Destination} at the discharge time. All diagnoses of the stay share this timestamp, and lab/order results of the discharge day are stamped at 23:59:59, i.e. after the discharge event. Deaths are not distinguishable from discharges.",
+     "caveats": "HOSPITAL_DISCHARGE//{Discharge_Destination} at the discharge time. All diagnoses of the stay share this timestamp, and lab/order results of the discharge day are stamped at 23:59:59, i.e. after the discharge event. Deaths are not distinguishable from discharges by any event at the discharge time; a date-only 'DISCHARGE DECEASED PATIENT' order at 23:59:59 marks most in-hospital deaths after the discharge event (ALOTT-L001, ALOTT_MEDS#25).",
      "verification": "verified",
      "supported_by": [
       "EV-1266",
@@ -613,6 +613,7 @@
     "Zigong-L010",
     "EHRSHOT-T003",
     "EHRSHOT-T008",
+    "EHRSHOT-T009",
     "INSPECT-T002",
     "Synthetic-SNUH-T001",
     "Synthetic-SNUH-L001",
@@ -2791,7 +2792,7 @@
     },
     "ALOTT": {
      "status": "not-possible",
-     "caveats": "Not recorded: no death event and, per MEDS-DEV, no discharge destination that marks a death.",
+     "caveats": "Not recorded: no death event and, per MEDS-DEV, no discharge destination that marks a death. The only marker is a date-only Epic 'DISCHARGE DECEASED PATIENT' order (2.3% of discharges), stamped at 23:59:59, mostly after the discharge event; no MEDS-DEV predicate uses it.",
      "verification": "verified",
      "supported_by": [
       "EV-1296"
@@ -4283,6 +4284,7 @@
     "CDSL-C001",
     "CDSL-C002",
     "ALOTT-C001",
+    "ALOTT-M007",
     "PICdb-C001",
     "PICdb-L002",
     "PICdb-E001",
@@ -4742,6 +4744,7 @@
     "INSPIRE-T003",
     "INSPIRE-E003",
     "INSPIRE-Q003",
+    "INSPIRE-L005",
     "MOVER-T003",
     "MOVER-L001",
     "MC-MED-L001",

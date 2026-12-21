@@ -16,7 +16,7 @@ capabilities:
   code_pattern: Visit//IP//end (OMOP build only)
   caveats: >-
     Not possible on the official MEDS release (no end events). OMOP build: Visit//IP//end; date-only ends at 23:59:59.
-  findings: [EHRSHOT-T003, EHRSHOT-T005, EHRSHOT-T008]
+  findings: [EHRSHOT-T003, EHRSHOT-T005, EHRSHOT-T008, EHRSHOT-T009]
   verification: verified
   supported_by: [EV-0852, EV-0872]
 - capability: icu_admission

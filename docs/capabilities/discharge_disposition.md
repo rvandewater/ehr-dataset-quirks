@@ -128,7 +128,7 @@ Evidence: [EV-1224](../evidence/CDSL.md#EV-1224) ([rvandewater/CDSL_MEDS@0993df8
 
 The destination is the suffix of the HOSPITAL_DISCHARGE code, in the release's own category strings (not documented publicly). No value marks death.
 
-Limited by: [ALOTT-L003](../findings/ALOTT-L003.md) Admission and discharge codes embed admission type, source and discharge destination; reason for visit is in text_value; [ALOTT-L001](../findings/ALOTT-L001.md) No death information at all: no death date, no MEDS_DEATH, and no discharge destination that marks a death
+Limited by: [ALOTT-L003](../findings/ALOTT-L003.md) Admission and discharge codes embed admission type, source and discharge destination; reason for visit is in text_value; [ALOTT-L001](../findings/ALOTT-L001.md) No death date, no MEDS_DEATH and no death destination; only a date-only Epic order, stamped after the discharge, marks in-hospital deaths
 
 Evidence: [EV-1266](../evidence/ALOTT.md#EV-1266) ([rvandewater/ALOTT_MEDS@c040534: src/ALOTT_MEDS/event_configs.yaml#L72-L92](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/src/ALOTT_MEDS/event_configs.yaml#L72-L92)), [EV-1296](../evidence/ALOTT.md#EV-1296) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/ALOTT/README.md#L40-L42](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/ALOTT/README.md#L40-L42))
 

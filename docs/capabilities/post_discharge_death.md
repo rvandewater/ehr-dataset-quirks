@@ -128,7 +128,7 @@ Evidence: [EV-1177](../evidence/CDSL.md#EV-1177) ([rvandewater/CDSL_MEDS@0993df8
 
 Not recorded; no linkage to a death registry.
 
-Limited by: [ALOTT-L001](../findings/ALOTT-L001.md) No death information at all: no death date, no MEDS_DEATH, and no discharge destination that marks a death
+Limited by: [ALOTT-L001](../findings/ALOTT-L001.md) No death date, no MEDS_DEATH and no death destination; only a date-only Epic order, stamped after the discharge, marks in-hospital deaths
 
 Evidence: [EV-1297](../evidence/ALOTT.md#EV-1297) ([rvandewater/ALOTT_MEDS@c040534: README.md#L356-L357](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/README.md#L356-L357))
 

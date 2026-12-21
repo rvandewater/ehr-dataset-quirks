@@ -50,7 +50,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-- Related: [INSPIRE-S005](INSPIRE-S005.md) ([INSPIRE](../datasets/INSPIRE.md)) Diagnosis-based tasks treat KCD three-character codes as ICD-10-CM and ignore the short follow-up for non-death events
+- Related: [INSPIRE-S005](INSPIRE-S005.md) ([INSPIRE](../datasets/INSPIRE.md)) Diagnosis tasks read KCD categories as ICD-10-CM; after discharge, diagnoses come mostly from outpatient visits
 
 Other datasets with findings under [`coding:icd-version-mix`](../problems/coding/icd-version-mix.md) (13):
 

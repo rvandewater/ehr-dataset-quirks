@@ -141,7 +141,7 @@
    "meds_dev_entries": [
     "INSPIRE"
    ],
-   "n_findings": 47,
+   "n_findings": 48,
    "n_high": 12,
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/INSPIRE/",
    "page": "datasets/INSPIRE/",
@@ -213,7 +213,7 @@
    "meds_dev_entries": [
     "ALOTT"
    ],
-   "n_findings": 37,
+   "n_findings": 38,
    "n_high": 9,
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/ALOTT/",
    "page": "datasets/ALOTT/",
@@ -268,7 +268,7 @@
     "EHRShot",
     "EHRShot-OMOP"
    ],
-   "n_findings": 45,
+   "n_findings": 46,
    "n_high": 8,
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/EHRSHOT/",
    "page": "datasets/EHRSHOT/",

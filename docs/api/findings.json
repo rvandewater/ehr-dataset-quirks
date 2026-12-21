@@ -3,7 +3,7 @@
  "last_checked": "2026-12-20",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "schema": "api/finding.schema.json",
- "count": 1012,
+ "count": 1015,
  "findings": [
   {
    "id": "MIMIC-IV-L001",
@@ -329,7 +329,7 @@
    "category": "Information leakage",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MIMIC-IV-L007/",
    "title": "MEDS_DEATH can fall after the HOSPITAL_DISCHARGE//DIED event, so in-hospital mortality tasks miss deaths",
-   "statement": "MEDS-DEV in-hospital mortality tasks label death inside a window that ends at the first of hospital discharge or MEDS_DEATH. In MIMIC-IV MEDS the death event can be timestamped after the DIED discharge of the same stay; the window then closes at the discharge and the stay is labelled as survived. An open MEDS-DEV issue reports 4 of 15 DIED discharges affected on the public demo and roughly 3-4% more positives on the full data when labelling on the DIED discharge. The issue attributes this to end-of-day stamping, but the ETL places MEDS_DEATH at the earliest admissions.deathtime, else at midnight of dod; the lag therefore comes from deathtime values later than dischtime, which the MIMIC documentation describes as discrepancies between the two administratively entered times. An aggregate check of a full MIMIC-IV 3.1 build with MIMIC-IV-MEDS 0.5.0 (counts below 10 suppressed) found 11,721 HOSPITAL_DISCHARGE//DIED events. Only 11,376 discharges of any kind have a MEDS_DEATH at or before them, so at least 345 DIED discharges (2.9%) have none, and 1,425 discharges have a death within the next day.",
+   "statement": "MEDS-DEV in-hospital mortality tasks label death inside a window that ends at the first of hospital discharge or MEDS_DEATH. In MIMIC-IV MEDS the death event can be timestamped after the DIED discharge of the same stay; the window then closes at the discharge and the stay is labelled as survived. An open MEDS-DEV issue reports 4 of 15 DIED discharges affected on the public demo and roughly 3-4% more positives on the full data when labelling on the DIED discharge. The issue attributes this to end-of-day stamping, but the ETL places MEDS_DEATH at the earliest admissions.deathtime, else at midnight of dod; the lag therefore comes from deathtime values later than dischtime, which the MIMIC documentation describes as discrepancies between the two administratively entered times. An aggregate check of a full MIMIC-IV 3.1 build with MIMIC-IV-MEDS 0.5.0 (counts below 10 suppressed) found 11,721 HOSPITAL_DISCHARGE//DIED events. 10,955 of them have a MEDS_DEATH at or before the discharge, 754 have it later (722 of these 1-24 hours later) and 12 have none, so 766 DIED discharges (6.5%) are missed by a window that ends at the first of discharge or MEDS_DEATH. A task triggered at discharge that excludes 'death at or before the trigger' keeps the same 766 in-hospital deaths as rows; 96 of them even have a later admission. Another 421 discharges with a disposition other than DIED have a MEDS_DEATH at or before them.",
    "scope": "meds-dev",
    "dataset_version": "3.1",
    "etl_version": "0.4.0 (MEDS-DEV pin; MEDS-DEV commit ec07466)",
@@ -375,7 +375,7 @@
     }
    ],
    "verification": "verified",
-   "date_checked": "2026-12-19",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-0040",
@@ -5653,7 +5653,7 @@
    "category": "Information leakage",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MIMIC-III-L002/",
    "title": "The CareVue subset is selected on future information: patients who returned in 2008-2019 are removed, biasing it towards death",
-   "statement": "Subjects were removed if they had any hospitalization in MIMIC-IV (2008-2019), i.e. using knowledge of what happened after their 2001-2008 stays. The landing page warns of 'a bias towards mortality, as surviving patients have been removed'; the maintainer calls the result 'a slightly acausal dataset'. Death, readmission and long-follow-up rates are not comparable with full MIMIC-III or other datasets, and a retained patient is by construction one who never came back to this hospital (ED or ICU) after 2008. In the ETL's committed statistics of a CareVue build, 8,934 of 23,692 subjects have a death event.",
+   "statement": "Subjects were removed if they had any hospitalization in MIMIC-IV (2008-2019), i.e. using knowledge of what happened after their 2001-2008 stays. The landing page warns of 'a bias towards mortality, as surviving patients have been removed'; the maintainer calls the result 'a slightly acausal dataset'. Death, readmission and long-follow-up rates are not comparable with full MIMIC-III or other datasets, and a retained patient is by construction one who never came back to this hospital (ED or ICU) after 2008. In the ETL's committed statistics of a CareVue build, 8,934 of 23,692 subjects have a death event. An aggregate check of a full CareVue build with MIMIC-III-MEDS 0.0.1 (whose event configuration equals the 0.0.2 pin; counts below 10 suppressed) against a full MIMIC-IV 3.1 build with MIMIC-IV-MEDS 0.5.0 puts numbers on the selection. Of 23,637 CareVue hospital discharges without a death at or before them, 10.2% are followed by another discharge 1 to 365 days later (MIMIC-IV: 44.1%), 86.7% are the patient's last discharge (39.8%), 16.9% have a death within a year (12.2%) and 18.6% have any record more than a year later (48.0%). 62.4% have no later stay, no death within the year and a record that ends before the year is over, so a one-year after-discharge label is unobserved for them (MIMIC-IV: 30.7%). The shares are the same in the train, tuning and held-out splits.",
    "scope": "dataset",
    "dataset_version": "CareVue subset 1.4",
    "tags": [
@@ -5690,7 +5690,7 @@
     }
    ],
    "verification": "verified",
-   "date_checked": "2026-12-08",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-0614",
@@ -8710,7 +8710,7 @@
    "category": "Time and structure",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MIMIC-III-T010/",
    "title": "Death, discharge and all billing codes of a fatal stay share (almost) one timestamp, with administrative inconsistencies",
-   "statement": "deathtime 'is almost always the same as the patient's DISCHTIME', with discrepancies from typographical errors; discharge and ICU out times are entered administratively. For an in-hospital death the MEDS data therefore have MEDS_DEATH, HOSPITAL_DISCHARGE//<location>, the TRANSFERS discharge row and every DIAGNOSIS, PROCEDURE//ICD, DRG and CPT event at the same or nearly the same time, in no defined order. Where deathtime is slightly later than dischtime, a window ending at the first of discharge or death ends without the death.",
+   "statement": "deathtime 'is almost always the same as the patient's DISCHTIME', with discrepancies from typographical errors; discharge and ICU out times are entered administratively. For an in-hospital death the MEDS data therefore have MEDS_DEATH, HOSPITAL_DISCHARGE//<location>, the TRANSFERS discharge row and every DIAGNOSIS, PROCEDURE//ICD, DRG and CPT event at the same or nearly the same time, in no defined order. Where deathtime is slightly later than dischtime, a window ending at the first of discharge or death ends without the death. An aggregate check of a full CareVue build with MIMIC-III-MEDS 0.0.1 (counts below 10 suppressed) found 3,192 HOSPITAL_DISCHARGE//DEAD/EXPIRED events: 3,168 have MEDS_DEATH at or before the discharge, 24 have it later (16 of them 1-24 hours later) and fewer than 10 have none. A task triggered at discharge that excludes 'death at or before the trigger' keeps these in-hospital deaths as rows, labelled negative afterwards; adding the DEAD/EXPIRED disposition to the death predicate removes them. The same check on MIMIC-IV gives 766 such discharges (MIMIC-IV-L007).",
    "scope": "dataset",
    "dataset_version": "1.4",
    "tables": [
@@ -8720,13 +8720,15 @@
    "tags": [
     "time:ties-ordering",
     "leakage:end-of-stay-timestamp",
-    "quality:known-errors"
+    "quality:known-errors",
+    "leakage:death-source"
    ],
    "severity": "medium",
    "affects_tasks": [
     "mortality/in_hospital",
     "mortality/in_icu",
-    "readmission"
+    "readmission",
+    "new_diagnosis/after_discharge"
    ],
    "supported_by": [
     "EV-0619",
@@ -8749,7 +8751,7 @@
     }
    ],
    "verification": "inferred",
-   "date_checked": "2026-12-08",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-0619",
@@ -12417,8 +12419,8 @@
    "dataset_title": "eICU-CRD",
    "category": "Information leakage",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L015/",
-   "title": "Events can be stamped after the stay ends, mostly planned medication stop times",
-   "statement": "On the demo, 14.9% of medication events fall after hospital discharge, mostly MEDICATION//END at a planned stop time (the stop offset looks like a scheduled end, often 60, 120, 240 or 360 minutes after the start or 90 days minus a minute); under 1.5% of every other code family does. The eICU maintainers also note that some tables contain data after unit discharge because documentation continues in step-down wards. Labels defined as 'any event after X' should not count these as care received.",
+   "title": "Events can be stamped after the stay ends: 7.3% of stays have records more than a day after their own discharge",
+   "statement": "On the demo, 14.9% of medication events fall after hospital discharge, mostly MEDICATION//END at a planned stop time (the stop offset looks like a scheduled end, often 60, 120, 240 or 360 minutes after the start or 90 days minus a minute); under 1.5% of every other code family does. The eICU maintainers also note that some tables contain data after unit discharge because documentation continues in step-down wards. Labels defined as 'any event after X' should not count these as care received. An aggregate check of a full eICU-CRD 2.0 build with eICU-MEDS 0.5.0 (counts below 10 suppressed) found that 12,099 of the 166,355 hospital stays (7.3%) have a non-death event more than a day and at most a year after their own HOSPITAL_DISCHARGE: medication ends (6,782 stays), medication starts (5,224), orders (534), lab results (345) and diagnoses (27). The latest such event lies 1-7 days after the discharge for 5,143 stays, 7-30 days for 6,160, 30-90 days for 295 and 90-365 days for 501. Since every subject is one stay (eICU-T002), none of these is a later encounter: a task triggered at hospital discharge that labels 'a record in the following year' counts only these late records of the index stay.",
    "scope": "etl",
    "dataset_version": "2.0",
    "etl_version": "0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines)",
@@ -12436,7 +12438,8 @@
    "severity": "low",
    "affects_tasks": [
     "readmission/icu",
-    "length_of_stay"
+    "length_of_stay",
+    "new_diagnosis/after_discharge"
    ],
    "supported_by": [
     "EV-0251",
@@ -12447,10 +12450,14 @@
     {
      "id": "eICU-T010",
      "relation": "related_to"
+    },
+    {
+     "id": "eICU-T002",
+     "relation": "related_to"
     }
    ],
    "verification": "verified",
-   "date_checked": "2026-12-08",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-0251",
@@ -14281,7 +14288,7 @@
    "category": "Time and structure",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-T002/",
    "title": "Hospital stays of the same patient cannot be ordered within a year, so there is no longitudinal history",
-   "statement": "The documentation states there is no systematic method for chronologically ordering patientHealthSystemStayID for the same patient within the same year, and stay ids carry no order. Only unit stays within one hospital stay can be ordered (by hospitalAdmitOffset or unitVisitNumber). The MEDS ETL therefore makes the hospital stay the subject, which means every subject starts with no prior history, and outcomes that span hospital stays (hospital readmission, post-discharge events, new-diagnosis look-back) are not definable.",
+   "statement": "The documentation states there is no systematic method for chronologically ordering patientHealthSystemStayID for the same patient within the same year, and stay ids carry no order. Only unit stays within one hospital stay can be ordered (by hospitalAdmitOffset or unitVisitNumber). The MEDS ETL therefore makes the hospital stay the subject, which means every subject starts with no prior history, and outcomes that span hospital stays (hospital readmission, post-discharge events, new-diagnosis look-back) are not definable. Linking stays through uniquepid would not help: it would give only each stay's discharge year. An aggregate check of a full eICU-MEDS 0.5.0 build (counts below 10 suppressed) found exactly one HOSPITAL_ADMISSION and one HOSPITAL_DISCHARGE for each of the 166,355 subjects, and every discharge on 31 December of 2014 or 2015 (eICU-L001). The only 'later admissions' within a year of a discharge are 13 subjects whose own single admission is dated after their own discharge (inconsistent offsets, eICU-T014).",
    "scope": "dataset",
    "dataset_version": "2.0",
    "tables": [
@@ -14317,10 +14324,14 @@
     {
      "id": "eICU-S005",
      "relation": "related_to"
+    },
+    {
+     "id": "eICU-L015",
+     "relation": "related_to"
     }
    ],
    "verification": "verified",
-   "date_checked": "2026-12-08",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-0245",
@@ -17463,7 +17474,7 @@
    "category": "Information leakage",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/AUMCdb-L001/",
    "title": "dateofdeath comes from other hospital systems, often date-only, and does not coincide with the ICU discharge of patients who died in the ICU",
-   "statement": "dateofdeath is documented independently of dischargedat: its origin 'includes other hospital systems', for which only a date and no time was required, so for patients who died in the ICU the two values differ, in either direction. The ETL places MEDS_DEATH at dateofdeath 'as recorded' and ICU_DISCHARGE at dischargedat. A task that labels death inside a window ending at the first of discharge or death (the MEDS-DEV in-ICU and in-hospital mortality tasks) labels a patient who died in the ICU as a survivor whenever MEDS_DEATH falls after ICU_DISCHARGE. ricu and YAIB work around this (death within 72 h of discharge; destination 'Overleden' and death within 24 h). How many deaths are affected is not published; MEDS-DEV documents the same failure for MIMIC-IV and INSPECT.",
+   "statement": "dateofdeath is documented independently of dischargedat: its origin 'includes other hospital systems', for which only a date and no time was required, so for patients who died in the ICU the two values differ, in either direction. The ETL places MEDS_DEATH at dateofdeath 'as recorded' and ICU_DISCHARGE at dischargedat. A task that labels death inside a window ending at the first of discharge or death (the MEDS-DEV in-ICU and in-hospital mortality tasks) labels a patient who died in the ICU as a survivor whenever MEDS_DEATH falls after ICU_DISCHARGE. ricu and YAIB work around this (death within 72 h of discharge; destination 'Overleden' and death within 24 h). How many deaths are affected is not published; MEDS-DEV documents the same failure for MIMIC-IV and INSPECT. An aggregate check of a full AUMCdb-MEDS 0.4.0 build (counts below 10 suppressed) found 2,288 ICU_DISCHARGE//Overleden events; 2,220 have MEDS_DEATH at or before the discharge and 67 have it later, so a task triggered at ICU discharge that excludes 'death at or before the trigger' keeps those 67 ICU deaths as rows.",
    "scope": "dataset",
    "dataset_version": "1.0.2",
    "tables": [
@@ -17508,7 +17519,7 @@
     }
    ],
    "verification": "inferred",
-   "date_checked": "2026-12-08",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-0452",
@@ -17921,7 +17932,7 @@
    "category": "Information leakage",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/AUMCdb-L004/",
    "title": "Some deaths are dated before the first admission (269 rows) and some patients have measurements after their date of death",
-   "statement": "A user counted 269 admissions rows with a negative dateofdeath; the maintainer called it a data error, mostly from short admissions combined with date-only registries, plus some entry errors. Another user found lab measurements after dateofdeath. In MEDS the death event can therefore precede the ICU admission or lie inside the data, and cohort rules such as 'no death before the trigger' silently drop or mislabel these patients.",
+   "statement": "A user counted 269 admissions rows with a negative dateofdeath; the maintainer called it a data error, mostly from short admissions combined with date-only registries, plus some entry errors. Another user found lab measurements after dateofdeath. In MEDS the death event can therefore precede the ICU admission or lie inside the data, and cohort rules such as 'no death before the trigger' silently drop or mislabel these patients. An aggregate check of a full AUMCdb-MEDS 0.4.0 build (counts below 10 suppressed) found 298 subjects (1.5%) with MEDS_DEATH before at least one of their admissions, 268 of them before the first.",
    "scope": "dataset",
    "dataset_version": "1.0.2",
    "tables": [
@@ -17948,7 +17959,7 @@
     }
    ],
    "verification": "verified",
-   "date_checked": "2026-12-08",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-0453",
@@ -20151,8 +20162,8 @@
    "dataset_title": "AmsterdamUMCdb",
    "category": "Time and structure",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/AUMCdb-T006/",
-   "title": "Laboratory results from before the first ICU admission are included with negative offsets, up to years earlier",
-   "statement": "The only pre-ICU data are laboratory results that were stored in the ICU system, with negative measuredat, 'up to years before the admission'. The ETL keeps them, so they appear before the first ICU_ADMISSION event (in pseudo-years 2002 and 2009: 7,718 and 11,478 subjects have events there in the committed statistics). Their presence depends on whether the patient was already known to the hospital laboratory, which is informative, and input windows that start at 'null' include them while windows starting at admission do not.",
+   "title": "Laboratory results from before an ICU admission are included: up to years before the first, up to a month before later ones",
+   "statement": "The only pre-ICU data are laboratory results that were stored in the ICU system, with negative measuredat, 'up to years before the admission'. The ETL keeps them, so they appear before the first ICU_ADMISSION event (in pseudo-years 2002 and 2009: 7,718 and 11,478 subjects have events there in the committed statistics). Their presence depends on whether the patient was already known to the hospital laboratory, which is informative, and input windows that start at 'null' include them while windows starting at admission do not. Pre-admission labs also precede each later admission. An aggregate check of a full AUMCdb-MEDS 0.4.0 build (counts below 10 suppressed) found 24% of the 79,449 ALT results and 17% of the 193,690 INR results outside any ICU stay. Of the ALT results outside a stay, 7,637 lie within a day before a later admission, 8,590 one to seven days before, 2,863 seven to 30 days before, 56 more than 30 days before and 83 after the patient's last discharge; INR is similar. AUMCdb therefore carries lab samples from about a month before each admission and almost no ward labs after a discharge, so in a task triggered at ICU discharge a lab 'label' in the following year can be a sample drawn up to a month before the readmission.",
    "scope": "dataset",
    "dataset_version": "1.0.2",
    "tables": [
@@ -20178,7 +20189,7 @@
     }
    ],
    "verification": "verified",
-   "date_checked": "2026-12-08",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-0443",
@@ -24273,7 +24284,7 @@
    "category": "Time and structure",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/HiRID-T003/",
    "title": "Each patientid is one ICU admission; readmissions of the same person cannot be linked",
-   "statement": "HiRID generates a new 'Patient ID' for every ICU (re-)admission and states that multiple admissions of one patient cannot be identified. The MEDS subject_id is this patientid, so a MEDS subject is an ICU stay, not a person: there is no prior history, no readmission label and no count of earlier stays. Readmission, post-discharge and longitudinal tasks cannot be defined.",
+   "statement": "HiRID generates a new 'Patient ID' for every ICU (re-)admission and states that multiple admissions of one patient cannot be identified. The MEDS subject_id is this patientid, so a MEDS subject is an ICU stay, not a person: there is no prior history, no readmission label and no count of earlier stays. Readmission, post-discharge and longitudinal tasks cannot be defined. An aggregate check of a full HIRID-MEDS 0.3.0 build (counts below 10 suppressed) found exactly one ICU_ADMISSION for each of the 33,905 subjects, and fewer than 10 subjects with any event more than a day after their ICU_DISCHARGE (which the ETL places at the last observation, HiRID-E001), so any after-discharge label window is empty.",
    "scope": "dataset",
    "dataset_version": "1.1.1",
    "etl_version": "0.3.0 (commit 061b892)",
@@ -24308,7 +24319,7 @@
     }
    ],
    "verification": "verified",
-   "date_checked": "2026-12-08",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-0527",
@@ -29987,7 +29998,7 @@
    "category": "Time and structure",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/SICdb-T007/",
    "title": "Hospital discharge is known only as a day count; the ETL places it at case admission + N days + 12 hours",
-   "statement": "cases.HospitalDischargeDay (added in 1.0.7) is 'the day of hospital discharge after admission' and is 'only available in days'. The ETL emits HOSPITAL_DISCHARGE//<HospitalDischargeType> and HOSPITAL_STAY_DAYS at case admission + HospitalDischargeDay*86400 + 43200 seconds. MEDS-DEV describes this as 'placed at noon', but since the clock time of the admission is itself unknown the event is simply centred in a 24-hour interval, with an error of up to about half a day. Cases without HospitalDischargeDay (109 per the ETL comments) have no HOSPITAL_DISCHARGE event. The ETL reports that hospital discharge follows the case close by a median of 6.5 days.",
+   "statement": "cases.HospitalDischargeDay (added in 1.0.7) is 'the day of hospital discharge after admission' and is 'only available in days'. The ETL emits HOSPITAL_DISCHARGE//<HospitalDischargeType> and HOSPITAL_STAY_DAYS at case admission + HospitalDischargeDay*86400 + 43200 seconds. MEDS-DEV describes this as 'placed at noon', but since the clock time of the admission is itself unknown the event is simply centred in a 24-hour interval, with an error of up to about half a day. Cases without HospitalDischargeDay (109 per the ETL comments) have no HOSPITAL_DISCHARGE event. The ETL reports that hospital discharge follows the case close by a median of 6.5 days. A death on the discharge day can therefore fall after the discharge event. An aggregate check of a full 0.4.0 build (counts below 10 suppressed) found 2,118 discharges of type 3130 (death in hospital): 1,963 have MEDS_DEATH at or before the discharge event, 131 within the following day, fewer than 10 later and 18 none. A task triggered at hospital_discharge that excludes 'death at or before the trigger' keeps these 155 in-hospital deaths as rows, and they are labelled negative in a post-discharge window.",
    "scope": "etl",
    "dataset_version": "1.0.8",
    "etl_version": "0.4.0 (commit 2621a12)",
@@ -29999,7 +30010,8 @@
    ],
    "tags": [
     "time:date-only",
-    "etl:design-choice"
+    "etl:design-choice",
+    "leakage:death-source"
    ],
    "severity": "medium",
    "affects_tasks": [
@@ -30008,9 +30020,10 @@
     "readmission/hospital",
     "readmission/hospital_or_death",
     "mortality/post_discharge",
-    "new_diagnosis/after_discharge_30d_blackout"
+    "new_diagnosis/after_discharge_30d_blackout",
+    "new_diagnosis/after_discharge"
    ],
-   "mitigation": "Treat hospital-discharge-anchored windows as accurate to about +-12 hours; do not use hour-level horizons around HOSPITAL_DISCHARGE, and check the order of MEDS_DEATH and HOSPITAL_DISCHARGE on the discharge day.",
+   "mitigation": "Treat hospital-discharge-anchored windows as accurate to about +-12 hours; do not use hour-level horizons around HOSPITAL_DISCHARGE, and check the order of MEDS_DEATH and HOSPITAL_DISCHARGE on the discharge day. For tasks predicted at hospital discharge, drop discharges of type 3130 from the trigger or count HOSPITAL_DISCHARGE//3130 as a death (SICdb-L006); MEDS-DEV's hospital_discharge is shared by other SICdb tasks, so check them before changing it there.",
    "supported_by": [
     "EV-0774",
     "EV-0779",
@@ -30025,10 +30038,14 @@
     {
      "id": "SICdb-S002",
      "relation": "related_to"
+    },
+    {
+     "id": "SICdb-L005",
+     "relation": "related_to"
     }
    ],
    "verification": "verified",
-   "date_checked": "2026-12-08",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-0774",
@@ -30874,7 +30891,7 @@
    "category": "Coding systems, units and values",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/SICdb-C004/",
    "title": "Diagnoses are dotted ICD-10 codes that the ETL labels ICD-10-GM; a few values are non-canonical",
-   "statement": "SICdb documents ICD10Main only as 'ICD10 main code'. The ETL emits DIAGNOSIS//ICD//10GM//<code> (DIAGNOSIS//ICD10GM//<code> before 0.3.0) and treats the codes as the German modification, because values arrive dotted and include '.x' extension forms. Of 2,168 distinct values on 1.0.8, 15 are not canonical (extension codes such as C19.x1 and a few typos) and get no ICD10GM parent, and 16 codes carry two German wordings because the classification was re-worded over 2013-2021. Cross-dataset code lists written for ICD-10-CM need checking against these codes; there are no Z85 personal-history codes.",
+   "statement": "SICdb documents ICD10Main only as 'ICD10 main code'. The ETL emits DIAGNOSIS//ICD//10GM//<code> (DIAGNOSIS//ICD10GM//<code> before 0.3.0) and treats the codes as the German modification, because values arrive dotted and include '.x' extension forms. Of 2,168 distinct values on 1.0.8, 15 are not canonical (extension codes such as C19.x1 and a few typos) and get no ICD10GM parent, and 16 codes carry two German wordings because the classification was re-worded over 2013-2021. Cross-dataset code lists written for ICD-10-CM need checking against these codes; there are no Z85 personal-history codes. An aggregate check of a full 0.4.0 build (counts below 10 suppressed) found exactly one diagnosis per ICU case, stamped at the case close (27,259 events). The codes follow WHO ICD-10 categories with national fifth characters (for example S72.00 'closed', J44.0x by FEV1, C20.x1-x4 by UICC stage). SICdb comes from an Austrian hospital, and Austrian hospitals document diagnoses in the national edition ICD-10 BMSGPK, so the codes are most likely that edition, not ICD-10-GM. An ICD-10-CM code list carries over exactly only where it covers whole WHO categories or subcategories: of 234 reviewed ICD-10-CM phenotype lists, 69 do.",
    "scope": "etl",
    "dataset_version": "1.0.8",
    "etl_version": "0.4.0 (commit 2621a12)",
@@ -30891,13 +30908,15 @@
    "severity": "medium",
    "affects_tasks": [
     "new_diagnosis/after_discharge_30d_blackout",
-    "disease_progression"
+    "disease_progression",
+    "new_diagnosis/after_discharge"
    ],
    "supported_by": [
     "EV-0792",
     "EV-0774",
     "EV-0778",
-    "EV-0520"
+    "EV-0520",
+    "EV-1713"
    ],
    "related": [
     {
@@ -30906,7 +30925,7 @@
     }
    ],
    "verification": "inferred",
-   "date_checked": "2026-12-08",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-0792",
@@ -30947,6 +30966,16 @@
      "source_date": "2026-11-22",
      "accessed": "2026-12-08",
      "summary": "'MEDS-DEV lists 129 task x dataset pairs on them (61, 35 and 33)' for INSPECT, AUMCdb and EHRShot. 'Datasets not covered. INSPECT, AUMCdb and EHRShot were not available in our environment ... none of them was run.' AUMCdb not available in the audit environment; 35 pairs not run. 'Dataset-specific fixes that a shared task file cannot express. HiRID records ICU deaths only, and SICdb records ICU care only.' 'where a dataset has no site-specific personal-history code (... SICdb and PICdb have no Z85), the <cancer>_history predicate matches nothing'. 'SICdb and PICdb have no Z85 ... the <cancer>_history predicate matches nothing.' Validation table row: 'readmission/icu/30d | sicdb | 2,114 -> 2,034 | 0.747 -> 0.755'. readmission/icu/30d on SICdb: 2,034 samples after the audit change. readmission/icu/30d on SICdb: 2,114 -> 2,034 samples."
+    },
+    {
+     "id": "EV-1713",
+     "type": "docs",
+     "url": "https://www.gesundheit.gv.at/OID_Frontend/oid-static/1/2/40/0/34/5/231.html",
+     "title": "gesundheit.gv.at: OID 1.2.40.0.34.5.231, ICD-10 BMSGPK 2026",
+     "source": "gesundheit.gv.at",
+     "source_date": null,
+     "accessed": "2026-12-20",
+     "summary": "'ICD-10 BMSGPK 2026 is in use for documentation of diagnosis within the Austrian DRG-system since 01/2026': the Austrian national ICD-10 edition used for hospital diagnosis coding."
     }
    ],
    "limits_capabilities": [
@@ -36723,6 +36752,80 @@
    ]
   },
   {
+   "id": "INSPIRE-L005",
+   "dataset": "INSPIRE",
+   "dataset_title": "INSPIRE",
+   "category": "Information leakage",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-L005/",
+   "title": "Diagnoses of a surgical stay are often dated at the follow-up visit after discharge, so the operated organ's cancer appears as a new diagnosis",
+   "statement": "INSPIRE diagnoses carry a date and no admission, and a diagnosis made during or for a stay can be recorded at the first outpatient visit after it (INSPIRE-T003). ETL 1.4.0 moves a diagnosis dated inside an admission to that admission's discharge, but one dated at a later visit stays at its own date. An aggregate check of a full INSPIRE-MEDS 1.3.0 build (counts below 10 suppressed), with the 1.4.0 re-timing replayed, looked at after-discharge new-diagnosis tasks (label window 1 to 365 days after a hospital discharge, earlier records excluded). For the cancer of an operated organ the label is mostly the index operation's own pathology: 90.6% of kidney-cancer positives had a urinary-system operation (ICD-10-PCS 0T) in the discharging stay, against 6.3% of all rows; breast cancer 62.9% after a breast operation (0H) against 5.1%; prostate cancer 43.1% (0V) against 1.8%. In six tasks that otherwise met a listing rule, 9-31% of positives fall in the first week after the discharge and 23-50% in days 8-30. The 'not recorded during the index stay' exclusion fails for these rows, and the label can be read from the index stay's procedure codes.",
+   "scope": "dataset",
+   "dataset_version": "1.4.2",
+   "etl_version": "1.3.0 (with the 1.4.0 diagnosis re-timing replayed)",
+   "observed_in": [
+    "INSPIRE_MEDS@1.3.0"
+   ],
+   "tables": [
+    "diagnosis",
+    "operations"
+   ],
+   "tags": [
+    "leakage:late-timestamped-codes",
+    "time:date-only"
+   ],
+   "severity": "medium",
+   "affects_tasks": [
+    "new_diagnosis/after_discharge",
+    "new_diagnosis"
+   ],
+   "mitigation": "Do not use cancer-of-the-operated-organ outcomes as after-discharge tasks on INSPIRE, or exclude rows whose index stay had an operation on the same body system. For other outcomes, report the share of positives in the first month, or use a longer gap than one day.",
+   "supported_by": [
+    "EV-0982",
+    "EV-1714"
+   ],
+   "related": [
+    {
+     "id": "INSPIRE-T003",
+     "relation": "related_to"
+    },
+    {
+     "id": "INSPIRE-S005",
+     "relation": "related_to"
+    },
+    {
+     "id": "INSPIRE-C003",
+     "relation": "related_to"
+    }
+   ],
+   "verification": "inferred",
+   "date_checked": "2026-12-20",
+   "evidence": [
+    {
+     "id": "EV-0982",
+     "type": "docs",
+     "url": "https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L165-L229",
+     "title": "INSPIRE_MEDS README, section Source caveats (INSPIRE 1.4.2)",
+     "source": "rvandewater/INSPIRE_MEDS",
+     "source_date": "2026-11-27",
+     "accessed": "2026-12-09",
+     "summary": "Answers of the INSPIRE team (personal communication, 2026-11-22) with counts measured on 1.4.2: diagnoses are KCD not ICD-10-CM; diagnosis times are dates (9.2% within an admission, 4.8% within 7 days after a discharge, 24.1% before the first admission); icd10_pcs predicted by a model; age rounded to nearest five years, levels 20 to 90, no top-coding; death registration date and follow-up to 2023-06-15, 2.1% unlinked; no LOINC; medications without doses; ICU stays mislinked (4,887 of 19,195 operations' stays begin after the hospital discharge); planned changes in v1.5. Out-of-hospital death follow-up exists (national registry linkage to 2023-06-15), unlike most ICU datasets; caveats are the registration delay and 2% unlinked."
+    },
+    {
+     "id": "EV-1714",
+     "type": "pr",
+     "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/41",
+     "title": "INSPIRE_MEDS#41: Place a diagnosis dated inside an admission at that admission's discharge",
+     "source": "rvandewater/INSPIRE_MEDS",
+     "source_date": "2026-12-17",
+     "accessed": "2026-12-20",
+     "summary": "Merged. Diagnoses have only a date and no admission id; one dated inside an admission (admission date to discharge date) moves to that admission's discharge, any other stays at 23:59:59 of its date. 'A diagnosis entered at or after discharge can carry a date inside the stay'; 9.2% of diagnosis rows are dated inside an admission."
+    }
+   ],
+   "limits_capabilities": [
+    "diagnosis_codes_timestamped"
+   ]
+  },
+  {
    "id": "INSPIRE-M002",
    "dataset": "INSPIRE",
    "dataset_title": "INSPIRE",
@@ -38067,7 +38170,7 @@
    "category": "Coding systems, units and values",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-C002/",
    "title": "Three-character diagnosis codes cannot express sub-category phenotypes used by cross-dataset tasks",
-   "statement": "Only the first three characters of each diagnosis are released. Definitions that need a fourth character (for example N18.6 end-stage renal disease, I48.0 paroxysmal atrial fibrillation, E11.x complications, K76.0) cannot be matched; MEDS-DEV predicates for INSPIRE that list longer codes (several FoMoH at-risk lists) can match only through their three-character alternatives.",
+   "statement": "Only the first three characters of each diagnosis are released. Definitions that need a fourth character (for example N18.6 end-stage renal disease, I48.0 paroxysmal atrial fibrillation, E11.x complications, K76.0) cannot be matched; MEDS-DEV predicates for INSPIRE that list longer codes (several FoMoH at-risk lists) can match only through their three-character alternatives. A reviewed ICD-10-CM list carries over without loss only if, for every category it uses, it lists every ICD-10-CM code under that category: of 234 reviewed phenotype lists (LLM-reviewed ICD-10-CM/ICD-9-CM lists, checked against the ICD-10-CM vocabulary) only 25 do, and none of 17 hand-reviewed ones. A list that covers a category only in part matches the whole category on INSPIRE. 21 released categories are not ICD-10-CM categories at all (for example E14, I64), and no F, P or Q category is released (INSPIRE-M006).",
    "scope": "dataset",
    "dataset_version": "1.4.2",
    "tables": [
@@ -38088,7 +38191,7 @@
     "EV-0998"
    ],
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-0980",
@@ -39098,8 +39201,8 @@
    "dataset_title": "INSPIRE",
    "category": "MEDS-DEV status",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-S005/",
-   "title": "Diagnosis-based tasks treat KCD three-character codes as ICD-10-CM and ignore the short follow-up for non-death events",
-   "statement": "All INSPIRE diagnosis predicates are regexes on DIAGNOSIS//ICD//10CM//, so KCD categories are read as ICD-10-CM. Diagnoses are recorded only up to the discharge after the last operation, so multi-year 'new diagnosis' windows after a discharge are observed only if the patient returns for another operation (follow-up after the first event is 196 days at the median in the build); absent codes count as negatives.",
+   "title": "Diagnosis tasks read KCD categories as ICD-10-CM; after discharge, diagnoses come mostly from outpatient visits",
+   "statement": "All INSPIRE diagnosis predicates are regexes on DIAGNOSIS//ICD//10CM//, so KCD categories are read as ICD-10-CM. Admissions exist only when they hold an operation (INSPIRE-M002), but diagnoses are not limited to them: they carry a date and no admission, and most are dated at outpatient visits (INSPIRE-T003). An aggregate check of a full INSPIRE-MEDS 1.3.0 build (counts below 10 suppressed) found 32.8% of the 2,382,670 diagnosis rows dated after the patient's last discharge and 28.8% between admissions. Of 126,043 hospital discharges without a death at or before them, 94% have some diagnosis dated 1 to 365 days later, but only 12.1% have a later (surgical) admission in that window. In after-discharge new-diagnosis tasks a later surgical stay supplies only about 2.5% of the positives where the count is released, and fewer than 10 for most tasks; lab positives come from one in five to one in four. A label therefore means 'first recorded at this hospital, mostly at an outpatient visit', and negatives are largely observed. Follow-up after the first event is 196 days at the median in the build; absent codes count as negatives. Diagnoses of the index stay often reach the label window (INSPIRE-L005).",
    "scope": "meds-dev",
    "dataset_version": "1.4.2",
    "etl_version": "1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0",
@@ -39131,10 +39234,14 @@
     {
      "id": "INSPIRE-M002",
      "relation": "related_to"
+    },
+    {
+     "id": "INSPIRE-T003",
+     "relation": "related_to"
     }
    ],
    "verification": "inferred",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-1004",
@@ -41229,7 +41336,7 @@
    "category": "Coding systems, units and values",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MOVER-C001/",
    "title": "Visit diagnoses are ICD-9-CM although the data are from 2017-2022; ICD-10 exists only in the untimed billing table",
-   "statement": "patient_visit codes are dotted ICD-9-CM (e.g. 428.0; 99.97% ICD-9-like per the ETL authors) and patient_history is 99.9% ICD-9-CM, while patient_coding has ICD-10-CM and ICD-10-PCS. Phenotype definitions written in ICD-10 cannot be applied to the default build: MEDS-DEV leaves 63 tasks' diagnosis groups undefined for MOVER. Rows without a code become DIAGNOSIS//NAME//{dx_name}.",
+   "statement": "patient_visit codes are dotted ICD-9-CM (e.g. 428.0; 99.97% ICD-9-like per the ETL authors) and patient_history is 99.9% ICD-9-CM, while patient_coding has ICD-10-CM and ICD-10-PCS. Phenotype definitions written in ICD-10 cannot be applied to the default build: MEDS-DEV leaves 63 tasks' diagnosis groups undefined for MOVER. Rows without a code become DIAGNOSIS//NAME//{dx_name}. In a full 0.1.0 build 29.5% of diagnosis events are DIAGNOSIS//NAME//<text> (Epic display names, not ICD descriptions); of 200 released names, fewer than 10 equal an ICD-9-CM name exactly. A code-list definition misses these diagnoses, so some positives are lost and some 'new' outcomes were recorded earlier by name.",
    "scope": "dataset",
    "dataset_version": "EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)",
    "tables": [
@@ -41255,7 +41362,7 @@
     "EV-1029"
    ],
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-1038",
@@ -43359,7 +43466,7 @@
    "category": "Information leakage",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MC-MED-L005/",
    "title": "PMH and home-medication entries dated at or just after a visit appear mostly for patients who later returned",
-   "statement": "An open ETL issue (2026-12-07) reports, from aggregates over 25,619 hospital admissions that follow an ED visit, that a home-medication start dated on the admission day is present for 20.4% of admissions with a later MC-MED visit, for fewer than 20 admissions without one, and for none of the 599 in-hospital deaths; a PMH entry dated the day after admission is about twice as frequent when a later visit exists. The per-patient pmh.csv and meds.csv lists appear to reflect the record as of a later encounter, so the mere presence of such an entry tells a model that the patient came back, and therefore survived. No fix exists in any ETL release.",
+   "statement": "An open ETL issue (2026-12-07) reports, from aggregates over 25,619 hospital admissions that follow an ED visit, that a home-medication start dated on the admission day is present for 20.4% of admissions with a later MC-MED visit, for fewer than 20 admissions without one, and for none of the 599 in-hospital deaths; a PMH entry dated the day after admission is about twice as frequent when a later visit exists. The per-patient pmh.csv and meds.csv lists appear to reflect the record as of a later encounter, so the mere presence of such an entry tells a model that the patient came back, and therefore survived. No fix exists in any ETL release. An aggregate check of a full MC-MED-MEDS 0.4.0 build (whose events equal those of the 0.3.0 pin; counts below 10 suppressed) over 47,123 hospital discharges of living patients found a HOME_MEDICATION//START dated in the index visit (arrival day to the reconstructed discharge) for 35.2% of discharges followed by an ED return within a year, 1.4% of discharges without such a return, and 0.05% (14 of 25,705) of discharges of patients who never come back. A PMH entry dated after the arrival day but by the discharge is present for 41.2%, 13.0% and 11.6% of these groups. In after-discharge new-diagnosis tasks, whose positives need a return visit, the PMH part of the 'no earlier record' exclusion removes 40% of would-be positive rows against 5% of would-be negatives, partly through these later-recorded entries. Filed as MEDS-DEV#689.",
    "scope": "dataset",
    "dataset_version": "1.0.1",
    "tables": [
@@ -43379,10 +43486,11 @@
     "length_of_stay/hospital",
     "new_diagnosis/after_discharge"
    ],
-   "mitigation": "For predictions made during a stay, drop PMH// and HOME_MEDICATION// events dated on or after the day before the visit's arrival, or restrict history to entries dated well before the visit.",
+   "mitigation": "For predictions made during a stay, drop PMH// and HOME_MEDICATION// events dated on or after the day before the visit's arrival, or restrict history to entries dated well before the visit. For after-discharge tasks no ACES predicate can do this (the inputs are all events up to the discharge); drop these codes from model inputs, or do not list MC-MED for tasks whose label needs a later visit.",
    "supported_by": [
     "EV-1069",
-    "EV-1049"
+    "EV-1049",
+    "EV-1715"
    ],
    "related": [
     {
@@ -43395,7 +43503,7 @@
     }
    ],
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-1069",
@@ -43416,6 +43524,16 @@
      "source_date": "2025-09-25",
      "accessed": "2026-12-09",
      "summary": "Header 'Published Sept. 25, 2025 · Version 1.0.1'; Discovery: DOI (v1.0.1) 10.13026/wvyw-g663, DOI (latest) 10.13026/xgx1-7x47; Versions: 1.0.0 March 3, 2025; 1.0.1 Sept. 25, 2025. Access box: 'Only credentialed users who sign the DUA can access the files'; License 'PhysioNet Credentialed Health Data License 1.5.0'; Required training 'CITI Data or Specimens Only Research'. Background: '118,385 adult ED visits to monitored beds of the Stanford adult ED between September 2020 and September 2022'; Methods: '70,545 unique patients aged 18 or older', STARR / Epic, Philips IntelliVue; Table 11 ED Disposition counts. Deidentification: 'Datetime fields are shifted by a random interval for each patient (MRN) ... anchored between 2150 and 2350, preserving seasonality'; lists the shifted fields per table. Table 1: Age 'Patient age in years at time of visit (Random perturbation of age +/- 2 years, Ages greater than 90 set to 90)'; Deidentification: 'ages and date-times were randomly shifted at the patient level'. Table 1: Hosp_LOS 'Length of hospital stay (including post-ED admission), days'; the listed shifted timestamps are Arrival_time, Roomed_time, Dispo_time, Admit_time, Departure_time only. Visits: 'Data available at the time of patient arrival include: patient demographics ..., triage vital signs ..., triage acuity ... and chief complaint'. Table 3 (Meds): Entry_date, Start_date, End_date of data type 'date'; Table 4 (PMH): Noted_date 'Date when the diagnosis was recorded', data type 'date'; both tables 'organized by patient (MRN)'. Table 11: ED Disposition 'Discharge 70246 (59.34%)'. Table 1: Admit_time 'For admitted patients, time of admission order'; Dispo_time 'Time of disposition decision'. Numerics: 'Where underlying observations are made more frequently than once per minute, they are aggregated to the mean value over the 60 seconds preceding the timestamp'; Source 'recorded by nursing (Chart) or derived directly from the monitoring database (Monitor)'; Methods: monitor data 'are associated with ED beds rather than patient visits'. Labs: 'Order_time is the shifted time the test was ordered (which may not exactly match the timestamps in the orders table ...), and Result_time gives the time the result was reported'; Rads: Result_time 'reflects when the attending radiologist's impression was posted'. Visits: 'Data summarizing the visit itself include ED disposition ..., and primary diagnosis, by ICD9 ... and ICD10 ... codes, accompanied by free-text descriptions (Dx_name)'; Table 1: Dx_ICD9/Dx_ICD10 'Primary visit diagnosis'. Table 11: ED Disposition groups Discharge, Inpatient, Observation, ICU. Table 1: DC_dispo 'Final disposition of patient from the hospital'; Hosp_LOS; both are columns of visits.csv. Meds: 'Active indicates whether a patient was thought to be using the medication at the time of the visit'; meds and PMH are 'organized by patient (MRN)', i.e. one list per patient, not per visit. Visits: 'the visits table includes the number of visits from a given patient in the dataset (Visits), the sequence of a given visit (Visit_no), the hours from ED departure until a patient's next ED visit (Hours_to_next_visit), and the disposition of the next ED visit'; Table 1 rows. Methods, Train-Validation-Test Splits: random patient-level split and chronological split; 'This results in 13,007 visits being removed from these sets, and exact splits of 78%, 11%, and 11%'. Data Description: waveform folder structure with II/, Pleth/, Resp/ subfolders; Methods: 'waveform segments with constant values for 10 seconds or longer were removed'. Orders: 'all orders placed by the ED physician during the visit'; Labs: 'results for lab tests ordered during the ED visit (CSN)'; Numerics: 'by visit (CSN)' from ED monitors. Table 11: ED Disposition ICU 2766 (2.34%). Numerics: 'Measure indicates one of 12 measurements' (listed); Data Description lists the seven tables visits, pmh, meds, orders, labs, rads, numerics. Table 5: Component_result 'Lab result (Removed results containing dates or names)'; Component_value 'Lab value (Sometimes identical to result, sometimes different, e.g. result may be categorical and value numeric ...)', type string; Deidentification: 'Laboratory results with qualitative free-text interpretations unique to a specific patient were removed.' Tables 2-6 list the source columns, including NDC, Med_class, Med_subclass, Active, Start_date, CCS, DescCCS, Abnormal, Component_abnormal, Component_nml_low/high. Table 1: Visit_no 'The visit number for this patient in the dataset'; cohort 'visits to monitored beds'. Table 1: Dx_ICD9 'Primary visit diagnosis, ICD9 code'; Dx_ICD10 'Primary visit diagnosis, ICD10 code'; Table 4: CodeType 'Whether code is ICD9 or ICD10'. Table 2: Procedure_ID 'Identifier for order (Mapped to CPT codes)'; Table 3: Med_ID 'Medication identifier (mapped to NDC id)', NDC 'National Drug Code identifier'. Table 1: Triage_Temp 'Temperature at triage (C)'; Table 7: 'Temp Body temperature, degrees Fahrenheit'. Rads: 'Impression gives the de-identified free text summary of the resulting radiology report'; Deidentification: 'Radiology reports were deidentified with the Stanford MIDRC Penn Deidentifier ... Any PHI was replaced with three underscores'. Orders: 'First_admin_time when a medication order is administered to a patient'; Table 2 has no dose or route column. Cohort: 'adult ED visits to monitored beds of the Stanford adult ED between September 2020 and September 2022'. Data Description lists only visits, pmh, meds, orders, labs, rads, numerics and waveforms. Table 4: Noted_date 'Date when the diagnosis was recorded', type date. Table 2: Procedure_ID 'Identifier for order (Mapped to CPT codes)'. Data Description: no DRG or billing table among the seven tables. Tables 3-4 date types; Numerics one-minute means. Collection period and per-patient date shifting. Table 7: 'SpO2 Oxygen saturation by pulse oximetry, %'. Times are absolute (shifted) ISO-8601 datetimes, not offsets from admission."
+    },
+    {
+     "id": "EV-1715",
+     "type": "issue",
+     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/689",
+     "title": "MEDS-DEV#689: MC-MED past-medical-history and home-medication lists reveal whether a patient returns",
+     "source": "Medical-Event-Data-Standard/MEDS-DEV",
+     "source_date": "2026-12-20",
+     "accessed": "2026-12-20",
+     "summary": "Filed from aggregates of MC-MED-MEDS 0.4.0: among discharge rows whose patient returns to the ED within a year, 35.2% have a home-medication start dated during the index stay, against below 0.1% for patients who never return. Readmission, new-diagnosis-after-discharge and post-discharge tasks let a model learn 'will come back'; suggests dropping PMH/HOME_MEDICATION from inputs or noting the leak. Open."
     }
    ],
    "limits_capabilities": [
@@ -44556,7 +44674,7 @@
    "category": "Time and structure",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MC-MED-T004/",
    "title": "No hospital discharge timestamp: only a whole-day Hosp_LOS; the ETL reconstructs discharge to about one day",
-   "statement": "visits.csv has timestamps for arrival, rooming, disposition decision, admission order and ED departure, but none for hospital discharge; admitted visits carry only Hosp_LOS, 'Length of hospital stay (including post-ED admission), days', which the ETL found to be whole days (0 for about 4% of admissions). The ETL places HOSPITAL_DISCHARGE//{DC_dispo} at Arrival_time + Hosp_LOS days, clamped to no earlier than ED departure, assuming Hosp_LOS spans the whole encounter. The result keeps the clock time of the arrival and is 'only accurate to about a day'. Any ACES window anchored on hospital_discharge (length of stay, readmission gaps, in-hospital mortality end, post-discharge windows) inherits that error, and short horizons such as 48 h are comparable in size to it.",
+   "statement": "visits.csv has timestamps for arrival, rooming, disposition decision, admission order and ED departure, but none for hospital discharge; admitted visits carry only Hosp_LOS, 'Length of hospital stay (including post-ED admission), days', which the ETL found to be whole days (0 for about 4% of admissions). The ETL places HOSPITAL_DISCHARGE//{DC_dispo} at Arrival_time + Hosp_LOS days, clamped to no earlier than ED departure, assuming Hosp_LOS spans the whole encounter. The result keeps the clock time of the arrival and is 'only accurate to about a day'. Any ACES window anchored on hospital_discharge (length of stay, readmission gaps, in-hospital mortality end, post-discharge windows) inherits that error, and short horizons such as 48 h are comparable in size to it. An aggregate check of a full 0.4.0 build (counts below 10 suppressed) found 45,750 of the 47,737 discharges with both visit times (95.8%) at arrival + Hosp_LOS x 24 h and 1,987 (4.2%) clamped to ED departure. ED arrivals are spread evenly over the 24 hours, so the de-identified clock time carries no information and the error cannot be estimated from timestamps. The reconstruction overshoots in some stays: for 57 discharges (0.12%) the patient's next ED arrival lies at or before the reconstructed discharge (28 of them more than 12 hours before), which fits a calendar-day Hosp_LOS with an error of up to about a day. 2.6% of discharges have their first ED return within two days, where the boundary of a one-day gap is therefore uncertain.",
    "scope": "etl",
    "dataset_version": "1.0.1",
    "etl_version": "0.4.0 (commit 5434ebd)",
@@ -44598,7 +44716,7 @@
     }
    ],
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-1049",
@@ -45287,7 +45405,7 @@
    "category": "Coding systems, units and values",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MC-MED-C001/",
    "title": "The visit diagnosis is given in both ICD-9-CM and ICD-10-CM; the ETL emits both, so each diagnosis appears twice",
-   "statement": "Dx_ICD9 and Dx_ICD10 are parallel columns for the same primary visit diagnosis (the data are from 2020-2022, so ICD-9 is a mapped code, not a coding era). The ETL emits one event per listed code in each column: up to four ED_DIAGNOSIS//ICD//10CM//<code> and four ED_DIAGNOSIS//ICD//9CM//<code> events per visit, dotted. PMH codes are ICD-10 ('Dx10') or ICD-9 ('Dx9') per row (754,115 vs 1,226 rows). A predicate should match both editions or deliberately one; counting diagnosis events double-counts.",
+   "statement": "Dx_ICD9 and Dx_ICD10 are parallel columns for the same primary visit diagnosis (the data are from 2020-2022, so ICD-9 is a mapped code, not a coding era). The ETL emits one event per listed code in each column: up to four ED_DIAGNOSIS//ICD//10CM//<code> and four ED_DIAGNOSIS//ICD//9CM//<code> events per visit, dotted. PMH codes are ICD-10 ('Dx10') or ICD-9 ('Dx9') per row (754,115 vs 1,226 rows). A predicate should match both editions or deliberately one; counting diagnosis events double-counts. The two editions are not equivalent for a reviewed code list. An aggregate check of a full 0.4.0 build (counts below 10 suppressed) found both editions on 99.98% of the 118,045 visits with a diagnosis, all at one time; 93.6% of visits have the same number of codes in both, as expected of a crosswalk. Over 234 reviewed ICD-10-CM/ICD-9-CM phenotype lists, 5.9% of the visits a list matches match only through its ICD-9-CM part, for 15 lists over a quarter (cerebrovascular disease 66%, jaundice 52%). Such a visit's own ICD-10-CM code is outside the list: the mapped ICD-9-CM code is broader and re-admits diagnoses the ICD-10-CM list leaves out on purpose.",
    "scope": "dataset",
    "dataset_version": "1.0.1",
    "tables": [
@@ -45302,6 +45420,7 @@
     "new_diagnosis",
     "disease_progression"
    ],
+   "mitigation": "Label on the ICD-10-CM codes only (the coded edition of 2020-2022); use the ICD-9-CM codes, if at all, only to widen a history exclusion.",
    "supported_by": [
     "EV-1049",
     "EV-1083",
@@ -45309,7 +45428,7 @@
     "EV-1107"
    ],
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-1049",
@@ -46942,7 +47061,7 @@
    "category": "Information leakage",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/CDSL-L005/",
    "title": "Coded diagnoses, procedures and neoplasms have no time; stamped at discharge since 0.2.0 (1970-01-01 before)",
-   "statement": "diagnosis_er_02 and diagnosis_hosp_03 hold one row of ICD-10 diagnosis, ICD-10-PCS procedure and ICD-O-3 neoplasm slots per stay, without timestamps. Up to 0.1.0 the ETL stamped all of them at 1970-01-01 00:00, i.e. in the history of every prediction (including ventilation procedure codes). Since 0.2.0 they are at the hospital discharge time, tied with HOSPITAL_DISCHARGE and MEDS_DEATH at midnight. ED diagnoses and procedures are also at hospital discharge, later than they were known. Procedures cannot be used as in-stay inputs or timed outcomes.",
+   "statement": "diagnosis_er_02 and diagnosis_hosp_03 hold one row of ICD-10 diagnosis, ICD-10-PCS procedure and ICD-O-3 neoplasm slots per stay, without timestamps. Up to 0.1.0 the ETL stamped all of them at 1970-01-01 00:00, i.e. in the history of every prediction (including ventilation procedure codes). Since 0.2.0 they are at the hospital discharge time, tied with HOSPITAL_DISCHARGE and MEDS_DEATH at midnight. ED diagnoses and procedures are also at hospital discharge, later than they were known. Procedures cannot be used as in-stay inputs or timed outcomes. An aggregate check of a full 0.4.0 build found all 51,237 diagnosis events exactly at the hospital discharge, none before or after it.",
    "scope": "etl",
    "dataset_version": "1.0.0",
    "etl_version": "0.4.0 (commit 0993df8)",
@@ -46980,7 +47099,7 @@
     }
    ],
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-1186",
@@ -47186,7 +47305,7 @@
    "category": "Missing data",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/CDSL-M001/",
    "title": "One hospital stay per subject: no readmissions, no prior history, no outpatient data",
-   "statement": "Each subject is one COVID-19 hospitalisation with a median clinical record of 7.4 days. Earlier admissions exist only as two columns (ant_admission_date_in, ant_diag_inpat) that the ETL does not extract. Readmission, post-discharge and new-diagnosis tasks cannot be defined, and there is no pre-admission history to exclude prevalent disease. All MEDS-DEV readmission, new_diagnosis and disease_progression tasks are unlisted or never listed for CDSL.",
+   "statement": "Each subject is one COVID-19 hospitalisation with a median clinical record of 7.4 days. Earlier admissions exist only as two columns (ant_admission_date_in, ant_diag_inpat) that the ETL does not extract. Readmission, post-discharge and new-diagnosis tasks cannot be defined, and there is no pre-admission history to exclude prevalent disease. All MEDS-DEV readmission, new_diagnosis and disease_progression tasks are unlisted or never listed for CDSL. An aggregate check of full CDSL-MEDS 0.3.0 and 0.4.0 builds (counts below 10 suppressed) found exactly one HOSPITAL_ADMISSION and one HOSPITAL_DISCHARGE for each of the 4,479 subjects, no diagnosis or lab event more than a day after the discharge, and fewer than 10 subjects with a medication event there. 42 subjects have some event more than a day after the discharge; for 32 it is an ICU_DISCHARGE dated after the hospital discharge, an inconsistency between the two dates.",
    "scope": "dataset",
    "dataset_version": "1.0.0",
    "tags": [
@@ -47217,7 +47336,7 @@
     }
    ],
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-1162",
@@ -49527,12 +49646,13 @@
    "dataset_title": "ALOTT",
    "category": "Information leakage",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/ALOTT-L001/",
-   "title": "No death information at all: no death date, no MEDS_DEATH, and no discharge destination that marks a death",
-   "statement": "The EMR tables contain no death date or flag, and MEDS-DEV found that 'no discharge destination marks one'. A full build has 0 subjects with MEDS_DEATH. Mortality tasks cannot be defined (mortality/in_icu/first_24h extracts 15,135 samples with 0.0% positives), and every task that uses a death predicate for labels, exclusions or censoring (readmission-or-death, 'already dead' exclusions, death-censored windows) silently treats all patients as alive. In-hospital deaths are presumably present as ordinary discharges.",
+   "title": "No death date, no MEDS_DEATH and no death destination; only a date-only Epic order, stamped after the discharge, marks in-hospital deaths",
+   "statement": "The EMR tables contain no death date or flag, and MEDS-DEV found that 'no discharge destination marks one'. A full build has 0 subjects with MEDS_DEATH. Mortality tasks cannot be defined (mortality/in_icu/first_24h extracts 15,135 samples with 0.0% positives), and every task that uses a death predicate for labels, exclusions or censoring (readmission-or-death, 'already dead' exclusions, death-censored windows) silently treats all patients as alive. In-hospital deaths are present as ordinary discharges. The only marker is the Epic order 'DISCHARGE DECEASED PATIENT' (ORDER//ORDERED//Discharge//10228843). An aggregate check of a full 0.2.0 build (counts below 10 suppressed) found it linked by hadm_id to 681 of 29,771 discharges (2.3%), 679 of them the patient's last; their destinations are UNK or Other. Its status does not mark validity: 563 of the 699 orders are 'Canceled', as are most ordinary 'DISCHARGE PATIENT' orders. Like all ALOTT orders it has a date only and sits at 23:59:59 (ALOTT-T003), so 17 orders fall at or before their discharge, 635 within the next 24 hours and 29 later. A death predicate on the order therefore removes only 17 deaths from a task triggered at discharge; the other in-hospital deaths stay in as easy negatives (the patient never returns). Filed as ALOTT_MEDS#25.",
    "scope": "dataset",
    "dataset_version": "1.0.0",
    "tables": [
-    "admission"
+    "admission",
+    "orders"
    ],
    "tags": [
     "leakage:death-source",
@@ -49546,13 +49666,14 @@
     "disease_progression",
     "new_diagnosis"
    ],
-   "mitigation": "Do not use ALOTT for any mortality label; treat readmission-or-death as readmission only and note that deaths are unobserved competing events.",
+   "mitigation": "Do not use ALOTT for any mortality label; treat readmission-or-death as readmission only and note that deaths are unobserved competing events. To drop in-hospital deaths from discharge-triggered tasks, exclude stays (by hadm_id) that carry the 'DISCHARGE DECEASED PATIENT' order outside ACES, or wait for an ETL release that emits MEDS_DEATH at their discharge; an ACES predicate cannot do it, because the order lies after the discharge.",
    "supported_by": [
     "EV-1262",
     "EV-1263",
     "EV-1264",
     "EV-1246",
-    "EV-1249"
+    "EV-1249",
+    "EV-1716"
    ],
    "related": [
     {
@@ -49562,10 +49683,14 @@
     {
      "id": "ALOTT-T002",
      "relation": "related_to"
+    },
+    {
+     "id": "ALOTT-T003",
+     "relation": "related_to"
     }
    ],
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-1262",
@@ -49616,6 +49741,16 @@
      "source_date": "2026-11-21",
      "accessed": "2026-12-09",
      "summary": "'Birth and death: the release has no birth date, age or death time, so there are no MEDS_BIRTH or MEDS_DEATH events.' 'the release has no birth date, age or death time'. Other tables: 'Flowsheet, lab and order-result values are free text ... Epic's nonnumeric sentinel 9999999 never becomes a numeric value.' 'Not extracted: the telemetry ..., social_hx (no event times and unlabeled Epic category codes), and the medication order date.' 'Orders hold every order type except labs; roughly half carry a single result.'"
+    },
+    {
+     "id": "EV-1716",
+     "type": "issue",
+     "url": "https://github.com/rvandewater/ALOTT_MEDS/issues/25",
+     "title": "ALOTT_MEDS#25: Emit MEDS_DEATH for stays discharged with the 'discharge deceased patient' order",
+     "source": "rvandewater/ALOTT_MEDS",
+     "source_date": "2026-12-20",
+     "accessed": "2026-12-20",
+     "summary": "ALOTT-MEDS 0.2.0 has no MEDS_DEATH. ORDER//ORDERED//Discharge//10228843 ('DISCHARGE DECEASED PATIENT') sits on 681 of 29,771 discharges, 679 of them the patient's last; 563 of 699 have status Canceled, like most ordinary discharge orders. Stamped 23:59:59, so a predicate-level death catches only 17 rows. Proposes MEDS_DEATH or HOSPITAL_DISCHARGE//DIED at the discharge time. Open."
     }
    ],
    "limits_capabilities": [
@@ -50219,6 +50354,86 @@
    ]
   },
   {
+   "id": "ALOTT-M007",
+   "dataset": "ALOTT",
+   "dataset_title": "ALOTT",
+   "category": "Missing data",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/ALOTT-M007/",
+   "title": "About two diagnoses per stay: one primary and one secondary, so chronic and secondary conditions are rarely coded",
+   "statement": "ALOTT gives each admission one Primary_ICD10 and one Secondary_ICD10 cell (ALOTT-C001); no full discharge diagnosis list is released. An aggregate check of a full 0.2.0 build (counts below 10 suppressed) found 49,408 diagnosis events (24,651 primary, 24,757 secondary), all at their stay's discharge. Distinct codes per stay have a median of 2 (p90 2, p99 3), and 2,271 stays (7.6%) have none. A diagnosis-defined label or exclusion therefore finds a condition only when it is the reason for a stay or its single secondary code. Chronic comorbidities are mostly absent, so 'no earlier record' is weak and a 'new' diagnosis often means 'newly coded'; prevalence of diagnosis cohorts is not comparable with datasets that release every billed code.",
+   "scope": "dataset",
+   "dataset_version": "1.0.0",
+   "etl_version": "0.2.0 (commit c040534)",
+   "observed_in": [
+    "ALOTT_MEDS@0.2.0"
+   ],
+   "tables": [
+    "admission"
+   ],
+   "tags": [
+    "missing:concept-absent",
+    "missing:informative"
+   ],
+   "severity": "medium",
+   "affects_tasks": [
+    "new_diagnosis",
+    "disease_progression"
+   ],
+   "mitigation": "Describe diagnosis labels on ALOTT as 'coded as primary or secondary diagnosis of a stay'; prefer lab, order or medication definitions where they exist, and do not rely on diagnosis history to exclude prevalent disease.",
+   "supported_by": [
+    "EV-1275",
+    "EV-1277",
+    "EV-1242"
+   ],
+   "related": [
+    {
+     "id": "ALOTT-C001",
+     "relation": "related_to"
+    },
+    {
+     "id": "ALOTT-L002",
+     "relation": "related_to"
+    }
+   ],
+   "verification": "inferred",
+   "date_checked": "2026-12-20",
+   "evidence": [
+    {
+     "id": "EV-1275",
+     "type": "docs",
+     "url": "https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/README.md#L236-L246",
+     "title": "ALOTT_MEDS 0.2.0 README",
+     "source": "rvandewater/ALOTT_MEDS",
+     "source_date": "2026-11-21",
+     "accessed": "2026-12-09",
+     "summary": "Diagnoses section; Validation: '1,536 ICD-10 codes occur as both primary and secondary diagnoses, and some cells list several codes'; Breaking changes 0.2.0: 'DIAGNOSIS//ICD//10//<code> are now DIAGNOSIS//ICD//10CM//<code>'."
+    },
+    {
+     "id": "EV-1277",
+     "type": "code",
+     "url": "https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/src/ALOTT_MEDS/event_configs.yaml#L106-L135",
+     "title": "ALOTT_MEDS 0.2.0 src/ALOTT_MEDS/event_configs.yaml (MESSY event configuration)",
+     "source": "rvandewater/ALOTT_MEDS",
+     "source_date": "2026-11-21",
+     "accessed": "2026-12-09",
+     "summary": "primary_diagnosis_4 .. secondary_diagnosis blocks."
+    },
+    {
+     "id": "EV-1242",
+     "type": "landing-page",
+     "url": "https://physionet.org/content/alott/1.0.0/",
+     "title": "PhysioNet: ALarms, Outcomes Telemetry with Timing (ALOTT): a Bedside-EMR Database v1.0.0",
+     "source": "physionet.org",
+     "source_date": "2025-03-19",
+     "accessed": "2026-12-09",
+     "summary": "Header 'Published March 19, 2025 · Version 1.0.0'; Discovery: DOI (v1.0.0) 10.13026/sbq5-dy17, DOI (latest) 10.13026/46e5-hh23; Versions: '1.0.0 March 19, 2025'; Release Notes: 'Version 1.0.0 is the first public release of the ALOTT Database.' Access box: 'Only registered users who sign the specified data use agreement can access the files'; License 'PhysioNet Restricted Health Data License 1.5.0'; Data Description: 'A full data dictionary can be found in the repository [8]'; Website: https://github.com/johnclawrence/Carescape. Abstract and Methods: 270 beds, over 15,000 admissions, Sept 2018-Nov 2020, The James Cancer Hospital and Ross Heart Hospital; 'The honest broker provided data for patients that were included in the bedside monitor dataset'; demographics list (57.8% male, median LOS values). Data De-identification: 'each aMRN was assigned a random offset between -180 and 180 days. All dates were shifted by that random offset. The time of day was not shifted.' 'The honest broker did not provide ages, and it is not a populated variable in this dataset.' 'We requested data at the hospital admission level related to patient demographics, social history, orders, vitals, and diagnosis.' 'Every row of this table includes when and where the patient was admitted and discharged, the primary and secondary diagnosis, and the length of stay of the admission.' Abstract: 'nurse flowsheet chart events, including vitals, risk scores, ventilator use, and emergency response team (ERT) events. This dataset was constructed to facilitate the creation of algorithms to predict ERT events.' Per-admission averages: '779 charted observations, 266 laboratory measurements, 28,193 telemetry alarms, 524,744 240hz 2-second waveform segments, 1,020,071 2-second resolution telemetry measurements'; measurement fields pollTime, mesname, msite, muom, mtext. 'Selected, timestamped nursing flowsheets related to vitals, risk scores, and emergency response events'. Data Description: the ten EMR IW csv tables and what each row holds. Data Description: the ten EMR tables; no ED table. Data Description: no procedure or surgery table. aMRN is the masked patient identifier, aCSN the masked hospital admission identifier; EMR data only 'for patients that were included in the bedside monitor dataset'. Data Description: ten EMR tables, none with procedure codes. Data Description: ten EMR tables; no billing table. 'All patients were assigned a random nonrepeating identifier (aMRN) ... Each CSN was also masked to a random non-repeating identifier (aCSN).' Data De-identification paragraph. Collection September 2018 through November 2020; per-patient offset. Telemetry includes blood oxygen waveforms."
+    }
+   ],
+   "limits_capabilities": [
+    "diagnosis_codes"
+   ]
+  },
+  {
    "id": "ALOTT-M005",
    "dataset": "ALOTT",
    "dataset_title": "ALOTT",
@@ -50689,7 +50904,7 @@
    "category": "Time and structure",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/ALOTT-T010/",
    "title": "Records are short: the median span of a subject's events is 105 days",
-   "statement": "Summary statistics of a full 0.2.0 build give a per-subject span (first to last event) of median 105 days (p25 39, p75 246, p95 491 days). EMR data were requested 'at the hospital admission level' for admissions in the telemetry cohort only, so there is no outpatient history and long look-back or long-horizon tasks (multi-year new-diagnosis or disease-progression windows) have little data; most were unlisted for ALOTT.",
+   "statement": "Summary statistics of a full 0.2.0 build give a per-subject span (first to last event) of median 105 days (p25 39, p75 246, p95 491 days). EMR data were requested 'at the hospital admission level' for admissions in the telemetry cohort only, so there is no outpatient history and long look-back or long-horizon tasks (multi-year new-diagnosis or disease-progression windows) have little data; most were unlisted for ALOTT. An aggregate check of the same build (counts below 10 suppressed) over its 29,771 hospital discharges found another ALOTT admission within 365 days for 37.5%, and recorded care (admission, lab result, MAR, diagnosis, transfer, ICU or flowsheet event) more than 365 days later for only 1.7%. 10.6% have some event after day 365, but almost all of these are planned MEDICATION//END dates. The time from a discharge to the subject's last event has a median of 94 days (p90 370). In a one-year after-discharge task most negatives are therefore unobserved, and a positive means 'recorded at a later admission to a telemetry bed of the two hospitals'.",
    "scope": "dataset",
    "dataset_version": "1.0.0",
    "tags": [
@@ -50717,7 +50932,7 @@
     }
    ],
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-1246",
@@ -53101,7 +53316,7 @@
    "category": "Time and structure",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/PICdb-T002/",
    "title": "All patients are children (0 to 18 years, median under one year); ages are not capped",
-   "statement": "PIC holds only paediatric patients: mean age 2.5 years, median 0.8 years, and about a quarter of ICU stays are in the neonatal ICU with a mean age of 14.5 days. Because nobody is older than 89 no age top-coding was applied and DOB is a full shifted datetime, emitted as MEDS_BIRTH. Adult reference ranges, adult severity scores and tasks that exclude minors do not apply.",
+   "statement": "PIC holds only paediatric patients: mean age 2.5 years, median 0.8 years, and about a quarter of ICU stays are in the neonatal ICU with a mean age of 14.5 days. Because nobody is older than 89 no age top-coding was applied and DOB is a full shifted datetime, emitted as MEDS_BIRTH. Adult reference ranges, adult severity scores and tasks that exclude minors do not apply. An aggregate check of a full PICdb-MEDS 0.3.0 build (counts below 10 suppressed) found 11.7% of hospital discharges at an age under 28 days, 53.9% under one year, 84.3% under six years and only 4.1% at 12 years or older; adult outcome definitions (dementia, COPD, most cancers) and adult lab thresholds have little meaning for this population.",
    "scope": "dataset",
    "dataset_version": "1.1.0",
    "tables": [
@@ -53127,7 +53342,7 @@
     }
    ],
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-1309",
@@ -55290,7 +55505,7 @@
    "category": "Information leakage",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/Zigong-L003/",
    "title": "Diagnoses have no time in the source; the ETL stamps all of them at hospital discharge",
-   "statement": "dtICD carries ICD code, translated description, sequence and discharge status but no time. The ETL joins the discharge offset from dtBaseline and emits every DIAGNOSIS//ICD//<code> at the HOSPITAL_DISCHARGE timestamp, so diagnoses are never visible during the stay and tie with the discharge event. This avoids in-stay leakage but means diagnosis-onset tasks cannot be defined, and a prediction made exactly at discharge may or may not see them depending on how ties are handled.",
+   "statement": "dtICD carries ICD code, translated description, sequence and discharge status but no time. The ETL joins the discharge offset from dtBaseline and emits every DIAGNOSIS//ICD//<code> at the HOSPITAL_DISCHARGE timestamp, so diagnoses are never visible during the stay and tie with the discharge event. This avoids in-stay leakage but means diagnosis-onset tasks cannot be defined, and a prediction made exactly at discharge may or may not see them depending on how ties are handled. An aggregate check of a full 0.7.0 build found all 35,682 diagnosis events exactly at the discharge.",
    "scope": "etl",
    "dataset_version": "1.1",
    "etl_version": "0.7.0 (commit a7608bc)",
@@ -55321,7 +55536,7 @@
     }
    ],
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-1388",
@@ -55972,7 +56187,7 @@
    "category": "Time and structure",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/Zigong-T002/",
    "title": "One hospital admission per patient: subject and stay coincide, no readmissions or history",
-   "statement": "dtBaseline has one row per patient and v1.1 has exactly one admission per patient, so subject_id (PATIENT_ID) and hadm_id (INP_NO) group the same events. There is no prior history and no later admission, so readmission cannot be observed and subject-level splits equal stay-level splits. The landing page calls both keys 'unique patient keys', while the paper says INP_NO identifies the hospital admission.",
+   "statement": "dtBaseline has one row per patient and v1.1 has exactly one admission per patient, so subject_id (PATIENT_ID) and hadm_id (INP_NO) group the same events. There is no prior history and no later admission, so readmission cannot be observed and subject-level splits equal stay-level splits. The landing page calls both keys 'unique patient keys', while the paper says INP_NO identifies the hospital admission. An aggregate check of full Zigong-MEDS 0.6.0 and 0.7.0 builds (counts below 10 suppressed) found exactly one HOSPITAL_ADMISSION and one HOSPITAL_DISCHARGE for each of the 2,790 subjects, all admissions at the 1970-01-01 pseudo-anchor (Zigong-T001). After the discharge there are only follow-up vital status and SF-36 events, deaths (828 of the 1,274 MEDS_DEATH events, day precision) and drug orders of the index stay for 28 subjects (Zigong-L010).",
    "scope": "dataset",
    "dataset_version": "1.1",
    "tables": [
@@ -55999,7 +56214,7 @@
     }
    ],
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-1381",
@@ -58754,7 +58969,7 @@
    "category": "Time and structure",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/EHRSHOT-T008/",
    "title": "60% of inpatient-visit ends lie inside a longer inpatient visit, whose diagnoses then fall 'after discharge'",
-   "statement": "An aggregate check of an OMOP_MEDS 0.8.0 build (counts below 10 suppressed) found 80% of Visit//IP visits on a single day and 33,096 discharge rows (a subject and a Visit//IP or Visit//ERIP end time). 60.5% of the rows lie strictly inside a longer IP or ERIP visit of the same subject. For 51% that enclosing visit ends 1 to 365 days later, a median of 5 days. Only about a third (32.9%) are multi-day visits not nested in another. With billing_leak_guard, the diagnoses billed for the enclosing stay sit at its end. A task triggered at the inner visit's end therefore finds the same hospitalisation's diagnoses in its 'after discharge' window and counts them as new. MEDS-DEV lists no task that uses hospital_discharge on EHRShot-OMOP for this reason. Its README attributes the 1.1-1.7 times more new-diagnosis positives under OMOP_MEDS 0.7.0 to this placement.",
+   "statement": "An aggregate check of an OMOP_MEDS 0.8.0 build (counts below 10 suppressed) found 80% of Visit//IP visits on a single day and 33,096 discharge rows (a subject and a Visit//IP or Visit//ERIP end time). 60.5% of the rows lie strictly inside a longer IP or ERIP visit of the same subject. For 51% that enclosing visit ends 1 to 365 days later, a median of 5 days. Only about a third (32.9%) are multi-day visits not nested in another. With billing_leak_guard, the diagnoses billed for the enclosing stay sit at its end. A task triggered at the inner visit's end therefore finds the same hospitalisation's diagnoses in its 'after discharge' window and counts them as new. MEDS-DEV lists no task that uses hospital_discharge on EHRShot-OMOP for this reason. Its README attributes the 1.1-1.7 times more new-diagnosis positives under OMOP_MEDS 0.7.0 to this placement. On the same build, a diagnosis of a visit already open at the trigger falls in the (1 d, 365 d] window for 53.3% of the rows. ACES can express a cleaner trigger (MEDS-DEV#690): the end of an IP or ERIP visit with a discharge summary (LOINC//18842-5) at the same timestamp, which works because billing_leak_guard moves a discharge summary to its visit's end. It keeps 9,381 rows, fewer than 10 of them inside a visit that ends more than a day later, and an open visit's diagnosis reaches the window for 2.8% of them, as for an ideal list of stays (3.0%). It keeps 79% of the multi-day, non-nested stays, unevenly across years (EHRSHOT-T009).",
    "scope": "dataset",
    "dataset_version": "v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0",
    "etl_version": "OMOP_MEDS 0.8.0",
@@ -58773,10 +58988,12 @@
    "affects_tasks": [
     "new_diagnosis/after_discharge"
    ],
-   "mitigation": "Do not trigger on Visit//IP|ERIP//end alone. Keep only discharges not nested in a longer inpatient visit, or require the window to start after the end of any enclosing visit. With prefer_source, use Stanford's source visit types to keep hospital encounters.",
+   "mitigation": "Do not trigger on Visit//IP|ERIP//end alone. Keep only discharges not nested in a longer inpatient visit, or require the window to start after the end of any enclosing visit. With prefer_source, use Stanford's source visit types to keep hospital encounters. Without it, use hospital_discharge: and(Visit//(IP|ERIP)//end, LOINC//18842-5) (MEDS-DEV#690) and accept the loss of stays whose summary was signed after the visit end.",
    "supported_by": [
     "EV-1703",
-    "EV-1704"
+    "EV-1704",
+    "EV-1717",
+    "EV-1718"
    ],
    "related": [
     {
@@ -58797,7 +59014,7 @@
     }
    ],
    "verification": "inferred",
-   "date_checked": "2026-12-19",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-1703",
@@ -58818,6 +59035,26 @@
      "source_date": "2026-12-19",
      "accessed": "2026-12-19",
      "summary": "With the billing guard the new-diagnosis-after-discharge tasks have 1.1 to 1.7 times as many positives: 'a diagnosis billed for a stay now sits at the stay's end, likely after the discharges of the same-day inpatient appointments inside the stay'."
+    },
+    {
+     "id": "EV-1717",
+     "type": "issue",
+     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/690",
+     "title": "MEDS-DEV#690: EHRShot-OMOP: a hospital_discharge predicate that avoids nested and same-day inpatient visits",
+     "source": "Medical-Event-Data-Standard/MEDS-DEV",
+     "source_date": "2026-12-20",
+     "accessed": "2026-12-20",
+     "summary": "Proposes and(Visit//(IP|ERIP)//end, LOINC//18842-5); on an OMOP_MEDS 0.8.0 build it gives 9,381 rows instead of 33,096, fewer than 10 rows still inside a visit ending more than a day later (51.0% before), an open visit's diagnosis in a later window for 2.8% (53.3% before; ideal stay list 3.0%), and keeps 79% of real stays (93-95% from 2017, 42-73% before 2014). Open. The discharge-summary trigger keeps 79% of real stays: 93-95% from 2017, 42-73% before 2014, 'when summaries were often signed later'."
+    },
+    {
+     "id": "EV-1718",
+     "type": "code",
+     "url": "https://github.com/rvandewater/OMOP_MEDS/blob/d29bc179bd31fb1f318eb9fb3edcb2a4b0c63b68/src/OMOP_MEDS/configs/pre_MEDS/common.yaml#L12-L24",
+     "title": "OMOP_MEDS 0.8.0 configs/pre_MEDS/common.yaml (known_at_visit_end, billing_leak_guard)",
+     "source": "rvandewater/OMOP_MEDS",
+     "source_date": "2026-12-19",
+     "accessed": "2026-12-20",
+     "summary": "Rows known only at their visit's end are moved by billing_leak_guard (on by default) to max(event time, visit end) when their visit has an end; the type concepts include 32824 'EHR discharge summary', and the list (line 232) includes 44814637 'Note Type: Discharge summary'. Discharge summaries are among the rows moved to max(event time, visit end), so a summary dated after the visit end stays where it is."
     }
    ],
    "limits_capabilities": [
@@ -58866,6 +59103,76 @@
      "accessed": "2026-12-09",
      "summary": "move_billing_codes docstring and the list of Clarity billing tables (pat_enc_dx, hsp_acct_dx_list, arpb_transactions). move_to_day_end and _move_date_to_end. move_visit_start_to_first_event_start docstring. move_pre_birth. move_billing_codes. Billing codes at visit start in the Stanford OMOP extract."
     }
+   ]
+  },
+  {
+   "id": "EHRSHOT-T009",
+   "dataset": "EHRSHOT",
+   "dataset_title": "EHRSHOT",
+   "category": "Time and structure",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/EHRSHOT-T009/",
+   "title": "A fifth of inpatient stays have their discharge summary signed after the stay ends, most often in the early years",
+   "statement": "An aggregate check of an OMOP_MEDS 0.8.0 build (counts below 10 suppressed) took as reference the 10,903 IP or ERIP visits that span more than one calendar day and lie inside no other inpatient visit. 8,588 (79%) have a discharge summary note (LOINC//18842-5) exactly at the visit end, where billing_leak_guard puts a summary written by then. Of the other 2,315, 82.5% have a summary on the same visit dated after the visit end (signed later) and 17.5% have none. The share with a summary at the end rises with the (shifted) calendar year: 42% in 2008, 61-73% in 2009-2013, 77-83% in 2014-2016 and 93-95% from 2017. Kept and missed stays have the same length (median 4.1 vs 3.9 days) and the same ERIP share (40%). Note timing therefore reflects documentation practice that changed over the record. A cohort that needs the discharge summary at the stay's end (the trigger of MEDS-DEV#690, EHRSHOT-T008) under-represents early years, and a model that uses note events sees a summary later in early stays.",
+   "scope": "dataset",
+   "dataset_version": "v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0",
+   "etl_version": "OMOP_MEDS 0.8.0",
+   "observed_in": [
+    "OMOP_MEDS@v0.8.0"
+   ],
+   "tables": [
+    "note",
+    "visit_occurrence"
+   ],
+   "tags": [
+    "quality:source-system-change",
+    "time:charttime-vs-storetime",
+    "structure:stay-definition"
+   ],
+   "severity": "low",
+   "affects_tasks": [
+    "new_diagnosis/after_discharge"
+   ],
+   "mitigation": "When the discharge-summary trigger is used, report the cohort's calendar-year mix and do not compare early-year and late-year prevalence; do not read a missing summary at the visit end as a short or non-inpatient visit.",
+   "supported_by": [
+    "EV-1717",
+    "EV-1718"
+   ],
+   "related": [
+    {
+     "id": "EHRSHOT-T008",
+     "relation": "related_to"
+    },
+    {
+     "id": "EHRSHOT-T004",
+     "relation": "related_to"
+    }
+   ],
+   "verification": "inferred",
+   "date_checked": "2026-12-20",
+   "evidence": [
+    {
+     "id": "EV-1717",
+     "type": "issue",
+     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/690",
+     "title": "MEDS-DEV#690: EHRShot-OMOP: a hospital_discharge predicate that avoids nested and same-day inpatient visits",
+     "source": "Medical-Event-Data-Standard/MEDS-DEV",
+     "source_date": "2026-12-20",
+     "accessed": "2026-12-20",
+     "summary": "Proposes and(Visit//(IP|ERIP)//end, LOINC//18842-5); on an OMOP_MEDS 0.8.0 build it gives 9,381 rows instead of 33,096, fewer than 10 rows still inside a visit ending more than a day later (51.0% before), an open visit's diagnosis in a later window for 2.8% (53.3% before; ideal stay list 3.0%), and keeps 79% of real stays (93-95% from 2017, 42-73% before 2014). Open. The discharge-summary trigger keeps 79% of real stays: 93-95% from 2017, 42-73% before 2014, 'when summaries were often signed later'."
+    },
+    {
+     "id": "EV-1718",
+     "type": "code",
+     "url": "https://github.com/rvandewater/OMOP_MEDS/blob/d29bc179bd31fb1f318eb9fb3edcb2a4b0c63b68/src/OMOP_MEDS/configs/pre_MEDS/common.yaml#L12-L24",
+     "title": "OMOP_MEDS 0.8.0 configs/pre_MEDS/common.yaml (known_at_visit_end, billing_leak_guard)",
+     "source": "rvandewater/OMOP_MEDS",
+     "source_date": "2026-12-19",
+     "accessed": "2026-12-20",
+     "summary": "Rows known only at their visit's end are moved by billing_leak_guard (on by default) to max(event time, visit end) when their visit has an end; the type concepts include 32824 'EHR discharge summary', and the list (line 232) includes 44814637 'Note Type: Discharge summary'. Discharge summaries are among the rows moved to max(event time, visit end), so a summary dated after the visit end stays where it is."
+    }
+   ],
+   "limits_capabilities": [
+    "hospital_discharge"
    ]
   },
   {

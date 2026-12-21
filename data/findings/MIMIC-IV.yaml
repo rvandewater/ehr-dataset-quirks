@@ -404,8 +404,11 @@ findings:
     earliest admissions.deathtime, else at midnight of dod; the lag therefore comes from deathtime values later
     than dischtime, which the MIMIC documentation describes as discrepancies between the two administratively entered
     times. An aggregate check of a full MIMIC-IV 3.1 build with MIMIC-IV-MEDS 0.5.0 (counts below 10 suppressed)
-    found 11,721 HOSPITAL_DISCHARGE//DIED events. Only 11,376 discharges of any kind have a MEDS_DEATH at or before
-    them, so at least 345 DIED discharges (2.9%) have none, and 1,425 discharges have a death within the next day.
+    found 11,721 HOSPITAL_DISCHARGE//DIED events. 10,955 of them have a MEDS_DEATH at or before the discharge, 754
+    have it later (722 of these 1-24 hours later) and 12 have none, so 766 DIED discharges (6.5%) are missed by
+    a window that ends at the first of discharge or MEDS_DEATH. A task triggered at discharge that excludes 'death
+    at or before the trigger' keeps the same 766 in-hospital deaths as rows; 96 of them even have a later admission.
+    Another 421 discharges with a disposition other than DIED have a MEDS_DEATH at or before them.
   scope: meds-dev
   dataset_version: '3.1'
   etl_version: 0.4.0 (MEDS-DEV pin; MEDS-DEV commit ec07466)
@@ -423,7 +426,7 @@ findings:
   - {id: MIMIC-IV-L009, relation: related_to}
   - {id: MIMIC-IV-L010, relation: related_to}
   verification: verified
-  date_checked: '2026-12-19'
+  date_checked: '2026-12-20'
 - id: MIMIC-IV-L008
   title: >-
     Date of death comes from hospital records and the Massachusetts death registry, censored one year after the

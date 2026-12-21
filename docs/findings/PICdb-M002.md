@@ -28,7 +28,7 @@ The paper states that the vendors of the nursing systems and EMR systems changed
 
 ## The same problem elsewhere
 
-Other datasets with findings under [`quality:source-system-change`](../problems/quality/source-system-change.md) (6):
+Other datasets with findings under [`quality:source-system-change`](../problems/quality/source-system-change.md) (7):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-I002](MIMIC-IV-I002.md) v3.0 (July 2024) added 2020-2022 stays and grew the cohort from 299,712 to 364,627 patients; [MIMIC-IV-M009](MIMIC-IV-M009.md) eMAR (medication administration) exists only after the system's roll-out; sources disagree on when that was; [MIMIC-IV-M010](MIMIC-IV-M010.md) Reported: most 2020-2022 ICU stays have no inputevents, ingredientevents or procedureevents rows
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-M004](MIMIC-III-M004.md) CareVue and MetaVision use disjoint item ids for the same concept, and CareVue has extra free-text duplicates; [MIMIC-III-E002](MIMIC-III-E002.md) The full-MIMIC-III and CareVue builds use identical event definitions; only the source bucket and dataset name differ; [MIMIC-III-M005](MIMIC-III-M005.md) CareVue inputs have a single charttime, asynchronous amounts and rates, and many rows with neither; [MIMIC-III-T002](MIMIC-III-T002.md) The admission year is not available; the charting system is the only public proxy for calendar period; and 3 more
@@ -36,6 +36,7 @@ Other datasets with findings under [`quality:source-system-change`](../problems/
 - [AmsterdamUMCdb](../datasets/AUMCdb.md): [AUMCdb-C003](AUMCdb-C003.md) One clinical concept is spread over several items: manual versus interfaced entry, lab versus blood-gas analyser, renamed items; [AUMCdb-T008](AUMCdb-T008.md) Device data are hourly, nurse-validated values for earlier patients and unvalidated 1-minute values for later ones; [AUMCdb-T009](AUMCdb-T009.md) Medium care data are incomplete for 2003-2009: the MCU initially did not use the ICU's electronic system; [AUMCdb-T010](AUMCdb-T010.md) The first and last years are partial: 713 admissions in 2003 and 339 in 2016, against 1,400 to 2,500 in other years
 - [HiRID](../datasets/HiRID.md): [HiRID-T002](HiRID-T002.md) Units were rewritten to the latest unit in use so that the admission period cannot be inferred
 - [MOVER](../datasets/MOVER.md): [MOVER-I003](MOVER-I003.md) MOVER is two unlinked datasets: EPIC (2017-2022) and SIS (2015-2017); the MEDS ETL and MEDS-DEV cover EPIC only
+- [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-T009](EHRSHOT-T009.md) A fifth of inpatient stays have their discharge summary signed after the stay ends, most often in the early years
 - *This dataset*: [PICdb-M001](PICdb-M001.md)
 
 ## Record

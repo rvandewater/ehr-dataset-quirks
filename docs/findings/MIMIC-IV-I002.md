@@ -58,7 +58,7 @@ Other datasets with findings under [`identity:version-change`](../problems/ident
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-I001](MEDS-DEV-I001.md) MEDS-DEV at commit ec07466: 252 task files, 19 dataset folders, ACES 0.8.2 and meds 0.4.1 pinned
 - *This dataset*: [MIMIC-IV-I007](MIMIC-IV-I007.md), [MIMIC-IV-I008](MIMIC-IV-I008.md), [MIMIC-IV-I003](MIMIC-IV-I003.md), [MIMIC-IV-I004](MIMIC-IV-I004.md), [MIMIC-IV-I005](MIMIC-IV-I005.md), [MIMIC-IV-I001](MIMIC-IV-I001.md), [MIMIC-IV-I006](MIMIC-IV-I006.md)
 
-Other datasets with findings under [`quality:source-system-change`](../problems/quality/source-system-change.md) (6):
+Other datasets with findings under [`quality:source-system-change`](../problems/quality/source-system-change.md) (7):
 
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-M004](MIMIC-III-M004.md) CareVue and MetaVision use disjoint item ids for the same concept, and CareVue has extra free-text duplicates; [MIMIC-III-E002](MIMIC-III-E002.md) The full-MIMIC-III and CareVue builds use identical event definitions; only the source bucket and dataset name differ; [MIMIC-III-M005](MIMIC-III-M005.md) CareVue inputs have a single charttime, asynchronous amounts and rates, and many rows with neither; [MIMIC-III-T002](MIMIC-III-T002.md) The admission year is not available; the charting system is the only public proxy for calendar period; and 3 more
 - [eICU-CRD](../datasets/eICU.md): [eICU-M001](eICU-M001.md) What is recorded depends on each hospital's interfaces: absence of data is not absence of care
@@ -66,6 +66,7 @@ Other datasets with findings under [`quality:source-system-change`](../problems/
 - [HiRID](../datasets/HiRID.md): [HiRID-T002](HiRID-T002.md) Units were rewritten to the latest unit in use so that the admission period cannot be inferred
 - [MOVER](../datasets/MOVER.md): [MOVER-I003](MOVER-I003.md) MOVER is two unlinked datasets: EPIC (2017-2022) and SIS (2015-2017); the MEDS ETL and MEDS-DEV cover EPIC only
 - [PIC](../datasets/PICdb.md): [PICdb-M001](PICdb-M001.md) Table coverage varies widely by admission: outputs 11.7%, symptoms 6.7%, inputs 41.1%, prescriptions 51.5%; [PICdb-M002](PICdb-M002.md) Nursing and EMR system vendors changed during the collection period
+- [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-T009](EHRSHOT-T009.md) A fifth of inpatient stays have their discharge summary signed after the stay ends, most often in the early years
 - *This dataset*: [MIMIC-IV-M009](MIMIC-IV-M009.md), [MIMIC-IV-M010](MIMIC-IV-M010.md)
 
 ## Record

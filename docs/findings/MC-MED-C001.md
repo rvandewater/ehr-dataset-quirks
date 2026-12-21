@@ -10,9 +10,11 @@ tags:
 
 # MC-MED-C001: The visit diagnosis is given in both ICD-9-CM and ICD-10-CM; the ETL emits both, so each diagnosis appears twice
 
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · checked 2026-12-09
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · checked 2026-12-20
 
-Dx_ICD9 and Dx_ICD10 are parallel columns for the same primary visit diagnosis (the data are from 2020-2022, so ICD-9 is a mapped code, not a coding era). The ETL emits one event per listed code in each column: up to four ED_DIAGNOSIS//ICD//10CM//&lt;code> and four ED_DIAGNOSIS//ICD//9CM//&lt;code> events per visit, dotted. PMH codes are ICD-10 ('Dx10') or ICD-9 ('Dx9') per row (754,115 vs 1,226 rows). A predicate should match both editions or deliberately one; counting diagnosis events double-counts.
+Dx_ICD9 and Dx_ICD10 are parallel columns for the same primary visit diagnosis (the data are from 2020-2022, so ICD-9 is a mapped code, not a coding era). The ETL emits one event per listed code in each column: up to four ED_DIAGNOSIS//ICD//10CM//&lt;code> and four ED_DIAGNOSIS//ICD//9CM//&lt;code> events per visit, dotted. PMH codes are ICD-10 ('Dx10') or ICD-9 ('Dx9') per row (754,115 vs 1,226 rows). A predicate should match both editions or deliberately one; counting diagnosis events double-counts. The two editions are not equivalent for a reviewed code list. An aggregate check of a full 0.4.0 build (counts below 10 suppressed) found both editions on 99.98% of the 118,045 visits with a diagnosis, all at one time; 93.6% of visits have the same number of codes in both, as expected of a crosswalk. Over 234 reviewed ICD-10-CM/ICD-9-CM phenotype lists, 5.9% of the visits a list matches match only through its ICD-9-CM part, for 15 lists over a quarter (cerebrovascular disease 66%, jaundice 52%). Such a visit's own ICD-10-CM code is outside the list: the mapped ICD-9-CM code is broader and re-admits diagnoses the ICD-10-CM list leaves out on purpose.
+
+**Mitigation.** Label on the ICD-10-CM codes only (the coded edition of 2020-2022); use the ICD-9-CM codes, if at all, only to widen a history exclusion.
 
 | | |
 |---|---|

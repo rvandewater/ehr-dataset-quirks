@@ -44,7 +44,7 @@ Limits these capabilities for defining tasks on this dataset:
 - Related: [eICU-L007](eICU-L007.md) ([eICU-CRD](../datasets/eICU.md)) CAREPLAN_EOL is stamped at the end-of-life discussion time, usually long before it was saved
 - Related: [eICU-L008](eICU-L008.md) ([eICU-CRD](../datasets/eICU.md)) MEDICATION//START is stamped at drugStartOffset, which precedes the order entry in about half of orders
 - Related: [eICU-M007](eICU-M007.md) ([eICU-CRD](../datasets/eICU.md)) Ventilation episodes (respiratoryCare) are not mapped; ventilation must be inferred from charting
-- Related: [eICU-L015](eICU-L015.md) ([eICU-CRD](../datasets/eICU.md)) Events can be stamped after the stay ends, mostly planned medication stop times
+- Related: [eICU-L015](eICU-L015.md) ([eICU-CRD](../datasets/eICU.md)) Events can be stamped after the stay ends: 7.3% of stays have records more than a day after their own discharge
 
 Other datasets with findings under [`time:placeholder-timestamps`](../problems/time/placeholder-timestamps.md) (18):
 

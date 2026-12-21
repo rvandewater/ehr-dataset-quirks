@@ -90,7 +90,8 @@ findings:
     discharge offset from dtBaseline and emits every DIAGNOSIS//ICD//<code> at the HOSPITAL_DISCHARGE timestamp,
     so diagnoses are never visible during the stay and tie with the discharge event. This avoids in-stay leakage
     but means diagnosis-onset tasks cannot be defined, and a prediction made exactly at discharge may or may not
-    see them depending on how ties are handled.
+    see them depending on how ties are handled. An aggregate check of a full 0.7.0 build found all 35,682 diagnosis
+    events exactly at the discharge.
   scope: etl
   dataset_version: '1.1'
   etl_version: 0.7.0 (commit a7608bc)
@@ -103,7 +104,7 @@ findings:
   related:
   - {id: Zigong-L004, relation: related_to}
   verification: verified
-  date_checked: '2026-12-09'
+  date_checked: '2026-12-20'
 - id: Zigong-L004
   title: >-
     dtICD.Status_Discharge is 'dead' on every diagnosis of a patient who died; the ETL keeps it as an event column
@@ -300,7 +301,11 @@ findings:
     dtBaseline has one row per patient and v1.1 has exactly one admission per patient, so subject_id (PATIENT_ID)
     and hadm_id (INP_NO) group the same events. There is no prior history and no later admission, so readmission
     cannot be observed and subject-level splits equal stay-level splits. The landing page calls both keys 'unique
-    patient keys', while the paper says INP_NO identifies the hospital admission.
+    patient keys', while the paper says INP_NO identifies the hospital admission. An aggregate check of full Zigong-MEDS
+    0.6.0 and 0.7.0 builds (counts below 10 suppressed) found exactly one HOSPITAL_ADMISSION and one HOSPITAL_DISCHARGE
+    for each of the 2,790 subjects, all admissions at the 1970-01-01 pseudo-anchor (Zigong-T001). After the discharge
+    there are only follow-up vital status and SF-36 events, deaths (828 of the 1,274 MEDS_DEATH events, day precision)
+    and drug orders of the index stay for 28 subjects (Zigong-L010).
   scope: dataset
   dataset_version: '1.1'
   tables: [dtBaseline]
@@ -311,7 +316,7 @@ findings:
   related:
   - {id: Zigong-S004, relation: related_to}
   verification: verified
-  date_checked: '2026-12-09'
+  date_checked: '2026-12-20'
 - id: Zigong-T003
   title: No ICU admission time exists; only ICU discharge is recorded
   statement: >-

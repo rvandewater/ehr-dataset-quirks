@@ -8,7 +8,7 @@ description: 'The typed graph behind the site: node types, edge types, IRIs and 
 
 # Knowledge graph
 
-The site is a view of one typed graph with 4305 nodes and 19378 edges, built from the YAML files in `data/`. Every node has a page or an anchor on this site, and that URL is its IRI. The base URL is the `site_url` of `zensical.toml` (currently `https://www.rpvandewater.com/ehr-dataset-quirks/`); change it there and regenerate.
+The site is a view of one typed graph with 4314 nodes and 19443 edges, built from the YAML files in `data/`. Every node has a page or an anchor on this site, and that URL is its IRI. The base URL is the `site_url` of `zensical.toml` (currently `https://www.rpvandewater.com/ehr-dataset-quirks/`); change it there and regenerate.
 
 Exports: [`graph.json`](../api/graph.json) (nodes and edges), [`graph.jsonld`](../api/graph.jsonld) (JSON-LD), [`graph.nt`](../api/graph.nt) (N-Triples), [`context.jsonld`](../api/context.jsonld). The [graph view](visual.md) draws the graph interactively in the browser from `graph.json`, without external resources.
 
@@ -21,9 +21,9 @@ Exports: [`graph.json`](../api/graph.json) (nodes and edges), [`graph.jsonld`](.
 | <a id="ETL"></a>`ETL` | 19 | `schema:SoftwareSourceCode`, `q:ETL` | `etls/#<etl>` | A MEDS ETL repository. |
 | <a id="ETLRelease"></a>`ETLRelease` | 163 | `schema:SoftwareApplication`, `q:ETLRelease` | `etls/#<etl>-<version>` | A tagged release of an ETL (`HEAD` for unreleased code). |
 | <a id="Table"></a>`Table` | 293 | `q:Table` | `datasets/<id>/#table-<name>` | A source table or component named by a finding. |
-| <a id="Finding"></a>`Finding` | 1012 | `schema:Claim`, `q:Finding` | `findings/<ID>/` | A sourced statement about a dataset, its ETL or its MEDS-DEV entry. |
+| <a id="Finding"></a>`Finding` | 1015 | `schema:Claim`, `q:Finding` | `findings/<ID>/` | A sourced statement about a dataset, its ETL or its MEDS-DEV entry. |
 | <a id="Problem"></a>`Problem` | 57 | `skos:Concept`, `q:Problem` | `problems/<group>/<name>/` | A problem type; two levels (group, problem). |
-| <a id="Evidence"></a>`Evidence` | 1706 | `prov:Entity`, `q:Evidence` | `evidence/<dataset>/#EV-nnnn` | A source that was opened. |
+| <a id="Evidence"></a>`Evidence` | 1712 | `prov:Entity`, `q:Evidence` | `evidence/<dataset>/#EV-nnnn` | A source that was opened. |
 | <a id="Task"></a>`Task` | 294 | `q:Task` | `tasks/<name>/` | A MEDS-DEV task, or a task group (folder). |
 | <a id="Capability"></a>`Capability` | 572 | `skos:Concept`, `q:Capability` | `capabilities/<id>/` | Something a task needs from a dataset; MEDS-DEV predicates are capabilities. |
 | <a id="Reference"></a>`Reference` | 68 | `schema:CreativeWork`, `q:Reference` | `cite/#<key>` | A citation. |
@@ -32,16 +32,16 @@ Exports: [`graph.json`](../api/graph.json) (nodes and edges), [`graph.jsonld`](.
 
 | Edge | Count | RDF property | Meaning |
 |---|---|---|---|
-| <a id="about"></a>`about` | 3182 | `schema:about` | Finding is about a Dataset, a DatasetVersion or a Table. |
-| <a id="instanceOf"></a>`instance_of` | 2101 | `dcterms:subject` | Finding is an instance of a Problem. |
-| <a id="supportedBy"></a>`supported_by` | 3059 | `prov:wasDerivedFrom` | Finding is supported by an Evidence record. |
+| <a id="about"></a>`about` | 3194 | `schema:about` | Finding is about a Dataset, a DatasetVersion or a Table. |
+| <a id="instanceOf"></a>`instance_of` | 2110 | `dcterms:subject` | Finding is an instance of a Problem. |
+| <a id="supportedBy"></a>`supported_by` | 3071 | `prov:wasDerivedFrom` | Finding is supported by an Evidence record. |
 | <a id="contradictedBy"></a>`contradicted_by` | 27 | `q:contradictedBy` | An Evidence record disagrees with the Finding. |
-| <a id="affects"></a>`affects` | 1052 | `q:affects` | Finding threatens the validity of a MEDS-DEV Task (or of every task in a task group). |
-| <a id="limits"></a>`limits` | 1491 | `q:limits` | Finding limits a Capability on its dataset. |
-| <a id="observedIn"></a>`observed_in` | 550 | `q:observedIn` | Finding was observed in an ETL release. |
+| <a id="affects"></a>`affects` | 1061 | `q:affects` | Finding threatens the validity of a MEDS-DEV Task (or of every task in a task group). |
+| <a id="limits"></a>`limits` | 1494 | `q:limits` | Finding limits a Capability on its dataset. |
+| <a id="observedIn"></a>`observed_in` | 553 | `q:observedIn` | Finding was observed in an ETL release. |
 | <a id="introducedBy"></a>`introduced_by` | 36 | `q:introducedBy` | The behaviour was introduced by an ETL release. |
 | <a id="mitigatedBy"></a>`mitigated_by` | 10 | `q:mitigatedBy` | The problem was fixed or mitigated by an ETL release. |
-| <a id="relatedTo"></a>`related_to` | 984 | `schema:isRelatedTo` | Findings are closely related (symmetric). |
+| <a id="relatedTo"></a>`related_to` | 1001 | `schema:isRelatedTo` | Findings are closely related (symmetric). |
 | <a id="sameProblemAs"></a>`same_as` | 45 | `q:sameProblemAs` | The same problem in another dataset (symmetric). |
 | <a id="broader"></a>`broader` | 334 | `skos:broader` | Problem or task group one level up in the hierarchy. |
 | <a id="hasVersion"></a>`has_version` | 263 | `dcterms:hasVersion` | Dataset has a version; ETL has a release. |

@@ -48,7 +48,7 @@ Evidence: [EV-0407](../evidence/eICU.md#EV-0407) ([Medical-Event-Data-Standard/e
 
 The only data before the first ICU admission are laboratory results (negative offsets, up to years earlier). No outpatient, ward, diagnosis or medication history, and no comorbidities.
 
-Limited by: [AUMCdb-T006](../findings/AUMCdb-T006.md) Laboratory results from before the first ICU admission are included with negative offsets, up to years earlier; [AUMCdb-M002](../findings/AUMCdb-M002.md) No comorbidities, medical history or premorbid status; [AUMCdb-M007](../findings/AUMCdb-M007.md) ICU and medium care only: no ward, emergency department, operating room or post-ICU data, apart from pre-ICU lab results
+Limited by: [AUMCdb-T006](../findings/AUMCdb-T006.md) Laboratory results from before an ICU admission are included: up to years before the first, up to a month before later ones; [AUMCdb-M002](../findings/AUMCdb-M002.md) No comorbidities, medical history or premorbid status; [AUMCdb-M007](../findings/AUMCdb-M007.md) ICU and medium care only: no ward, emergency department, operating room or post-ICU data, apart from pre-ICU lab results
 
 Evidence: [EV-0443](../evidence/AUMCdb.md#EV-0443) ([AmsterdamUMC/AmsterdamUMCdb#96](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/96)), [EV-0472](../evidence/AUMCdb.md#EV-0472) ([AmsterdamUMC/AmsterdamUMCdb#77](https://github.com/AmsterdamUMC/AmsterdamUMCdb/issues/77))
 

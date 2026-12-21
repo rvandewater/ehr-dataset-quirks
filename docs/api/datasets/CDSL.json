@@ -899,7 +899,7 @@
    "category": "Information leakage",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/CDSL-L005/",
    "title": "Coded diagnoses, procedures and neoplasms have no time; stamped at discharge since 0.2.0 (1970-01-01 before)",
-   "statement": "diagnosis_er_02 and diagnosis_hosp_03 hold one row of ICD-10 diagnosis, ICD-10-PCS procedure and ICD-O-3 neoplasm slots per stay, without timestamps. Up to 0.1.0 the ETL stamped all of them at 1970-01-01 00:00, i.e. in the history of every prediction (including ventilation procedure codes). Since 0.2.0 they are at the hospital discharge time, tied with HOSPITAL_DISCHARGE and MEDS_DEATH at midnight. ED diagnoses and procedures are also at hospital discharge, later than they were known. Procedures cannot be used as in-stay inputs or timed outcomes.",
+   "statement": "diagnosis_er_02 and diagnosis_hosp_03 hold one row of ICD-10 diagnosis, ICD-10-PCS procedure and ICD-O-3 neoplasm slots per stay, without timestamps. Up to 0.1.0 the ETL stamped all of them at 1970-01-01 00:00, i.e. in the history of every prediction (including ventilation procedure codes). Since 0.2.0 they are at the hospital discharge time, tied with HOSPITAL_DISCHARGE and MEDS_DEATH at midnight. ED diagnoses and procedures are also at hospital discharge, later than they were known. Procedures cannot be used as in-stay inputs or timed outcomes. An aggregate check of a full 0.4.0 build found all 51,237 diagnosis events exactly at the hospital discharge, none before or after it.",
    "scope": "etl",
    "dataset_version": "1.0.0",
    "etl_version": "0.4.0 (commit 0993df8)",
@@ -937,7 +937,7 @@
     }
    ],
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-1186",
@@ -1143,7 +1143,7 @@
    "category": "Missing data",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/CDSL-M001/",
    "title": "One hospital stay per subject: no readmissions, no prior history, no outpatient data",
-   "statement": "Each subject is one COVID-19 hospitalisation with a median clinical record of 7.4 days. Earlier admissions exist only as two columns (ant_admission_date_in, ant_diag_inpat) that the ETL does not extract. Readmission, post-discharge and new-diagnosis tasks cannot be defined, and there is no pre-admission history to exclude prevalent disease. All MEDS-DEV readmission, new_diagnosis and disease_progression tasks are unlisted or never listed for CDSL.",
+   "statement": "Each subject is one COVID-19 hospitalisation with a median clinical record of 7.4 days. Earlier admissions exist only as two columns (ant_admission_date_in, ant_diag_inpat) that the ETL does not extract. Readmission, post-discharge and new-diagnosis tasks cannot be defined, and there is no pre-admission history to exclude prevalent disease. All MEDS-DEV readmission, new_diagnosis and disease_progression tasks are unlisted or never listed for CDSL. An aggregate check of full CDSL-MEDS 0.3.0 and 0.4.0 builds (counts below 10 suppressed) found exactly one HOSPITAL_ADMISSION and one HOSPITAL_DISCHARGE for each of the 4,479 subjects, no diagnosis or lab event more than a day after the discharge, and fewer than 10 subjects with a medication event there. 42 subjects have some event more than a day after the discharge; for 32 it is an ICU_DISCHARGE dated after the hospital discharge, an inconsistency between the two dates.",
    "scope": "dataset",
    "dataset_version": "1.0.0",
    "tags": [
@@ -1174,7 +1174,7 @@
     }
    ],
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-1162",

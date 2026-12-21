@@ -184,6 +184,7 @@
       "ALOTT-C003",
       "ALOTT-I003",
       "ALOTT-M004",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-S005",
       "ALOTT-T004",
@@ -317,7 +318,8 @@
       "EHRSHOT-T002",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -350,7 +352,8 @@
       "EHRSHOT-T002",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -485,6 +488,7 @@
       "INSPIRE-C004",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -1095,6 +1099,7 @@
       "ALOTT-C003",
       "ALOTT-I003",
       "ALOTT-M004",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-S005",
       "ALOTT-T004",
@@ -1213,7 +1218,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -1244,7 +1250,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -1362,6 +1369,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -1865,6 +1873,7 @@
       "ALOTT-T006",
       "ALOTT-C003",
       "ALOTT-M004",
+      "ALOTT-M007",
       "ALOTT-S005",
       "ALOTT-T004",
       "ALOTT-T005",
@@ -2086,6 +2095,7 @@
       "INSPIRE-C002",
       "INSPIRE-C004",
       "INSPIRE-E003",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -2498,6 +2508,7 @@
       "ALOTT-T006",
       "ALOTT-C003",
       "ALOTT-M004",
+      "ALOTT-M007",
       "ALOTT-S005",
       "ALOTT-T004",
       "ALOTT-T005",
@@ -2717,6 +2728,7 @@
       "INSPIRE-C002",
       "INSPIRE-C004",
       "INSPIRE-E003",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -3129,6 +3141,7 @@
       "ALOTT-T006",
       "ALOTT-C003",
       "ALOTT-M004",
+      "ALOTT-M007",
       "ALOTT-S005",
       "ALOTT-T004",
       "ALOTT-T005",
@@ -3348,6 +3361,7 @@
       "INSPIRE-C002",
       "INSPIRE-C004",
       "INSPIRE-E003",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -3761,6 +3775,7 @@
       "ALOTT-T006",
       "ALOTT-C003",
       "ALOTT-M004",
+      "ALOTT-M007",
       "ALOTT-S005",
       "ALOTT-T004",
       "ALOTT-T005",
@@ -3985,6 +4000,7 @@
       "INSPIRE-C001",
       "INSPIRE-C002",
       "INSPIRE-E003",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -4401,6 +4417,7 @@
       "ALOTT-T006",
       "ALOTT-C003",
       "ALOTT-M004",
+      "ALOTT-M007",
       "ALOTT-S005",
       "ALOTT-T004",
       "ALOTT-T005",
@@ -4621,6 +4638,7 @@
       "INSPIRE-C001",
       "INSPIRE-C002",
       "INSPIRE-E003",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -5037,6 +5055,7 @@
       "ALOTT-T006",
       "ALOTT-C003",
       "ALOTT-M004",
+      "ALOTT-M007",
       "ALOTT-S005",
       "ALOTT-T004",
       "ALOTT-T005",
@@ -5257,6 +5276,7 @@
       "INSPIRE-C001",
       "INSPIRE-C002",
       "INSPIRE-E003",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -5766,6 +5786,7 @@
       "ALOTT-C003",
       "ALOTT-I003",
       "ALOTT-M004",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-S005",
       "ALOTT-T004",
@@ -5899,7 +5920,8 @@
       "EHRSHOT-T007",
       "EHRSHOT-T008",
       "EHRSHOT-C008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -5933,7 +5955,8 @@
       "EHRSHOT-T007",
       "EHRSHOT-T008",
       "EHRSHOT-C008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -6068,6 +6091,7 @@
       "INSPIRE-C004",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -6625,6 +6649,7 @@
       "ALOTT-T006",
       "ALOTT-C003",
       "ALOTT-M004",
+      "ALOTT-M007",
       "ALOTT-S005",
       "ALOTT-T004",
       "ALOTT-T005",
@@ -6839,6 +6864,7 @@
       "INSPIRE-C002",
       "INSPIRE-C004",
       "INSPIRE-E003",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -7244,6 +7270,7 @@
       "ALOTT-T006",
       "ALOTT-C003",
       "ALOTT-M004",
+      "ALOTT-M007",
       "ALOTT-S005",
       "ALOTT-T004",
       "ALOTT-T005",
@@ -7454,6 +7481,7 @@
       "INSPIRE-C002",
       "INSPIRE-C004",
       "INSPIRE-E003",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -7859,6 +7887,7 @@
       "ALOTT-T006",
       "ALOTT-C003",
       "ALOTT-M004",
+      "ALOTT-M007",
       "ALOTT-S005",
       "ALOTT-T004",
       "ALOTT-T005",
@@ -8069,6 +8098,7 @@
       "INSPIRE-C002",
       "INSPIRE-C004",
       "INSPIRE-E003",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -8527,6 +8557,7 @@
       "ALOTT-C003",
       "ALOTT-I003",
       "ALOTT-M004",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-S005",
       "ALOTT-T004",
@@ -8644,7 +8675,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -8673,7 +8705,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -8791,6 +8824,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -9393,6 +9427,7 @@
       "ALOTT-T006",
       "ALOTT-C003",
       "ALOTT-M004",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-S004",
       "ALOTT-S005",
@@ -9535,7 +9570,8 @@
       "EHRSHOT-T007",
       "EHRSHOT-T008",
       "EHRSHOT-C008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 4
     },
@@ -9571,7 +9607,8 @@
       "EHRSHOT-T007",
       "EHRSHOT-T008",
       "EHRSHOT-C008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 4
     },
@@ -9719,6 +9756,7 @@
       "INSPIRE-C004",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -10404,6 +10442,7 @@
       "ALOTT-C003",
       "ALOTT-I003",
       "ALOTT-M004",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-S005",
       "ALOTT-T004",
@@ -10537,7 +10576,8 @@
       "EHRSHOT-T007",
       "EHRSHOT-T008",
       "EHRSHOT-C003",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -10571,7 +10611,8 @@
       "EHRSHOT-T007",
       "EHRSHOT-T008",
       "EHRSHOT-C003",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -10710,6 +10751,7 @@
       "INSPIRE-C004",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -11270,6 +11312,7 @@
       "ALOTT-T006",
       "ALOTT-C003",
       "ALOTT-M004",
+      "ALOTT-M007",
       "ALOTT-S005",
       "ALOTT-T004",
       "ALOTT-T005",
@@ -11486,6 +11529,7 @@
       "INSPIRE-C002",
       "INSPIRE-C004",
       "INSPIRE-E003",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -11894,6 +11938,7 @@
       "ALOTT-T006",
       "ALOTT-C003",
       "ALOTT-M004",
+      "ALOTT-M007",
       "ALOTT-S005",
       "ALOTT-T004",
       "ALOTT-T005",
@@ -12108,6 +12153,7 @@
       "INSPIRE-C002",
       "INSPIRE-C004",
       "INSPIRE-E003",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -12515,6 +12561,7 @@
       "ALOTT-T006",
       "ALOTT-C003",
       "ALOTT-M004",
+      "ALOTT-M007",
       "ALOTT-S005",
       "ALOTT-T004",
       "ALOTT-T005",
@@ -12729,6 +12776,7 @@
       "INSPIRE-C002",
       "INSPIRE-C004",
       "INSPIRE-E003",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -13190,6 +13238,7 @@
       "ALOTT-C003",
       "ALOTT-I003",
       "ALOTT-M004",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-S005",
       "ALOTT-T004",
@@ -13307,7 +13356,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -13336,7 +13386,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -13454,6 +13505,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -14051,6 +14103,7 @@
       "ALOTT-C003",
       "ALOTT-I003",
       "ALOTT-M004",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-S005",
       "ALOTT-T004",
@@ -14183,7 +14236,8 @@
       "EHRSHOT-T002",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -14218,7 +14272,8 @@
       "EHRSHOT-T002",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -14357,6 +14412,7 @@
       "INSPIRE-C004",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -14972,6 +15028,7 @@
       "ALOTT-C003",
       "ALOTT-I003",
       "ALOTT-M004",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-S005",
       "ALOTT-T004",
@@ -15088,7 +15145,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -15117,7 +15175,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -15235,6 +15294,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -15834,6 +15894,7 @@
       "ALOTT-C003",
       "ALOTT-I003",
       "ALOTT-M004",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-S005",
       "ALOTT-T004",
@@ -15964,7 +16025,8 @@
       "EHRSHOT-T002",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -15997,7 +16059,8 @@
       "EHRSHOT-T002",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -16132,6 +16195,7 @@
       "INSPIRE-C004",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -16689,6 +16753,7 @@
       "ALOTT-T006",
       "ALOTT-C003",
       "ALOTT-M004",
+      "ALOTT-M007",
       "ALOTT-S005",
       "ALOTT-T004",
       "ALOTT-T005",
@@ -16898,6 +16963,7 @@
       "INSPIRE-C002",
       "INSPIRE-C004",
       "INSPIRE-E003",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -17303,6 +17369,7 @@
       "ALOTT-T006",
       "ALOTT-C003",
       "ALOTT-M004",
+      "ALOTT-M007",
       "ALOTT-S005",
       "ALOTT-T004",
       "ALOTT-T005",
@@ -17508,6 +17575,7 @@
       "INSPIRE-C002",
       "INSPIRE-C004",
       "INSPIRE-E003",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -17913,6 +17981,7 @@
       "ALOTT-T006",
       "ALOTT-C003",
       "ALOTT-M004",
+      "ALOTT-M007",
       "ALOTT-S005",
       "ALOTT-T004",
       "ALOTT-T005",
@@ -18118,6 +18187,7 @@
       "INSPIRE-C002",
       "INSPIRE-C004",
       "INSPIRE-E003",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -18576,6 +18646,7 @@
       "ALOTT-C003",
       "ALOTT-I003",
       "ALOTT-M004",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-S005",
       "ALOTT-T004",
@@ -18692,7 +18763,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -18721,7 +18793,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -18839,6 +18912,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -19408,6 +19482,7 @@
       "ALOTT-I003",
       "ALOTT-M004",
       "ALOTT-M006",
+      "ALOTT-M007",
       "ALOTT-S005",
       "ALOTT-T005",
       "ALOTT-C001",
@@ -19528,7 +19603,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T002",
       "EHRSHOT-T008",
-      "EHRSHOT-M007"
+      "EHRSHOT-M007",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 4
     },
@@ -19560,7 +19636,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T002",
       "EHRSHOT-T008",
-      "EHRSHOT-M007"
+      "EHRSHOT-M007",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 4
     },
@@ -19693,6 +19770,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -20323,6 +20401,7 @@
       "ALOTT-C003",
       "ALOTT-I003",
       "ALOTT-M004",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-S005",
       "ALOTT-T004",
@@ -20458,7 +20537,8 @@
       "EHRSHOT-T007",
       "EHRSHOT-T008",
       "EHRSHOT-I004",
-      "EHRSHOT-M007"
+      "EHRSHOT-M007",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -20492,7 +20572,8 @@
       "EHRSHOT-T007",
       "EHRSHOT-T008",
       "EHRSHOT-I004",
-      "EHRSHOT-M007"
+      "EHRSHOT-M007",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -20628,6 +20709,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -21295,6 +21377,7 @@
       "ALOTT-I003",
       "ALOTT-M004",
       "ALOTT-M006",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-S005",
       "ALOTT-T004",
@@ -21430,7 +21513,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T002",
       "EHRSHOT-T008",
-      "EHRSHOT-M007"
+      "EHRSHOT-M007",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -21464,7 +21548,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T002",
       "EHRSHOT-T008",
-      "EHRSHOT-M007"
+      "EHRSHOT-M007",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -21605,6 +21690,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -22285,6 +22371,7 @@
       "ALOTT-I003",
       "ALOTT-M004",
       "ALOTT-M006",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-S005",
       "ALOTT-T004",
@@ -22422,7 +22509,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T002",
       "EHRSHOT-T008",
-      "EHRSHOT-M007"
+      "EHRSHOT-M007",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -22456,7 +22544,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T002",
       "EHRSHOT-T008",
-      "EHRSHOT-M007"
+      "EHRSHOT-M007",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -22597,6 +22686,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M005",
       "INSPIRE-M006",
       "INSPIRE-M008",
@@ -23226,6 +23316,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -23466,6 +23557,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -23973,6 +24065,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -24213,6 +24306,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -24719,6 +24813,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -24953,6 +25048,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -25458,6 +25554,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -25702,6 +25799,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -26201,6 +26299,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -26413,6 +26512,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -26872,6 +26972,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -27086,6 +27187,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -27556,6 +27658,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -27768,6 +27871,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -28229,6 +28333,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -28445,6 +28550,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -28921,6 +29027,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -29155,6 +29262,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -29661,6 +29769,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -29879,6 +29988,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -30350,6 +30460,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -30588,6 +30699,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -31087,6 +31199,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -31311,6 +31424,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -31778,6 +31892,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -31996,6 +32111,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -32457,6 +32573,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -32673,6 +32790,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -33135,6 +33253,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -33351,6 +33470,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -33817,6 +33937,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -34057,6 +34178,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -34564,6 +34686,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -34800,6 +34923,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -35303,6 +35427,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -35517,6 +35642,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -35983,6 +36109,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -36197,6 +36324,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -36660,6 +36788,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -36881,6 +37010,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -37350,6 +37480,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -37571,6 +37702,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -38037,6 +38169,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -38253,6 +38386,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -38726,6 +38860,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -38960,6 +39095,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -39461,6 +39597,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -39681,6 +39818,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -40143,6 +40281,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -40365,6 +40504,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -40829,6 +40969,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -41049,6 +41190,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -41515,6 +41657,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -41759,6 +41902,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -42262,6 +42406,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -42482,6 +42627,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -42948,6 +43094,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -43168,6 +43315,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -43629,6 +43777,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -43851,6 +44000,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -44324,6 +44474,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -44540,6 +44691,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -45009,6 +45161,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -45223,6 +45376,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -45692,6 +45846,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -45908,6 +46063,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -46383,6 +46539,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -46621,6 +46778,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -47120,6 +47278,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -47338,6 +47497,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -47799,6 +47959,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -48014,6 +48175,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -48481,6 +48643,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -48693,6 +48856,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -49151,6 +49315,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -49369,6 +49534,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -49830,6 +49996,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -50046,6 +50213,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -50501,6 +50669,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -50717,6 +50886,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -51181,6 +51351,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -51397,6 +51568,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -51872,6 +52044,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -52106,6 +52279,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -52608,6 +52782,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -52824,6 +52999,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -53297,6 +53473,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -53531,6 +53708,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -54033,6 +54211,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -54251,6 +54430,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -54722,6 +54902,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -54960,6 +55141,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -55460,6 +55642,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -55678,6 +55861,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -56153,6 +56337,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -56391,6 +56576,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -56896,6 +57082,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -57118,6 +57305,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -57586,6 +57774,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -57798,6 +57987,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -58262,6 +58452,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -58481,6 +58672,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -58951,6 +59143,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -59174,6 +59367,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -59648,6 +59842,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -59866,6 +60061,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -60328,6 +60524,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -60546,6 +60743,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -61010,6 +61208,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -61226,6 +61425,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -61702,6 +61902,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -61936,6 +62137,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -62439,6 +62641,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -62655,6 +62858,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -63128,6 +63332,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -63362,6 +63567,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -63863,6 +64069,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -64084,6 +64291,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -64551,6 +64759,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -64769,6 +64978,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -65241,6 +65451,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -65479,6 +65690,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -65984,6 +66196,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -66202,6 +66415,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -66671,6 +66885,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -66890,6 +67105,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -67350,6 +67566,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -67570,6 +67787,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -68049,6 +68267,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -68283,6 +68502,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -68787,6 +69007,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -69027,6 +69248,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -69524,6 +69746,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -69746,6 +69969,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -70212,6 +70436,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -70434,6 +70659,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -70900,6 +71126,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -71118,6 +71345,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -71660,7 +71888,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -71688,7 +71917,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -72329,7 +72559,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 4
     },
@@ -72356,7 +72587,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 4
     },
@@ -72992,7 +73224,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 4
     },
@@ -73017,7 +73250,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 4
     },
@@ -73560,6 +73794,7 @@
       "ALOTT-T003",
       "ALOTT-I003",
       "ALOTT-M006",
+      "ALOTT-M007",
       "ALOTT-C001",
       "ALOTT-L003",
       "ALOTT-S006"
@@ -73673,7 +73908,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 4
     },
@@ -73707,7 +73943,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 4
     },
@@ -73844,6 +74081,7 @@
       "INSPIRE-E003",
       "INSPIRE-L001",
       "INSPIRE-L002",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M011",
       "INSPIRE-S001",
@@ -74455,7 +74693,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 4
     },
@@ -74480,7 +74719,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 4
     },
@@ -75072,7 +75312,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -75098,7 +75339,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -77526,6 +77768,7 @@
      "threats": [
       "ALOTT-L001",
       "ALOTT-L002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -77784,6 +78027,7 @@
       "INSPIRE-E003",
       "INSPIRE-L001",
       "INSPIRE-L002",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -80194,6 +80438,7 @@
      "threats": [
       "ALOTT-L001",
       "ALOTT-L002",
+      "ALOTT-M007",
       "ALOTT-C001",
       "ALOTT-S006"
      ],
@@ -80423,6 +80668,7 @@
       "INSPIRE-E003",
       "INSPIRE-L001",
       "INSPIRE-L002",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M011",
       "INSPIRE-S002",
@@ -80869,6 +81115,7 @@
      "threats": [
       "ALOTT-L001",
       "ALOTT-L002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -81127,6 +81374,7 @@
       "INSPIRE-E003",
       "INSPIRE-L001",
       "INSPIRE-L002",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -84432,6 +84680,7 @@
       "ALOTT-T003",
       "ALOTT-I003",
       "ALOTT-M006",
+      "ALOTT-M007",
       "ALOTT-C001",
       "ALOTT-L003",
       "ALOTT-S006"
@@ -84545,7 +84794,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 4
     },
@@ -84578,7 +84828,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 4
     },
@@ -84710,6 +84961,7 @@
       "INSPIRE-E003",
       "INSPIRE-L001",
       "INSPIRE-L002",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M011",
       "INSPIRE-S001",
@@ -85319,7 +85571,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -85346,7 +85599,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -85987,7 +86241,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 4
     },
@@ -86014,7 +86269,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 4
     },
@@ -86641,7 +86897,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -86668,7 +86925,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -87309,7 +87567,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 4
     },
@@ -87336,7 +87595,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 4
     },
@@ -87963,7 +88223,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -87990,7 +88251,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -88629,7 +88891,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -88656,7 +88919,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -92685,7 +92949,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 4
     },
@@ -92713,7 +92978,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 4
     },
@@ -93348,7 +93614,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 2
     },
@@ -93373,7 +93640,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 2
     },
@@ -93888,6 +94156,7 @@
       "ALOTT-S003",
       "ALOTT-T002",
       "ALOTT-I003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -94126,6 +94395,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -94604,6 +94874,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -94836,6 +95107,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -95311,6 +95583,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -95407,7 +95680,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -95434,7 +95708,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -95544,6 +95819,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -96017,6 +96293,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -96113,7 +96390,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -96140,7 +96418,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -96250,6 +96529,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -96722,6 +97002,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -96820,7 +97101,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -96847,7 +97129,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -96962,6 +97245,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -97456,6 +97740,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -97552,7 +97837,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -97579,7 +97865,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -97689,6 +97976,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -98189,6 +98477,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -98291,7 +98580,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -98321,7 +98611,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -98437,6 +98728,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -98958,6 +99250,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -99060,7 +99353,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -99090,7 +99384,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -99206,6 +99501,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -99723,6 +100019,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -99825,7 +100122,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -99855,7 +100153,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -99974,6 +100273,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -100494,6 +100794,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -100595,7 +100896,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -100625,7 +100927,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -100739,6 +101042,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -101261,6 +101565,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -101363,7 +101668,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -101393,7 +101699,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -101512,6 +101819,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -102035,6 +102343,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -102137,7 +102446,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -102167,7 +102477,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -102286,6 +102597,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -102815,6 +103127,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -102920,7 +103233,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -102950,7 +103264,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -103067,6 +103382,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -103576,6 +103892,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -103674,7 +103991,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -103701,7 +104019,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -103816,6 +104135,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -104299,6 +104619,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -104395,7 +104716,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -104422,7 +104744,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -104532,6 +104855,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -105006,6 +105330,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -105102,7 +105427,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -105129,7 +105455,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -105239,6 +105566,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -105714,6 +106042,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -105811,7 +106140,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -105840,7 +106170,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -105955,6 +106286,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -106427,6 +106759,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -106525,7 +106858,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -106552,7 +106886,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -106667,6 +107002,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -107154,6 +107490,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -107251,7 +107588,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -107280,7 +107618,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -107391,6 +107730,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -107874,6 +108214,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -107971,7 +108312,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -108000,7 +108342,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -108111,6 +108454,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -108594,6 +108938,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -108691,7 +109036,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -108720,7 +109066,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -108829,6 +109176,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -109310,6 +109658,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -109406,7 +109755,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -109433,7 +109783,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -109542,6 +109893,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -110021,6 +110373,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -110111,7 +110464,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 2
     },
@@ -110136,7 +110490,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 2
     },
@@ -110237,6 +110592,7 @@
       "INSPIRE-C001",
       "INSPIRE-C002",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -110704,6 +111060,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -110800,7 +111157,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -110827,7 +111185,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -110936,6 +111295,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -111419,6 +111779,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -111516,7 +111877,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -111545,7 +111907,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -111654,6 +112017,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -112137,6 +112501,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -112236,7 +112601,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -112265,7 +112631,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -112379,6 +112746,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -112859,6 +113227,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -112956,7 +113325,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -112985,7 +113355,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -113094,6 +113465,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -113580,6 +113952,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -113677,7 +114050,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -113706,7 +114080,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -113815,6 +114190,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -114298,6 +114674,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -114395,7 +114772,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -114424,7 +114802,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -114538,6 +114917,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -115015,6 +115395,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -115112,7 +115493,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -115141,7 +115523,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -115252,6 +115635,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -115738,6 +116122,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -115834,7 +116219,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -115861,7 +116247,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -115970,6 +116357,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -116457,6 +116845,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -116553,7 +116942,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -116580,7 +116970,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -116689,6 +117080,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -117171,6 +117563,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -117267,7 +117660,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -117294,7 +117688,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -117403,6 +117798,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -117883,6 +118279,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -117980,7 +118377,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -118009,7 +118407,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -118120,6 +118519,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -118604,6 +119004,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -118700,7 +119101,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -118727,7 +119129,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -118836,6 +119239,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -119325,6 +119729,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -119422,7 +119827,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -119451,7 +119857,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -119560,6 +119967,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -120047,6 +120455,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -120143,7 +120552,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -120170,7 +120580,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -120279,6 +120690,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -120765,6 +121177,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -120862,7 +121275,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -120891,7 +121305,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -121000,6 +121415,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -121480,6 +121896,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -121577,7 +121994,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -121606,7 +122024,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -121717,6 +122136,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -122198,6 +122618,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -122294,7 +122715,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -122321,7 +122743,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -122432,6 +122855,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -122919,6 +123343,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -123016,7 +123441,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -123045,7 +123471,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -123154,6 +123581,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -123633,6 +124061,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -123730,7 +124159,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -123759,7 +124189,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -123868,6 +124299,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -124358,6 +124790,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -124454,7 +124887,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -124481,7 +124915,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -124592,6 +125027,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -125076,6 +125512,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -125172,7 +125609,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -125199,7 +125637,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -125308,6 +125747,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -125791,6 +126231,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -125887,7 +126328,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -125914,7 +126356,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -126025,6 +126468,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -126503,6 +126947,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -126600,7 +127045,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -126629,7 +127075,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -126740,6 +127187,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -127230,6 +127678,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -127327,7 +127776,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -127356,7 +127806,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -127467,6 +127918,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -127955,6 +128407,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -128051,7 +128504,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -128078,7 +128532,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -128189,6 +128644,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -128668,6 +129124,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -128764,7 +129221,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -128791,7 +129249,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -128905,6 +129364,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -129389,6 +129849,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -129486,7 +129947,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -129515,7 +129977,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -129624,6 +130087,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -130113,6 +130577,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -130210,7 +130675,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -130239,7 +130705,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -130350,6 +130817,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -130831,6 +131299,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -130927,7 +131396,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -130954,7 +131424,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -131068,6 +131539,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -131557,6 +132029,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -131653,7 +132126,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -131680,7 +132154,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -131789,6 +132264,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -132270,6 +132746,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -132367,7 +132844,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -132396,7 +132874,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -132505,6 +132984,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -132995,6 +133475,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -133092,7 +133573,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -133121,7 +133603,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -133230,6 +133713,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -133718,6 +134202,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -133815,7 +134300,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -133844,7 +134330,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -133953,6 +134440,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -134428,6 +134916,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -134524,7 +135013,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -134551,7 +135041,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -134660,6 +135151,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -135144,6 +135636,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -135240,7 +135733,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -135267,7 +135761,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -135378,6 +135873,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -135863,6 +136359,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -135960,7 +136457,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -135989,7 +136487,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -136098,6 +136597,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -136586,6 +137086,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -136682,7 +137183,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -136709,7 +137211,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -136818,6 +137321,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -137292,6 +137796,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -137388,7 +137893,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -137415,7 +137921,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -137524,6 +138031,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -138011,6 +138519,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -138108,7 +138617,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -138137,7 +138647,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -138246,6 +138757,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -138725,6 +139237,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -138822,7 +139335,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -138851,7 +139365,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -138965,6 +139480,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -139449,6 +139965,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -139546,7 +140063,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -139575,7 +140093,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -139684,6 +140203,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -140167,6 +140687,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -140264,7 +140785,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -140293,7 +140815,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -140404,6 +140927,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -140888,6 +141412,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -140985,7 +141510,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -141014,7 +141540,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -141123,6 +141650,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -141608,6 +142136,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -141704,7 +142233,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -141731,7 +142261,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -141840,6 +142371,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -142323,6 +142855,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -142419,7 +142952,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -142446,7 +142980,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -142555,6 +143090,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -143040,6 +143576,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -143136,7 +143673,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -143163,7 +143701,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -143272,6 +143811,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -143759,6 +144299,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -143856,7 +144397,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -143885,7 +144427,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -143994,6 +144537,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -144476,6 +145020,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -144572,7 +145117,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -144599,7 +145145,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -144710,6 +145257,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -145191,6 +145739,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -145288,7 +145837,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -145317,7 +145867,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -145426,6 +145977,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -145910,6 +146462,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -146007,7 +146560,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -146036,7 +146590,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -146147,6 +146702,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -146637,6 +147193,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -146734,7 +147291,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -146763,7 +147321,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -146872,6 +147431,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -147354,6 +147914,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -147451,7 +148012,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -147480,7 +148042,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -147591,6 +148154,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -148072,6 +148636,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -148168,7 +148733,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -148195,7 +148761,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -148309,6 +148876,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -148789,6 +149357,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -148886,7 +149455,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -148915,7 +149485,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -149026,6 +149597,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -149507,6 +150079,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -149604,7 +150177,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -149633,7 +150207,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -149744,6 +150319,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -150228,6 +150804,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -150325,7 +150902,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -150354,7 +150932,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -150468,6 +151047,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -150946,6 +151526,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -151043,7 +151624,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -151072,7 +151654,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -151181,6 +151764,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -151662,6 +152246,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -151759,7 +152344,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -151788,7 +152374,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -151897,6 +152484,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -152384,6 +152972,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -152481,7 +153070,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -152510,7 +153100,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -152619,6 +153210,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -153111,6 +153703,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -153208,7 +153801,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -153237,7 +153831,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -153346,6 +153941,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -153831,6 +154427,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -153928,7 +154525,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -153957,7 +154555,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -154066,6 +154665,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -154548,6 +155148,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -154644,7 +155245,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -154671,7 +155273,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -154780,6 +155383,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -155264,6 +155868,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -155360,7 +155965,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -155387,7 +155993,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -155496,6 +156103,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -155978,6 +156586,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -156074,7 +156683,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -156101,7 +156711,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -156210,6 +156821,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -156698,6 +157310,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -156795,7 +157408,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -156824,7 +157438,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -156935,6 +157550,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -157413,6 +158029,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -157510,7 +158127,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -157539,7 +158157,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -157653,6 +158272,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -158142,6 +158762,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -158239,7 +158860,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -158268,7 +158890,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -158377,6 +159000,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -158856,6 +159480,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -158952,7 +159577,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -158979,7 +159605,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -159091,6 +159718,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -159577,6 +160205,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -159673,7 +160302,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -159700,7 +160330,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -159809,6 +160440,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -160293,6 +160925,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -160390,7 +161023,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -160419,7 +161053,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -160528,6 +161163,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -161009,6 +161645,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -161106,7 +161743,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -161135,7 +161773,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -161246,6 +161885,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -161729,6 +162369,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -161826,7 +162467,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -161855,7 +162497,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -161964,6 +162607,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -162450,6 +163094,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -162546,7 +163191,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -162573,7 +163219,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -162684,6 +163331,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -163166,6 +163814,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -163263,7 +163912,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -163292,7 +163942,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -163403,6 +164054,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -163887,6 +164539,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -163984,7 +164637,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -164013,7 +164667,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -164124,6 +164779,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -164609,6 +165265,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -164706,7 +165363,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -164735,7 +165393,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -164846,6 +165505,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -165328,6 +165988,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -165424,7 +166085,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -165451,7 +166113,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -165560,6 +166223,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -166039,6 +166703,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -166135,7 +166800,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -166162,7 +166828,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -166273,6 +166940,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -166755,6 +167423,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -166851,7 +167520,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -166878,7 +167548,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -166989,6 +167660,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -167477,6 +168149,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -167575,7 +168248,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -167602,7 +168276,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -167714,6 +168389,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -168199,6 +168875,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -168295,7 +168972,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -168322,7 +169000,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -168431,6 +169110,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -168912,6 +169592,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -169009,7 +169690,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -169038,7 +169720,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -169147,6 +169830,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -169634,6 +170318,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -169731,7 +170416,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -169760,7 +170446,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -169869,6 +170556,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -170346,6 +171034,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -170443,7 +171132,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -170472,7 +171162,8 @@
       "EHRSHOT-T001",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -170581,6 +171272,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -171072,6 +171764,7 @@
       "ALOTT-L001",
       "ALOTT-L002",
       "ALOTT-T002",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -171292,6 +171985,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -171763,6 +172457,7 @@
       "ALOTT-T003",
       "ALOTT-I003",
       "ALOTT-M006",
+      "ALOTT-M007",
       "ALOTT-C001",
       "ALOTT-L003",
       "ALOTT-S006"
@@ -171866,7 +172561,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 4
     },
@@ -171898,7 +172594,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 4
     },
@@ -172024,6 +172721,7 @@
       "INSPIRE-C002",
       "INSPIRE-E003",
       "INSPIRE-L001",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M011",
       "INSPIRE-S001",
@@ -172530,6 +173228,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -172765,6 +173464,7 @@
       "INSPIRE-E003",
       "INSPIRE-L001",
       "INSPIRE-L002",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -173226,6 +173926,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-C001",
       "ALOTT-S006"
      ],
@@ -173433,6 +174134,7 @@
       "INSPIRE-E003",
       "INSPIRE-L001",
       "INSPIRE-L002",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M011",
       "INSPIRE-E001",
@@ -173846,6 +174548,7 @@
       "ALOTT-L002",
       "ALOTT-T002",
       "ALOTT-T003",
+      "ALOTT-M007",
       "ALOTT-S002",
       "ALOTT-T010",
       "ALOTT-C001",
@@ -174081,6 +174784,7 @@
       "INSPIRE-E003",
       "INSPIRE-L001",
       "INSPIRE-L002",
+      "INSPIRE-L005",
       "INSPIRE-M006",
       "INSPIRE-M008",
       "INSPIRE-M011",
@@ -174637,7 +175341,8 @@
       "EHRSHOT-T002",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -174666,7 +175371,8 @@
       "EHRSHOT-T002",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 5
     },
@@ -175299,7 +176005,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T002",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -175325,7 +176032,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T002",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -175969,7 +176677,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T002",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -175995,7 +176704,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T002",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -176639,7 +177349,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T002",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -176663,7 +177374,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T002",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -177310,7 +178022,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T002",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -177336,7 +178049,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T002",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -177987,7 +178701,8 @@
       "EHRSHOT-T002",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -178016,7 +178731,8 @@
       "EHRSHOT-T002",
       "EHRSHOT-T007",
       "EHRSHOT-T008",
-      "EHRSHOT-I004"
+      "EHRSHOT-I004",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -179286,7 +180002,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },
@@ -179311,7 +180028,8 @@
       "EHRSHOT-Q004",
       "EHRSHOT-T001",
       "EHRSHOT-T002",
-      "EHRSHOT-T008"
+      "EHRSHOT-T008",
+      "EHRSHOT-T009"
      ],
      "n_high_threats": 3
     },

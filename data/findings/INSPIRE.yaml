@@ -497,7 +497,11 @@ findings:
     Only the first three characters of each diagnosis are released. Definitions that need a fourth character (for
     example N18.6 end-stage renal disease, I48.0 paroxysmal atrial fibrillation, E11.x complications, K76.0) cannot
     be matched; MEDS-DEV predicates for INSPIRE that list longer codes (several FoMoH at-risk lists) can match only
-    through their three-character alternatives.
+    through their three-character alternatives. A reviewed ICD-10-CM list carries over without loss only if, for
+    every category it uses, it lists every ICD-10-CM code under that category: of 234 reviewed phenotype lists (LLM-reviewed
+    ICD-10-CM/ICD-9-CM lists, checked against the ICD-10-CM vocabulary) only 25 do, and none of 17 hand-reviewed
+    ones. A list that covers a category only in part matches the whole category on INSPIRE. 21 released categories
+    are not ICD-10-CM categories at all (for example E14, I64), and no F, P or Q category is released (INSPIRE-M006).
   scope: dataset
   dataset_version: 1.4.2
   tables: [diagnosis]
@@ -506,7 +510,7 @@ findings:
   affects_tasks: [new_diagnosis, disease_progression]
   supported_by: [EV-0980, EV-1004, EV-0998]
   verification: verified
-  date_checked: '2026-12-09'
+  date_checked: '2026-12-20'
 - id: INSPIRE-C003
   title: >-
     Procedure codes are ICD-10-PCS truncated to five characters and, in 1.4.2, predicted from the procedure name
@@ -858,13 +862,19 @@ findings:
   date_checked: '2026-12-09'
 - id: INSPIRE-S005
   title: >-
-    Diagnosis-based tasks treat KCD three-character codes as ICD-10-CM and ignore the short follow-up for non-death
-    events
+    Diagnosis tasks read KCD categories as ICD-10-CM; after discharge, diagnoses come mostly from outpatient visits
   statement: >-
     All INSPIRE diagnosis predicates are regexes on DIAGNOSIS//ICD//10CM//, so KCD categories are read as ICD-10-CM.
-    Diagnoses are recorded only up to the discharge after the last operation, so multi-year 'new diagnosis' windows
-    after a discharge are observed only if the patient returns for another operation (follow-up after the first
-    event is 196 days at the median in the build); absent codes count as negatives.
+    Admissions exist only when they hold an operation (INSPIRE-M002), but diagnoses are not limited to them: they
+    carry a date and no admission, and most are dated at outpatient visits (INSPIRE-T003). An aggregate check of
+    a full INSPIRE-MEDS 1.3.0 build (counts below 10 suppressed) found 32.8% of the 2,382,670 diagnosis rows dated
+    after the patient's last discharge and 28.8% between admissions. Of 126,043 hospital discharges without a death
+    at or before them, 94% have some diagnosis dated 1 to 365 days later, but only 12.1% have a later (surgical)
+    admission in that window. In after-discharge new-diagnosis tasks a later surgical stay supplies only about 2.5%
+    of the positives where the count is released, and fewer than 10 for most tasks; lab positives come from one
+    in five to one in four. A label therefore means 'first recorded at this hospital, mostly at an outpatient visit',
+    and negatives are largely observed. Follow-up after the first event is 196 days at the median in the build;
+    absent codes count as negatives. Diagnoses of the index stay often reach the label window (INSPIRE-L005).
   scope: meds-dev
   dataset_version: 1.4.2
   etl_version: 1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0
@@ -876,5 +886,41 @@ findings:
   related:
   - {id: INSPIRE-C001, relation: related_to}
   - {id: INSPIRE-M002, relation: related_to}
+  - {id: INSPIRE-T003, relation: related_to}
   verification: inferred
-  date_checked: '2026-12-09'
+  date_checked: '2026-12-20'
+- id: INSPIRE-L005
+  title: >-
+    Diagnoses of a surgical stay are often dated at the follow-up visit after discharge, so the operated organ's
+    cancer appears as a new diagnosis
+  statement: >-
+    INSPIRE diagnoses carry a date and no admission, and a diagnosis made during or for a stay can be recorded at
+    the first outpatient visit after it (INSPIRE-T003). ETL 1.4.0 moves a diagnosis dated inside an admission to
+    that admission's discharge, but one dated at a later visit stays at its own date. An aggregate check of a full
+    INSPIRE-MEDS 1.3.0 build (counts below 10 suppressed), with the 1.4.0 re-timing replayed, looked at after-discharge
+    new-diagnosis tasks (label window 1 to 365 days after a hospital discharge, earlier records excluded). For the
+    cancer of an operated organ the label is mostly the index operation's own pathology: 90.6% of kidney-cancer
+    positives had a urinary-system operation (ICD-10-PCS 0T) in the discharging stay, against 6.3% of all rows;
+    breast cancer 62.9% after a breast operation (0H) against 5.1%; prostate cancer 43.1% (0V) against 1.8%. In
+    six tasks that otherwise met a listing rule, 9-31% of positives fall in the first week after the discharge and
+    23-50% in days 8-30. The 'not recorded during the index stay' exclusion fails for these rows, and the label
+    can be read from the index stay's procedure codes.
+  scope: dataset
+  dataset_version: 1.4.2
+  etl_version: 1.3.0 (with the 1.4.0 diagnosis re-timing replayed)
+  observed_in: [INSPIRE_MEDS@1.3.0]
+  tables: [diagnosis, operations]
+  tags: ['leakage:late-timestamped-codes', 'time:date-only']
+  severity: medium
+  affects_tasks: [new_diagnosis/after_discharge, new_diagnosis]
+  mitigation: >-
+    Do not use cancer-of-the-operated-organ outcomes as after-discharge tasks on INSPIRE, or exclude rows whose
+    index stay had an operation on the same body system. For other outcomes, report the share of positives in the
+    first month, or use a longer gap than one day.
+  supported_by: [EV-0982, EV-1714]
+  related:
+  - {id: INSPIRE-T003, relation: related_to}
+  - {id: INSPIRE-S005, relation: related_to}
+  - {id: INSPIRE-C003, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-20'
