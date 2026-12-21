@@ -45,7 +45,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 - Related: [CDSL-E003](CDSL-E003.md) ([CDSL](../datasets/CDSL.md)) MEDS-DEV defines 'birth' as AGE_AT_ADMISSION below 18 and 'death' as HOSPITAL_DISCHARGE//Death
 - Related: [CDSL-T006](CDSL-T006.md) ([CDSL](../datasets/CDSL.md)) A subject's record spans decades in 0.4.0 because of the MEDS_BIRTH pseudo-event
-- Related: [CDSL-E001](CDSL-E001.md) ([CDSL](../datasets/CDSL.md)) MEDS-DEV pins CDSL-MEDS 0.2.0; the latest release is 0.4.0 and the two differ in leak-relevant ways
+- Related: [CDSL-E001](CDSL-E001.md) ([CDSL](../datasets/CDSL.md)) MEDS-DEV pins CDSL-MEDS 0.2.0, which leaks the stay's ventilation and diagnosis; a draft PR moves the pin to 0.4.0
 
 Other datasets with findings under [`time:age-capped`](../problems/time/age-capped.md) (16):
 

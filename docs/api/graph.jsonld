@@ -22268,6 +22268,21 @@
    "sourceName": "rvandewater/CDSL_MEDS"
   },
   {
+   "id": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/CDSL/#EV-1731",
+   "type": [
+    "prov:Entity",
+    "q:Evidence",
+    "schema:DiscussionForumPosting"
+   ],
+   "name": "MEDS-DEV#698: CDSL: pin CDSL-MEDS 0.4.0 (draft)",
+   "description": "Draft PR moving MEDS-DEV's CDSL pin from 0.2.0 to 0.4.0; drops the death override; reports unchanged per-split label summaries for the 36 CDSL tasks it evaluated, and that 0.2.0 results saw the stay summaries in the inputs.",
+   "dateAccessed": "2026-12-21",
+   "datePublished": "2026-12-21",
+   "evidenceType": "pr",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/698",
+   "sourceName": "Medical-Event-Data-Standard/MEDS-DEV"
+  },
+  {
    "id": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/EHRSHOT/#EV-0840",
    "type": [
     "prov:Entity",
@@ -76846,14 +76861,14 @@
     "schema:Claim",
     "q:Finding"
    ],
-   "name": "MEDS-DEV pins CDSL-MEDS 0.2.0; the latest release is 0.4.0 and the two differ in leak-relevant ways",
-   "description": "Differences of 0.4.0 against the pinned 0.2.0: (1) MECHANICAL_VENTILATION and INPATIENT_DIAGNOSIS//... moved from hospital admission to discharge (0.3.0); (2) MEDS_DEATH added at a discharge to Death, 550 events (0.3.0); (3) MEDS_BIRTH added at admission minus age (0.4.0). Codes, values and other times are unchanged, so the 0.2.0 predicates still match, but a pinned build leaks ventilation status and a newer build has two death codes and a decades-long record span. The MEDS-DEV leakage audit ran on a 0.4.0 build.",
+   "name": "MEDS-DEV pins CDSL-MEDS 0.2.0, which leaks the stay's ventilation and diagnosis; a draft PR moves the pin to 0.4.0",
+   "description": "Differences of 0.4.0 against the pinned 0.2.0: (1) MECHANICAL_VENTILATION and INPATIENT_DIAGNOSIS//... moved from hospital admission to discharge (0.3.0); (2) MEDS_DEATH added at a discharge to Death, 550 events (0.3.0); (3) MEDS_BIRTH added at admission minus age (0.4.0). Codes, values and other times are unchanged, so the 0.2.0 predicates still match, but a pinned build leaks ventilation status and a newer build has two death codes and a decades-long record span. The MEDS-DEV leakage audit ran on a 0.4.0 build. MEDS-DEV dev still pins 0.2.0; the draft MEDS-DEV#698 (2026-12-21) moves the pin to CDSL-MEDS==0.4.0, drops the HOSPITAL_DISCHARGE//Death override of `death` (the tasks' MEDS_DEATH matches the same events) and keeps `birth` as AGE_AT_ADMISSION below 18. It reports identical per-split label summaries on 0.2.0 and 0.4.0 for the 23 listed and 13 unlisted CDSL tasks (ACES 0.8.2, k = 10): the leak is in the model inputs, not the labels, so results from 0.2.0 builds need a rerun. The day-aligned within-stay lab tasks of MEDS-DEV#697 list CDSL as pending on that PR.",
    "notation": "CDSL-E001",
    "severity": "high",
    "scope": "meds-dev",
    "verification": "verified",
    "category": "ETL particulars",
-   "dateChecked": "2026-12-09",
+   "dateChecked": "2026-12-21",
    "relatedTo": [
     "https://www.rpvandewater.com/ehr-dataset-quirks/findings/CDSL-L006/",
     "https://www.rpvandewater.com/ehr-dataset-quirks/findings/CDSL-T005/",
@@ -76872,7 +76887,8 @@
     "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/CDSL/#EV-1185",
     "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/CDSL/#EV-1212",
     "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/CDSL/#EV-1213",
-    "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MIMIC-IV/#EV-0031"
+    "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/MIMIC-IV/#EV-0031",
+    "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/CDSL/#EV-1731"
    ],
    "observedIn": [
     "https://www.rpvandewater.com/ehr-dataset-quirks/etls/#CDSL_MEDS-0.2.0"

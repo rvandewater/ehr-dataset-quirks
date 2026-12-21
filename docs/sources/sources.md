@@ -1332,7 +1332,7 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
 
 ## CDSL
 
-??? note "105 sources"
+??? note "106 sources"
 
     - *landing-page* [physionet.org/content/covid-data-shared-learning/1.0.0](https://physionet.org/content/covid-data-shared-learning/1.0.0/): PhysioNet: COVID Data for Shared Learning (CDSL): A comprehensive, multimodal COVID-19 dataset from HM Hospitales v1.0.0
     - *paper* [nature.com/articles/s41597-026-08184-1](https://www.nature.com/articles/s41597-026-08184-1): Ritoré-Hidalgo et al. 2026, CDSL: a multimodal publicly accessible dataset of electronic health records and chest imaging from hospitalized COVID-19 patients, Scientific Data (abstract and metadata only; article in early-access form)
@@ -1439,6 +1439,7 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
     - *code* [Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/CDSL/predicates.yaml#L139-L157](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L139-L157): MEDS-DEV datasets/CDSL/predicates.yaml
     - *code* [Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/CDSL/predicates.yaml#L85-L117](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/CDSL/predicates.yaml#L85-L117): MEDS-DEV datasets/CDSL/predicates.yaml
     - *code* [rvandewater/CDSL_MEDS@0993df8: src/CDSL_MEDS/event_configs.yaml#L672-L677](https://github.com/rvandewater/CDSL_MEDS/blob/0993df872a24e15c64864ffcb0a905aafbabc65b/src/CDSL_MEDS/event_configs.yaml#L672-L677): CDSL_MEDS 0.4.0 src/CDSL_MEDS/event_configs.yaml
+    - *pr* [Medical-Event-Data-Standard/MEDS-DEV#698](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/698): MEDS-DEV#698: CDSL: pin CDSL-MEDS 0.4.0 (draft)
 
 ## ALOTT
 

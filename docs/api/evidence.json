@@ -1,9 +1,9 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-20",
+ "last_checked": "2026-12-21",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "schema": "api/evidence.schema.json",
- "count": 1722,
+ "count": 1723,
  "evidence": [
   {
    "id": "EV-1242",
@@ -4103,6 +4103,21 @@
    "summary": "oxygen_saturation blocks.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/CDSL/#EV-1241",
    "supports": [],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1731",
+   "type": "pr",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/698",
+   "title": "MEDS-DEV#698: CDSL: pin CDSL-MEDS 0.4.0 (draft)",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-21",
+   "accessed": "2026-12-21",
+   "summary": "Draft PR moving MEDS-DEV's CDSL pin from 0.2.0 to 0.4.0; drops the death override; reports unchanged per-split label summaries for the 36 CDSL tasks it evaluated, and that 0.2.0 results saw the stay summaries in the inputs.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/CDSL/#EV-1731",
+   "supports": [
+    "CDSL-E001"
+   ],
    "contradicts": []
   },
   {

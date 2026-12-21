@@ -8,7 +8,7 @@ description: Evidence records for CDSL.
 
 # Evidence: CDSL
 
-85 records for [CDSL](../datasets/CDSL.md). Dates are those of the source and of access.
+86 records for [CDSL](../datasets/CDSL.md). Dates are those of the source and of access.
 
 ### EV-1157 · PhysioNet: COVID Data for Shared Learning (CDSL): A comprehensive, multimodal COVID-19 dataset from HM Hospitales v1.0.0 { #EV-1157 }
 
@@ -240,7 +240,7 @@ Used by: [CDSL](../datasets/CDSL.md) provides [Code families that leak labels](.
 
 'CDSL-MEDS==0.2.0'.
 
-Used by: supports [CDSL-E001](../findings/CDSL-E001.md) (MEDS-DEV pins CDSL-MEDS 0.2.0; the latest release is 0.4.0 and the two differ in leak-relevant ways)
+Used by: supports [CDSL-E001](../findings/CDSL-E001.md) (MEDS-DEV pins CDSL-MEDS 0.2.0, which leaks the stay's ventilation and diagnosis; a draft PR moves the pin to 0.4.0)
 
 ### EV-1186 · CDSL_MEDS #16: Diagnoses, procedures and neoplasms are dated 1970-01-01: before birth and admission, and they leak into predictions { #EV-1186 }
 
@@ -456,7 +456,7 @@ Used by: supports [CDSL-C006](../findings/CDSL-C006.md) (Imaging metadata: one I
 
 Releases: 0.2.0 (2026-11-21), 0.3.0 (2026-11-27), 0.4.0 (2026-12-02, latest).
 
-Used by: supports [CDSL-E001](../findings/CDSL-E001.md) (MEDS-DEV pins CDSL-MEDS 0.2.0; the latest release is 0.4.0 and the two differ in leak-relevant ways)
+Used by: supports [CDSL-E001](../findings/CDSL-E001.md) (MEDS-DEV pins CDSL-MEDS 0.2.0, which leaks the stay's ventilation and diagnosis; a draft PR moves the pin to 0.4.0)
 
 ### EV-1213 · CDSL_MEDS 0.4.0 README { #EV-1213 }
 
@@ -464,7 +464,7 @@ Used by: supports [CDSL-E001](../findings/CDSL-E001.md) (MEDS-DEV pins CDSL-MEDS
 
 Breaking changes 0.4.0 and 0.3.0.
 
-Used by: supports [CDSL-E001](../findings/CDSL-E001.md) (MEDS-DEV pins CDSL-MEDS 0.2.0; the latest release is 0.4.0 and the two differ in leak-relevant ways)
+Used by: supports [CDSL-E001](../findings/CDSL-E001.md) (MEDS-DEV pins CDSL-MEDS 0.2.0, which leaks the stay's ventilation and diagnosis; a draft PR moves the pin to 0.4.0)
 
 ### EV-1214 · CDSL_MEDS 0.4.0 README { #EV-1214 }
 
@@ -689,3 +689,11 @@ Used by: [CDSL](../datasets/CDSL.md) provides [Bicarbonate](../capabilities/bica
 oxygen_saturation blocks.
 
 Used by: [CDSL](../datasets/CDSL.md) provides [Oxygen saturation (SpO2)](../capabilities/spo2.md)
+
+### EV-1731 · MEDS-DEV#698: CDSL: pin CDSL-MEDS 0.4.0 (draft) { #EV-1731 }
+
+*pr* · Medical-Event-Data-Standard/MEDS-DEV, dated 2026-12-21 · accessed 2026-12-21 · <https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/698>
+
+Draft PR moving MEDS-DEV's CDSL pin from 0.2.0 to 0.4.0; drops the death override; reports unchanged per-split label summaries for the 36 CDSL tasks it evaluated, and that 0.2.0 results saw the stay summaries in the inputs.
+
+Used by: supports [CDSL-E001](../findings/CDSL-E001.md) (MEDS-DEV pins CDSL-MEDS 0.2.0, which leaks the stay's ventilation and diagnosis; a draft PR moves the pin to 0.4.0)

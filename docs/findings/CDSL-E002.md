@@ -32,7 +32,7 @@ tags:
 ## The same problem elsewhere
 
 - Related: [CDSL-L005](CDSL-L005.md) ([CDSL](../datasets/CDSL.md)) Coded diagnoses, procedures and neoplasms have no time; stamped at discharge since 0.2.0 (1970-01-01 before)
-- Related: [CDSL-E001](CDSL-E001.md) ([CDSL](../datasets/CDSL.md)) MEDS-DEV pins CDSL-MEDS 0.2.0; the latest release is 0.4.0 and the two differ in leak-relevant ways
+- Related: [CDSL-E001](CDSL-E001.md) ([CDSL](../datasets/CDSL.md)) MEDS-DEV pins CDSL-MEDS 0.2.0, which leaks the stay's ventilation and diagnosis; a draft PR moves the pin to 0.4.0
 
 Other datasets with findings under [`etl:version-drift`](../problems/etl/version-drift.md) (19):
 

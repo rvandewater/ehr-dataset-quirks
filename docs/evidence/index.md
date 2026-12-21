@@ -8,13 +8,13 @@ description: The sources behind the findings, as first-class records.
 
 # Evidence
 
-1722 evidence records: 689 code, 495 docs, 360 issue, 86 pr, 44 landing-page, 30 release-notes, 18 paper. Each record is one source that was opened: what it is, where it is, when it was written and accessed, and a paraphrase of what it says. Findings refer to records by ID; each record lists the findings it supports. All records: [`api/evidence.json`](../api/evidence.json).
+1723 evidence records: 689 code, 495 docs, 360 issue, 87 pr, 44 landing-page, 30 release-notes, 18 paper. Each record is one source that was opened: what it is, where it is, when it was written and accessed, and a paraphrase of what it says. Findings refer to records by ID; each record lists the findings it supports. All records: [`api/evidence.json`](../api/evidence.json).
 
 | Dataset | Records | By type |
 |---|---|---|
 | [ALOTT](ALOTT.md) | 68 | 38 code, 24 docs, 3 issue, 1 landing-page, 1 pr, 1 release-notes |
 | [AmsterdamUMCdb](AUMCdb.md) | 111 | 51 issue, 30 code, 15 docs, 6 pr, 4 landing-page, 4 release-notes, 1 paper |
-| [CDSL](CDSL.md) | 85 | 48 code, 29 docs, 4 issue, 1 landing-page, 1 paper, 1 pr, 1 release-notes |
+| [CDSL](CDSL.md) | 86 | 48 code, 29 docs, 4 issue, 2 pr, 1 landing-page, 1 paper, 1 release-notes |
 | [EHRSHOT](EHRSHOT.md) | 48 | 17 docs, 14 issue, 12 code, 2 landing-page, 2 pr, 1 paper |
 | [HiRID](HiRID.md) | 85 | 30 code, 22 docs, 21 issue, 5 pr, 3 landing-page, 2 release-notes, 2 paper |
 | [INSPECT](INSPECT.md) | 32 | 12 issue, 7 code, 6 docs, 6 landing-page, 1 paper |

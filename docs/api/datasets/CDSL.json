@@ -1,6 +1,6 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-20",
+ "last_checked": "2026-12-21",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "registry": {
   "id": "CDSL",
@@ -2581,8 +2581,8 @@
    "dataset_title": "CDSL",
    "category": "ETL particulars",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/CDSL-E001/",
-   "title": "MEDS-DEV pins CDSL-MEDS 0.2.0; the latest release is 0.4.0 and the two differ in leak-relevant ways",
-   "statement": "Differences of 0.4.0 against the pinned 0.2.0: (1) MECHANICAL_VENTILATION and INPATIENT_DIAGNOSIS//... moved from hospital admission to discharge (0.3.0); (2) MEDS_DEATH added at a discharge to Death, 550 events (0.3.0); (3) MEDS_BIRTH added at admission minus age (0.4.0). Codes, values and other times are unchanged, so the 0.2.0 predicates still match, but a pinned build leaks ventilation status and a newer build has two death codes and a decades-long record span. The MEDS-DEV leakage audit ran on a 0.4.0 build.",
+   "title": "MEDS-DEV pins CDSL-MEDS 0.2.0, which leaks the stay's ventilation and diagnosis; a draft PR moves the pin to 0.4.0",
+   "statement": "Differences of 0.4.0 against the pinned 0.2.0: (1) MECHANICAL_VENTILATION and INPATIENT_DIAGNOSIS//... moved from hospital admission to discharge (0.3.0); (2) MEDS_DEATH added at a discharge to Death, 550 events (0.3.0); (3) MEDS_BIRTH added at admission minus age (0.4.0). Codes, values and other times are unchanged, so the 0.2.0 predicates still match, but a pinned build leaks ventilation status and a newer build has two death codes and a decades-long record span. The MEDS-DEV leakage audit ran on a 0.4.0 build. MEDS-DEV dev still pins 0.2.0; the draft MEDS-DEV#698 (2026-12-21) moves the pin to CDSL-MEDS==0.4.0, drops the HOSPITAL_DISCHARGE//Death override of `death` (the tasks' MEDS_DEATH matches the same events) and keeps `birth` as AGE_AT_ADMISSION below 18. It reports identical per-split label summaries on 0.2.0 and 0.4.0 for the 23 listed and 13 unlisted CDSL tasks (ACES 0.8.2, k = 10): the leak is in the model inputs, not the labels, so results from 0.2.0 builds need a rerun. The day-aligned within-stay lab tasks of MEDS-DEV#697 list CDSL as pending on that PR.",
    "scope": "meds-dev",
    "dataset_version": "1.0.0",
    "etl_version": "0.2.0 (pinned by MEDS-DEV at ec07466)",
@@ -2598,7 +2598,8 @@
     "EV-1185",
     "EV-1212",
     "EV-1213",
-    "EV-0031"
+    "EV-0031",
+    "EV-1731"
    ],
    "related": [
     {
@@ -2611,7 +2612,7 @@
     }
    ],
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-21",
    "evidence": [
     {
      "id": "EV-1185",
@@ -2652,6 +2653,16 @@
      "source_date": "2026-12-08",
      "accessed": "2026-12-08",
      "summary": "Lists MIMIC-IV pin 0.4.0 against build 0.5.0 used by an audit; proposes a version check. Table: MIMIC-IV pin 0.4.0, build used by the audit 0.5.0. Open. Open PR titled 'Fail when a dataset was built by another ETL version than the pinned one'. Table: AUMCdb pin 0.3.0, build used by the audit 0.4.0. Open PR; table of pins versus builds used. 'ALOTT, HiRID and NWICU match' (pin equals the build used by the audit). Proposed check reads the ETL version from dataset_version in metadata/dataset.json and compares it with the pin. Table 'Pin / Build used by the audit': SICdb 0.3.0 / 0.4.0; 'Nothing checks that the dataset a task is extracted from, or a model is run on, was built by that version'. INSPIRE is pinned at 1.2.0 while the audit for #449 ran on a 1.3.0 build; nothing currently checks the build version. Table 'Dataset | Pin | Build used by the audit': 'MC-MED | 0.3.0 | 0.5.0'. 'CDSL-MEDS 0.3.0 moved INPATIENT_DIAGNOSIS and MECHANICAL_VENTILATION from the admission to the discharge, because at admission they leaked the stay into every prediction. MEDS-DEV still pins 0.2.0.' Table row 'CDSL | 0.2.0 | 0.4.0' (pinned vs audited build). 'ALOTT, HiRID and NWICU match.' Open PR: fail when a dataset was built by another ETL version than the pinned one. Open. 'Nothing checks that the dataset a task is extracted from, or a model is run on, was built by that version'; table of nine datasets whose audit build was newer than the pin; result.json does not record the ETL version."
+    },
+    {
+     "id": "EV-1731",
+     "type": "pr",
+     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/698",
+     "title": "MEDS-DEV#698: CDSL: pin CDSL-MEDS 0.4.0 (draft)",
+     "source": "Medical-Event-Data-Standard/MEDS-DEV",
+     "source_date": "2026-12-21",
+     "accessed": "2026-12-21",
+     "summary": "Draft PR moving MEDS-DEV's CDSL pin from 0.2.0 to 0.4.0; drops the death override; reports unchanged per-split label summaries for the 36 CDSL tasks it evaluated, and that 0.2.0 results saw the stay summaries in the inputs."
     }
    ]
   },
@@ -12731,6 +12742,16 @@
    "source_date": "2026-12-02",
    "accessed": "2026-12-08",
    "summary": "oxygen_saturation blocks."
+  },
+  {
+   "id": "EV-1731",
+   "type": "pr",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/698",
+   "title": "MEDS-DEV#698: CDSL: pin CDSL-MEDS 0.4.0 (draft)",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-21",
+   "accessed": "2026-12-21",
+   "summary": "Draft PR moving MEDS-DEV's CDSL pin from 0.2.0 to 0.4.0; drops the death override; reports unchanged per-split label summaries for the 36 CDSL tasks it evaluated, and that 0.2.0 results saw the stay summaries in the inputs."
   }
  ]
 }

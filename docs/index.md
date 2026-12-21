@@ -10,7 +10,7 @@ description: Sourced catalogue of the particularities of EHR datasets that have 
 
 A sourced catalogue of the particularities of public and credentialed EHR datasets that have an ETL to the [Medical Event Data Standard (MEDS)](https://medical-event-data-standard.github.io/) or an entry in [MEDS-DEV](https://github.com/Medical-Event-Data-Standard/MEDS-DEV): where information leaks, what is missing, how time is represented, which codes and units are used, what each ETL does about it, and what that means for defining prediction tasks.
 
-**21 datasets and routes, 1017 findings** (203 high, 456 medium, 278 low, 80 info; 860 verified, 148 inferred, 9 unverified) **backed by 1722 evidence records**, last checked 2026-12-20. Every finding names its sources; nothing here was derived from patient data.
+**21 datasets and routes, 1017 findings** (203 high, 456 medium, 278 low, 80 info; 860 verified, 148 inferred, 9 unverified) **backed by 1723 evidence records**, last checked 2026-12-21. Every finding names its sources; nothing here was derived from patient data.
 
 <div class="grid cards" markdown>
 

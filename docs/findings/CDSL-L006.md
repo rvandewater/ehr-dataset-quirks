@@ -51,7 +51,7 @@ Limits these capabilities for defining tasks on this dataset:
 ## The same problem elsewhere
 
 - Related: [CDSL-L001](CDSL-L001.md) ([CDSL](../datasets/CDSL.md)) Death is known only as discharge destination 'Death': in-hospital deaths, no follow-up after discharge
-- Related: [CDSL-E001](CDSL-E001.md) ([CDSL](../datasets/CDSL.md)) MEDS-DEV pins CDSL-MEDS 0.2.0; the latest release is 0.4.0 and the two differ in leak-relevant ways
+- Related: [CDSL-E001](CDSL-E001.md) ([CDSL](../datasets/CDSL.md)) MEDS-DEV pins CDSL-MEDS 0.2.0, which leaks the stay's ventilation and diagnosis; a draft PR moves the pin to 0.4.0
 - Related: [CDSL-E003](CDSL-E003.md) ([CDSL](../datasets/CDSL.md)) MEDS-DEV defines 'birth' as AGE_AT_ADMISSION below 18 and 'death' as HOSPITAL_DISCHARGE//Death
 
 Other datasets with findings under [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) (15):
