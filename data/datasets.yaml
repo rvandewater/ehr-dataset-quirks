@@ -136,6 +136,15 @@ datasets:
   etl_latest_release: 0.2.0
   meds_dev_entries:
   - ALOTT
+- id: BRATECA
+  title: BRATECA
+  name: BRATECA (Brazilian Tertiary Care Dataset, NoHarm.ai)
+  group: hospital
+  host: PhysioNet
+  latest_version: '1.1'
+  etl_repo: rvandewater/BRATECA_MEDS
+  etl_latest_release: null
+  meds_dev_entries: []
 - id: PICdb
   title: PIC
   name: Paediatric Intensive Care (PIC) database
