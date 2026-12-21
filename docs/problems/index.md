@@ -54,9 +54,9 @@ What is structurally absent: modalities, tables, concepts, units, raw resolution
 | [Units missing](missing/units.md)<br>`missing:units` | Units of measurement that are absent, NULL or not carried into the MEDS build. | 32 | 18 |
 | [Mixed units for one item](missing/mixed-units.md)<br>`missing:mixed-units` | Several units for the same item, or unit conventions that differ between datasets or change over time. | 33 | 16 |
 | [Aggregated or downsampled values](missing/sampling-aggregation.md)<br>`missing:sampling-aggregation` | Values that are medians, averages, validated subsets or downsampled versions of what was measured. | 20 | 14 |
-| [Censored, binned or clipped values](missing/censored-values.md)<br>`missing:censored-values` | Values that are top- or bottom-coded, given with comparators, binned or clipped. | 28 | 15 |
-| [Informative missingness](missing/informative.md)<br>`missing:informative` | Whether something was recorded depends on the patient's state, the unit or the outcome. | 43 | 18 |
-| [Partial cohort](missing/partial-cohort.md)<br>`missing:partial-cohort` | The dataset covers a selected part of the population or of each patient's care. | 79 | 19 |
+| [Censored, binned or clipped values](missing/censored-values.md)<br>`missing:censored-values` | Values that are top- or bottom-coded, given with comparators, binned or clipped. | 29 | 15 |
+| [Informative missingness](missing/informative.md)<br>`missing:informative` | Whether something was recorded depends on the patient's state, the unit or the outcome. | 44 | 18 |
+| [Partial cohort](missing/partial-cohort.md)<br>`missing:partial-cohort` | The dataset covers a selected part of the population or of each patient's care. | 80 | 19 |
 | [Missing or unreliable links](missing/linkage.md)<br>`missing:linkage` | Links between tables, stays or patients that are absent or unreliable. | 44 | 16 |
 | [No or limited follow-up after discharge](missing/death-followup.md)<br>`missing:death-followup` | Post-discharge outcomes (death, readmission elsewhere) are unavailable or limited. | 47 | 21 |
 | [Dropped or unmapped by the ETL](missing/etl-dropped.md)<br>`missing:etl-dropped` | Data that is present in the source but dropped, filtered or left unmapped by the MEDS ETL. | 72 | 19 |
@@ -71,7 +71,7 @@ Which vocabularies identify events, how they change within a dataset, and how va
 | [ICD versions and national variants](coding/icd-version-mix.md)<br>`coding:icd-version-mix` | Diagnosis and procedure codes in more than one ICD version or in a national variant. | 15 | 14 |
 | [Standard vocabularies](coding/standard-vocab.md)<br>`coding:standard-vocab` | Whether LOINC, SNOMED CT, RxNorm, ATC or OMOP concepts are available, and how completely. | 55 | 20 |
 | [Free text and non-English content used as codes](coding/free-text.md)<br>`coding:free-text` | Free-text or semi-structured fields used as codes, and content in languages other than English. | 40 | 16 |
-| [Value conventions](coding/value-conventions.md)<br>`coding:value-conventions` | Value encodings that need care, such as categorical values as numbers, numbers as text, rates versus amounts. | 96 | 21 |
+| [Value conventions](coding/value-conventions.md)<br>`coding:value-conventions` | Value encodings that need care, such as categorical values as numbers, numbers as text, rates versus amounts. | 97 | 21 |
 
 ## [Data quality](quality/index.md)
 

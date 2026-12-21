@@ -50,7 +50,7 @@ Limits these capabilities for defining tasks on this dataset:
 - Related: [EHRSHOT-T004](EHRSHOT-T004.md) ([EHRSHOT](../datasets/EHRSHOT.md)) Most Visit/IP rows are same-day encounters, not hospital stays
 - Related: [EHRSHOT-M005](EHRSHOT-M005.md) ([EHRSHOT](../datasets/EHRSHOT.md)) About half of the events have no visit_id, and visits overlap and nest
 - Related: [EHRSHOT-L003](EHRSHOT-L003.md) ([EHRSHOT](../datasets/EHRSHOT.md)) Billing diagnoses sit at visit start in STARR-OMOP; the official releases move them to visit end, a plain OMOP conversion does not
-- Related: [EHRSHOT-S002](EHRSHOT-S002.md) ([EHRSHOT](../datasets/EHRSHOT.md)) MEDS-DEV EHRShot-OMOP lists 52 tasks; hospital-stay tasks are definable but left out
+- Related: [EHRSHOT-S002](EHRSHOT-S002.md) ([EHRSHOT](../datasets/EHRSHOT.md)) MEDS-DEV EHRShot-OMOP lists 24 tasks after the per-split rule; most disease-progression and all hospital-stay tasks are left out
 - Related: [EHRSHOT-T009](EHRSHOT-T009.md) ([EHRSHOT](../datasets/EHRSHOT.md)) A fifth of inpatient stays have their discharge summary signed after the stay ends, most often in the early years
 - Related: [INSPIRE-L005](INSPIRE-L005.md) ([INSPIRE](../datasets/INSPIRE.md)) Diagnoses of a surgical stay are often dated at the follow-up visit after discharge, so the operated organ's cancer appears as a new diagnosis. Diagnoses of the index stay are dated after its discharge and are counted as new in after-discharge windows.
 

@@ -12,11 +12,11 @@ tags:
 
 # eICU-L001: ETL pseudo-dates put every hospital discharge on 31 December, so the calendar date reveals time to discharge
 
-<span class="sev sev-high">high</span> · scope: etl · verified · checked 2026-12-08
+<span class="sev sev-high">high</span> · scope: etl · verified · checked 2026-12-20
 
-eICU has no dates, so the ETL anchors each stay at the pseudo-timestamp `{hospitaldischargeyear}-12-31 {hospitaldischargetime24}` for the hospital discharge and derives every other time by subtracting minute offsets. For any event, 31 December minus the event date is therefore exactly the remaining hospital length of stay. Any calendar feature (day of year, month, absolute-time embedding) leaks length of stay and correlates with mortality; only time of day and within-subject time differences are real. The ETL documents this and has not changed the anchor.
+eICU has no dates, so the ETL anchors each stay at the pseudo-timestamp `{hospitaldischargeyear}-12-31 {hospitaldischargetime24}` for the hospital discharge and derives every other time by subtracting minute offsets. For any event, 31 December minus the event date is therefore exactly the remaining hospital length of stay. Any calendar feature (day of year, month, absolute-time embedding) leaks length of stay and correlates with mortality; only time of day and within-subject time differences are real. The ETL documents this and has not changed the anchor (eICU_MEDS#62 is open). An aggregate check of a full eICU-CRD 2.0 build with eICU-MEDS 0.5.0 (counts below 10 suppressed) measured the effect on within-stay lab labels (ALT, AST or INR above the task threshold after hour 24 of the first unit stay): in-sample, the calendar date alone and the true remaining stay give the same AUROC (0.71-0.76 for labels that run to the hospital discharge), so the calendar is the remaining stay. In held-out logistic models, adding the calendar to the last measured value raises AUROC by 0.08-0.15 for labels that run to the hospital discharge, by 0.005-0.025 for a fixed 48-hour window that requires the hospital stay to continue to its end, and by at most 0.005 when the ICU stay must continue to its end.
 
-**Mitigation.** Use only relative time within a subject and time of day; never derive features from the calendar date or absolute timestamp.
+**Mitigation.** Use only relative time within a subject and time of day; never derive features from the calendar date or absolute timestamp. For within-stay labels, do not end the label window at the hospital discharge: use a fixed window and require the ICU stay to continue to its end.
 
 | | |
 |---|---|
@@ -34,6 +34,7 @@ eICU has no dates, so the ETL anchors each stay at the pseudo-timestamp `{hospit
 - [EV-0202](../evidence/eICU.md#EV-0202) *docs* [eICU_MEDS README.md](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/blob/afebcb67053993336c4d26f22533443215f136ea/README.md#L108-L124) (Medical-Event-Data-Standard/eICU_MEDS, 2026-12-04): README 'A note on time in eICU': stays anchored at December 31 of the discharge year; 'the date of an event reveals how long until hospital discharge'. 'A note on time in eICU'.
 - [EV-0203](../evidence/eICU.md#EV-0203) *docs* [eICU_MEDS docs/data_leakage.md (ETL notes on data leakage)](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/blob/afebcb67053993336c4d26f22533443215f136ea/docs/data_leakage.md#L32-L48) (Medical-Event-Data-Standard/eICU_MEDS, 2026-12-04): data_leakage.md: all 2,174 demo hospital discharges land on December 31; calendar-derived features leak remaining length of stay; admission-anchored fix is 'not implemented'.
 - [EV-0204](../evidence/eICU.md#EV-0204) *code* [eICU_MEDS src/eICU_MEDS/configs/event_configs.yaml (MEDS-Extract event configuration)](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/blob/afebcb67053993336c4d26f22533443215f136ea/src/eICU_MEDS/configs/event_configs.yaml#L92-L96) (Medical-Event-Data-Standard/eICU_MEDS, 2026-12-04): hospitaldischargetimestamp = f"{hospitaldischargeyear}-12-31 {hospitaldischargetime24}"; unit admission = that minus hospitaldischargeoffset minutes. Anchor expression on hospitaldischargeyear-12-31 and hospitaldischargetime24.
+- [EV-1721](../evidence/eICU.md#EV-1721) *issue* [eICU_MEDS#62: Anchor stays on the hospital admission, not on 31 December at discharge](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/62) (Medical-Event-Data-Standard/eICU_MEDS, 2026-12-10): Open. Every hospital discharge is anchored on 31 December of its year, so 31 December minus an event's date is the time left until hospital discharge; proposes anchoring the hospital admission on 1 January of the discharge year at its recorded clock time.
 
 ## Tasks and capabilities affected
 
@@ -54,6 +55,7 @@ Limits these capabilities for defining tasks on this dataset:
 ## The same problem elsewhere
 
 - Related: [eICU-T001](eICU-T001.md) ([eICU-CRD](../datasets/eICU.md)) All times are minute offsets from unit admission; the only calendar information is the hospital discharge year
+- Related: [eICU-M023](eICU-M023.md) ([eICU-CRD](../datasets/eICU.md)) After the unit stay only labs continue: infusions and treatments are recorded in the unit, labs on the ward at half the rate
 - Related: [AUMCdb-T002](AUMCdb-T002.md) ([AmsterdamUMCdb](../datasets/AUMCdb.md)) The ETL invents timestamps: every patient's first admission is placed at 1 January 2003 or 2010, 00:00. The source has only relative times and the ETL constructs calendar timestamps from an arbitrary anchor.
 - Related: [INSPIRE-T002](INSPIRE-T002.md) ([INSPIRE](../datasets/INSPIRE.md)) The ETL anchors every patient's time zero at 2016-01-01, so all first admissions share one timestamp. The source has only relative times and the ETL constructs calendar timestamps from an arbitrary anchor.
 - Related: [Zigong-T001](Zigong-T001.md) ([Zigong](../datasets/Zigong.md)) All times are hour offsets from hospital admission; the ETL puts every admission at 1970-01-01 00:00. The source has only relative times and the ETL constructs calendar timestamps from an arbitrary anchor.

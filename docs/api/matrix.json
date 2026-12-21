@@ -1060,6 +1060,7 @@
      "eICU-M001",
      "eICU-M004",
      "eICU-M005",
+     "eICU-M023",
      "eICU-M016",
      "eICU-M017",
      "eICU-T012"
@@ -1071,6 +1072,7 @@
     "findings": [
      "eICU-M010",
      "eICU-M009",
+     "eICU-M023",
      "eICU-T007",
      "eICU-S003",
      "eICU-S008",
@@ -1864,6 +1866,7 @@
     "status": "affected",
     "findings": [
      "HiRID-M010",
+     "HiRID-M014",
      "HiRID-M004",
      "HiRID-T004"
     ],
@@ -1955,6 +1958,7 @@
     "status": "affected",
     "findings": [
      "HiRID-M008",
+     "HiRID-M014",
      "HiRID-M004",
      "HiRID-M011",
      "HiRID-C007",

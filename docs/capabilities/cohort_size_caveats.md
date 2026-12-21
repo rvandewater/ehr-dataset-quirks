@@ -158,7 +158,7 @@ Evidence: [EV-0387](../evidence/eICU.md#EV-0387) ([Medical-Event-Data-Standard/M
 
 6,739 patients chosen by task labels; 9.5% with ICU stay; several listed tasks below 11 positives.
 
-Limited by: [EHRSHOT-L001](../findings/EHRSHOT-L001.md) The cohort was selected on the benchmark labels: patients were sampled per task for positives and negatives; [EHRSHOT-S002](../findings/EHRSHOT-S002.md) MEDS-DEV EHRShot-OMOP lists 52 tasks; hospital-stay tasks are definable but left out; [EHRSHOT-S004](../findings/EHRSHOT-S004.md) Disease-progression and ICU tasks run on a cohort selected for other outcomes, with few positives; [EHRSHOT-M004](../findings/EHRSHOT-M004.md) 437 of the 6,739 patients have no label in any task
+Limited by: [EHRSHOT-L001](../findings/EHRSHOT-L001.md) The cohort was selected on the benchmark labels: patients were sampled per task for positives and negatives; [EHRSHOT-S002](../findings/EHRSHOT-S002.md) MEDS-DEV EHRShot-OMOP lists 24 tasks after the per-split rule; most disease-progression and all hospital-stay tasks are left out; [EHRSHOT-S004](../findings/EHRSHOT-S004.md) Disease-progression and ICU tasks run on a cohort selected for other outcomes, with few positives; [EHRSHOT-M004](../findings/EHRSHOT-M004.md) 437 of the 6,739 patients have no label in any task
 
 Evidence: [EV-0844](../evidence/EHRSHOT.md#EV-0844) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md)), [EV-0840](../evidence/EHRSHOT.md#EV-0840) ([arxiv.org/html/2307.02028v3](https://arxiv.org/html/2307.02028v3))
 
@@ -168,7 +168,7 @@ Evidence: [EV-0844](../evidence/EHRSHOT.md#EV-0844) ([Medical-Event-Data-Standar
 
 19,390 persons, all with a CTPA; 15% with ICU stay; counts differ between sources.
 
-Limited by: [INSPECT-M005](../findings/INSPECT-M005.md) The cohort is a random sample of CTPA studies from one centre, selected on having an impression; [INSPECT-Q001](../findings/INSPECT-Q001.md) Three patient counts: 19,402 (paper), 19,438 (AIMI page), 19,390 (Redivis); [INSPECT-S001](../findings/INSPECT-S001.md) MEDS-DEV lists 68 tasks on INSPECT and 176 on INSPECT-OMOP; the READMEs say 69 and 179
+Limited by: [INSPECT-M005](../findings/INSPECT-M005.md) The cohort is a random sample of CTPA studies from one centre, selected on having an impression; [INSPECT-Q001](../findings/INSPECT-Q001.md) Three patient counts: 19,402 (paper), 19,438 (AIMI page), 19,390 (Redivis); [INSPECT-S001](../findings/INSPECT-S001.md) MEDS-DEV lists 68 tasks on INSPECT and 133 on INSPECT-OMOP after the per-split rule unlisted 43
 
 Evidence: [EV-0877](../evidence/INSPECT.md#EV-0877) ([Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT-OMOP/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md))
 

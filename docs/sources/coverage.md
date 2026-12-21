@@ -76,7 +76,7 @@ What this site does not cover, could not fetch, or could not verify. Absence of 
 
 ### eICU-CRD
 
-80 findings: 68 verified, 10 inferred, 2 unverified.
+81 findings: 68 verified, 11 inferred, 2 unverified.
 
 - Per-table row counts and file sizes of the full release from PhysioNet itself. (tried: The PhysioNet files listing needs credentialed access; counts are taken from the paper and from the ETL README instead.)
 - All full-release counts quoted from the ETL (README, data_leakage.md, issues, summary statistics) are as reported by the ETL maintainers. (tried: Not independently verifiable under the no-data constraint; marked by source in each finding.)
@@ -109,7 +109,7 @@ What this site does not cover, could not fetch, or could not verify. Absence of 
 
 ### HiRID
 
-69 findings: 58 verified, 10 inferred, 1 unverified.
+70 findings: 58 verified, 11 inferred, 1 unverified.
 
 - schemata.pdf and the released reference CSVs (hirid_variable_reference.csv, ordinal_vars_ref.csv, hirid_variable_reference_preprocessed.csv) are inside the credentialed files and were not opened; the table schemata were taken from hirid.intensivecare.ai and variable names/units from the public Google spreadsheet, which has 714 rows against 712 in the release (tried: hirid.intensivecare.ai structure page, public variable spreadsheet (CSV export))
 - https://hirid.intensivecare.ai/faq does not exist (HTTP 404); the site has only home, data-details, structure-of-the-published-data and getting-started (tried: curl)

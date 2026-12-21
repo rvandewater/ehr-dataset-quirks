@@ -336,7 +336,7 @@ Links: [Dataset page](../datasets/EHRSHOT.md), [MEDS-DEV entry](https://github.c
 
 ### Pitfalls { #omop_meds-0-7-0-pitfalls }
 
-<small>[`api/authoring/EHRSHOT/OMOP_MEDS/0.7.0/pitfalls.json`](../api/authoring/EHRSHOT/OMOP_MEDS/0.7.0/pitfalls.json), about 258 tokens.</small>
+<small>[`api/authoring/EHRSHOT/OMOP_MEDS/0.7.0/pitfalls.json`](../api/authoring/EHRSHOT/OMOP_MEDS/0.7.0/pitfalls.json), about 273 tokens.</small>
 
 | Finding | Severity | What it does to a task |
 |---|---|---|
@@ -347,7 +347,7 @@ Links: [Dataset page](../datasets/EHRSHOT.md), [MEDS-DEV entry](https://github.c
 | [EHRSHOT-M006](../findings/EHRSHOT-M006.md) | <span class="sev sev-high">high</span> | In-hospital death cannot be ordered against a same-day discharge. |
 | [EHRSHOT-L001](../findings/EHRSHOT-L001.md) | <span class="sev sev-high">high</span> | The cohort was sampled on EHRSHOT's labels; prevalences are not population rates. |
 | [EHRSHOT-S003](../findings/EHRSHOT-S003.md) | <span class="sev sev-medium">medium</span> | Random splits; results are not comparable with EHRSHOT's official test set. |
-| [EHRSHOT-S002](../findings/EHRSHOT-S002.md) | <span class="sev sev-medium">medium</span> | MEDS-DEV lists no hospital-stay task on this entry. |
+| [EHRSHOT-S002](../findings/EHRSHOT-S002.md) | <span class="sev sev-medium">medium</span> | MEDS-DEV lists 24 tasks here and no hospital-stay task; most disease outcomes fall below 10 positives in a split. |
 
 ### Aggregates { #omop_meds-0-7-0-aggregates }
 

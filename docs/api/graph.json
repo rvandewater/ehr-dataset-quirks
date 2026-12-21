@@ -8446,6 +8446,15 @@
    "url": "https://github.com/rvandewater/INSPIRE_MEDS"
   },
   {
+   "id": "release:INSPIRE_MEDS@1.4.0",
+   "type": "ETLRelease",
+   "label": "INSPIRE_MEDS 1.4.0",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/etls/#INSPIRE_MEDS-1.4.0",
+   "version": "1.4.0",
+   "date": "2026-12-17",
+   "url": "https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/1.4.0"
+  },
+  {
    "id": "release:INSPIRE_MEDS@1.3.0",
    "type": "ETLRelease",
    "label": "INSPIRE_MEDS 1.3.0",
@@ -13060,6 +13069,42 @@
    "description": "'The event dates including DoB are consistently jittered by plus or minus 30 days, never zero', to preserve a patient's event timeline; the range was reduced from 90 to 30 days in 2020."
   },
   {
+   "id": "evidence:EV-1727",
+   "type": "Evidence",
+   "label": "MEDS-DEV#675: INSPECT-OMOP, EHRShot-OMOP: unlist tasks with fewer than 10 positives or negatives in a split",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/EHRSHOT/#EV-1727",
+   "evidence_type": "pr",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/675",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-18",
+   "accessed": "2026-12-20",
+   "description": "Merged into dev and then main. Applies the per-split rule of #419 to INSPECT-OMOP and EHRShot-OMOP, which had been listed with an overall cut-off of 11 positives and 11 negatives. EHRShot-OMOP: 28 of 52 tasks unlisted (24 disease_progression, mortality/fixed_horizon/{1d,2d,3d,7d}_after_first_24h_of_icu), README updated to 24 supported tasks. INSPECT-OMOP: 43 of the 176 tasks listed on dev are unlisted (26 disease_progression, 15 new_diagnosis/after_discharge_30d_blackout, mortality/fixed_horizon/{1d,2d}_after_first_24h_of_icu), 6 of them deleted as no dataset was left; README lists 133 tasks."
+  },
+  {
+   "id": "evidence:EV-1728",
+   "type": "Evidence",
+   "label": "MEDS-DEV main (a12e9f3) EHRShot-OMOP README, Supported Tasks",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/EHRSHOT/#EV-1728",
+   "evidence_type": "docs",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L95-L110",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-18",
+   "accessed": "2026-12-20",
+   "description": "'EHRShot-OMOP supports 24 tasks': the 15 EHRSHOT lab tasks, 2 disease_progression tasks and 7 ICU tasks that use only ICU stays; the other 24 disease_progression tasks and the 1d-7d fixed-horizon ICU tasks have fewer than 10 positives or negatives in a split."
+  },
+  {
+   "id": "evidence:EV-1729",
+   "type": "Evidence",
+   "label": "MEDS-DEV#686 (open): 318 OHDSI PhenotypeLibrary phenotypes after discharge on 10 datasets",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/EHRSHOT/#EV-1729",
+   "evidence_type": "pr",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/686",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-20",
+   "accessed": "2026-12-20",
+   "description": "Open, targeting dev; at head c553f17 it lists 129 new tasks on EHRShot-OMOP, 259 on INSPECT-OMOP and 72 on INSPIRE. EHRShot-OMOP uses the end of an inpatient visit with a discharge summary as index_discharge (as in #690)."
+  },
+  {
    "id": "evidence:EV-0527",
    "type": "Evidence",
    "label": "HiRID, a high time-resolution ICU dataset v1.1.1 (PhysioNet project page)",
@@ -14441,6 +14486,18 @@
    "description": "Task definition and links to the official labelers."
   },
   {
+   "id": "evidence:EV-1730",
+   "type": "Evidence",
+   "label": "MEDS-DEV main (a12e9f3) INSPECT-OMOP README, Supported Tasks",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPECT/#EV-1730",
+   "evidence_type": "docs",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md#L102-L130",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-18",
+   "accessed": "2026-12-20",
+   "description": "'INSPECT-OMOP supports 133 tasks', listed when every split of its ACES 0.8.2 cohort has at least 10 positive and 10 negative labels; 37 definable tasks are unlisted for fewer than 10 positives or negatives in a split."
+  },
+  {
    "id": "evidence:EV-0980",
    "type": "Evidence",
    "label": "INSPIRE, a publicly available research dataset for perioperative medicine v1.4.2, PhysioNet project page",
@@ -14503,7 +14560,7 @@
   {
    "id": "evidence:EV-0985",
    "type": "Evidence",
-   "label": "INSPIRE_MEDS PR #37 (open): Place an operation's codes at its OR entry, not at 00:00 of its date",
+   "label": "INSPIRE_MEDS PR #37 (merged 2026-12-17, released in 1.4.0): Place an operation's codes at its OR entry, not at 00:00 of its date",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-0985",
    "evidence_type": "pr",
    "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/37",
@@ -14859,6 +14916,66 @@
    "source_date": "2026-12-17",
    "accessed": "2026-12-20",
    "description": "Merged. Diagnoses have only a date and no admission id; one dated inside an admission (admission date to discharge date) moves to that admission's discharge, any other stays at 23:59:59 of its date. 'A diagnosis entered at or after discharge can carry a date inside the stay'; 9.2% of diagnosis rows are dated inside an admission."
+  },
+  {
+   "id": "evidence:EV-1722",
+   "type": "Evidence",
+   "label": "MEDS-DEV main (a12e9f3) INSPIRE README, Caveats",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1722",
+   "evidence_type": "docs",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/INSPIRE/README.md#L43-L62",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-18",
+   "accessed": "2026-12-20",
+   "description": "'INSPIRE 1.4.2 links ICU stays to operations by patient only'; 2,667 of 15,977 ICU stays (16.7%) begin neither during nor within 24 h after an operation of the same admission; the 22 INSPIRE tasks that use icu_admission or icu_discharge include ICU stays that do not follow surgery; INSPIRE v1.5 links each stay (INSPIRE_MEDS #32, #45). Diagnoses dated inside an admission share the HOSPITAL_DISCHARGE timestamp; registry deaths are about 11 days late."
+  },
+  {
+   "id": "evidence:EV-1723",
+   "type": "Evidence",
+   "label": "MEDS-DEV#673: Datasets: pin INSPIRE to INSPIRE-MEDS 1.4.0; add its caveats",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1723",
+   "evidence_type": "pr",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/673",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-18",
+   "accessed": "2026-12-20",
+   "description": "Merged into main on 2026-12-18. Pins INSPIRE-MEDS==1.4.0 and adds the 1.3.0 and 1.4.0 timing changes and the ICU-linkage, diagnosis-date and registry-death caveats to the INSPIRE README."
+  },
+  {
+   "id": "evidence:EV-1724",
+   "type": "Evidence",
+   "label": "MEDS-DEV main (a12e9f3) INSPIRE requirements.txt",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1724",
+   "evidence_type": "code",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/INSPIRE/requirements.txt#L1",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-18",
+   "accessed": "2026-12-20",
+   "description": "INSPIRE-MEDS==1.4.0."
+  },
+  {
+   "id": "evidence:EV-1725",
+   "type": "Evidence",
+   "label": "MEDS-DEV dev (032dd21) INSPIRE requirements.txt",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1725",
+   "evidence_type": "code",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/032dd21139ddaacef0c69b5b238b770917850684/src/MEDS_DEV/datasets/INSPIRE/requirements.txt#L1",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-20",
+   "accessed": "2026-12-20",
+   "description": "INSPIRE-MEDS==1.2.0 on the dev branch."
+  },
+  {
+   "id": "evidence:EV-1726",
+   "type": "Evidence",
+   "label": "INSPIRE_MEDS 1.4.0 release notes",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1726",
+   "evidence_type": "release-notes",
+   "url": "https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/1.4.0",
+   "source": "rvandewater/INSPIRE_MEDS",
+   "source_date": "2026-12-17",
+   "accessed": "2026-12-20",
+   "description": "Breaking changes: the five pre-operative codes at OR_IN (654,690 of 654,800 rows move, median 11.4 h) and ICD//10PCS at OR_OUT; every diagnosis at 23:59:59 of its date; a diagnosis dated inside an admission at that admission's HOSPITAL_DISCHARGE (219,136 rows of 92,564 patients, median 4 days later; rows 2,382,670 to 2,361,438; rows after MEDS_DEATH 2,212 to 4,095); VITALDB_CASE_ID at OR_IN and only where a case id exists; OPERATION_ID falls back to OR_IN; MEDS_DEATH text_value in-hospital (942) or registry (12,381). Pull requests #37, #39, #40, #41."
   },
   {
    "id": "evidence:EV-1632",
@@ -29812,6 +29929,18 @@
    "description": "Model preprocessing failure on eICU first_24h_gap tasks."
   },
   {
+   "id": "evidence:EV-1721",
+   "type": "Evidence",
+   "label": "eICU_MEDS#62: Anchor stays on the hospital admission, not on 31 December at discharge",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-1721",
+   "evidence_type": "issue",
+   "url": "https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/62",
+   "source": "Medical-Event-Data-Standard/eICU_MEDS",
+   "source_date": "2026-12-10",
+   "accessed": "2026-12-20",
+   "description": "Open. Every hospital discharge is anchored on 31 December of its year, so 31 December minus an event's date is the time left until hospital discharge; proposes anchoring the hospital admission on 1 January of the discharge year at its recorded clock time."
+  },
+  {
    "id": "dataset:MIMIC-IV",
    "type": "Dataset",
    "label": "MIMIC-IV",
@@ -30533,7 +30662,7 @@
    "label": "INSPIRE",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/INSPIRE/",
    "name": "INSPIRE, a publicly available research dataset for perioperative medicine",
-   "description": "INSPIRE holds about 130,000 operations under anaesthesia (a random 50% of eligible patients, adults 18 to 90) at Seoul National University Hospital from 2011 to 2020, with operation times, intraoperative and ward/ICU vitals, selected labs, medications without doses, three-character diagnoses and death. All times are minutes relative to each patient's first admission, so there is no calendar time; the MEDS ETL anchors everyone at 2016-01-01. Measured values are replaced by 5%-step percentile values and clipped at the 2.5th/97.5th percentiles, ages are rounded to five years, diagnoses are date-only KCD categories, only surgical admissions and post-operative ICU stays exist, and in 1.4.2 about 17% of ICU stays are linked to the wrong admission. Out-of-hospital deaths are stamped at their registration date (about 11 days late). MEDS-DEV pins ETL 1.2.0 (latest 1.3.0) and defines no surgery predicates.",
+   "description": "INSPIRE holds about 130,000 operations under anaesthesia (a random 50% of eligible patients, adults 18 to 90) at Seoul National University Hospital from 2011 to 2020, with operation times, intraoperative and ward/ICU vitals, selected labs, medications without doses, three-character diagnoses and death. All times are minutes relative to each patient's first admission, so there is no calendar time; the MEDS ETL anchors everyone at 2016-01-01. Measured values are replaced by 5%-step percentile values and clipped at the 2.5th/97.5th percentiles, ages are rounded to five years, diagnoses are date-only KCD categories, only surgical admissions and post-operative ICU stays exist, and in 1.4.2 about 17% of ICU stays are linked to the wrong admission. Out-of-hospital deaths are stamped at their registration date (about 11 days late). MEDS-DEV main pins ETL 1.4.0, the latest release, and its dev branch 1.2.0; neither defines surgery predicates.",
    "url": "https://physionet.org/content/inspire/1.4.2/",
    "doi": "10.13026/1eay-yc85",
    "group": "perioperative",
@@ -33921,13 +34050,13 @@
    "label": "ETL pseudo-dates put every hospital discharge on 31 December, so the calendar date reveals time to discharge",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L001/",
    "notation": "eICU-L001",
-   "description": "eICU has no dates, so the ETL anchors each stay at the pseudo-timestamp `{hospitaldischargeyear}-12-31 {hospitaldischargetime24}` for the hospital discharge and derives every other time by subtracting minute offsets. For any event, 31 December minus the event date is therefore exactly the remaining hospital length of stay. Any calendar feature (day of year, month, absolute-time embedding) leaks length of stay and correlates with mortality; only time of day and within-subject time differences are real. The ETL documents this and has not changed the anchor.",
+   "description": "eICU has no dates, so the ETL anchors each stay at the pseudo-timestamp `{hospitaldischargeyear}-12-31 {hospitaldischargetime24}` for the hospital discharge and derives every other time by subtracting minute offsets. For any event, 31 December minus the event date is therefore exactly the remaining hospital length of stay. Any calendar feature (day of year, month, absolute-time embedding) leaks length of stay and correlates with mortality; only time of day and within-subject time differences are real. The ETL documents this and has not changed the anchor (eICU_MEDS#62 is open). An aggregate check of a full eICU-CRD 2.0 build with eICU-MEDS 0.5.0 (counts below 10 suppressed) measured the effect on within-stay lab labels (ALT, AST or INR above the task threshold after hour 24 of the first unit stay): in-sample, the calendar date alone and the true remaining stay give the same AUROC (0.71-0.76 for labels that run to the hospital discharge), so the calendar is the remaining stay. In held-out logistic models, adding the calendar to the last measured value raises AUROC by 0.08-0.15 for labels that run to the hospital discharge, by 0.005-0.025 for a fixed 48-hour window that requires the hospital stay to continue to its end, and by at most 0.005 when the ICU stay must continue to its end.",
    "severity": "high",
    "scope": "etl",
    "verification": "verified",
-   "date_checked": "2026-12-08",
+   "date_checked": "2026-12-20",
    "category": "Information leakage",
-   "mitigation": "Use only relative time within a subject and time of day; never derive features from the calendar date or absolute timestamp.",
+   "mitigation": "Use only relative time within a subject and time of day; never derive features from the calendar date or absolute timestamp. For within-stay labels, do not end the label window at the hospital discharge: use a fixed window and require the ICU stay to continue to its end.",
    "etl_version": "0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines)"
   },
   {
@@ -34482,6 +34611,21 @@
    "type": "Table",
    "label": "customLab",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/#table-customLab"
+  },
+  {
+   "id": "finding:eICU-M023",
+   "type": "Finding",
+   "label": "After the unit stay only labs continue: infusions and treatments are recorded in the unit, labs on the ward at half the rate",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-M023/",
+   "notation": "eICU-M023",
+   "description": "eICU's charting comes from the tele-ICU system, so most tables follow the unit stay, while the lab table also holds results from the rest of the hospital stay and documentation sometimes continues in step-down wards. An aggregate check of a full eICU-CRD 2.0 build with eICU-MEDS 0.5.0 (counts below 10 suppressed) compared events per day inside a unit stay with those on the ward after a unit stay, before the hospital discharge: lab results 40.8 vs 19.2 per day (ALT 0.41 vs 0.19, potassium 1.54 vs 0.78, haemoglobin 1.29 vs 0.69), infusions 8.85 vs 0.55 and treatments 6.82 vs 0.32. A label window that runs past the unit discharge therefore sees labs at about half the rate and almost no drug or treatment record: within-stay lab labels to the hospital discharge mix two sampling regimes, and drug or treatment labels are in effect unit-only. Requiring the hospital stay rather than the unit stay to continue keeps about 2.2 times the rows (ALT task, train split: 33,380 vs 15,215), but on eICU it lets the calendar leak back in (eICU-L001).",
+   "severity": "medium",
+   "scope": "dataset",
+   "verification": "inferred",
+   "date_checked": "2026-12-20",
+   "category": "Missing data",
+   "mitigation": "End within-stay drug and treatment labels at the unit discharge. For lab labels, prefer a fixed window with the unit stay continuing to its end, or report that results after the unit discharge are sampled at about half the rate.",
+   "etl_version": "0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines)"
   },
   {
    "id": "finding:eICU-M006",
@@ -36429,6 +36573,21 @@
    "etl_version": "0.3.0 (commit 061b892)"
   },
   {
+   "id": "finding:HiRID-M014",
+   "type": "Finding",
+   "label": "A quarter of INR results are the text '<1.0' (the laboratory's reporting floor) with no numeric value",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/HiRID-M014/",
+   "notation": "HiRID-M014",
+   "description": "HiRID stores a result below the laboratory's reporting limit as a string in stringvalue with an empty value, and HIRID_MEDS copies value to numeric_value and a non-empty stringvalue to text_value. An aggregate check of a full HiRID 1.1.1 build with HIRID-MEDS 0.3.0 (counts below 10 suppressed) found 83,541 events of OBSERVATION//INR in Blood by Coagulation assay//UNK, of which 18,949 (23%) have no numeric value: 18,915 carry the text '<1.0' and 24 the text '!folgt' ('result follows', a pending placeholder). Numeric INR results start at 1.00 (median 1.13), and 3,891 subjects have only text INR results. These are more than half of the 33,643 observation events with a text value (HiRID-E008). ALT has the same convention on a small scale: 43 of 41,048 events have no numeric value, 37 of them '<4'. A '<1.0' INR is a normal result. A label 'INR above a threshold' correctly never matches it, and a code-only 'INR measured' predicate counts it, but any predicate with a value bound, a low- or normal-INR label, and numeric features or released summary statistics (whose lower quantile is 1.01) silently drop a quarter of all INR results, the normal ones.",
+   "severity": "medium",
+   "scope": "dataset",
+   "verification": "inferred",
+   "date_checked": "2026-12-20",
+   "category": "Missing data",
+   "mitigation": "Treat an INR event without a numeric value but with the text '<1.0' as a normal result (below 1.0); count it as a measurement with a code-only predicate, and exclude '!folgt' events. Do not use the numeric quantiles of the INR code as its value distribution.",
+   "etl_version": "0.3.0 (commit 061b892)"
+  },
+  {
    "id": "finding:HiRID-M003",
    "type": "Finding",
    "label": "No admission type, origin, unit type, ethnicity or discharge destination",
@@ -36761,11 +36920,11 @@
    "label": "Lab values are in SI units (creatinine in umol/l, glucose in mmol/l, hemoglobin in g/l)",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/HiRID-C007/",
    "notation": "HiRID-C007",
-   "description": "HiRID reports labs in the units of a Swiss laboratory: creatinine in umol/l, glucose, sodium, potassium, lactate and bicarbonate in mmol/l, hemoglobin in g/l, cell counts in G/l, bilirubin in umol/l. Thresholds and features defined in US conventional units must be converted; MEDS-DEV converts the creatinine threshold to 114.92 umol/l and the hemoglobin threshold to 130 g/l, and ricu multiplies creatinine by 0.011312 and glucose by 18.016.",
+   "description": "HiRID reports labs in the units of a Swiss laboratory: creatinine in umol/l, glucose, sodium, potassium, lactate and bicarbonate in mmol/l, hemoglobin in g/l, cell counts in G/l, bilirubin in umol/l. Thresholds and features defined in US conventional units must be converted; MEDS-DEV converts the creatinine threshold to 114.92 umol/l and the hemoglobin threshold to 130 g/l, and ricu multiplies creatinine by 0.011312 and glucose by 18.016. Enzyme activities are not in SI (ukat/l) but in U/l: an aggregate check of a full HiRID 1.1.1 build with HIRID-MEDS 0.3.0 (counts below 10 suppressed) found ALT (one code, LOINC 1742-6, unit U/l) with integer values and a median of 41 U/l, a U/l scale, so US enzyme thresholds such as ALT above 40 U/L apply without conversion.",
    "severity": "medium",
    "scope": "dataset",
    "verification": "verified",
-   "date_checked": "2026-12-08",
+   "date_checked": "2026-12-20",
    "category": "Coding systems, units and values",
    "etl_version": "0.3.0 (commit 061b892)"
   },
@@ -39075,13 +39234,13 @@
    "label": "HOSPITAL_DISCHARGE was the top feature inside ICU stays in a MEDS-DEV audit because ICU stays are mislinked",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-L003/",
    "notation": "INSPIRE-L003",
-   "description": "An end-to-end audit of MEDS-DEV tasks reported that for an hourly in-ICU task on INSPIRE (AUROC 0.933) HOSPITAL_DISCHARGE was by far the most important feature inside ICU stays. A hospital discharge should not precede the end of an ICU stay of the same admission; it does because many recorded ICU stays belong to another, later admission. ICU-anchored tasks inherit the mislinking.",
+   "description": "An end-to-end audit of MEDS-DEV tasks reported that for an hourly in-ICU task on INSPIRE (AUROC 0.933) HOSPITAL_DISCHARGE was by far the most important feature inside ICU stays. A hospital discharge should not precede the end of an ICU stay of the same admission; it does because many recorded ICU stays belong to another, later admission. ICU-anchored tasks inherit the mislinking. ETL 1.4.0, which MEDS-DEV main now pins, does not change ICU events; the MEDS-DEV INSPIRE README on main states the caveat for the 22 tasks that use icu_admission or icu_discharge, which stay listed. The fix depends on INSPIRE v1.5 linking each ICU stay to its operation and admission.",
    "severity": "high",
    "scope": "meds-dev",
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-20",
    "category": "Information leakage",
-   "etl_version": "1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0"
+   "etl_version": "1.2.0 pinned by MEDS-DEV when read (ec07466) and still on dev (032dd21); main pins 1.4.0 since"
   },
   {
    "id": "table:INSPIRE/operations",
@@ -39127,9 +39286,9 @@
    "severity": "medium",
    "scope": "meds-dev",
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-20",
    "category": "Information leakage",
-   "etl_version": "1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0"
+   "etl_version": "1.2.0 pinned by MEDS-DEV when read (ec07466) and still on dev (032dd21); main pins 1.4.0 since"
   },
   {
    "id": "table:INSPIRE/diagnosis",
@@ -39581,30 +39740,31 @@
   {
    "id": "finding:INSPIRE-E003",
    "type": "Finding",
-   "label": "Pending change: operation attributes move to OR_IN / OR_OUT and diagnoses to 23:59:59 of their date",
+   "label": "ETL 1.4.0 moves operation attributes to OR_IN / OR_OUT and diagnoses to their admission's discharge or 23:59:59",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-E003/",
    "notation": "INSPIRE-E003",
-   "description": "Open pull request #37 (unreleased) moves ASA, emergency flag, department, anesthesia type and OPERATION_DATE to the operation's OR_IN, the ICD-10-PCS code to OR_OUT, and diagnoses from 00:00 to 23:59:59 of their date. Event counts change (19,783,903 to 19,953,684) and predictions at OR_IN see the pre-operative codes only with an inclusive window end. Task definitions written for 1.3.0 timing will behave differently after it is released.",
+   "description": "INSPIRE_MEDS 1.4.0 (released 2026-12-17; MEDS-DEV main pins it since #673) moves ASA, emergency flag, department, anesthesia type and OPERATION_DATE from 00:00 of the operation date to the operation's OR_IN and the ICD-10-PCS code to OR_OUT (#37). A diagnosis dated inside an admission (admission date to discharge date) now sits at that admission's HOSPITAL_DISCHARGE, as the INSPIRE team recommends; any other diagnosis sits at 23:59:59 of its date instead of 00:00 (#37, then #41, which replaced 23:59:59 for in-admission dates). 219,136 diagnosis rows (9.2%) move to a discharge, a median of 4 days later, and the same code dated on several days of one stay merges, so diagnosis rows fall from 2,382,670 to 2,361,438; diagnosis rows after MEDS_DEATH rise from 2,212 to 4,095, because about half of the admissions with an in-hospital death record the discharge after the death. VITALDB_CASE_ID moves from a static row to OR_IN and exists only for operations with a case id (#39, #40), and MEDS_DEATH names its source in text_value. Events go from 19,783,903 (1.3.0) to 19,786,899. Predictions at OR_IN see the pre-operative codes, and predictions at a discharge see the stay's diagnoses, only with an inclusive window end. Task definitions written for 1.3.0 timing behave differently on 1.4.0; the MEDS-DEV dev branch still pins 1.2.0 (INSPIRE-E001).",
    "severity": "medium",
    "scope": "etl",
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-20",
    "category": "ETL particulars",
-   "etl_version": "1.3.0 (config read at commit eee739f, identical to the 1.3.0 tag)"
+   "etl_version": "1.4.0 (released 2026-12-17)"
   },
   {
    "id": "finding:INSPIRE-E001",
    "type": "Finding",
-   "label": "MEDS-DEV pins ETL 1.2.0 while 1.3.0 is the latest: birth and death timing differ",
+   "label": "MEDS-DEV main pins ETL 1.4.0 and its dev branch 1.2.0: birth, death, operation and diagnosis timing differ between them",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-E001/",
    "notation": "INSPIRE-E001",
-   "description": "Compared with the pinned 1.2.0, release 1.3.0 moves every MEDS_BIRTH about half a year later (median 183.6 days; 1.2.0 subtracted age + 0.5 years from the first admission) and makes MEDS_DEATH prefer the in-hospital time instead of the earlier of the two death columns, which moves fewer than 20 of 13,323 deaths later within the day. Codes are unchanged. Ages computed on a 1.2.0 build are about 0.5 years larger; leaderboard audits have already run on 1.3.0 builds.",
+   "description": "Since MEDS-DEV #673 (merged 2026-12-18) main pins INSPIRE-MEDS 1.4.0, the latest release; the dev branch, which new task pull requests target, still pins 1.2.0 (checked at main a12e9f3 and dev 032dd21). The task and predicate files are the same on both. Against 1.2.0, release 1.3.0 moves every MEDS_BIRTH about half a year later (median 183.6 days; 1.2.0 subtracted age + 0.5 years from the first admission) and makes MEDS_DEATH prefer the in-hospital time instead of the earlier of the two death columns, which moves fewer than 20 of 13,323 deaths later within the day. Release 1.4.0 also re-times operation attributes, the procedure code, diagnoses and VITALDB_CASE_ID (INSPIRE-E003). No code is renamed, so the same predicates match on both builds, but labels and inputs differ: ages on a 1.2.0 build are about 0.5 years larger, and a 1.2.0 build still has the leaks INSPIRE-T004 and INSPIRE-L002.",
    "severity": "low",
    "scope": "meds-dev",
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-20",
    "category": "ETL particulars",
-   "etl_version": "1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0"
+   "mitigation": "Build INSPIRE with the version pinned by the MEDS-DEV branch the task is evaluated on, and report it with the results.",
+   "etl_version": "1.4.0 pinned on MEDS-DEV main (a12e9f3,"
   },
   {
    "id": "finding:INSPIRE-E004",
@@ -39658,9 +39818,9 @@
    "severity": "high",
    "scope": "meds-dev",
    "verification": "inferred",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-20",
    "category": "MEDS-DEV status",
-   "etl_version": "1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0"
+   "etl_version": "1.2.0 pinned by MEDS-DEV when read (ec07466) and still on dev (032dd21); main pins 1.4.0 since"
   },
   {
    "id": "finding:INSPIRE-S005",
@@ -39668,28 +39828,28 @@
    "label": "Diagnosis tasks read KCD categories as ICD-10-CM; after discharge, diagnoses come mostly from outpatient visits",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-S005/",
    "notation": "INSPIRE-S005",
-   "description": "All INSPIRE diagnosis predicates are regexes on DIAGNOSIS//ICD//10CM//, so KCD categories are read as ICD-10-CM. Admissions exist only when they hold an operation (INSPIRE-M002), but diagnoses are not limited to them: they carry a date and no admission, and most are dated at outpatient visits (INSPIRE-T003). An aggregate check of a full INSPIRE-MEDS 1.3.0 build (counts below 10 suppressed) found 32.8% of the 2,382,670 diagnosis rows dated after the patient's last discharge and 28.8% between admissions. Of 126,043 hospital discharges without a death at or before them, 94% have some diagnosis dated 1 to 365 days later, but only 12.1% have a later (surgical) admission in that window. In after-discharge new-diagnosis tasks a later surgical stay supplies only about 2.5% of the positives where the count is released, and fewer than 10 for most tasks; lab positives come from one in five to one in four. A label therefore means 'first recorded at this hospital, mostly at an outpatient visit', and negatives are largely observed. Follow-up after the first event is 196 days at the median in the build; absent codes count as negatives. Diagnoses of the index stay often reach the label window (INSPIRE-L005).",
+   "description": "All INSPIRE diagnosis predicates are regexes on DIAGNOSIS//ICD//10CM//, so KCD categories are read as ICD-10-CM. Admissions exist only when they hold an operation (INSPIRE-M002), but diagnoses are not limited to them: they carry a date and no admission, and most are dated at outpatient visits (INSPIRE-T003). An aggregate check of a full INSPIRE-MEDS 1.3.0 build (counts below 10 suppressed) found 32.8% of the 2,382,670 diagnosis rows dated after the patient's last discharge and 28.8% between admissions. Of 126,043 hospital discharges without a death at or before them, 94% have some diagnosis dated 1 to 365 days later, but only 12.1% have a later (surgical) admission in that window. In after-discharge new-diagnosis tasks a later surgical stay supplies only about 2.5% of the positives where the count is released, and fewer than 10 for most tasks; lab positives come from one in five to one in four. A label therefore means 'first recorded at this hospital, mostly at an outpatient visit', and negatives are largely observed. Follow-up after the first event is 196 days at the median in the build; absent codes count as negatives. Diagnoses of the index stay often reach the label window (INSPIRE-L005). These figures are for 1.3.0 timing. On 1.4.0, which MEDS-DEV main pins, a diagnosis dated inside the index admission sits at its discharge, so it is history at the trigger; replaying that re-timing changed no listing result and no split's positive count by 10 or more.",
    "severity": "high",
    "scope": "meds-dev",
    "verification": "inferred",
    "date_checked": "2026-12-20",
    "category": "MEDS-DEV status",
-   "etl_version": "1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0"
+   "etl_version": "1.2.0 pinned by MEDS-DEV when read (ec07466) and still on dev (032dd21); main pins 1.4.0 since"
   },
   {
    "id": "finding:INSPIRE-S001",
    "type": "Finding",
-   "label": "MEDS-DEV lists INSPIRE on 83 of 252 tasks, none of them perioperative",
+   "label": "MEDS-DEV lists INSPIRE on 83 of 245 tasks, none of them perioperative",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPIRE-S001/",
    "notation": "INSPIRE-S001",
-   "description": "At commit ec07466 INSPIRE is listed on 83 tasks: in-hospital, in-ICU, fixed-horizon and post-discharge mortality, length of stay, ICU transfer, hospital and ICU readmission, five 'until discharge after 24 h' lab tasks and about 50 diagnosis/progression tasks. Its predicates file defines no surgery, surgery_start or surgery_end predicate, so the perioperative tasks (after_first_surgery, postoperative_complication, intraoperative hypotension) do not list INSPIRE although the ETL emits OR_IN, OR_OUT and OPERATION//START.",
+   "description": "On MEDS-DEV main (a12e9f3) and dev (032dd21) INSPIRE is listed on 83 of 245 task files, the same 83 as at ec07466 (then 83 of 252; the seven task files deleted since did not list INSPIRE): in-hospital, in-ICU, fixed-horizon and post-discharge mortality, length of stay, ICU transfer, hospital and ICU readmission, five 'until discharge after 24 h' lab tasks and 51 diagnosis/progression tasks. Its predicates file, unchanged since ec07466, defines no surgery, surgery_start or surgery_end predicate, so the perioperative tasks (after_first_surgery, postoperative_complication, intraoperative hypotension) do not list INSPIRE although the ETL emits OR_IN, OR_OUT and OPERATION//START. Open MEDS-DEV #686 would list INSPIRE on 72 more after-discharge PhenotypeLibrary tasks.",
    "severity": "medium",
    "scope": "meds-dev",
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-20",
    "category": "MEDS-DEV status",
    "mitigation": "Map surgery_start to OR_IN, surgery_end to OR_OUT and surgery to OPERATION_ID (at operation start) or OR_IN when porting perioperative tasks.",
-   "etl_version": "1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0"
+   "etl_version": "1.2.0 pinned by MEDS-DEV when read (ec07466) and still on dev (032dd21); main pins 1.4.0 since"
   },
   {
    "id": "finding:INSPIRE-S002",
@@ -39701,9 +39861,9 @@
    "severity": "medium",
    "scope": "meds-dev",
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-20",
    "category": "MEDS-DEV status",
-   "etl_version": "1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0"
+   "etl_version": "1.2.0 pinned by MEDS-DEV when read (ec07466) and still on dev (032dd21); main pins 1.4.0 since"
   },
   {
    "id": "finding:INSPIRE-S004",
@@ -39715,9 +39875,9 @@
    "severity": "medium",
    "scope": "meds-dev",
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-20",
    "category": "MEDS-DEV status",
-   "etl_version": "1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0"
+   "etl_version": "1.2.0 pinned by MEDS-DEV when read (ec07466) and still on dev (032dd21); main pins 1.4.0 since"
   },
   {
    "id": "finding:INSPIRE-I002",
@@ -41546,12 +41706,14 @@
    "label": "Lab time is the time of the request, and a time of day exists only for emergency labs",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/CDSL-T004/",
    "notation": "CDSL-T004",
-   "description": "lab_06 has 'lab_date - date of request to the laboratory' and 'time_lab - time of request to the laboratory (only for emergency)'. The ETL stamps LAB//<item>//<unit> at lab_date plus time_lab. Results are therefore visible at the moment the test was requested, before they existed, and inpatient results have no real clock time. How rows without a time_lab are stamped (midnight or dropped by the lenient parse) could not be checked from public sources. There is no result or validation time.",
+   "description": "lab_06 has 'lab_date - date of request to the laboratory' and 'time_lab - time of request to the laboratory (only for emergency)'. The ETL stamps LAB//<item>//<unit> at lab_date plus time_lab. Results are therefore visible at the moment the test was requested, before they existed, and inpatient results have no real clock time. There is no result or validation time. An aggregate check of a full CDSL 1.0.0 build with CDSL-MEDS 0.4.0 (counts below 10 suppressed) found that rows without a time_lab are kept at 00:00 of their date: 725,593 of 786,984 LAB events (92%). Timed results exist only on the day before the admission date (5,686) and on the admission date (55,702, emergency department); fewer than 10 are timed on any later day. Results dated on the discharge day share the 00:00 discharge stamp (27,454), and 557 fall after it. From the first day after admission on, a result therefore carries only its date: a prediction time of t + 24 h (00:00 of day 1) coincides with every day-1 result, which ACES counts as input although it was not known at 00:00. A prediction time at the end of a day (for example t + 1d23h59m59s) puts that day's results in the input and the next day's strictly after it.",
    "severity": "high",
    "scope": "dataset",
    "verification": "inferred",
-   "date_checked": "2026-12-09",
-   "category": "Time and structure"
+   "date_checked": "2026-12-20",
+   "category": "Time and structure",
+   "mitigation": "Align prediction times and lab windows to whole days: predict at the end of a day, not at a multiple of 24 h after the 00:00 admission.",
+   "etl_version": "0.4.0"
   },
   {
    "id": "finding:CDSL-T001",
@@ -44453,14 +44615,14 @@
   {
    "id": "finding:EHRSHOT-S002",
    "type": "Finding",
-   "label": "MEDS-DEV EHRShot-OMOP lists 52 tasks; hospital-stay tasks are definable but left out",
+   "label": "MEDS-DEV EHRShot-OMOP lists 24 tasks after the per-split rule; most disease-progression and all hospital-stay tasks are left out",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/EHRSHOT-S002/",
    "notation": "EHRSHOT-S002",
-   "description": "EHRShot-OMOP (OMOP_MEDS 0.7.0 on the v3.2 OMOP tables) lists the same 15 lab and 26 disease-progression tasks plus 11 ICU tasks. Hospital-stay tasks are not listed because most Visit//IP rows are same-day. Six listed disease-progression tasks have fewer than 11 positives and one has none. Against EHRSHOT's own labels the ACES tasks agree for 91.0-99.6% of lab labels.",
+   "description": "EHRShot-OMOP (OMOP_MEDS 0.7.0 on the v3.2 OMOP tables) listed 52 tasks at ec07466 under an overall cut-off of 11 positives and 11 negatives. MEDS-DEV #675 (merged 2026-12-18) applied the per-split rule of #419 (at least 10 positives and 10 negatives in each of train, tuning and held_out, ACES 0.8.2) and unlisted 28 of them: 24 disease-progression tasks and the 1-, 2-, 3- and 7-day fixed-horizon ICU mortality tasks. On main (a12e9f3) and dev (032dd21) it lists 24: the 15 EHRSHOT lab tasks, two disease-progression tasks (hypertension to atrial fibrillation and to CKD stage 3) and seven ICU tasks. Hospital-stay tasks are not listed because most Visit//IP rows are same-day. The small cohort selected for EHRSHOT's own tasks (EHRSHOT-S004) leaves most disease outcomes below 10 positives in a split. Against EHRSHOT's own labels the ACES lab tasks agree for 91.0-99.6% of labels. Open MEDS-DEV #686 would list 129 after-discharge PhenotypeLibrary tasks, using an inpatient-visit end with a discharge summary as the discharge.",
    "severity": "medium",
    "scope": "meds-dev",
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-20",
    "category": "MEDS-DEV status",
    "etl_version": "OMOP_MEDS 0.7.0"
   },
@@ -44973,14 +45135,14 @@
   {
    "id": "finding:INSPECT-S001",
    "type": "Finding",
-   "label": "MEDS-DEV lists 68 tasks on INSPECT and 176 on INSPECT-OMOP; the READMEs say 69 and 179",
+   "label": "MEDS-DEV lists 68 tasks on INSPECT and 133 on INSPECT-OMOP after the per-split rule unlisted 43",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/INSPECT-S001/",
    "notation": "INSPECT-S001",
-   "description": "Counting supported_datasets in the task files at the commit read gives 68 (INSPECT) and 176 (INSPECT-OMOP); the READMEs state 69 and 179, and 235 total tasks where the repository has 252 task files. Listing on INSPECT-OMOP requires at least 11 positives and 11 negatives with ACES 0.8.2.",
+   "description": "At ec07466 the task files listed INSPECT on 68 and INSPECT-OMOP on 176 tasks, while the READMEs stated 69 and 179, and INSPECT-OMOP was listed with an overall cut-off of 11 positives and 11 negatives. MEDS-DEV #675 (merged 2026-12-18) applied the per-split rule of #419 (at least 10 positives and 10 negatives in each split, ACES 0.8.2) to INSPECT-OMOP: 43 tasks were unlisted (26 disease-progression, 15 new-diagnosis-after-discharge and the 1- and 2-day fixed-horizon ICU mortality tasks), 6 of which, left with no dataset, were deleted. On main (a12e9f3) and dev (032dd21) the task files list INSPECT on 68 and INSPECT-OMOP on 133 of 245 tasks, and the INSPECT-OMOP README now states 133 and names the unlisted tasks; the INSPECT README no longer states a count. Open MEDS-DEV #686 would list 259 after-discharge PhenotypeLibrary tasks on INSPECT-OMOP.",
    "severity": "low",
    "scope": "meds-dev",
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-20",
    "category": "MEDS-DEV status",
    "etl_version": "OMOP_MEDS 0.7.0"
   },
@@ -70096,6 +70258,11 @@
   {
    "source": "etl:INSPIRE_MEDS",
    "relation": "has_version",
+   "target": "release:INSPIRE_MEDS@1.4.0"
+  },
+  {
+   "source": "etl:INSPIRE_MEDS",
+   "relation": "has_version",
    "target": "release:INSPIRE_MEDS@1.3.0"
   },
   {
@@ -81898,6 +82065,11 @@
   },
   {
    "source": "finding:eICU-L001",
+   "relation": "supported_by",
+   "target": "evidence:EV-1721"
+  },
+  {
+   "source": "finding:eICU-L001",
    "relation": "affects",
    "target": "taskgroup:length_of_stay/hospital"
   },
@@ -81925,6 +82097,11 @@
    "source": "finding:eICU-L001",
    "relation": "related_to",
    "target": "finding:eICU-T001"
+  },
+  {
+   "source": "finding:eICU-L001",
+   "relation": "related_to",
+   "target": "finding:eICU-M023"
   },
   {
    "source": "finding:eICU-L002",
@@ -83805,6 +83982,76 @@
    "source": "finding:eICU-M022",
    "relation": "related_to",
    "target": "finding:eICU-C007"
+  },
+  {
+   "source": "finding:eICU-M023",
+   "relation": "about",
+   "target": "dataset:eICU"
+  },
+  {
+   "source": "finding:eICU-M023",
+   "relation": "about",
+   "target": "version:eICU@2.0"
+  },
+  {
+   "source": "finding:eICU-M023",
+   "relation": "about",
+   "target": "table:eICU/lab"
+  },
+  {
+   "source": "finding:eICU-M023",
+   "relation": "about",
+   "target": "table:eICU/infusionDrug"
+  },
+  {
+   "source": "finding:eICU-M023",
+   "relation": "about",
+   "target": "table:eICU/treatment"
+  },
+  {
+   "source": "finding:eICU-M023",
+   "relation": "instance_of",
+   "target": "problem:missing:partial-cohort"
+  },
+  {
+   "source": "finding:eICU-M023",
+   "relation": "instance_of",
+   "target": "problem:missing:informative"
+  },
+  {
+   "source": "finding:eICU-M023",
+   "relation": "supported_by",
+   "target": "evidence:EV-0253"
+  },
+  {
+   "source": "finding:eICU-M023",
+   "relation": "supported_by",
+   "target": "evidence:EV-0333"
+  },
+  {
+   "source": "finding:eICU-M023",
+   "relation": "supported_by",
+   "target": "evidence:EV-0274"
+  },
+  {
+   "source": "finding:eICU-M023",
+   "relation": "affects",
+   "target": "taskgroup:abnormal_lab"
+  },
+  {
+   "source": "finding:eICU-M023",
+   "relation": "observed_in",
+   "target": "release:eICU_MEDS@0.5.0"
+  },
+  {
+   "source": "finding:eICU-M023",
+   "relation": "related_to",
+   "target": "finding:eICU-M010"
+  },
+  {
+   "source": "finding:eICU-M023",
+   "relation": "related_to",
+   "target": "finding:eICU-L015"
   },
   {
    "source": "finding:eICU-M006",
@@ -91435,6 +91682,71 @@
    "source": "finding:HiRID-M010",
    "relation": "related_to",
    "target": "finding:HiRID-M009"
+  },
+  {
+   "source": "finding:HiRID-M014",
+   "relation": "about",
+   "target": "dataset:HiRID"
+  },
+  {
+   "source": "finding:HiRID-M014",
+   "relation": "about",
+   "target": "version:HiRID@1.1.1"
+  },
+  {
+   "source": "finding:HiRID-M014",
+   "relation": "about",
+   "target": "table:HiRID/observation_tables"
+  },
+  {
+   "source": "finding:HiRID-M014",
+   "relation": "instance_of",
+   "target": "problem:missing:censored-values"
+  },
+  {
+   "source": "finding:HiRID-M014",
+   "relation": "instance_of",
+   "target": "problem:coding:value-conventions"
+  },
+  {
+   "source": "finding:HiRID-M014",
+   "relation": "supported_by",
+   "target": "evidence:EV-0552"
+  },
+  {
+   "source": "finding:HiRID-M014",
+   "relation": "supported_by",
+   "target": "evidence:EV-0546"
+  },
+  {
+   "source": "finding:HiRID-M014",
+   "relation": "supported_by",
+   "target": "evidence:EV-0551"
+  },
+  {
+   "source": "finding:HiRID-M014",
+   "relation": "affects",
+   "target": "taskgroup:abnormal_lab"
+  },
+  {
+   "source": "finding:HiRID-M014",
+   "relation": "observed_in",
+   "target": "release:HIRID_MEDS@0.3.0"
+  },
+  {
+   "source": "finding:HiRID-M014",
+   "relation": "related_to",
+   "target": "finding:HiRID-E008"
+  },
+  {
+   "source": "finding:HiRID-M014",
+   "relation": "related_to",
+   "target": "finding:HiRID-C010"
+  },
+  {
+   "source": "finding:HiRID-M014",
+   "relation": "related_to",
+   "target": "finding:HiRID-M006"
   },
   {
    "source": "finding:HiRID-M003",
@@ -101313,6 +101625,11 @@
   },
   {
    "source": "finding:INSPIRE-L003",
+   "relation": "supported_by",
+   "target": "evidence:EV-1722"
+  },
+  {
+   "source": "finding:INSPIRE-L003",
    "relation": "affects",
    "target": "taskgroup:mortality/decompensation"
   },
@@ -101340,6 +101657,11 @@
    "source": "finding:INSPIRE-L003",
    "relation": "observed_in",
    "target": "release:INSPIRE_MEDS@1.3.0"
+  },
+  {
+   "source": "finding:INSPIRE-L003",
+   "relation": "observed_in",
+   "target": "release:INSPIRE_MEDS@1.4.0"
   },
   {
    "source": "finding:INSPIRE-L003",
@@ -103218,8 +103540,23 @@
   },
   {
    "source": "finding:INSPIRE-E003",
+   "relation": "supported_by",
+   "target": "evidence:EV-1714"
+  },
+  {
+   "source": "finding:INSPIRE-E003",
+   "relation": "supported_by",
+   "target": "evidence:EV-1726"
+  },
+  {
+   "source": "finding:INSPIRE-E003",
    "relation": "observed_in",
-   "target": "release:INSPIRE_MEDS@1.3.0"
+   "target": "release:INSPIRE_MEDS@1.4.0"
+  },
+  {
+   "source": "finding:INSPIRE-E003",
+   "relation": "introduced_by",
+   "target": "release:INSPIRE_MEDS@1.4.0"
   },
   {
    "source": "finding:INSPIRE-E003",
@@ -103230,6 +103567,11 @@
    "source": "finding:INSPIRE-E003",
    "relation": "related_to",
    "target": "finding:INSPIRE-T003"
+  },
+  {
+   "source": "finding:INSPIRE-E003",
+   "relation": "related_to",
+   "target": "finding:INSPIRE-E001"
   },
   {
    "source": "finding:INSPIRE-E001",
@@ -103263,6 +103605,21 @@
   },
   {
    "source": "finding:INSPIRE-E001",
+   "relation": "supported_by",
+   "target": "evidence:EV-1723"
+  },
+  {
+   "source": "finding:INSPIRE-E001",
+   "relation": "supported_by",
+   "target": "evidence:EV-1724"
+  },
+  {
+   "source": "finding:INSPIRE-E001",
+   "relation": "supported_by",
+   "target": "evidence:EV-1725"
+  },
+  {
+   "source": "finding:INSPIRE-E001",
    "relation": "affects",
    "target": "taskgroup:mortality"
   },
@@ -103275,6 +103632,11 @@
    "source": "finding:INSPIRE-E001",
    "relation": "observed_in",
    "target": "release:INSPIRE_MEDS@1.3.0"
+  },
+  {
+   "source": "finding:INSPIRE-E001",
+   "relation": "observed_in",
+   "target": "release:INSPIRE_MEDS@1.4.0"
   },
   {
    "source": "finding:INSPIRE-E001",
@@ -103483,6 +103845,11 @@
   },
   {
    "source": "finding:INSPIRE-S003",
+   "relation": "observed_in",
+   "target": "release:INSPIRE_MEDS@1.4.0"
+  },
+  {
+   "source": "finding:INSPIRE-S003",
    "relation": "related_to",
    "target": "finding:INSPIRE-Q001"
   },
@@ -103563,6 +103930,11 @@
   },
   {
    "source": "finding:INSPIRE-S005",
+   "relation": "observed_in",
+   "target": "release:INSPIRE_MEDS@1.4.0"
+  },
+  {
+   "source": "finding:INSPIRE-S005",
    "relation": "related_to",
    "target": "finding:INSPIRE-C001"
   },
@@ -103620,6 +103992,11 @@
    "source": "finding:INSPIRE-S001",
    "relation": "observed_in",
    "target": "release:INSPIRE_MEDS@1.3.0"
+  },
+  {
+   "source": "finding:INSPIRE-S001",
+   "relation": "observed_in",
+   "target": "release:INSPIRE_MEDS@1.4.0"
   },
   {
    "source": "finding:INSPIRE-S002",
@@ -103692,6 +104069,11 @@
    "target": "release:INSPIRE_MEDS@1.3.0"
   },
   {
+   "source": "finding:INSPIRE-S002",
+   "relation": "observed_in",
+   "target": "release:INSPIRE_MEDS@1.4.0"
+  },
+  {
    "source": "finding:INSPIRE-S004",
    "relation": "about",
    "target": "dataset:INSPIRE"
@@ -103745,6 +104127,11 @@
    "source": "finding:INSPIRE-S004",
    "relation": "observed_in",
    "target": "release:INSPIRE_MEDS@1.3.0"
+  },
+  {
+   "source": "finding:INSPIRE-S004",
+   "relation": "observed_in",
+   "target": "release:INSPIRE_MEDS@1.4.0"
   },
   {
    "source": "finding:INSPIRE-S004",
@@ -110655,6 +111042,11 @@
    "source": "finding:CDSL-T004",
    "relation": "affects",
    "target": "taskgroup:abnormal_lab"
+  },
+  {
+   "source": "finding:CDSL-T004",
+   "relation": "observed_in",
+   "target": "release:CDSL_MEDS@0.4.0"
   },
   {
    "source": "finding:CDSL-T004",
@@ -120213,8 +120605,28 @@
   },
   {
    "source": "finding:EHRSHOT-S002",
+   "relation": "supported_by",
+   "target": "evidence:EV-1727"
+  },
+  {
+   "source": "finding:EHRSHOT-S002",
+   "relation": "supported_by",
+   "target": "evidence:EV-1728"
+  },
+  {
+   "source": "finding:EHRSHOT-S002",
+   "relation": "supported_by",
+   "target": "evidence:EV-1729"
+  },
+  {
+   "source": "finding:EHRSHOT-S002",
    "relation": "affects",
-   "target": "task:disease_progression/gerd_to_barrett_esophagus_1825d"
+   "target": "taskgroup:disease_progression"
+  },
+  {
+   "source": "finding:EHRSHOT-S002",
+   "relation": "affects",
+   "target": "taskgroup:mortality/fixed_horizon"
   },
   {
    "source": "finding:EHRSHOT-S002",
@@ -120225,6 +120637,11 @@
    "source": "finding:EHRSHOT-S002",
    "relation": "related_to",
    "target": "finding:EHRSHOT-T004"
+  },
+  {
+   "source": "finding:EHRSHOT-S002",
+   "relation": "related_to",
+   "target": "finding:EHRSHOT-S004"
   },
   {
    "source": "finding:EHRSHOT-S003",
@@ -121868,8 +122285,38 @@
   },
   {
    "source": "finding:INSPECT-S001",
+   "relation": "supported_by",
+   "target": "evidence:EV-1727"
+  },
+  {
+   "source": "finding:INSPECT-S001",
+   "relation": "supported_by",
+   "target": "evidence:EV-1730"
+  },
+  {
+   "source": "finding:INSPECT-S001",
+   "relation": "supported_by",
+   "target": "evidence:EV-1729"
+  },
+  {
+   "source": "finding:INSPECT-S001",
+   "relation": "affects",
+   "target": "taskgroup:disease_progression"
+  },
+  {
+   "source": "finding:INSPECT-S001",
+   "relation": "affects",
+   "target": "taskgroup:new_diagnosis/after_discharge_30d_blackout"
+  },
+  {
+   "source": "finding:INSPECT-S001",
    "relation": "observed_in",
    "target": "release:OMOP_MEDS@v0.7.0"
+  },
+  {
+   "source": "finding:INSPECT-S001",
+   "relation": "related_to",
+   "target": "finding:INSPECT-S002"
   },
   {
    "source": "finding:INSPECT-I001",

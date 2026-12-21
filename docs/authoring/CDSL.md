@@ -135,19 +135,19 @@ Links: [Dataset page](../datasets/CDSL.md), [MEDS-DEV entry](https://github.com/
 
 ### Framings { #cdsl-meds-0-3-0-0-4-0-framings }
 
-<small>[`api/authoring/CDSL/CDSL-MEDS/0.3.0-0.4.0/framings.json`](../api/authoring/CDSL/CDSL-MEDS/0.3.0-0.4.0/framings.json), about 179 tokens.</small>
+<small>[`api/authoring/CDSL/CDSL-MEDS/0.3.0-0.4.0/framings.json`](../api/authoring/CDSL/CDSL-MEDS/0.3.0-0.4.0/framings.json), about 218 tokens.</small>
 
 | Framing | Verdict | Reason |
 |---|---|---|
 | after discharge | **not** | One stay per subject and nothing recorded after the discharge, so no row can have a later record. |
 | within stay | **not** | Diagnoses and procedures all sit at the discharge, so a diagnosis cannot be dated inside the stay. |
-| lab outcome | **with note** | Labs are in-stay with their unit in the code, but mostly date-only at the request time; use whole-day windows. |
+| lab outcome | **with note** | Labs are in-stay with their unit in the code, but from day 1 on date-only at 00:00 of the request date; a prediction at t + 24 h sees every day-1 result. Predict at the end of a day (t + 1d23h59m59s) so that the next day's results lie strictly after it ([CDSL-T004](../findings/CDSL-T004.md)). |
 | drug outcome | **not** | Medications are courses with 00:00 dates, not administrations. |
 | procedure outcome | **not** | ICD-10-PCS codes sit at the discharge, like diagnoses. |
 
 ### Pitfalls { #cdsl-meds-0-3-0-0-4-0-pitfalls }
 
-<small>[`api/authoring/CDSL/CDSL-MEDS/0.3.0-0.4.0/pitfalls.json`](../api/authoring/CDSL/CDSL-MEDS/0.3.0-0.4.0/pitfalls.json), about 383 tokens.</small>
+<small>[`api/authoring/CDSL/CDSL-MEDS/0.3.0-0.4.0/pitfalls.json`](../api/authoring/CDSL/CDSL-MEDS/0.3.0-0.4.0/pitfalls.json), about 386 tokens.</small>
 
 | Finding | Severity | What it does to a task |
 |---|---|---|
@@ -158,7 +158,7 @@ Links: [Dataset page](../datasets/CDSL.md), [MEDS-DEV entry](https://github.com/
 | [CDSL-L002](../findings/CDSL-L002.md) | <span class="sev sev-high">high</span> | Death sits at 00:00 of the discharge date, before that day's events and the ICU discharge. |
 | [CDSL-L006](../findings/CDSL-L006.md) | <span class="sev sev-medium">medium</span> | The discharge code reveals death; never use it as an input for mortality at discharge. |
 | [CDSL-T003](../findings/CDSL-T003.md) | <span class="sev sev-high">high</span> | Medication courses start at 00:00, before the day's other events. |
-| [CDSL-T004](../findings/CDSL-T004.md) | <span class="sev sev-high">high</span> | Lab time is the request date for most labs; hour-level lab windows are not meaningful. |
+| [CDSL-T004](../findings/CDSL-T004.md) | <span class="sev sev-high">high</span> | Lab time is the request date at 00:00 from day 1 on; predict at the end of a day, not at t + 24 h. |
 | [CDSL-L001](../findings/CDSL-L001.md) | <span class="sev sev-high">high</span> | No death after discharge is recorded. |
 | [CDSL-C001](../findings/CDSL-C001.md) | <span class="sev sev-medium">medium</span> | ICD-10-CM spelling; COVID-19 status is not coded. |
 | [CDSL-C003](../findings/CDSL-C003.md) | <span class="sev sev-medium">medium</span> | Several items per analyte; a predicate on one item misses the others. |
@@ -168,7 +168,7 @@ Links: [Dataset page](../datasets/CDSL.md), [MEDS-DEV entry](https://github.com/
 
 ### Aggregates { #cdsl-meds-0-3-0-0-4-0-aggregates }
 
-<small>[`api/authoring/CDSL/CDSL-MEDS/0.3.0-0.4.0/aggregates.json`](../api/authoring/CDSL/CDSL-MEDS/0.3.0-0.4.0/aggregates.json), about 294 tokens.</small>
+<small>[`api/authoring/CDSL/CDSL-MEDS/0.3.0-0.4.0/aggregates.json`](../api/authoring/CDSL/CDSL-MEDS/0.3.0-0.4.0/aggregates.json), about 370 tokens.</small>
 
 *Aggregate check of a full CDSL 1.0.0 build with CDSL-MEDS 0.4.0 (counts below 10 withheld).*
 
@@ -181,16 +181,18 @@ Links: [Dataset page](../datasets/CDSL.md), [MEDS-DEV entry](https://github.com/
 | Rows with a diagnosis or lab event in (t+1d, t+365d] | 0% |  |
 | Rows with any non-death event in (t+1d, t+365d] | 42 | 32 of them an ICU_DISCHARGE dated after the hospital discharge; medication rows fewer than 10. |
 | LAB events without a time of day | 92.2% |  |
+| Timed LAB events on the day before / day of admission / any later day | 5,686 / 55,702 / &lt;10 | Day of admission is the emergency department. |
+| LAB events at the 00:00 discharge stamp / after it | 27,454 / 557 |  |
 | Subjects with an ICU admission | 366 | 214 of them more than 24 h after the hospital admission. |
 
 ### Open questions { #cdsl-meds-0-3-0-0-4-0-open }
 
-<small>[`api/authoring/CDSL/CDSL-MEDS/0.3.0-0.4.0/open.json`](../api/authoring/CDSL/CDSL-MEDS/0.3.0-0.4.0/open.json), about 151 tokens.</small>
+<small>[`api/authoring/CDSL/CDSL-MEDS/0.3.0-0.4.0/open.json`](../api/authoring/CDSL/CDSL-MEDS/0.3.0-0.4.0/open.json), about 203 tokens.</small>
 
 - Medication and death events are stamped at 00:00 of their date. ([rvandewater/CDSL_MEDS#32](https://github.com/rvandewater/CDSL_MEDS/issues/32))
 - VITAL codes have no documented unit and 0 stands for not measured. ([rvandewater/CDSL_MEDS#26](https://github.com/rvandewater/CDSL_MEDS/issues/26))
 - MEDS-DEV pins 0.2.0; a version check is proposed. ([Medical-Event-Data-Standard/MEDS-DEV#484](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/484))
-- Within-stay lab outcomes would need whole-day windows; the within-stay pilot has not been run on CDSL.
+- Within-stay lab labels with a day-aligned prediction time (t + 1d23h59m59s) meet a 10-per-split rule for ALT, AST, total bilirubin and haemoglobin on 0.4.0, not for INR, potassium or neutrophils. Not listable while MEDS-DEV pins 0.2.0, which stamps the stay's discharge diagnoses at the admission ([CDSL-E001](../findings/CDSL-E001.md)).
 
 ## CDSL-MEDS >=0.2.0,&lt;0.3.0 { #cdsl-meds-0-2-0 }
 
@@ -316,19 +318,19 @@ Links: [Dataset page](../datasets/CDSL.md), [MEDS-DEV entry](https://github.com/
 
 ### Framings { #cdsl-meds-0-2-0-framings }
 
-<small>[`api/authoring/CDSL/CDSL-MEDS/0.2.0/framings.json`](../api/authoring/CDSL/CDSL-MEDS/0.2.0/framings.json), about 192 tokens.</small>
+<small>[`api/authoring/CDSL/CDSL-MEDS/0.2.0/framings.json`](../api/authoring/CDSL/CDSL-MEDS/0.2.0/framings.json), about 231 tokens.</small>
 
 | Framing | Verdict | Reason |
 |---|---|---|
 | after discharge | **not** | One stay per subject and nothing recorded after the discharge, so no row can have a later record. |
 | within stay | **not** | Diagnoses and procedures all sit at the discharge, so a diagnosis cannot be dated inside the stay. |
-| lab outcome | **with note** | Labs are in-stay with their unit in the code, but mostly date-only at the request time; use whole-day windows. |
+| lab outcome | **with note** | Labs are in-stay with their unit in the code, but from day 1 on date-only at 00:00 of the request date; a prediction at t + 24 h sees every day-1 result. Predict at the end of a day (t + 1d23h59m59s) so that the next day's results lie strictly after it ([CDSL-T004](../findings/CDSL-T004.md)). |
 | drug outcome | **not** | Medications are courses with 00:00 dates, not administrations. |
 | procedure outcome | **not** | ICD-10-PCS codes sit at the discharge, like diagnoses. |
 
 ### Pitfalls { #cdsl-meds-0-2-0-pitfalls }
 
-<small>[`api/authoring/CDSL/CDSL-MEDS/0.2.0/pitfalls.json`](../api/authoring/CDSL/CDSL-MEDS/0.2.0/pitfalls.json), about 396 tokens.</small>
+<small>[`api/authoring/CDSL/CDSL-MEDS/0.2.0/pitfalls.json`](../api/authoring/CDSL/CDSL-MEDS/0.2.0/pitfalls.json), about 399 tokens.</small>
 
 | Finding | Severity | What it does to a task |
 |---|---|---|
@@ -339,7 +341,7 @@ Links: [Dataset page](../datasets/CDSL.md), [MEDS-DEV entry](https://github.com/
 | [CDSL-L002](../findings/CDSL-L002.md) | <span class="sev sev-high">high</span> | Death sits at 00:00 of the discharge date, before that day's events and the ICU discharge. |
 | [CDSL-L006](../findings/CDSL-L006.md) | <span class="sev sev-medium">medium</span> | The discharge code reveals death; never use it as an input for mortality at discharge. |
 | [CDSL-T003](../findings/CDSL-T003.md) | <span class="sev sev-high">high</span> | Medication courses start at 00:00, before the day's other events. |
-| [CDSL-T004](../findings/CDSL-T004.md) | <span class="sev sev-high">high</span> | Lab time is the request date for most labs; hour-level lab windows are not meaningful. |
+| [CDSL-T004](../findings/CDSL-T004.md) | <span class="sev sev-high">high</span> | Lab time is the request date at 00:00 from day 1 on; predict at the end of a day, not at t + 24 h. |
 | [CDSL-L001](../findings/CDSL-L001.md) | <span class="sev sev-high">high</span> | No death after discharge is recorded. |
 | [CDSL-C001](../findings/CDSL-C001.md) | <span class="sev sev-medium">medium</span> | ICD-10-CM spelling; COVID-19 status is not coded. |
 | [CDSL-C003](../findings/CDSL-C003.md) | <span class="sev sev-medium">medium</span> | Several items per analyte; a predicate on one item misses the others. |

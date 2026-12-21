@@ -11,9 +11,9 @@ tags:
 
 # INSPIRE-L003: HOSPITAL_DISCHARGE was the top feature inside ICU stays in a MEDS-DEV audit because ICU stays are mislinked
 
-<span class="sev sev-high">high</span> · scope: meds-dev · verified · checked 2026-12-09
+<span class="sev sev-high">high</span> · scope: meds-dev · verified · checked 2026-12-20
 
-An end-to-end audit of MEDS-DEV tasks reported that for an hourly in-ICU task on INSPIRE (AUROC 0.933) HOSPITAL_DISCHARGE was by far the most important feature inside ICU stays. A hospital discharge should not precede the end of an ICU stay of the same admission; it does because many recorded ICU stays belong to another, later admission. ICU-anchored tasks inherit the mislinking.
+An end-to-end audit of MEDS-DEV tasks reported that for an hourly in-ICU task on INSPIRE (AUROC 0.933) HOSPITAL_DISCHARGE was by far the most important feature inside ICU stays. A hospital discharge should not precede the end of an ICU stay of the same admission; it does because many recorded ICU stays belong to another, later admission. ICU-anchored tasks inherit the mislinking. ETL 1.4.0, which MEDS-DEV main now pins, does not change ICU events; the MEDS-DEV INSPIRE README on main states the caveat for the 22 tasks that use icu_admission or icu_discharge, which stay listed. The fix depends on INSPIRE v1.5 linking each ICU stay to its operation and admission.
 
 | | |
 |---|---|
@@ -21,14 +21,15 @@ An end-to-end audit of MEDS-DEV tasks reported that for an hourly in-ICU task on
 | Category | Information leakage |
 | Problem | [Information leakage](../problems/leakage/index.md) › [Label derivable from a code](../problems/leakage/label-in-codes.md) (`leakage:label-in-codes`)<br>[Data quality](../problems/quality/index.md) › [Events outside the stay or after death](../problems/quality/events-outside-stay.md) (`quality:events-outside-stay`) |
 | Tables | [operations](../datasets/INSPIRE.md#table-operations) |
-| ETL version read | 1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0 |
-| Observed in ETL release | [INSPIRE_MEDS 1.2.0](../etls.md#INSPIRE_MEDS-1.2.0), [INSPIRE_MEDS 1.3.0](../etls.md#INSPIRE_MEDS-1.3.0) |
+| ETL version read | 1.2.0 pinned by MEDS-DEV when read (ec07466) and still on dev (032dd21); main pins 1.4.0 since |
+| Observed in ETL release | [INSPIRE_MEDS 1.2.0](../etls.md#INSPIRE_MEDS-1.2.0), [INSPIRE_MEDS 1.3.0](../etls.md#INSPIRE_MEDS-1.3.0), [INSPIRE_MEDS 1.4.0](../etls.md#INSPIRE_MEDS-1.4.0) |
 | Verification | verified |
-| Upstream issues | [rvandewater/INSPIRE_MEDS#32](https://github.com/rvandewater/INSPIRE_MEDS/issues/32) (open): ICU stays linked to the wrong operation in 1.4.2 (16.7% of stays): flag them, or wait for v1.5 |
+| Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#673](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/673) (merged): Datasets: pin INSPIRE to INSPIRE-MEDS 1.4.0; add its caveats<br>[rvandewater/INSPIRE_MEDS#32](https://github.com/rvandewater/INSPIRE_MEDS/issues/32) (open): ICU stays linked to the wrong operation in 1.4.2 (16.7% of stays): flag them, or wait for v1.5 |
 
 ## Evidence
 
 - [EV-1003](../evidence/INSPIRE.md#EV-1003) *issue* [INSPIRE_MEDS issue #32 (open): ICU stays linked to the wrong operation in 1.4.2 (16.7% of stays)](https://github.com/rvandewater/INSPIRE_MEDS/issues/32) (rvandewater/INSPIRE_MEDS, 2026-11-22): 19,195 operations carry an ICU stay; for 4,887 (25.5%) it begins after that operation's hospital discharge; 5,817 (30.3%) fail the v1.5 rule; 15,977 distinct ICU stays, 2,667 (16.7%) follow no operation of the same admission. A MEDS-DEV audit found HOSPITAL_DISCHARGE as top feature inside ICU stays on INSPIRE.
+- [EV-1722](../evidence/INSPIRE.md#EV-1722) *docs* [MEDS-DEV main (a12e9f3) INSPIRE README, Caveats](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/INSPIRE/README.md#L43-L62) (Medical-Event-Data-Standard/MEDS-DEV, 2026-12-18): 'INSPIRE 1.4.2 links ICU stays to operations by patient only'; 2,667 of 15,977 ICU stays (16.7%) begin neither during nor within 24 h after an operation of the same admission; the 22 INSPIRE tasks that use icu_admission or icu_discharge include ICU stays that do not follow surgery; INSPIRE v1.5 links each stay (INSPIRE_MEDS #32, #45). Diagnoses dated inside an admission share the HOSPITAL_DISCHARGE timestamp; registry deaths are about 11 days late.
 
 ## Tasks and capabilities affected
 

@@ -88,7 +88,7 @@ Evidence: [EV-0963](../evidence/NWICU.md#EV-0963) ([rvandewater/NWICU_MEDS@00f55
 
 MEDS_BIRTH estimated from an age rounded to the nearest five years: uncertain by up to 2.5 years; about half a year earlier in builds of 1.2.0 and before; missing for 14 subjects.
 
-Limited by: [INSPIRE-T006](../findings/INSPIRE-T006.md) Ages are rounded to the nearest five years; MEDS_BIRTH is uncertain by up to 2.5 years; [INSPIRE-E001](../findings/INSPIRE-E001.md) MEDS-DEV pins ETL 1.2.0 while 1.3.0 is the latest: birth and death timing differ; [INSPIRE-M012](../findings/INSPIRE-M012.md) 14 of 99,900 MEDS subjects have no birth event
+Limited by: [INSPIRE-T006](../findings/INSPIRE-T006.md) Ages are rounded to the nearest five years; MEDS_BIRTH is uncertain by up to 2.5 years; [INSPIRE-E001](../findings/INSPIRE-E001.md) MEDS-DEV main pins ETL 1.4.0 and its dev branch 1.2.0: birth, death, operation and diagnosis timing differ between them; [INSPIRE-M012](../findings/INSPIRE-M012.md) 14 of 99,900 MEDS subjects have no birth event
 
 Evidence: [EV-1000](../evidence/INSPIRE.md#EV-1000) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L90-L129](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L90-L129)), [EV-1008](../evidence/INSPIRE.md#EV-1008) ([rvandewater/INSPIRE_MEDS@eee739f: README.md#L418-L438](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/README.md#L418-L438)), [EV-0994](../evidence/INSPIRE.md#EV-0994) ([rvandewater/INSPIRE_MEDS@eee739f: tests/regression/full_summary_stats.json](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/tests/regression/full_summary_stats.json))
 

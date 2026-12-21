@@ -326,7 +326,8 @@ guides:
     - {id: INSPIRE-T005, effect: Registry deaths are about 11 days late.}
     - {id: INSPIRE-M011, effect: About 2% of patients cannot be linked to the registry and count as survivors.}
     - {id: INSPIRE-Q001, effect: ICU stays are mislinked; 1.4.0 does not change that.}
-    - {id: INSPIRE-E003, effect: 'The re-timing this finding announces shipped in 1.4.0, with diagnoses inside an admission at its discharge rather than 23:59:59.'}
+    - {id: INSPIRE-E003, effect: 'What 1.4.0 re-times: in-admission diagnoses at the discharge, others at 23:59:59, operation codes at OR_IN / OR_OUT.'}
+    - {id: INSPIRE-E001, effect: 'MEDS-DEV dev still pins 1.2.0; build the version of the branch a task is evaluated on.'}
   aggregates:
     label: aggregate check of a full INSPIRE 1.4.2 build with INSPIRE-MEDS 1.3.0, 1.4.0 diagnosis re-timing replayed (counts below 10 withheld)
     items:

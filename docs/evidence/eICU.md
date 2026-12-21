@@ -8,7 +8,7 @@ description: Evidence records for eICU-CRD.
 
 # Evidence: eICU-CRD
 
-214 records for [eICU-CRD](../datasets/eICU.md). Dates are those of the source and of access.
+215 records for [eICU-CRD](../datasets/eICU.md). Dates are those of the source and of access.
 
 ### EV-0202 · eICU_MEDS README.md { #EV-0202 }
 
@@ -424,7 +424,7 @@ Used by: supports [eICU-L015](../findings/eICU-L015.md) (Events can be stamped a
 
 Maintainer on urine output after unit discharge: 'It might be they are in a step down ward where documentation continues ... sometimes you see out of hospital data.'
 
-Used by: supports [eICU-L015](../findings/eICU-L015.md) (Events can be stamped after the stay ends: 7.3% of stays have records more than a day after their own discharge)
+Used by: supports [eICU-L015](../findings/eICU-L015.md) (Events can be stamped after the stay ends: 7.3% of stays have records more than a day after their own discharge); supports [eICU-M023](../findings/eICU-M023.md) (After the unit stay only labs continue: infusions and treatments are recorded in the unit, labs on the ward at half the rate)
 
 ### EV-0254 · eICU documentation (MIT-LCP/eicu-code): website/content/about/eicu.md { #EV-0254 }
 
@@ -592,7 +592,7 @@ Used by: supports [eICU-T007](../findings/eICU-T007.md) (unitVisitNumber can sta
 
 'A small proportion of patients only had stays in step down units or low acuity units, and these stays were removed.' 'the lack of an interface will result in no data being available for a given patient, even if those measurements were made in reality.' Methods paragraph on the stratified sample and removal of step-down unit stays.
 
-Used by: supports [eICU-M001](../findings/eICU-M001.md) (What is recorded depends on each hospital's interfaces: absence of data is not absence of care); supports [eICU-M009](../findings/eICU-M009.md) (The public database is a stratified sample of a tele-ICU population, not all stays of all hospitals); supports [eICU-T007](../findings/eICU-T007.md) (unitVisitNumber can start above 1 because step-down-only stays were removed from the public release)
+Used by: supports [eICU-M001](../findings/eICU-M001.md) (What is recorded depends on each hospital's interfaces: absence of data is not absence of care); supports [eICU-M009](../findings/eICU-M009.md) (The public database is a stratified sample of a tele-ICU population, not all stays of all hospitals); supports [eICU-M023](../findings/eICU-M023.md) (After the unit stay only labs continue: infusions and treatments are recorded in the unit, labs on the ward at half the rate); supports [eICU-T007](../findings/eICU-T007.md) (unitVisitNumber can start above 1 because step-down-only stays were removed from the public release)
 
 ### EV-0275 · eICU_MEDS docs/data_leakage.md (ETL notes on data leakage) { #EV-0275 }
 
@@ -1064,7 +1064,7 @@ Used by: supports [eICU-M021](../findings/eICU-M021.md) (Most events carry no ic
 
 'Absence of a rare lab measurement ... would not indicate the lab was not drawn. However, absence of a platelet count would indicate the value was not obtained.'
 
-Used by: supports [eICU-M022](../findings/eICU-M022.md) (The lab table holds about 158 standard labs only; other tests and several clinical concepts are absent)
+Used by: supports [eICU-M022](../findings/eICU-M022.md) (The lab table holds about 158 standard labs only; other tests and several clinical concepts are absent); supports [eICU-M023](../findings/eICU-M023.md) (After the unit stay only labs continue: infusions and treatments are recorded in the unit, labs on the ward at half the rate)
 
 ### EV-0334 · MIT-LCP/eicu-code issue #240: No data on glycosylated hemoglobin (Hba1c) were available in the database. { #EV-0334 }
 
@@ -1721,3 +1721,11 @@ Used by: [eICU-CRD](../datasets/eICU.md) provides [Code families that leak label
 Model preprocessing failure on eICU first_24h_gap tasks.
 
 Used by: [eICU-CRD](../datasets/eICU.md) provides [Cohort size and prevalence caveats](../capabilities/cohort_size_caveats.md)
+
+### EV-1721 · eICU_MEDS#62: Anchor stays on the hospital admission, not on 31 December at discharge { #EV-1721 }
+
+*issue* · Medical-Event-Data-Standard/eICU_MEDS, dated 2026-12-10 · accessed 2026-12-20 · <https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/62>
+
+Open. Every hospital discharge is anchored on 31 December of its year, so 31 December minus an event's date is the time left until hospital discharge; proposes anchoring the hospital admission on 1 January of the discharge year at its recorded clock time.
+
+Used by: supports [eICU-L001](../findings/eICU-L001.md) (ETL pseudo-dates put every hospital discharge on 31 December, so the calendar date reveals time to discharge)

@@ -128,19 +128,19 @@ Links: [Dataset page](../datasets/eICU.md), [MEDS-DEV entry](https://github.com/
 
 ### Framings { #eicu-meds-0-5-0-framings }
 
-<small>[`api/authoring/eICU/eICU-MEDS/0.5.0/framings.json`](../api/authoring/eICU/eICU-MEDS/0.5.0/framings.json), about 215 tokens.</small>
+<small>[`api/authoring/eICU/eICU-MEDS/0.5.0/framings.json`](../api/authoring/eICU/eICU-MEDS/0.5.0/framings.json), about 281 tokens.</small>
 
 | Framing | Verdict | Reason |
 |---|---|---|
 | after discharge | **not** | One stay per subject; any post-discharge record is a late record of the same stay (7.3% of stays), not a later encounter. |
-| within stay | **with note** | Pilot: diagnoses carry their own entry offsets (public demo: 61.9% after hour 24), unit-relative; entry is not onset. |
-| lab outcome | **with note** | Results carry their own (revised) time and the unit in the code; CRP mixes scales. |
-| drug outcome | **not** | Pharmacy orders, not administrations; infusions share one code and are missing for a quarter of hospitals. |
+| within stay | **with note** | Pilot: diagnoses carry their own entry offsets (public demo: 61.9% after hour 24), unit-relative; entry is not onset. Lab labels must not run to the hospital discharge (the calendar gives it away): use a fixed window with the ICU stay continuing to its end ([eICU-L001](../findings/eICU-L001.md), [eICU-M023](../findings/eICU-M023.md)). |
+| lab outcome | **with note** | Results carry their own (revised) time and the unit in the code; CRP mixes scales. After the unit stay labs continue on the ward at about half the rate. |
+| drug outcome | **not** | Pharmacy orders, not administrations; infusions share one code, are missing for a quarter of hospitals and are recorded only in the unit. |
 | procedure outcome | **not** | Treatments are local picklist paths without a procedure vocabulary. |
 
 ### Pitfalls { #eicu-meds-0-5-0-pitfalls }
 
-<small>[`api/authoring/eICU/eICU-MEDS/0.5.0/pitfalls.json`](../api/authoring/eICU/eICU-MEDS/0.5.0/pitfalls.json), about 408 tokens.</small>
+<small>[`api/authoring/eICU/eICU-MEDS/0.5.0/pitfalls.json`](../api/authoring/eICU/eICU-MEDS/0.5.0/pitfalls.json), about 453 tokens.</small>
 
 | Finding | Severity | What it does to a task |
 |---|---|---|
@@ -148,7 +148,7 @@ Links: [Dataset page](../datasets/eICU.md), [MEDS-DEV entry](https://github.com/
 | [eICU-L002](../findings/eICU-L002.md) | <span class="sev sev-high">high</span> | A patient's stays are separate subjects and can fall in different splits. |
 | [eICU-T002](../findings/eICU-T002.md) | <span class="sev sev-high">high</span> | Stays cannot be ordered within a year: no readmission or after-discharge task. |
 | [eICU-L015](../findings/eICU-L015.md) | <span class="sev sev-low">low</span> | Late records of the same stay follow its discharge; an after-discharge label would count them. |
-| [eICU-L001](../findings/eICU-L001.md) | <span class="sev sev-high">high</span> | The calendar date reveals the remaining length of stay; never use date features. |
+| [eICU-L001](../findings/eICU-L001.md) | <span class="sev sev-high">high</span> | The calendar date reveals the remaining length of stay; never use date features or a label window ending at the hospital discharge. |
 | [eICU-L005](../findings/eICU-L005.md) | <span class="sev sev-high">high</span> | No death after discharge is recorded. |
 | [eICU-L003](../findings/eICU-L003.md) | <span class="sev sev-medium">medium</span> | Discharge codes reveal death; never use them as inputs for mortality at discharge. |
 | [eICU-T011](../findings/eICU-T011.md) | <span class="sev sev-info">info</span> | Diagnoses are entry times of a problem list; a new entry is not a new onset. |
@@ -158,10 +158,11 @@ Links: [Dataset page](../datasets/eICU.md), [MEDS-DEV entry](https://github.com/
 | [eICU-M005](../findings/eICU-M005.md) | <span class="sev sev-medium">medium</span> | Medication rows are orders; a drug label means ordered, not given. |
 | [eICU-S008](../findings/eICU-S008.md) | <span class="sev sev-medium">medium</span> | Hospital-admission triggers mostly see a short pre-ICU window; trigger on the ICU admission. |
 | [eICU-T008](../findings/eICU-T008.md) | <span class="sev sev-medium">medium</span> | Charted values sit at entry time and arrive later than in MIMIC-IV. |
+| [eICU-M023](../findings/eICU-M023.md) | <span class="sev sev-medium">medium</span> | After the unit stay only labs continue, at half the rate; drug and treatment labels are unit-only. |
 
 ### Aggregates { #eicu-meds-0-5-0-aggregates }
 
-<small>[`api/authoring/eICU/eICU-MEDS/0.5.0/aggregates.json`](../api/authoring/eICU/eICU-MEDS/0.5.0/aggregates.json), about 300 tokens.</small>
+<small>[`api/authoring/eICU/eICU-MEDS/0.5.0/aggregates.json`](../api/authoring/eICU/eICU-MEDS/0.5.0/aggregates.json), about 439 tokens.</small>
 
 *Aggregate check of a full eICU-CRD 2.0 build with eICU-MEDS 0.5.0 (counts below 10 withheld).*
 
@@ -174,12 +175,15 @@ Links: [Dataset page](../datasets/eICU.md), [MEDS-DEV entry](https://github.com/
 | Stays with a MEDICATION//START in that window | 5224 | MEDICATION//END 6,782; LAB//RESULT 345; DIAGNOSIS 27. |
 | DIAGNOSIS events more than 24 h after the hospital admission and before the discharge | 61.9% | Public demo built with eICU-MEDS 0.5.0. |
 | MEDICATION//END events after the hospital discharge | 27.6% | Public demo. |
+| Lab results per day in a unit / on the ward after a unit | 40.8 / 19.2 | ALT 0.41 / 0.19; potassium 1.54 / 0.78. |
+| Infusion / treatment events per day in a unit vs on the ward after a unit | 8.85 vs 0.55 / 6.82 vs 0.32 |  |
+| Held-out AUROC added by the calendar to the last value, ALT/AST/INR labels: to discharge / 48 h with hospital continuing / 48 h with ICU stay continuing | 0.08-0.15 / 0.005-0.025 / at most 0.005 |  |
 
 ### Open questions { #eicu-meds-0-5-0-open }
 
-<small>[`api/authoring/eICU/eICU-MEDS/0.5.0/open.json`](../api/authoring/eICU/eICU-MEDS/0.5.0/open.json), about 234 tokens.</small>
+<small>[`api/authoring/eICU/eICU-MEDS/0.5.0/open.json`](../api/authoring/eICU/eICU-MEDS/0.5.0/open.json), about 250 tokens.</small>
 
-- Within-stay pilot on eICU: checked on the public demo only; full-build verdict pending.
+- Within-stay diagnosis pilot on eICU: checked on the public demo only. Lab labels were checked on the full build (fixed 48 h window, ICU stay continuing).
 - Late same-stay records after discharge are not reported to the ETL; state them in the MEDS-DEV eICU README?
 - Anchor stays on the hospital admission instead of 31 December. ([Medical-Event-Data-Standard/eICU_MEDS#62](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/62))
 - Split by patient and emit uniquepid. ([Medical-Event-Data-Standard/eICU_MEDS#63](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/63))
@@ -304,19 +308,19 @@ Links: [Dataset page](../datasets/eICU.md), [MEDS-DEV entry](https://github.com/
 
 ### Framings { #eicu-meds-0-4-0-framings }
 
-<small>[`api/authoring/eICU/eICU-MEDS/0.4.0/framings.json`](../api/authoring/eICU/eICU-MEDS/0.4.0/framings.json), about 212 tokens.</small>
+<small>[`api/authoring/eICU/eICU-MEDS/0.4.0/framings.json`](../api/authoring/eICU/eICU-MEDS/0.4.0/framings.json), about 278 tokens.</small>
 
 | Framing | Verdict | Reason |
 |---|---|---|
 | after discharge | **not** | One stay per subject; any post-discharge record is a late record of the same stay (7.3% of stays), not a later encounter. |
-| within stay | **with note** | Pilot: diagnoses carry their own entry offsets (public demo: 61.9% after hour 24), unit-relative; entry is not onset. |
-| lab outcome | **with note** | Results carry their own (revised) time and the unit in the code; CRP mixes scales. |
-| drug outcome | **not** | Pharmacy orders, not administrations; infusions share one code and are missing for a quarter of hospitals. |
+| within stay | **with note** | Pilot: diagnoses carry their own entry offsets (public demo: 61.9% after hour 24), unit-relative; entry is not onset. Lab labels must not run to the hospital discharge (the calendar gives it away): use a fixed window with the ICU stay continuing to its end ([eICU-L001](../findings/eICU-L001.md), [eICU-M023](../findings/eICU-M023.md)). |
+| lab outcome | **with note** | Results carry their own (revised) time and the unit in the code; CRP mixes scales. After the unit stay labs continue on the ward at about half the rate. |
+| drug outcome | **not** | Pharmacy orders, not administrations; infusions share one code, are missing for a quarter of hospitals and are recorded only in the unit. |
 | procedure outcome | **not** | Treatments are local picklist paths without a procedure vocabulary. |
 
 ### Pitfalls { #eicu-meds-0-4-0-pitfalls }
 
-<small>[`api/authoring/eICU/eICU-MEDS/0.4.0/pitfalls.json`](../api/authoring/eICU/eICU-MEDS/0.4.0/pitfalls.json), about 417 tokens.</small>
+<small>[`api/authoring/eICU/eICU-MEDS/0.4.0/pitfalls.json`](../api/authoring/eICU/eICU-MEDS/0.4.0/pitfalls.json), about 462 tokens.</small>
 
 | Finding | Severity | What it does to a task |
 |---|---|---|
@@ -326,7 +330,7 @@ Links: [Dataset page](../datasets/eICU.md), [MEDS-DEV entry](https://github.com/
 | [eICU-L002](../findings/eICU-L002.md) | <span class="sev sev-high">high</span> | A patient's stays are separate subjects and can fall in different splits. |
 | [eICU-T002](../findings/eICU-T002.md) | <span class="sev sev-high">high</span> | Stays cannot be ordered within a year: no readmission or after-discharge task. |
 | [eICU-L015](../findings/eICU-L015.md) | <span class="sev sev-low">low</span> | Late records of the same stay follow its discharge; an after-discharge label would count them. |
-| [eICU-L001](../findings/eICU-L001.md) | <span class="sev sev-high">high</span> | The calendar date reveals the remaining length of stay; never use date features. |
+| [eICU-L001](../findings/eICU-L001.md) | <span class="sev sev-high">high</span> | The calendar date reveals the remaining length of stay; never use date features or a label window ending at the hospital discharge. |
 | [eICU-L005](../findings/eICU-L005.md) | <span class="sev sev-high">high</span> | No death after discharge is recorded. |
 | [eICU-L003](../findings/eICU-L003.md) | <span class="sev sev-medium">medium</span> | Discharge codes reveal death; never use them as inputs for mortality at discharge. |
 | [eICU-T011](../findings/eICU-T011.md) | <span class="sev sev-info">info</span> | Diagnoses are entry times of a problem list; a new entry is not a new onset. |
@@ -334,6 +338,7 @@ Links: [Dataset page](../datasets/eICU.md), [MEDS-DEV entry](https://github.com/
 | [eICU-L009](../findings/eICU-L009.md) | <span class="sev sev-medium">medium</span> | Results sit at the last revision; 5% fall before their own draw. |
 | [eICU-M005](../findings/eICU-M005.md) | <span class="sev sev-medium">medium</span> | Medication rows are orders; a drug label means ordered, not given. |
 | [eICU-S008](../findings/eICU-S008.md) | <span class="sev sev-medium">medium</span> | Hospital-admission triggers mostly see a short pre-ICU window; trigger on the ICU admission. |
+| [eICU-M023](../findings/eICU-M023.md) | <span class="sev sev-medium">medium</span> | After the unit stay only labs continue, at half the rate; drug and treatment labels are unit-only. |
 
 ### Open questions { #eicu-meds-0-4-0-open }
 

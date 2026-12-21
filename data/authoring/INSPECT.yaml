@@ -352,7 +352,7 @@ guides:
     - {id: INSPECT-T001, effect: In-hospital deaths on the discharge day sort after the discharge and stay as negatives.}
     - {id: INSPECT-Q004, effect: 'Orders Only diagnoses after death can trigger or label; end follow-up at MEDS_DEATH.'}
     - {id: INSPECT-S003, effect: Diagnosis prevalences depend on the OMOP_MEDS version; report it.}
-    - {id: INSPECT-S001, effect: Task counts in MEDS-DEV's README and task files have disagreed; count supported_datasets.}
+    - {id: INSPECT-S001, effect: 'INSPECT-OMOP is listed on 133 tasks after the per-split rule; count supported_datasets, which READMEs have lagged.'}
   aggregates:
     label: aggregate check of a full INSPECT OMOP build (CDM release 2024-08-27) with OMOP_MEDS 0.8.0, bounding 0.7.0 (counts below 10 withheld)
     items:

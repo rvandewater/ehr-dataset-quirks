@@ -56,7 +56,7 @@ Repository: [Medical-Event-Data-Standard/eICU_MEDS](https://github.com/Medical-E
 
 | Release | Date | Observed in | Introduced | Fixed or mitigated |
 |---|---|---|---|---|
-| <a id="eICU_MEDS-0.5.0"></a>[0.5.0](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/releases/tag/0.5.0) | 2026-11-27 | 35 findings |  | [eICU-S004](findings/eICU-S004.md) |
+| <a id="eICU_MEDS-0.5.0"></a>[0.5.0](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/releases/tag/0.5.0) | 2026-11-27 | 36 findings |  | [eICU-S004](findings/eICU-S004.md) |
 | <a id="eICU_MEDS-0.4.0"></a>[0.4.0](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/releases/tag/0.4.0) | 2026-11-21 |  | [eICU-E001](findings/eICU-E001.md) |  |
 | <a id="eICU_MEDS-0.3.0"></a>[0.3.0](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/releases/tag/0.3.0) | 2026-11-12 |  |  |  |
 | <a id="eICU_MEDS-0.2.1"></a>[0.2.1](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/releases/tag/0.2.1) | 2026-11-11 |  |  |  |
@@ -86,7 +86,7 @@ Repository: [rvandewater/HIRID_MEDS](https://github.com/rvandewater/HIRID_MEDS).
 
 | Release | Date | Observed in | Introduced | Fixed or mitigated |
 |---|---|---|---|---|
-| <a id="HIRID_MEDS-0.3.0"></a>[0.3.0](https://github.com/rvandewater/HIRID_MEDS/releases/tag/0.3.0) | 2026-11-21 | 49 findings | [HiRID-E004](findings/HiRID-E004.md) [HiRID-E006](findings/HiRID-E006.md) |  |
+| <a id="HIRID_MEDS-0.3.0"></a>[0.3.0](https://github.com/rvandewater/HIRID_MEDS/releases/tag/0.3.0) | 2026-11-21 | 50 findings | [HiRID-E004](findings/HiRID-E004.md) [HiRID-E006](findings/HiRID-E006.md) |  |
 | <a id="HIRID_MEDS-0.2.0"></a>[0.2.0](https://github.com/rvandewater/HIRID_MEDS/releases/tag/0.2.0) | 2026-11-12 |  |  |  |
 | <a id="HIRID_MEDS-0.1.1"></a>[0.1.1](https://github.com/rvandewater/HIRID_MEDS/releases/tag/0.1.1) | 2026-11-11 |  |  |  |
 | <a id="HIRID_MEDS-0.1.0"></a>[0.1.0](https://github.com/rvandewater/HIRID_MEDS/releases/tag/0.1.0) | 2026-10-28 |  |  | [HiRID-C002](findings/HiRID-C002.md) [HiRID-E005](findings/HiRID-E005.md) |
@@ -134,7 +134,8 @@ Repository: [rvandewater/INSPIRE_MEDS](https://github.com/rvandewater/INSPIRE_ME
 
 | Release | Date | Observed in | Introduced | Fixed or mitigated |
 |---|---|---|---|---|
-| <a id="INSPIRE_MEDS-1.3.0"></a>[1.3.0](https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/1.3.0) | 2026-11-27 | 19 findings | [INSPIRE-E001](findings/INSPIRE-E001.md) |  |
+| <a id="INSPIRE_MEDS-1.4.0"></a>[1.4.0](https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/1.4.0) | 2026-12-17 | [INSPIRE-L003](findings/INSPIRE-L003.md) [INSPIRE-E003](findings/INSPIRE-E003.md) [INSPIRE-E001](findings/INSPIRE-E001.md) [INSPIRE-S003](findings/INSPIRE-S003.md) [INSPIRE-S005](findings/INSPIRE-S005.md) [INSPIRE-S001](findings/INSPIRE-S001.md) [INSPIRE-S002](findings/INSPIRE-S002.md) [INSPIRE-S004](findings/INSPIRE-S004.md) | [INSPIRE-E003](findings/INSPIRE-E003.md) |  |
+| <a id="INSPIRE_MEDS-1.3.0"></a>[1.3.0](https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/1.3.0) | 2026-11-27 | 18 findings | [INSPIRE-E001](findings/INSPIRE-E001.md) |  |
 | <a id="INSPIRE_MEDS-1.2.0"></a>[1.2.0](https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/1.2.0) | 2026-11-21 | [INSPIRE-L003](findings/INSPIRE-L003.md) [INSPIRE-L004](findings/INSPIRE-L004.md) [INSPIRE-E001](findings/INSPIRE-E001.md) [INSPIRE-S003](findings/INSPIRE-S003.md) [INSPIRE-S005](findings/INSPIRE-S005.md) [INSPIRE-S001](findings/INSPIRE-S001.md) [INSPIRE-S002](findings/INSPIRE-S002.md) [INSPIRE-S004](findings/INSPIRE-S004.md) | [INSPIRE-L002](findings/INSPIRE-L002.md) [INSPIRE-E006](findings/INSPIRE-E006.md) |  |
 | <a id="INSPIRE_MEDS-1.1.0"></a>[1.1.0](https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/1.1.0) | 2026-11-12 |  |  |  |
 | <a id="INSPIRE_MEDS-1.0.1"></a>[1.0.1](https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/1.0.1) | 2026-11-11 |  |  |  |
@@ -174,7 +175,7 @@ Repository: [rvandewater/CDSL_MEDS](https://github.com/rvandewater/CDSL_MEDS). C
 
 | Release | Date | Observed in | Introduced | Fixed or mitigated |
 |---|---|---|---|---|
-| <a id="CDSL_MEDS-0.4.0"></a>[0.4.0](https://github.com/rvandewater/CDSL_MEDS/releases/tag/0.4.0) | 2026-12-02 | 15 findings | [CDSL-T005](findings/CDSL-T005.md) [CDSL-T006](findings/CDSL-T006.md) |  |
+| <a id="CDSL_MEDS-0.4.0"></a>[0.4.0](https://github.com/rvandewater/CDSL_MEDS/releases/tag/0.4.0) | 2026-12-02 | 16 findings | [CDSL-T005](findings/CDSL-T005.md) [CDSL-T006](findings/CDSL-T006.md) |  |
 | <a id="CDSL_MEDS-0.3.0"></a>[0.3.0](https://github.com/rvandewater/CDSL_MEDS/releases/tag/0.3.0) | 2026-11-27 |  | [CDSL-L006](findings/CDSL-L006.md) |  |
 | <a id="CDSL_MEDS-0.2.0"></a>[0.2.0](https://github.com/rvandewater/CDSL_MEDS/releases/tag/0.2.0) | 2026-11-21 | [CDSL-L003](findings/CDSL-L003.md) [CDSL-E001](findings/CDSL-E001.md) [CDSL-E003](findings/CDSL-E003.md) [CDSL-S003](findings/CDSL-S003.md) [CDSL-S002](findings/CDSL-S002.md) [CDSL-S004](findings/CDSL-S004.md) [CDSL-S001](findings/CDSL-S001.md) [CDSL-S005](findings/CDSL-S005.md) | [CDSL-L005](findings/CDSL-L005.md) |  |
 | <a id="CDSL_MEDS-0.1.0"></a>[0.1.0](https://github.com/rvandewater/CDSL_MEDS/releases/tag/0.1.0) | 2026-11-12 |  |  |  |

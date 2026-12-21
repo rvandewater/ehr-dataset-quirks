@@ -344,7 +344,7 @@ Links: [Dataset page](../datasets/INSPECT.md), [MEDS-DEV entry](https://github.c
 
 ### Pitfalls { #omop_meds-0-7-0-pitfalls }
 
-<small>[`api/authoring/INSPECT/OMOP_MEDS/0.7.0/pitfalls.json`](../api/authoring/INSPECT/OMOP_MEDS/0.7.0/pitfalls.json), about 236 tokens.</small>
+<small>[`api/authoring/INSPECT/OMOP_MEDS/0.7.0/pitfalls.json`](../api/authoring/INSPECT/OMOP_MEDS/0.7.0/pitfalls.json), about 242 tokens.</small>
 
 | Finding | Severity | What it does to a task |
 |---|---|---|
@@ -354,7 +354,7 @@ Links: [Dataset page](../datasets/INSPECT.md), [MEDS-DEV entry](https://github.c
 | [INSPECT-T001](../findings/INSPECT-T001.md) | <span class="sev sev-high">high</span> | In-hospital deaths on the discharge day sort after the discharge and stay as negatives. |
 | [INSPECT-Q004](../findings/INSPECT-Q004.md) | <span class="sev sev-medium">medium</span> | Orders Only diagnoses after death can trigger or label; end follow-up at MEDS_DEATH. |
 | [INSPECT-S003](../findings/INSPECT-S003.md) | <span class="sev sev-medium">medium</span> | Diagnosis prevalences depend on the OMOP_MEDS version; report it. |
-| [INSPECT-S001](../findings/INSPECT-S001.md) | <span class="sev sev-low">low</span> | Task counts in MEDS-DEV's README and task files have disagreed; count supported_datasets. |
+| [INSPECT-S001](../findings/INSPECT-S001.md) | <span class="sev sev-low">low</span> | INSPECT-OMOP is listed on 133 tasks after the per-split rule; count supported_datasets, which READMEs have lagged. |
 
 ### Aggregates { #omop_meds-0-7-0-aggregates }
 

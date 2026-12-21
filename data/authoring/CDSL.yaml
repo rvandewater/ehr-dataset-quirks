@@ -169,7 +169,10 @@ guides:
       reason: Diagnoses and procedures all sit at the discharge, so a diagnosis cannot be dated inside the stay.
     lab_outcome:
       verdict: with_note
-      reason: 'Labs are in-stay with their unit in the code, but mostly date-only at the request time; use whole-day windows.'
+      reason: >-
+        Labs are in-stay with their unit in the code, but from day 1 on date-only at 00:00 of the request date; a
+        prediction at t + 24 h sees every day-1 result. Predict at the end of a day (t + 1d23h59m59s) so that the
+        next day's results lie strictly after it (CDSL-T004).
     drug_outcome:
       verdict: not
       reason: Medications are courses with 00:00 dates, not administrations.
@@ -185,7 +188,7 @@ guides:
     - {id: CDSL-L002, effect: 'Death sits at 00:00 of the discharge date, before that day''s events and the ICU discharge.'}
     - {id: CDSL-L006, effect: The discharge code reveals death; never use it as an input for mortality at discharge.}
     - {id: CDSL-T003, effect: 'Medication courses start at 00:00, before the day''s other events.'}
-    - {id: CDSL-T004, effect: Lab time is the request date for most labs; hour-level lab windows are not meaningful.}
+    - {id: CDSL-T004, effect: 'Lab time is the request date at 00:00 from day 1 on; predict at the end of a day, not at t + 24 h.'}
     - {id: CDSL-L001, effect: No death after discharge is recorded.}
     - {id: CDSL-C001, effect: ICD-10-CM spelling; COVID-19 status is not coded.}
     - {id: CDSL-C003, effect: Several items per analyte; a predicate on one item misses the others.}
@@ -202,6 +205,8 @@ guides:
     - {id: dx_lab_label_window, figure: 'Rows with a diagnosis or lab event in (t+1d, t+365d]', value: 0%}
     - {id: any_event_label_window, figure: 'Rows with any non-death event in (t+1d, t+365d]', value: 42, note: '32 of them an ICU_DISCHARGE dated after the hospital discharge; medication rows fewer than 10.'}
     - {id: lab_date_only, figure: LAB events without a time of day, value: 92.2%}
+    - {id: lab_timed_days, figure: Timed LAB events on the day before / day of admission / any later day, value: '5,686 / 55,702 / <10', note: Day of admission is the emergency department.}
+    - {id: lab_at_discharge, figure: LAB events at the 00:00 discharge stamp / after it, value: '27,454 / 557'}
     - {id: icu_stays, figure: Subjects with an ICU admission, value: 366, note: 214 of them more than 24 h after the hospital admission.}
   open:
     items: &cdsl_open
@@ -211,7 +216,10 @@ guides:
       ref: https://github.com/rvandewater/CDSL_MEDS/issues/26
     - question: MEDS-DEV pins 0.2.0; a version check is proposed.
       ref: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/484
-    - question: Within-stay lab outcomes would need whole-day windows; the within-stay pilot has not been run on CDSL.
+    - question: >-
+        Within-stay lab labels with a day-aligned prediction time (t + 1d23h59m59s) meet a 10-per-split rule for ALT,
+        AST, total bilirubin and haemoglobin on 0.4.0, not for INR, potassium or neutrophils. Not listable while MEDS-DEV
+        pins 0.2.0, which stamps the stay's discharge diagnoses at the admission (CDSL-E001).
 - package: CDSL-MEDS
   label: 0.2.0
   versions: '>=0.2.0,<0.3.0'

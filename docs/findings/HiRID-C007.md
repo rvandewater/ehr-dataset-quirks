@@ -11,9 +11,9 @@ tags:
 
 # HiRID-C007: Lab values are in SI units (creatinine in umol/l, glucose in mmol/l, hemoglobin in g/l)
 
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · checked 2026-12-08
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · checked 2026-12-20
 
-HiRID reports labs in the units of a Swiss laboratory: creatinine in umol/l, glucose, sodium, potassium, lactate and bicarbonate in mmol/l, hemoglobin in g/l, cell counts in G/l, bilirubin in umol/l. Thresholds and features defined in US conventional units must be converted; MEDS-DEV converts the creatinine threshold to 114.92 umol/l and the hemoglobin threshold to 130 g/l, and ricu multiplies creatinine by 0.011312 and glucose by 18.016.
+HiRID reports labs in the units of a Swiss laboratory: creatinine in umol/l, glucose, sodium, potassium, lactate and bicarbonate in mmol/l, hemoglobin in g/l, cell counts in G/l, bilirubin in umol/l. Thresholds and features defined in US conventional units must be converted; MEDS-DEV converts the creatinine threshold to 114.92 umol/l and the hemoglobin threshold to 130 g/l, and ricu multiplies creatinine by 0.011312 and glucose by 18.016. Enzyme activities are not in SI (ukat/l) but in U/l: an aggregate check of a full HiRID 1.1.1 build with HIRID-MEDS 0.3.0 (counts below 10 suppressed) found ALT (one code, LOINC 1742-6, unit U/l) with integer values and a median of 41 U/l, a U/l scale, so US enzyme thresholds such as ALT above 40 U/L apply without conversion.
 
 | | |
 |---|---|
@@ -69,7 +69,7 @@ Other datasets with findings under [`coding:value-conventions`](../problems/codi
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E002](K-MIMIC-E002.md) The two MEDS conversions differ in codes, lab timing, units, identifiers and splits
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C006](OMOP-C006.md) Concept 0 means both 'home' and 'unknown' for admitted-from and discharged-to; [OMOP-C004](OMOP-C004.md) Censored results are in value_operator, not in the number
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C003](MEDS-DEV-C003.md) Regex predicates are unanchored searches; plain strings must match the whole code; [MEDS-DEV-C006](MEDS-DEV-C006.md) Value thresholds compare the float32 numeric_value; rows without a numeric value can never be abnormal; [MEDS-DEV-E005](MEDS-DEV-E005.md) MEDS has no field for units: they sit in the code string, a row column or code metadata, depending on the ETL; [MEDS-DEV-S009](MEDS-DEV-S009.md) Labels are 'at least one matching event in the window': one abnormal reading is a positive, and LOS tasks are inverted
-- *This dataset*: [HiRID-M008](HiRID-M008.md), [HiRID-M004](HiRID-M004.md), [HiRID-M011](HiRID-M011.md), [HiRID-C008](HiRID-C008.md), [HiRID-C011](HiRID-C011.md), [HiRID-C016](HiRID-C016.md), [HiRID-C006](HiRID-C006.md), [HiRID-C009](HiRID-C009.md), [HiRID-C010](HiRID-C010.md), [HiRID-C015](HiRID-C015.md), [HiRID-E008](HiRID-E008.md), [HiRID-E009](HiRID-E009.md)
+- *This dataset*: [HiRID-M008](HiRID-M008.md), [HiRID-M014](HiRID-M014.md), [HiRID-M004](HiRID-M004.md), [HiRID-M011](HiRID-M011.md), [HiRID-C008](HiRID-C008.md), [HiRID-C011](HiRID-C011.md), [HiRID-C016](HiRID-C016.md), [HiRID-C006](HiRID-C006.md), [HiRID-C009](HiRID-C009.md), [HiRID-C010](HiRID-C010.md), [HiRID-C015](HiRID-C015.md), [HiRID-E008](HiRID-E008.md), [HiRID-E009](HiRID-E009.md)
 
 Other datasets with findings under [`missing:mixed-units`](../problems/missing/mixed-units.md) (15):
 

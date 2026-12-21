@@ -1673,7 +1673,7 @@
    "category": "Information leakage",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L001/",
    "title": "ETL pseudo-dates put every hospital discharge on 31 December, so the calendar date reveals time to discharge",
-   "statement": "eICU has no dates, so the ETL anchors each stay at the pseudo-timestamp `{hospitaldischargeyear}-12-31 {hospitaldischargetime24}` for the hospital discharge and derives every other time by subtracting minute offsets. For any event, 31 December minus the event date is therefore exactly the remaining hospital length of stay. Any calendar feature (day of year, month, absolute-time embedding) leaks length of stay and correlates with mortality; only time of day and within-subject time differences are real. The ETL documents this and has not changed the anchor.",
+   "statement": "eICU has no dates, so the ETL anchors each stay at the pseudo-timestamp `{hospitaldischargeyear}-12-31 {hospitaldischargetime24}` for the hospital discharge and derives every other time by subtracting minute offsets. For any event, 31 December minus the event date is therefore exactly the remaining hospital length of stay. Any calendar feature (day of year, month, absolute-time embedding) leaks length of stay and correlates with mortality; only time of day and within-subject time differences are real. The ETL documents this and has not changed the anchor (eICU_MEDS#62 is open). An aggregate check of a full eICU-CRD 2.0 build with eICU-MEDS 0.5.0 (counts below 10 suppressed) measured the effect on within-stay lab labels (ALT, AST or INR above the task threshold after hour 24 of the first unit stay): in-sample, the calendar date alone and the true remaining stay give the same AUROC (0.71-0.76 for labels that run to the hospital discharge), so the calendar is the remaining stay. In held-out logistic models, adding the calendar to the last measured value raises AUROC by 0.08-0.15 for labels that run to the hospital discharge, by 0.005-0.025 for a fixed 48-hour window that requires the hospital stay to continue to its end, and by at most 0.005 when the ICU stay must continue to its end.",
    "scope": "etl",
    "dataset_version": "2.0",
    "etl_version": "0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines)",
@@ -1695,20 +1695,25 @@
     "mortality/in_hospital",
     "mortality/in_icu"
    ],
-   "mitigation": "Use only relative time within a subject and time of day; never derive features from the calendar date or absolute timestamp.",
+   "mitigation": "Use only relative time within a subject and time of day; never derive features from the calendar date or absolute timestamp. For within-stay labels, do not end the label window at the hospital discharge: use a fixed window and require the ICU stay to continue to its end.",
    "supported_by": [
     "EV-0202",
     "EV-0203",
-    "EV-0204"
+    "EV-0204",
+    "EV-1721"
    ],
    "related": [
     {
      "id": "eICU-T001",
      "relation": "related_to"
+    },
+    {
+     "id": "eICU-M023",
+     "relation": "related_to"
     }
    ],
    "verification": "verified",
-   "date_checked": "2026-12-08",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-0202",
@@ -1739,6 +1744,16 @@
      "source_date": "2026-12-04",
      "accessed": "2026-12-08",
      "summary": "hospitaldischargetimestamp = f\"{hospitaldischargeyear}-12-31 {hospitaldischargetime24}\"; unit admission = that minus hospitaldischargeoffset minutes. Anchor expression on hospitaldischargeyear-12-31 and hospitaldischargetime24."
+    },
+    {
+     "id": "EV-1721",
+     "type": "issue",
+     "url": "https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/62",
+     "title": "eICU_MEDS#62: Anchor stays on the hospital admission, not on 31 December at discharge",
+     "source": "Medical-Event-Data-Standard/eICU_MEDS",
+     "source_date": "2026-12-10",
+     "accessed": "2026-12-20",
+     "summary": "Open. Every hospital discharge is anchored on 31 December of its year, so 31 December minus an event's date is the time left until hospital discharge; proposes anchoring the hospital admission on 1 January of the discharge year at its recorded clock time."
     }
    ],
    "limits_capabilities": [
@@ -4078,6 +4093,84 @@
    "limits_capabilities": [
     "surgery",
     "procedure_codes"
+   ]
+  },
+  {
+   "id": "eICU-M023",
+   "dataset": "eICU",
+   "dataset_title": "eICU-CRD",
+   "category": "Missing data",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-M023/",
+   "title": "After the unit stay only labs continue: infusions and treatments are recorded in the unit, labs on the ward at half the rate",
+   "statement": "eICU's charting comes from the tele-ICU system, so most tables follow the unit stay, while the lab table also holds results from the rest of the hospital stay and documentation sometimes continues in step-down wards. An aggregate check of a full eICU-CRD 2.0 build with eICU-MEDS 0.5.0 (counts below 10 suppressed) compared events per day inside a unit stay with those on the ward after a unit stay, before the hospital discharge: lab results 40.8 vs 19.2 per day (ALT 0.41 vs 0.19, potassium 1.54 vs 0.78, haemoglobin 1.29 vs 0.69), infusions 8.85 vs 0.55 and treatments 6.82 vs 0.32. A label window that runs past the unit discharge therefore sees labs at about half the rate and almost no drug or treatment record: within-stay lab labels to the hospital discharge mix two sampling regimes, and drug or treatment labels are in effect unit-only. Requiring the hospital stay rather than the unit stay to continue keeps about 2.2 times the rows (ALT task, train split: 33,380 vs 15,215), but on eICU it lets the calendar leak back in (eICU-L001).",
+   "scope": "dataset",
+   "dataset_version": "2.0",
+   "etl_version": "0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines)",
+   "observed_in": [
+    "eICU_MEDS@0.5.0"
+   ],
+   "tables": [
+    "lab",
+    "infusionDrug",
+    "treatment"
+   ],
+   "tags": [
+    "missing:partial-cohort",
+    "missing:informative"
+   ],
+   "severity": "medium",
+   "affects_tasks": [
+    "abnormal_lab"
+   ],
+   "mitigation": "End within-stay drug and treatment labels at the unit discharge. For lab labels, prefer a fixed window with the unit stay continuing to its end, or report that results after the unit discharge are sampled at about half the rate.",
+   "supported_by": [
+    "EV-0253",
+    "EV-0333",
+    "EV-0274"
+   ],
+   "related": [
+    {
+     "id": "eICU-M010",
+     "relation": "related_to"
+    },
+    {
+     "id": "eICU-L015",
+     "relation": "related_to"
+    }
+   ],
+   "verification": "inferred",
+   "date_checked": "2026-12-20",
+   "evidence": [
+    {
+     "id": "EV-0253",
+     "type": "issue",
+     "url": "https://github.com/MIT-LCP/eicu-code/issues/108",
+     "title": "MIT-LCP/eicu-code issue #108: seems some urine output data are missing",
+     "source": "MIT-LCP/eicu-code",
+     "source_date": "2020-01-18",
+     "accessed": "2026-12-08",
+     "summary": "Maintainer on urine output after unit discharge: 'It might be they are in a step down ward where documentation continues ... sometimes you see out of hospital data.'"
+    },
+    {
+     "id": "EV-0333",
+     "type": "docs",
+     "url": "https://github.com/MIT-LCP/eicu-code/blob/34cece8c70771a3fab48da84d4c47f0e133ca021/website/content/eicutables/lab.md",
+     "title": "eICU documentation (MIT-LCP/eicu-code): website/content/eicutables/lab.md",
+     "source": "MIT-LCP/eicu-code",
+     "source_date": null,
+     "accessed": "2026-12-08",
+     "summary": "'Absence of a rare lab measurement ... would not indicate the lab was not drawn. However, absence of a platelet count would indicate the value was not obtained.'"
+    },
+    {
+     "id": "EV-0274",
+     "type": "landing-page",
+     "url": "https://physionet.org/content/eicu-crd/2.0/",
+     "title": "eICU Collaborative Research Database v2.0 (PhysioNet project page)",
+     "source": "physionet.org",
+     "source_date": "2019-04-15",
+     "accessed": "2026-12-08",
+     "summary": "'A small proportion of patients only had stays in step down units or low acuity units, and these stays were removed.' 'the lack of an interface will result in no data being available for a given patient, even if those measurements were made in reality.' Methods paragraph on the stratified sample and removal of step-down unit stays."
+    }
    ]
   },
   {
@@ -8627,6 +8720,7 @@
        "eICU-L006",
        "eICU-L009",
        "eICU-M014",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T003",
@@ -8672,6 +8766,7 @@
        "eICU-L006",
        "eICU-L009",
        "eICU-M014",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T005",
@@ -8706,6 +8801,7 @@
        "eICU-C002",
        "eICU-L009",
        "eICU-M014",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T010",
@@ -8735,6 +8831,7 @@
        "eICU-C002",
        "eICU-L009",
        "eICU-M014",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T010",
@@ -8764,6 +8861,7 @@
        "eICU-C002",
        "eICU-L009",
        "eICU-M014",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T010",
@@ -8793,6 +8891,7 @@
        "eICU-C002",
        "eICU-L009",
        "eICU-M014",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T010",
@@ -8823,6 +8922,7 @@
        "eICU-C002",
        "eICU-L009",
        "eICU-M014",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T010",
@@ -8853,6 +8953,7 @@
        "eICU-C002",
        "eICU-L009",
        "eICU-M014",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T010",
@@ -8896,6 +8997,7 @@
        "eICU-L006",
        "eICU-L009",
        "eICU-M014",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T003",
@@ -8930,6 +9032,7 @@
        "eICU-C002",
        "eICU-L009",
        "eICU-M014",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T010",
@@ -8957,6 +9060,7 @@
        "eICU-C002",
        "eICU-L009",
        "eICU-M014",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T010",
@@ -8984,6 +9088,7 @@
        "eICU-C002",
        "eICU-L009",
        "eICU-M014",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T010",
@@ -9021,6 +9126,7 @@
        "eICU-L006",
        "eICU-L009",
        "eICU-M014",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T005",
@@ -9073,6 +9179,7 @@
        "eICU-L009",
        "eICU-M014",
        "eICU-M021",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T003",
@@ -9122,6 +9229,7 @@
        "eICU-L006",
        "eICU-L009",
        "eICU-M014",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T003",
@@ -9156,6 +9264,7 @@
        "eICU-C002",
        "eICU-L009",
        "eICU-M014",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T010",
@@ -9183,6 +9292,7 @@
        "eICU-C002",
        "eICU-L009",
        "eICU-M014",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T010",
@@ -9210,6 +9320,7 @@
        "eICU-C002",
        "eICU-L009",
        "eICU-M014",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T010",
@@ -9247,6 +9358,7 @@
        "eICU-L006",
        "eICU-L009",
        "eICU-M014",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T005",
@@ -9294,6 +9406,7 @@
        "eICU-L006",
        "eICU-L009",
        "eICU-M014",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T003",
@@ -9338,6 +9451,7 @@
        "eICU-L006",
        "eICU-L009",
        "eICU-M014",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T005",
@@ -9385,6 +9499,7 @@
        "eICU-L006",
        "eICU-L009",
        "eICU-M014",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T003",
@@ -9419,6 +9534,7 @@
        "eICU-C002",
        "eICU-L009",
        "eICU-M014",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T010",
@@ -9446,6 +9562,7 @@
        "eICU-C002",
        "eICU-L009",
        "eICU-M014",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T010",
@@ -9473,6 +9590,7 @@
        "eICU-C002",
        "eICU-L009",
        "eICU-M014",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T010",
@@ -9510,6 +9628,7 @@
        "eICU-L006",
        "eICU-L009",
        "eICU-M014",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T005",
@@ -9557,6 +9676,7 @@
        "eICU-M014",
        "eICU-M021",
        "eICU-M022",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T005",
@@ -9607,6 +9727,7 @@
        "eICU-M011",
        "eICU-M014",
        "eICU-M021",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T003",
@@ -9662,6 +9783,7 @@
        "eICU-M014",
        "eICU-M021",
        "eICU-M022",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T005",
@@ -9715,6 +9837,7 @@
        "eICU-M011",
        "eICU-M014",
        "eICU-M022",
+       "eICU-M023",
        "eICU-S007",
        "eICU-S008",
        "eICU-T005",
@@ -20061,6 +20184,16 @@
    "source_date": "2026-12-02",
    "accessed": "2026-12-08",
    "summary": "Model preprocessing failure on eICU first_24h_gap tasks."
+  },
+  {
+   "id": "EV-1721",
+   "type": "issue",
+   "url": "https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/62",
+   "title": "eICU_MEDS#62: Anchor stays on the hospital admission, not on 31 December at discharge",
+   "source": "Medical-Event-Data-Standard/eICU_MEDS",
+   "source_date": "2026-12-10",
+   "accessed": "2026-12-20",
+   "summary": "Open. Every hospital discharge is anchored on 31 December of its year, so 31 December minus an event's date is the time left until hospital discharge; proposes anchoring the hospital admission on 1 January of the discharge year at its recorded clock time."
   }
  ]
 }

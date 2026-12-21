@@ -65,13 +65,13 @@ Evidence: [EV-0963](../../evidence/NWICU.md#EV-0963) [src/NWICU_MEDS/messy.yaml,
 
 ### INSPIRE { #INSPIRE }
 
-**[INSPIRE-L003](../../findings/INSPIRE-L003.md)** <span class="sev sev-high">high</span> *meds-dev, verified* · **HOSPITAL_DISCHARGE was the top feature inside ICU stays in a MEDS-DEV audit because ICU stays are mislinked.** An end-to-end audit of MEDS-DEV tasks reported that for an hourly in-ICU task on INSPIRE (AUROC 0.933) HOSPITAL_DISCHARGE was by far the most important feature inside ICU stays. A hospital discharge should not precede the end of an ICU stay of the same admission; it does because many recorded ICU stays belong to another, later admission. ICU-anchored tasks inherit the mislinking.
+**[INSPIRE-L003](../../findings/INSPIRE-L003.md)** <span class="sev sev-high">high</span> *meds-dev, verified* · **HOSPITAL_DISCHARGE was the top feature inside ICU stays in a MEDS-DEV audit because ICU stays are mislinked.** An end-to-end audit of MEDS-DEV tasks reported that for an hourly in-ICU task on INSPIRE (AUROC 0.933) HOSPITAL_DISCHARGE was by far the most important feature inside ICU stays. A hospital discharge should not precede the end of an ICU stay of the same admission; it does because many recorded ICU stays belong to another, later admission. ICU-anchored tasks inherit the mislinking. ETL 1.4.0, which MEDS-DEV main now pins, does not change ICU events; the MEDS-DEV INSPIRE README on main states the caveat for the 22 tasks that use icu_admission or icu_discharge, which stay listed. The fix depends on INSPIRE v1.5 linking each ICU stay to its operation and admission.
 
-Evidence: [EV-1003](../../evidence/INSPIRE.md#EV-1003) [INSPIRE_MEDS issue #32 (open): ICU stays linked to the wrong operation in 1.4.2 (16.7% of stays)](https://github.com/rvandewater/INSPIRE_MEDS/issues/32)
+Evidence: [EV-1003](../../evidence/INSPIRE.md#EV-1003) [INSPIRE_MEDS issue #32 (open): ICU stays linked to the wrong operation in 1.4.2 (16.7% of stays)](https://github.com/rvandewater/INSPIRE_MEDS/issues/32); [EV-1722](../../evidence/INSPIRE.md#EV-1722) [MEDS-DEV main (a12e9f3) INSPIRE README, Caveats](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/INSPIRE/README.md#L43-L62)
 
 **[INSPIRE-Q003](../../findings/INSPIRE-Q003.md)** <span class="sev sev-low">low</span> *dataset, verified* · **81,950 diagnosis rows are exact duplicates; 2,212 diagnosis rows are dated after the patient's death.** A full build has 2,382,670 diagnosis events from 2,464,620 raw rows because 81,950 rows repeat another row exactly. With diagnoses at their date, 1,476 rows are dated after the subject's MEDS_DEATH in 1.3.0 (2,212 rows of 854 patients once day-of-death diagnoses are moved to the end of the day).
 
-Evidence: [EV-0985](../../evidence/INSPIRE.md#EV-0985) [INSPIRE_MEDS PR #37 (open): Place an operation's codes at its OR entry, not at 00:00 of its date](https://github.com/rvandewater/INSPIRE_MEDS/pull/37)
+Evidence: [EV-0985](../../evidence/INSPIRE.md#EV-0985) [INSPIRE_MEDS PR #37 (merged 2026-12-17, released in 1.4.0): Place an operation's codes at its OR entry, not at 00:00 of its date](https://github.com/rvandewater/INSPIRE_MEDS/pull/37)
 
 ### MOVER { #MOVER }
 

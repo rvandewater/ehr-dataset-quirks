@@ -59,7 +59,7 @@ tags:
     | **Access** | Credentialed PhysioNet user, CITI 'Data or Specimens Only Research' training, signed data use agreement (PhysioNet Credentialed Health Data Use Agreement 1.5.0). The demo is open access. |
     | **MEDS ETL** | [github.com/Medical-Event-Data-Standard/eICU_MEDS](https://github.com/Medical-Event-Data-Standard/eICU_MEDS), version read 0.5.0 |
     | **MEDS-DEV entry** | `eICU` |
-    | **Findings** | 80 (17 high, 30 medium, 27 low, 6 info) |
+    | **Findings** | 81 (17 high, 31 medium, 27 low, 6 info) |
     | **Machine-readable** | [`api/datasets/eICU.json`](../api/datasets/eICU.json) |
     | **Authoring guide** | [for task authors](../authoring/eICU.md) |
 
@@ -246,6 +246,16 @@ Problems: [`missing:sampling-aggregation`](../problems/missing/sampling-aggregat
 Each hospital maps its labs to about 160 standard eICU lab names; unmapped tests go to the tiny customLab table. Rare labs may simply not be interfaced. Users could not find HbA1c (a dozen rows), LVEF, or ICD procedure codes (maintainer: not available). ricu's concept dictionary has no eICU source for cortisol, ESR, HbA1c, end-tidal CO2 and its mechanical-ventilation item. Differential counts appear under names such as '-polys' and '-lymphs' rather than 'neutrophils'.
 
 Problems: [`missing:concept-absent`](../problems/missing/concept-absent.md) [`coding:local-ids`](../problems/coding/local-ids.md) · Evidence: [EV-0254](../evidence/eICU.md#EV-0254) ([MIT-LCP/eicu-code@34cece8: website/content/about/eicu.md](https://github.com/MIT-LCP/eicu-code/blob/34cece8c70771a3fab48da84d4c47f0e133ca021/website/content/about/eicu.md)), [EV-0333](../evidence/eICU.md#EV-0333) ([MIT-LCP/eicu-code@34cece8: website/content/eicutables/lab.md](https://github.com/MIT-LCP/eicu-code/blob/34cece8c70771a3fab48da84d4c47f0e133ca021/website/content/eicutables/lab.md)), [EV-0334](../evidence/eICU.md#EV-0334) ([MIT-LCP/eicu-code#240](https://github.com/MIT-LCP/eicu-code/issues/240)), [EV-0335](../evidence/eICU.md#EV-0335) ([MIT-LCP/eicu-code#166](https://github.com/MIT-LCP/eicu-code/issues/166)), [EV-0336](../evidence/eICU.md#EV-0336) ([MIT-LCP/eicu-code#122](https://github.com/MIT-LCP/eicu-code/issues/122)), [EV-0161](../evidence/MIMIC-IV.md#EV-0161) ([eth-mds/ricu@c0efac7: inst/extdata/config/concept-dict.json](https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/concept-dict.json)) · [finding page](../findings/eICU-M022.md)
+
+#### eICU-M023 · After the unit stay only labs continue: infusions and treatments are recorded in the unit, labs on the ward at half the rate { #eICU-M023 }
+
+<span class="sev sev-medium">medium</span> · scope: dataset · inferred · version 2.0
+
+eICU's charting comes from the tele-ICU system, so most tables follow the unit stay, while the lab table also holds results from the rest of the hospital stay and documentation sometimes continues in step-down wards. An aggregate check of a full eICU-CRD 2.0 build with eICU-MEDS 0.5.0 (counts below 10 suppressed) compared events per day inside a unit stay with those on the ward after a unit stay, before the hospital discharge: lab results 40.8 vs 19.2 per day (ALT 0.41 vs 0.19, potassium 1.54 vs 0.78, haemoglobin 1.29 vs 0.69), infusions 8.85 vs 0.55 and treatments 6.82 vs 0.32. A label window that runs past the unit discharge therefore sees labs at about half the rate and almost no drug or treatment record: within-stay lab labels to the hospital discharge mix two sampling regimes, and drug or treatment labels are in effect unit-only. Requiring the hospital stay rather than the unit stay to continue keeps about 2.2 times the rows (ALT task, train split: 33,380 vs 15,215), but on eICU it lets the calendar leak back in (eICU-L001).
+
+**Mitigation.** End within-stay drug and treatment labels at the unit discharge. For lab labels, prefer a fixed window with the unit stay continuing to its end, or report that results after the unit discharge are sampled at about half the rate.
+
+Problems: [`missing:partial-cohort`](../problems/missing/partial-cohort.md) [`missing:informative`](../problems/missing/informative.md) · Evidence: [EV-0253](../evidence/eICU.md#EV-0253) ([MIT-LCP/eicu-code#108](https://github.com/MIT-LCP/eicu-code/issues/108)), [EV-0333](../evidence/eICU.md#EV-0333) ([MIT-LCP/eicu-code@34cece8: website/content/eicutables/lab.md](https://github.com/MIT-LCP/eicu-code/blob/34cece8c70771a3fab48da84d4c47f0e133ca021/website/content/eicutables/lab.md)), [EV-0274](../evidence/eICU.md#EV-0274) ([physionet.org/content/eicu-crd/2.0](https://physionet.org/content/eicu-crd/2.0/)) · [finding page](../findings/eICU-M023.md)
 
 #### eICU-M015 · CRP values mix mg/dL and mg/L scales { #eICU-M015 }
 
@@ -1087,11 +1097,11 @@ Behaviour of the MEDS ETL at the release that was read. Problems that the ETL ha
 
 <span class="sev sev-high">high</span> · scope: etl · verified · version 2.0
 
-eICU has no dates, so the ETL anchors each stay at the pseudo-timestamp `{hospitaldischargeyear}-12-31 {hospitaldischargetime24}` for the hospital discharge and derives every other time by subtracting minute offsets. For any event, 31 December minus the event date is therefore exactly the remaining hospital length of stay. Any calendar feature (day of year, month, absolute-time embedding) leaks length of stay and correlates with mortality; only time of day and within-subject time differences are real. The ETL documents this and has not changed the anchor.
+eICU has no dates, so the ETL anchors each stay at the pseudo-timestamp `{hospitaldischargeyear}-12-31 {hospitaldischargetime24}` for the hospital discharge and derives every other time by subtracting minute offsets. For any event, 31 December minus the event date is therefore exactly the remaining hospital length of stay. Any calendar feature (day of year, month, absolute-time embedding) leaks length of stay and correlates with mortality; only time of day and within-subject time differences are real. The ETL documents this and has not changed the anchor (eICU_MEDS#62 is open). An aggregate check of a full eICU-CRD 2.0 build with eICU-MEDS 0.5.0 (counts below 10 suppressed) measured the effect on within-stay lab labels (ALT, AST or INR above the task threshold after hour 24 of the first unit stay): in-sample, the calendar date alone and the true remaining stay give the same AUROC (0.71-0.76 for labels that run to the hospital discharge), so the calendar is the remaining stay. In held-out logistic models, adding the calendar to the last measured value raises AUROC by 0.08-0.15 for labels that run to the hospital discharge, by 0.005-0.025 for a fixed 48-hour window that requires the hospital stay to continue to its end, and by at most 0.005 when the ICU stay must continue to its end.
 
-**Mitigation.** Use only relative time within a subject and time of day; never derive features from the calendar date or absolute timestamp.
+**Mitigation.** Use only relative time within a subject and time of day; never derive features from the calendar date or absolute timestamp. For within-stay labels, do not end the label window at the hospital discharge: use a fixed window and require the ICU stay to continue to its end.
 
-Problems: [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) [`time:relative-time`](../problems/time/relative-time.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0202](../evidence/eICU.md#EV-0202) ([Medical-Event-Data-Standard/eICU_MEDS@afebcb6: README.md#L108-L124](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/blob/afebcb67053993336c4d26f22533443215f136ea/README.md#L108-L124)), [EV-0203](../evidence/eICU.md#EV-0203) ([Medical-Event-Data-Standard/eICU_MEDS@afebcb6: docs/data_leakage.md#L32-L48](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/blob/afebcb67053993336c4d26f22533443215f136ea/docs/data_leakage.md#L32-L48)), [EV-0204](../evidence/eICU.md#EV-0204) ([Medical-Event-Data-Standard/eICU_MEDS@afebcb6: src/eICU_MEDS/configs/event_configs.yaml#L92-L96](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/blob/afebcb67053993336c4d26f22533443215f136ea/src/eICU_MEDS/configs/event_configs.yaml#L92-L96)) · [finding page](../findings/eICU-L001.md)
+Problems: [`leakage:deid-artefact`](../problems/leakage/deid-artefact.md) [`time:relative-time`](../problems/time/relative-time.md) [`etl:design-choice`](../problems/etl/design-choice.md) · Evidence: [EV-0202](../evidence/eICU.md#EV-0202) ([Medical-Event-Data-Standard/eICU_MEDS@afebcb6: README.md#L108-L124](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/blob/afebcb67053993336c4d26f22533443215f136ea/README.md#L108-L124)), [EV-0203](../evidence/eICU.md#EV-0203) ([Medical-Event-Data-Standard/eICU_MEDS@afebcb6: docs/data_leakage.md#L32-L48](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/blob/afebcb67053993336c4d26f22533443215f136ea/docs/data_leakage.md#L32-L48)), [EV-0204](../evidence/eICU.md#EV-0204) ([Medical-Event-Data-Standard/eICU_MEDS@afebcb6: src/eICU_MEDS/configs/event_configs.yaml#L92-L96](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/blob/afebcb67053993336c4d26f22533443215f136ea/src/eICU_MEDS/configs/event_configs.yaml#L92-L96)), [EV-1721](../evidence/eICU.md#EV-1721) ([Medical-Event-Data-Standard/eICU_MEDS#62](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/62)) · [finding page](../findings/eICU-L001.md)
 
 #### eICU-L002 · One patient can be several MEDS subjects, and the random split puts them in different splits { #eICU-L002 }
 
@@ -1336,7 +1346,7 @@ Problems: [`missing:etl-dropped`](../problems/missing/etl-dropped.md) [`etl:desi
 
 | Version | Date | What changed | Source | Findings checked against it |
 |---|---|---|---|---|
-| <a id="version-2.0"></a>2.0 (latest) | 2019-04-15 |  |  | 80 |
+| <a id="version-2.0"></a>2.0 (latest) | 2019-04-15 |  |  | 81 |
 | <a id="version-1.2"></a>1.2 | 2017-08-16 | medication table added. | [source](https://github.com/MIT-LCP/eicu-code/blob/34cece8c70771a3fab48da84d4c47f0e133ca021/website/content/about/releasenotes.md) |  |
 | <a id="version-1.1"></a>1.1 | 2017-05-04 | hospital table updated; admissiondrug, allergy and infusionDrug added. | [source](https://github.com/MIT-LCP/eicu-code/blob/34cece8c70771a3fab48da84d4c47f0e133ca021/website/content/about/releasenotes.md) |  |
 | <a id="version-1.0"></a>1.0 | 2017-03-04 | First full release with 17 tables. | [source](https://github.com/MIT-LCP/eicu-code/blob/34cece8c70771a3fab48da84d4c47f0e133ca021/website/content/about/releasenotes.md) |  |
@@ -1371,9 +1381,9 @@ Source tables and components named by findings.
 | <a id="table-docs-data_leakage.md"></a>`docs/data_leakage.md` | [eICU-E005](../findings/eICU-E005.md) |
 | <a id="table-event_configs.yaml"></a>`event_configs.yaml` | [eICU-M021](../findings/eICU-M021.md) [eICU-C001](../findings/eICU-C001.md) [eICU-E002](../findings/eICU-E002.md) |
 | <a id="table-hospital"></a>`hospital` | [eICU-L013](../findings/eICU-L013.md) [eICU-M001](../findings/eICU-M001.md) [eICU-M009](../findings/eICU-M009.md) [eICU-M019](../findings/eICU-M019.md) |
-| <a id="table-infusionDrug"></a>`infusionDrug` | [eICU-M004](../findings/eICU-M004.md) [eICU-C003](../findings/eICU-C003.md) [eICU-C004](../findings/eICU-C004.md) |
+| <a id="table-infusionDrug"></a>`infusionDrug` | [eICU-M004](../findings/eICU-M004.md) [eICU-M023](../findings/eICU-M023.md) [eICU-C003](../findings/eICU-C003.md) [eICU-C004](../findings/eICU-C004.md) |
 | <a id="table-intakeOutput"></a>`intakeOutput` | [eICU-L015](../findings/eICU-L015.md) [eICU-M020](../findings/eICU-M020.md) [eICU-T008](../findings/eICU-T008.md) |
-| <a id="table-lab"></a>`lab` | [eICU-L009](../findings/eICU-L009.md) [eICU-M014](../findings/eICU-M014.md) [eICU-M022](../findings/eICU-M022.md) [eICU-M015](../findings/eICU-M015.md) [eICU-T009](../findings/eICU-T009.md) [eICU-C007](../findings/eICU-C007.md) [eICU-Q001](../findings/eICU-Q001.md) [eICU-S007](../findings/eICU-S007.md) |
+| <a id="table-lab"></a>`lab` | [eICU-L009](../findings/eICU-L009.md) [eICU-M014](../findings/eICU-M014.md) [eICU-M022](../findings/eICU-M022.md) [eICU-M023](../findings/eICU-M023.md) [eICU-M015](../findings/eICU-M015.md) [eICU-T009](../findings/eICU-T009.md) [eICU-C007](../findings/eICU-C007.md) [eICU-Q001](../findings/eICU-Q001.md) [eICU-S007](../findings/eICU-S007.md) |
 | <a id="table-medication"></a>`medication` | [eICU-L008](../findings/eICU-L008.md) [eICU-L015](../findings/eICU-L015.md) [eICU-M005](../findings/eICU-M005.md) [eICU-M018](../findings/eICU-M018.md) [eICU-T010](../findings/eICU-T010.md) [eICU-C005](../findings/eICU-C005.md) |
 | <a id="table-MEDS-DEV-datasets-eICU-predicates.yaml"></a>`MEDS-DEV datasets/eICU/predicates.yaml` | [eICU-S007](../findings/eICU-S007.md) |
 | <a id="table-MEDS-DEV-datasets-eICU-requirements.txt"></a>`MEDS-DEV datasets/eICU/requirements.txt` | [eICU-S001](../findings/eICU-S001.md) |
@@ -1388,7 +1398,7 @@ Source tables and components named by findings.
 | <a id="table-respiratoryCare"></a>`respiratoryCare` | [eICU-M007](../findings/eICU-M007.md) [eICU-T010](../findings/eICU-T010.md) |
 | <a id="table-respiratoryCharting"></a>`respiratoryCharting` | [eICU-M007](../findings/eICU-M007.md) [eICU-T008](../findings/eICU-T008.md) [eICU-C006](../findings/eICU-C006.md) [eICU-C010](../findings/eICU-C010.md) |
 | <a id="table-sumeds_rules.yaml"></a>`sumeds_rules.yaml` | [eICU-E006](../findings/eICU-E006.md) |
-| <a id="table-treatment"></a>`treatment` | [eICU-L012](../findings/eICU-L012.md) [eICU-Q003](../findings/eICU-Q003.md) |
+| <a id="table-treatment"></a>`treatment` | [eICU-L012](../findings/eICU-L012.md) [eICU-M023](../findings/eICU-M023.md) [eICU-Q003](../findings/eICU-Q003.md) |
 | <a id="table-vitalAperiodic"></a>`vitalAperiodic` | [eICU-M011](../findings/eICU-M011.md) [eICU-M012](../findings/eICU-M012.md) [eICU-M016](../findings/eICU-M016.md) [eICU-C008](../findings/eICU-C008.md) [eICU-C010](../findings/eICU-C010.md) |
 | <a id="table-vitalPeriodic"></a>`vitalPeriodic` | [eICU-M011](../findings/eICU-M011.md) [eICU-M012](../findings/eICU-M012.md) [eICU-M013](../findings/eICU-M013.md) [eICU-M016](../findings/eICU-M016.md) [eICU-T013](../findings/eICU-T013.md) [eICU-C008](../findings/eICU-C008.md) [eICU-C009](../findings/eICU-C009.md) [eICU-C010](../findings/eICU-C010.md) |
 
@@ -1581,4 +1591,4 @@ What could not be fetched or verified for this dataset.
 
 ## Evidence
 
-The 214 evidence records of this dataset are listed on [its evidence page](../evidence/eICU.md).
+The 215 evidence records of this dataset are listed on [its evidence page](../evidence/eICU.md).

@@ -61,11 +61,12 @@ Links: [Dataset page](../datasets/HiRID.md), [MEDS-DEV entry](https://github.com
 
 ### Code spellings { #hirid-meds-0-3-0-spellings }
 
-<small>[`api/authoring/HiRID/HIRID-MEDS/0.3.0/spellings.json`](../api/authoring/HiRID/HIRID-MEDS/0.3.0/spellings.json), about 560 tokens.</small>
+<small>[`api/authoring/HiRID/HIRID-MEDS/0.3.0/spellings.json`](../api/authoring/HiRID/HIRID-MEDS/0.3.0/spellings.json), about 669 tokens.</small>
 
 - Codes are OBSERVATION//&lt;variable name>//&lt;unit> and MEDICATION//&lt;product>//&lt;dose unit>; match whole // segments followed by (?://|$) and spell names exactly as in the variable reference.
 - Ids sharing a name and unit are merged into one code; one analyte can still have several codes (two haemoglobin codes spell the unit g/l and g/L) ([HiRID-C004](../findings/HiRID-C004.md), [HiRID-S007](../findings/HiRID-S007.md)).
-- Labs are SI (creatinine umol/l, glucose mmol/l, haemoglobin g/l); convert US thresholds ([HiRID-C007](../findings/HiRID-C007.md)).
+- Labs are SI (creatinine umol/l, glucose mmol/l, haemoglobin g/l); convert US thresholds. Enzymes are U/l (ALT median 41), so enzyme thresholds need no conversion ([HiRID-C007](../findings/HiRID-C007.md)).
+- Results below a reporting limit have no numeric value and a text such as '&lt;1.0' (23% of INR events, a few ALT events '&lt;4'); a code-only predicate counts them as measured, a value bound drops them ([HiRID-M014](../findings/HiRID-M014.md)).
 - //UNK means no unit (pH, INR, APACHE group), not an unknown unit ([HiRID-C010](../findings/HiRID-C010.md)).
 - No range filter in the build; add a reviewed upper bound where released means sit far above medians, and never use OBSERVATION//Fluid balance//cummulative (input and output mixed) ([HiRID-Q003](../findings/HiRID-Q003.md), [HiRID-C005](../findings/HiRID-C005.md)).
 
@@ -73,7 +74,7 @@ Links: [Dataset page](../datasets/HiRID.md), [MEDS-DEV entry](https://github.com
 |---|---|---|---|---|---|---|---|
 | `DIAGNOSIS` | Condition |  |  | none |  | no | No diagnoses ([HiRID-M001](../findings/HiRID-M001.md)). |
 | `PROCEDURE` | Procedure |  |  | none |  | no | No procedures ([HiRID-M002](../findings/HiRID-M002.md)). |
-| `HIRID_OBSERVATION` | Measurement | `OBSERVATION` | `^OBSERVATION//{variable_name}//{unit}$`<br>e.g. `OBSERVATION//Creatinine [Moles/volume] in Blood//umol/l` | parent_codes → LOINC | value: numeric_value; unit: in_code_last_segment; sentinels: cumulative fluid variables (Fluid balance, saline infusion) have released means around 1e26 against medians of 1e3; PEEP and hourly urine also have huge maxima | with_table | 67 observation codes carry a LOINC parent (about 19% of events). Categorical/ordinal variables stay numeric codes ([HiRID-M011](../findings/HiRID-M011.md)). Lab names follow LOINC long names, e.g. ALT is LOINC 1742-6 in U/l, INR LOINC 34714-6 with unit UNK. |
+| `HIRID_OBSERVATION` | Measurement | `OBSERVATION` | `^OBSERVATION//{variable_name}//{unit}$`<br>e.g. `OBSERVATION//Creatinine [Moles/volume] in Blood//umol/l` | parent_codes → LOINC | value: numeric_value; unit: in_code_last_segment; sentinels: cumulative fluid variables (Fluid balance, saline infusion) have released means around 1e26 against medians of 1e3; PEEP and hourly urine also have huge maxima, INR text_value '&lt;1.0' (reporting floor, numeric_value null) on 23% of INR events and '!folgt' (result pending) on a few; numeric INR starts at 1.00 | with_table | 67 observation codes carry a LOINC parent (about 19% of events). Categorical/ordinal variables stay numeric codes ([HiRID-M011](../findings/HiRID-M011.md)). Lab names follow LOINC long names, e.g. ALT is LOINC 1742-6 in U/l, INR LOINC 34714-6 with unit UNK. |
 | `HIRID_DRUG` | Drug | `MEDICATION` | `^MEDICATION//{variable_name}//{dose_unit}$` | name_match | value: numeric_value; unit: in_code_last_segment | name_match | Swiss product names with strength and form; no ATC or RxNorm parent. Review every name hit ([HiRID-C012](../findings/HiRID-C012.md)). |
 
 ### Predicate recipes { #hirid-meds-0-3-0-predicates }
@@ -120,19 +121,19 @@ Links: [Dataset page](../datasets/HiRID.md), [MEDS-DEV entry](https://github.com
 
 ### Framings { #hirid-meds-0-3-0-framings }
 
-<small>[`api/authoring/HiRID/HIRID-MEDS/0.3.0/framings.json`](../api/authoring/HiRID/HIRID-MEDS/0.3.0/framings.json), about 181 tokens.</small>
+<small>[`api/authoring/HiRID/HIRID-MEDS/0.3.0/framings.json`](../api/authoring/HiRID/HIRID-MEDS/0.3.0/framings.json), about 219 tokens.</small>
 
 | Framing | Verdict | Reason |
 |---|---|---|
 | after discharge | **not** | One stay per subject and nothing recorded after it; the label window holds fewer than 10 events of any code, so no task can be positive. |
-| within stay | **not** | No diagnosis codes; within-stay lab and drug variants are an unfinished pilot. |
-| lab outcome | **with note** | Only inside the ICU stay. Labs carry their sample time; SI units, no range filter, merged ids. |
+| within stay | **not** | No diagnosis codes. Lab and drug labels inside the stay are possible (see lab_outcome and drug_outcome). |
+| lab outcome | **with note** | Only inside the ICU stay, so the rows are stays longer than the observation window. Labs carry their sample time; SI units except enzymes (U/l), no range filter, merged ids; below-limit results are text only (INR '&lt;1.0'). |
 | drug outcome | **with note** | Only inside the ICU stay. Administrations by product name (name_match), invalidated records kept. |
 | procedure outcome | **not** | No procedures. |
 
 ### Pitfalls { #hirid-meds-0-3-0-pitfalls }
 
-<small>[`api/authoring/HiRID/HIRID-MEDS/0.3.0/pitfalls.json`](../api/authoring/HiRID/HIRID-MEDS/0.3.0/pitfalls.json), about 354 tokens.</small>
+<small>[`api/authoring/HiRID/HIRID-MEDS/0.3.0/pitfalls.json`](../api/authoring/HiRID/HIRID-MEDS/0.3.0/pitfalls.json), about 394 tokens.</small>
 
 | Finding | Severity | What it does to a task |
 |---|---|---|
@@ -149,10 +150,11 @@ Links: [Dataset page](../datasets/HiRID.md), [MEDS-DEV entry](https://github.com
 | [HiRID-C005](../findings/HiRID-C005.md) | <span class="sev sev-high">high</span> | The cumulative fluid code mixes input and output; unusable for fluid or urine labels. |
 | [HiRID-Q003](../findings/HiRID-Q003.md) | <span class="sev sev-medium">medium</span> | Implausible magnitudes are kept; unbounded value predicates can match them. |
 | [HiRID-T007](../findings/HiRID-T007.md) | <span class="sev sev-medium">medium</span> | Labs sit at sample time; short windows see results early. |
+| [HiRID-M014](../findings/HiRID-M014.md) | <span class="sev sev-medium">medium</span> | A quarter of INR results are text '&lt;1.0' without a value; value-bounded predicates and numeric features drop the normal results. |
 
 ### Aggregates { #hirid-meds-0-3-0-aggregates }
 
-<small>[`api/authoring/HiRID/HIRID-MEDS/0.3.0/aggregates.json`](../api/authoring/HiRID/HIRID-MEDS/0.3.0/aggregates.json), about 204 tokens.</small>
+<small>[`api/authoring/HiRID/HIRID-MEDS/0.3.0/aggregates.json`](../api/authoring/HiRID/HIRID-MEDS/0.3.0/aggregates.json), about 289 tokens.</small>
 
 *Aggregate check of a full HiRID 1.1.1 build with HIRID-MEDS 0.3.0 (counts below 10 withheld).*
 
@@ -163,6 +165,8 @@ Links: [Dataset page](../datasets/HiRID.md), [MEDS-DEV entry](https://github.com
 | Timed non-death events after the subject's discharge | 11 | Of 774,971,096; fewer than 10 lie more than 1 day after it. |
 | MEDS_DEATH events at the subject's ICU_DISCHARGE timestamp | 2,062 (100%) |  |
 | Discharge rows left after the death exclusion | 31,842 of 33,904 |  |
+| INR events without a numeric value | 18,949 of 83,541 (23%) | 18,915 '&lt;1.0', 24 '!folgt'; 3,891 subjects have only text INR results. |
+| ALT events (U/l) and median value | 41,048; median 41 | Integer values on a U/l scale; 43 have no numeric value. |
 
 ### Open questions { #hirid-meds-0-3-0-open }
 

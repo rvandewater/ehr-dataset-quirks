@@ -26,6 +26,7 @@ INSPIRE diagnoses carry a date and no admission, and a diagnosis made during or 
 | ETL version read | 1.3.0 (with the 1.4.0 diagnosis re-timing replayed) |
 | Observed in ETL release | [INSPIRE_MEDS 1.3.0](../etls.md#INSPIRE_MEDS-1.3.0) |
 | Verification | inferred |
+| Upstream issues | [rvandewater/INSPIRE_MEDS#41](https://github.com/rvandewater/INSPIRE_MEDS/pull/41) (merged): Place a diagnosis dated inside an admission at that admission's discharge |
 
 ## Evidence
 

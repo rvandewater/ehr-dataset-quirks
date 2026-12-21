@@ -28,11 +28,11 @@ ETL 1.3.0 places OPERATION_DATE, ASA//, EMERGENCY_OPERATION//, ADMISSION_DEPARTM
 | ETL version read | 1.3.0 (config read at commit eee739f, identical to the 1.3.0 tag) |
 | Observed in ETL release | [INSPIRE_MEDS 1.3.0](../etls.md#INSPIRE_MEDS-1.3.0) |
 | Verification | verified |
-| Upstream issues | [rvandewater/INSPIRE_MEDS#37](https://github.com/rvandewater/INSPIRE_MEDS/pull/37) (open): Place an operation's codes at its OR entry, not at 00:00 of its date |
+| Upstream issues | [rvandewater/INSPIRE_MEDS#37](https://github.com/rvandewater/INSPIRE_MEDS/pull/37) (merged): Place an operation's codes at its OR entry, not at 00:00 of its date |
 
 ## Evidence
 
-- [EV-0985](../evidence/INSPIRE.md#EV-0985) *pr* [INSPIRE_MEDS PR #37 (open): Place an operation's codes at its OR entry, not at 00:00 of its date](https://github.com/rvandewater/INSPIRE_MEDS/pull/37) (rvandewater/INSPIRE_MEDS, 2026-12-03): opdate is 00:00 in every row; all 130,960 operations have an orin_time; OR_IN is a median of 11.4 h after 00:00 of opdate, so ASA, emergency flag, department, anesthesia type and procedure code are visible hours before the operation. Maintainer commit moves ICD-10-PCS to OR_OUT and diagnoses to 23:59:59 of their date; 81,950 exact duplicate diagnosis rows merge; 2,212 diagnosis rows of 854 patients fall after MEDS_DEATH.
+- [EV-0985](../evidence/INSPIRE.md#EV-0985) *pr* [INSPIRE_MEDS PR #37 (merged 2026-12-17, released in 1.4.0): Place an operation's codes at its OR entry, not at 00:00 of its date](https://github.com/rvandewater/INSPIRE_MEDS/pull/37) (rvandewater/INSPIRE_MEDS, 2026-12-03): opdate is 00:00 in every row; all 130,960 operations have an orin_time; OR_IN is a median of 11.4 h after 00:00 of opdate, so ASA, emergency flag, department, anesthesia type and procedure code are visible hours before the operation. Maintainer commit moves ICD-10-PCS to OR_OUT and diagnoses to 23:59:59 of their date; 81,950 exact duplicate diagnosis rows merge; 2,212 diagnosis rows of 854 patients fall after MEDS_DEATH.
 - [EV-0991](../evidence/INSPIRE.md#EV-0991) *code* [src/INSPIRE_MEDS/messy.yaml, operations events placed at the operation date](https://github.com/rvandewater/INSPIRE_MEDS/blob/eee739fd785fc1796dc7744c0654dff563d2a7a6/src/INSPIRE_MEDS/messy.yaml#L101-L258) (rvandewater/INSPIRE_MEDS, 2026-11-27): OPERATION_ID at opstart; VITALDB_CASE_ID, SEX and RACE static (time null); WEIGHT/HEIGHT at admission; OPERATION_DATE, ASA//, EMERGENCY_OPERATION//, ADMISSION_DEPARTMENT//, ANESTHESIA_TYPE// and ICD//10PCS// at opdate (00:00 of the operation date). Static rows are SEX, RACE and VITALDB_CASE_ID only; no death flag, length of stay or disposition is placed at admission or as static data (but see the static-row count finding).
 
 ## Tasks and capabilities affected
@@ -54,7 +54,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-- Related: [INSPIRE-E003](INSPIRE-E003.md) ([INSPIRE](../datasets/INSPIRE.md)) Pending change: operation attributes move to OR_IN / OR_OUT and diagnoses to 23:59:59 of their date
+- Related: [INSPIRE-E003](INSPIRE-E003.md) ([INSPIRE](../datasets/INSPIRE.md)) ETL 1.4.0 moves operation attributes to OR_IN / OR_OUT and diagnoses to their admission's discharge or 23:59:59
 
 Other datasets with findings under [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) (17):
 

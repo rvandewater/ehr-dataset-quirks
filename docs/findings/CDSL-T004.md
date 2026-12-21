@@ -12,9 +12,11 @@ tags:
 
 # CDSL-T004: Lab time is the time of the request, and a time of day exists only for emergency labs
 
-<span class="sev sev-high">high</span> · scope: dataset · inferred · checked 2026-12-09
+<span class="sev sev-high">high</span> · scope: dataset · inferred · checked 2026-12-20
 
-lab_06 has 'lab_date - date of request to the laboratory' and 'time_lab - time of request to the laboratory (only for emergency)'. The ETL stamps LAB//&lt;item>//&lt;unit> at lab_date plus time_lab. Results are therefore visible at the moment the test was requested, before they existed, and inpatient results have no real clock time. How rows without a time_lab are stamped (midnight or dropped by the lenient parse) could not be checked from public sources. There is no result or validation time.
+lab_06 has 'lab_date - date of request to the laboratory' and 'time_lab - time of request to the laboratory (only for emergency)'. The ETL stamps LAB//&lt;item>//&lt;unit> at lab_date plus time_lab. Results are therefore visible at the moment the test was requested, before they existed, and inpatient results have no real clock time. There is no result or validation time. An aggregate check of a full CDSL 1.0.0 build with CDSL-MEDS 0.4.0 (counts below 10 suppressed) found that rows without a time_lab are kept at 00:00 of their date: 725,593 of 786,984 LAB events (92%). Timed results exist only on the day before the admission date (5,686) and on the admission date (55,702, emergency department); fewer than 10 are timed on any later day. Results dated on the discharge day share the 00:00 discharge stamp (27,454), and 557 fall after it. From the first day after admission on, a result therefore carries only its date: a prediction time of t + 24 h (00:00 of day 1) coincides with every day-1 result, which ACES counts as input although it was not known at 00:00. A prediction time at the end of a day (for example t + 1d23h59m59s) puts that day's results in the input and the next day's strictly after it.
+
+**Mitigation.** Align prediction times and lab windows to whole days: predict at the end of a day, not at a multiple of 24 h after the 00:00 admission.
 
 | | |
 |---|---|
@@ -22,6 +24,8 @@ lab_06 has 'lab_date - date of request to the laboratory' and 'time_lab - time o
 | Category | Time and structure |
 | Problem | [Time representation](../problems/time/index.md) › [Measurement time versus recording time](../problems/time/charttime-vs-storetime.md) (`time:charttime-vs-storetime`)<br>[Time representation](../problems/time/index.md) › [Date-only events](../problems/time/date-only.md) (`time:date-only`)<br>[Time representation](../problems/time/index.md) › [Coarse or irregular time resolution](../problems/time/resolution.md) (`time:resolution`) |
 | Tables | [lab_06](../datasets/CDSL.md#table-lab_06) |
+| ETL version read | 0.4.0 |
+| Observed in ETL release | [CDSL_MEDS 0.4.0](../etls.md#CDSL_MEDS-0.4.0) |
 | Verification | inferred |
 
 ## Evidence

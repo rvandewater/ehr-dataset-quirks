@@ -8,7 +8,7 @@ description: Evidence records for INSPIRE.
 
 # Evidence: INSPIRE
 
-35 records for [INSPIRE](../datasets/INSPIRE.md). Dates are those of the source and of access.
+40 records for [INSPIRE](../datasets/INSPIRE.md). Dates are those of the source and of access.
 
 ### EV-0980 · INSPIRE, a publicly available research dataset for perioperative medicine v1.4.2, PhysioNet project page { #EV-0980 }
 
@@ -50,13 +50,13 @@ Every time column is an offset in minutes anchored per patient at their own firs
 
 Used by: supports [INSPIRE-M001](../findings/INSPIRE-M001.md) (The public release is a random 50% of eligible patients of one hospital, adults 18 to 90 having anaesthesia for surgery); supports [INSPIRE-M012](../findings/INSPIRE-M012.md) (14 of 99,900 MEDS subjects have no birth event); supports [INSPIRE-T001](../findings/INSPIRE-T001.md) (All times are minutes relative to each patient's first admission; there are no calendar dates at all); supports [INSPIRE-T002](../findings/INSPIRE-T002.md) (The ETL anchors every patient's time zero at 2016-01-01, so all first admissions share one timestamp); [INSPIRE](../datasets/INSPIRE.md) provides [Hospital admission event](../capabilities/hospital_admission.md); [INSPIRE](../datasets/INSPIRE.md) provides [Absolute timestamps](../capabilities/absolute_time.md)
 
-### EV-0985 · INSPIRE_MEDS PR #37 (open): Place an operation's codes at its OR entry, not at 00:00 of its date { #EV-0985 }
+### EV-0985 · INSPIRE_MEDS PR #37 (merged 2026-12-17, released in 1.4.0): Place an operation's codes at its OR entry, not at 00:00 of its date { #EV-0985 }
 
 *pr* · rvandewater/INSPIRE_MEDS, dated 2026-12-03 · accessed 2026-12-09 · <https://github.com/rvandewater/INSPIRE_MEDS/pull/37>
 
 opdate is 00:00 in every row; all 130,960 operations have an orin_time; OR_IN is a median of 11.4 h after 00:00 of opdate, so ASA, emergency flag, department, anesthesia type and procedure code are visible hours before the operation. Maintainer commit moves ICD-10-PCS to OR_OUT and diagnoses to 23:59:59 of their date; 81,950 exact duplicate diagnosis rows merge; 2,212 diagnosis rows of 854 patients fall after MEDS_DEATH.
 
-Used by: supports [INSPIRE-M001](../findings/INSPIRE-M001.md) (The public release is a random 50% of eligible patients of one hospital, adults 18 to 90 having anaesthesia for surgery); supports [INSPIRE-T004](../findings/INSPIRE-T004.md) (Operation attributes sit at 00:00 of the operation day, a median of 11.4 hours before the patient enters the OR); supports [INSPIRE-T007](../findings/INSPIRE-T007.md) (Time of day appears to be preserved, but admission-level and date columns are at day resolution); supports [INSPIRE-Q003](../findings/INSPIRE-Q003.md) (81,950 diagnosis rows are exact duplicates; 2,212 diagnosis rows are dated after the patient's death); supports [INSPIRE-E003](../findings/INSPIRE-E003.md) (Pending change: operation attributes move to OR_IN / OR_OUT and diagnoses to 23:59:59 of their date); [INSPIRE](../datasets/INSPIRE.md) provides [Surgery or anaesthesia events](../capabilities/surgery.md); [INSPIRE](../datasets/INSPIRE.md) provides [Diagnosis codes carry a meaningful time](../capabilities/diagnosis_codes_timestamped.md); [INSPIRE](../datasets/INSPIRE.md) provides [Procedure codes present](../capabilities/procedure_codes.md); [INSPIRE](../datasets/INSPIRE.md) provides [Real time of day](../capabilities/time_of_day_resolution.md); [INSPIRE](../datasets/INSPIRE.md) provides [Code families that leak labels](../capabilities/label_leak_families.md)
+Used by: supports [INSPIRE-M001](../findings/INSPIRE-M001.md) (The public release is a random 50% of eligible patients of one hospital, adults 18 to 90 having anaesthesia for surgery); supports [INSPIRE-T004](../findings/INSPIRE-T004.md) (Operation attributes sit at 00:00 of the operation day, a median of 11.4 hours before the patient enters the OR); supports [INSPIRE-T007](../findings/INSPIRE-T007.md) (Time of day appears to be preserved, but admission-level and date columns are at day resolution); supports [INSPIRE-Q003](../findings/INSPIRE-Q003.md) (81,950 diagnosis rows are exact duplicates; 2,212 diagnosis rows are dated after the patient's death); supports [INSPIRE-E003](../findings/INSPIRE-E003.md) (ETL 1.4.0 moves operation attributes to OR_IN / OR_OUT and diagnoses to their admission's discharge or 23:59:59); [INSPIRE](../datasets/INSPIRE.md) provides [Surgery or anaesthesia events](../capabilities/surgery.md); [INSPIRE](../datasets/INSPIRE.md) provides [Diagnosis codes carry a meaningful time](../capabilities/diagnosis_codes_timestamped.md); [INSPIRE](../datasets/INSPIRE.md) provides [Procedure codes present](../capabilities/procedure_codes.md); [INSPIRE](../datasets/INSPIRE.md) provides [Real time of day](../capabilities/time_of_day_resolution.md); [INSPIRE](../datasets/INSPIRE.md) provides [Code families that leak labels](../capabilities/label_leak_families.md)
 
 ### EV-0986 · INSPIRE_MEDS README, section Stay and operation ids { #EV-0986 }
 
@@ -208,7 +208,7 @@ Used by: supports [INSPIRE-L003](../findings/INSPIRE-L003.md) (HOSPITAL_DISCHARG
 
 Literal stay/ICU codes; lab predicates LAB//creatinine//mg/dL, LAB//sodium//mmol/L, LAB//hco3//mmol/L, LAB//hb//g/dL, LAB//wbc///nL, LAB//platelet///nL; MAP from VITAL//art_mbp, VITAL//nibp_mbp and WARD_VITAL//nibp_mbp; no ED, surgery, potassium, glucose or SpO2 predicate; ICD-10-CM-labelled diagnosis regexes.
 
-Used by: supports [INSPIRE-C002](../findings/INSPIRE-C002.md) (Three-character diagnosis codes cannot express sub-category phenotypes used by cross-dataset tasks); supports [INSPIRE-C004](../findings/INSPIRE-C004.md) (Lab and vital items are local short names; units come from parameters.csv and there is no LOINC); supports [INSPIRE-S005](../findings/INSPIRE-S005.md) (Diagnosis tasks read KCD categories as ICD-10-CM; after discharge, diagnoses come mostly from outpatient visits); supports [INSPIRE-S001](../findings/INSPIRE-S001.md) (MEDS-DEV lists INSPIRE on 83 of 252 tasks, none of them perioperative); supports [INSPIRE-S004](../findings/INSPIRE-S004.md) (Lab thresholds are applied to percentile-quantised values with units assumed equivalent to MIMIC-IV's); [INSPIRE](../datasets/INSPIRE.md) provides [Hospital admission event](../capabilities/hospital_admission.md); [INSPIRE](../datasets/INSPIRE.md) provides [Hospital discharge event](../capabilities/hospital_discharge.md); [INSPIRE](../datasets/INSPIRE.md) provides [ICU admission event](../capabilities/icu_admission.md); [INSPIRE](../datasets/INSPIRE.md) provides [Surgery or anaesthesia events](../capabilities/surgery.md); [INSPIRE](../datasets/INSPIRE.md) provides [Creatinine](../capabilities/creatinine.md); [INSPIRE](../datasets/INSPIRE.md) provides [Potassium](../capabilities/potassium.md); [INSPIRE](../datasets/INSPIRE.md) provides [Sodium](../capabilities/sodium.md); [INSPIRE](../datasets/INSPIRE.md) provides [Glucose](../capabilities/glucose.md); [INSPIRE](../datasets/INSPIRE.md) provides [Hemoglobin](../capabilities/hemoglobin.md); [INSPIRE](../datasets/INSPIRE.md) provides [Platelets](../capabilities/platelets.md); [INSPIRE](../datasets/INSPIRE.md) provides [White blood cell count](../capabilities/wbc.md); [INSPIRE](../datasets/INSPIRE.md) provides [Bicarbonate](../capabilities/bicarbonate.md); [INSPIRE](../datasets/INSPIRE.md) provides [Mean arterial pressure](../capabilities/map.md); [INSPIRE](../datasets/INSPIRE.md) provides [Oxygen saturation (SpO2)](../capabilities/spo2.md)
+Used by: supports [INSPIRE-C002](../findings/INSPIRE-C002.md) (Three-character diagnosis codes cannot express sub-category phenotypes used by cross-dataset tasks); supports [INSPIRE-C004](../findings/INSPIRE-C004.md) (Lab and vital items are local short names; units come from parameters.csv and there is no LOINC); supports [INSPIRE-S005](../findings/INSPIRE-S005.md) (Diagnosis tasks read KCD categories as ICD-10-CM; after discharge, diagnoses come mostly from outpatient visits); supports [INSPIRE-S001](../findings/INSPIRE-S001.md) (MEDS-DEV lists INSPIRE on 83 of 245 tasks, none of them perioperative); supports [INSPIRE-S004](../findings/INSPIRE-S004.md) (Lab thresholds are applied to percentile-quantised values with units assumed equivalent to MIMIC-IV's); [INSPIRE](../datasets/INSPIRE.md) provides [Hospital admission event](../capabilities/hospital_admission.md); [INSPIRE](../datasets/INSPIRE.md) provides [Hospital discharge event](../capabilities/hospital_discharge.md); [INSPIRE](../datasets/INSPIRE.md) provides [ICU admission event](../capabilities/icu_admission.md); [INSPIRE](../datasets/INSPIRE.md) provides [Surgery or anaesthesia events](../capabilities/surgery.md); [INSPIRE](../datasets/INSPIRE.md) provides [Creatinine](../capabilities/creatinine.md); [INSPIRE](../datasets/INSPIRE.md) provides [Potassium](../capabilities/potassium.md); [INSPIRE](../datasets/INSPIRE.md) provides [Sodium](../capabilities/sodium.md); [INSPIRE](../datasets/INSPIRE.md) provides [Glucose](../capabilities/glucose.md); [INSPIRE](../datasets/INSPIRE.md) provides [Hemoglobin](../capabilities/hemoglobin.md); [INSPIRE](../datasets/INSPIRE.md) provides [Platelets](../capabilities/platelets.md); [INSPIRE](../datasets/INSPIRE.md) provides [White blood cell count](../capabilities/wbc.md); [INSPIRE](../datasets/INSPIRE.md) provides [Bicarbonate](../capabilities/bicarbonate.md); [INSPIRE](../datasets/INSPIRE.md) provides [Mean arterial pressure](../capabilities/map.md); [INSPIRE](../datasets/INSPIRE.md) provides [Oxygen saturation (SpO2)](../capabilities/spo2.md)
 
 ### EV-1005 · INSPIRE_MEDS README, section Code metadata, Units { #EV-1005 }
 
@@ -240,7 +240,7 @@ Used by: supports [INSPIRE-Q002](../findings/INSPIRE-Q002.md) (Intraoperative vi
 
 1.3.0: MEDS_BIRTH moves about half a year later (median 183.6 days) for all 99,886 births; MEDS_DEATH prefers the in-hospital time instead of the earlier of the two, moving fewer than 20 of 13,323 deaths.
 
-Used by: supports [INSPIRE-E001](../findings/INSPIRE-E001.md) (MEDS-DEV pins ETL 1.2.0 while 1.3.0 is the latest: birth and death timing differ); [INSPIRE](../datasets/INSPIRE.md) provides [Death event](../capabilities/death.md); [INSPIRE](../datasets/INSPIRE.md) provides [Birth event](../capabilities/birth.md)
+Used by: supports [INSPIRE-E001](../findings/INSPIRE-E001.md) (MEDS-DEV main pins ETL 1.4.0 and its dev branch 1.2.0: birth, death, operation and diagnosis timing differ between them); [INSPIRE](../datasets/INSPIRE.md) provides [Death event](../capabilities/death.md); [INSPIRE](../datasets/INSPIRE.md) provides [Birth event](../capabilities/birth.md)
 
 ### EV-1009 · MEDS-DEV datasets/INSPIRE/requirements.txt { #EV-1009 }
 
@@ -248,7 +248,7 @@ Used by: supports [INSPIRE-E001](../findings/INSPIRE-E001.md) (MEDS-DEV pins ETL
 
 INSPIRE-MEDS==1.2.0
 
-Used by: supports [INSPIRE-E001](../findings/INSPIRE-E001.md) (MEDS-DEV pins ETL 1.2.0 while 1.3.0 is the latest: birth and death timing differ)
+Used by: supports [INSPIRE-E001](../findings/INSPIRE-E001.md) (MEDS-DEV main pins ETL 1.4.0 and its dev branch 1.2.0: birth, death, operation and diagnosis timing differ between them)
 
 ### EV-1010 · INSPIRE_MEDS releases (0.0.1 ... 1.3.0) { #EV-1010 }
 
@@ -264,7 +264,7 @@ Used by: supports [INSPIRE-E006](../findings/INSPIRE-E006.md) (ETL code names ch
 
 Perioperative tasks need surgery, surgery_start and surgery_end predicates.
 
-Used by: supports [INSPIRE-S001](../findings/INSPIRE-S001.md) (MEDS-DEV lists INSPIRE on 83 of 252 tasks, none of them perioperative)
+Used by: supports [INSPIRE-S001](../findings/INSPIRE-S001.md) (MEDS-DEV lists INSPIRE on 83 of 245 tasks, none of them perioperative)
 
 ### EV-1012 · MEDS-DEV PR #406 (merged): Add seven FoMoH phenotype tasks { #EV-1012 }
 
@@ -288,4 +288,44 @@ Used by: supports [INSPIRE-S004](../findings/INSPIRE-S004.md) (Lab thresholds ar
 
 Merged. Diagnoses have only a date and no admission id; one dated inside an admission (admission date to discharge date) moves to that admission's discharge, any other stays at 23:59:59 of its date. 'A diagnosis entered at or after discharge can carry a date inside the stay'; 9.2% of diagnosis rows are dated inside an admission.
 
-Used by: supports [INSPIRE-L005](../findings/INSPIRE-L005.md) (Diagnoses of a surgical stay are often dated at the follow-up visit after discharge, so the operated organ's cancer appears as a new diagnosis)
+Used by: supports [INSPIRE-L005](../findings/INSPIRE-L005.md) (Diagnoses of a surgical stay are often dated at the follow-up visit after discharge, so the operated organ's cancer appears as a new diagnosis); supports [INSPIRE-E003](../findings/INSPIRE-E003.md) (ETL 1.4.0 moves operation attributes to OR_IN / OR_OUT and diagnoses to their admission's discharge or 23:59:59)
+
+### EV-1722 · MEDS-DEV main (a12e9f3) INSPIRE README, Caveats { #EV-1722 }
+
+*docs* · Medical-Event-Data-Standard/MEDS-DEV, dated 2026-12-18 · accessed 2026-12-20 · <https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/INSPIRE/README.md#L43-L62>
+
+'INSPIRE 1.4.2 links ICU stays to operations by patient only'; 2,667 of 15,977 ICU stays (16.7%) begin neither during nor within 24 h after an operation of the same admission; the 22 INSPIRE tasks that use icu_admission or icu_discharge include ICU stays that do not follow surgery; INSPIRE v1.5 links each stay (INSPIRE_MEDS #32, #45). Diagnoses dated inside an admission share the HOSPITAL_DISCHARGE timestamp; registry deaths are about 11 days late.
+
+Used by: supports [INSPIRE-L003](../findings/INSPIRE-L003.md) (HOSPITAL_DISCHARGE was the top feature inside ICU stays in a MEDS-DEV audit because ICU stays are mislinked)
+
+### EV-1723 · MEDS-DEV#673: Datasets: pin INSPIRE to INSPIRE-MEDS 1.4.0; add its caveats { #EV-1723 }
+
+*pr* · Medical-Event-Data-Standard/MEDS-DEV, dated 2026-12-18 · accessed 2026-12-20 · <https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/673>
+
+Merged into main on 2026-12-18. Pins INSPIRE-MEDS==1.4.0 and adds the 1.3.0 and 1.4.0 timing changes and the ICU-linkage, diagnosis-date and registry-death caveats to the INSPIRE README.
+
+Used by: supports [INSPIRE-E001](../findings/INSPIRE-E001.md) (MEDS-DEV main pins ETL 1.4.0 and its dev branch 1.2.0: birth, death, operation and diagnosis timing differ between them)
+
+### EV-1724 · MEDS-DEV main (a12e9f3) INSPIRE requirements.txt { #EV-1724 }
+
+*code* · Medical-Event-Data-Standard/MEDS-DEV, dated 2026-12-18 · accessed 2026-12-20 · <https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/INSPIRE/requirements.txt#L1>
+
+INSPIRE-MEDS==1.4.0.
+
+Used by: supports [INSPIRE-E001](../findings/INSPIRE-E001.md) (MEDS-DEV main pins ETL 1.4.0 and its dev branch 1.2.0: birth, death, operation and diagnosis timing differ between them)
+
+### EV-1725 · MEDS-DEV dev (032dd21) INSPIRE requirements.txt { #EV-1725 }
+
+*code* · Medical-Event-Data-Standard/MEDS-DEV, dated 2026-12-20 · accessed 2026-12-20 · <https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/032dd21139ddaacef0c69b5b238b770917850684/src/MEDS_DEV/datasets/INSPIRE/requirements.txt#L1>
+
+INSPIRE-MEDS==1.2.0 on the dev branch.
+
+Used by: supports [INSPIRE-E001](../findings/INSPIRE-E001.md) (MEDS-DEV main pins ETL 1.4.0 and its dev branch 1.2.0: birth, death, operation and diagnosis timing differ between them)
+
+### EV-1726 · INSPIRE_MEDS 1.4.0 release notes { #EV-1726 }
+
+*release-notes* · rvandewater/INSPIRE_MEDS, dated 2026-12-17 · accessed 2026-12-20 · <https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/1.4.0>
+
+Breaking changes: the five pre-operative codes at OR_IN (654,690 of 654,800 rows move, median 11.4 h) and ICD//10PCS at OR_OUT; every diagnosis at 23:59:59 of its date; a diagnosis dated inside an admission at that admission's HOSPITAL_DISCHARGE (219,136 rows of 92,564 patients, median 4 days later; rows 2,382,670 to 2,361,438; rows after MEDS_DEATH 2,212 to 4,095); VITALDB_CASE_ID at OR_IN and only where a case id exists; OPERATION_ID falls back to OR_IN; MEDS_DEATH text_value in-hospital (942) or registry (12,381). Pull requests #37, #39, #40, #41.
+
+Used by: supports [INSPIRE-E003](../findings/INSPIRE-E003.md) (ETL 1.4.0 moves operation attributes to OR_IN / OR_OUT and diagnoses to their admission's discharge or 23:59:59)

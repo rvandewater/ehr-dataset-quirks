@@ -34,6 +34,8 @@ For MEDICATION events text_value is the dose unit string, not a textual result, 
 
 ## The same problem elsewhere
 
+- Related: [HiRID-M014](HiRID-M014.md) ([HiRID](../datasets/HiRID.md)) A quarter of INR results are the text '&lt;1.0' (the laboratory's reporting floor) with no numeric value
+
 Other datasets with findings under [`coding:value-conventions`](../problems/coding/value-conventions.md) (20):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-C006](MIMIC-IV-C006.md) Medication codes are free-text drug names plus NDC; eMAR codes include non-administration events such as 'Not Given'; [MIMIC-IV-C007](MIMIC-IV-C007.md) Infusion starts carry the rate and infusion ends the amount; amounts are derived and boluses last one minute; [MIMIC-IV-C008](MIMIC-IV-C008.md) omr holds only blood pressure, weight, height, BMI and eGFR, with unit-less variants and string values
@@ -56,7 +58,7 @@ Other datasets with findings under [`coding:value-conventions`](../problems/codi
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E002](K-MIMIC-E002.md) The two MEDS conversions differ in codes, lab timing, units, identifiers and splits
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C006](OMOP-C006.md) Concept 0 means both 'home' and 'unknown' for admitted-from and discharged-to; [OMOP-C004](OMOP-C004.md) Censored results are in value_operator, not in the number
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C003](MEDS-DEV-C003.md) Regex predicates are unanchored searches; plain strings must match the whole code; [MEDS-DEV-C006](MEDS-DEV-C006.md) Value thresholds compare the float32 numeric_value; rows without a numeric value can never be abnormal; [MEDS-DEV-E005](MEDS-DEV-E005.md) MEDS has no field for units: they sit in the code string, a row column or code metadata, depending on the ETL; [MEDS-DEV-S009](MEDS-DEV-S009.md) Labels are 'at least one matching event in the window': one abnormal reading is a positive, and LOS tasks are inverted
-- *This dataset*: [HiRID-M008](HiRID-M008.md), [HiRID-M004](HiRID-M004.md), [HiRID-M011](HiRID-M011.md), [HiRID-C007](HiRID-C007.md), [HiRID-C008](HiRID-C008.md), [HiRID-C011](HiRID-C011.md), [HiRID-C016](HiRID-C016.md), [HiRID-C006](HiRID-C006.md), [HiRID-C009](HiRID-C009.md), [HiRID-C010](HiRID-C010.md), [HiRID-C015](HiRID-C015.md), [HiRID-E009](HiRID-E009.md)
+- *This dataset*: [HiRID-M008](HiRID-M008.md), [HiRID-M014](HiRID-M014.md), [HiRID-M004](HiRID-M004.md), [HiRID-M011](HiRID-M011.md), [HiRID-C007](HiRID-C007.md), [HiRID-C008](HiRID-C008.md), [HiRID-C011](HiRID-C011.md), [HiRID-C016](HiRID-C016.md), [HiRID-C006](HiRID-C006.md), [HiRID-C009](HiRID-C009.md), [HiRID-C010](HiRID-C010.md), [HiRID-C015](HiRID-C015.md), [HiRID-E009](HiRID-E009.md)
 
 Other datasets with findings under [`etl:design-choice`](../problems/etl/design-choice.md) (19):
 

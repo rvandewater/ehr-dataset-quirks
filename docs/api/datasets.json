@@ -51,7 +51,7 @@
    "meds_dev_entries": [
     "eICU"
    ],
-   "n_findings": 80,
+   "n_findings": 81,
    "n_high": 17,
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/eICU/",
    "page": "datasets/eICU/",
@@ -87,7 +87,7 @@
    "meds_dev_entries": [
     "HIRID"
    ],
-   "n_findings": 69,
+   "n_findings": 70,
    "n_high": 9,
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/datasets/HiRID/",
    "page": "datasets/HiRID/",

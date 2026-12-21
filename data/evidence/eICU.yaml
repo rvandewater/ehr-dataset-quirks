@@ -2245,3 +2245,14 @@ evidence:
   source_date: '2026-12-02'
   accessed: '2026-12-08'
   summary: Model preprocessing failure on eICU first_24h_gap tasks.
+- id: EV-1721
+  type: issue
+  url: https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/62
+  title: 'eICU_MEDS#62: Anchor stays on the hospital admission, not on 31 December at discharge'
+  source: Medical-Event-Data-Standard/eICU_MEDS
+  source_date: '2026-12-10'
+  accessed: '2026-12-20'
+  summary: >-
+    Open. Every hospital discharge is anchored on 31 December of its year, so 31 December minus an event's date
+    is the time left until hospital discharge; proposes anchoring the hospital admission on 1 January of the discharge
+    year at its recorded clock time.

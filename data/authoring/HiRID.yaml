@@ -57,7 +57,8 @@ guides:
     conventions:
     - Codes are OBSERVATION//<variable name>//<unit> and MEDICATION//<product>//<dose unit>; match whole // segments followed by (?://|$) and spell names exactly as in the variable reference.
     - Ids sharing a name and unit are merged into one code; one analyte can still have several codes (two haemoglobin codes spell the unit g/l and g/L) (HiRID-C004, HiRID-S007).
-    - Labs are SI (creatinine umol/l, glucose mmol/l, haemoglobin g/l); convert US thresholds (HiRID-C007).
+    - Labs are SI (creatinine umol/l, glucose mmol/l, haemoglobin g/l); convert US thresholds. Enzymes are U/l (ALT median 41), so enzyme thresholds need no conversion (HiRID-C007).
+    - Results below a reporting limit have no numeric value and a text such as '<1.0' (23% of INR events, a few ALT events '<4'); a code-only predicate counts them as measured, a value bound drops them (HiRID-M014).
     - //UNK means no unit (pH, INR, APACHE group), not an unknown unit (HiRID-C010).
     - No range filter in the build; add a reviewed upper bound where released means sit far above medians, and never use OBSERVATION//Fluid balance//cummulative (input and output mixed) (HiRID-Q003, HiRID-C005).
     items:
@@ -83,6 +84,7 @@ guides:
         unit: in_code_last_segment
         sentinels:
         - cumulative fluid variables (Fluid balance, saline infusion) have released means around 1e26 against medians of 1e3; PEEP and hourly urine also have huge maxima
+        - 'INR text_value ''<1.0'' (reporting floor, numeric_value null) on 23% of INR events and ''!folgt'' (result pending) on a few; numeric INR starts at 1.00'
       expressible: with_table
       coverage: 67 observation codes carry a LOINC parent (about 19% of events).
       note: Categorical/ordinal variables stay numeric codes (HiRID-M011). Lab names follow LOINC long names, e.g. ALT is LOINC 1742-6 in U/l, INR LOINC 34714-6 with unit UNK.
@@ -131,10 +133,10 @@ guides:
       reason: One stay per subject and nothing recorded after it; the label window holds fewer than 10 events of any code, so no task can be positive.
     within_stay:
       verdict: not
-      reason: No diagnosis codes; within-stay lab and drug variants are an unfinished pilot.
+      reason: No diagnosis codes. Lab and drug labels inside the stay are possible (see lab_outcome and drug_outcome).
     lab_outcome:
       verdict: with_note
-      reason: Only inside the ICU stay. Labs carry their sample time; SI units, no range filter, merged ids.
+      reason: 'Only inside the ICU stay, so the rows are stays longer than the observation window. Labs carry their sample time; SI units except enzymes (U/l), no range filter, merged ids; below-limit results are text only (INR ''<1.0'').'
     drug_outcome:
       verdict: with_note
       reason: Only inside the ICU stay. Administrations by product name (name_match), invalidated records kept.
@@ -156,6 +158,7 @@ guides:
     - {id: HiRID-C005, effect: The cumulative fluid code mixes input and output; unusable for fluid or urine labels.}
     - {id: HiRID-Q003, effect: Implausible magnitudes are kept; unbounded value predicates can match them.}
     - {id: HiRID-T007, effect: Labs sit at sample time; short windows see results early.}
+    - {id: HiRID-M014, effect: 'A quarter of INR results are text ''<1.0'' without a value; value-bounded predicates and numeric features drop the normal results.'}
   aggregates:
     label: aggregate check of a full HiRID 1.1.1 build with HIRID-MEDS 0.3.0 (counts below 10 withheld)
     items:
@@ -164,6 +167,8 @@ guides:
     - {id: events_after_discharge, figure: Timed non-death events after the subject's discharge, value: 11, note: 'Of 774,971,096; fewer than 10 lie more than 1 day after it.'}
     - {id: deaths_at_discharge, figure: MEDS_DEATH events at the subject's ICU_DISCHARGE timestamp, value: '2,062 (100%)'}
     - {id: eligible_rows, figure: Discharge rows left after the death exclusion, value: '31,842 of 33,904'}
+    - {id: inr_text_only, figure: INR events without a numeric value, value: '18,949 of 83,541 (23%)', note: "18,915 '<1.0', 24 '!folgt'; 3,891 subjects have only text INR results."}
+    - {id: alt_scale, figure: ALT events (U/l) and median value, value: '41,048; median 41', note: Integer values on a U/l scale; 43 have no numeric value.}
   open:
     items:
     - question: If HiRID ever releases a person-level id linking admissions, rerun the timeline check.

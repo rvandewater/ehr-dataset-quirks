@@ -82,7 +82,7 @@ Other datasets with findings under [`missing:censored-values`](../problems/missi
 - [MedAlign](../datasets/MedAlign.md): [MedAlign-M002](MedAlign-M002.md) Patients aged 90 or older are removed; HIV results and provider identifiers are redacted
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-C004](OMOP-C004.md) Censored results are in value_operator, not in the number
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-C006](MEDS-DEV-C006.md) Value thresholds compare the float32 numeric_value; rows without a numeric value can never be abnormal
-- *This dataset*: [HiRID-M004](HiRID-M004.md), [HiRID-T004](HiRID-T004.md)
+- *This dataset*: [HiRID-M014](HiRID-M014.md), [HiRID-M004](HiRID-M004.md), [HiRID-T004](HiRID-T004.md)
 
 Other datasets with findings under [`etl:design-choice`](../problems/etl/design-choice.md) (19):
 

@@ -11,7 +11,7 @@ tags:
 
 # INSPIRE-S004: Lab thresholds are applied to percentile-quantised values with units assumed equivalent to MIMIC-IV's
 
-<span class="sev sev-medium">medium</span> · scope: meds-dev · verified · checked 2026-12-09
+<span class="sev sev-medium">medium</span> · scope: meds-dev · verified · checked 2026-12-20
 
 INSPIRE lab predicates use single codes (LAB//creatinine//mg/dL, LAB//sodium//mmol/L, LAB//hco3//mmol/L, LAB//hb//g/dL, LAB//wbc///nL, LAB//platelet///nL) with the MIMIC-IV thresholds, relying on numeric equivalence of units (mmol/L = mEq/L, /nL = K/uL). The values are percentile-categorised, so a threshold falls between two of about 20 levels and tail thresholds may never be crossed. MAP predicates exist (art_mbp, nibp_mbp) but no hypotension task lists INSPIRE; there is no potassium, glucose or SpO2 predicate.
 
@@ -20,8 +20,8 @@ INSPIRE lab predicates use single codes (LAB//creatinine//mg/dL, LAB//sodium//mm
 | Dataset | [INSPIRE](../datasets/INSPIRE.md), version [1.4.2](../datasets/INSPIRE.md#version-1.4.2) |
 | Category | MEDS-DEV status |
 | Problem | [MEDS-DEV status](../problems/meds-dev/index.md) › [MEDS-DEV predicates](../problems/meds-dev/predicates.md) (`meds-dev:predicates`)<br>[Missing data](../problems/missing/index.md) › [Censored, binned or clipped values](../problems/missing/censored-values.md) (`missing:censored-values`) |
-| ETL version read | 1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0 |
-| Observed in ETL release | [INSPIRE_MEDS 1.2.0](../etls.md#INSPIRE_MEDS-1.2.0), [INSPIRE_MEDS 1.3.0](../etls.md#INSPIRE_MEDS-1.3.0) |
+| ETL version read | 1.2.0 pinned by MEDS-DEV when read (ec07466) and still on dev (032dd21); main pins 1.4.0 since |
+| Observed in ETL release | [INSPIRE_MEDS 1.2.0](../etls.md#INSPIRE_MEDS-1.2.0), [INSPIRE_MEDS 1.3.0](../etls.md#INSPIRE_MEDS-1.3.0), [INSPIRE_MEDS 1.4.0](../etls.md#INSPIRE_MEDS-1.4.0) |
 | Verification | verified |
 | Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#320](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/320) (merged): Add INSPIRE dataset - task-contract predicates + INSPIRE-MEDS 0.1.0 |
 
@@ -82,7 +82,7 @@ Other datasets with findings under [`missing:censored-values`](../problems/missi
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-C008](MIMIC-IV-C008.md) omr holds only blood pressure, weight, height, BMI and eGFR, with unit-less variants and string values
 - [AmsterdamUMCdb](../datasets/AUMCdb.md): [AUMCdb-M010](AUMCdb-M010.md) The ETL drops numericitems.tag, so base excess loses its minus sign and censored lab values ('&lt;') become plain numbers; [AUMCdb-T003](AUMCdb-T003.md) Age is only a band (18-39, 40-49, ..., 80+); the ETL imputes MEDS_BIRTH from the band, giving 12 distinct birth instants; [AUMCdb-T004](AUMCdb-T004.md) Weight and height are bands with a source flag; the ETL writes them as categorical codes without a numeric value; [AUMCdb-C010](AUMCdb-C010.md) Vasopressor and other weight-based dose rates need the banded weight; doses are mostly not weight-based; and 2 more
-- [HiRID](../datasets/HiRID.md): [HiRID-M010](HiRID-M010.md) Observation status flags (invalidated, not measured, above or below a limit) are dropped by the ETL; [HiRID-M004](HiRID-M004.md) Weight and height are observation variables, binned to 5 and sometimes interchanged; [HiRID-T004](HiRID-T004.md) Age is given in 5-year bins with everyone above 89 set to 90
+- [HiRID](../datasets/HiRID.md): [HiRID-M010](HiRID-M010.md) Observation status flags (invalidated, not measured, above or below a limit) are dropped by the ETL; [HiRID-M014](HiRID-M014.md) A quarter of INR results are the text '&lt;1.0' (the laboratory's reporting floor) with no numeric value; [HiRID-M004](HiRID-M004.md) Weight and height are observation variables, binned to 5 and sometimes interchanged; [HiRID-T004](HiRID-T004.md) Age is given in 5-year bins with everyone above 89 set to 90
 - [SICdb](../datasets/SICdb.md): [SICdb-C007](SICdb-C007.md) Weight is stored in grams and binned to 5 kg, height binned to 5 cm; 0 marks missing; [SICdb-T008](SICdb-T008.md) Age is binned to 5 years and capped at 90; the ETL derives an approximate MEDS_BIRTH from the first case only
 - [NWICU](../datasets/NWICU.md): [NWICU-C008](NWICU-C008.md) Free-text lab values were filtered during de-identification
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-M005](MC-MED-M005.md) Lab results: numeric value parsed where possible, raw result kept as text; patient-specific free-text results were removed

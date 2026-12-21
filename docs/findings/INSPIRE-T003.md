@@ -26,7 +26,7 @@ diagnosis.chart_time is 00:00 of the diagnosis date recorded in the EMR (every r
 | Problem | [Time representation](../problems/time/index.md) › [Date-only events](../problems/time/date-only.md) (`time:date-only`)<br>[Time representation](../problems/time/index.md) › [Placeholder times (midnight, offset zero)](../problems/time/placeholder-timestamps.md) (`time:placeholder-timestamps`)<br>[Information leakage](../problems/leakage/index.md) › [Codes recorded after the fact](../problems/leakage/late-timestamped-codes.md) (`leakage:late-timestamped-codes`)<br>[Missing data](../problems/missing/index.md) › [Missing or unreliable links](../problems/missing/linkage.md) (`missing:linkage`) |
 | Tables | [diagnosis](../datasets/INSPIRE.md#table-diagnosis) |
 | Verification | verified |
-| Upstream issues | [rvandewater/INSPIRE_MEDS#30](https://github.com/rvandewater/INSPIRE_MEDS/issues/30) (open): 71 diagnosis codes without a description: WHO ICD-10/KCD categories that ICD-10-CM does not have |
+| Upstream issues | [rvandewater/INSPIRE_MEDS#41](https://github.com/rvandewater/INSPIRE_MEDS/pull/41) (merged): Place a diagnosis dated inside an admission at that admission's discharge<br>[rvandewater/INSPIRE_MEDS#30](https://github.com/rvandewater/INSPIRE_MEDS/issues/30) (open): 71 diagnosis codes without a description: WHO ICD-10/KCD categories that ICD-10-CM does not have |
 
 ## Evidence
 
@@ -53,7 +53,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
-- Related: [INSPIRE-E003](INSPIRE-E003.md) ([INSPIRE](../datasets/INSPIRE.md)) Pending change: operation attributes move to OR_IN / OR_OUT and diagnoses to 23:59:59 of their date
+- Related: [INSPIRE-E003](INSPIRE-E003.md) ([INSPIRE](../datasets/INSPIRE.md)) ETL 1.4.0 moves operation attributes to OR_IN / OR_OUT and diagnoses to their admission's discharge or 23:59:59
 - Related: [INSPIRE-L004](INSPIRE-L004.md) ([INSPIRE](../datasets/INSPIRE.md)) Phenotyping from discharge-time diagnoses leaked on INSPIRE as on other datasets
 - Related: [INSPIRE-L005](INSPIRE-L005.md) ([INSPIRE](../datasets/INSPIRE.md)) Diagnoses of a surgical stay are often dated at the follow-up visit after discharge, so the operated organ's cancer appears as a new diagnosis
 - Related: [INSPIRE-S005](INSPIRE-S005.md) ([INSPIRE](../datasets/INSPIRE.md)) Diagnosis tasks read KCD categories as ICD-10-CM; after discharge, diagnoses come mostly from outpatient visits

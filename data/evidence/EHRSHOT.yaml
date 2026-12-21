@@ -326,10 +326,10 @@ evidence:
     Epic holds a 'known decedent' and a 'possibly decedent' death record. SHC adds an externally reported date of
     death from the California public death file when the matching score is high enough, unless a date exists. STARR
     also includes the SSA Limited Access Death Master File. 'Any patient matching algorithm is expected to make
-    mistakes'; 'We recommend that this data be used with extreme caution.'
-    The page describes STARR's identified data sources; it does not say which of them reach the de-identified OMOP
-    releases. The technical specification (EV-1719) builds the de-identified death table from Epic only, so the
-    California file and SSA matching described here do not apply to EHRSHOT or INSPECT.
+    mistakes'; 'We recommend that this data be used with extreme caution.' The page describes STARR's identified
+    data sources; it does not say which of them reach the de-identified OMOP releases. The technical specification
+    (EV-1719) builds the de-identified death table from Epic only, so the California file and SSA matching described
+    here do not apply to EHRSHOT or INSPECT.
 - id: EV-1700
   type: docs
   url: >-
@@ -422,12 +422,12 @@ evidence:
   source_date: '2025-11-05'
   accessed: '2026-12-20'
   summary: >-
-    Death: 'A record is created in the death table for each record in the EPIC Clarity patient table where the
-    death date is populated.' De-identification: a jitter 'unique per patient' is 'applied to every event for the
-    given patient', which 'preserves timeline'; for the confidential (fka de-id) dataset 'time jitter of plus or
-    minus 30 days, never zero', with 'the same jitter for the date of birth, date of death and the hospital events'.
-    December 2023 release (1.50): observation_period end is the earliest of date of death + 60 days ('a CDM convention
-    to allow events after death (autopsy, final notes, etc)'), last clinical event + 60 days and the data pull date.
+    Death: 'A record is created in the death table for each record in the EPIC Clarity patient table where the death
+    date is populated.' De-identification: a jitter 'unique per patient' is 'applied to every event for the given
+    patient', which 'preserves timeline'; for the confidential (fka de-id) dataset 'time jitter of plus or minus
+    30 days, never zero', with 'the same jitter for the date of birth, date of death and the hospital events'. December
+    2023 release (1.50): observation_period end is the earliest of date of death + 60 days ('a CDM convention to
+    allow events after death (autopsy, final notes, etc)'), last clinical event + 60 days and the data pull date.
     March 2024 release (1.63): SSA Limited Access Death Master File data is part of the identified OMOP dataset
     (_death_data_external column). The document calls itself accessible with a Stanford SUNetID; the link opened
     without one.
@@ -441,3 +441,40 @@ evidence:
   summary: >-
     'The event dates including DoB are consistently jittered by plus or minus 30 days, never zero', to preserve
     a patient's event timeline; the range was reduced from 90 to 30 days in 2020.
+- id: EV-1727
+  type: pr
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/675
+  title: >-
+    MEDS-DEV#675: INSPECT-OMOP, EHRShot-OMOP: unlist tasks with fewer than 10 positives or negatives in a split
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-18'
+  accessed: '2026-12-20'
+  summary: >-
+    Merged into dev and then main. Applies the per-split rule of #419 to INSPECT-OMOP and EHRShot-OMOP, which had
+    been listed with an overall cut-off of 11 positives and 11 negatives. EHRShot-OMOP: 28 of 52 tasks unlisted
+    (24 disease_progression, mortality/fixed_horizon/{1d,2d,3d,7d}_after_first_24h_of_icu), README updated to 24
+    supported tasks. INSPECT-OMOP: 43 of the 176 tasks listed on dev are unlisted (26 disease_progression, 15 new_diagnosis/after_discharge_30d_blackout,
+    mortality/fixed_horizon/{1d,2d}_after_first_24h_of_icu), 6 of them deleted as no dataset was left; README lists
+    133 tasks.
+- id: EV-1728
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L95-L110
+  title: MEDS-DEV main (a12e9f3) EHRShot-OMOP README, Supported Tasks
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-18'
+  accessed: '2026-12-20'
+  summary: >-
+    'EHRShot-OMOP supports 24 tasks': the 15 EHRSHOT lab tasks, 2 disease_progression tasks and 7 ICU tasks that
+    use only ICU stays; the other 24 disease_progression tasks and the 1d-7d fixed-horizon ICU tasks have fewer
+    than 10 positives or negatives in a split.
+- id: EV-1729
+  type: pr
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/686
+  title: 'MEDS-DEV#686 (open): 318 OHDSI PhenotypeLibrary phenotypes after discharge on 10 datasets'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-20'
+  accessed: '2026-12-20'
+  summary: >-
+    Open, targeting dev; at head c553f17 it lists 129 new tasks on EHRShot-OMOP, 259 on INSPECT-OMOP and 72 on INSPIRE.
+    EHRShot-OMOP uses the end of an inpatient visit with a discharge summary as index_discharge (as in #690).

@@ -417,20 +417,29 @@ findings:
   verification: inferred
   date_checked: '2026-12-09'
 - id: INSPECT-S001
-  title: MEDS-DEV lists 68 tasks on INSPECT and 176 on INSPECT-OMOP; the READMEs say 69 and 179
+  title: >-
+    MEDS-DEV lists 68 tasks on INSPECT and 133 on INSPECT-OMOP after the per-split rule unlisted 43
   statement: >-
-    Counting supported_datasets in the task files at the commit read gives 68 (INSPECT) and 176 (INSPECT-OMOP);
-    the READMEs state 69 and 179, and 235 total tasks where the repository has 252 task files. Listing on INSPECT-OMOP
-    requires at least 11 positives and 11 negatives with ACES 0.8.2.
+    At ec07466 the task files listed INSPECT on 68 and INSPECT-OMOP on 176 tasks, while the READMEs stated 69 and
+    179, and INSPECT-OMOP was listed with an overall cut-off of 11 positives and 11 negatives. MEDS-DEV #675 (merged
+    2026-12-18) applied the per-split rule of #419 (at least 10 positives and 10 negatives in each split, ACES 0.8.2)
+    to INSPECT-OMOP: 43 tasks were unlisted (26 disease-progression, 15 new-diagnosis-after-discharge and the 1-
+    and 2-day fixed-horizon ICU mortality tasks), 6 of which, left with no dataset, were deleted. On main (a12e9f3)
+    and dev (032dd21) the task files list INSPECT on 68 and INSPECT-OMOP on 133 of 245 tasks, and the INSPECT-OMOP
+    README now states 133 and names the unlisted tasks; the INSPECT README no longer states a count. Open MEDS-DEV
+    #686 would list 259 after-discharge PhenotypeLibrary tasks on INSPECT-OMOP.
   scope: meds-dev
   dataset_version: v1.2 (Redivis INSPECT EHR)
   etl_version: OMOP_MEDS 0.7.0
   observed_in: [OMOP_MEDS@v0.7.0]
   tags: ['meds-dev:task-support', 'quality:documentation-drift']
   severity: low
-  supported_by: [EV-0877, EV-0875]
+  affects_tasks: [disease_progression, new_diagnosis/after_discharge_30d_blackout]
+  supported_by: [EV-0877, EV-0875, EV-1727, EV-1730, EV-1729]
+  related:
+  - {id: INSPECT-S002, relation: related_to}
   verification: verified
-  date_checked: '2026-12-09'
+  date_checked: '2026-12-20'
 - id: INSPECT-S002
   title: INSPECT's own tasks are only approximated in MEDS-DEV; PE diagnosis has no task
   statement: >-

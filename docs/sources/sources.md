@@ -414,7 +414,7 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
 
 ## eICU-CRD
 
-??? note "233 sources"
+??? note "234 sources"
 
     - *landing-page* [physionet.org/content/eicu-crd](https://physionet.org/content/eicu-crd/): Version, dates, DOIs, access, licence, citation, abstract.
     - *landing-page* [physionet.org/content/eicu-crd-demo](https://physionet.org/content/eicu-crd-demo/): Demo version 2.0.1, licence, release notes.
@@ -649,6 +649,7 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
     - *docs* [Medical-Event-Data-Standard/eICU_MEDS@afebcb6: docs/data_leakage.md#L62-L88](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/blob/afebcb67053993336c4d26f22533443215f136ea/docs/data_leakage.md#L62-L88): eICU_MEDS docs/data_leakage.md (ETL notes on data leakage)
     - *docs* [Medical-Event-Data-Standard/eICU_MEDS@afebcb6: docs/data_leakage.md#L151-L180](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/blob/afebcb67053993336c4d26f22533443215f136ea/docs/data_leakage.md#L151-L180): eICU_MEDS docs/data_leakage.md (ETL notes on data leakage)
     - *issue* [Medical-Event-Data-Standard/MEDS-DEV#401](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/401): Medical-Event-Data-Standard/MEDS-DEV issue #401: genhpf: preprocessing assertion (start_index &lt; end_index) on the eICU first_24h_gap tasks
+    - *issue* [Medical-Event-Data-Standard/eICU_MEDS#62](https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/62): eICU_MEDS#62: Anchor stays on the hospital admission, not on 31 December at discharge
 
 ## AmsterdamUMCdb
 
@@ -1092,7 +1093,7 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
 
 ## INSPIRE
 
-??? note "43 sources"
+??? note "48 sources"
 
     - *landing-page* [physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/): INSPIRE, a publicly available research dataset for perioperative medicine v1.4.2, PhysioNet project page
     - *paper* [europepmc.org/article/PMC/PMC11192876](https://europepmc.org/article/PMC/PMC11192876): Lim et al. INSPIRE, a publicly available research dataset for perioperative medicine. Sci Data 2024;11:655 (full text via Europe PMC, doi:10.1038/s41597-024-03517-4)
@@ -1137,6 +1138,11 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
     - *code* [Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/mortality/in_hospital/after_first_surgery.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/in_hospital/after_first_surgery.yaml): MEDS-DEV task mortality/in_hospital/after_first_surgery
     - *code* [Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/readmission/hospital/30d.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/readmission/hospital/30d.yaml): MEDS-DEV task readmission/hospital/30d
     - *pr* [rvandewater/INSPIRE_MEDS#41](https://github.com/rvandewater/INSPIRE_MEDS/pull/41): INSPIRE_MEDS#41: Place a diagnosis dated inside an admission at that admission's discharge
+    - *docs* [Medical-Event-Data-Standard/MEDS-DEV@a12e9f3: src/MEDS_DEV/datasets/INSPIRE/README.md#L43-L62](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/INSPIRE/README.md#L43-L62): MEDS-DEV main (a12e9f3) INSPIRE README, Caveats
+    - *pr* [Medical-Event-Data-Standard/MEDS-DEV#673](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/673): MEDS-DEV#673: Datasets: pin INSPIRE to INSPIRE-MEDS 1.4.0; add its caveats
+    - *code* [Medical-Event-Data-Standard/MEDS-DEV@a12e9f3: src/MEDS_DEV/datasets/INSPIRE/requirements.txt#L1](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/INSPIRE/requirements.txt#L1): MEDS-DEV main (a12e9f3) INSPIRE requirements.txt
+    - *code* [Medical-Event-Data-Standard/MEDS-DEV@032dd21: src/MEDS_DEV/datasets/INSPIRE/requirements.txt#L1](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/032dd21139ddaacef0c69b5b238b770917850684/src/MEDS_DEV/datasets/INSPIRE/requirements.txt#L1): MEDS-DEV dev (032dd21) INSPIRE requirements.txt
+    - *release-notes* [github.com/rvandewater/INSPIRE_MEDS/releases/tag/1.4.0](https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/1.4.0): INSPIRE_MEDS 1.4.0 release notes
 
 ## MOVER
 
@@ -1720,7 +1726,7 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
 
 ## EHRSHOT
 
-??? note "47 sources"
+??? note "50 sources"
 
     - *paper* [arxiv.org/html/2307.02028v3](https://arxiv.org/html/2307.02028v3): Wornow et al., EHRSHOT: An EHR Benchmark for Few-Shot Evaluation of Foundation Models (arXiv 2307.02028v3)
     - *issue* [som-shahlab/ehrshot-benchmark#27](https://github.com/som-shahlab/ehrshot-benchmark/issues/27): ehrshot-benchmark #27 (splits ratio)
@@ -1769,10 +1775,13 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
     - *code* [rvandewater/OMOP_MEDS@d29bc17: src/OMOP_MEDS/configs/pre_MEDS/common.yaml#L12-L24](https://github.com/rvandewater/OMOP_MEDS/blob/d29bc179bd31fb1f318eb9fb3edcb2a4b0c63b68/src/OMOP_MEDS/configs/pre_MEDS/common.yaml#L12-L24): OMOP_MEDS 0.8.0 configs/pre_MEDS/common.yaml (known_at_visit_end, billing_leak_guard)
     - *docs* [docs.google.com/document/d/1wC_ikzVahKUQuGSod4OfFKVPfedAnqO-tDHjo4O2ygY](https://docs.google.com/document/d/1wC_ikzVahKUQuGSod4OfFKVPfedAnqO-tDHjo4O2ygY): STARR-OMOP Documentation: Technical Specifications (November 2025)
     - *docs* [starr.stanford.edu/methods](https://starr.stanford.edu/methods): STARR: Methods (de-identification)
+    - *pr* [Medical-Event-Data-Standard/MEDS-DEV#675](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/675): MEDS-DEV#675: INSPECT-OMOP, EHRShot-OMOP: unlist tasks with fewer than 10 positives or negatives in a split
+    - *docs* [Medical-Event-Data-Standard/MEDS-DEV@a12e9f3: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L95-L110](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L95-L110): MEDS-DEV main (a12e9f3) EHRShot-OMOP README, Supported Tasks
+    - *pr* [Medical-Event-Data-Standard/MEDS-DEV#686](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/686): MEDS-DEV#686 (open): 318 OHDSI PhenotypeLibrary phenotypes after discharge on 10 datasets
 
 ## INSPECT
 
-??? note "37 sources"
+??? note "38 sources"
 
     - *docs* [Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/INSPECT/README.md](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/INSPECT/README.md): MEDS-DEV datasets/INSPECT/README.md
     - *issue* [som-shahlab/INSPECT_public#13](https://github.com/som-shahlab/INSPECT_public/issues/13): INSPECT_public #13: EHR codes for CT
@@ -1811,6 +1820,7 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
     - *code* [Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/readmission/after_ctpa/30d.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/readmission/after_ctpa/30d.yaml): MEDS-DEV tasks/readmission/after_ctpa/30d.yaml
     - *docs* [rvandewater/OMOP_MEDS@5115be6: docs/convert/times.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/times.md): OMOP_MEDS docs: times (v0.7.0)
     - *landing-page* [som-shahlab.github.io/inspect-website](https://som-shahlab.github.io/inspect-website/): INSPECT project website
+    - *docs* [Medical-Event-Data-Standard/MEDS-DEV@a12e9f3: src/MEDS_DEV/datasets/INSPECT-OMOP/README.md#L102-L130](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md#L102-L130): MEDS-DEV main (a12e9f3) INSPECT-OMOP README, Supported Tasks
 
 ## MedAlign
 

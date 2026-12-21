@@ -208,3 +208,14 @@ evidence:
   source_date: '2026-12-08'
   accessed: '2026-12-09'
   summary: Task definition and links to the official labelers.
+- id: EV-1730
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md#L102-L130
+  title: MEDS-DEV main (a12e9f3) INSPECT-OMOP README, Supported Tasks
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-18'
+  accessed: '2026-12-20'
+  summary: >-
+    'INSPECT-OMOP supports 133 tasks', listed when every split of its ACES 0.8.2 cohort has at least 10 positive
+    and 10 negative labels; 37 definable tasks are unlisted for fewer than 10 positives or negatives in a split.

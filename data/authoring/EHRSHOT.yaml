@@ -350,7 +350,7 @@ guides:
     - {id: EHRSHOT-M006, effect: In-hospital death cannot be ordered against a same-day discharge.}
     - {id: EHRSHOT-L001, effect: The cohort was sampled on EHRSHOT's labels; prevalences are not population rates.}
     - {id: EHRSHOT-S003, effect: Random splits; results are not comparable with EHRSHOT's official test set.}
-    - {id: EHRSHOT-S002, effect: MEDS-DEV lists no hospital-stay task on this entry.}
+    - {id: EHRSHOT-S002, effect: 'MEDS-DEV lists 24 tasks here and no hospital-stay task; most disease outcomes fall below 10 positives in a split.'}
   aggregates:
     label: aggregate check of a full EHRSHOT OMOP build (CDM release 2024-08-27) with OMOP_MEDS 0.8.0, bounding 0.7.0 (counts below 10 withheld)
     items:

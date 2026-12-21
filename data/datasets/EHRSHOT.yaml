@@ -67,11 +67,12 @@ meds_dev:
   entry: [EHRShot, EHRShot-OMOP]
   commit_read: ec074667122d11295a34cf8743fd713b45f00a81
   etl_version_pinned: 'EHRShot: official EHRSHOT_MEDS.zip (not built); EHRShot-OMOP: OMOP_MEDS==0.7.0'
-  tasks_listed: {EHRShot: 48, EHRShot-OMOP: 52}
+  tasks_listed: {EHRShot: 48, EHRShot-OMOP: 24}
   tasks_notes: >-
-    EHRShot: 15 lab, 26 disease_progression, 7 mortality/fixed_horizon. EHRShot-OMOP adds length_of_stay/icu (2),
-    mortality/decompensation/icu_hourly_24h and readmission/icu/30d. Counted by grepping supported_datasets in the
-    task files.
+    EHRShot: 15 lab, 26 disease_progression, 7 mortality/fixed_horizon. EHRShot-OMOP on MEDS-DEV main a12e9f3 (= dev
+    032dd21 for task files): 15 lab, 2 disease_progression, 3 mortality/fixed_horizon, length_of_stay/icu (2),
+    mortality/decompensation/icu_hourly_24h and readmission/icu/30d. At ec07466 it listed 52; MEDS-DEV #675 unlisted
+    28 under the per-split rule (EHRSHOT-S002). Counted from supported_datasets in the task files.
 citations:
 - key: wornow2023ehrshot
   role: paper

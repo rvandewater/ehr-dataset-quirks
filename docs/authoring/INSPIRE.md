@@ -325,7 +325,7 @@ Links: [Dataset page](../datasets/INSPIRE.md), [MEDS-DEV entry](https://github.c
 
 ### Pitfalls { #inspire-meds-1-4-0-pitfalls }
 
-<small>[`api/authoring/INSPIRE/INSPIRE-MEDS/1.4.0/pitfalls.json`](../api/authoring/INSPIRE/INSPIRE-MEDS/1.4.0/pitfalls.json), about 329 tokens.</small>
+<small>[`api/authoring/INSPIRE/INSPIRE-MEDS/1.4.0/pitfalls.json`](../api/authoring/INSPIRE/INSPIRE-MEDS/1.4.0/pitfalls.json), about 356 tokens.</small>
 
 | Finding | Severity | What it does to a task |
 |---|---|---|
@@ -339,7 +339,8 @@ Links: [Dataset page](../datasets/INSPIRE.md), [MEDS-DEV entry](https://github.c
 | [INSPIRE-T005](../findings/INSPIRE-T005.md) | <span class="sev sev-high">high</span> | Registry deaths are about 11 days late. |
 | [INSPIRE-M011](../findings/INSPIRE-M011.md) | <span class="sev sev-medium">medium</span> | About 2% of patients cannot be linked to the registry and count as survivors. |
 | [INSPIRE-Q001](../findings/INSPIRE-Q001.md) | <span class="sev sev-high">high</span> | ICU stays are mislinked; 1.4.0 does not change that. |
-| [INSPIRE-E003](../findings/INSPIRE-E003.md) | <span class="sev sev-medium">medium</span> | The re-timing this finding announces shipped in 1.4.0, with diagnoses inside an admission at its discharge rather than 23:59:59. |
+| [INSPIRE-E003](../findings/INSPIRE-E003.md) | <span class="sev sev-medium">medium</span> | What 1.4.0 re-times: in-admission diagnoses at the discharge, others at 23:59:59, operation codes at OR_IN / OR_OUT. |
+| [INSPIRE-E001](../findings/INSPIRE-E001.md) | <span class="sev sev-low">low</span> | MEDS-DEV dev still pins 1.2.0; build the version of the branch a task is evaluated on. |
 
 ### Aggregates { #inspire-meds-1-4-0-aggregates }
 

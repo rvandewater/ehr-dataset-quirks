@@ -49,6 +49,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 - Related: [eICU-T010](eICU-T010.md) ([eICU-CRD](../datasets/eICU.md)) Null date/times were converted to offset 0 by the source ETL, most visibly in medication stop times
 - Related: [eICU-T002](eICU-T002.md) ([eICU-CRD](../datasets/eICU.md)) Hospital stays of the same patient cannot be ordered within a year, so there is no longitudinal history
+- Related: [eICU-M023](eICU-M023.md) ([eICU-CRD](../datasets/eICU.md)) After the unit stay only labs continue: infusions and treatments are recorded in the unit, labs on the ward at half the rate
 
 Other datasets with findings under [`leakage:end-of-stay-timestamp`](../problems/leakage/end-of-stay-timestamp.md) (17):
 

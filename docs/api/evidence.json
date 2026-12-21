@@ -3,7 +3,7 @@
  "last_checked": "2026-12-20",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "schema": "api/evidence.schema.json",
- "count": 1712,
+ "count": 1722,
  "evidence": [
   {
    "id": "EV-1242",
@@ -4875,6 +4875,53 @@
    "contradicts": []
   },
   {
+   "id": "EV-1727",
+   "type": "pr",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/675",
+   "title": "MEDS-DEV#675: INSPECT-OMOP, EHRShot-OMOP: unlist tasks with fewer than 10 positives or negatives in a split",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-18",
+   "accessed": "2026-12-20",
+   "summary": "Merged into dev and then main. Applies the per-split rule of #419 to INSPECT-OMOP and EHRShot-OMOP, which had been listed with an overall cut-off of 11 positives and 11 negatives. EHRShot-OMOP: 28 of 52 tasks unlisted (24 disease_progression, mortality/fixed_horizon/{1d,2d,3d,7d}_after_first_24h_of_icu), README updated to 24 supported tasks. INSPECT-OMOP: 43 of the 176 tasks listed on dev are unlisted (26 disease_progression, 15 new_diagnosis/after_discharge_30d_blackout, mortality/fixed_horizon/{1d,2d}_after_first_24h_of_icu), 6 of them deleted as no dataset was left; README lists 133 tasks.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/EHRSHOT/#EV-1727",
+   "supports": [
+    "EHRSHOT-S002",
+    "INSPECT-S001"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1728",
+   "type": "docs",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L95-L110",
+   "title": "MEDS-DEV main (a12e9f3) EHRShot-OMOP README, Supported Tasks",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-18",
+   "accessed": "2026-12-20",
+   "summary": "'EHRShot-OMOP supports 24 tasks': the 15 EHRSHOT lab tasks, 2 disease_progression tasks and 7 ICU tasks that use only ICU stays; the other 24 disease_progression tasks and the 1d-7d fixed-horizon ICU tasks have fewer than 10 positives or negatives in a split.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/EHRSHOT/#EV-1728",
+   "supports": [
+    "EHRSHOT-S002"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1729",
+   "type": "pr",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/686",
+   "title": "MEDS-DEV#686 (open): 318 OHDSI PhenotypeLibrary phenotypes after discharge on 10 datasets",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-20",
+   "accessed": "2026-12-20",
+   "summary": "Open, targeting dev; at head c553f17 it lists 129 new tasks on EHRShot-OMOP, 259 on INSPECT-OMOP and 72 on INSPIRE. EHRShot-OMOP uses the end of an inpatient visit with a discharge summary as index_discharge (as in #690).",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/EHRSHOT/#EV-1729",
+   "supports": [
+    "EHRSHOT-S002",
+    "INSPECT-S001"
+   ],
+   "contradicts": []
+  },
+  {
    "id": "EV-0527",
    "type": "landing-page",
    "url": "https://physionet.org/content/hirid/1.1.1/",
@@ -5275,6 +5322,7 @@
    "summary": "Consistency check: 0 subjects with other than exactly one admission event. 'first observation before admission: 9,345 (all within 60 min; present in the raw data)'. 'death time != discharge time (for the dead): 0'; 'last medication after discharge: 2 (discharge is defined on observations only)'; ICU_DISCHARGE 33,904 events. OBSERVATION events: 758,651,401, of which 33,643 with a text_value. OBSERVATION: 123 codes (5 raw-id fallbacks, 11 ending //UNK). MEDICATION: 'all have numeric_value and text_value'; OBSERVATION: 33,643 with a text_value. ICU_ADMISSION 33,905 events, one per subject; first observation before admission in 9,345 subjects, all within 60 min. ICU_DISCHARGE 33,904 events; death time equals discharge time for every death; 2 subjects with a medication after discharge. 0 subjects with other than one admission event. ICU_DISCHARGE 33,904 events; last medication after discharge for 2 subjects.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/HiRID/#EV-0546",
    "supports": [
+    "HiRID-M014",
     "HiRID-M011",
     "HiRID-T003",
     "HiRID-T008",
@@ -5366,6 +5414,7 @@
    "supports": [
     "HiRID-M008",
     "HiRID-M010",
+    "HiRID-M014",
     "HiRID-M009",
     "HiRID-T007",
     "HiRID-T006"
@@ -5384,6 +5433,7 @@
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/HiRID/#EV-0552",
    "supports": [
     "HiRID-M010",
+    "HiRID-M014",
     "HiRID-M011",
     "HiRID-T007",
     "HiRID-C002",
@@ -6843,6 +6893,21 @@
    "contradicts": []
   },
   {
+   "id": "EV-1730",
+   "type": "docs",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/INSPECT-OMOP/README.md#L102-L130",
+   "title": "MEDS-DEV main (a12e9f3) INSPECT-OMOP README, Supported Tasks",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-18",
+   "accessed": "2026-12-20",
+   "summary": "'INSPECT-OMOP supports 133 tasks', listed when every split of its ACES 0.8.2 cohort has at least 10 positive and 10 negative labels; 37 definable tasks are unlisted for fewer than 10 positives or negatives in a split.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPECT/#EV-1730",
+   "supports": [
+    "INSPECT-S001"
+   ],
+   "contradicts": []
+  },
+  {
    "id": "EV-0980",
    "type": "landing-page",
    "url": "https://physionet.org/content/inspire/1.4.2/",
@@ -6978,7 +7043,7 @@
    "id": "EV-0985",
    "type": "pr",
    "url": "https://github.com/rvandewater/INSPIRE_MEDS/pull/37",
-   "title": "INSPIRE_MEDS PR #37 (open): Place an operation's codes at its OR entry, not at 00:00 of its date",
+   "title": "INSPIRE_MEDS PR #37 (merged 2026-12-17, released in 1.4.0): Place an operation's codes at its OR entry, not at 00:00 of its date",
    "source": "rvandewater/INSPIRE_MEDS",
    "source_date": "2026-12-03",
    "accessed": "2026-12-09",
@@ -7459,7 +7524,83 @@
    "summary": "Merged. Diagnoses have only a date and no admission id; one dated inside an admission (admission date to discharge date) moves to that admission's discharge, any other stays at 23:59:59 of its date. 'A diagnosis entered at or after discharge can carry a date inside the stay'; 9.2% of diagnosis rows are dated inside an admission.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1714",
    "supports": [
-    "INSPIRE-L005"
+    "INSPIRE-L005",
+    "INSPIRE-E003"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1722",
+   "type": "docs",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/INSPIRE/README.md#L43-L62",
+   "title": "MEDS-DEV main (a12e9f3) INSPIRE README, Caveats",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-18",
+   "accessed": "2026-12-20",
+   "summary": "'INSPIRE 1.4.2 links ICU stays to operations by patient only'; 2,667 of 15,977 ICU stays (16.7%) begin neither during nor within 24 h after an operation of the same admission; the 22 INSPIRE tasks that use icu_admission or icu_discharge include ICU stays that do not follow surgery; INSPIRE v1.5 links each stay (INSPIRE_MEDS #32, #45). Diagnoses dated inside an admission share the HOSPITAL_DISCHARGE timestamp; registry deaths are about 11 days late.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1722",
+   "supports": [
+    "INSPIRE-L003"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1723",
+   "type": "pr",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/673",
+   "title": "MEDS-DEV#673: Datasets: pin INSPIRE to INSPIRE-MEDS 1.4.0; add its caveats",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-18",
+   "accessed": "2026-12-20",
+   "summary": "Merged into main on 2026-12-18. Pins INSPIRE-MEDS==1.4.0 and adds the 1.3.0 and 1.4.0 timing changes and the ICU-linkage, diagnosis-date and registry-death caveats to the INSPIRE README.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1723",
+   "supports": [
+    "INSPIRE-E001"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1724",
+   "type": "code",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/INSPIRE/requirements.txt#L1",
+   "title": "MEDS-DEV main (a12e9f3) INSPIRE requirements.txt",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-18",
+   "accessed": "2026-12-20",
+   "summary": "INSPIRE-MEDS==1.4.0.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1724",
+   "supports": [
+    "INSPIRE-E001"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1725",
+   "type": "code",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/032dd21139ddaacef0c69b5b238b770917850684/src/MEDS_DEV/datasets/INSPIRE/requirements.txt#L1",
+   "title": "MEDS-DEV dev (032dd21) INSPIRE requirements.txt",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-20",
+   "accessed": "2026-12-20",
+   "summary": "INSPIRE-MEDS==1.2.0 on the dev branch.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1725",
+   "supports": [
+    "INSPIRE-E001"
+   ],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1726",
+   "type": "release-notes",
+   "url": "https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/1.4.0",
+   "title": "INSPIRE_MEDS 1.4.0 release notes",
+   "source": "rvandewater/INSPIRE_MEDS",
+   "source_date": "2026-12-17",
+   "accessed": "2026-12-20",
+   "summary": "Breaking changes: the five pre-operative codes at OR_IN (654,690 of 654,800 rows move, median 11.4 h) and ICD//10PCS at OR_OUT; every diagnosis at 23:59:59 of its date; a diagnosis dated inside an admission at that admission's HOSPITAL_DISCHARGE (219,136 rows of 92,564 patients, median 4 days later; rows 2,382,670 to 2,361,438; rows after MEDS_DEATH 2,212 to 4,095); VITALDB_CASE_ID at OR_IN and only where a case id exists; OPERATION_ID falls back to OR_IN; MEDS_DEATH text_value in-hospital (942) or registry (12,381). Pull requests #37, #39, #40, #41.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/INSPIRE/#EV-1726",
+   "supports": [
+    "INSPIRE-E003"
    ],
    "contradicts": []
   },
@@ -24370,7 +24511,8 @@
    "summary": "Maintainer on urine output after unit discharge: 'It might be they are in a step down ward where documentation continues ... sometimes you see out of hospital data.'",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0253",
    "supports": [
-    "eICU-L015"
+    "eICU-L015",
+    "eICU-M023"
    ],
    "contradicts": []
   },
@@ -24704,6 +24846,7 @@
    "supports": [
     "eICU-M001",
     "eICU-M009",
+    "eICU-M023",
     "eICU-T007"
    ],
    "contradicts": []
@@ -25616,7 +25759,8 @@
    "summary": "'Absence of a rare lab measurement ... would not indicate the lab was not drawn. However, absence of a platelet count would indicate the value was not obtained.'",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0333",
    "supports": [
-    "eICU-M022"
+    "eICU-M022",
+    "eICU-M023"
    ],
    "contradicts": []
   },
@@ -26851,6 +26995,21 @@
    "summary": "Model preprocessing failure on eICU first_24h_gap tasks.",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-0415",
    "supports": [],
+   "contradicts": []
+  },
+  {
+   "id": "EV-1721",
+   "type": "issue",
+   "url": "https://github.com/Medical-Event-Data-Standard/eICU_MEDS/issues/62",
+   "title": "eICU_MEDS#62: Anchor stays on the hospital admission, not on 31 December at discharge",
+   "source": "Medical-Event-Data-Standard/eICU_MEDS",
+   "source_date": "2026-12-10",
+   "accessed": "2026-12-20",
+   "summary": "Open. Every hospital discharge is anchored on 31 December of its year, so 31 December minus an event's date is the time left until hospital discharge; proposes anchoring the hospital admission on 1 January of the discharge year at its recorded clock time.",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/evidence/eICU/#EV-1721",
+   "supports": [
+    "eICU-L001"
+   ],
    "contradicts": []
   }
  ]

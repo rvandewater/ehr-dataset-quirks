@@ -30,6 +30,8 @@ The observation variable list has about 120 distinct names. It includes hemoglob
 
 ## The same problem elsewhere
 
+- Related: [HiRID-M014](HiRID-M014.md) ([HiRID](../datasets/HiRID.md)) A quarter of INR results are the text '&lt;1.0' (the laboratory's reporting floor) with no numeric value
+
 Other datasets with findings under [`missing:concept-absent`](../problems/missing/concept-absent.md) (17):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-M011](MIMIC-IV-M011.md) ICU procedure documentation is optional, so absence of a procedure event is not evidence that it was not done

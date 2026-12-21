@@ -1,6 +1,6 @@
 # EHR dataset quirks
 
-> Sourced catalogue of the particularities (information leakage, missing data, time representation, coding, data quality, ETL choices, MEDS-DEV status, task-definition support) of public and credentialed EHR datasets that have ETLs to the Medical Event Data Standard (MEDS). Every finding is a record with a stable ID, problems (tags), severity, evidence records and a verification status. 21 datasets, 1015 findings, 1712 evidence records, last checked 2026-12-20.
+> Sourced catalogue of the particularities (information leakage, missing data, time representation, coding, data quality, ETL choices, MEDS-DEV status, task-definition support) of public and credentialed EHR datasets that have ETLs to the Medical Event Data Standard (MEDS). Every finding is a record with a stable ID, problems (tags), severity, evidence records and a verification status. 21 datasets, 1017 findings, 1722 evidence records, last checked 2026-12-20.
 
 Use `api/findings.json` for all findings, `api/datasets/<id>.json` for one dataset, `api/matrix.json` for the dataset × problem status, `api/tasks.json` and `api/capabilities.json` for task definition, `api/graph.json` or `api/graph.jsonld` for the whole graph, and `llms-full.txt` for everything as plain text. `not-assessed` and a missing capability record mean unknown. Findings marked `inferred` were concluded from code, not stated in a source.
 
@@ -84,9 +84,9 @@ Read `api/authoring/index.json` first. It maps dataset (or MEDS-DEV entry) → E
 
 - [MIMIC-IV](datasets/MIMIC-IV/): MIMIC-IV (hosp + icu; ED and Note extensions where the ETL touches them; includes the open demo); version 3.1; 72 findings, 8 high. JSON: [MIMIC-IV.json](api/datasets/MIMIC-IV.json)
 - [MIMIC-III](datasets/MIMIC-III/): MIMIC-III (full) and its CareVue subset; version 1.4 (mimiciii 1.4; mimic3-carevue 1.4); 71 findings, 13 high. JSON: [MIMIC-III.json](api/datasets/MIMIC-III.json)
-- [eICU-CRD](datasets/eICU/): eICU Collaborative Research Database (includes the open demo); version 2.0 (demo 2.0.1); 80 findings, 17 high. JSON: [eICU.json](api/datasets/eICU.json)
+- [eICU-CRD](datasets/eICU/): eICU Collaborative Research Database (includes the open demo); version 2.0 (demo 2.0.1); 81 findings, 17 high. JSON: [eICU.json](api/datasets/eICU.json)
 - [AmsterdamUMCdb](datasets/AUMCdb/): AmsterdamUMCdb; version 1.0.2; 75 findings, 16 high. JSON: [AUMCdb.json](api/datasets/AUMCdb.json)
-- [HiRID](datasets/HiRID/): HiRID; version 1.1.1; 69 findings, 9 high. JSON: [HiRID.json](api/datasets/HiRID.json)
+- [HiRID](datasets/HiRID/): HiRID; version 1.1.1; 70 findings, 9 high. JSON: [HiRID.json](api/datasets/HiRID.json)
 - [SICdb](datasets/SICdb/): Salzburg Intensive Care database (SICdb); version 1.0.8; 63 findings, 7 high. JSON: [SICdb.json](api/datasets/SICdb.json)
 - [NWICU](datasets/NWICU/): Northwestern ICU (NWICU) database; version 0.1.0; 53 findings, 11 high. JSON: [NWICU.json](api/datasets/NWICU.json)
 - [INSPIRE](datasets/INSPIRE/): INSPIRE (perioperative, Seoul National University Hospital); version 1.4.2; 48 findings, 12 high. JSON: [INSPIRE.json](api/datasets/INSPIRE.json)
@@ -130,9 +130,9 @@ Read `api/authoring/index.json` first. It maps dataset (or MEDS-DEV entry) → E
 - [missing:units](problems/missing/units/): Units of measurement that are absent, NULL or not carried into the MEDS build. (32 findings)
 - [missing:mixed-units](problems/missing/mixed-units/): Several units for the same item, or unit conventions that differ between datasets or change over time. (33 findings)
 - [missing:sampling-aggregation](problems/missing/sampling-aggregation/): Values that are medians, averages, validated subsets or downsampled versions of what was measured. (20 findings)
-- [missing:censored-values](problems/missing/censored-values/): Values that are top- or bottom-coded, given with comparators, binned or clipped. (28 findings)
-- [missing:informative](problems/missing/informative/): Whether something was recorded depends on the patient's state, the unit or the outcome. (43 findings)
-- [missing:partial-cohort](problems/missing/partial-cohort/): The dataset covers a selected part of the population or of each patient's care. (79 findings)
+- [missing:censored-values](problems/missing/censored-values/): Values that are top- or bottom-coded, given with comparators, binned or clipped. (29 findings)
+- [missing:informative](problems/missing/informative/): Whether something was recorded depends on the patient's state, the unit or the outcome. (44 findings)
+- [missing:partial-cohort](problems/missing/partial-cohort/): The dataset covers a selected part of the population or of each patient's care. (80 findings)
 - [missing:linkage](problems/missing/linkage/): Links between tables, stays or patients that are absent or unreliable. (44 findings)
 - [missing:death-followup](problems/missing/death-followup/): Post-discharge outcomes (death, readmission elsewhere) are unavailable or limited. (47 findings)
 - [missing:etl-dropped](problems/missing/etl-dropped/): Data that is present in the source but dropped, filtered or left unmapped by the MEDS ETL. (72 findings)
@@ -140,7 +140,7 @@ Read `api/authoring/index.json` first. It maps dataset (or MEDS-DEV entry) → E
 - [coding:icd-version-mix](problems/coding/icd-version-mix/): Diagnosis and procedure codes in more than one ICD version or in a national variant. (15 findings)
 - [coding:standard-vocab](problems/coding/standard-vocab/): Whether LOINC, SNOMED CT, RxNorm, ATC or OMOP concepts are available, and how completely. (55 findings)
 - [coding:free-text](problems/coding/free-text/): Free-text or semi-structured fields used as codes, and content in languages other than English. (40 findings)
-- [coding:value-conventions](problems/coding/value-conventions/): Value encodings that need care, such as categorical values as numbers, numbers as text, rates versus amounts. (96 findings)
+- [coding:value-conventions](problems/coding/value-conventions/): Value encodings that need care, such as categorical values as numbers, numbers as text, rates versus amounts. (97 findings)
 - [quality:known-errors](problems/quality/known-errors/): Documented data errors such as implausible values, duplicates, inconsistent records. (103 findings)
 - [quality:source-system-change](problems/quality/source-system-change/): A change of EHR or ICU system, or of recording practice, within the data period. (20 findings)
 - [quality:synthetic-fidelity](problems/quality/synthetic-fidelity/): What a synthetic dataset's generator does not preserve from real records. (13 findings)

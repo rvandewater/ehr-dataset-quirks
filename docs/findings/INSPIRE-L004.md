@@ -11,7 +11,7 @@ tags:
 
 # INSPIRE-L004: Phenotyping from discharge-time diagnoses leaked on INSPIRE as on other datasets
 
-<span class="sev sev-medium">medium</span> · scope: meds-dev · verified · checked 2026-12-09
+<span class="sev sev-medium">medium</span> · scope: meds-dev · verified · checked 2026-12-20
 
 On MEDS-DEV's (now removed) phenotyping tasks INSPIRE reached AUROC 0.9998-0.9999; with the stay's diagnoses removed heart failure scored 0.975. Diagnoses dated within the stay are in the input of any discharge-time prediction.
 
@@ -21,7 +21,7 @@ On MEDS-DEV's (now removed) phenotyping tasks INSPIRE reached AUROC 0.9998-0.999
 | Category | Information leakage |
 | Problem | [Information leakage](../problems/leakage/index.md) › [Label derivable from a code](../problems/leakage/label-in-codes.md) (`leakage:label-in-codes`)<br>[Information leakage](../problems/leakage/index.md) › [Codes recorded after the fact](../problems/leakage/late-timestamped-codes.md) (`leakage:late-timestamped-codes`) |
 | Tables | [diagnosis](../datasets/INSPIRE.md#table-diagnosis) |
-| ETL version read | 1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0 |
+| ETL version read | 1.2.0 pinned by MEDS-DEV when read (ec07466) and still on dev (032dd21); main pins 1.4.0 since |
 | Observed in ETL release | [INSPIRE_MEDS 1.2.0](../etls.md#INSPIRE_MEDS-1.2.0), [INSPIRE_MEDS 1.3.0](../etls.md#INSPIRE_MEDS-1.3.0) |
 | Verification | verified |
 | Upstream issues | [Medical-Event-Data-Standard/MEDS-DEV#477](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/477) (merged): Remove the phenotyping tasks: their inputs contain the label (#449) |
