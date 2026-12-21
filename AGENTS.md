@@ -6,7 +6,9 @@ Instructions for AI agents (and people) who read, extend or verify this reposito
 
 A knowledge base about quirks of EHR datasets that have MEDS ETLs. `data/*.yaml` is the single source of truth;
 `scripts/generate.py` derives every page under `docs/` and every export under `docs/api/` from it. Never edit a
-generated file (they start with a `GENERATED` comment). Never commit on the user's behalf unless asked.
+generated file (they start with a `GENERATED` comment). The generated pages and exports are git-ignored: run
+`uv run scripts/generate.py` to create them locally, and commit only `data/` (plus `references.bib` and the
+`zensical.toml` nav when they change). Never commit on the user's behalf unless asked.
 
 ## Hard rules
 
@@ -134,7 +136,8 @@ evidence.
 
 ## Using the site to check a task (the main use)
 
-Given an ACES task configuration and a target dataset:
+Given an ACES task configuration and a target dataset (read `docs/api/` after `uv run scripts/generate.py`, or
+from the published site under `api/`):
 
 1. Task: `docs/api/tasks.json` → `tasks[<name>]` (`requires`, `windows`, `label`, `portability[<entry>]`).
 2. Dataset capabilities: `docs/api/datasets/<id>.json` → `task_support.capabilities[]` for every required
