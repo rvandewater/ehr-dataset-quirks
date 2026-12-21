@@ -121,7 +121,7 @@ Other datasets with findings under [`leakage:late-timestamped-codes`](../problem
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E001](K-MIMIC-E001.md) The ji-ch01 conversion stamps diagnoses at admission time, leaking discharge diagnoses
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L003](OMOP-L003.md) The CDM has two conventions for an unknown time (00:00:00 or NULL); midnight-filled sources leak unless midnight_is_unknown_time is set; [OMOP-L002](OMOP-L002.md) The billing guard cannot move rows without a visit_occurrence_id
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T003](MEDS-DEV-T003.md) prediction_time is inclusive: a prediction at a discharge timestamp may use everything stamped at that timestamp
-- *This dataset*: [EHRSHOT-L003](EHRSHOT-L003.md), [EHRSHOT-L004](EHRSHOT-L004.md), [EHRSHOT-E006](EHRSHOT-E006.md)
+- *This dataset*: [EHRSHOT-L003](EHRSHOT-L003.md), [EHRSHOT-L004](EHRSHOT-L004.md), [EHRSHOT-T008](EHRSHOT-T008.md), [EHRSHOT-E006](EHRSHOT-E006.md)
 
 ## Record
 

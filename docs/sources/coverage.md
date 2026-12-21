@@ -142,7 +142,7 @@ What this site does not cover, could not fetch, or could not verify. Absence of 
 
 ### NWICU
 
-52 findings: 43 verified, 9 inferred.
+53 findings: 43 verified, 10 inferred.
 
 - No data-descriptor paper or preprint for NWICU was found; statements about column semantics rely on the PhysioNet page, an unmerged draft documentation PR (2023-2024, pre-release schema) and the ETL authors' reports. (tried: WebSearch, PhysioNet page, mimic-website repository)
 - The ETL repository has GitHub issues disabled, so only pull requests could be read (all 23 listed; #23, #12, #5, #4, #3, #2 read). (tried: gh issue list, gh pr list)
@@ -165,7 +165,7 @@ What this site does not cover, could not fetch, or could not verify. Absence of 
 
 ### MOVER
 
-52 findings: 49 verified, 3 inferred.
+54 findings: 49 verified, 5 inferred.
 
 - mover.ics.uci.edu could not be fetched directly (the site redirects to port 8443 with a certificate the fetcher rejected); the home, download and documentation pages were read from Internet Archive captures (2026-12-02, 2024-07-10, 2024-07-23). The per-table documentation sub-pages (column lists) are not archived and were not read. (tried: WebFetch https://mover.ics.uci.edu/, curl without disabling certificate checks, web.archive.org)
 - The paper was read through an automated summary of the PMC full-text page (Europe PMC full-text XML returned HTTP 500); numbers were cross-checked against the ETL README where possible, but paper wording is paraphrased, not quoted. The size of the date shift and the cohort selection criteria are not stated there. (tried: Europe PMC REST fullTextXML, PMC OAI, WebFetch pmc.ncbi.nlm.nih.gov)
@@ -236,11 +236,11 @@ What this site does not cover, could not fetch, or could not verify. Absence of 
 
 ### EHRSHOT
 
-43 findings: 37 verified, 6 inferred.
+45 findings: 37 verified, 8 inferred.
 
 - Release notes for Redivis versions v1.0-v3.2 (tried: Redivis public API (dataset, versions, tables); no notes exposed; landing page is JS-rendered)
 - Real release dates per version (tried: API createdAt used; the API's releasedAt field shows one identical 2026 date for all versions and was not used)
-- Source of death records (hospital only vs linked registry) and death completeness (tried: Paper, Redivis text, README, MEDS-DEV READMEs)
+- Completeness of death records: the source is Epic only (STARR-OMOP technical specification, EHRSHOT-Q004), but how many out-of-hospital deaths Epic captures is not stated (tried: Paper, Redivis text, README, MEDS-DEV READMEs, STARR-OMOP technical specification)
 - Calendar years covered by the source data (tried: Paper and Redivis text; not stated)
 - Whether EHRSHOT, INSPECT and MedAlign patients overlap or share person IDs (tried: All three papers and Redivis pages; none states it)
 - NeurIPS proceedings BibTeX entry (tried: Only the arXiv BibTeX from the repository README was read)
@@ -251,7 +251,7 @@ What this site does not cover, could not fetch, or could not verify. Absence of 
 
 ### INSPECT
 
-27 findings: 26 verified, 1 inferred.
+28 findings: 26 verified, 2 inferred.
 
 - Redivis release notes for v1.0-v1.2 (tried: Redivis public API; none exposed)
 - Contents and exact ETL version of the MEDS folders on Redivis (tried: Only MEDS-DEV's statement (meds_etl 0.3.9.dev11) and issue #17; files not opened by design)

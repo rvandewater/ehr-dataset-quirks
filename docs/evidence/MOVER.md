@@ -8,7 +8,7 @@ description: Evidence records for MOVER.
 
 # Evidence: MOVER
 
-35 records for [MOVER](../datasets/MOVER.md). Dates are those of the source and of access.
+39 records for [MOVER](../datasets/MOVER.md). Dates are those of the source and of access.
 
 ### EV-1014 · MOVER download page with the 'UCI-OR Data UCI Agreement' (Internet Archive capture of 2024-07-10) { #EV-1014 }
 
@@ -289,3 +289,35 @@ Used by: supports [MOVER-S003](../findings/MOVER-S003.md) (The complication labe
 Any MAP &lt; 65 in the OR: 62% of surgeries; at least 3 readings: 43%; any MAP &lt; 55: 26%; ACES cannot require a duration.
 
 Used by: supports [MOVER-S004](../findings/MOVER-S004.md) (Vital-sign labels fire on a single reading: 61.7% of first surgeries are 'hypotensive')
+
+### EV-1695 · MOVER_MEDS 0.1.0 src/MOVER_MEDS/event_configs.yaml (lab block) { #EV-1695 }
+
+*code* · HowieRosier/MOVER_MEDS, dated 2026-12-06 · accessed 2026-12-19 · <https://github.com/HowieRosier/MOVER_MEDS/blob/fd1cf34602800dd48140df8152b79966add77b31/src/MOVER_MEDS/event_configs.yaml#L438-L444>
+
+lab: code LAB//{Lab Code}//{Measurement Units} at the collection time; numeric_value is $`Observation Value`::?float64, text_value the result as recorded. No placeholder is excluded.
+
+Used by: supports [MOVER-Q008](../findings/MOVER-Q008.md) (Lab results keep Epic's 9999999 placeholder as a number; MEDS-DEV's high-value lab predicates count it as abnormal)
+
+### EV-1696 · MEDS-DEV datasets/MOVER/predicates.yaml (lab predicates) { #EV-1696 }
+
+*code* · Medical-Event-Data-Standard/MEDS-DEV, dated 2026-12-19 · accessed 2026-12-19 · <https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/MOVER/predicates.yaml#L50-L62>
+
+'Codes whose values are placeholders are left out.' abnormally_high_creatinine: LAB//2160-0//mg/dL or LAB//38483-4//MG/DL, value_min 1.3 (exclusive), value_max null.
+
+Used by: supports [MOVER-Q008](../findings/MOVER-Q008.md) (Lab results keep Epic's 9999999 placeholder as a number; MEDS-DEV's high-value lab predicates count it as abnormal)
+
+### EV-1697 · MOVER_MEDS 0.1.0 README (deaths are in-hospital only) { #EV-1697 }
+
+*docs* · HowieRosier/MOVER_MEDS, dated 2026-12-06 · accessed 2026-12-19 · <https://github.com/HowieRosier/MOVER_MEDS/blob/fd1cf34602800dd48140df8152b79966add77b31/README.md#L651-L661>
+
+MEDS_DEATH is a discharge disposition of Expired or Coroner, placed at the hospital discharge, 'the only time MOVER gives for it'; 431 events, each at its stay's discharge time.
+
+Used by: supports [MOVER-Q009](../findings/MOVER-Q009.md) (70% of decedents have labs or medication orders after MEDS_DEATH, up to a month later)
+
+### EV-1698 · MOVER_MEDS 0.1.0 src/MOVER_MEDS/event_configs.yaml (death block) { #EV-1698 }
+
+*code* · HowieRosier/MOVER_MEDS, dated 2026-12-06 · accessed 2026-12-19 · <https://github.com/HowieRosier/MOVER_MEDS/blob/fd1cf34602800dd48140df8152b79966add77b31/src/MOVER_MEDS/event_configs.yaml#L271-L275>
+
+MEDS_DEATH if DISCH_DISP is Expired or Coroner, at the hospital discharge time.
+
+Used by: supports [MOVER-Q009](../findings/MOVER-Q009.md) (70% of decedents have labs or medication orders after MEDS_DEATH, up to a month later)

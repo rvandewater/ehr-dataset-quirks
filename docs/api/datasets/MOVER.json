@@ -1,6 +1,6 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-10",
+ "last_checked": "2026-12-20",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "registry": {
   "id": "MOVER",
@@ -320,6 +320,19 @@
      "MOVER-S002",
      "MOVER-M011",
      "MOVER-M001"
+    ]
+   },
+   {
+    "date": "2026-12-19",
+    "repo": "Medical-Event-Data-Standard/MEDS-DEV",
+    "number": 685,
+    "kind": "issue",
+    "state": "open",
+    "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/685",
+    "title": "MOVER and NWICU: Epic's 9999999 non-numeric placeholder counts as an abnormally high lab result (predicates without value_max)",
+    "takeaway": "Filed from this knowledge base with the released aggregates per code and a proposed value_max (or an ETL-side null, as ALOTT-MEDS does); open at the time of writing.",
+    "findings": [
+     "MOVER-Q008"
     ]
    }
   ],
@@ -3066,6 +3079,109 @@
    ]
   },
   {
+   "id": "MOVER-Q008",
+   "dataset": "MOVER",
+   "dataset_title": "MOVER",
+   "category": "Data quality",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MOVER-Q008/",
+   "title": "Lab results keep Epic's 9999999 placeholder as a number; MEDS-DEV's high-value lab predicates count it as abnormal",
+   "statement": "The ETL parses patient_labs' Observation Value as the numeric_value and excludes no placeholder. The released aggregates match Epic's placeholder 9999999 for non-numeric results (which ALOTT-MEDS removes) kept as a number. Released code summaries of a full 0.1.0 build (codes in at least 20 subjects) show it on the lab codes MEDS-DEV uses: means of 1e3 to 7e4 against physiological medians (serum creatinine median 0.8 mg/dL, mean 3.0e4) and standard deviations of 1e5 to 9e5. A mixture with 9,999,999 reproduces both, which puts an estimated 0.02-0.75% of the results at the placeholder (about 0.75% of serum potassium, 0.54% of platelets, 0.3% of creatinine and WBC). Predicates with only a lower bound (abnormally_high_creatinine, abnormally_high_wbc, lab_hyperkalemia_*) count these rows as abnormally high. The 'any result' predicates with value_min 0 (sodium, potassium, glucose, hemoglobin, platelets) count them as results. These are the triggers of the next_result tasks, so each placeholder becomes a sample: positive for hyperkalemia, negative for the low-value tasks. Predicates for low values have an upper bound and are not affected. The predicates file leaves out codes whose values are all placeholders, but these codes mix real results and placeholders.",
+   "scope": "etl",
+   "dataset_version": "EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)",
+   "etl_version": "0.1.0",
+   "observed_in": [
+    "MOVER_MEDS@0.1.0"
+   ],
+   "tables": [
+    "patient_labs"
+   ],
+   "tags": [
+    "coding:value-conventions",
+    "quality:known-errors",
+    "meds-dev:predicates"
+   ],
+   "severity": "medium",
+   "affects_tasks": [
+    "abnormal_lab/blood_chemistry/elevated_creatinine",
+    "abnormal_lab/cbc/leukocytosis",
+    "abnormal_lab/blood_chemistry/hyperkalemia",
+    "abnormal_lab/blood_chemistry/hyponatremia",
+    "abnormal_lab/blood_chemistry/hypoglycemia",
+    "abnormal_lab/cbc/anemia",
+    "abnormal_lab/cbc/thrombocytopenia"
+   ],
+   "mitigation": "Give every lab predicate an upper bound far above physiology and below the placeholder (for example value_max 100000, inclusive), or set 9999999 to null in the ETL and keep the text, as ALOTT-MEDS does.",
+   "supported_by": [
+    "EV-1691",
+    "EV-1695",
+    "EV-1696",
+    "EV-1694"
+   ],
+   "related": [
+    {
+     "id": "MOVER-S006",
+     "relation": "related_to"
+    },
+    {
+     "id": "MOVER-Q005",
+     "relation": "related_to"
+    }
+   ],
+   "verification": "inferred",
+   "date_checked": "2026-12-19",
+   "evidence": [
+    {
+     "id": "EV-1691",
+     "type": "issue",
+     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/685",
+     "title": "MEDS-DEV issue #685 (open): MOVER and NWICU: Epic's 9999999 non-numeric placeholder counts as an abnormally high lab result (predicates without value_max)",
+     "source": "Medical-Event-Data-Standard/MEDS-DEV",
+     "source_date": "2026-12-19",
+     "accessed": "2026-12-19",
+     "summary": "Released aggregates (codes in at least 20 subjects; 5th/95th percentiles only with at least 20 subjects in the tail) per affected MOVER and NWICU code. The mean and SD both match a share of results at 9,999,999 (estimates, not counts). Lists the affected predicates and tasks and proposes a value_max or an ETL-side null."
+    },
+    {
+     "id": "EV-1695",
+     "type": "code",
+     "url": "https://github.com/HowieRosier/MOVER_MEDS/blob/fd1cf34602800dd48140df8152b79966add77b31/src/MOVER_MEDS/event_configs.yaml#L438-L444",
+     "title": "MOVER_MEDS 0.1.0 src/MOVER_MEDS/event_configs.yaml (lab block)",
+     "source": "HowieRosier/MOVER_MEDS",
+     "source_date": "2026-12-06",
+     "accessed": "2026-12-19",
+     "summary": "lab: code LAB//{Lab Code}//{Measurement Units} at the collection time; numeric_value is $`Observation Value`::?float64, text_value the result as recorded. No placeholder is excluded."
+    },
+    {
+     "id": "EV-1696",
+     "type": "code",
+     "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/MOVER/predicates.yaml#L50-L62",
+     "title": "MEDS-DEV datasets/MOVER/predicates.yaml (lab predicates)",
+     "source": "Medical-Event-Data-Standard/MEDS-DEV",
+     "source_date": "2026-12-19",
+     "accessed": "2026-12-19",
+     "summary": "'Codes whose values are placeholders are left out.' abnormally_high_creatinine: LAB//2160-0//mg/dL or LAB//38483-4//MG/DL, value_min 1.3 (exclusive), value_max null."
+    },
+    {
+     "id": "EV-1694",
+     "type": "code",
+     "url": "https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/src/ALOTT_MEDS/event_configs.yaml#L328",
+     "title": "ALOTT_MEDS 0.2.0 src/ALOTT_MEDS/event_configs.yaml (lab_result numeric_value)",
+     "source": "rvandewater/ALOTT_MEDS",
+     "source_date": "2026-11-21",
+     "accessed": "2026-12-19",
+     "summary": "Another Epic Clarity ETL sets the placeholder to null: numeric_value '$ORD_NUM_VALUE::?float64 if $ORD_NUM_VALUE::?float64 != 9999999'."
+    }
+   ],
+   "limits_capabilities": [
+    "creatinine",
+    "potassium",
+    "sodium",
+    "glucose",
+    "hemoglobin",
+    "platelets",
+    "wbc"
+   ]
+  },
+  {
    "id": "MOVER-Q004",
    "dataset": "MOVER",
    "dataset_title": "MOVER",
@@ -3227,6 +3343,79 @@
    ],
    "limits_capabilities": [
     "time_of_day_resolution"
+   ]
+  },
+  {
+   "id": "MOVER-Q009",
+   "dataset": "MOVER",
+   "dataset_title": "MOVER",
+   "category": "Data quality",
+   "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/MOVER-Q009/",
+   "title": "70% of decedents have labs or medication orders after MEDS_DEATH, up to a month later",
+   "statement": "An aggregate check of the full 0.1.0 build (counts below 10 suppressed) found that 303 of 430 subjects with MEDS_DEATH have events more than a day after it, a median of 14 days later. These are labs (40% of decedents), medication order ends (40%) and starts (30%), procedure events (9%) and medication administrations (6%). Beyond 30 days only labs remain (15%). Fewer than 10 decedents have a later admission or OR entry. MEDS_DEATH is a discharge disposition of Expired or Coroner placed at the stay's discharge, the only time MOVER gives for it, so the gap is in the source records, not a wrong time column. The cause is undocumented: a discharge time earlier than the last care, dates shifted differently per table, and records linked to the wrong patient would all produce it. MEDS_DEATH is therefore not the end of a MOVER record.",
+   "scope": "dataset",
+   "dataset_version": "EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)",
+   "etl_version": "0.1.0",
+   "observed_in": [
+    "MOVER_MEDS@0.1.0"
+   ],
+   "tables": [
+    "patient_information",
+    "patient_labs",
+    "patient_medications"
+   ],
+   "tags": [
+    "quality:events-outside-stay",
+    "quality:known-errors",
+    "leakage:death-source"
+   ],
+   "severity": "low",
+   "mitigation": "Do not treat MEDS_DEATH as the end of the record; when a window follows a death, ignore the events after it rather than reading them as survival.",
+   "supported_by": [
+    "EV-1697",
+    "EV-1698"
+   ],
+   "related": [
+    {
+     "id": "MOVER-T004",
+     "relation": "related_to"
+    },
+    {
+     "id": "MOVER-Q006",
+     "relation": "related_to"
+    },
+    {
+     "id": "MOVER-M002",
+     "relation": "related_to"
+    }
+   ],
+   "verification": "inferred",
+   "date_checked": "2026-12-19",
+   "evidence": [
+    {
+     "id": "EV-1697",
+     "type": "docs",
+     "url": "https://github.com/HowieRosier/MOVER_MEDS/blob/fd1cf34602800dd48140df8152b79966add77b31/README.md#L651-L661",
+     "title": "MOVER_MEDS 0.1.0 README (deaths are in-hospital only)",
+     "source": "HowieRosier/MOVER_MEDS",
+     "source_date": "2026-12-06",
+     "accessed": "2026-12-19",
+     "summary": "MEDS_DEATH is a discharge disposition of Expired or Coroner, placed at the hospital discharge, 'the only time MOVER gives for it'; 431 events, each at its stay's discharge time."
+    },
+    {
+     "id": "EV-1698",
+     "type": "code",
+     "url": "https://github.com/HowieRosier/MOVER_MEDS/blob/fd1cf34602800dd48140df8152b79966add77b31/src/MOVER_MEDS/event_configs.yaml#L271-L275",
+     "title": "MOVER_MEDS 0.1.0 src/MOVER_MEDS/event_configs.yaml (death block)",
+     "source": "HowieRosier/MOVER_MEDS",
+     "source_date": "2026-12-06",
+     "accessed": "2026-12-19",
+     "summary": "MEDS_DEATH if DISCH_DISP is Expired or Coroner, at the hospital discharge time."
+    }
+   ],
+   "limits_capabilities": [
+    "death",
+    "end_of_record"
    ]
   },
   {
@@ -4178,7 +4367,8 @@
     "findings": [
      "MOVER-M002",
      "MOVER-Q003",
-     "MOVER-T004"
+     "MOVER-T004",
+     "MOVER-Q009"
     ],
     "verification": "verified",
     "supported_by": [
@@ -4406,7 +4596,8 @@
     "findings": [
      "MOVER-M011",
      "MOVER-T007",
-     "MOVER-M002"
+     "MOVER-M002",
+     "MOVER-Q009"
     ],
     "verification": "inferred",
     "supported_by": [
@@ -4423,7 +4614,8 @@
     "findings": [
      "MOVER-C002",
      "MOVER-T005",
-     "MOVER-S006"
+     "MOVER-S006",
+     "MOVER-Q008"
     ],
     "verification": "verified",
     "supported_by": [
@@ -4440,7 +4632,8 @@
     "findings": [
      "MOVER-C002",
      "MOVER-T005",
-     "MOVER-S006"
+     "MOVER-S006",
+     "MOVER-Q008"
     ],
     "verification": "verified",
     "supported_by": [
@@ -4457,7 +4650,8 @@
     "findings": [
      "MOVER-C002",
      "MOVER-T005",
-     "MOVER-S006"
+     "MOVER-S006",
+     "MOVER-Q008"
     ],
     "verification": "verified",
     "supported_by": [
@@ -4474,7 +4668,8 @@
     "findings": [
      "MOVER-C002",
      "MOVER-T005",
-     "MOVER-S006"
+     "MOVER-S006",
+     "MOVER-Q008"
     ],
     "verification": "verified",
     "supported_by": [
@@ -4492,7 +4687,8 @@
     "findings": [
      "MOVER-C002",
      "MOVER-T005",
-     "MOVER-S006"
+     "MOVER-S006",
+     "MOVER-Q008"
     ],
     "verification": "verified",
     "supported_by": [
@@ -4509,7 +4705,8 @@
     "findings": [
      "MOVER-C002",
      "MOVER-T005",
-     "MOVER-S006"
+     "MOVER-S006",
+     "MOVER-Q008"
     ],
     "verification": "verified",
     "supported_by": [
@@ -4526,7 +4723,8 @@
     "findings": [
      "MOVER-C002",
      "MOVER-T005",
-     "MOVER-S006"
+     "MOVER-S006",
+     "MOVER-Q008"
     ],
     "verification": "verified",
     "supported_by": [
@@ -5526,6 +5724,7 @@
        "MOVER-M009",
        "MOVER-Q001",
        "MOVER-Q003",
+       "MOVER-Q008",
        "MOVER-T001",
        "MOVER-T004",
        "MOVER-T005",
@@ -5534,6 +5733,7 @@
        "MOVER-L004",
        "MOVER-Q006",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-S006",
        "MOVER-T002",
        "MOVER-T006",
@@ -5568,6 +5768,7 @@
        "MOVER-M007",
        "MOVER-M009",
        "MOVER-Q003",
+       "MOVER-Q008",
        "MOVER-T001",
        "MOVER-T004",
        "MOVER-T005",
@@ -5575,6 +5776,7 @@
        "MOVER-L004",
        "MOVER-Q006",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-S006",
        "MOVER-T006"
       ],
@@ -5599,6 +5801,7 @@
        "MOVER-C002",
        "MOVER-M007",
        "MOVER-M009",
+       "MOVER-Q008",
        "MOVER-T001",
        "MOVER-T005",
        "MOVER-Q007",
@@ -5626,6 +5829,7 @@
        "MOVER-C002",
        "MOVER-M007",
        "MOVER-M009",
+       "MOVER-Q008",
        "MOVER-T001",
        "MOVER-T005",
        "MOVER-Q007",
@@ -5653,6 +5857,7 @@
        "MOVER-C002",
        "MOVER-M007",
        "MOVER-M009",
+       "MOVER-Q008",
        "MOVER-T001",
        "MOVER-T005",
        "MOVER-Q007",
@@ -5680,6 +5885,7 @@
        "MOVER-C002",
        "MOVER-M007",
        "MOVER-M009",
+       "MOVER-Q008",
        "MOVER-T001",
        "MOVER-T005",
        "MOVER-Q007",
@@ -5707,6 +5913,7 @@
        "MOVER-C002",
        "MOVER-M007",
        "MOVER-M009",
+       "MOVER-Q008",
        "MOVER-T001",
        "MOVER-T005",
        "MOVER-Q007",
@@ -5734,6 +5941,7 @@
        "MOVER-C002",
        "MOVER-M007",
        "MOVER-M009",
+       "MOVER-Q008",
        "MOVER-T001",
        "MOVER-T005",
        "MOVER-Q007",
@@ -5773,6 +5981,7 @@
        "MOVER-M009",
        "MOVER-Q001",
        "MOVER-Q003",
+       "MOVER-Q008",
        "MOVER-T001",
        "MOVER-T004",
        "MOVER-T005",
@@ -5781,6 +5990,7 @@
        "MOVER-L004",
        "MOVER-Q006",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-S006",
        "MOVER-T002",
        "MOVER-T006",
@@ -5807,6 +6017,7 @@
        "MOVER-C002",
        "MOVER-M007",
        "MOVER-M009",
+       "MOVER-Q008",
        "MOVER-T001",
        "MOVER-T005",
        "MOVER-Q007",
@@ -5834,6 +6045,7 @@
        "MOVER-C002",
        "MOVER-M007",
        "MOVER-M009",
+       "MOVER-Q008",
        "MOVER-T001",
        "MOVER-T005",
        "MOVER-Q007",
@@ -5861,6 +6073,7 @@
        "MOVER-C002",
        "MOVER-M007",
        "MOVER-M009",
+       "MOVER-Q008",
        "MOVER-T001",
        "MOVER-T005",
        "MOVER-Q007",
@@ -5896,6 +6109,7 @@
        "MOVER-M007",
        "MOVER-M009",
        "MOVER-Q003",
+       "MOVER-Q008",
        "MOVER-T001",
        "MOVER-T004",
        "MOVER-T005",
@@ -5903,6 +6117,7 @@
        "MOVER-L004",
        "MOVER-Q006",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-S006",
        "MOVER-T006"
       ],
@@ -5949,6 +6164,7 @@
        "MOVER-L004",
        "MOVER-Q006",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-S006",
        "MOVER-T002",
        "MOVER-T006",
@@ -5987,6 +6203,7 @@
        "MOVER-M009",
        "MOVER-Q001",
        "MOVER-Q003",
+       "MOVER-Q008",
        "MOVER-T001",
        "MOVER-T004",
        "MOVER-T005",
@@ -5995,6 +6212,7 @@
        "MOVER-L004",
        "MOVER-Q006",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-S006",
        "MOVER-T002",
        "MOVER-T006",
@@ -6021,6 +6239,7 @@
        "MOVER-C002",
        "MOVER-M007",
        "MOVER-M009",
+       "MOVER-Q008",
        "MOVER-T001",
        "MOVER-T005",
        "MOVER-Q007",
@@ -6048,6 +6267,7 @@
        "MOVER-C002",
        "MOVER-M007",
        "MOVER-M009",
+       "MOVER-Q008",
        "MOVER-T001",
        "MOVER-T005",
        "MOVER-Q007",
@@ -6075,6 +6295,7 @@
        "MOVER-C002",
        "MOVER-M007",
        "MOVER-M009",
+       "MOVER-Q008",
        "MOVER-T001",
        "MOVER-T005",
        "MOVER-Q007",
@@ -6110,6 +6331,7 @@
        "MOVER-M007",
        "MOVER-M009",
        "MOVER-Q003",
+       "MOVER-Q008",
        "MOVER-T001",
        "MOVER-T004",
        "MOVER-T005",
@@ -6117,6 +6339,7 @@
        "MOVER-L004",
        "MOVER-Q006",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-S006",
        "MOVER-T006"
       ],
@@ -6153,6 +6376,7 @@
        "MOVER-M009",
        "MOVER-Q001",
        "MOVER-Q003",
+       "MOVER-Q008",
        "MOVER-T001",
        "MOVER-T004",
        "MOVER-T005",
@@ -6161,6 +6385,7 @@
        "MOVER-L004",
        "MOVER-Q006",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-S006",
        "MOVER-T002",
        "MOVER-T006",
@@ -6195,6 +6420,7 @@
        "MOVER-M007",
        "MOVER-M009",
        "MOVER-Q003",
+       "MOVER-Q008",
        "MOVER-T001",
        "MOVER-T004",
        "MOVER-T005",
@@ -6202,6 +6428,7 @@
        "MOVER-L004",
        "MOVER-Q006",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-S006",
        "MOVER-T006"
       ],
@@ -6238,6 +6465,7 @@
        "MOVER-M009",
        "MOVER-Q001",
        "MOVER-Q003",
+       "MOVER-Q008",
        "MOVER-T001",
        "MOVER-T004",
        "MOVER-T005",
@@ -6246,6 +6474,7 @@
        "MOVER-L004",
        "MOVER-Q006",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-S006",
        "MOVER-T002",
        "MOVER-T006",
@@ -6272,6 +6501,7 @@
        "MOVER-C002",
        "MOVER-M007",
        "MOVER-M009",
+       "MOVER-Q008",
        "MOVER-T001",
        "MOVER-T005",
        "MOVER-Q007",
@@ -6299,6 +6529,7 @@
        "MOVER-C002",
        "MOVER-M007",
        "MOVER-M009",
+       "MOVER-Q008",
        "MOVER-T001",
        "MOVER-T005",
        "MOVER-Q007",
@@ -6326,6 +6557,7 @@
        "MOVER-C002",
        "MOVER-M007",
        "MOVER-M009",
+       "MOVER-Q008",
        "MOVER-T001",
        "MOVER-T005",
        "MOVER-Q007",
@@ -6361,6 +6593,7 @@
        "MOVER-M007",
        "MOVER-M009",
        "MOVER-Q003",
+       "MOVER-Q008",
        "MOVER-T001",
        "MOVER-T004",
        "MOVER-T005",
@@ -6368,6 +6601,7 @@
        "MOVER-L004",
        "MOVER-Q006",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-S006",
        "MOVER-T006"
       ],
@@ -6407,6 +6641,7 @@
        "MOVER-T005",
        "MOVER-T008",
        "MOVER-L004",
+       "MOVER-Q009",
        "MOVER-S006",
        "MOVER-T009"
       ],
@@ -6455,6 +6690,7 @@
        "MOVER-L004",
        "MOVER-Q006",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-S006",
        "MOVER-T002",
        "MOVER-T006",
@@ -6502,6 +6738,7 @@
        "MOVER-L004",
        "MOVER-Q006",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-S006",
        "MOVER-T006",
        "MOVER-T009"
@@ -6548,6 +6785,7 @@
        "MOVER-L004",
        "MOVER-Q006",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-S006",
        "MOVER-T006",
        "MOVER-T009"
@@ -6588,6 +6826,7 @@
        "MOVER-I004",
        "MOVER-L003",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -6626,6 +6865,7 @@
        "MOVER-I004",
        "MOVER-L003",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -6662,6 +6902,7 @@
        "MOVER-I004",
        "MOVER-L003",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -6698,6 +6939,7 @@
        "MOVER-I004",
        "MOVER-L003",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -6731,6 +6973,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -6764,6 +7007,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -6797,6 +7041,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -6832,6 +7077,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -6870,6 +7116,7 @@
        "MOVER-I004",
        "MOVER-L003",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -6903,6 +7150,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -6939,6 +7187,7 @@
        "MOVER-I004",
        "MOVER-L003",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -6972,6 +7221,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7005,6 +7255,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7038,6 +7289,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7071,6 +7323,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7107,6 +7360,7 @@
        "MOVER-I004",
        "MOVER-L003",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7145,6 +7399,7 @@
        "MOVER-I004",
        "MOVER-L003",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7178,6 +7433,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7211,6 +7467,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7246,6 +7503,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7279,6 +7537,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7312,6 +7571,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7348,6 +7608,7 @@
        "MOVER-I004",
        "MOVER-L003",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7381,6 +7642,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7414,6 +7676,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7447,6 +7710,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7485,6 +7749,7 @@
        "MOVER-I004",
        "MOVER-L003",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7518,6 +7783,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7551,6 +7817,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7586,6 +7853,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7619,6 +7887,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7654,6 +7923,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7687,6 +7957,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7723,6 +7994,7 @@
        "MOVER-I004",
        "MOVER-L003",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7756,6 +8028,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7789,6 +8062,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7822,6 +8096,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7855,6 +8130,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7888,6 +8164,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7921,6 +8198,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7956,6 +8234,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -7994,6 +8273,7 @@
        "MOVER-I004",
        "MOVER-L003",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -8027,6 +8307,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -8063,6 +8344,7 @@
        "MOVER-I004",
        "MOVER-L003",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -8096,6 +8378,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -8132,6 +8415,7 @@
        "MOVER-I004",
        "MOVER-L003",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -8167,6 +8451,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -8205,6 +8490,7 @@
        "MOVER-I004",
        "MOVER-L003",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -8238,6 +8524,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -8271,6 +8558,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -8306,6 +8594,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -8342,6 +8631,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -8375,6 +8665,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -8408,6 +8699,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -8443,6 +8735,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -8481,6 +8774,7 @@
        "MOVER-I004",
        "MOVER-L003",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -8514,6 +8808,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -8550,6 +8845,7 @@
        "MOVER-I004",
        "MOVER-L003",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -8586,6 +8882,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -8619,6 +8916,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -8657,6 +8955,7 @@
        "MOVER-I004",
        "MOVER-L003",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -8692,6 +8991,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -8725,6 +9025,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -8760,6 +9061,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -8796,6 +9098,7 @@
        "MOVER-I004",
        "MOVER-L003",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -8832,6 +9135,7 @@
        "MOVER-I004",
        "MOVER-L003",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -8867,6 +9171,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -8900,6 +9205,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -8933,6 +9239,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -8964,6 +9271,7 @@
        "MOVER-T008",
        "MOVER-L004",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-T006"
       ],
       "n_high_threats": 4
@@ -8995,6 +9303,7 @@
        "MOVER-T008",
        "MOVER-L004",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-T006"
       ],
       "n_high_threats": 4
@@ -9021,6 +9330,7 @@
        "MOVER-T008",
        "MOVER-L004",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-T006"
       ],
       "n_high_threats": 3
@@ -9056,6 +9366,7 @@
        "MOVER-T008",
        "MOVER-L003",
        "MOVER-L004",
+       "MOVER-Q009",
        "MOVER-T009"
       ],
       "n_high_threats": 4
@@ -9082,6 +9393,7 @@
        "MOVER-T008",
        "MOVER-L004",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-T006"
       ],
       "n_high_threats": 3
@@ -9108,6 +9420,7 @@
        "MOVER-T008",
        "MOVER-L004",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-T006"
       ],
       "n_high_threats": 3
@@ -9135,6 +9448,7 @@
        "MOVER-T001",
        "MOVER-T004",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-T006"
       ],
       "n_high_threats": 3
@@ -9162,6 +9476,7 @@
        "MOVER-T001",
        "MOVER-T004",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-T006"
       ],
       "n_high_threats": 3
@@ -9192,6 +9507,7 @@
        "MOVER-T004",
        "MOVER-L003",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-T006"
       ],
       "n_high_threats": 3
@@ -9227,6 +9543,7 @@
        "MOVER-I004",
        "MOVER-L003",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 4
@@ -9255,6 +9572,7 @@
        "MOVER-T004",
        "MOVER-L003",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-T006"
       ],
       "n_high_threats": 3
@@ -9283,6 +9601,7 @@
        "MOVER-T004",
        "MOVER-L003",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-T006"
       ],
       "n_high_threats": 3
@@ -9311,6 +9630,7 @@
        "MOVER-T004",
        "MOVER-L003",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-T006"
       ],
       "n_high_threats": 3
@@ -9339,7 +9659,8 @@
        "MOVER-M009",
        "MOVER-Q003",
        "MOVER-T004",
-       "MOVER-L003"
+       "MOVER-L003",
+       "MOVER-Q009"
       ],
       "n_high_threats": 3
      },
@@ -9374,6 +9695,7 @@
        "MOVER-I004",
        "MOVER-L003",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 4
@@ -9409,6 +9731,7 @@
        "MOVER-L003",
        "MOVER-Q006",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-T006",
        "MOVER-T007"
       ],
@@ -9438,6 +9761,7 @@
        "MOVER-T004",
        "MOVER-L003",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-T006"
       ],
       "n_high_threats": 3
@@ -9466,6 +9790,7 @@
        "MOVER-T004",
        "MOVER-L003",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-T006"
       ],
       "n_high_threats": 3
@@ -9501,6 +9826,7 @@
        "MOVER-L003",
        "MOVER-Q006",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-T006",
        "MOVER-T007"
       ],
@@ -9537,6 +9863,7 @@
        "MOVER-T008",
        "MOVER-L003",
        "MOVER-L004",
+       "MOVER-Q009",
        "MOVER-T009"
       ],
       "n_high_threats": 4
@@ -9568,6 +9895,7 @@
        "MOVER-L003",
        "MOVER-L004",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-T006"
       ],
       "n_high_threats": 3
@@ -9597,6 +9925,7 @@
        "MOVER-L003",
        "MOVER-L004",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-T006"
       ],
       "n_high_threats": 3
@@ -9628,6 +9957,7 @@
        "MOVER-L003",
        "MOVER-L004",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-T006"
       ],
       "n_high_threats": 3
@@ -9657,6 +9987,7 @@
        "MOVER-L003",
        "MOVER-L004",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-T006"
       ],
       "n_high_threats": 3
@@ -9688,6 +10019,7 @@
        "MOVER-L003",
        "MOVER-L004",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-T006"
       ],
       "n_high_threats": 3
@@ -9719,6 +10051,7 @@
        "MOVER-L003",
        "MOVER-L004",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-T006"
       ],
       "n_high_threats": 3
@@ -9752,6 +10085,7 @@
        "MOVER-L003",
        "MOVER-Q006",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-T006"
       ],
       "n_high_threats": 4
@@ -9781,6 +10115,7 @@
        "MOVER-T004",
        "MOVER-L003",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-T006"
       ],
       "n_high_threats": 3
@@ -9810,6 +10145,7 @@
        "MOVER-T004",
        "MOVER-L003",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-T006"
       ],
       "n_high_threats": 3
@@ -9839,6 +10175,7 @@
        "MOVER-T004",
        "MOVER-L003",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-T006"
       ],
       "n_high_threats": 3
@@ -9868,6 +10205,7 @@
        "MOVER-T004",
        "MOVER-L003",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-T006"
       ],
       "n_high_threats": 3
@@ -9899,6 +10237,7 @@
        "MOVER-L003",
        "MOVER-L004",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-T006"
       ],
       "n_high_threats": 3
@@ -9926,6 +10265,7 @@
        "MOVER-I004",
        "MOVER-L003",
        "MOVER-L004",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 3
@@ -9962,6 +10302,7 @@
        "MOVER-T008",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -9998,6 +10339,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -10033,6 +10375,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -10068,6 +10411,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -10105,6 +10449,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -10140,6 +10485,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -10175,6 +10521,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -10210,6 +10557,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -10245,6 +10593,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -10280,6 +10629,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -10315,6 +10665,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -10350,6 +10701,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -10386,6 +10738,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T002",
        "MOVER-T007"
       ],
@@ -10424,6 +10777,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -10459,6 +10813,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -10494,6 +10849,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -10529,6 +10885,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -10566,6 +10923,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -10603,6 +10961,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -10640,6 +10999,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -10675,6 +11035,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -10710,6 +11071,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -10746,6 +11108,7 @@
        "MOVER-L003",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -10781,6 +11144,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -10816,6 +11180,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -10851,6 +11216,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -10886,6 +11252,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -10921,6 +11288,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -10956,6 +11324,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -10993,6 +11362,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -11028,6 +11398,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -11063,6 +11434,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -11098,6 +11470,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -11133,6 +11506,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -11170,6 +11544,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -11205,6 +11580,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -11240,6 +11616,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -11275,6 +11652,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -11310,6 +11688,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -11347,6 +11726,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -11382,6 +11762,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -11419,6 +11800,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -11454,6 +11836,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -11489,6 +11872,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -11524,6 +11908,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -11561,6 +11946,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -11596,6 +11982,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -11631,6 +12018,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -11668,6 +12056,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -11705,6 +12094,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -11740,6 +12130,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -11777,6 +12168,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -11812,6 +12204,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -11849,6 +12242,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -11884,6 +12278,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -11919,6 +12314,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -11954,6 +12350,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -11989,6 +12386,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -12024,6 +12422,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -12059,6 +12458,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -12094,6 +12494,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -12129,6 +12530,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -12166,6 +12568,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -12201,6 +12604,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -12236,6 +12640,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -12271,6 +12676,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -12306,6 +12712,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -12343,6 +12750,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -12378,6 +12786,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -12413,6 +12822,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -12448,6 +12858,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -12485,6 +12896,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -12522,6 +12934,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -12557,6 +12970,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -12592,6 +13006,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -12627,6 +13042,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -12664,6 +13080,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -12701,6 +13118,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -12736,6 +13154,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -12771,6 +13190,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -12808,6 +13228,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -12845,6 +13266,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -12880,6 +13302,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -12915,6 +13338,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -12952,6 +13376,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -12987,6 +13412,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -13024,6 +13450,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -13059,6 +13486,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -13096,6 +13524,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -13131,6 +13560,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -13168,6 +13598,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -13203,6 +13634,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -13238,6 +13670,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -13275,6 +13708,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -13312,6 +13746,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -13347,6 +13782,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -13382,6 +13818,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -13419,6 +13856,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -13454,6 +13892,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -13489,6 +13928,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -13526,6 +13966,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -13563,6 +14004,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -13598,6 +14040,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -13633,6 +14076,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -13668,6 +14112,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -13703,6 +14148,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -13738,6 +14184,7 @@
        "MOVER-I004",
        "MOVER-L004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -13771,6 +14218,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 6
@@ -13807,6 +14255,7 @@
        "MOVER-T004",
        "MOVER-T008",
        "MOVER-L004",
+       "MOVER-Q009",
        "MOVER-T009"
       ],
       "n_high_threats": 4
@@ -13840,6 +14289,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 4
@@ -13866,7 +14316,8 @@
        "MOVER-M007",
        "MOVER-M009",
        "MOVER-Q003",
-       "MOVER-T004"
+       "MOVER-T004",
+       "MOVER-Q009"
       ],
       "n_high_threats": 3
      },
@@ -13899,6 +14350,7 @@
        "MOVER-T004",
        "MOVER-I004",
        "MOVER-Q006",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 4
@@ -13927,6 +14379,7 @@
        "MOVER-T008",
        "MOVER-I004",
        "MOVER-L004",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 4
@@ -13956,7 +14409,8 @@
        "MOVER-T008",
        "MOVER-I004",
        "MOVER-L004",
-       "MOVER-Q006"
+       "MOVER-Q006",
+       "MOVER-Q009"
       ],
       "n_high_threats": 4
      },
@@ -13985,7 +14439,8 @@
        "MOVER-T008",
        "MOVER-I004",
        "MOVER-L004",
-       "MOVER-Q006"
+       "MOVER-Q006",
+       "MOVER-Q009"
       ],
       "n_high_threats": 4
      },
@@ -14014,7 +14469,8 @@
        "MOVER-T008",
        "MOVER-I004",
        "MOVER-L004",
-       "MOVER-Q006"
+       "MOVER-Q006",
+       "MOVER-Q009"
       ],
       "n_high_threats": 4
      },
@@ -14043,7 +14499,8 @@
        "MOVER-T008",
        "MOVER-I004",
        "MOVER-L004",
-       "MOVER-Q006"
+       "MOVER-Q006",
+       "MOVER-Q009"
       ],
       "n_high_threats": 4
      },
@@ -14075,6 +14532,7 @@
        "MOVER-I004",
        "MOVER-L003",
        "MOVER-L004",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 4
@@ -14102,6 +14560,7 @@
        "MOVER-Q003",
        "MOVER-T004",
        "MOVER-I004",
+       "MOVER-Q009",
        "MOVER-T007"
       ],
       "n_high_threats": 3
@@ -14129,6 +14588,7 @@
        "MOVER-T004",
        "MOVER-L004",
        "MOVER-Q007",
+       "MOVER-Q009",
        "MOVER-T006"
       ],
       "n_high_threats": 3
@@ -14487,6 +14947,46 @@
    "source_date": "2026-12-06",
    "accessed": "2026-12-09",
    "summary": "Any MAP < 65 in the OR: 62% of surgeries; at least 3 readings: 43%; any MAP < 55: 26%; ACES cannot require a duration."
+  },
+  {
+   "id": "EV-1695",
+   "type": "code",
+   "url": "https://github.com/HowieRosier/MOVER_MEDS/blob/fd1cf34602800dd48140df8152b79966add77b31/src/MOVER_MEDS/event_configs.yaml#L438-L444",
+   "title": "MOVER_MEDS 0.1.0 src/MOVER_MEDS/event_configs.yaml (lab block)",
+   "source": "HowieRosier/MOVER_MEDS",
+   "source_date": "2026-12-06",
+   "accessed": "2026-12-19",
+   "summary": "lab: code LAB//{Lab Code}//{Measurement Units} at the collection time; numeric_value is $`Observation Value`::?float64, text_value the result as recorded. No placeholder is excluded."
+  },
+  {
+   "id": "EV-1696",
+   "type": "code",
+   "url": "https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/MOVER/predicates.yaml#L50-L62",
+   "title": "MEDS-DEV datasets/MOVER/predicates.yaml (lab predicates)",
+   "source": "Medical-Event-Data-Standard/MEDS-DEV",
+   "source_date": "2026-12-19",
+   "accessed": "2026-12-19",
+   "summary": "'Codes whose values are placeholders are left out.' abnormally_high_creatinine: LAB//2160-0//mg/dL or LAB//38483-4//MG/DL, value_min 1.3 (exclusive), value_max null."
+  },
+  {
+   "id": "EV-1697",
+   "type": "docs",
+   "url": "https://github.com/HowieRosier/MOVER_MEDS/blob/fd1cf34602800dd48140df8152b79966add77b31/README.md#L651-L661",
+   "title": "MOVER_MEDS 0.1.0 README (deaths are in-hospital only)",
+   "source": "HowieRosier/MOVER_MEDS",
+   "source_date": "2026-12-06",
+   "accessed": "2026-12-19",
+   "summary": "MEDS_DEATH is a discharge disposition of Expired or Coroner, placed at the hospital discharge, 'the only time MOVER gives for it'; 431 events, each at its stay's discharge time."
+  },
+  {
+   "id": "EV-1698",
+   "type": "code",
+   "url": "https://github.com/HowieRosier/MOVER_MEDS/blob/fd1cf34602800dd48140df8152b79966add77b31/src/MOVER_MEDS/event_configs.yaml#L271-L275",
+   "title": "MOVER_MEDS 0.1.0 src/MOVER_MEDS/event_configs.yaml (death block)",
+   "source": "HowieRosier/MOVER_MEDS",
+   "source_date": "2026-12-06",
+   "accessed": "2026-12-19",
+   "summary": "MEDS_DEATH if DISCH_DISP is Expired or Coroner, at the hospital discharge time."
   }
  ]
 }

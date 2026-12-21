@@ -465,3 +465,44 @@ findings:
   supported_by: [EV-0877]
   verification: verified
   date_checked: '2026-12-09'
+- id: INSPECT-Q004
+  title: >-
+    Nearly every decedent has records long after MEDS_DEATH, almost all administrative (60-day observation-period
+    tail, History and Orders Only encounters)
+  statement: >-
+    An aggregate check of an OMOP_MEDS 0.8.0 build (counts below 10 suppressed) found records more than 30 days
+    after MEDS_DEATH for 3,082 of the 3,148 decedents. Of the decedents, more than 30 days after death: the observation-period
+    end (98%), drug-exposure end dates (79%), a visit start (58%), LOINC-coded records (37%) and drug-exposure starts
+    (5%). The records after death sit in administrative encounters: 92% of the observations in 'History' encounters,
+    81% of the diagnoses in 'Orders Only' encounters and 61% of the drug starts in 'Refill' encounters, and 44%
+    of the notes have no visit at all. The LOINC records are note-type codes and observations, not lab results:
+    fewer than 10 decedents have a LOINC lab result after death, and 1.2% have any lab result after death. Clinical
+    records after death are rare: 17 decedents have a clinical visit starting after death, and fewer than 10 a CTPA
+    or an ICU stay. The observation-period end lies exactly 60 days after death for nearly everyone. That is STARR-OMOP's
+    documented rule (death + 60 days, a CDM convention to allow events after death such as final notes). Deaths
+    come from Epic only: the STARR-OMOP technical specification (November 2025) builds the death table from Epic
+    Clarity, the SSA death file is part of the identified dataset only and its column is empty in this release,
+    and every death row has type 32817 (EHR). The STARR 'Death data' page, which describes California death-file
+    and SSA matching, is about STARR's identified data and does not apply to this de-identified release. STARR shifts
+    each patient's dates by one random offset of ±30 days, never zero, the death date included, so date shifting
+    keeps the timeline and cannot put records after a death; death dates are as reliable as Epic's. The risk for
+    tasks is diagnoses in Orders Only encounters after death, which 10-13% of decedents have in the two STARR-OMOP
+    releases: they can trigger or label diagnosis-based tasks. The ICU and CTPA mortality tasks are barely affected.
+  scope: dataset
+  dataset_version: v1.2 (Redivis INSPECT EHR)
+  etl_version: OMOP_MEDS 0.8.0
+  observed_in: [OMOP_MEDS@v0.8.0]
+  tables: [death, observation_period, visit_occurrence, condition_occurrence, drug_exposure, observation, note]
+  tags: ['quality:events-outside-stay', 'structure:stay-definition', 'leakage:death-source']
+  severity: medium
+  affects_tasks: [disease_progression, new_diagnosis]
+  mitigation: >-
+    Do not read records after MEDS_DEATH as survival or as care, and end follow-up at MEDS_DEATH, not at the observation-period
+    end (death + 60 days). For diagnosis-based tasks, drop events dated after MEDS_DEATH before extraction, or exclude
+    triggers and outcomes that fall after a death. Do not widen the uncertainty of death dates beyond their date-only
+    resolution.
+  supported_by: [EV-1699, EV-1700, EV-1701, EV-1702, EV-1719, EV-1720]
+  related:
+  - {id: INSPECT-T001, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-20'

@@ -49,7 +49,7 @@ capabilities:
   caveats: >-
     MEDS_DEATH only for in-hospital deaths (disposition Expired or Coroner), at the discharge time; 431 events of
     430 subjects. No death after discharge is recorded. The paper's 1,023 counts surgery rows.
-  findings: [MOVER-M002, MOVER-Q003, MOVER-T004]
+  findings: [MOVER-M002, MOVER-Q003, MOVER-T004, MOVER-Q009]
   verification: verified
   supported_by: [EV-1026, EV-1025, EV-1027]
 - capability: birth
@@ -178,7 +178,7 @@ capabilities:
     No explicit end marker and no death follow-up. The last event is usually a lab, medication or flowsheet row;
     times after the archive date (2024-01-20, in shifted time) are nulled. After the last discharge absence of events
     is uninformative.
-  findings: [MOVER-M011, MOVER-T007, MOVER-M002]
+  findings: [MOVER-M011, MOVER-T007, MOVER-M002, MOVER-Q009]
   verification: inferred
   supported_by: [EV-1025, EV-1036, EV-1035]
 - capability: creatinine
@@ -187,21 +187,21 @@ capabilities:
   caveats: >-
     Two LOINC codes with differently spelled units; timed at specimen collection (no result time). Threshold > 1.3
     mg/dL in MEDS-DEV.
-  findings: [MOVER-C002, MOVER-T005, MOVER-S006]
+  findings: [MOVER-C002, MOVER-T005, MOVER-S006, MOVER-Q008]
   verification: verified
   supported_by: [EV-1029, EV-1039, EV-1025]
 - capability: potassium
   status: supported-with-caveat
   code_pattern: LAB//2823-3//mmol/L ; LAB//6298-4//MMOL/L
   caveats: Serum/plasma and whole-blood codes; timed at collection.
-  findings: [MOVER-C002, MOVER-T005, MOVER-S006]
+  findings: [MOVER-C002, MOVER-T005, MOVER-S006, MOVER-Q008]
   verification: verified
   supported_by: [EV-1029, EV-1039, EV-1025]
 - capability: sodium
   status: supported-with-caveat
   code_pattern: LAB//2951-2//mmol/L ; LAB//2947-0//MMOL/L
   caveats: Serum/plasma and blood (blood gas, point of care) codes; timed at collection.
-  findings: [MOVER-C002, MOVER-T005, MOVER-S006]
+  findings: [MOVER-C002, MOVER-T005, MOVER-S006, MOVER-Q008]
   verification: verified
   supported_by: [EV-1029, EV-1039, EV-1025]
 - capability: glucose
@@ -210,21 +210,21 @@ capabilities:
   caveats: >-
     Serum/plasma glucose under two unit spellings plus blood glucose; point-of-care glucose also exists in the flowsheets
     under MEASUREMENT// codes (not in the predicate).
-  findings: [MOVER-C002, MOVER-T005, MOVER-S006]
+  findings: [MOVER-C002, MOVER-T005, MOVER-S006, MOVER-Q008]
   verification: verified
   supported_by: [EV-1029, EV-1039, EV-1025, EV-1019]
 - capability: hemoglobin
   status: supported-with-caveat
   code_pattern: LAB//30350-3//G/DL ; LAB//718-7//G/DL
   caveats: Venous-blood hemoglobin (CBC) and blood hemoglobin; timed at collection.
-  findings: [MOVER-C002, MOVER-T005, MOVER-S006]
+  findings: [MOVER-C002, MOVER-T005, MOVER-S006, MOVER-Q008]
   verification: verified
   supported_by: [EV-1029, EV-1039, EV-1025]
 - capability: platelets
   status: supported-with-caveat
   code_pattern: LAB//26515-7//THOUS/MCL
   caveats: Single code; unit THOUS/MCL equals K/uL.
-  findings: [MOVER-C002, MOVER-T005, MOVER-S006]
+  findings: [MOVER-C002, MOVER-T005, MOVER-S006, MOVER-Q008]
   verification: verified
   supported_by: [EV-1029, EV-1039, EV-1025]
 - capability: wbc
@@ -232,7 +232,7 @@ capabilities:
   code_pattern: LAB//33256-9//THOUS/MCL
   caveats: >-
     Single code: leukocyte count corrected for nucleated red cells; unit THOUS/MCL equals K/uL.
-  findings: [MOVER-C002, MOVER-T005, MOVER-S006]
+  findings: [MOVER-C002, MOVER-T005, MOVER-S006, MOVER-Q008]
   verification: verified
   supported_by: [EV-1029, EV-1039, EV-1025]
 - capability: bicarbonate

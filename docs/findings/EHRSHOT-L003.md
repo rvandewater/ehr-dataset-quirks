@@ -50,6 +50,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 - Related: [EHRSHOT-L004](EHRSHOT-L004.md) ([EHRSHOT](../datasets/EHRSHOT.md)) Billing rows without a visit that copy a visit-linked billing row keep their original date under OMOP_MEDS 0.7.0
 - Related: [EHRSHOT-E006](EHRSHOT-E006.md) ([EHRSHOT](../datasets/EHRSHOT.md)) EHRSHOT_OMOP_MEDS.zip was made with meds_etl 0.3.8, which has neither a billing guard nor a midnight rule
+- Related: [EHRSHOT-T008](EHRSHOT-T008.md) ([EHRSHOT](../datasets/EHRSHOT.md)) 60% of inpatient-visit ends lie inside a longer inpatient visit, whose diagnoses then fall 'after discharge'
 - Same problem: [MIMIC-IV-L001](MIMIC-IV-L001.md) ([MIMIC-IV](../datasets/MIMIC-IV.md)) Diagnosis, procedure, DRG and HCPCS codes are billing records made after the stay and carry no assignment time. Billing or discharge-coded diagnoses have no time of their own and are stamped at the end of the stay (or visit).
 
 Other datasets with findings under [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) (17):
@@ -71,7 +72,7 @@ Other datasets with findings under [`leakage:late-timestamped-codes`](../problem
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-E001](K-MIMIC-E001.md) The ji-ch01 conversion stamps diagnoses at admission time, leaking discharge diagnoses
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-L003](OMOP-L003.md) The CDM has two conventions for an unknown time (00:00:00 or NULL); midnight-filled sources leak unless midnight_is_unknown_time is set; [OMOP-L002](OMOP-L002.md) The billing guard cannot move rows without a visit_occurrence_id
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T003](MEDS-DEV-T003.md) prediction_time is inclusive: a prediction at a discharge timestamp may use everything stamped at that timestamp
-- *This dataset*: [EHRSHOT-L005](EHRSHOT-L005.md), [EHRSHOT-L004](EHRSHOT-L004.md), [EHRSHOT-E006](EHRSHOT-E006.md)
+- *This dataset*: [EHRSHOT-L005](EHRSHOT-L005.md), [EHRSHOT-L004](EHRSHOT-L004.md), [EHRSHOT-T008](EHRSHOT-T008.md), [EHRSHOT-E006](EHRSHOT-E006.md)
 
 Other datasets with findings under [`leakage:label-in-codes`](../problems/leakage/label-in-codes.md) (15):
 

@@ -1,6 +1,6 @@
 {
  "generated_from": "data/",
- "last_checked": "2026-12-10",
+ "last_checked": "2026-12-20",
  "site": "https://www.rpvandewater.com/ehr-dataset-quirks/",
  "statuses": [
   "affected",
@@ -2736,7 +2736,8 @@
     "findings": [
      "NWICU-L003",
      "NWICU-C003",
-     "NWICU-C007"
+     "NWICU-C007",
+     "NWICU-Q004"
     ],
     "worst_severity": "high"
    },
@@ -2744,6 +2745,7 @@
     "status": "affected",
     "findings": [
      "NWICU-M008",
+     "NWICU-Q004",
      "NWICU-Q001",
      "NWICU-Q002",
      "NWICU-E005"
@@ -2828,6 +2830,7 @@
     "findings": [
      "NWICU-M005",
      "NWICU-C005",
+     "NWICU-Q004",
      "NWICU-E004",
      "NWICU-S006",
      "NWICU-S007",
@@ -3242,7 +3245,8 @@
     "status": "affected",
     "findings": [
      "MOVER-M002",
-     "MOVER-Q003"
+     "MOVER-Q003",
+     "MOVER-Q009"
     ],
     "worst_severity": "high"
    },
@@ -3463,7 +3467,8 @@
      "MOVER-C003",
      "MOVER-C007",
      "MOVER-C006",
-     "MOVER-Q005"
+     "MOVER-Q005",
+     "MOVER-Q008"
     ],
     "worst_severity": "medium"
    },
@@ -3476,8 +3481,10 @@
      "MOVER-Q002",
      "MOVER-Q003",
      "MOVER-Q005",
+     "MOVER-Q008",
      "MOVER-Q006",
      "MOVER-Q007",
+     "MOVER-Q009",
      "MOVER-I004"
     ],
     "worst_severity": "medium"
@@ -3496,7 +3503,8 @@
     "status": "affected",
     "findings": [
      "MOVER-M005",
-     "MOVER-Q006"
+     "MOVER-Q006",
+     "MOVER-Q009"
     ],
     "worst_severity": "medium"
    },
@@ -3562,6 +3570,7 @@
    "meds-dev:predicates": {
     "status": "affected",
     "findings": [
+     "MOVER-Q008",
      "MOVER-S001",
      "MOVER-S004",
      "MOVER-S006"
@@ -5354,6 +5363,7 @@
      "EHRSHOT-L003",
      "EHRSHOT-L005",
      "EHRSHOT-L004",
+     "EHRSHOT-T008",
      "EHRSHOT-E006"
     ],
     "worst_severity": "high"
@@ -5375,7 +5385,8 @@
    "leakage:death-source": {
     "status": "affected",
     "findings": [
-     "EHRSHOT-M006"
+     "EHRSHOT-M006",
+     "EHRSHOT-Q004"
     ],
     "worst_severity": "high"
    },
@@ -5602,9 +5613,10 @@
    "quality:events-outside-stay": {
     "status": "affected",
     "findings": [
-     "EHRSHOT-T006"
+     "EHRSHOT-T006",
+     "EHRSHOT-Q004"
     ],
-    "worst_severity": "low"
+    "worst_severity": "medium"
    },
    "quality:documentation-drift": {
     "status": "affected",
@@ -5623,7 +5635,9 @@
      "EHRSHOT-T003",
      "EHRSHOT-T004",
      "EHRSHOT-T002",
-     "EHRSHOT-C007"
+     "EHRSHOT-T008",
+     "EHRSHOT-C007",
+     "EHRSHOT-Q004"
     ],
     "worst_severity": "high"
    },
@@ -5723,7 +5737,8 @@
    "leakage:death-source": {
     "status": "affected",
     "findings": [
-     "INSPECT-T001"
+     "INSPECT-T001",
+     "INSPECT-Q004"
     ],
     "worst_severity": "high"
    },
@@ -5924,7 +5939,11 @@
     "status": "not-assessed"
    },
    "quality:events-outside-stay": {
-    "status": "not-assessed"
+    "status": "affected",
+    "findings": [
+     "INSPECT-Q004"
+    ],
+    "worst_severity": "medium"
    },
    "quality:documentation-drift": {
     "status": "affected",
@@ -5941,7 +5960,8 @@
     "findings": [
      "INSPECT-T002",
      "INSPECT-T003",
-     "INSPECT-T004"
+     "INSPECT-T004",
+     "INSPECT-Q004"
     ],
     "worst_severity": "high"
    },

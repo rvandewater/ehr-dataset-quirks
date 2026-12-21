@@ -50,6 +50,7 @@ Limits these capabilities for defining tasks on this dataset:
 ## The same problem elsewhere
 
 - Related: [MOVER-T003](MOVER-T003.md) ([MOVER](../datasets/MOVER.md)) Visit diagnoses, complication records and the ICU flag have no time; the ETL places them at the stay's discharge
+- Related: [MOVER-Q009](MOVER-Q009.md) ([MOVER](../datasets/MOVER.md)) 70% of decedents have labs or medication orders after MEDS_DEATH, up to a month later
 
 Other datasets with findings under [`time:ties-ordering`](../problems/time/ties-ordering.md) (17):
 

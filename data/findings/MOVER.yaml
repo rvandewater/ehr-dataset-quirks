@@ -916,3 +916,66 @@ findings:
   supported_by: [EV-1029, EV-1024]
   verification: verified
   date_checked: '2026-12-09'
+- id: MOVER-Q008
+  title: >-
+    Lab results keep Epic's 9999999 placeholder as a number; MEDS-DEV's high-value lab predicates count it as abnormal
+  statement: >-
+    The ETL parses patient_labs' Observation Value as the numeric_value and excludes no placeholder. The released
+    aggregates match Epic's placeholder 9999999 for non-numeric results (which ALOTT-MEDS removes) kept as a number.
+    Released code summaries of a full 0.1.0 build (codes in at least 20 subjects) show it on the lab codes MEDS-DEV
+    uses: means of 1e3 to 7e4 against physiological medians (serum creatinine median 0.8 mg/dL, mean 3.0e4) and
+    standard deviations of 1e5 to 9e5. A mixture with 9,999,999 reproduces both, which puts an estimated 0.02-0.75%
+    of the results at the placeholder (about 0.75% of serum potassium, 0.54% of platelets, 0.3% of creatinine and
+    WBC). Predicates with only a lower bound (abnormally_high_creatinine, abnormally_high_wbc, lab_hyperkalemia_*)
+    count these rows as abnormally high. The 'any result' predicates with value_min 0 (sodium, potassium, glucose,
+    hemoglobin, platelets) count them as results. These are the triggers of the next_result tasks, so each placeholder
+    becomes a sample: positive for hyperkalemia, negative for the low-value tasks. Predicates for low values have
+    an upper bound and are not affected. The predicates file leaves out codes whose values are all placeholders,
+    but these codes mix real results and placeholders.
+  scope: etl
+  dataset_version: EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+  etl_version: 0.1.0
+  observed_in: [MOVER_MEDS@0.1.0]
+  tables: [patient_labs]
+  tags: ['coding:value-conventions', 'quality:known-errors', 'meds-dev:predicates']
+  severity: medium
+  affects_tasks: [abnormal_lab/blood_chemistry/elevated_creatinine, abnormal_lab/cbc/leukocytosis, abnormal_lab/blood_chemistry/hyperkalemia,
+    abnormal_lab/blood_chemistry/hyponatremia, abnormal_lab/blood_chemistry/hypoglycemia, abnormal_lab/cbc/anemia,
+    abnormal_lab/cbc/thrombocytopenia]
+  mitigation: >-
+    Give every lab predicate an upper bound far above physiology and below the placeholder (for example value_max
+    100000, inclusive), or set 9999999 to null in the ETL and keep the text, as ALOTT-MEDS does.
+  supported_by: [EV-1691, EV-1695, EV-1696, EV-1694]
+  related:
+  - {id: MOVER-S006, relation: related_to}
+  - {id: MOVER-Q005, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-19'
+- id: MOVER-Q009
+  title: 70% of decedents have labs or medication orders after MEDS_DEATH, up to a month later
+  statement: >-
+    An aggregate check of the full 0.1.0 build (counts below 10 suppressed) found that 303 of 430 subjects with
+    MEDS_DEATH have events more than a day after it, a median of 14 days later. These are labs (40% of decedents),
+    medication order ends (40%) and starts (30%), procedure events (9%) and medication administrations (6%). Beyond
+    30 days only labs remain (15%). Fewer than 10 decedents have a later admission or OR entry. MEDS_DEATH is a
+    discharge disposition of Expired or Coroner placed at the stay's discharge, the only time MOVER gives for it,
+    so the gap is in the source records, not a wrong time column. The cause is undocumented: a discharge time earlier
+    than the last care, dates shifted differently per table, and records linked to the wrong patient would all produce
+    it. MEDS_DEATH is therefore not the end of a MOVER record.
+  scope: dataset
+  dataset_version: EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+  etl_version: 0.1.0
+  observed_in: [MOVER_MEDS@0.1.0]
+  tables: [patient_information, patient_labs, patient_medications]
+  tags: ['quality:events-outside-stay', 'quality:known-errors', 'leakage:death-source']
+  severity: low
+  mitigation: >-
+    Do not treat MEDS_DEATH as the end of the record; when a window follows a death, ignore the events after it
+    rather than reading them as survival.
+  supported_by: [EV-1697, EV-1698]
+  related:
+  - {id: MOVER-T004, relation: related_to}
+  - {id: MOVER-Q006, relation: related_to}
+  - {id: MOVER-M002, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-19'

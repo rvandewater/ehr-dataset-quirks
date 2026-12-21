@@ -16,11 +16,11 @@ Ways in which information from after the prediction time, or the label itself, c
 
 | Problem | What it is | Findings | Datasets affected |
 |---|---|---|---|
-| [Codes recorded after the fact](leakage/late-timestamped-codes.md)<br>`leakage:late-timestamped-codes` | Diagnosis, billing, DRG or procedure codes that are assigned after the care they describe but can be used as features. | 37 | 18 |
+| [Codes recorded after the fact](leakage/late-timestamped-codes.md)<br>`leakage:late-timestamped-codes` | Diagnosis, billing, DRG or procedure codes that are assigned after the care they describe but can be used as features. | 38 | 18 |
 | [Events stamped at the end of the stay](leakage/end-of-stay-timestamp.md)<br>`leakage:end-of-stay-timestamp` | Events that the dataset or the ETL places at discharge, at midnight or at the end of the stay and that summarise the stay. | 35 | 18 |
 | [Outcome information in admission-time or static rows](leakage/outcome-in-static.md)<br>`leakage:outcome-in-static` | Death flags, discharge disposition, length of stay or similar outcome fields stored on the admission or patient row. | 16 | 11 |
 | [Label derivable from a code](leakage/label-in-codes.md)<br>`leakage:label-in-codes` | A task label can be read directly from a code that is present at or before the prediction time. | 43 | 16 |
-| [Source and completeness of death information](leakage/death-source.md)<br>`leakage:death-source` | Where death information comes from, whether out-of-hospital deaths are recorded, and until when. | 63 | 20 |
+| [Source and completeness of death information](leakage/death-source.md)<br>`leakage:death-source` | Where death information comes from, whether out-of-hospital deaths are recorded, and until when. | 66 | 20 |
 | [Static fields computed with future information](leakage/future-info-static.md)<br>`leakage:future-info-static` | Demographic or static fields whose value depends on events later than the prediction time. | 13 | 12 |
 | [Split leakage and patient overlap](leakage/split.md)<br>`leakage:split` | The same person on both sides of a split, through stay-level splits, several IDs per person, or overlap between datasets. | 23 | 13 |
 | [Cohort selected on future information](leakage/cohort-selection.md)<br>`leakage:cohort-selection` | Membership of the released cohort depends on what happened to the patient later. | 13 | 8 |
@@ -71,7 +71,7 @@ Which vocabularies identify events, how they change within a dataset, and how va
 | [ICD versions and national variants](coding/icd-version-mix.md)<br>`coding:icd-version-mix` | Diagnosis and procedure codes in more than one ICD version or in a national variant. | 15 | 14 |
 | [Standard vocabularies](coding/standard-vocab.md)<br>`coding:standard-vocab` | Whether LOINC, SNOMED CT, RxNorm, ATC or OMOP concepts are available, and how completely. | 55 | 20 |
 | [Free text and non-English content used as codes](coding/free-text.md)<br>`coding:free-text` | Free-text or semi-structured fields used as codes, and content in languages other than English. | 40 | 16 |
-| [Value conventions](coding/value-conventions.md)<br>`coding:value-conventions` | Value encodings that need care, such as categorical values as numbers, numbers as text, rates versus amounts. | 94 | 21 |
+| [Value conventions](coding/value-conventions.md)<br>`coding:value-conventions` | Value encodings that need care, such as categorical values as numbers, numbers as text, rates versus amounts. | 96 | 21 |
 
 ## [Data quality](quality/index.md)
 
@@ -79,10 +79,10 @@ Documented errors and changes of source system or practice within the data perio
 
 | Problem | What it is | Findings | Datasets affected |
 |---|---|---|---|
-| [Known data errors](quality/known-errors.md)<br>`quality:known-errors` | Documented data errors such as implausible values, duplicates, inconsistent records. | 100 | 18 |
+| [Known data errors](quality/known-errors.md)<br>`quality:known-errors` | Documented data errors such as implausible values, duplicates, inconsistent records. | 103 | 18 |
 | [Change of source system or practice](quality/source-system-change.md)<br>`quality:source-system-change` | A change of EHR or ICU system, or of recording practice, within the data period. | 19 | 7 |
 | [Limits of synthetic data](quality/synthetic-fidelity.md)<br>`quality:synthetic-fidelity` | What a synthetic dataset's generator does not preserve from real records. | 13 | 2 |
-| [Events outside the stay or after death](quality/events-outside-stay.md)<br>`quality:events-outside-stay` | Events recorded before admission, after discharge or after death. | 24 | 14 |
+| [Events outside the stay or after death](quality/events-outside-stay.md)<br>`quality:events-outside-stay` | Events recorded before admission, after discharge or after death. | 27 | 15 |
 | [Documentation disagrees with data or code](quality/documentation-drift.md)<br>`quality:documentation-drift` | Official documentation, papers and code disagree with each other or with the released data. | 55 | 16 |
 
 ## [Structure](structure/index.md)
@@ -91,7 +91,7 @@ How patients, admissions and stays are defined and linked.
 
 | Problem | What it is | Findings | Datasets affected |
 |---|---|---|---|
-| [Definition of patients, admissions and stays](structure/stay-definition.md)<br>`structure:stay-definition` | How patients, hospital admissions and ICU stays are defined, and how transfers and readmissions are represented. | 78 | 21 |
+| [Definition of patients, admissions and stays](structure/stay-definition.md)<br>`structure:stay-definition` | How patients, hospital admissions and ICU stays are defined, and how transfers and readmissions are represented. | 81 | 21 |
 
 ## [ETL particulars](etl/index.md)
 
@@ -110,7 +110,7 @@ Properties of the dataset's MEDS-DEV entry: which tasks list it and how its pred
 | Problem | What it is | Findings | Datasets affected |
 |---|---|---|---|
 | [MEDS-DEV task support](meds-dev/task-support.md)<br>`meds-dev:task-support` | Which MEDS-DEV tasks list the dataset, which do not, and why. | 109 | 21 |
-| [MEDS-DEV predicates](meds-dev/predicates.md)<br>`meds-dev:predicates` | Predicate definitions that are approximate, dataset-specific or risky. | 72 | 19 |
+| [MEDS-DEV predicates](meds-dev/predicates.md)<br>`meds-dev:predicates` | Predicate definitions that are approximate, dataset-specific or risky. | 74 | 19 |
 
 ## [Identity and versions](identity/index.md)
 

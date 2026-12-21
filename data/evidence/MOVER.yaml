@@ -405,3 +405,45 @@ evidence:
   summary: >-
     Any MAP < 65 in the OR: 62% of surgeries; at least 3 readings: 43%; any MAP < 55: 26%; ACES cannot require a
     duration.
+- id: EV-1695
+  type: code
+  url: >-
+    https://github.com/HowieRosier/MOVER_MEDS/blob/fd1cf34602800dd48140df8152b79966add77b31/src/MOVER_MEDS/event_configs.yaml#L438-L444
+  title: MOVER_MEDS 0.1.0 src/MOVER_MEDS/event_configs.yaml (lab block)
+  source: HowieRosier/MOVER_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-19'
+  summary: >-
+    lab: code LAB//{Lab Code}//{Measurement Units} at the collection time; numeric_value is $`Observation Value`::?float64,
+    text_value the result as recorded. No placeholder is excluded.
+- id: EV-1696
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/MOVER/predicates.yaml#L50-L62
+  title: MEDS-DEV datasets/MOVER/predicates.yaml (lab predicates)
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-19'
+  accessed: '2026-12-19'
+  summary: >-
+    'Codes whose values are placeholders are left out.' abnormally_high_creatinine: LAB//2160-0//mg/dL or LAB//38483-4//MG/DL,
+    value_min 1.3 (exclusive), value_max null.
+- id: EV-1697
+  type: docs
+  url: >-
+    https://github.com/HowieRosier/MOVER_MEDS/blob/fd1cf34602800dd48140df8152b79966add77b31/README.md#L651-L661
+  title: MOVER_MEDS 0.1.0 README (deaths are in-hospital only)
+  source: HowieRosier/MOVER_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-19'
+  summary: >-
+    MEDS_DEATH is a discharge disposition of Expired or Coroner, placed at the hospital discharge, 'the only time
+    MOVER gives for it'; 431 events, each at its stay's discharge time.
+- id: EV-1698
+  type: code
+  url: >-
+    https://github.com/HowieRosier/MOVER_MEDS/blob/fd1cf34602800dd48140df8152b79966add77b31/src/MOVER_MEDS/event_configs.yaml#L271-L275
+  title: MOVER_MEDS 0.1.0 src/MOVER_MEDS/event_configs.yaml (death block)
+  source: HowieRosier/MOVER_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-19'
+  summary: MEDS_DEATH if DISCH_DISP is Expired or Coroner, at the hospital discharge time.

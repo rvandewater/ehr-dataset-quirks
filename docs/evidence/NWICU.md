@@ -8,7 +8,7 @@ description: Evidence records for NWICU.
 
 # Evidence: NWICU
 
-38 records for [NWICU](../datasets/NWICU.md). Dates are those of the source and of access.
+42 records for [NWICU](../datasets/NWICU.md). Dates are those of the source and of access.
 
 ### EV-0942 · Northwestern ICU (NWICU) database v0.1.0, PhysioNet project page { #EV-0942 }
 
@@ -313,3 +313,35 @@ Used by: [NWICU](../datasets/NWICU.md) not affected by [Differences between ETL 
 Trigger hospital_discharge; target window is a fixed 1,065 days after a 30-day gap; no predicate requires the subject's record to extend to the window end.
 
 Used by: supports [NWICU-S004](../findings/NWICU-S004.md) (Multi-year outcome windows are listed although observed follow-up after the first event rarely exceeds two years); [NWICU](../datasets/NWICU.md) provides [End of record and censoring](../capabilities/end_of_record.md)
+
+### EV-1691 · MEDS-DEV issue #685 (open): MOVER and NWICU: Epic's 9999999 non-numeric placeholder counts as an abnormally high lab result (predicates without value_max) { #EV-1691 }
+
+*issue* · Medical-Event-Data-Standard/MEDS-DEV, dated 2026-12-19 · accessed 2026-12-19 · <https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/685>
+
+Released aggregates (codes in at least 20 subjects; 5th/95th percentiles only with at least 20 subjects in the tail) per affected MOVER and NWICU code. The mean and SD both match a share of results at 9,999,999 (estimates, not counts). Lists the affected predicates and tasks and proposes a value_max or an ETL-side null.
+
+Used by: supports [NWICU-Q004](../findings/NWICU-Q004.md) (Lab valuenum keeps Epic's 9999999 placeholder; MEDS-DEV's high creatinine and WBC predicates count it as abnormal); supports [MOVER-Q008](../findings/MOVER-Q008.md) (Lab results keep Epic's 9999999 placeholder as a number; MEDS-DEV's high-value lab predicates count it as abnormal)
+
+### EV-1692 · NWICU_MEDS 1.2.0 src/NWICU_MEDS/messy.yaml (lab block) { #EV-1692 }
+
+*code* · rvandewater/NWICU_MEDS, dated 2026-11-20 · accessed 2026-12-19 · <https://github.com/rvandewater/NWICU_MEDS/blob/bc93a9ed53c187b469c6984cf4e0ad9bf6ffb794/src/NWICU_MEDS/messy.yaml#L182-L188>
+
+lab: code LAB//{itemid}//{unit} at charttime; numeric_value $valuenum, text_value $value. No placeholder is excluded.
+
+Used by: supports [NWICU-Q004](../findings/NWICU-Q004.md) (Lab valuenum keeps Epic's 9999999 placeholder; MEDS-DEV's high creatinine and WBC predicates count it as abnormal)
+
+### EV-1693 · MEDS-DEV datasets/NWICU/predicates.yaml (creatinine predicates) { #EV-1693 }
+
+*code* · Medical-Event-Data-Standard/MEDS-DEV, dated 2026-12-19 · accessed 2026-12-19 · <https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/NWICU/predicates.yaml#L22-L28>
+
+abnormally_high_creatinine_1 is LAB//100002//mg/dL with value_min 1.3 (exclusive) and value_max null.
+
+Used by: supports [NWICU-Q004](../findings/NWICU-Q004.md) (Lab valuenum keeps Epic's 9999999 placeholder; MEDS-DEV's high creatinine and WBC predicates count it as abnormal)
+
+### EV-1694 · ALOTT_MEDS 0.2.0 src/ALOTT_MEDS/event_configs.yaml (lab_result numeric_value) { #EV-1694 }
+
+*code* · rvandewater/ALOTT_MEDS, dated 2026-11-21 · accessed 2026-12-19 · <https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/src/ALOTT_MEDS/event_configs.yaml#L328>
+
+Another Epic Clarity ETL sets the placeholder to null: numeric_value '$ORD_NUM_VALUE::?float64 if $ORD_NUM_VALUE::?float64 != 9999999'.
+
+Used by: supports [NWICU-Q004](../findings/NWICU-Q004.md) (Lab valuenum keeps Epic's 9999999 placeholder; MEDS-DEV's high creatinine and WBC predicates count it as abnormal); supports [MOVER-Q008](../findings/MOVER-Q008.md) (Lab results keep Epic's 9999999 placeholder as a number; MEDS-DEV's high-value lab predicates count it as abnormal)

@@ -199,7 +199,7 @@ capabilities:
     Lab item 100002, one code with unit mg/dL in MEDS-DEV (threshold > 1.3 mg/dL). Timed at specimen collection
     in 1.2.0; codes will be renamed LAB//RESULT//... in the next release. NULL-unit rows excluded. Specimen (serum
     vs other) is not in the code; d_labitems.fluid is not carried. No elevated-creatinine task lists NWICU.
-  findings: [NWICU-T005, NWICU-E004, NWICU-S007, NWICU-C003]
+  findings: [NWICU-T005, NWICU-E004, NWICU-S007, NWICU-C003, NWICU-Q004]
   verification: verified
   supported_by: [EV-0949, EV-0957, EV-0948, EV-0956]
 - capability: potassium
@@ -251,7 +251,7 @@ capabilities:
   status: supported-with-caveat
   code_pattern: LAB//100016//{10ˆ3/µL|K/UL|K/µL|k/cu mm|k/mcL|x10E3/uL}
   caveats: Lab item 100016 under the same six unit spellings as platelets; threshold > 11.
-  findings: [NWICU-C003, NWICU-T005, NWICU-S007]
+  findings: [NWICU-C003, NWICU-T005, NWICU-S007, NWICU-Q004]
   verification: verified
   supported_by: [EV-0949, EV-0957, EV-0948]
 - capability: bicarbonate

@@ -52,20 +52,21 @@ Limits these capabilities for defining tasks on this dataset:
 
 - Related: [K-MIMIC-L002](K-MIMIC-L002.md) ([Synthetic K-MIMIC](../datasets/K-MIMIC.md)) Every deceased subject has events after the death time
 
-Other datasets with findings under [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) (13):
+Other datasets with findings under [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) (14):
 
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-L011](MIMIC-III-L011.md) Organ-donor accounts are extra admissions after death whose free-text diagnosis names them; [MIMIC-III-Q001](MIMIC-III-Q001.md) Admissions contain administrative time errors: discharge before admission and death before admission
 - [HiRID](../datasets/HiRID.md): [HiRID-T008](HiRID-T008.md) About 9,300 stays have observations before admissiontime; cumulative variables can start at noon
 - [SICdb](../datasets/SICdb.md): [SICdb-T011](SICdb-T011.md) Lab results reach outside the case: pre-admission labs, results after case close, and repeats across a patient's cases
 - [NWICU](../datasets/NWICU.md): [NWICU-T007](NWICU-T007.md) deathtime and dischtime of a fatal admission may differ, so death and the EXPIRED discharge are not always simultaneous; [NWICU-T006](NWICU-T006.md) Deaths known only from patients.dod are placed at 00:00:00 of the death date
 - [INSPIRE](../datasets/INSPIRE.md): [INSPIRE-L003](INSPIRE-L003.md) HOSPITAL_DISCHARGE was the top feature inside ICU stays in a MEDS-DEV audit because ICU stays are mislinked; [INSPIRE-Q003](INSPIRE-Q003.md) 81,950 diagnosis rows are exact duplicates; 2,212 diagnosis rows are dated after the patient's death
-- [MOVER](../datasets/MOVER.md): [MOVER-M005](MOVER-M005.md) 3,419 surgeries of 1,972 cohort patients have labs, medications or events but no row in patient_information; [MOVER-Q006](MOVER-Q006.md) Events exist outside hospital stays: 1.9% of flowsheet events, outpatient labs and medications
+- [MOVER](../datasets/MOVER.md): [MOVER-M005](MOVER-M005.md) 3,419 surgeries of 1,972 cohort patients have labs, medications or events but no row in patient_information; [MOVER-Q006](MOVER-Q006.md) Events exist outside hospital stays: 1.9% of flowsheet events, outpatient labs and medications; [MOVER-Q009](MOVER-Q009.md) 70% of decedents have labs or medication orders after MEDS_DEATH, up to a month later
 - [MC-MED](../datasets/MC-MED.md): [MC-MED-L007](MC-MED-L007.md) Events occur after MEDS_DEATH and after the reconstructed discharge
 - [CDSL](../datasets/CDSL.md): [CDSL-L002](CDSL-L002.md) Death is stamped at 00:00 of the discharge date: before the ICU discharge and before the last day's events; [CDSL-T002](CDSL-T002.md) Hospital admission and discharge are dates only and sit at 00:00; ED, ICU, vital and imaging events have a time of day
 - [ALOTT](../datasets/ALOTT.md): [ALOTT-T003](ALOTT-T003.md) Labs and orders carry only a date: the ETL places orders and results at 23:59:59 of that day; [ALOTT-T006](ALOTT-T006.md) ICU stays have only a start and an end time (no unit); some ICU stamps precede the hospital admission; [ALOTT-S004](ALOTT-S004.md) ICU-transfer and ICU tasks list ALOTT, but a third of the negatives have an ICU stamp just before admission
 - [PIC](../datasets/PICdb.md): [PICdb-L006](PICdb-L006.md) Most ICU admissions are stamped before their hospital admission, which breaks ICU-transfer task logic; [PICdb-T003](PICdb-T003.md) Some newborn admissions start up to a day before the recorded time of birth
 - [Zigong](../datasets/Zigong.md): [Zigong-L010](Zigong-L010.md) Prescriptions are not bounded by discharge: orders can follow HOSPITAL_DISCHARGE and MEDS_DEATH; [Zigong-T007](Zigong-T007.md) Events before admission are kept down to about 24 h; later-than-discharge labs and nursing rows are dropped
-- [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-T006](EHRSHOT-T006.md) Events before birth are moved to after birth in the official release
+- [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-Q004](EHRSHOT-Q004.md) Nearly every decedent has records long after MEDS_DEATH, almost all administrative (60-day observation-period tail, History and Orders Only encounters); [EHRSHOT-T006](EHRSHOT-T006.md) Events before birth are moved to after birth in the official release
+- [INSPECT](../datasets/INSPECT.md): [INSPECT-Q004](INSPECT-Q004.md) Nearly every decedent has records long after MEDS_DEATH, almost all administrative (60-day observation-period tail, History and Orders Only encounters)
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-T009](MEDS-DEV-T009.md) Repeated triggers (every/until) run to the end of the record when no 'until' event follows
 - *This dataset*: [K-MIMIC-L002](K-MIMIC-L002.md)
 

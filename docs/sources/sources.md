@@ -1034,7 +1034,7 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
 
 ## NWICU
 
-??? note "48 sources"
+??? note "52 sources"
 
     - *landing-page* [physionet.org/content/nwicu-northwestern-icu/0.1.0](https://physionet.org/content/nwicu-northwestern-icu/0.1.0/): Northwestern ICU (NWICU) database v0.1.0, PhysioNet project page
     - *code* [rvandewater/NWICU_MEDS@00f55f9: src/NWICU_MEDS/messy.yaml#L47-L132](https://github.com/rvandewater/NWICU_MEDS/blob/00f55f94aceec746d1c30c5efce0e2c6c07953f7/src/NWICU_MEDS/messy.yaml#L47-L132): src/NWICU_MEDS/messy.yaml, admissions block
@@ -1084,6 +1084,10 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
     - *code* [Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/new_diagnosis/after_discharge_30d_blackout/heart_failure_1095d.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/new_diagnosis/after_discharge_30d_blackout/heart_failure_1095d.yaml): MEDS-DEV task new_diagnosis/after_discharge_30d_blackout/heart_failure_1095d
     - *code* [Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/mortality/post_discharge/32d.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/post_discharge/32d.yaml): MEDS-DEV task mortality/post_discharge/32d
     - *code* [Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/icu_transfer/in_hospital/first_24h.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/icu_transfer/in_hospital/first_24h.yaml): MEDS-DEV task icu_transfer/in_hospital/first_24h
+    - *issue* [Medical-Event-Data-Standard/MEDS-DEV#685](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/685): MEDS-DEV issue #685 (open): MOVER and NWICU: Epic's 9999999 non-numeric placeholder counts as an abnormally high lab result (predicates without value_max)
+    - *code* [rvandewater/NWICU_MEDS@bc93a9e: src/NWICU_MEDS/messy.yaml#L182-L188](https://github.com/rvandewater/NWICU_MEDS/blob/bc93a9ed53c187b469c6984cf4e0ad9bf6ffb794/src/NWICU_MEDS/messy.yaml#L182-L188): NWICU_MEDS 1.2.0 src/NWICU_MEDS/messy.yaml (lab block)
+    - *code* [Medical-Event-Data-Standard/MEDS-DEV@a12e9f3: src/MEDS_DEV/datasets/NWICU/predicates.yaml#L22-L28](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/NWICU/predicates.yaml#L22-L28): MEDS-DEV datasets/NWICU/predicates.yaml (creatinine predicates)
+    - *code* [rvandewater/ALOTT_MEDS@c040534: src/ALOTT_MEDS/event_configs.yaml#L328](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/src/ALOTT_MEDS/event_configs.yaml#L328): ALOTT_MEDS 0.2.0 src/ALOTT_MEDS/event_configs.yaml (lab_result numeric_value)
 
 ## INSPIRE
 
@@ -1134,7 +1138,7 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
 
 ## MOVER
 
-??? note "38 sources"
+??? note "42 sources"
 
     - *landing-page* [web.archive.org/web/20261202111341/https://mover.ics.uci.edu/index.html](https://web.archive.org/web/20261202111341/https://mover.ics.uci.edu/index.html): MOVER home page, mover.ics.uci.edu (Internet Archive capture of 2026-12-02)
     - *landing-page* [web.archive.org/web/20240710050600/https://mover.ics.uci.edu/download.html](https://web.archive.org/web/20240710050600/https://mover.ics.uci.edu/download.html): MOVER download page with the 'UCI-OR Data UCI Agreement' (Internet Archive capture of 2024-07-10)
@@ -1174,6 +1178,10 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
     - *pr* [Medical-Event-Data-Standard/MEDS-DEV#416](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/416): MEDS-DEV PR #416 (merged): Add the MOVER dataset and perioperative tasks
     - *issue* [Medical-Event-Data-Standard/MEDS-DEV#431](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/431): MEDS-DEV issue #431 (open): Severe variant of the intraoperative hypotension task (MAP &lt; 55 mmHg)
     - *pr* [Medical-Event-Data-Standard/MEDS-DEV#419](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/419): MEDS-DEV PR #419 (merged): Unlist datasets from tasks with fewer than 10 positives or negatives in a split
+    - *code* [HowieRosier/MOVER_MEDS@fd1cf34: src/MOVER_MEDS/event_configs.yaml#L438-L444](https://github.com/HowieRosier/MOVER_MEDS/blob/fd1cf34602800dd48140df8152b79966add77b31/src/MOVER_MEDS/event_configs.yaml#L438-L444): MOVER_MEDS 0.1.0 src/MOVER_MEDS/event_configs.yaml (lab block)
+    - *code* [Medical-Event-Data-Standard/MEDS-DEV@a12e9f3: src/MEDS_DEV/datasets/MOVER/predicates.yaml#L50-L62](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/MOVER/predicates.yaml#L50-L62): MEDS-DEV datasets/MOVER/predicates.yaml (lab predicates)
+    - *docs* [HowieRosier/MOVER_MEDS@fd1cf34: README.md#L651-L661](https://github.com/HowieRosier/MOVER_MEDS/blob/fd1cf34602800dd48140df8152b79966add77b31/README.md#L651-L661): MOVER_MEDS 0.1.0 README (deaths are in-hospital only)
+    - *code* [HowieRosier/MOVER_MEDS@fd1cf34: src/MOVER_MEDS/event_configs.yaml#L271-L275](https://github.com/HowieRosier/MOVER_MEDS/blob/fd1cf34602800dd48140df8152b79966add77b31/src/MOVER_MEDS/event_configs.yaml#L271-L275): MOVER_MEDS 0.1.0 src/MOVER_MEDS/event_configs.yaml (death block)
 
 ## MC-MED
 
@@ -1708,7 +1716,7 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
 
 ## EHRSHOT
 
-??? note "37 sources"
+??? note "45 sources"
 
     - *paper* [arxiv.org/html/2307.02028v3](https://arxiv.org/html/2307.02028v3): Wornow et al., EHRSHOT: An EHR Benchmark for Few-Shot Evaluation of Foundation Models (arXiv 2307.02028v3)
     - *issue* [som-shahlab/ehrshot-benchmark#27](https://github.com/som-shahlab/ehrshot-benchmark/issues/27): ehrshot-benchmark #27 (splits ratio)
@@ -1747,6 +1755,14 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
     - *docs* [rvandewater/OMOP_MEDS@5115be6: docs/convert/visits.md](https://github.com/rvandewater/OMOP_MEDS/blob/5115be6cbe7d6af61c122529679ba5a5bc7f6522/docs/convert/visits.md): OMOP_MEDS docs: visits (v0.7.0)
     - *paper* [arxiv.org/abs/2003.10534](https://arxiv.org/abs/2003.10534): Datta et al., A new paradigm for accelerating clinical data science at Stanford Medicine (STARR-OMOP), arXiv 2003.10534 (abstract only)
     - *landing-page* [api.datacite.org/dois/10.57761/0gv9-nd83](https://api.datacite.org/dois/10.57761/0gv9-nd83): DataCite record for DOI 10.57761/0gv9-nd83 (EHRSHOT, Redivis, 2025)
+    - *docs* [starr.stanford.edu/data-types/death-data](https://starr.stanford.edu/data-types/death-data): STARR: Death data
+    - *docs* [susom.github.io/starr-oncology-data-lake-arpah/omop_data_dict/omop_data_dict_...](https://susom.github.io/starr-oncology-data-lake-arpah/omop_data_dict/omop_data_dict_5.3/death.html): STARR-OMOP data dictionary (CDM 5.3), death table
+    - *code* [rvandewater/OMOP_MEDS@d29bc17: src/OMOP_MEDS/pre_meds_utils.py#L824-L831](https://github.com/rvandewater/OMOP_MEDS/blob/d29bc179bd31fb1f318eb9fb3edcb2a4b0c63b68/src/OMOP_MEDS/pre_meds_utils.py#L824-L831): OMOP_MEDS 0.8.0 src/OMOP_MEDS/pre_meds_utils.py (get_patient_link, date of death)
+    - *docs* [rvandewater/OMOP_MEDS@d29bc17: docs/convert/postcheck.md#L43](https://github.com/rvandewater/OMOP_MEDS/blob/d29bc179bd31fb1f318eb9fb3edcb2a4b0c63b68/docs/convert/postcheck.md#L43): OMOP_MEDS 0.8.0 docs, post-check
+    - *docs* [Medical-Event-Data-Standard/MEDS-DEV@a12e9f3: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L133-L146](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L133-L146): MEDS-DEV datasets/EHRShot-OMOP/README.md (tasks that use hospital stays)
+    - *docs* [Medical-Event-Data-Standard/MEDS-DEV@a12e9f3: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L233-L237](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L233-L237): MEDS-DEV datasets/EHRShot-OMOP/README.md (changes with OMOP_MEDS 0.7.0)
+    - *docs* [docs.google.com/document/d/1wC_ikzVahKUQuGSod4OfFKVPfedAnqO-tDHjo4O2ygY](https://docs.google.com/document/d/1wC_ikzVahKUQuGSod4OfFKVPfedAnqO-tDHjo4O2ygY): STARR-OMOP Documentation: Technical Specifications (November 2025)
+    - *docs* [starr.stanford.edu/methods](https://starr.stanford.edu/methods): STARR: Methods (de-identification)
 
 ## INSPECT
 

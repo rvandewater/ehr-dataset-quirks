@@ -253,8 +253,9 @@ gaps:
 - what: Real release dates per version
   tried: >-
     API createdAt used; the API's releasedAt field shows one identical 2026 date for all versions and was not used
-- {what: Source of death records (hospital only vs linked registry) and death completeness, tried: 'Paper, Redivis
-    text, README, MEDS-DEV READMEs'}
+- {what: 'Completeness of death records: the source is Epic only (STARR-OMOP technical specification, EHRSHOT-Q004),
+    but how many out-of-hospital deaths Epic captures is not stated', tried: 'Paper, Redivis text, README, MEDS-DEV
+    READMEs, STARR-OMOP technical specification'}
 - {what: Calendar years covered by the source data, tried: Paper and Redivis text; not stated}
 - {what: 'Whether EHRSHOT, INSPECT and MedAlign patients overlap or share person IDs', tried: All three papers and
     Redivis pages; none states it}

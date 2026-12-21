@@ -8,14 +8,14 @@ description: The sources behind the findings, as first-class records.
 
 # Evidence
 
-1690 evidence records: 679 code, 483 docs, 355 issue, 82 pr, 44 landing-page, 29 release-notes, 18 paper. Each record is one source that was opened: what it is, where it is, when it was written and accessed, and a paraphrase of what it says. Findings refer to records by ID; each record lists the findings it supports. All records: [`api/evidence.json`](../api/evidence.json).
+1706 evidence records: 686 code, 491 docs, 356 issue, 82 pr, 44 landing-page, 29 release-notes, 18 paper. Each record is one source that was opened: what it is, where it is, when it was written and accessed, and a paraphrase of what it says. Findings refer to records by ID; each record lists the findings it supports. All records: [`api/evidence.json`](../api/evidence.json).
 
 | Dataset | Records | By type |
 |---|---|---|
 | [ALOTT](ALOTT.md) | 67 | 38 code, 24 docs, 2 issue, 1 landing-page, 1 pr, 1 release-notes |
 | [AmsterdamUMCdb](AUMCdb.md) | 111 | 51 issue, 30 code, 15 docs, 6 pr, 4 landing-page, 4 release-notes, 1 paper |
 | [CDSL](CDSL.md) | 85 | 48 code, 29 docs, 4 issue, 1 landing-page, 1 paper, 1 pr, 1 release-notes |
-| [EHRSHOT](EHRSHOT.md) | 35 | 13 issue, 10 code, 9 docs, 2 landing-page, 1 paper |
+| [EHRSHOT](EHRSHOT.md) | 43 | 16 docs, 13 issue, 11 code, 2 landing-page, 1 paper |
 | [HiRID](HiRID.md) | 85 | 30 code, 22 docs, 21 issue, 5 pr, 3 landing-page, 2 release-notes, 2 paper |
 | [INSPECT](INSPECT.md) | 31 | 12 issue, 7 code, 6 landing-page, 5 docs, 1 paper |
 | [INSPIRE](INSPIRE.md) | 34 | 14 code, 8 docs, 5 issue, 4 pr, 1 landing-page, 1 paper, 1 release-notes |
@@ -24,9 +24,9 @@ description: The sources behind the findings, as first-class records.
 | [MEDS-DEV and ACES (general)](MEDS-DEV.md) | 121 | 40 code, 33 issue, 30 docs, 14 pr, 4 release-notes |
 | [MIMIC-III](MIMIC-III.md) | 145 | 52 code, 43 issue, 42 docs, 3 landing-page, 3 release-notes, 1 paper, 1 pr |
 | [MIMIC-IV](MIMIC-IV.md) | 201 | 83 code, 53 docs, 49 issue, 10 pr, 4 landing-page, 1 release-notes, 1 paper |
-| [MOVER](MOVER.md) | 35 | 12 docs, 11 code, 4 issue, 3 landing-page, 3 pr, 1 paper, 1 release-notes |
+| [MOVER](MOVER.md) | 39 | 14 code, 13 docs, 4 issue, 3 landing-page, 3 pr, 1 paper, 1 release-notes |
 | [MedAlign](MedAlign.md) | 7 | 3 docs, 2 landing-page, 1 paper, 1 code |
-| [NWICU](NWICU.md) | 38 | 16 code, 13 docs, 7 pr, 1 landing-page, 1 release-notes |
+| [NWICU](NWICU.md) | 42 | 19 code, 13 docs, 7 pr, 1 landing-page, 1 release-notes, 1 issue |
 | [OMOP route (generic)](OMOP.md) | 29 | 15 issue, 7 code, 6 docs, 1 pr |
 | [PIC](PICdb.md) | 71 | 43 code, 20 docs, 5 issue, 1 landing-page, 1 paper, 1 pr |
 | [SICdb](SICdb.md) | 83 | 40 code, 17 docs, 11 issue, 7 pr, 4 release-notes, 3 paper, 1 landing-page |
