@@ -238,6 +238,17 @@ issue_log:
     that cannot meet it
   takeaway: Filed from this knowledge base with a concrete fix; open at the time of writing.
   findings: [EHRSHOT-S002]
+- date: '2026-12-20'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 690
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/690
+  title: 'EHRShot-OMOP: a hospital_discharge predicate that avoids nested and same-day inpatient visits'
+  takeaway: >-
+    Filed from this knowledge base: and(Visit//(IP|ERIP)//end, LOINC//18842-5 discharge summary) keeps 9,381 of
+    33,096 discharge rows, almost none nested, and 79% of real stays; open at the time of writing.
+  findings: [EHRSHOT-T008, EHRSHOT-T009]
 not_affected:
 - tag: time:relative-time
   statement: Timestamps are absolute (shifted) datetimes, not offsets from admission.

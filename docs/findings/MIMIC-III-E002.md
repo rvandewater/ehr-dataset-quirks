@@ -69,7 +69,7 @@ Other datasets with findings under [`etl:design-choice`](../problems/etl/design-
 - [MEDS-DEV and ACES (general)](../datasets/MEDS-DEV.md): [MEDS-DEV-E002](MEDS-DEV-E002.md) MEDS-Extract drops rows whose code has a null component or whose time cannot be parsed leniently; [MEDS-DEV-E003](MEDS-DEV-E003.md) MEDS-Extract's default split is a random 80/10/10 draw of subject IDs with seed 1; [MEDS-DEV-E004](MEDS-DEV-E004.md) meds_etl's OMOP converter places date-only times at 23:59:59 and writes no subject splits; [MEDS-DEV-T002](MEDS-DEV-T002.md) MEDS only requires sorting by time; the order of rows with equal timestamps depends on the ETL tool; and 1 more
 - *This dataset*: [MIMIC-III-L007](MIMIC-III-L007.md), [MIMIC-III-L009](MIMIC-III-L009.md), [MIMIC-III-L010](MIMIC-III-L010.md), [MIMIC-III-M003](MIMIC-III-M003.md), [MIMIC-III-M006](MIMIC-III-M006.md), [MIMIC-III-M010](MIMIC-III-M010.md), [MIMIC-III-M007](MIMIC-III-M007.md), [MIMIC-III-M012](MIMIC-III-M012.md), [MIMIC-III-T011](MIMIC-III-T011.md), [MIMIC-III-C002](MIMIC-III-C002.md), [MIMIC-III-C005](MIMIC-III-C005.md), [MIMIC-III-C007](MIMIC-III-C007.md), [MIMIC-III-E007](MIMIC-III-E007.md), [MIMIC-III-E004](MIMIC-III-E004.md), [MIMIC-III-E005](MIMIC-III-E005.md), [MIMIC-III-E001](MIMIC-III-E001.md), [MIMIC-III-E006](MIMIC-III-E006.md)
 
-Other datasets with findings under [`quality:source-system-change`](../problems/quality/source-system-change.md) (6):
+Other datasets with findings under [`quality:source-system-change`](../problems/quality/source-system-change.md) (7):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-I002](MIMIC-IV-I002.md) v3.0 (July 2024) added 2020-2022 stays and grew the cohort from 299,712 to 364,627 patients; [MIMIC-IV-M009](MIMIC-IV-M009.md) eMAR (medication administration) exists only after the system's roll-out; sources disagree on when that was; [MIMIC-IV-M010](MIMIC-IV-M010.md) Reported: most 2020-2022 ICU stays have no inputevents, ingredientevents or procedureevents rows
 - [eICU-CRD](../datasets/eICU.md): [eICU-M001](eICU-M001.md) What is recorded depends on each hospital's interfaces: absence of data is not absence of care
@@ -77,6 +77,7 @@ Other datasets with findings under [`quality:source-system-change`](../problems/
 - [HiRID](../datasets/HiRID.md): [HiRID-T002](HiRID-T002.md) Units were rewritten to the latest unit in use so that the admission period cannot be inferred
 - [MOVER](../datasets/MOVER.md): [MOVER-I003](MOVER-I003.md) MOVER is two unlinked datasets: EPIC (2017-2022) and SIS (2015-2017); the MEDS ETL and MEDS-DEV cover EPIC only
 - [PIC](../datasets/PICdb.md): [PICdb-M001](PICdb-M001.md) Table coverage varies widely by admission: outputs 11.7%, symptoms 6.7%, inputs 41.1%, prescriptions 51.5%; [PICdb-M002](PICdb-M002.md) Nursing and EMR system vendors changed during the collection period
+- [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-T009](EHRSHOT-T009.md) A fifth of inpatient stays have their discharge summary signed after the stay ends, most often in the early years
 - *This dataset*: [MIMIC-III-M004](MIMIC-III-M004.md), [MIMIC-III-M005](MIMIC-III-M005.md), [MIMIC-III-M007](MIMIC-III-M007.md), [MIMIC-III-T002](MIMIC-III-T002.md), [MIMIC-III-Q003](MIMIC-III-Q003.md), [MIMIC-III-I002](MIMIC-III-I002.md)
 
 ## Record

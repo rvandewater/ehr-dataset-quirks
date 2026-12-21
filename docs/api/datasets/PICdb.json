@@ -1579,7 +1579,7 @@
    "category": "Time and structure",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/PICdb-T002/",
    "title": "All patients are children (0 to 18 years, median under one year); ages are not capped",
-   "statement": "PIC holds only paediatric patients: mean age 2.5 years, median 0.8 years, and about a quarter of ICU stays are in the neonatal ICU with a mean age of 14.5 days. Because nobody is older than 89 no age top-coding was applied and DOB is a full shifted datetime, emitted as MEDS_BIRTH. Adult reference ranges, adult severity scores and tasks that exclude minors do not apply.",
+   "statement": "PIC holds only paediatric patients: mean age 2.5 years, median 0.8 years, and about a quarter of ICU stays are in the neonatal ICU with a mean age of 14.5 days. Because nobody is older than 89 no age top-coding was applied and DOB is a full shifted datetime, emitted as MEDS_BIRTH. Adult reference ranges, adult severity scores and tasks that exclude minors do not apply. An aggregate check of a full PICdb-MEDS 0.3.0 build (counts below 10 suppressed) found 11.7% of hospital discharges at an age under 28 days, 53.9% under one year, 84.3% under six years and only 4.1% at 12 years or older; adult outcome definitions (dementia, COPD, most cancers) and adult lab thresholds have little meaning for this population.",
    "scope": "dataset",
    "dataset_version": "1.1.0",
    "tables": [
@@ -1605,7 +1605,7 @@
     }
    ],
    "verification": "verified",
-   "date_checked": "2026-12-09",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-1309",

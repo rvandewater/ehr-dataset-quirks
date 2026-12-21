@@ -1089,3 +1089,13 @@ evidence:
   summary: >-
     map_1: VITAL//703; map_2: VITAL//706; value_max: 65; 'hourly aggregates of the minute-resolution signal: 703
     is the invasive arterial mean pressure and 706 the non-invasive mean pressure (mmHg)'.
+- id: EV-1713
+  type: docs
+  url: https://www.gesundheit.gv.at/OID_Frontend/oid-static/1/2/40/0/34/5/231.html
+  title: 'gesundheit.gv.at: OID 1.2.40.0.34.5.231, ICD-10 BMSGPK 2026'
+  source: gesundheit.gv.at
+  source_date: null
+  accessed: '2026-12-20'
+  summary: >-
+    'ICD-10 BMSGPK 2026 is in use for documentation of diagnosis within the Austrian DRG-system since 01/2026':
+    the Austrian national ICD-10 edition used for hospital diagnosis coding.

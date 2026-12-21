@@ -2671,8 +2671,8 @@
    "dataset_title": "eICU-CRD",
    "category": "Information leakage",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-L015/",
-   "title": "Events can be stamped after the stay ends, mostly planned medication stop times",
-   "statement": "On the demo, 14.9% of medication events fall after hospital discharge, mostly MEDICATION//END at a planned stop time (the stop offset looks like a scheduled end, often 60, 120, 240 or 360 minutes after the start or 90 days minus a minute); under 1.5% of every other code family does. The eICU maintainers also note that some tables contain data after unit discharge because documentation continues in step-down wards. Labels defined as 'any event after X' should not count these as care received.",
+   "title": "Events can be stamped after the stay ends: 7.3% of stays have records more than a day after their own discharge",
+   "statement": "On the demo, 14.9% of medication events fall after hospital discharge, mostly MEDICATION//END at a planned stop time (the stop offset looks like a scheduled end, often 60, 120, 240 or 360 minutes after the start or 90 days minus a minute); under 1.5% of every other code family does. The eICU maintainers also note that some tables contain data after unit discharge because documentation continues in step-down wards. Labels defined as 'any event after X' should not count these as care received. An aggregate check of a full eICU-CRD 2.0 build with eICU-MEDS 0.5.0 (counts below 10 suppressed) found that 12,099 of the 166,355 hospital stays (7.3%) have a non-death event more than a day and at most a year after their own HOSPITAL_DISCHARGE: medication ends (6,782 stays), medication starts (5,224), orders (534), lab results (345) and diagnoses (27). The latest such event lies 1-7 days after the discharge for 5,143 stays, 7-30 days for 6,160, 30-90 days for 295 and 90-365 days for 501. Since every subject is one stay (eICU-T002), none of these is a later encounter: a task triggered at hospital discharge that labels 'a record in the following year' counts only these late records of the index stay.",
    "scope": "etl",
    "dataset_version": "2.0",
    "etl_version": "0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines)",
@@ -2690,7 +2690,8 @@
    "severity": "low",
    "affects_tasks": [
     "readmission/icu",
-    "length_of_stay"
+    "length_of_stay",
+    "new_diagnosis/after_discharge"
    ],
    "supported_by": [
     "EV-0251",
@@ -2701,10 +2702,14 @@
     {
      "id": "eICU-T010",
      "relation": "related_to"
+    },
+    {
+     "id": "eICU-T002",
+     "relation": "related_to"
     }
    ],
    "verification": "verified",
-   "date_checked": "2026-12-08",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-0251",
@@ -4535,7 +4540,7 @@
    "category": "Time and structure",
    "iri": "https://www.rpvandewater.com/ehr-dataset-quirks/findings/eICU-T002/",
    "title": "Hospital stays of the same patient cannot be ordered within a year, so there is no longitudinal history",
-   "statement": "The documentation states there is no systematic method for chronologically ordering patientHealthSystemStayID for the same patient within the same year, and stay ids carry no order. Only unit stays within one hospital stay can be ordered (by hospitalAdmitOffset or unitVisitNumber). The MEDS ETL therefore makes the hospital stay the subject, which means every subject starts with no prior history, and outcomes that span hospital stays (hospital readmission, post-discharge events, new-diagnosis look-back) are not definable.",
+   "statement": "The documentation states there is no systematic method for chronologically ordering patientHealthSystemStayID for the same patient within the same year, and stay ids carry no order. Only unit stays within one hospital stay can be ordered (by hospitalAdmitOffset or unitVisitNumber). The MEDS ETL therefore makes the hospital stay the subject, which means every subject starts with no prior history, and outcomes that span hospital stays (hospital readmission, post-discharge events, new-diagnosis look-back) are not definable. Linking stays through uniquepid would not help: it would give only each stay's discharge year. An aggregate check of a full eICU-MEDS 0.5.0 build (counts below 10 suppressed) found exactly one HOSPITAL_ADMISSION and one HOSPITAL_DISCHARGE for each of the 166,355 subjects, and every discharge on 31 December of 2014 or 2015 (eICU-L001). The only 'later admissions' within a year of a discharge are 13 subjects whose own single admission is dated after their own discharge (inconsistent offsets, eICU-T014).",
    "scope": "dataset",
    "dataset_version": "2.0",
    "tables": [
@@ -4571,10 +4576,14 @@
     {
      "id": "eICU-S005",
      "relation": "related_to"
+    },
+    {
+     "id": "eICU-L015",
+     "relation": "related_to"
     }
    ],
    "verification": "verified",
-   "date_checked": "2026-12-08",
+   "date_checked": "2026-12-20",
    "evidence": [
     {
      "id": "EV-0245",

@@ -8,7 +8,7 @@ description: Evidence records for EHRSHOT.
 
 # Evidence: EHRSHOT
 
-43 records for [EHRSHOT](../datasets/EHRSHOT.md). Dates are those of the source and of access.
+45 records for [EHRSHOT](../datasets/EHRSHOT.md). Dates are those of the source and of access.
 
 ### EV-0840 · Wornow et al., EHRSHOT: An EHR Benchmark for Few-Shot Evaluation of Foundation Models (arXiv 2307.02028v3) { #EV-0840 }
 
@@ -337,6 +337,22 @@ Used by: supports [EHRSHOT-T008](../findings/EHRSHOT-T008.md) (60% of inpatient-
 With the billing guard the new-diagnosis-after-discharge tasks have 1.1 to 1.7 times as many positives: 'a diagnosis billed for a stay now sits at the stay's end, likely after the discharges of the same-day inpatient appointments inside the stay'.
 
 Used by: supports [EHRSHOT-T008](../findings/EHRSHOT-T008.md) (60% of inpatient-visit ends lie inside a longer inpatient visit, whose diagnoses then fall 'after discharge')
+
+### EV-1717 · MEDS-DEV#690: EHRShot-OMOP: a hospital_discharge predicate that avoids nested and same-day inpatient visits { #EV-1717 }
+
+*issue* · Medical-Event-Data-Standard/MEDS-DEV, dated 2026-12-20 · accessed 2026-12-20 · <https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/690>
+
+Proposes and(Visit//(IP|ERIP)//end, LOINC//18842-5); on an OMOP_MEDS 0.8.0 build it gives 9,381 rows instead of 33,096, fewer than 10 rows still inside a visit ending more than a day later (51.0% before), an open visit's diagnosis in a later window for 2.8% (53.3% before; ideal stay list 3.0%), and keeps 79% of real stays (93-95% from 2017, 42-73% before 2014). Open. The discharge-summary trigger keeps 79% of real stays: 93-95% from 2017, 42-73% before 2014, 'when summaries were often signed later'.
+
+Used by: supports [EHRSHOT-T008](../findings/EHRSHOT-T008.md) (60% of inpatient-visit ends lie inside a longer inpatient visit, whose diagnoses then fall 'after discharge'); supports [EHRSHOT-T009](../findings/EHRSHOT-T009.md) (A fifth of inpatient stays have their discharge summary signed after the stay ends, most often in the early years)
+
+### EV-1718 · OMOP_MEDS 0.8.0 configs/pre_MEDS/common.yaml (known_at_visit_end, billing_leak_guard) { #EV-1718 }
+
+*code* · rvandewater/OMOP_MEDS, dated 2026-12-19 · accessed 2026-12-20 · <https://github.com/rvandewater/OMOP_MEDS/blob/d29bc179bd31fb1f318eb9fb3edcb2a4b0c63b68/src/OMOP_MEDS/configs/pre_MEDS/common.yaml#L12-L24>
+
+Rows known only at their visit's end are moved by billing_leak_guard (on by default) to max(event time, visit end) when their visit has an end; the type concepts include 32824 'EHR discharge summary', and the list (line 232) includes 44814637 'Note Type: Discharge summary'. Discharge summaries are among the rows moved to max(event time, visit end), so a summary dated after the visit end stays where it is.
+
+Used by: supports [EHRSHOT-T008](../findings/EHRSHOT-T008.md) (60% of inpatient-visit ends lie inside a longer inpatient visit, whose diagnoses then fall 'after discharge'); supports [EHRSHOT-T009](../findings/EHRSHOT-T009.md) (A fifth of inpatient stays have their discharge summary signed after the stay ends, most often in the early years)
 
 ### EV-1719 · STARR-OMOP Documentation: Technical Specifications (November 2025) { #EV-1719 }
 

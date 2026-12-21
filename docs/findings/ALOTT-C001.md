@@ -47,6 +47,7 @@ Limits these capabilities for defining tasks on this dataset:
 
 ## The same problem elsewhere
 
+- Related: [ALOTT-M007](ALOTT-M007.md) ([ALOTT](../datasets/ALOTT.md)) About two diagnoses per stay: one primary and one secondary, so chronic and secondary conditions are rarely coded
 - Related: [ALOTT-E001](ALOTT-E001.md) ([ALOTT](../datasets/ALOTT.md)) ETL 0.2.0 renamed diagnosis and medication codes relative to 0.0.x/0.1.0
 
 Other datasets with findings under [`coding:standard-vocab`](../problems/coding/standard-vocab.md) (19):

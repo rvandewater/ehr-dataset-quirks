@@ -11,9 +11,9 @@ tags:
 
 # INSPIRE-C002: Three-character diagnosis codes cannot express sub-category phenotypes used by cross-dataset tasks
 
-<span class="sev sev-medium">medium</span> · scope: dataset · verified · checked 2026-12-09
+<span class="sev sev-medium">medium</span> · scope: dataset · verified · checked 2026-12-20
 
-Only the first three characters of each diagnosis are released. Definitions that need a fourth character (for example N18.6 end-stage renal disease, I48.0 paroxysmal atrial fibrillation, E11.x complications, K76.0) cannot be matched; MEDS-DEV predicates for INSPIRE that list longer codes (several FoMoH at-risk lists) can match only through their three-character alternatives.
+Only the first three characters of each diagnosis are released. Definitions that need a fourth character (for example N18.6 end-stage renal disease, I48.0 paroxysmal atrial fibrillation, E11.x complications, K76.0) cannot be matched; MEDS-DEV predicates for INSPIRE that list longer codes (several FoMoH at-risk lists) can match only through their three-character alternatives. A reviewed ICD-10-CM list carries over without loss only if, for every category it uses, it lists every ICD-10-CM code under that category: of 234 reviewed phenotype lists (LLM-reviewed ICD-10-CM/ICD-9-CM lists, checked against the ICD-10-CM vocabulary) only 25 do, and none of 17 hand-reviewed ones. A list that covers a category only in part matches the whole category on INSPIRE. 21 released categories are not ICD-10-CM categories at all (for example E14, I64), and no F, P or Q category is released (INSPIRE-M006).
 
 | | |
 |---|---|

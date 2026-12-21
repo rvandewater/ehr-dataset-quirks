@@ -51,7 +51,7 @@ Other datasets with findings under [`quality:known-errors`](../problems/quality/
 - [OMOP route (generic)](../datasets/OMOP.md): [OMOP-Q003](OMOP-Q003.md) All of Us exports deviate from the CDM: extra person columns, partial tables, type inference problems
 - *This dataset*: [NWICU-M008](NWICU-M008.md), [NWICU-Q004](NWICU-Q004.md), [NWICU-Q002](NWICU-Q002.md), [NWICU-E005](NWICU-E005.md)
 
-Other datasets with findings under [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) (11):
+Other datasets with findings under [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) (12):
 
 - [MIMIC-IV](../datasets/MIMIC-IV.md): [MIMIC-IV-L014](MIMIC-IV-L014.md) Lab results are available at storetime, not charttime; the ETL splits each lab row into a collection and a result event; [MIMIC-IV-E006](MIMIC-IV-E006.md) A lab row with no storetime yields no result event; [MIMIC-IV-L015](MIMIC-IV-L015.md) ICU chart, output and eMAR events are timed at charttime although they were entered or validated later
 - [MIMIC-III](../datasets/MIMIC-III.md): [MIMIC-III-L009](MIMIC-III-L009.md) Lab results are stamped at specimen collection; MIMIC-III has no result time, so labs appear hours before they were known; [MIMIC-III-M014](MIMIC-III-M014.md) Microbiology has collection time only, sometimes only a date, and no result time; it is absent from the MEDS build; [MIMIC-III-T005](MIMIC-III-T005.md) Charted values use hourly charttime blocks and are validated later (storetime); the ETL keeps only charttime
@@ -64,6 +64,7 @@ Other datasets with findings under [`time:charttime-vs-storetime`](../problems/t
 - [CDSL](../datasets/CDSL.md): [CDSL-T004](CDSL-T004.md) Lab time is the time of the request, and a time of day exists only for emergency labs
 - [PIC](../datasets/PICdb.md): [PICdb-L008](PICdb-L008.md) Lab CHARTTIME is the specimen collection time; results came back 4 to 12 hours later; [PICdb-L009](PICdb-L009.md) EMR_SYMPTOMS are NLP extractions from notes including discharge summaries, timed at note recording time; [PICdb-T009](PICdb-T009.md) Prescriptions are order validity periods, and the CSV column names differ from the documentation; [PICdb-E003](PICdb-E003.md) OR_EXAM_REPORTS events fall back to the report time when the exam time is missing; and 1 more
 - [Zigong](../datasets/Zigong.md): [Zigong-T008](Zigong-T008.md) Drug events are order times, not administrations
+- [EHRSHOT](../datasets/EHRSHOT.md): [EHRSHOT-T009](EHRSHOT-T009.md) A fifth of inpatient stays have their discharge summary signed after the stay ends, most often in the early years
 - *This dataset*: [NWICU-T005](NWICU-T005.md)
 
 ## Record

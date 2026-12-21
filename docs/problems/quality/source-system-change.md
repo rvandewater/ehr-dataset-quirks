@@ -26,9 +26,9 @@ field that separates the periods.
 
 | Affected | Checked, not affected | Not assessed |
 |---|---|---|
-| [MIMIC-IV](#MIMIC-IV), [MIMIC-III](#MIMIC-III), [eICU-CRD](#eICU), [AmsterdamUMCdb](#AUMCdb), [HiRID](#HiRID), [MOVER](#MOVER), [PIC](#PICdb) | [MC-MED](../../datasets/MC-MED.md) | [SICdb](../../datasets/SICdb.md), [NWICU](../../datasets/NWICU.md), [INSPIRE](../../datasets/INSPIRE.md), [CDSL](../../datasets/CDSL.md), [ALOTT](../../datasets/ALOTT.md), [Zigong](../../datasets/Zigong.md), [EHRSHOT](../../datasets/EHRSHOT.md), [INSPECT](../../datasets/INSPECT.md), [MedAlign](../../datasets/MedAlign.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [OMOP route (generic)](../../datasets/OMOP.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md) |
+| [MIMIC-IV](#MIMIC-IV), [MIMIC-III](#MIMIC-III), [eICU-CRD](#eICU), [AmsterdamUMCdb](#AUMCdb), [HiRID](#HiRID), [MOVER](#MOVER), [PIC](#PICdb), [EHRSHOT](#EHRSHOT) | [MC-MED](../../datasets/MC-MED.md) | [SICdb](../../datasets/SICdb.md), [NWICU](../../datasets/NWICU.md), [INSPIRE](../../datasets/INSPIRE.md), [CDSL](../../datasets/CDSL.md), [ALOTT](../../datasets/ALOTT.md), [Zigong](../../datasets/Zigong.md), [INSPECT](../../datasets/INSPECT.md), [MedAlign](../../datasets/MedAlign.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [OMOP route (generic)](../../datasets/OMOP.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md) |
 
-## Datasets affected (7)
+## Datasets affected (8)
 
 ### MIMIC-IV { #MIMIC-IV }
 
@@ -120,20 +120,26 @@ Evidence: [EV-1312](../../evidence/PICdb.md#EV-1312) [Zeng et al. 2020, PIC, a p
 
 Evidence: [EV-1312](../../evidence/PICdb.md#EV-1312) [Zeng et al. 2020, PIC, a paediatric-specific intensive care database, Scientific Data 7:14](https://pmc.ncbi.nlm.nih.gov/articles/PMC6957490/)
 
+### EHRSHOT { #EHRSHOT }
+
+**[EHRSHOT-T009](../../findings/EHRSHOT-T009.md)** <span class="sev sev-low">low</span> *dataset, inferred* · **A fifth of inpatient stays have their discharge summary signed after the stay ends, most often in the early years.** An aggregate check of an OMOP_MEDS 0.8.0 build (counts below 10 suppressed) took as reference the 10,903 IP or ERIP visits that span more than one calendar day and lie inside no other inpatient visit. 8,588 (79%) have a discharge summary note (LOINC//18842-5) exactly at the visit end, where billing_leak_guard puts a summary written by then. Of the other 2,315, 82.5% have a summary on the same visit dated after the visit end (signed later) and 17.5% have none. The share with a summary at the end rises with the (shifted) calendar year: 42% in 2008, 61-73% in 2009-2013, 77-83% in 2014-2016 and 93-95% from 2017. Kept and missed stays have the same length (median 4.1 vs 3.9 days) and the same ERIP share (40%). Note timing therefore reflects documentation practice that changed over the record. A cohort that needs the discharge summary at the stay's end (the trigger of MEDS-DEV#690, EHRSHOT-T008) under-represents early years, and a model that uses note events sees a summary later in early stays.
+
+Evidence: [EV-1717](../../evidence/EHRSHOT.md#EV-1717) [MEDS-DEV#690: EHRShot-OMOP: a hospital_discharge predicate that avoids nested and same-day inpatient visits](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/690); [EV-1718](../../evidence/EHRSHOT.md#EV-1718) [OMOP_MEDS 0.8.0 configs/pre_MEDS/common.yaml (known_at_visit_end, billing_leak_guard)](https://github.com/rvandewater/OMOP_MEDS/blob/d29bc179bd31fb1f318eb9fb3edcb2a4b0c63b68/src/OMOP_MEDS/configs/pre_MEDS/common.yaml#L12-L24)
+
 ## Checked and found not affected (1)
 
 | Dataset | Why | Evidence |
 |---|---|---|
 | [MC-MED](../../datasets/MC-MED.md) | Two years from one Epic installation; no source-system change is documented. | [EV-1053](../../evidence/MC-MED.md#EV-1053) ([nature.com/articles/s41597-025-05419-5](https://www.nature.com/articles/s41597-025-05419-5)) |
 
-## Not assessed (13)
+## Not assessed (12)
 
 No finding and no explicit all-clear is recorded for these datasets. This means unknown, not unaffected.
 
-[SICdb](../../datasets/SICdb.md), [NWICU](../../datasets/NWICU.md), [INSPIRE](../../datasets/INSPIRE.md), [CDSL](../../datasets/CDSL.md), [ALOTT](../../datasets/ALOTT.md), [Zigong](../../datasets/Zigong.md), [EHRSHOT](../../datasets/EHRSHOT.md), [INSPECT](../../datasets/INSPECT.md), [MedAlign](../../datasets/MedAlign.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [OMOP route (generic)](../../datasets/OMOP.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md)
+[SICdb](../../datasets/SICdb.md), [NWICU](../../datasets/NWICU.md), [INSPIRE](../../datasets/INSPIRE.md), [CDSL](../../datasets/CDSL.md), [ALOTT](../../datasets/ALOTT.md), [Zigong](../../datasets/Zigong.md), [INSPECT](../../datasets/INSPECT.md), [MedAlign](../../datasets/MedAlign.md), [Synthetic-SNUH](../../datasets/Synthetic-SNUH.md), [Synthetic K-MIMIC](../../datasets/K-MIMIC.md), [OMOP route (generic)](../../datasets/OMOP.md), [MEDS-DEV and ACES (general)](../../datasets/MEDS-DEV.md)
 
 ## Tasks and capabilities touched
 
-MEDS-DEV tasks or task groups named by these findings: [abnormal_lab/vital/hypotension/first_24h](../../tasks/abnormal_lab/vital/hypotension/first_24h.md) (1), [mortality](../../tasks/index.md#mortality) (1), [length_of_stay](../../tasks/index.md#length_of_stay) (1), [abnormal_lab/vital](../../tasks/index.md#abnormal_lab-vital) (1), [abnormal_lab](../../tasks/index.md#abnormal_lab) (1).
+MEDS-DEV tasks or task groups named by these findings: [abnormal_lab/vital/hypotension/first_24h](../../tasks/abnormal_lab/vital/hypotension/first_24h.md) (1), [mortality](../../tasks/index.md#mortality) (1), [length_of_stay](../../tasks/index.md#length_of_stay) (1), [abnormal_lab/vital](../../tasks/index.md#abnormal_lab-vital) (1), [abnormal_lab](../../tasks/index.md#abnormal_lab) (1), [new_diagnosis/after_discharge](../../tasks/index.md#new_diagnosis-after_discharge) (1).
 
-Capabilities limited by these findings: [Mean arterial pressure](../../capabilities/map.md) (2), [Oxygen saturation (SpO2)](../../capabilities/spo2.md) (2), [Absolute timestamps](../../capabilities/absolute_time.md) (1), [Surgery or anaesthesia events](../../capabilities/surgery.md) (1), [Procedure codes present](../../capabilities/procedure_codes.md) (1), [Code families that leak labels](../../capabilities/label_leak_families.md) (1), [ICU admission event](../../capabilities/icu_admission.md) (1), [Readmissions linkable with real intervals](../../capabilities/readmission_linkage.md) (1), [Creatinine](../../capabilities/creatinine.md) (1), [Potassium](../../capabilities/potassium.md) (1), [Sodium](../../capabilities/sodium.md) (1), [Glucose](../../capabilities/glucose.md) (1), [Hemoglobin](../../capabilities/hemoglobin.md) (1), [Platelets](../../capabilities/platelets.md) (1), [White blood cell count](../../capabilities/wbc.md) (1), [Bicarbonate](../../capabilities/bicarbonate.md) (1).
+Capabilities limited by these findings: [Mean arterial pressure](../../capabilities/map.md) (2), [Oxygen saturation (SpO2)](../../capabilities/spo2.md) (2), [Absolute timestamps](../../capabilities/absolute_time.md) (1), [Surgery or anaesthesia events](../../capabilities/surgery.md) (1), [Procedure codes present](../../capabilities/procedure_codes.md) (1), [Code families that leak labels](../../capabilities/label_leak_families.md) (1), [ICU admission event](../../capabilities/icu_admission.md) (1), [Readmissions linkable with real intervals](../../capabilities/readmission_linkage.md) (1), [Creatinine](../../capabilities/creatinine.md) (1), [Potassium](../../capabilities/potassium.md) (1), [Sodium](../../capabilities/sodium.md) (1), [Glucose](../../capabilities/glucose.md) (1), [Hemoglobin](../../capabilities/hemoglobin.md) (1), [Platelets](../../capabilities/platelets.md) (1), [White blood cell count](../../capabilities/wbc.md) (1), [Bicarbonate](../../capabilities/bicarbonate.md) (1), [Hospital discharge event](../../capabilities/hospital_discharge.md) (1).

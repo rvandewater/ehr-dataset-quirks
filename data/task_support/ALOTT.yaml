@@ -18,7 +18,8 @@ capabilities:
   caveats: >-
     HOSPITAL_DISCHARGE//{Discharge_Destination} at the discharge time. All diagnoses of the stay share this timestamp,
     and lab/order results of the discharge day are stamped at 23:59:59, i.e. after the discharge event. Deaths are
-    not distinguishable from discharges.
+    not distinguishable from discharges by any event at the discharge time; a date-only 'DISCHARGE DECEASED PATIENT'
+    order at 23:59:59 marks most in-hospital deaths after the discharge event (ALOTT-L001, ALOTT_MEDS#25).
   findings: [ALOTT-L002, ALOTT-T003, ALOTT-L001]
   verification: verified
   supported_by: [EV-1266, EV-1293]
@@ -73,7 +74,9 @@ capabilities:
 - capability: in_hospital_death
   status: not-possible
   caveats: >-
-    Not recorded: no death event and, per MEDS-DEV, no discharge destination that marks a death.
+    Not recorded: no death event and, per MEDS-DEV, no discharge destination that marks a death. The only marker
+    is a date-only Epic 'DISCHARGE DECEASED PATIENT' order (2.3% of discharges), stamped at 23:59:59, mostly after
+    the discharge event; no MEDS-DEV predicate uses it.
   findings: [ALOTT-L001]
   verification: verified
   supported_by: [EV-1296]
@@ -108,7 +111,7 @@ capabilities:
   caveats: >-
     ICD-10-CM only, primary and secondary per admission (diagnosis_rank column), dotted codes; 26 events carry IMO
     placeholder values.
-  findings: [ALOTT-C001]
+  findings: [ALOTT-C001, ALOTT-M007]
   verification: verified
   supported_by: [EV-1265, EV-1298, EV-1276]
 - capability: diagnosis_codes_timestamped

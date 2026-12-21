@@ -47,7 +47,7 @@ Other datasets with findings under [`missing:concept-absent`](../problems/missin
 - [INSPECT](../datasets/INSPECT.md): [INSPECT-M002](INSPECT-M002.md) Pulmonary-hypertension labels: source codes were not released, so the public code reads labels from the cohort file
 - [Synthetic-SNUH](../datasets/Synthetic-SNUH.md): [Synthetic-SNUH-M002](Synthetic-SNUH-M002.md) No visit_detail rows and no care sites, so ICU stays cannot be identified; [Synthetic-SNUH-Q002](Synthetic-SNUH-Q002.md) Rare codes and rare patient profiles are removed by design
 - [Synthetic K-MIMIC](../datasets/K-MIMIC.md): [K-MIMIC-C001](K-MIMIC-C001.md) Diagnoses are KCD-8 with only 17 distinct codes; the rest are pooled as Others; [K-MIMIC-T003](K-MIMIC-T003.md) Birth is known by year only, and 79 subjects have no birth event; [K-MIMIC-M001](K-MIMIC-M001.md) Several columns are empty in the release: admission location, language, ethnicity, input rate
-- *This dataset*: [ALOTT-L001](ALOTT-L001.md), [ALOTT-M002](ALOTT-M002.md), [ALOTT-M006](ALOTT-M006.md), [ALOTT-T002](ALOTT-T002.md)
+- *This dataset*: [ALOTT-L001](ALOTT-L001.md), [ALOTT-M002](ALOTT-M002.md), [ALOTT-M006](ALOTT-M006.md), [ALOTT-M007](ALOTT-M007.md), [ALOTT-T002](ALOTT-T002.md)
 
 ## Record
 

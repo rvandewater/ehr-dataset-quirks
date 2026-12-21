@@ -408,7 +408,7 @@ Used by: supports [eICU-L014](../findings/eICU-L014.md) (Admission weight and he
 
 'On the demo, 14.9% of medication events fall after hospital discharge (mostly MEDICATION//END at a planned stop time), and under 1.5% of every other code family'. Events after the stay ends.
 
-Used by: supports [eICU-L015](../findings/eICU-L015.md) (Events can be stamped after the stay ends, mostly planned medication stop times); [eICU-CRD](../datasets/eICU.md) provides [End of record and censoring](../capabilities/end_of_record.md)
+Used by: supports [eICU-L015](../findings/eICU-L015.md) (Events can be stamped after the stay ends: 7.3% of stays have records more than a day after their own discharge); [eICU-CRD](../datasets/eICU.md) provides [End of record and censoring](../capabilities/end_of_record.md)
 
 ### EV-0252 · eICU_MEDS README.md { #EV-0252 }
 
@@ -416,7 +416,7 @@ Used by: supports [eICU-L015](../findings/eICU-L015.md) (Events can be stamped a
 
 Stop offset 'looks like the scheduled end (most often 60, 120, 240 or 360 minutes after the start, or 90 days minus a minute)'.
 
-Used by: supports [eICU-L015](../findings/eICU-L015.md) (Events can be stamped after the stay ends, mostly planned medication stop times)
+Used by: supports [eICU-L015](../findings/eICU-L015.md) (Events can be stamped after the stay ends: 7.3% of stays have records more than a day after their own discharge)
 
 ### EV-0253 · MIT-LCP/eicu-code issue #108: seems some urine output data are missing { #EV-0253 }
 
@@ -424,7 +424,7 @@ Used by: supports [eICU-L015](../findings/eICU-L015.md) (Events can be stamped a
 
 Maintainer on urine output after unit discharge: 'It might be they are in a step down ward where documentation continues ... sometimes you see out of hospital data.'
 
-Used by: supports [eICU-L015](../findings/eICU-L015.md) (Events can be stamped after the stay ends, mostly planned medication stop times)
+Used by: supports [eICU-L015](../findings/eICU-L015.md) (Events can be stamped after the stay ends: 7.3% of stays have records more than a day after their own discharge)
 
 ### EV-0254 · eICU documentation (MIT-LCP/eicu-code): website/content/about/eicu.md { #EV-0254 }
 

@@ -397,3 +397,14 @@ evidence:
   summary: >-
     Original predicates matched zero events (unit and name reversed, regex suffixes on bare codes); INSPIRE has
     no ED encounters so ED predicates are omitted.
+- id: EV-1714
+  type: pr
+  url: https://github.com/rvandewater/INSPIRE_MEDS/pull/41
+  title: 'INSPIRE_MEDS#41: Place a diagnosis dated inside an admission at that admission''s discharge'
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2026-12-17'
+  accessed: '2026-12-20'
+  summary: >-
+    Merged. Diagnoses have only a date and no admission id; one dated inside an admission (admission date to discharge
+    date) moves to that admission's discharge, any other stays at 23:59:59 of its date. 'A diagnosis entered at
+    or after discharge can carry a date inside the stay'; 9.2% of diagnosis rows are dated inside an admission.

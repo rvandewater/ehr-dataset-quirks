@@ -252,25 +252,34 @@ findings:
     admission + HospitalDischargeDay*86400 + 43200 seconds. MEDS-DEV describes this as 'placed at noon', but since
     the clock time of the admission is itself unknown the event is simply centred in a 24-hour interval, with an
     error of up to about half a day. Cases without HospitalDischargeDay (109 per the ETL comments) have no HOSPITAL_DISCHARGE
-    event. The ETL reports that hospital discharge follows the case close by a median of 6.5 days.
+    event. The ETL reports that hospital discharge follows the case close by a median of 6.5 days. A death on the
+    discharge day can therefore fall after the discharge event. An aggregate check of a full 0.4.0 build (counts
+    below 10 suppressed) found 2,118 discharges of type 3130 (death in hospital): 1,963 have MEDS_DEATH at or before
+    the discharge event, 131 within the following day, fewer than 10 later and 18 none. A task triggered at hospital_discharge
+    that excludes 'death at or before the trigger' keeps these 155 in-hospital deaths as rows, and they are labelled
+    negative in a post-discharge window.
   scope: etl
   dataset_version: 1.0.8
   etl_version: 0.4.0 (commit 2621a12)
   observed_in: [SICdb_MEDS@0.4.0]
   tables: [cases]
-  tags: ['time:date-only', 'etl:design-choice']
+  tags: ['time:date-only', 'etl:design-choice', 'leakage:death-source']
   severity: medium
   affects_tasks: [mortality/in_hospital, length_of_stay/hospital, readmission/hospital, readmission/hospital_or_death,
-    mortality/post_discharge, new_diagnosis/after_discharge_30d_blackout]
+    mortality/post_discharge, new_diagnosis/after_discharge_30d_blackout, new_diagnosis/after_discharge]
   mitigation: >-
     Treat hospital-discharge-anchored windows as accurate to about +-12 hours; do not use hour-level horizons around
-    HOSPITAL_DISCHARGE, and check the order of MEDS_DEATH and HOSPITAL_DISCHARGE on the discharge day.
+    HOSPITAL_DISCHARGE, and check the order of MEDS_DEATH and HOSPITAL_DISCHARGE on the discharge day. For tasks
+    predicted at hospital discharge, drop discharges of type 3130 from the trigger or count HOSPITAL_DISCHARGE//3130
+    as a death (SICdb-L006); MEDS-DEV's hospital_discharge is shared by other SICdb tasks, so check them before
+    changing it there.
   supported_by: [EV-0774, EV-0779, EV-0780, EV-0781]
   related:
   - {id: SICdb-L006, relation: related_to}
   - {id: SICdb-S002, relation: related_to}
+  - {id: SICdb-L005, relation: related_to}
   verification: verified
-  date_checked: '2026-12-08'
+  date_checked: '2026-12-20'
 - id: SICdb-T008
   title: >-
     Age is binned to 5 years and capped at 90; the ETL derives an approximate MEDS_BIRTH from the first case only
@@ -932,7 +941,12 @@ findings:
     extension forms. Of 2,168 distinct values on 1.0.8, 15 are not canonical (extension codes such as C19.x1 and
     a few typos) and get no ICD10GM parent, and 16 codes carry two German wordings because the classification was
     re-worded over 2013-2021. Cross-dataset code lists written for ICD-10-CM need checking against these codes;
-    there are no Z85 personal-history codes.
+    there are no Z85 personal-history codes. An aggregate check of a full 0.4.0 build (counts below 10 suppressed)
+    found exactly one diagnosis per ICU case, stamped at the case close (27,259 events). The codes follow WHO ICD-10
+    categories with national fifth characters (for example S72.00 'closed', J44.0x by FEV1, C20.x1-x4 by UICC stage).
+    SICdb comes from an Austrian hospital, and Austrian hospitals document diagnoses in the national edition ICD-10
+    BMSGPK, so the codes are most likely that edition, not ICD-10-GM. An ICD-10-CM code list carries over exactly
+    only where it covers whole WHO categories or subcategories: of 234 reviewed ICD-10-CM phenotype lists, 69 do.
   scope: etl
   dataset_version: 1.0.8
   etl_version: 0.4.0 (commit 2621a12)
@@ -940,12 +954,12 @@ findings:
   tables: [cases]
   tags: ['coding:icd-version-mix', 'coding:free-text']
   severity: medium
-  affects_tasks: [new_diagnosis/after_discharge_30d_blackout, disease_progression]
-  supported_by: [EV-0792, EV-0774, EV-0778, EV-0520]
+  affects_tasks: [new_diagnosis/after_discharge_30d_blackout, disease_progression, new_diagnosis/after_discharge]
+  supported_by: [EV-0792, EV-0774, EV-0778, EV-0520, EV-1713]
   related:
   - {id: SICdb-M002, relation: related_to}
   verification: inferred
-  date_checked: '2026-12-08'
+  date_checked: '2026-12-20'
 - id: SICdb-C005
   title: >-
     Lab units come from d_references: 'g/L' on cell counts means 10^9/L, and some labs and vitals have no unit

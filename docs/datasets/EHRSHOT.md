@@ -33,8 +33,10 @@ tags:
 - quality:documentation-drift
 - quality:events-outside-stay
 - quality:known-errors
+- quality:source-system-change
 - structure:stay-definition
 - time:age-capped
+- time:charttime-vs-storetime
 - time:date-only
 - time:date-shifted
 - time:placeholder-timestamps
@@ -57,7 +59,7 @@ tags:
     | **Access** | Verified institutional email, EHRSHOT Data Set License 1.0, research description, CITI training; 7-10 business days; no redistribution |
     | **MEDS ETL** | [github.com/som-shahlab/ehrshot-benchmark](https://github.com/som-shahlab/ehrshot-benchmark), version read EHRSHOT => MEDS ETL 1.0 (no repository releases) |
     | **MEDS-DEV entry** | `EHRShot`, `EHRShot-OMOP` |
-    | **Findings** | 45 (8 high, 24 medium, 11 low, 2 info) |
+    | **Findings** | 46 (8 high, 24 medium, 12 low, 2 info) |
     | **Machine-readable** | [`api/datasets/EHRSHOT.json`](../api/datasets/EHRSHOT.json) |
 
 ## Read this first
@@ -247,11 +249,11 @@ Problems: [`missing:death-followup`](../problems/missing/death-followup.md) [`mi
 
 <span class="sev sev-medium">medium</span> · scope: dataset · inferred · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
 
-An aggregate check of an OMOP_MEDS 0.8.0 build (counts below 10 suppressed) found 80% of Visit//IP visits on a single day and 33,096 discharge rows (a subject and a Visit//IP or Visit//ERIP end time). 60.5% of the rows lie strictly inside a longer IP or ERIP visit of the same subject. For 51% that enclosing visit ends 1 to 365 days later, a median of 5 days. Only about a third (32.9%) are multi-day visits not nested in another. With billing_leak_guard, the diagnoses billed for the enclosing stay sit at its end. A task triggered at the inner visit's end therefore finds the same hospitalisation's diagnoses in its 'after discharge' window and counts them as new. MEDS-DEV lists no task that uses hospital_discharge on EHRShot-OMOP for this reason. Its README attributes the 1.1-1.7 times more new-diagnosis positives under OMOP_MEDS 0.7.0 to this placement.
+An aggregate check of an OMOP_MEDS 0.8.0 build (counts below 10 suppressed) found 80% of Visit//IP visits on a single day and 33,096 discharge rows (a subject and a Visit//IP or Visit//ERIP end time). 60.5% of the rows lie strictly inside a longer IP or ERIP visit of the same subject. For 51% that enclosing visit ends 1 to 365 days later, a median of 5 days. Only about a third (32.9%) are multi-day visits not nested in another. With billing_leak_guard, the diagnoses billed for the enclosing stay sit at its end. A task triggered at the inner visit's end therefore finds the same hospitalisation's diagnoses in its 'after discharge' window and counts them as new. MEDS-DEV lists no task that uses hospital_discharge on EHRShot-OMOP for this reason. Its README attributes the 1.1-1.7 times more new-diagnosis positives under OMOP_MEDS 0.7.0 to this placement. On the same build, a diagnosis of a visit already open at the trigger falls in the (1 d, 365 d] window for 53.3% of the rows. ACES can express a cleaner trigger (MEDS-DEV#690): the end of an IP or ERIP visit with a discharge summary (LOINC//18842-5) at the same timestamp, which works because billing_leak_guard moves a discharge summary to its visit's end. It keeps 9,381 rows, fewer than 10 of them inside a visit that ends more than a day later, and an open visit's diagnosis reaches the window for 2.8% of them, as for an ideal list of stays (3.0%). It keeps 79% of the multi-day, non-nested stays, unevenly across years (EHRSHOT-T009).
 
-**Mitigation.** Do not trigger on Visit//IP|ERIP//end alone. Keep only discharges not nested in a longer inpatient visit, or require the window to start after the end of any enclosing visit. With prefer_source, use Stanford's source visit types to keep hospital encounters.
+**Mitigation.** Do not trigger on Visit//IP|ERIP//end alone. Keep only discharges not nested in a longer inpatient visit, or require the window to start after the end of any enclosing visit. With prefer_source, use Stanford's source visit types to keep hospital encounters. Without it, use hospital_discharge: and(Visit//(IP|ERIP)//end, LOINC//18842-5) (MEDS-DEV#690) and accept the loss of stays whose summary was signed after the visit end.
 
-Problems: [`structure:stay-definition`](../problems/structure/stay-definition.md) [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) · Evidence: [EV-1703](../evidence/EHRSHOT.md#EV-1703) ([Medical-Event-Data-Standard/MEDS-DEV@a12e9f3: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L133-L146](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L133-L146)), [EV-1704](../evidence/EHRSHOT.md#EV-1704) ([Medical-Event-Data-Standard/MEDS-DEV@a12e9f3: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L233-L237](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L233-L237)) · [finding page](../findings/EHRSHOT-T008.md)
+Problems: [`structure:stay-definition`](../problems/structure/stay-definition.md) [`leakage:late-timestamped-codes`](../problems/leakage/late-timestamped-codes.md) · Evidence: [EV-1703](../evidence/EHRSHOT.md#EV-1703) ([Medical-Event-Data-Standard/MEDS-DEV@a12e9f3: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L133-L146](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L133-L146)), [EV-1704](../evidence/EHRSHOT.md#EV-1704) ([Medical-Event-Data-Standard/MEDS-DEV@a12e9f3: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L233-L237](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L233-L237)), [EV-1717](../evidence/EHRSHOT.md#EV-1717) ([Medical-Event-Data-Standard/MEDS-DEV#690](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/690)), [EV-1718](../evidence/EHRSHOT.md#EV-1718) ([rvandewater/OMOP_MEDS@d29bc17: src/OMOP_MEDS/configs/pre_MEDS/common.yaml#L12-L24](https://github.com/rvandewater/OMOP_MEDS/blob/d29bc179bd31fb1f318eb9fb3edcb2a4b0c63b68/src/OMOP_MEDS/configs/pre_MEDS/common.yaml#L12-L24)) · [finding page](../findings/EHRSHOT-T008.md)
 
 #### EHRSHOT-T006 · Events before birth are moved to after birth in the official release { #EHRSHOT-T006 }
 
@@ -260,6 +262,16 @@ Problems: [`structure:stay-definition`](../problems/structure/stay-definition.md
 The paper and FEMR's move_pre_birth move any event recorded before a patient's birth to after the time of birth. Such events exist in the source (the step would not be needed otherwise); the EHRSHOT-OMOP tables are not transformed this way.
 
 Problems: [`quality:events-outside-stay`](../problems/quality/events-outside-stay.md) [`quality:known-errors`](../problems/quality/known-errors.md) · Evidence: [EV-0840](../evidence/EHRSHOT.md#EV-0840) ([arxiv.org/html/2307.02028v3](https://arxiv.org/html/2307.02028v3)), [EV-0843](../evidence/EHRSHOT.md#EV-0843) ([som-shahlab/femr@a67aad8: src/femr/transforms/stanford.py](https://github.com/som-shahlab/femr/blob/a67aad87c44c4ec9581c65d079287b27ceb391fc/src/femr/transforms/stanford.py)) · [finding page](../findings/EHRSHOT-T006.md)
+
+#### EHRSHOT-T009 · A fifth of inpatient stays have their discharge summary signed after the stay ends, most often in the early years { #EHRSHOT-T009 }
+
+<span class="sev sev-low">low</span> · scope: dataset · inferred · version v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+
+An aggregate check of an OMOP_MEDS 0.8.0 build (counts below 10 suppressed) took as reference the 10,903 IP or ERIP visits that span more than one calendar day and lie inside no other inpatient visit. 8,588 (79%) have a discharge summary note (LOINC//18842-5) exactly at the visit end, where billing_leak_guard puts a summary written by then. Of the other 2,315, 82.5% have a summary on the same visit dated after the visit end (signed later) and 17.5% have none. The share with a summary at the end rises with the (shifted) calendar year: 42% in 2008, 61-73% in 2009-2013, 77-83% in 2014-2016 and 93-95% from 2017. Kept and missed stays have the same length (median 4.1 vs 3.9 days) and the same ERIP share (40%). Note timing therefore reflects documentation practice that changed over the record. A cohort that needs the discharge summary at the stay's end (the trigger of MEDS-DEV#690, EHRSHOT-T008) under-represents early years, and a model that uses note events sees a summary later in early stays.
+
+**Mitigation.** When the discharge-summary trigger is used, report the cohort's calendar-year mix and do not compare early-year and late-year prevalence; do not read a missing summary at the visit end as a short or non-inpatient visit.
+
+Problems: [`quality:source-system-change`](../problems/quality/source-system-change.md) [`time:charttime-vs-storetime`](../problems/time/charttime-vs-storetime.md) [`structure:stay-definition`](../problems/structure/stay-definition.md) · Evidence: [EV-1717](../evidence/EHRSHOT.md#EV-1717) ([Medical-Event-Data-Standard/MEDS-DEV#690](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/690)), [EV-1718](../evidence/EHRSHOT.md#EV-1718) ([rvandewater/OMOP_MEDS@d29bc17: src/OMOP_MEDS/configs/pre_MEDS/common.yaml#L12-L24](https://github.com/rvandewater/OMOP_MEDS/blob/d29bc179bd31fb1f318eb9fb3edcb2a4b0c63b68/src/OMOP_MEDS/configs/pre_MEDS/common.yaml#L12-L24)) · [finding page](../findings/EHRSHOT-T009.md)
 
 ### Coding systems, units and values
 
@@ -386,7 +398,7 @@ Patterns read from ETL release EHRSHOT => MEDS ETL 1.0 (official release); OMOP_
 | Capability | Status | Code pattern | What to know | Findings | Evidence |
 |---|---|---|---|---|---|
 | [Hospital admission event](../capabilities/hospital_admission.md) | <span class="sev sev-medium">caveat</span> | `Visit/IP \| Visit//IP//start` | MEDS release: Visit/IP or Visit/ERIP; OMOP build: Visit//IP//start, Visit//ERIP//start. Most are same-day encounters; start times are derived. | [EHRSHOT-T004](../findings/EHRSHOT-T004.md) [EHRSHOT-T002](../findings/EHRSHOT-T002.md) | [EV-0860](../evidence/EHRSHOT.md#EV-0860) [EV-0872](../evidence/EHRSHOT.md#EV-0872) |
-| [Hospital discharge event](../capabilities/hospital_discharge.md) | <span class="sev sev-medium">caveat</span> | `Visit//IP//end (OMOP build only)` | Not possible on the official MEDS release (no end events). OMOP build: Visit//IP//end; date-only ends at 23:59:59. | [EHRSHOT-T003](../findings/EHRSHOT-T003.md) [EHRSHOT-T008](../findings/EHRSHOT-T008.md) | [EV-0852](../evidence/EHRSHOT.md#EV-0852) [EV-0872](../evidence/EHRSHOT.md#EV-0872) |
+| [Hospital discharge event](../capabilities/hospital_discharge.md) | <span class="sev sev-medium">caveat</span> | `Visit//IP//end (OMOP build only)` | Not possible on the official MEDS release (no end events). OMOP build: Visit//IP//end; date-only ends at 23:59:59. | [EHRSHOT-T003](../findings/EHRSHOT-T003.md) [EHRSHOT-T008](../findings/EHRSHOT-T008.md) [EHRSHOT-T009](../findings/EHRSHOT-T009.md) | [EV-0852](../evidence/EHRSHOT.md#EV-0852) [EV-0872](../evidence/EHRSHOT.md#EV-0872) |
 | [ICU admission event](../capabilities/icu_admission.md) | <span class="sev sev-medium">caveat</span> | `CARE_SITE/<id> \| VISIT_DETAIL//Visit//OMOP4822460//start` | MEDS release: 25 unverified CARE_SITE codes. OMOP build: visit_detail concept 32037. | [EHRSHOT-C007](../findings/EHRSHOT-C007.md) | [EV-0860](../evidence/EHRSHOT.md#EV-0860) [EV-0844](../evidence/EHRSHOT.md#EV-0844) |
 | [ICU discharge event](../capabilities/icu_discharge.md) | <span class="sev sev-medium">caveat</span> | `VISIT_DETAIL//Visit//OMOP4822460//end` | OMOP build only. | [EHRSHOT-C007](../findings/EHRSHOT-C007.md) [EHRSHOT-T003](../findings/EHRSHOT-T003.md) | [EV-0844](../evidence/EHRSHOT.md#EV-0844) [EV-0852](../evidence/EHRSHOT.md#EV-0852) |
 | [Emergency department visit events](../capabilities/ed_visit.md) | <span class="sev sev-medium">caveat</span> | `Visit/ER \| Visit/ERIP` | Visit/ER and Visit/ERIP at visit start; no ED departure on the MEDS release. | [EHRSHOT-T003](../findings/EHRSHOT-T003.md) | [EV-0860](../evidence/EHRSHOT.md#EV-0860) |
@@ -888,7 +900,7 @@ Problems: [`coding:value-conventions`](../problems/coding/value-conventions.md) 
 
 | Version | Date | What changed | Source | Findings checked against it |
 |---|---|---|---|---|
-| <a id="version-v3.2"></a>v3.2 (latest) | 2025-01-22 |  |  | 45 |
+| <a id="version-v3.2"></a>v3.2 (latest) | 2025-01-22 |  |  | 46 |
 | <a id="version-v1.0"></a>v1.0 | 2024-05-07 | First Redivis version (creation date from the API; no public notes) | [source](https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions) |  |
 | <a id="version-v2.0"></a>v2.0 | 2024-06-01 | No public notes; splits were released in June 2024 per ehrshot-benchmark #2 | [source](https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions) |  |
 | <a id="version-v2.1"></a>v2.1 | 2024-06-28 | No public notes | [source](https://redivis.com/api/v1/datasets/shahlab.ehrshot:53gc/versions) |  |
@@ -913,11 +925,11 @@ Source tables and components named by findings.
 | <a id="table-condition_occurrence"></a>`condition_occurrence` | [EHRSHOT-L003](../findings/EHRSHOT-L003.md) [EHRSHOT-T008](../findings/EHRSHOT-T008.md) [EHRSHOT-Q004](../findings/EHRSHOT-Q004.md) |
 | <a id="table-death"></a>`death` | [EHRSHOT-M006](../findings/EHRSHOT-M006.md) [EHRSHOT-Q004](../findings/EHRSHOT-Q004.md) |
 | <a id="table-drug_exposure"></a>`drug_exposure` | [EHRSHOT-Q004](../findings/EHRSHOT-Q004.md) |
-| <a id="table-note"></a>`note` | [EHRSHOT-M001](../findings/EHRSHOT-M001.md) [EHRSHOT-Q004](../findings/EHRSHOT-Q004.md) |
+| <a id="table-note"></a>`note` | [EHRSHOT-M001](../findings/EHRSHOT-M001.md) [EHRSHOT-T009](../findings/EHRSHOT-T009.md) [EHRSHOT-Q004](../findings/EHRSHOT-Q004.md) |
 | <a id="table-observation"></a>`observation` | [EHRSHOT-Q004](../findings/EHRSHOT-Q004.md) |
 | <a id="table-observation_period"></a>`observation_period` | [EHRSHOT-Q004](../findings/EHRSHOT-Q004.md) |
 | <a id="table-procedure_occurrence"></a>`procedure_occurrence` | [EHRSHOT-L003](../findings/EHRSHOT-L003.md) |
-| <a id="table-visit_occurrence"></a>`visit_occurrence` | [EHRSHOT-T004](../findings/EHRSHOT-T004.md) [EHRSHOT-T002](../findings/EHRSHOT-T002.md) [EHRSHOT-T008](../findings/EHRSHOT-T008.md) [EHRSHOT-Q004](../findings/EHRSHOT-Q004.md) |
+| <a id="table-visit_occurrence"></a>`visit_occurrence` | [EHRSHOT-T004](../findings/EHRSHOT-T004.md) [EHRSHOT-T002](../findings/EHRSHOT-T002.md) [EHRSHOT-T008](../findings/EHRSHOT-T008.md) [EHRSHOT-T009](../findings/EHRSHOT-T009.md) [EHRSHOT-Q004](../findings/EHRSHOT-Q004.md) |
 
 ## Checked and found not affected
 
@@ -932,6 +944,7 @@ Notable issues, pull requests and discussions, newest first.
 
 | Date | Item | State | Takeaway | Findings |
 |---|---|---|---|---|
+| 2026-12-20 | [Medical-Event-Data-Standard/MEDS-DEV#690](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/690): EHRShot-OMOP: a hospital_discharge predicate that avoids nested and same-day inpatient visits | open | Filed from this knowledge base: and(Visit//(IP\|ERIP)//end, LOINC//18842-5 discharge summary) keeps 9,381 of 33,096 discharge rows, almost none nested, and 79% of real stays; open at the time of writing. | [EHRSHOT-T008](../findings/EHRSHOT-T008.md) [EHRSHOT-T009](../findings/EHRSHOT-T009.md) |
 | 2026-12-10 | [Medical-Event-Data-Standard/meds_etl#69](https://github.com/Medical-Event-Data-Standard/meds_etl/issues/69): meds_etl_omop: billing diagnoses stay at visit start, midnight-filled times stay at 00:00, and the visit end sits on the admission row | open | Filed from this knowledge base with a concrete fix; open at the time of writing. | [EHRSHOT-E006](../findings/EHRSHOT-E006.md) [EHRSHOT-L003](../findings/EHRSHOT-L003.md) |
 | 2026-12-10 | [rvandewater/OMOP_MEDS#125](https://github.com/rvandewater/OMOP_MEDS/issues/125): Default build keeps midnight-filled times at 00:00:00: warn loudly (or default to auto) when the source looks midnight-filled | open | Filed from this knowledge base with a concrete fix; open at the time of writing. | [EHRSHOT-L005](../findings/EHRSHOT-L005.md) |
 | 2026-12-10 | [Medical-Event-Data-Standard/MEDS-DEV#531](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/531): Apply the per-split listing rule of #419 to the datasets it did not count: MOVER and Synthetic-SNUH list tasks that cannot meet it | open | Filed from this knowledge base with a concrete fix; open at the time of writing. | [EHRSHOT-S002](../findings/EHRSHOT-S002.md) |
@@ -994,4 +1007,4 @@ What could not be fetched or verified for this dataset.
 
 ## Evidence
 
-The 43 evidence records of this dataset are listed on [its evidence page](../evidence/EHRSHOT.md).
+The 45 evidence records of this dataset are listed on [its evidence page](../evidence/EHRSHOT.md).

@@ -913,7 +913,7 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
 
 ## SICdb
 
-??? note "116 sources"
+??? note "117 sources"
 
     - *landing-page* [physionet.org/content/sicdb/1.0.8](https://physionet.org/content/sicdb/1.0.8/): PhysioNet: Salzburg Intensive Care database (SICdb), a freely accessible intensive care database v1.0.8
     - *release-notes* [physionet.org/content/sicdb/1.0.8/#release-notes](https://physionet.org/content/sicdb/1.0.8/#release-notes): PhysioNet SICdb v1.0.8, Release Notes section (v1.0.6, v1.0.7, v1.0.8)
@@ -1031,6 +1031,7 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
     - *issue* [mmcdermott/MEDS_extract#312](https://github.com/mmcdermott/MEDS_extract/issues/312): MEDS_extract#312: MEDS_DEATH has a different definition in each ETL (lists SICdb_MEDS 0.0.8)
     - *code* [github.com/rvandewater/YAIB-cohorts](https://github.com/rvandewater/YAIB-cohorts): Cloned; no SICdb content found
     - *code* [github.com/USM-CHU-FGuyon/BlendedICU](https://github.com/USM-CHU-FGuyon/BlendedICU): Cloned; no SICdb content found
+    - *docs* [gesundheit.gv.at/OID_Frontend/oid-static/1/2/40/0/34/5/231.html](https://www.gesundheit.gv.at/OID_Frontend/oid-static/1/2/40/0/34/5/231.html): gesundheit.gv.at: OID 1.2.40.0.34.5.231, ICD-10 BMSGPK 2026
 
 ## NWICU
 
@@ -1091,7 +1092,7 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
 
 ## INSPIRE
 
-??? note "42 sources"
+??? note "43 sources"
 
     - *landing-page* [physionet.org/content/inspire/1.4.2](https://physionet.org/content/inspire/1.4.2/): INSPIRE, a publicly available research dataset for perioperative medicine v1.4.2, PhysioNet project page
     - *paper* [europepmc.org/article/PMC/PMC11192876](https://europepmc.org/article/PMC/PMC11192876): Lim et al. INSPIRE, a publicly available research dataset for perioperative medicine. Sci Data 2024;11:655 (full text via Europe PMC, doi:10.1038/s41597-024-03517-4)
@@ -1135,6 +1136,7 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
     - *issue* [mmcdermott/MEDS_extract#312](https://github.com/mmcdermott/MEDS_extract/issues/312): MEDS_extract issue #312 (open): Literal codes need per-event metadata: MEDS_DEATH has a different definition in each ETL
     - *code* [Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/mortality/in_hospital/after_first_surgery.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/mortality/in_hospital/after_first_surgery.yaml): MEDS-DEV task mortality/in_hospital/after_first_surgery
     - *code* [Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/tasks/readmission/hospital/30d.yaml](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/tasks/readmission/hospital/30d.yaml): MEDS-DEV task readmission/hospital/30d
+    - *pr* [rvandewater/INSPIRE_MEDS#41](https://github.com/rvandewater/INSPIRE_MEDS/pull/41): INSPIRE_MEDS#41: Place a diagnosis dated inside an admission at that admission's discharge
 
 ## MOVER
 
@@ -1185,7 +1187,7 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
 
 ## MC-MED
 
-??? note "133 sources"
+??? note "134 sources"
 
     - *landing-page* [physionet.org/content/mc-med/1.0.1](https://physionet.org/content/mc-med/1.0.1/): PhysioNet: Multimodal Clinical Monitoring in the Emergency Department (MC-MED) v1.0.1
     - *landing-page* [physionet.org/content/mc-med/1.0.0](https://physionet.org/content/mc-med/1.0.0/): PhysioNet: Multimodal Clinical Monitoring in the Emergency Department (MC-MED) v1.0.0
@@ -1320,6 +1322,7 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
     - *code* [rvandewater/MC_MED_MEDS@5434ebd: src/MC_MED_MEDS/configs/event_configs.yaml#L295-L425](https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L295-L425): MC_MED_MEDS 0.4.0 src/MC_MED_MEDS/configs/event_configs.yaml (MESSY event configuration)
     - *code* [rvandewater/MC_MED_MEDS@5434ebd: src/MC_MED_MEDS/configs/event_configs.yaml#L119-L141](https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L119-L141): MC_MED_MEDS 0.4.0 event_configs.yaml, static visit events
     - *code* [rvandewater/MC_MED_MEDS@5434ebd: src/MC_MED_MEDS/configs/event_configs.yaml#L466-L505](https://github.com/rvandewater/MC_MED_MEDS/blob/5434ebd9864931dab3bbead8139f056ec173f865/src/MC_MED_MEDS/configs/event_configs.yaml#L466-L505): MC_MED_MEDS 0.4.0 event_configs.yaml, labs and rads
+    - *issue* [Medical-Event-Data-Standard/MEDS-DEV#689](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/689): MEDS-DEV#689: MC-MED past-medical-history and home-medication lists reveal whether a patient returns
 
 ## CDSL
 
@@ -1433,7 +1436,7 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
 
 ## ALOTT
 
-??? note "86 sources"
+??? note "87 sources"
 
     - *landing-page* [physionet.org/content/alott/1.0.0](https://physionet.org/content/alott/1.0.0/): PhysioNet: ALarms, Outcomes Telemetry with Timing (ALOTT): a Bedside-EMR Database v1.0.0
     - *code* [rvandewater/ALOTT_MEDS@c040534: src/ALOTT_MEDS/event_configs.yaml](https://github.com/rvandewater/ALOTT_MEDS/blob/c040534c3d4485cbaeb0799425fb2ee58a6c7ec6/src/ALOTT_MEDS/event_configs.yaml): ALOTT_MEDS 0.2.0 src/ALOTT_MEDS/event_configs.yaml (MESSY event configuration)
@@ -1521,6 +1524,7 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
     - *code* [Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/ALOTT/predicates.yaml#L426-L458](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/ALOTT/predicates.yaml#L426-L458): MEDS-DEV datasets/ALOTT/predicates.yaml
     - *code* [Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/ALOTT/predicates.yaml#L236-L362](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/ALOTT/predicates.yaml#L236-L362): MEDS-DEV datasets/ALOTT/predicates.yaml
     - *docs* [Medical-Event-Data-Standard/MEDS-DEV@ec07466: src/MEDS_DEV/datasets/ALOTT/README.md#L43](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets/ALOTT/README.md#L43): MEDS-DEV datasets/ALOTT/README.md
+    - *issue* [rvandewater/ALOTT_MEDS#25](https://github.com/rvandewater/ALOTT_MEDS/issues/25): ALOTT_MEDS#25: Emit MEDS_DEATH for stays discharged with the 'discharge deceased patient' order
 
 ## PIC
 
@@ -1716,7 +1720,7 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
 
 ## EHRSHOT
 
-??? note "45 sources"
+??? note "47 sources"
 
     - *paper* [arxiv.org/html/2307.02028v3](https://arxiv.org/html/2307.02028v3): Wornow et al., EHRSHOT: An EHR Benchmark for Few-Shot Evaluation of Foundation Models (arXiv 2307.02028v3)
     - *issue* [som-shahlab/ehrshot-benchmark#27](https://github.com/som-shahlab/ehrshot-benchmark/issues/27): ehrshot-benchmark #27 (splits ratio)
@@ -1761,6 +1765,8 @@ Sources recorded as opened during the research, per dataset. Sources that suppor
     - *docs* [rvandewater/OMOP_MEDS@d29bc17: docs/convert/postcheck.md#L43](https://github.com/rvandewater/OMOP_MEDS/blob/d29bc179bd31fb1f318eb9fb3edcb2a4b0c63b68/docs/convert/postcheck.md#L43): OMOP_MEDS 0.8.0 docs, post-check
     - *docs* [Medical-Event-Data-Standard/MEDS-DEV@a12e9f3: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L133-L146](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L133-L146): MEDS-DEV datasets/EHRShot-OMOP/README.md (tasks that use hospital stays)
     - *docs* [Medical-Event-Data-Standard/MEDS-DEV@a12e9f3: src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L233-L237](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L233-L237): MEDS-DEV datasets/EHRShot-OMOP/README.md (changes with OMOP_MEDS 0.7.0)
+    - *issue* [Medical-Event-Data-Standard/MEDS-DEV#690](https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/690): MEDS-DEV#690: EHRShot-OMOP: a hospital_discharge predicate that avoids nested and same-day inpatient visits
+    - *code* [rvandewater/OMOP_MEDS@d29bc17: src/OMOP_MEDS/configs/pre_MEDS/common.yaml#L12-L24](https://github.com/rvandewater/OMOP_MEDS/blob/d29bc179bd31fb1f318eb9fb3edcb2a4b0c63b68/src/OMOP_MEDS/configs/pre_MEDS/common.yaml#L12-L24): OMOP_MEDS 0.8.0 configs/pre_MEDS/common.yaml (known_at_visit_end, billing_leak_guard)
     - *docs* [docs.google.com/document/d/1wC_ikzVahKUQuGSod4OfFKVPfedAnqO-tDHjo4O2ygY](https://docs.google.com/document/d/1wC_ikzVahKUQuGSod4OfFKVPfedAnqO-tDHjo4O2ygY): STARR-OMOP Documentation: Technical Specifications (November 2025)
     - *docs* [starr.stanford.edu/methods](https://starr.stanford.edu/methods): STARR: Methods (de-identification)
 

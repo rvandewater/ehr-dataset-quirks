@@ -153,7 +153,7 @@ What this site does not cover, could not fetch, or could not verify. Absence of 
 
 ### INSPIRE
 
-47 findings: 37 verified, 7 inferred, 3 unverified.
+48 findings: 37 verified, 8 inferred, 3 unverified.
 
 - Statements attributed to the INSPIRE team (KCD coding, registration-date deaths, 2.1% unlinked, model-predicted ICD-10-PCS, v1.5 plans) are personal communications relayed in the ETL README and issues, not in official INSPIRE documentation; marked unverified where they are the only source. (tried: PhysioNet page, paper, ETL README and issues)
 - parameters.csv (item names and units) and schema.csv are part of the credentialed download and were not read; potassium, glucose and SpO2 item codes are therefore unknown. (tried: PhysioNet page, paper, MEDS-DEV predicates.yaml)
@@ -203,7 +203,7 @@ What this site does not cover, could not fetch, or could not verify. Absence of 
 
 ### ALOTT
 
-37 findings: 31 verified, 5 inferred, 1 unverified.
+38 findings: 31 verified, 6 inferred, 1 unverified.
 
 - No data dictionary or column-level documentation is public (the landing page points to the Carescape repository, which has none); column semantics here come from the ETL config and README. (tried: PhysioNet landing page, johnclawrence/Carescape file list and README)
 - No peer-reviewed data descriptor was found; the three citing publications listed on PhysioNet were not opened. (tried: PhysioNet landing page references and 'Cited by')
@@ -236,7 +236,7 @@ What this site does not cover, could not fetch, or could not verify. Absence of 
 
 ### EHRSHOT
 
-45 findings: 37 verified, 8 inferred.
+46 findings: 37 verified, 9 inferred.
 
 - Release notes for Redivis versions v1.0-v3.2 (tried: Redivis public API (dataset, versions, tables); no notes exposed; landing page is JS-rendered)
 - Real release dates per version (tried: API createdAt used; the API's releasedAt field shows one identical 2026 date for all versions and was not used)
