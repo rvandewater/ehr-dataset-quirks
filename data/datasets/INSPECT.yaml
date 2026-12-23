@@ -53,8 +53,11 @@ meds_dev:
   entry: [INSPECT, INSPECT-OMOP]
   commit_read: ec074667122d11295a34cf8743fd713b45f00a81
   etl_version_pinned: 'INSPECT: Stanford''s meds_etl release (not built); INSPECT-OMOP: OMOP_MEDS 0.7.0'
-  tasks_listed: {INSPECT: 68, INSPECT-OMOP: 176}
-  tasks_notes: Counted from supported_datasets; READMEs say 69 and 179.
+  tasks_listed: {INSPECT: 68, INSPECT-OMOP: 133}
+  tasks_notes: >-
+    Counted from supported_datasets on MEDS-DEV main a12e9f3 (= dev 032dd21 for task files). At ec07466 they were
+    68 and 176 while the READMEs said 69 and 179; MEDS-DEV #675 unlisted 43 INSPECT-OMOP tasks under the per-split
+    rule, and the INSPECT-OMOP README now states 133 (INSPECT-S001).
 citations:
 - key: huang2023inspect
   role: paper

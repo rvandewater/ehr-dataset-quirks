@@ -1,0 +1,288 @@
+# Authoring guide: AmsterdamUMCdb with AUMCdb-MEDS. Schema: schema/authoring.schema.json.
+# Facts checked on a full AmsterdamUMCdb 1.0.2 build with AUMCdb-MEDS 0.4.0. MEDS-DEV pins 0.3.0, which spells 436
+# MEASURE codes with the placeholder unit //Geen or //None (AUMCdb-E002, AUMCdb-M012) and is otherwise the same rows
+# by the changelog. So 0.3.0 has its own partial guide that shares the unchanged sections. Figures are aggregate
+# checks with counts below 10 withheld.
+dataset: AUMCdb
+guides:
+- package: AUMCdb-MEDS
+  label: 0.4.0
+  versions: ==0.4.0
+  meds_dev_entry: AUMCdb
+  status: full
+  verified_on: AmsterdamUMCdb 1.0.2, AUMCdb-MEDS 0.4.0 (full build)
+  date_checked: '2026-12-20'
+  version_notes:
+  - version: 0.4.0
+    relation: checked
+    note: Every figure and spelling below was checked on this build. MEDS-DEV pins 0.3.0; see the 0.3.0 guide.
+  identity:
+    package: AUMCdb-MEDS
+    etl_repo: prockenschaub/AUMCdb_MEDS
+    meds_dev_entry: AUMCdb
+    meds_dev_pin: AUMCdb-MEDS==0.3.0 (MEDS-DEV main a12e9f34); this guide covers 0.4.0
+    dataset_version: AmsterdamUMCdb 1.0.2 (Amsterdam UMC ICU and medium care, 2003-2016)
+    facts_build: AmsterdamUMCdb 1.0.2, AUMCdb-MEDS 0.4.0, MEDS-Transforms 0.7.3
+    meds_version: 0.4.1
+    links:
+    - &aumc_page {title: Dataset page, url: datasets/AUMCdb/}
+    - &aumc_entry {title: MEDS-DEV entry, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/main/src/MEDS_DEV/datasets/AUMCdb'}
+    - &aumc_etl {title: ETL, url: 'https://github.com/prockenschaub/AUMCdb_MEDS'}
+    notes:
+    - ICU and medium-care admissions only; no hospital stay, no diagnosis codes, no ward or outpatient record (AUMCdb-M007, AUMCdb-M001).
+  structure: &aumc_structure
+    subject: a patient (patientid); 20,109 subjects
+    stays_per_subject: >-
+      23,106 ICU/MCU admissions: 17,789 subjects have one, 1,835 two, 485 three or more. No hospital-stay id; a later
+      admission may be the same or another hospitalisation (AUMCdb-T011).
+    absolute_timeline:
+      value: fake
+      note: Offsets from the first admission, which the ETL puts at 00:00 on 1 January 2003 or 2010 (its year group); later admissions keep real offsets (AUMCdb-T002).
+    follow_up: >-
+      Nothing between ICU stays except lab samples drawn up to about 30 days before a later admission (and up to years
+      before the first); deaths after discharge are recorded only when they became known (AUMCdb-T006, AUMCdb-L003).
+    deaths:
+      in_hospital: 'In-ICU death: ICU_DISCHARGE//Overleden plus MEDS_DEATH at dateofdeath, which comes from other systems and can fall before or after the discharge (AUMCdb-L001, AUMCdb-L002).'
+      out_of_hospital: Recorded when known, without registry linkage; 31% of subjects have a death, many years after discharge (AUMCdb-L003).
+    splits: Subject-level train/tuning/held_out in the build.
+    notes:
+    - hospital_admission and hospital_discharge are the ICU admission and discharge (AUMCdb-L005).
+    - Some deaths are dated before an admission; the death exclusion then drops the subject's later rows (AUMCdb-L004).
+  timing: &aumc_timing
+    items:
+    - {domain: admission, namespaces: [ICU_ADMISSION], stamped: own_time, note: 'Code holds location, urgency, origin and specialty; location reveals a later step-up or step-down.',
+       findings: [AUMCdb-T002, AUMCdb-L006]}
+    - {domain: discharge, namespaces: [ICU_DISCHARGE], stamped: own_time, note: 'dischargedat; destination is a ward number or Overleden (died).', findings: [AUMCdb-L002, AUMCdb-L007]}
+    - {domain: lab, namespaces: [MEASURE], stamped: own_time, kind: collection, note: 'measuredat (sample time); pre-ICU labs precede each admission; 24% of ALT events lie outside a stay, nearly all before a later admission.',
+       findings: [AUMCdb-L008, AUMCdb-T006, AUMCdb-T005]}
+    - {domain: vital, namespaces: [MEASURE], stamped: own_time, note: Hourly validated values for earlier patients and 1-minute values for later ones., findings: [AUMCdb-T008, AUMCdb-T012]}
+    - {domain: drug, namespaces: ['DRUG//START'], stamped: own_time, kind: administrations, note: 'ICU administrations only; fewer than 10 subjects have a start more than a day after their last discharge.',
+       findings: [AUMCdb-E007]}
+    - {domain: procedure, namespaces: [PROCEDURE], stamped: own_time, kind: orders, note: 'Nursing and procedure orders at registeredat.', findings: [AUMCdb-E009]}
+    - {domain: other, namespaces: ['PROCESS//START', 'PROCESS//END'], stamped: own_time, note: 'Ventilation, lines and renal replacement intervals.', findings: [AUMCdb-M015]}
+    - {domain: death, namespaces: [MEDS_DEATH], stamped: mixed, note: 'dateofdeath as recorded, often date-only in the source; can precede the discharge, follow it, or precede an admission.',
+       findings: [AUMCdb-L001, AUMCdb-L004]}
+    - {domain: static, namespaces: [MEDS_BIRTH, GENDER], stamped: unknown, note: Birth imputed from an age band; weight and height are band codes., findings: [AUMCdb-T003, AUMCdb-T004]}
+  spellings:
+    conventions:
+    - &aumc_conv_seg Codes use Dutch item names; match exact // segments followed by (?://|$). Spell item names exactly, e.g. the INR item 'Prothrombinetijd  (bloed)' has a double space.
+    - &aumc_conv_items One analyte spans several items (manual vs interfaced, lab vs blood gas); list every released variant (ALT has two codes, INR two spellings) (AUMCdb-C003).
+    - &aumc_conv_units Units are Dutch practice (mmol/l, µmol/l with U+00B5); convert US thresholds, e.g. creatinine 1.3 mg/dL = 115 µmol/l (AUMCdb-C004, AUMCdb-S005).
+    - &aumc_conv_values Base excess has lost its sign and '<' censored results are plain numbers (AUMCdb-M010). ALT and INR carry no placeholder (no value at or above 99,999), so they take lower bounds only.
+    - In 0.4.0 the 436 items recorded with unit Geen or None end in their documented unit (57 items) or UNK (379 items).
+    items:
+    - &aumc_sp_dx
+      vocabulary: DIAGNOSIS
+      domains: [Condition]
+      route: none
+      expressible: 'no'
+      note: No diagnosis codes; admission reason only as APACHE/NICE list items inside MEASURE (AUMCdb-M001).
+    - vocabulary: AUMCDB_MEASURE
+      domains: [Measurement, Observation]
+      namespaces: [MEASURE]
+      template: ^MEASURE//{item}//{unit}$
+      example: MEASURE//Kreatinine (bloed)//µmol/l
+      route: parent_codes
+      parent_vocabulary: LOINC
+      value:
+        numeric: numeric_value
+        unit: in_code_last_segment
+        sentinels:
+        - unit placeholders Geen/None (0.3.0) or UNK (0.4.0)
+        - base excess loses its minus sign and '<' censored values become plain numbers (AUMCdb-M010)
+        - rows with measuredat -1899 dropped by the ETL
+      expressible: with_table
+      coverage: Codes with a LOINC parent hold about 43% of MEASURE events; the public dictionary maps 387 of 4,985 items to a vocabulary (AUMCdb-C001).
+      note: 'List items are MEASURE//{item}//{islabresult}//{value} (AUMCdb-C006). Some dictionary mappings are wrong (AUMCdb-C009).'
+    - &aumc_sp_atc
+      vocabulary: ATC
+      domains: [Drug]
+      namespaces: ['DRUG//START']
+      template: ^DRUG//START//{ordercategory}//{item}//{action}$
+      example: DRUG//START//Injecties Antimicrobiele middelen//Ciprofloxacine (Ciproxin)//Nieuwe toediening
+      route: parent_codes
+      parent_vocabulary: ATC
+      value: {numeric: numeric_value, unit: in_code_last_segment, sentinels: []}
+      expressible: with_table
+      coverage: Codes with an ATC parent hold about 93% of drug events.
+      note: 'Match every start action. Map ATC through its Maps to ingredient, not CONCEPT_ANCESTOR, which pulls in combination partners; SDD products stay unmatched. START carries the action, END does not (AUMCdb-E007).'
+    - &aumc_sp_proc
+      vocabulary: AUMCDB_PROCEDURE
+      domains: [Procedure]
+      namespaces: [PROCEDURE, 'PROCESS//START']
+      template: ^PROCEDURE//{ordercategoryname}//{item}$
+      route: none
+      expressible: 'no'
+      note: Dutch nursing and procedure orders without a vocabulary.
+  predicates: &aumc_predicates
+    items:
+    - name: hospital_discharge
+      definition: {code: {regex: '^ICU_DISCHARGE//.*'}}
+      origin: meds-dev
+      use_when: 'Trigger of after-discharge tasks; it is the ICU discharge, every destination including Overleden. Destinations are ward numbers, so leaving the hospital cannot be told.'
+      evidence: AUMCdb-L005, AUMCdb-L007
+    - name: death
+      definition: {code: {regex: MEDS_DEATH.*}}
+      origin: meds-dev
+      use_when: Task default. Includes deaths after discharge when known; an in-ICU death can be stamped after the discharge.
+      evidence: AUMCdb-L001, AUMCdb-L003
+    - name: died_by_discharge
+      definition: {expr: 'or(death, death)'}
+      origin: family-override
+      use_when: Default; removes 2,283 rows. The Overleden rows whose death is stamped after the discharge stay in as negatives (see icu_discharge_dead).
+      evidence: AUMCdb-L002, aggregates.removed_by_death, aggregates.overleden_death_after
+    - name: icu_discharge_dead
+      definition: {code: 'ICU_DISCHARGE//Overleden'}
+      origin: proposed
+      use_when: 'Option: died_by_discharge as or(death, icu_discharge_dead) drops the in-ICU deaths stamped after the discharge without changing the shared hospital_discharge.'
+      evidence: AUMCdb-L002, aggregates.overleden_death_after
+    - name: index_discharge
+      definition: {expr: 'or(hospital_discharge, hospital_discharge)'}
+      origin: family-override
+      use_when: No repair needed; one discharge per ICU/MCU admission.
+    - name: history
+      definition: '<x>_history: or(<x>, <x>)'
+      origin: family-override
+      use_when: Default; there is no order or home-medication table. Pre-ICU labs drawn before the discharge count as history.
+      evidence: AUMCdb-T006
+    - name: hospital_admission
+      definition: {code: {regex: '^ICU_ADMISSION//.*'}}
+      origin: meds-dev
+      use_when: Same as icu_admission; hospital-level tasks are ICU tasks here.
+      evidence: AUMCdb-L005, AUMCdb-S003
+  framings: &aumc_framings
+    after_discharge:
+      verdict: with_note
+      reason: >-
+        Only lab and drug outcomes (no diagnoses). A row is an ICU discharge, a positive needs a later ICU admission or a
+        lab drawn in the month before one; at most 8.9% of rows have one, so most negatives are unobserved.
+    within_stay:
+      verdict: not
+      reason: No diagnosis codes; within-stay lab and drug variants are an unfinished pilot.
+    lab_outcome:
+      verdict: with_note
+      reason: Labs carry their sample time and include pre-ICU samples; list every item variant, convert units, and mind lost signs and censoring.
+    drug_outcome:
+      verdict: with_note
+      reason: ICU administrations with a start action; outside the ICU nothing is recorded, so a new start after discharge means a later ICU stay.
+    procedure_outcome:
+      verdict: not
+      reason: Procedures are Dutch nursing orders without a vocabulary.
+  pitfalls:
+    items:
+    - &aumc_pf_l005 {id: AUMCdb-L005, effect: 'Hospital admission and discharge are the ICU ones; ward deaths after ICU discharge are not in-hospital deaths.'}
+    - &aumc_pf_t011 {id: AUMCdb-T011, effect: A later admission may be the same hospitalisation; readmission labels mix step-downs and true returns.}
+    - &aumc_pf_l002 {id: AUMCdb-L002, effect: The discharge code spells out in-ICU death; never use it as an input for mortality.}
+    - &aumc_pf_l001 {id: AUMCdb-L001, effect: 'In-ICU deaths can be stamped after the discharge; they survive a death-at-or-before-t exclusion.'}
+    - &aumc_pf_l003 {id: AUMCdb-L003, effect: Deaths outside the hospital are incomplete; long-horizon mortality is under-counted.}
+    - &aumc_pf_l004 {id: AUMCdb-L004, effect: Deaths dated before an admission silently drop that subject's later rows.}
+    - &aumc_pf_t006 {id: AUMCdb-T006, effect: Pre-ICU labs make a positive possible up to a month before a readmission and add history before the first stay.}
+    - &aumc_pf_l008 {id: AUMCdb-L008, effect: Labs sit at sample time; windows ending shortly after a draw see results early.}
+    - &aumc_pf_m001 {id: AUMCdb-M001, effect: No diagnosis codes; every diagnosis task is impossible.}
+    - &aumc_pf_m010 {id: AUMCdb-M010, effect: 'Base excess thresholds below zero never match; censored results look exact.'}
+    - &aumc_pf_c003 {id: AUMCdb-C003, effect: A predicate on one item misses the analyte's other items.}
+    - &aumc_pf_t002 {id: AUMCdb-T002, effect: Calendar dates are artefacts; no temporal split or calendar feature.}
+    - {id: AUMCdb-E002, effect: 0.4.0 renames 436 placeholder-unit codes; vocabularies built on 0.3.0 do not match them.}
+  aggregates:
+    label: aggregate check of a full AmsterdamUMCdb 1.0.2 build with AUMCdb-MEDS 0.4.0 (counts below 10 withheld)
+    items:
+    - {id: discharges_no_next_admission, figure: ICU discharges with no later admission of the subject, value: '20,139 of 23,106 (87.2%)'}
+    - {id: next_admission_1_30d, figure: 'ICU discharges followed by a next admission in (1d, 30d]', value: 5.4%}
+    - {id: eligible_rows, figure: Discharge rows left after the death exclusion, value: '20,823 (18,190 subjects)'}
+    - {id: removed_by_death, figure: Rows removed by a death at or before the discharge, value: 2283}
+    - {id: later_admission_365d, figure: 'Kept rows with a later admission starting in (t+1d, t+365d]', value: 8.9%, note: 'Bounds the positive rate of any after-discharge task.'}
+    - {id: death_365d, figure: Kept rows with MEDS_DEATH within 365 days, value: 11.8%, note: Labelled negative.}
+    - {id: overleden_death_after, figure: Overleden discharge rows with the death stamped after the discharge, value: '67 (0.3% of kept rows)', note: 'Of 2,288 Overleden discharges.'}
+    - {id: death_before_admission, figure: Subjects with MEDS_DEATH before one of their admissions, value: '298 (1.5%)'}
+    - {id: alt_outside_stay, figure: ALT events outside an ICU stay, value: 24%, note: Nearly all within 30 days before a later admission.}
+  open:
+    items:
+    - question: MEDS-DEV pins 0.3.0; no 0.3.0 build was made. Pin 0.4.0, rebuild 0.3.0, or accept the 0.4.0 facts?
+    - question: Is an ICU discharge an acceptable row for after-discharge tasks, given at most 8.9% of rows can be positive?
+      ref: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/686
+    - question: Use icu_discharge_dead in died_by_discharge to drop the Overleden rows whose death is stamped after the discharge?
+    - question: DRUG//START and DRUG//END codes do not pair by code (open ETL issue).
+      ref: https://github.com/prockenschaub/AUMCdb_MEDS/issues/28
+- package: AUMCdb-MEDS
+  label: 0.3.0
+  versions: ==0.3.0
+  meds_dev_entry: AUMCdb
+  status: partial
+  verified_on: AmsterdamUMCdb 1.0.2, AUMCdb-MEDS 0.4.0 build plus the 0.3.0..0.4.0 changelog (0.3.0 not built)
+  date_checked: '2026-12-20'
+  version_notes:
+  - version: 0.3.0
+    relation: pin
+    note: >-
+      MEDS-DEV pins 0.3.0. Its only data difference from 0.4.0 is that 436 MEASURE items recorded with the
+      placeholder unit Geen or None are spelled //Geen or //None (146 M events, SpO2, respiratory rate and FiO2 among
+      them); rows and counts are otherwise the same by the changelog. The ALT, INR, fluoroquinolone, discharge and
+      death codes carry real units and are unchanged. Not built.
+  identity:
+    package: AUMCdb-MEDS
+    etl_repo: prockenschaub/AUMCdb_MEDS
+    meds_dev_entry: AUMCdb
+    meds_dev_pin: AUMCdb-MEDS==0.3.0 (MEDS-DEV main a12e9f34)
+    dataset_version: AmsterdamUMCdb 1.0.2 (Amsterdam UMC ICU and medium care, 2003-2016)
+    facts_build: AmsterdamUMCdb 1.0.2, AUMCdb-MEDS 0.4.0, MEDS-Transforms 0.7.3; 0.3.0 differences from its changelog
+    meds_version: 0.4.1
+    links:
+    - *aumc_page
+    - *aumc_entry
+    - *aumc_etl
+    - {title: 'AUMCdb_MEDS #30 (0.4.0 placeholder-unit change)', url: 'https://github.com/prockenschaub/AUMCdb_MEDS/pull/30'}
+  structure: *aumc_structure
+  timing: *aumc_timing
+  spellings:
+    verified_on: AUMCdb-MEDS 0.4.0 build; the 0.3.0 spelling of placeholder-unit items from the changelog
+    conventions:
+    - *aumc_conv_seg
+    - *aumc_conv_items
+    - *aumc_conv_units
+    - *aumc_conv_values
+    - 'In 0.3.0, 436 items recorded with unit Geen or None end in //Geen or //None (0.4.0: documented unit or UNK). Match such an item with (?://|$) after its name, or spell the placeholder; a list written for 0.4.0 misses them.'
+    items:
+    - *aumc_sp_dx
+    - vocabulary: AUMCDB_MEASURE
+      domains: [Measurement, Observation]
+      namespaces: [MEASURE]
+      template: ^MEASURE//{item}//{unit}$
+      example: MEASURE//Kreatinine (bloed)//µmol/l
+      route: parent_codes
+      parent_vocabulary: LOINC
+      value:
+        numeric: numeric_value
+        unit: in_code_last_segment
+        sentinels:
+        - unit placeholders Geen/None (0.3.0) or UNK (0.4.0)
+        - base excess loses its minus sign and '<' censored values become plain numbers (AUMCdb-M010)
+        - rows with measuredat -1899 dropped by the ETL
+      expressible: with_table
+      coverage: Not measured on 0.3.0; on 0.4.0, codes with a LOINC parent hold about 43% of MEASURE events.
+      note: 'Placeholder units //Geen or //None on 436 items (AUMCdb-M012). Items with a real unit are spelled as in 0.4.0.'
+    - *aumc_sp_atc
+    - *aumc_sp_proc
+  predicates: *aumc_predicates
+  framings: *aumc_framings
+  pitfalls:
+    items:
+    - *aumc_pf_l005
+    - *aumc_pf_t011
+    - *aumc_pf_l002
+    - *aumc_pf_l001
+    - *aumc_pf_l003
+    - *aumc_pf_l004
+    - *aumc_pf_t006
+    - *aumc_pf_l008
+    - *aumc_pf_m001
+    - *aumc_pf_m010
+    - *aumc_pf_c003
+    - *aumc_pf_t002
+    - {id: AUMCdb-M012, effect: '436 items end in the placeholder unit //Geen or //None on 0.3.0; a predicate spelled with 0.4.0 units or UNK misses them.'}
+    - {id: AUMCdb-S007, effect: Nothing checks that a local build matches the pin; counts from a 0.4.0 build are not 0.3.0 counts.}
+  open:
+    items:
+    - question: No 0.3.0 build was made; the aggregates of the 0.4.0 guide apply only through the changelog's 'same rows' statement.
+    - question: Confirm on a 0.3.0 build that the ALT and INR codes and counts equal 0.4.0's.
+      ref: https://github.com/prockenschaub/AUMCdb_MEDS/pull/30
+    - question: Use icu_discharge_dead in died_by_discharge to drop the Overleden rows whose death is stamped after the discharge?

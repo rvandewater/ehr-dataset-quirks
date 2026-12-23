@@ -1,0 +1,237 @@
+# Authoring guide: MOVER (EPIC EMR part) with MOVER-MEDS. Schema: schema/authoring.schema.json.
+# Facts checked on a full build with MOVER-MEDS 0.1.0 (default spec MOVER), the version MEDS-DEV pins.
+# Figures are aggregate checks with counts below 10 withheld.
+dataset: MOVER
+guides:
+- package: MOVER-MEDS
+  label: 0.1.0
+  versions: ==0.1.0
+  meds_dev_entry: MOVER
+  status: full
+  verified_on: MOVER EPIC_EMR-2024-01-20, MOVER-MEDS 0.1.0, spec MOVER (full build)
+  date_checked: '2026-12-20'
+  version_notes:
+  - version: 0.1.0
+    relation: checked
+    note: >-
+      Every figure and spelling below was checked on this build (dataset_version EPIC_EMR-2024-01-20:0.1.0). Builds
+      labelled 0.1.0 to 0.5.0 before the release are development builds with other codes (MOVER-E001).
+  - version: 0.1.0
+    relation: pin
+    note: MEDS-DEV pins MOVER-MEDS==0.1.0, the build checked; no version caveat.
+  identity:
+    package: MOVER-MEDS
+    etl_repo: HowieRosier/MOVER_MEDS
+    meds_dev_entry: MOVER
+    meds_dev_pin: MOVER-MEDS==0.1.0 (MEDS-DEV main a12e9f34)
+    dataset_version: EPIC_EMR-2024-01-20 (UC Irvine EPIC EMR, 2017-2022; MOVER has no version numbers, MOVER-I002)
+    facts_build: MOVER EPIC_EMR-2024-01-20, MOVER-MEDS 0.1.0 (spec MOVER), MEDS-Transforms 0.7.4
+    meds_version: 0.4.1
+    links:
+    - {title: Dataset page, url: datasets/MOVER/}
+    - {title: MEDS-DEV entry, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/main/src/MEDS_DEV/datasets/MOVER'}
+    - {title: ETL, url: 'https://github.com/HowieRosier/MOVER_MEDS'}
+    notes:
+    - EPIC part only; the SIS part (2015-2017) is not converted (MOVER-I003).
+    - Spec MOVER is the default and the one MEDS-DEV uses. MOVER_with_billing adds untimed billing and history codes at each subject's last event (MOVER-L001); never use it for tasks.
+  structure:
+    subject: a patient (rank of the hashed MRN; ids change between ETL versions, MOVER-E003)
+    stays_per_subject: >-
+      52,386 stays for 39,683 subjects (about 1.3); 20% of subjects have 2 or more. Only stays that contain a surgery
+      exist (MOVER-M001); there is no stay id (MOVER-T008).
+    absolute_timeline:
+      value: shifted
+      note: Random per-patient day shift of unpublished size; intervals within a patient are kept (MOVER-T001).
+    follow_up: >-
+      Short: median 31 days from first to last event (MOVER-M011). 75.7% of discharges are the subject's last; 19.5%
+      have another discharge in (1 d, 365 d]. Some labs, orders and flowsheets fall outside stays (MOVER-Q006).
+    deaths:
+      in_hospital: >-
+        MEDS_DEATH for a discharge disposition of Expired or Coroner, at the discharge time (MOVER-M002, MOVER-T004);
+        430 subjects. Many decedents have later labs and orders (MOVER-Q009).
+      out_of_hospital: Not recorded; no death date and no registry linkage (MOVER-M002).
+    splits: Subject-level split in the build, 31,746 / 3,968 / 3,969 subjects (train / tuning / held_out).
+    notes:
+    - Birth is derived from an age capped at 90, with half-year uncertainty (MOVER-T002).
+    - ICU care is a yes/no flag per surgery at the discharge; no ICU times, so no ICU task (MOVER-M003).
+  timing:
+    items:
+    - {domain: diagnosis, namespaces: ['DIAGNOSIS//ICD//9CM', 'DIAGNOSIS//NAME'], stamped: at_discharge, kind: other,
+       note: 'Visit diagnoses have no time in the source; all but fewer than 10 sit at a discharge of the same subject.',
+       findings: [MOVER-T003, MOVER-C001]}
+    - {domain: other, namespaces: ['POSTOP_COMPLICATION', 'ICU_ADMISSION_FLAG'], stamped: at_discharge,
+       note: 'Untimed per-stay records, tied with death and the discharge code.', findings: [MOVER-T003, MOVER-T004]}
+    - {domain: lab, namespaces: ['LAB'], stamped: own_time, kind: collection, note: 'Specimen collection; no result time. Clinic labs occur outside stays.',
+       findings: [MOVER-T005, MOVER-Q006]}
+    - {domain: drug, namespaces: ['MEDICATION_ADMINISTRATION'], stamped: own_time, kind: administrations, note: 'MAR, within stays.'}
+    - {domain: drug, namespaces: ['MEDICATION//START', 'MEDICATION//END'], stamped: date_only_end_of_day, kind: orders,
+       note: 'Order dates at 23:59:59 of the day.', findings: [MOVER-T006]}
+    - {domain: procedure, namespaces: ['PRIMARY_PROCEDURE', 'OR_IN', 'OR_OUT'], stamped: own_time, note: 'Surgery attributes at OR entry; surgeries without OR time use fallbacks.',
+       findings: [MOVER-T009, MOVER-M006]}
+    - {domain: vital, namespaces: ['MEASUREMENT'], stamped: own_time, note: 'Perioperative and ward flowsheets.', findings: [MOVER-Q005]}
+    - {domain: death, namespaces: [MEDS_DEATH], stamped: at_discharge, findings: [MOVER-T004]}
+    - {domain: discharge, namespaces: ['HOSPITAL_DISCHARGE'], stamped: own_time, note: 'Disposition in the code, length of stay as numeric_value.',
+       findings: [MOVER-L004]}
+  spellings:
+    conventions:
+    - ICD-9-CM codes are dotted and $-anchored (escape the dot); non-ICD segments are followed by (?://|$).
+    - 'Sentinel guard: every lab predicate needs an upper bound below 9999999 (MEDS-DEV used ALT value_max 50000 and INR 100, both inclusive).'
+    - The unit is the last code segment; INR's is Unknown.
+    items:
+    - vocabulary: ICD9CM
+      domains: [Condition, Observation, Measurement]
+      namespaces: ['DIAGNOSIS//ICD//9CM']
+      template: ^DIAGNOSIS//ICD//9CM//{code}$
+      example: DIAGNOSIS//ICD//9CM//428.0
+      dotted: true
+      route: maps_to_source
+      expressible: 'yes'
+      coverage: 694 released codes (673 dotted, 21 three-character); no ICD-10-CM namespace.
+      note: >-
+        ICD-9-CM although the data are 2017-2022 (MOVER-C001); an ICD-10-CM list has no MOVER predicate. 29.5% of
+        diagnosis events are DIAGNOSIS//NAME//<text> with no code and are unreachable.
+    - vocabulary: LOINC_LAB
+      domains: [Measurement]
+      namespaces: [LAB]
+      template: ^LAB//{loinc}//{unit}$
+      example: LAB//1742-6//U/L
+      route: direct
+      value: {numeric: numeric_value, unit: in_code_last_segment, unknown_unit: Unknown, sentinels: [9999999]}
+      expressible: 'yes'
+      coverage: 806 released lab codes, LOINC in every code; 373 of 804 numeric ones show the placeholder signature.
+      note: One analyte spans several unit spellings (MOVER-C002). Every value predicate needs an inclusive upper bound (MOVER-Q008). Timed at collection.
+    - vocabulary: MOVER_MAR
+      domains: [Drug]
+      namespaces: [MEDICATION_ADMINISTRATION]
+      template: ^MEDICATION_ADMINISTRATION//{epic_id}//{action}(?://|$)
+      example: MEDICATION_ADMINISTRATION//18918//Given//<route>//<dose unit>
+      route: name_match
+      statuses:
+        label: [Given, New Bag]
+        review: [Fluid - Given by Anesthesia, Rate Change, Restarted, Bolus, Bolus From Bag, Given by Other, Patch Applied,
+                 Controlled Patch Applied, Given in incremental doses, Completed]
+        excluded: [Missed, MAR Hold, MAR Unhold, Manual MAR Hold, Held, Automatically Held, Due, Stopped, Canceled Entry,
+                   See Alternative, Rate Verify, Patch Removed, Paused, Pending, Not Given, Patient Refused Vaccine,
+                   See Anesthesia Documentation]
+      value: {numeric: numeric_value, unit: in_code_last_segment, meaning: dose}
+      expressible: name_match
+      coverage: 6,877 released administration codes; the product name is in the code description only.
+      note: Local EPIC MEDICATION_ID, no RxNorm/NDC (MOVER-C003); every name hit needs review.
+    - vocabulary: MOVER_ORDER_START_HISTORY
+      domains: [Drug]
+      history_namespaces: ['MEDICATION//START']
+      template: ^MEDICATION//START//{epic_id}$
+      example: MEDICATION//START//18918
+      route: name_match
+      role: history_only
+      expressible: name_match
+      note: Order starts, date-only; widen a drug history, never a label.
+    - vocabulary: MOVER_PRIMARY_PROCEDURE
+      domains: [Procedure]
+      namespaces: [PRIMARY_PROCEDURE]
+      template: ^PRIMARY_PROCEDURE//{name}$
+      route: name_match
+      expressible: name_match
+      coverage: 556 released free-text surgical procedure names, one per surgery.
+      note: No CPT or ICD procedure code (MOVER-C004).
+    - vocabulary: MOVER_FLOWSHEET
+      domains: [Measurement, Observation]
+      namespaces: [MEASUREMENT]
+      template: ^MEASUREMENT//{template}//{item}(?://|$)
+      route: name_match
+      value: {numeric: numeric_value, unit: in_code_last_segment}
+      expressible: name_match
+      note: Perioperative flowsheets and vitals; the same vital has many codes (MOVER-C005) and artefacts (MOVER-Q005).
+    - vocabulary: MOVER_LDA
+      domains: [Procedure, Device]
+      namespaces: ['LDA//START']
+      template: ^LDA//START//{type}//{name}$
+      route: name_match
+      expressible: name_match
+      note: Lines, drains and airways.
+  predicates:
+    items:
+    - name: hospital_discharge
+      definition: {code: {regex: '^HOSPITAL_DISCHARGE//.*'}}
+      origin: meds-dev
+      use_when: Trigger of after-discharge tasks; every disposition. Distinct discharges 52,386.
+      evidence: MOVER-L004
+    - name: death
+      definition: {code: {regex: MEDS_DEATH.*}}
+      origin: meds-dev
+      use_when: 'Task default. In-hospital deaths only, at the discharge time; never a label for death after discharge.'
+      evidence: MOVER-M002, MOVER-T004
+    - name: died_by_discharge
+      definition: {expr: 'or(death, death)'}
+      origin: family-override
+      use_when: Family default; no override needed. All but fewer than 10 MEDS_DEATH events sit at a discharge, so the inclusive input-window exclusion removes every Expired/Coroner discharge.
+      evidence: 'MOVER-T004; aggregates.death_at_discharge'
+    - name: index_discharge
+      definition: {expr: 'or(hospital_discharge, hospital_discharge)'}
+      origin: family-override
+      use_when: Family default; fewer than 10 duplicate discharge events.
+    - name: history
+      definition: '<x>_history: or(<x>, <x>)'
+      origin: family-override
+      use_when: "Default 'no earlier record'. MEDICATION//START orders may widen a drug history, never a label. No timed diagnosis-history source exists."
+      evidence: MOVER-M009, MOVER-L001
+    - name: hospital_admission
+      definition: {code: HOSPITAL_ADMISSION}
+      origin: meds-dev
+      use_when: Stay start (one code, no admission type).
+    - name: surgery_start
+      definition: {code: OR_IN}
+      origin: meds-dev
+      use_when: Perioperative tasks; about a tenth of surgeries have no OR time (MOVER-M006).
+  framings:
+    after_discharge:
+      verdict: with_note
+      reason: "Defensible as 'recorded at a later surgical stay at UCI': 19.5% of rows have a later stay within a year, deaths after discharge are unrecorded, look-back is short."
+    within_stay:
+      verdict: not
+      reason: Visit diagnoses all sit at the discharge (MOVER-T003), so none can be dated after hour 24 of the stay.
+    lab_outcome:
+      verdict: with_note
+      reason: Labs carry their collection time and LOINC; every value predicate needs an upper bound against the 9999999 placeholder (MOVER-Q008).
+    drug_outcome:
+      verdict: with_note
+      reason: MAR administrations have their own time but local EPIC ids, reached only by reviewed name matching; within stays only.
+    procedure_outcome:
+      verdict: not
+      reason: No procedure codes; the surgery is a free-text name (MOVER-C004).
+  pitfalls:
+    items:
+    - {id: MOVER-M001, effect: A later stay exists only if it holds a surgery; positives mean 'recorded at a later surgical stay'.}
+    - {id: MOVER-M011, effect: Median record span is a month; 'no earlier record' is weak and most negatives are unobserved.}
+    - {id: MOVER-M002, effect: No death after discharge; post-discharge mortality and death-censored labels are impossible.}
+    - {id: MOVER-T003, effect: Diagnoses move to the discharge; the index stay's codes are history and within-stay dating is impossible.}
+    - {id: MOVER-T004, effect: Death and the Expired code share the discharge time; an inclusive window at discharge sees the outcome.}
+    - {id: MOVER-C001, effect: Only ICD-9-CM codes label; ICD-10-CM lists must be translated or dropped.}
+    - {id: MOVER-L001, effect: The billing spec leaks every later diagnosis to the last event; use spec MOVER only.}
+    - {id: MOVER-Q008, effect: Lower-bound-only lab predicates count the 9999999 placeholder as abnormal.}
+    - {id: MOVER-Q009, effect: Records continue after MEDS_DEATH; do not read later events as survival.}
+    - {id: MOVER-T005, effect: Lab windows ending at a time see results before they were available.}
+    - {id: MOVER-T006, effect: Order dates sit at 23:59:59; a same-day order falls after a daytime trigger.}
+    - {id: MOVER-C003, effect: Drug codes are local ids; a drug list needs name matching with review.}
+    - {id: MOVER-S002, effect: Multi-year new-diagnosis tasks rest on very few positives; prefer 1-year horizons.}
+  aggregates:
+    label: aggregate check of a full MOVER EPIC_EMR-2024-01-20 build with MOVER-MEDS 0.1.0 (counts below 10 withheld)
+    items:
+    - {id: subjects, figure: Subjects, value: 39683}
+    - {id: discharge_rows, figure: Distinct hospital discharges, value: 52386}
+    - {id: last_discharge, figure: Discharges that are the subject's last, value: 75.7%}
+    - {id: later_discharge_365d, figure: 'Discharges with another discharge in (t+1d, t+365d]', value: 19.5%, note: Same in every split (19.3-19.6%).}
+    - {id: any_event_after_365d, figure: Discharges with any event more than 365 days later, value: 8.8%}
+    - {id: lookback_median_days, figure: Median days from the first event to the discharge, value: 29}
+    - {id: dx_name_only, figure: Diagnosis events with only a free-text name, value: 29.5%, note: Of 114735 diagnosis events.}
+    - {id: dx_at_discharge, figure: Diagnosis events at a discharge time of the same subject, value: all but <10}
+    - {id: death_at_discharge, figure: MEDS_DEATH events at a discharge time, value: all but <10, note: 431 events for 430 subjects.}
+    - {id: decedents_later_events, figure: Decedents with events more than 1 day after MEDS_DEATH, value: 303, note: Of 430; median 14 days later; fewer than 10 have a later stay.}
+    - {id: stays_over_24h, figure: Stays longer than 24 hours, value: 33750, note: Of 52386.}
+  open:
+    items:
+    - question: Add upper bounds to MEDS-DEV's lower-bound MOVER lab predicates (e.g. abnormally_high_creatinine has value_max null)?
+      ref: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/685
+    - question: Why do most decedents have labs and orders after MEDS_DEATH (MOVER-Q009)? Cause undocumented.
+    - question: Map the 29.5% name-only visit diagnoses to codes? Needs outside terminology work; the release has no code for them.
+    - question: ICD-10 billing codes cannot be timed; the billing table has no encounter key or date, so no ETL fix exists.

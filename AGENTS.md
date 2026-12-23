@@ -82,6 +82,25 @@ Both forms are accepted as input; the normalised form is what is stored.
   `scripts/normalize.py`.
 - **Cross-dataset links** `data/links.yaml`: `{from, to, relation: same_as | related_to, note}`.
 
+## Authoring guides (`data/authoring/<dataset>.yaml`, schema `schema/authoring.schema.json`)
+
+A guide tells an agent that defines ACES or MEDS-DEV tasks how one dataset's MEDS build behaves, without reading
+data. There is one guide per ETL package (PyPI name, no extras) and version range (`versions`, a specifier such as
+`'>=0.4.0,<0.6.0'`; `label` is its path segment). A range covers a version only where the ETL changelog shows that
+the facts did not change; say why in `version_notes` (`checked`, `pin`, `carried-over`). A pin whose events differ
+gets its own guide (`status: partial`, or `stub` if nothing was checked). Sections are fixed: `identity`,
+`structure`, `timing`, `spellings`, `predicates` (recipes named `hospital_discharge`, `death`, `died_by_discharge`,
+`index_discharge`, `history`), `framings`, `pitfalls` (finding IDs with one line each: link, never copy),
+`aggregates` and `open`. Each names the build it was verified on (`verified_on`, inherited from the guide).
+
+Rules, enforced by `validate.py`: each section stays under about 1,500 tokens (compact JSON characters / 4);
+ranges of one package do not overlap; every finding ID exists; no count below 10 (write "fewer than 10" or `'<10'`);
+no private path or workspace term. Figures are allowed only as aggregate checks of a full build that someone
+entitled to the data ran with counts below 10 suppressed; the `aggregates.label` says so
+("aggregate check of a full <dataset> build with <package> <version> (counts below 10 withheld)"), as in the
+findings that quote such checks. `generate.py` publishes `authoring/<dataset>.md`, `api/authoring/index.json` and
+one JSON file per section (`api/authoring/<dataset>/<package>/<label>/<section>.json`).
+
 ## Graph
 
 Nodes: `Dataset`, `DatasetVersion`, `ETL`, `ETLRelease`, `Table`, `Finding`, `Problem`, `Evidence`, `Task`,

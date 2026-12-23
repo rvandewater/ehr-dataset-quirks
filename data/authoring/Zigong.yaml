@@ -1,0 +1,231 @@
+# Authoring guide: Zigong Fourth People's Hospital ICU infection database with Zigong-MEDS. Schema: schema/authoring.schema.json.
+# Facts checked on a full Zigong 1.1 build with Zigong-MEDS 0.7.0 (and 0.6.0 for the after-discharge checks). MEDS-DEV
+# pins 0.5.0; the changes since are additive (an age unit, MEDS_BIRTH) and leave every code below unchanged
+# (Zigong-E001, Zigong-S006). Figures are aggregate checks with counts below 10 withheld.
+dataset: Zigong
+guides:
+- package: Zigong-MEDS
+  label: 0.5.0-0.7.0
+  versions: '>=0.5.0,<0.8.0'
+  meds_dev_entry: Zigong
+  status: full
+  verified_on: Zigong 1.1, Zigong-MEDS 0.7.0 (full build)
+  date_checked: '2026-12-20'
+  version_notes:
+  - version: 0.7.0
+    relation: checked
+    note: Every figure, timing share and spelling below was checked on this build.
+  - version: 0.6.0
+    relation: checked
+    note: A full 0.6.0 build gave identical after-discharge checks; 0.6.0 only adds the unit 'a' to AGE_AT_ADMISSION (Zigong-E001).
+  - version: 0.5.0
+    relation: pin
+    note: >-
+      MEDS-DEV pins 0.5.0. Between 0.5.0 and 0.7.0 the ETL adds the AGE_AT_ADMISSION unit (0.6.0) and MEDS_BIRTH at
+      admission minus age (0.7.0); codes, times and the birth predicate are unchanged (Zigong-E001, Zigong-S006).
+      Not built.
+  identity:
+    package: Zigong-MEDS
+    etl_repo: rvandewater/Zigong_MEDS
+    meds_dev_entry: Zigong
+    meds_dev_pin: Zigong-MEDS==0.5.0 (MEDS-DEV main a12e9f34)
+    dataset_version: Zigong ICU infection database 1.1 (Zigong Fourth People's Hospital, China)
+    facts_build: Zigong 1.1, Zigong-MEDS 0.7.0, MEDS-Transforms 0.7.3
+    meds_version: 0.4.1
+    links:
+    - {title: Dataset page, url: datasets/Zigong/}
+    - {title: MEDS-DEV entry, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/main/src/MEDS_DEV/datasets/Zigong'}
+    - {title: ETL, url: 'https://github.com/rvandewater/Zigong_MEDS'}
+    notes:
+    - The ICU infection database, not the Zigong heart-failure dataset (Zigong-I001).
+  structure:
+    subject: a patient, who has exactly one hospital admission (Zigong-T002)
+    stays_per_subject: 'One stay per subject (2,790 subjects): no readmissions and no earlier history.'
+    absolute_timeline:
+      value: relative
+      note: Hour offsets from hospital admission; every admission sits at 1970-01-01 00:00, so no date, weekday or clock time is real (Zigong-T001).
+    follow_up: >-
+      After the discharge only FOLLOW_UP_VITAL_STATUS, SF36 answers and deaths from family follow-up at 1 to 2 years,
+      plus a few late drug orders (Zigong-L008, Zigong-L010).
+    deaths:
+      in_hospital: >-
+        MEDS_DEATH with about day precision; deaths dated before the discharge are moved to the discharge time
+        (Zigong-L005). More deaths sit at or before discharge than the published 5.8% (Zigong-L007).
+      out_of_hospital: Family follow-up at 1 to 2 years, recorded only where the family agreed (Zigong-L006).
+    splits: Subject-level (= stay-level) train/tuning/held_out in the build.
+    notes:
+    - 'Cohort selected on end-of-stay information: an ICU transfer at any time and an infection diagnosis (Zigong-L001).'
+    - No ICU admission event; MEDS-DEV's icu_admission is an admission-department proxy (Zigong-T003, Zigong-S003).
+    - MEDS_BIRTH exists only from 0.7.0, decades before admission (Zigong-E001).
+  timing:
+    items:
+    - {domain: diagnosis, namespaces: ['DIAGNOSIS//ICD'], stamped: at_discharge, note: 'Untimed in the source; discharge status rides on each diagnosis event.',
+       findings: [Zigong-L003, Zigong-L004]}
+    - {domain: lab, namespaces: [LAB], stamped: own_time, note: 'Kept from about 24 h before admission; rows after discharge are dropped.', findings: [Zigong-T007]}
+    - {domain: drug, namespaces: [MEDICATION], stamped: own_time, kind: orders, note: 'Order times; orders can follow the discharge and the death.',
+       findings: [Zigong-T008, Zigong-L010]}
+    - {domain: vital, namespaces: [NURSING], stamped: own_time, note: 'Coarse chart times; many readings share a timestamp.', findings: [Zigong-T004]}
+    - {domain: death, namespaces: [MEDS_DEATH], stamped: mixed, note: 'At the discharge when dated before it, else its own day-precision time.',
+       findings: [Zigong-L005]}
+    - {domain: discharge, namespaces: [HOSPITAL_DISCHARGE, ICU_DISCHARGE], stamped: own_time, note: 'Hour offsets; no ICU admission time exists.', findings: [Zigong-T003]}
+    - {domain: static, namespaces: [AGE_AT_ADMISSION, SEX, ADMISSION_DEPARTMENT, INFECTION_SITE], stamped: at_admission, note: 'INFECTION_SITE comes from discharge diagnoses.',
+       findings: [Zigong-L002]}
+    - {domain: other, namespaces: [FOLLOW_UP_VITAL_STATUS, SF36], stamped: own_time, note: 'After the discharge at the follow-up date.', findings: [Zigong-L008]}
+  spellings:
+    conventions:
+    - 'Diagnoses carry no edition token and use the Chinese clinical extension (e.g. A41.900x001, I10.x01). Write WHO-node prefixes without $, as MEDS-DEV does elsewhere (C91[.]0); ICD-10-CM lists match only where whole WHO nodes are covered.'
+    - 'Labs are SI with the unit as last segment, and one analyte sits under several panel categories: list every category (Zigong-C002, Zigong-C004).'
+    - Two blood-gas haemoglobin codes labelled g/L hold g/dL values; leave them out of g/L thresholds (Zigong-M005).
+    - MEDS-DEV's predicate codes are unchanged since 0.3.0 (Zigong-E002).
+    items:
+    - vocabulary: ICD10CN
+      domains: [Condition, Observation, Measurement]
+      namespaces: ['DIAGNOSIS//ICD']
+      template: ^DIAGNOSIS//ICD//{who}
+      example: DIAGNOSIS//ICD//J18.900
+      code_form: {dotted: true, case: mixed, local_extension: true}
+      route: parent_codes
+      parent_vocabulary: ICD10CN
+      value: {numeric: none}
+      expressible: with_table
+      coverage: 283 of 287 released codes carry an ICD10CN parent, inferred from the code shape.
+      note: Includes ICD-O morphology and dagger/asterisk codes (Zigong-C001).
+    - vocabulary: ZIGONG_LAB
+      domains: [Measurement]
+      namespaces: [LAB]
+      template: ^LAB//{category}//{item}//{unit}$
+      example: LAB//Renal function (hospitalized)//Creatinine (enzymatic method) (CRE)//umol/L
+      route: name_match
+      value:
+        numeric: numeric_value
+        unit: in_code_last_segment
+        sentinels: [dot/asterisk placeholders dropped; textual results have null numeric_value]
+      expressible: name_match
+      coverage: No LOINC parent on any of 264 released lab codes.
+      note: SI units (creatinine umol/L, haemoglobin g/L); two blood-gas haemoglobin codes labelled g/L hold g/dL (Zigong-M005).
+    - vocabulary: ZIGONG_NURSING
+      domains: [Measurement]
+      namespaces: [NURSING]
+      template: ^NURSING//{NAME}$
+      route: parent_codes
+      parent_vocabulary: LOINC
+      value:
+        numeric: numeric_value
+        sentinels: [negative sentinels removed; impossible values pass (Zigong-Q001)]
+      expressible: with_table
+      coverage: 6 of 53 released nursing codes (core vitals) carry a LOINC parent.
+      note: 'Unit only in codes.parquet. No usable MAP or FiO2 (Zigong-M001).'
+    - vocabulary: ZIGONG_DRUG
+      domains: [Drug]
+      namespaces: [MEDICATION]
+      template: ^MEDICATION//{drug_name}$
+      example: MEDICATION//sodium chloride injection
+      route: name_match
+      value: {numeric: none}
+      expressible: name_match
+      note: Lower-case English product names; orders, not administrations.
+    - vocabulary: PROCEDURE
+      domains: [Procedure]
+      route: none
+      expressible: 'no'
+      note: No procedure table (Zigong-M003).
+    - vocabulary: ZIGONG_OBSERVATION
+      domains: [Observation]
+      namespaces: [SF36, INFECTION_SITE]
+      template: ^SF36//{item}//{answer}$
+      route: none
+      expressible: 'no'
+  predicates:
+    items:
+    - name: hospital_discharge
+      definition: {code: HOSPITAL_DISCHARGE}
+      origin: meds-dev
+      use_when: One per subject; the trigger of discharge-anchored tasks.
+    - name: death
+      definition: {code: {regex: MEDS_DEATH.*}}
+      origin: meds-dev
+      use_when: Task default; includes follow-up deaths after the discharge.
+      evidence: Zigong-L005, Zigong-L006
+    - name: died_by_discharge
+      definition: {expr: 'or(death, death)'}
+      origin: family-override
+      use_when: Default; an in-hospital death dated before the discharge is moved onto it, so '(None, 0)' excludes it.
+      evidence: Zigong-L005
+    - name: index_discharge
+      definition: {expr: 'or(hospital_discharge, hospital_discharge)'}
+      origin: family-override
+      use_when: Default; one stay per subject.
+    - name: history
+      definition: '<x>_history: or(<x>, <x>)'
+      origin: family-override
+      use_when: Default; history can only be earlier in the same stay, and diagnoses sit at its discharge.
+    - name: hospital_admission
+      definition: {code: HOSPITAL_ADMISSION}
+      origin: meds-dev
+      use_when: Within-stay trigger; at 1970-01-01 00:00 for every subject.
+    - name: icu_admission
+      definition: {code: {regex: '^ADMISSION_DEPARTMENT//(EICU|Emergency department ward \(EICU\)|Intensive care unit \(ICU\)|Respiratory intensive care unit RICU|SICU|Neurosurgery severe NICU|Department of Neurology critical NICU)$'}}
+      origin: meds-dev
+      use_when: Proxy for patients admitted straight into an ICU department (about half), at the hospital admission.
+      evidence: Zigong-S003
+    - name: birth
+      definition: {code: AGE_AT_ADMISSION, value_min: null, value_max: 18, value_max_inclusive: false}
+      origin: meds-dev
+      use_when: Excludes children in the abnormal-lab tasks; works on 0.5.0 to 0.7.0.
+      evidence: Zigong-S005, Zigong-E001
+  framings:
+    after_discharge:
+      verdict: not
+      reason: One stay per subject; after the discharge only vital status, SF-36, deaths and a few late drug orders exist.
+    within_stay:
+      verdict: not
+      reason: Every diagnosis sits at the discharge, so a diagnosis cannot be dated inside the stay.
+    lab_outcome:
+      verdict: with_note
+      reason: 'Labs carry their own time inside the stay, but are named locally in SI units; list every panel code and convert thresholds.'
+    drug_outcome:
+      verdict: not
+      reason: Order times only, and orders can follow the discharge.
+    procedure_outcome:
+      verdict: not
+      reason: No procedure table.
+  pitfalls:
+    items:
+    - {id: Zigong-T002, effect: 'One stay per subject: readmission, after-discharge and new-diagnosis tasks cannot be defined.'}
+    - {id: Zigong-T001, effect: 'All subjects share the 1970-01-01 anchor; never use calendar or clock features.'}
+    - {id: Zigong-L003, effect: Diagnoses sit at the discharge; usable as history at discharge only.}
+    - {id: Zigong-L004, effect: The discharge status column on diagnosis events reveals in-hospital death; keep it out of inputs.}
+    - {id: Zigong-L002, effect: INFECTION_SITE at admission is derived from discharge diagnoses; drop it from in-stay inputs.}
+    - {id: Zigong-L005, effect: 'Day-precision deaths are moved onto the discharge; no hour-level time-to-death labels.'}
+    - {id: Zigong-L006, effect: Out-of-hospital deaths depend on family follow-up; post-discharge mortality negatives are partly unobserved.}
+    - {id: Zigong-L008, effect: Follow-up events after discharge reveal vital status; keep them out of inputs.}
+    - {id: Zigong-L010, effect: Drug orders can follow discharge and death; a later drug record is not a later encounter.}
+    - {id: Zigong-L001, effect: The cohort is selected on ICU transfer and infection at any time in the stay.}
+    - {id: Zigong-S003, effect: icu_admission is an admission-department proxy; later ICU transfers are not ICU admissions.}
+    - {id: Zigong-C001, effect: 'Chinese ICD-10 extension without an edition token; ICD-10 or ICD-10-CM predicates do not match as written.'}
+    - {id: Zigong-M005, effect: 'Two haemoglobin codes are in g/dL despite their g/L label; a g/L threshold mislabels them.'}
+    - {id: Zigong-E001, effect: 'From 0.7.0 MEDS_BIRTH is the first event; take the stay from HOSPITAL_ADMISSION, not the first event.'}
+  aggregates:
+    label: aggregate check of a full Zigong 1.1 build with Zigong-MEDS 0.7.0 (counts below 10 withheld)
+    items:
+    - {id: discharge_rows, figure: Hospital discharges (= subjects), value: 2790, note: 'One per subject; the 0.6.0 build is identical.'}
+    - {id: later_stay_365d, figure: Rows with a later admission within 365 days, value: 0%}
+    - {id: dx_at_discharge, figure: Diagnosis events at the hospital discharge, value: '35,682 (100%)'}
+    - {id: death_at_or_before_discharge, figure: Rows with MEDS_DEATH at or before the discharge, value: 446, note: 'Of 1,274 MEDS_DEATH; 828 rows have a death after the discharge.'}
+    - {id: dx_lab_label_window, figure: 'Rows with a diagnosis or lab event in (t+1d, t+365d]', value: 0%}
+    - {id: drug_label_window, figure: 'Rows with a drug order in (t+1d, t+365d]', value: 28, note: All splits together.}
+    - {id: followup_label_window, figure: 'Rows with FOLLOW_UP_VITAL_STATUS in (t+1d, t+365d]', value: 612, note: SF36 in 299 rows.}
+    - {id: icu_proxy_stays, figure: Stays with the admission-department ICU proxy, value: '1,373 of 2,790'}
+    - {id: icu_discharge_after_discharge, figure: ICU_DISCHARGE events later than the hospital discharge, value: 27.8%}
+  open:
+    items:
+    - question: Which ICD edition token should diagnoses carry?
+      ref: https://github.com/rvandewater/Zigong_MEDS/issues/23
+    - question: Map the Chinese-extension diagnosis codes to standard ICD-10.
+      ref: https://github.com/rvandewater/Zigong_MEDS/issues/1
+    - question: Emit ICU admission events derived from transfers.
+      ref: https://github.com/rvandewater/Zigong_MEDS/issues/2
+    - question: INFECTION_SITE at admission and the diagnosis discharge status reach model inputs.
+      ref: https://github.com/rvandewater/Zigong_MEDS/issues/34
+    - question: Why are 27.8% of ICU_DISCHARGE events later than the hospital discharge? Not yet explained.
+    - question: The pinned 0.5.0 was not built; the changes since are additive per Zigong-E001.

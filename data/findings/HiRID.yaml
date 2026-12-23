@@ -672,6 +672,40 @@ findings:
   - {id: HiRID-I004, relation: related_to}
   verification: verified
   date_checked: '2026-12-08'
+- id: HiRID-M014
+  title: >-
+    A quarter of INR results are the text '<1.0' (the laboratory's reporting floor) with no numeric value
+  statement: >-
+    HiRID stores a result below the laboratory's reporting limit as a string in stringvalue with an empty value,
+    and HIRID_MEDS copies value to numeric_value and a non-empty stringvalue to text_value. An aggregate check of
+    a full HiRID 1.1.1 build with HIRID-MEDS 0.3.0 (counts below 10 suppressed) found 83,541 events of OBSERVATION//INR
+    in Blood by Coagulation assay//UNK, of which 18,949 (23%) have no numeric value: 18,915 carry the text '<1.0'
+    and 24 the text '!folgt' ('result follows', a pending placeholder). Numeric INR results start at 1.00 (median
+    1.13), and 3,891 subjects have only text INR results. These are more than half of the 33,643 observation events
+    with a text value (HiRID-E008). ALT has the same convention on a small scale: 43 of 41,048 events have no numeric
+    value, 37 of them '<4'. A '<1.0' INR is a normal result. A label 'INR above a threshold' correctly never matches
+    it, and a code-only 'INR measured' predicate counts it, but any predicate with a value bound, a low- or normal-INR
+    label, and numeric features or released summary statistics (whose lower quantile is 1.01) silently drop a quarter
+    of all INR results, the normal ones.
+  scope: dataset
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [observation_tables]
+  tags: ['missing:censored-values', 'coding:value-conventions']
+  severity: medium
+  affects_tasks: [abnormal_lab]
+  mitigation: >-
+    Treat an INR event without a numeric value but with the text '<1.0' as a normal result (below 1.0); count it
+    as a measurement with a code-only predicate, and exclude '!folgt' events. Do not use the numeric quantiles of
+    the INR code as its value distribution.
+  supported_by: [EV-0552, EV-0546, EV-0551]
+  related:
+  - {id: HiRID-E008, relation: related_to}
+  - {id: HiRID-C010, relation: related_to}
+  - {id: HiRID-M006, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-20'
 - id: HiRID-C001
   title: >-
     Variables are local ids; lab names follow LOINC long names but no LOINC, ATC or RxNorm codes are shipped
@@ -808,7 +842,10 @@ findings:
     HiRID reports labs in the units of a Swiss laboratory: creatinine in umol/l, glucose, sodium, potassium, lactate
     and bicarbonate in mmol/l, hemoglobin in g/l, cell counts in G/l, bilirubin in umol/l. Thresholds and features
     defined in US conventional units must be converted; MEDS-DEV converts the creatinine threshold to 114.92 umol/l
-    and the hemoglobin threshold to 130 g/l, and ricu multiplies creatinine by 0.011312 and glucose by 18.016.
+    and the hemoglobin threshold to 130 g/l, and ricu multiplies creatinine by 0.011312 and glucose by 18.016. Enzyme
+    activities are not in SI (ukat/l) but in U/l: an aggregate check of a full HiRID 1.1.1 build with HIRID-MEDS
+    0.3.0 (counts below 10 suppressed) found ALT (one code, LOINC 1742-6, unit U/l) with integer values and a median
+    of 41 U/l, a U/l scale, so US enzyme thresholds such as ALT above 40 U/L apply without conversion.
   scope: dataset
   dataset_version: 1.1.1
   etl_version: 0.3.0 (commit 061b892)
@@ -819,7 +856,7 @@ findings:
   affects_tasks: [abnormal_lab]
   supported_by: [EV-0533, EV-0567, EV-0161]
   verification: verified
-  date_checked: '2026-12-08'
+  date_checked: '2026-12-20'
 - id: HiRID-C008
   title: >-
     Fluid totals are cumulative counters that reset at noon; the documents disagree on a 12 or 24 hour cycle

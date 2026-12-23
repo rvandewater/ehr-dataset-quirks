@@ -1,0 +1,390 @@
+# Authoring guides: INSPECT. Schema: schema/authoring.schema.json.
+# INSPECT-OMOP (OMOP_MEDS): facts checked on a full build of the INSPECT OMOP tables with OMOP_MEDS 0.8.0
+# (prefer_source=true). MEDS-DEV pins 0.7.0, whose billing_leak_guard keeps visit-less billing copies at their earlier
+# dates (OMOP_MEDS #122, fixed in 0.8.0 by #129), so the pin has its own partial guide that shares what holds.
+# INSPECT (Stanford's meds_etl conversion, not built by MEDS-DEV): identity stub.
+# Figures are aggregate checks with counts below 10 withheld.
+dataset: INSPECT
+guides:
+- package: OMOP_MEDS
+  label: '0.8'
+  versions: '>=0.8.0,<0.9.0'
+  meds_dev_entry: INSPECT-OMOP
+  status: full
+  verified_on: INSPECT OMOP tables (CDM release 2024-08-27), OMOP_MEDS 0.8.0 (full build)
+  date_checked: '2026-12-20'
+  version_notes:
+  - version: 0.8.0
+    relation: checked
+    note: >-
+      Every figure and spelling below was checked on this build (prefer_source=true, midnight_is_unknown_time=auto,
+      billing_leak_guard on, the options MEDS-DEV uses). Later 0.8.x releases were not checked.
+  identity:
+    package: OMOP_MEDS
+    etl_repo: rvandewater/OMOP_MEDS
+    meds_dev_entry: INSPECT-OMOP
+    meds_dev_pin: OMOP_MEDS[redivis]==0.7.0 (MEDS-DEV main a12e9f34); see the 0.7.0 guide
+    dataset_version: INSPECT OMOP CDM 5.3 tables, CDM release 2024-08-27 (MEDS-DEV builds Redivis v1.2)
+    facts_build: INSPECT OMOP tables, OMOP_MEDS 0.8.0, MEDS-Transforms 0.7.3
+    meds_version: 0.4.1
+    links:
+    - {title: Dataset page, url: datasets/INSPECT/}
+    - {title: MEDS-DEV entry, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/main/src/MEDS_DEV/datasets/INSPECT-OMOP'}
+    - {title: ETL, url: 'https://github.com/rvandewater/OMOP_MEDS'}
+    - {title: OMOP_MEDS v0.8.0 release, url: 'https://github.com/rvandewater/OMOP_MEDS/releases/tag/v0.8.0'}
+    notes:
+    - Built without MEDS-DEV's dataset_name/dataset_version overrides; its metadata reads OMOP 2024-08-27:0.8.0, the same as the EHRShot-OMOP build.
+    - prefer_source=true is required; with standard concepts the STANFORD_VISIT and ICD codes the predicates use do not occur (INSPECT-C002).
+  structure: &ins_structure
+    verified_on: INSPECT OMOP tables (CDM release 2024-08-27), OMOP_MEDS 0.8.0 (full build)
+    subject: a patient (OMOP person); 19,390 persons, all from a sample of CTPA studies for suspected PE (INSPECT-M005)
+    stays_per_subject: >-
+      Longitudinal outpatient, ED and inpatient record. 70% of subjects have a hospital stay (median 4.1 days); median
+      two discharges per subject, p90 eight.
+    absolute_timeline:
+      value: shifted
+      note: One random offset per patient; intervals within a patient are kept, calendar time is not (INSPECT-L006).
+    follow_up: >-
+      Long and mostly observed: look-back median 8.4 years; 90.5% of discharge rows have records more than 365 d later.
+      For decedents the observation period ends 60 days after death (INSPECT-Q004): end follow-up at MEDS_DEATH.
+    deaths:
+      in_hospital: Not separable. MEDS_DEATH is date-only at 23:59:59, after a same-day discharge; 44% of deaths fall on a discharge date (INSPECT-T001).
+      out_of_hospital: >-
+        Epic death records only, one MEDS_DEATH per decedent; out-of-hospital capture is undocumented. Records after
+        death are almost all administrative (INSPECT-Q004).
+    splits: Random 80/10/10 subject splits (15,512/1,939/1,939), not INSPECT's official per-study splits (INSPECT-L007).
+    notes:
+    - About a third of discharge rows precede the subject's first CTPA, the event that put the subject in the dataset.
+    - ICU stays are visit_detail segments (concept 32037) for 15% of subjects, median 48 h, sometimes several per stay (INSPECT-T004).
+  timing:
+    items:
+    - &ins_t_dx {domain: diagnosis, namespaces: ['ICD10CM//*//start', 'ICD9CM//*//start', 'SNOMED//*//start'], stamped: mixed, kind: billing,
+       note: 'billing_leak_guard puts 78.7% of a stay''s diagnoses at the stay end; 62.7% of onsets are date-only (23:59:59). Problem-list and outpatient records are dated.',
+       findings: [INSPECT-S003]}
+    - &ins_t_ctpa {domain: procedure, namespaces: ['CPT4//71275'], stamped: at_visit_end, kind: billing,
+       note: 'The CTPA billing code moves to its visit end: a hospital discharge for 32% of CTPA samples.', findings: [INSPECT-L001, INSPECT-L002]}
+    - &ins_t_px {domain: procedure, namespaces: [CPT4, ICD10PCS, ICD9Proc], stamped: mixed, kind: billing,
+       note: 'Point events; billing procedures are date-only and move to their visit end. Concept-0 procedures are unreachable.'}
+    - &ins_t_lab {domain: lab, namespaces: [LOINC], stamped: own_time,
+       note: 'Timed measurement_datetime; unit in the unit column.'}
+    - &ins_t_drug {domain: drug, namespaces: ['RxNorm//*//start'], stamped: mixed, kind: orders_and_administrations,
+       note: 'Administrations timed, orders date-only (23:59:59); patient-reported medications share the code.'}
+    - &ins_t_dis {domain: discharge, namespaces: ['STANFORD_VISIT//<inpatient class>|<type>|Hospital Encounter//end'], stamped: own_time,
+       note: 'Real end times; 0.5% of stays end at 23:59:59 and 8.5% last 24 h or less.', findings: [INSPECT-T003]}
+    - &ins_t_adm {domain: admission, namespaces: ['STANFORD_VISIT//*//start'], stamped: mixed, note: 'Date-only visit starts stay at 00:00.'}
+    - &ins_t_death {domain: death, namespaces: [MEDS_DEATH], stamped: date_only_end_of_day, findings: [INSPECT-T001, INSPECT-Q004]}
+    - &ins_t_icu {domain: other, namespaces: ['VISIT_DETAIL//Visit//OMOP4822460'], stamped: own_time,
+       note: 'ICU segments have real times; 1.3% start within an hour of another segment ending.', findings: [INSPECT-T004]}
+  spellings: &ins_spellings
+    verified_on: INSPECT OMOP tables (CDM release 2024-08-27), OMOP_MEDS 0.8.0 (full build); MEDS-DEV's predicates use the same spellings on 0.7.0
+    conventions:
+    - Codes are <vocabulary_id>//<concept_code> of the source concept where there is one (prefer_source=true), else the standard concept. Anchor with ^ and end with (?://start)?$, so //end events never match.
+    - Interval tables (condition, drug, device, visit) carry //start and //end; measurement, observation and procedure events have no suffix.
+    - 'Diagnosis lists need both routes: source ICD-10-CM/ICD-9-CM codes and SNOMED for records without a source concept (problem list).'
+    - CONDITION_ERA// and DRUG_ERA// prefixes keep era events out of an anchored condition or drug predicate.
+    - Visits are STANFORD_VISIT//<patient class>|<admission type>|<encounter type>//start|end; write [|], [(] and [)] in regexes. ICU is VISIT_DETAIL//Visit//OMOP4822460.
+    - Concept-0 rows become OMOP_<table>//UNK and cannot be reached (procedure 2.9 M events, measurement 3.3 M).
+    - No placeholder lab values (released ALT and INR statistics are physiological), so value predicates need no upper bound. ACES cannot test the unit column (INSPECT-C001).
+    items:
+    - vocabulary: ICD10CM
+      domains: [Condition, Observation, Measurement]
+      namespaces: [ICD10CM]
+      template: ^ICD10CM//{code}(?://start)?$
+      example: ICD10CM//I27.2//start
+      dotted: true
+      suffixes: &ins_se
+        start: ['', //start]
+        end: [//end]
+      route: maps_to_source
+      expressible: 'yes'
+      coverage: 6,463 released code rows (seen in at least 20 subjects).
+      note: Z/V codes are released in the Observation domain (391 codes), some in Measurement (22); same ICD route as conditions.
+    - vocabulary: ICD9CM
+      domains: [Condition, Observation, Measurement, Procedure]
+      namespaces: [ICD9CM]
+      template: ^ICD9CM//{code}(?://start)?$
+      example: ICD9CM//416.8//start
+      dotted: true
+      suffixes: *ins_se
+      route: maps_to_source
+      expressible: 'yes'
+      coverage: 3,249 released code rows.
+    - vocabulary: SNOMED
+      domains: [Condition, Observation, Measurement, Procedure]
+      namespaces: [SNOMED]
+      template: ^SNOMED//{code}(?://start)?$
+      suffixes: *ins_se
+      route: direct
+      expressible: 'yes'
+      coverage: 9,243 released code rows.
+      note: Conditions without a source concept; few observation or measurement codes (smoking status, BP).
+    - vocabulary: CPT4
+      domains: [Procedure, Measurement, Observation]
+      namespaces: [CPT4]
+      template: ^CPT4//{code}(?://start)?$
+      example: CPT4//71275
+      suffixes: *ins_se
+      route: direct
+      value: {numeric: numeric_value, meaning: procedure quantity}
+      expressible: 'yes'
+      coverage: 1,979 released codes.
+    - vocabulary: HCPCS
+      domains: [Procedure, Drug, Device]
+      namespaces: [HCPCS]
+      template: ^HCPCS//{code}(?://start)?$
+      suffixes: *ins_se
+      route: direct
+      expressible: 'yes'
+      coverage: Fewer than 10 released codes.
+    - vocabulary: ICD10PCS
+      domains: [Procedure, Drug]
+      namespaces: [ICD10PCS]
+      template: ^ICD10PCS//{code}(?://start)?$
+      suffixes: *ins_se
+      route: direct
+      expressible: 'yes'
+      coverage: 641 released codes in Procedure; 16 X-section codes (new technology drugs) are Drug-domain intervals.
+    - vocabulary: ICD9Proc
+      domains: [Procedure]
+      namespaces: [ICD9Proc]
+      template: ^ICD9Proc//{code}(?://start)?$
+      code_form: {dotted_as_athena: true}
+      suffixes: *ins_se
+      route: direct
+      expressible: 'yes'
+      coverage: 356 released code rows.
+    - vocabulary: RxNorm
+      domains: [Drug]
+      namespaces: [RxNorm]
+      template: ^RxNorm//{code}(?://start)?$
+      suffixes: *ins_se
+      route: direct
+      value: {numeric: none, other_columns: [route, refills, days_supply]}
+      expressible: 'yes'
+      coverage: 8,602 released code rows.
+      note: Administrations, orders and patient-reported medications share one code; the drug type concept is not kept per event.
+    - vocabulary: RxNorm Extension
+      domains: [Drug]
+      namespaces: [RxNorm Extension]
+      template: ^RxNorm Extension//{code}(?://start)?$
+      suffixes: *ins_se
+      route: direct
+      expressible: 'yes'
+    - vocabulary: LOINC
+      domains: [Measurement, Observation]
+      namespaces: [LOINC]
+      template: ^LOINC//{code}(?://start)?$
+      example: LOINC//2951-2
+      suffixes: *ins_se
+      route: direct
+      value:
+        numeric: numeric_value
+        unit: unit_column
+        value_as_concept: text_value
+        range: [range_low, range_high]
+        sentinels: []
+      expressible: 'yes'
+      coverage: 1,545 released Measurement codes plus 24 Observation-domain codes.
+      note: 'LOINC LP part codes appear as value concepts. Exclude 6690-2 for white cells (INSPECT-C001). unit_spelling: UCUM concept_code, e.g. [U]/L, [iU]/L, {ratio}'
+    - vocabulary: OMOP Extension
+      domains: [Condition, Observation]
+      namespaces: [OMOP Extension]
+      template: ^OMOP Extension//{code}(?://start)?$
+      suffixes: *ins_se
+      route: direct
+      expressible: 'yes'
+    - vocabulary: DRUG_ERA
+      domains: [DrugEra]
+      namespaces: ['DRUG_ERA//RxNorm']
+      template: ^DRUG_ERA//RxNorm//{ingredient_code}//start$
+      route: direct
+      expressible: 'yes'
+      note: Ingredient-level eras (30-day persistence window of the CDM build); the count is in numeric_value of the //end event only.
+  predicates: &ins_predicates
+    verified_on: INSPECT OMOP tables (CDM release 2024-08-27), OMOP_MEDS 0.8.0 (full build)
+    items:
+    - name: hospital_discharge
+      definition: {code: {regex: '^STANFORD_VISIT//(Inpatient|Private [(]Gen/Acute[)] [(]I[)]|Ward [(]Gen/Acute[)] [(]I[)]|Intensive Care [(]IC[)]|Surgery Admit)[|][^|]*[|]Hospital Encounter//end$'}}
+      origin: meds-dev
+      use_when: Trigger of after-discharge tasks. Inpatient-class Hospital Encounters only, so same-day inpatient-class appointments are left out; 92.9% of rows are multi-day and not nested.
+      evidence: INSPECT-T003
+    - name: hospital_admission
+      definition: {code: {regex: '^STANFORD_VISIT//(Inpatient|Private [(]Gen/Acute[)] [(]I[)]|Ward [(]Gen/Acute[)] [(]I[)]|Intensive Care [(]IC[)]|Surgery Admit)[|][^|]*[|]Hospital Encounter(//start)?$'}}
+      origin: meds-dev
+      use_when: Stay starts. The CTPA readmission tasks use visit_ip_admission, the subset that maps to Visit/IP.
+      evidence: INSPECT-T003
+    - name: death
+      definition: {code: {regex: MEDS_DEATH.*}}
+      origin: meds-dev
+      use_when: Exclusion '(None, 0)' and mortality labels. Date-only at 23:59:59; end follow-up here, not at the observation-period end (death + 60 days).
+      evidence: INSPECT-T001, INSPECT-Q004
+    - name: died_by_discharge
+      definition: {expr: 'or(death, death)'}
+      origin: family-override
+      use_when: Default. A death later on the discharge day sorts after the discharge, so those rows (2.7%) stay in as negatives with an empty window.
+      evidence: INSPECT-T001
+    - name: index_discharge
+      definition: {expr: 'or(hospital_discharge, hospital_discharge)'}
+      origin: family-override
+      use_when: No repair needed; 4.6% of rows lie inside a longer stay.
+    - name: history
+      definition: '<x>_history: or(<x>, <x>)'
+      origin: family-override
+      use_when: Default for 'no earlier record'; list ICD and SNOMED codes alike. RxNorm has no orders-only namespace to add.
+    - name: ct_pulmonary_angiography
+      definition: {code: {regex: '^CPT4//71275(//start)?$'}}
+      origin: meds-dev
+      use_when: Trigger of the CTPA tasks, or to restrict after-discharge rows to discharges after the first CTPA. Billing-timed at its visit end.
+      evidence: INSPECT-L001, INSPECT-L002
+    - name: icu_admission
+      definition: {code: VISIT_DETAIL//Visit//OMOP4822460//start}
+      origin: meds-dev
+      use_when: ICU tasks; icu_discharge is the same code with //end.
+      evidence: INSPECT-T004
+  framings:
+    after_discharge:
+      verdict: with_note
+      reason: >-
+        Real stays, small index-stay leak. A third of rows precede the subject's first CTPA and 29% have a CTPA in the
+        window, which enriches cardiopulmonary outcomes; the label is the first record anywhere at Stanford.
+    within_stay:
+      verdict: pending
+      reason: Not piloted here; 78.7% of a stay's diagnoses sit at its end, so few can be dated inside a stay.
+    lab_outcome:
+      verdict: with_note
+      reason: Timed results without placeholders; the unit is a column ACES cannot filter, so use MEDS-DEV's single-scale LOINC codes.
+    drug_outcome:
+      verdict: with_note
+      reason: A label counts any exposure record (order, administration or patient-reported), not a confirmed administration.
+    procedure_outcome:
+      verdict: with_note
+      reason: CPT4, ICD10PCS and ICD9Proc exist but are billed, date-only and moved to the visit end; concept-0 procedures are lost.
+  pitfalls:
+    items:
+    - {id: INSPECT-M005, effect: 'Every subject had a CTPA; tasks run on a suspected-PE population, partly selected on a future visit.'}
+    - {id: INSPECT-T003, effect: 'Visit/IP alone is not a stay; use the STANFORD_VISIT predicates or rates triple.'}
+    - {id: INSPECT-L002, effect: 'The CTPA trigger sits at the visit end, often a discharge; inputs include the stay''s diagnoses.'}
+    - {id: INSPECT-L001, effect: The study time is not in the EHR; CTPA tasks predict at a billing time.}
+    - {id: INSPECT-T001, effect: In-hospital deaths on the discharge day sort after the discharge and stay as negatives.}
+    - {id: INSPECT-Q004, effect: 'Orders Only diagnoses after death can trigger or label; end follow-up at MEDS_DEATH.'}
+    - {id: INSPECT-C002, effect: Predicates of INSPECT and INSPECT-OMOP are not interchangeable.}
+    - {id: INSPECT-S003, effect: Diagnosis prevalences depend on the OMOP_MEDS version; report it.}
+    - {id: INSPECT-C001, effect: Some LOINC codes mix scales; reuse MEDS-DEV's lab code choices.}
+    - {id: INSPECT-L007, effect: Random splits; not comparable with INSPECT's official splits or imaging models.}
+    - {id: INSPECT-L004, effect: ACES cannot drop censored cases; they become negatives.}
+    - {id: INSPECT-M002, effect: 'PH labels need an exclusion of prior PH codes to be incident.'}
+    - {id: INSPECT-T004, effect: An ICU stay can be several segments; readmission counts may include transfers.}
+  aggregates:
+    label: aggregate check of a full INSPECT OMOP build (CDM release 2024-08-27) with OMOP_MEDS 0.8.0 (counts below 10 withheld)
+    items:
+    - {id: discharge_rows, figure: hospital_discharge rows (distinct subject and time), value: 51559, note: '13,591 subjects (70%).'}
+    - {id: multi_day_not_nested, figure: Rows that end a multi-day stay not nested in another, value: 92.9%}
+    - {id: index_stay_leak, figure: Rows inside a longer stay ending 1-365 d later, value: 3.4%, note: EHRShot-OMOP with MEDS-DEV's trigger has 51%.}
+    - {id: later_discharge_365d, figure: 'Rows with a later discharge in (t+1 d, t+365 d]', value: 56.5%}
+    - {id: records_after_365d, figure: Rows with any event more than 365 d later, value: 90.5%}
+    - {id: before_first_ctpa, figure: Rows before the subject's first CTPA billing code, value: 32.3%, note: Median 430 d before it.}
+    - {id: ctpa_in_window, figure: 'Rows with a CTPA in the (1 d, 365 d] window', value: 28.9%}
+    - {id: death_same_day, figure: Rows with MEDS_DEATH later on the discharge day, value: 2.7%, note: 'Death at or before the trigger: 47 rows (0.1%).'}
+    - {id: dx_at_stay_end, figure: A stay's diagnoses at the stay end, value: 78.7%}
+    - {id: decedents_records_after_death, figure: Decedents with records more than 30 days after MEDS_DEATH, value: '3,082 of 3,148', note: Almost all administrative (INSPECT-Q004).}
+  open:
+    items:
+    - question: Restrict after-discharge rows to discharges at or after the first CTPA, or keep all rows and state the selection (current choice)?
+    - question: Count a death later on the discharge day as in-hospital (died_by_discharge cannot see it today)?
+    - question: Drop events dated after MEDS_DEATH before extraction, so Orders Only diagnoses after death cannot label?
+      ref: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/687
+    - question: Bump the MEDS-DEV pin to OMOP_MEDS 0.8.0, which drops visit-less billing copies?
+      ref: https://github.com/rvandewater/OMOP_MEDS/pull/129
+    - question: Patient overlap with EHRSHOT (both STARR) is unchecked (EHRSHOT-I004). Later 0.8.x releases were not checked.
+
+- package: OMOP_MEDS
+  label: 0.7.0
+  versions: ==0.7.0
+  meds_dev_entry: INSPECT-OMOP
+  status: partial
+  verified_on: not built; the 0.8.0 build's facts carried over where the 0.7.0..0.8.0 changelog changes nothing, plus a worst-case bound
+  date_checked: '2026-12-20'
+  version_notes:
+  - version: 0.7.0
+    relation: pin
+    note: >-
+      MEDS-DEV pins 0.7.0. Its billing_leak_guard moves a visit-linked billing row to the visit end but leaves a
+      visit-less copy of it (same person, time and code) at the original, earlier time; 0.8.0 drops those copies
+      (OMOP_MEDS #129, issue #122). 0.8.0 also respells VISIT_SPECIALTY codes with specialty concept 0; nothing else
+      changes default output. Spellings, structure and predicates carry over; counts were bounded, not rebuilt.
+  identity:
+    package: OMOP_MEDS
+    etl_repo: rvandewater/OMOP_MEDS
+    meds_dev_entry: INSPECT-OMOP
+    meds_dev_pin: OMOP_MEDS[redivis]==0.7.0 (MEDS-DEV main a12e9f34)
+    dataset_version: INSPECT OMOP CDM 5.3 tables, Redivis v1.2
+    facts_build: none at 0.7.0; carried from the OMOP_MEDS 0.8.0 build (MEDS-Transforms 0.7.3)
+    meds_version: 0.4.1
+    links:
+    - {title: Dataset page, url: datasets/INSPECT/}
+    - {title: MEDS-DEV entry, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/main/src/MEDS_DEV/datasets/INSPECT-OMOP'}
+    - {title: ETL, url: 'https://github.com/rvandewater/OMOP_MEDS'}
+    - {title: 'OMOP_MEDS #122 (visit-less billing copies)', url: 'https://github.com/rvandewater/OMOP_MEDS/issues/122'}
+    notes:
+    - MEDS-DEV builds with dataset_name=INSPECT, dataset_version=v1.2, prefer_source=true and midnight_is_unknown_time=auto.
+  structure: *ins_structure
+  timing:
+    verified_on: OMOP_MEDS 0.8.0 build plus the 0.7.0..0.8.0 changelog
+    items:
+    - {domain: diagnosis, namespaces: ['ICD10CM//*//start', 'ICD9CM//*//start', 'SNOMED//*//start'], stamped: mixed, kind: billing,
+       note: 'As on 0.8.x, plus visit-less billing copies kept at their original date, before the visit end: a stay''s code can be visible inside the stay.',
+       findings: [INSPECT-E001]}
+    - {domain: procedure, namespaces: [CPT4, ICD10PCS, ICD9Proc], stamped: mixed, kind: billing,
+       note: 'Billing copies without a visit stay at their original date, CPT 71275 included.', findings: [INSPECT-E001, INSPECT-L002]}
+    - *ins_t_lab
+    - *ins_t_drug
+    - *ins_t_dis
+    - *ins_t_adm
+    - *ins_t_death
+    - *ins_t_icu
+  spellings: *ins_spellings
+  predicates: *ins_predicates
+  pitfalls:
+    items:
+    - {id: INSPECT-E001, effect: 'Visit-less billing copies leak a stay''s codes before its end; history windows and blackouts see them early.'}
+    - {id: INSPECT-M005, effect: 'Every subject had a CTPA; tasks run on a suspected-PE population.'}
+    - {id: INSPECT-L002, effect: 'The CTPA trigger sits at the visit end, often a discharge.'}
+    - {id: INSPECT-T001, effect: In-hospital deaths on the discharge day sort after the discharge and stay as negatives.}
+    - {id: INSPECT-Q004, effect: 'Orders Only diagnoses after death can trigger or label; end follow-up at MEDS_DEATH.'}
+    - {id: INSPECT-S003, effect: Diagnosis prevalences depend on the OMOP_MEDS version; report it.}
+    - {id: INSPECT-S001, effect: 'INSPECT-OMOP is listed on 133 tasks after the per-split rule; count supported_datasets, which READMEs have lagged.'}
+  aggregates:
+    label: aggregate check of a full INSPECT OMOP build (CDM release 2024-08-27) with OMOP_MEDS 0.8.0, bounding 0.7.0 (counts below 10 withheld)
+    items:
+    - {id: copies_in_source, figure: Visit-less billing rows in INSPECT v1.2 that copy a visit-linked row, value: '190,929 of 524,437', note: 'Public figure from OMOP_MEDS issue #122.'}
+    - {id: worst_case_hold, figure: 'Listed after-discharge tasks that keep the per-split rule in the worst case on 0.7.0', value: '204 of 206', note: 'Worst case: every movable outcome event had a copy anywhere in its visit; real copies are far fewer.'}
+    - {id: worst_case_change, figure: Largest per-split change in the worst case, value: '251 positive rows (7.6%) and 49 negative rows', note: Positives in anemia_1y train; negatives in encephalopathy_1y.}
+  open:
+    items:
+    - question: No 0.7.0 build was made (the Redivis tables were not available); re-run the listings on a pinned build or bump the pin.
+      ref: https://github.com/rvandewater/OMOP_MEDS/pull/129
+    - question: 'Borderline on 0.7.0: kidney_cancer_1y and restless_legs_syndrome_1y could fall below the per-split rule.'
+    - question: Framings are not restated for 0.7.0; the 0.8 verdicts are expected to hold, with the copy leak added.
+
+- package: meds_etl
+  label: 0.3.9.dev11
+  versions: ==0.3.9.dev11
+  meds_dev_entry: INSPECT
+  status: stub
+  verified_on: not checked on a build
+  date_checked: '2026-12-20'
+  identity:
+    package: meds_etl
+    etl_repo: Medical-Event-Data-Standard/meds_etl
+    meds_dev_entry: INSPECT
+    meds_dev_pin: null
+    dataset_version: INSPECT EHR OMOP tables on Redivis, converted by Stanford with meds_etl_omop
+    facts_build: none
+    meds_version: 0.3.3
+    links:
+    - {title: Dataset page, url: datasets/INSPECT/}
+    - {title: MEDS-DEV entry, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/main/src/MEDS_DEV/datasets/INSPECT'}
+    - {title: ETL, url: 'https://github.com/Medical-Event-Data-Standard/meds_etl'}
+    notes:
+    - 'MEDS-DEV does not build it (no requirements.txt); its README targets meds_etl_omop 0.3.9.dev11+gba0eec1 (MEDS 0.3.3), a development build, not a PyPI release.'
+    - Codes are <vocabulary>/<code> with source concepts; no visit or ICU end events, so discharge-based tasks are not definable (INSPECT-T002, INSPECT-C002).

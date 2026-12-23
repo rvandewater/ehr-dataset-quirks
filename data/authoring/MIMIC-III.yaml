@@ -1,0 +1,214 @@
+# Authoring guide: MIMIC-III CareVue subset with MIMIC-III-MEDS. Schema: schema/authoring.schema.json.
+# Facts checked on a full CareVue build with MIMIC-III-MEDS 0.0.1; MEDS-DEV pins 0.0.2, whose event configuration
+# is unchanged (MIMIC-III-E003). Figures are aggregate checks with counts below 10 withheld.
+dataset: MIMIC-III
+guides:
+- package: MIMIC-III-MEDS
+  label: 0.0.1-0.0.2
+  versions: '>=0.0.1,<0.0.3'
+  meds_dev_entry: MIMIC-III-CareVue
+  status: full
+  verified_on: MIMIC-III CareVue subset 1.4, MIMIC-III-MEDS 0.0.1 (full build)
+  date_checked: '2026-12-20'
+  version_notes:
+  - version: 0.0.1
+    relation: checked
+    note: Every figure and spelling below was checked on this build.
+  - version: 0.0.2
+    relation: pin
+    note: >-
+      MEDS-DEV pins 0.0.2. It moved the CareVue download into its own spec; every event block is identical to 0.0.1,
+      so the spellings, timing and figures carry over (MIMIC-III-E003). Not rebuilt.
+  identity:
+    package: MIMIC-III-MEDS
+    etl_repo: rvandewater/MIMIC_III_MEDS
+    meds_dev_entry: MIMIC-III-CareVue
+    meds_dev_pin: MIMIC-III-MEDS==0.0.2 (MEDS-DEV main a12e9f34)
+    dataset_version: MIMIC-III CareVue subset 1.4 (2001-2008)
+    facts_build: CareVue subset 1.4, MIMIC-III-MEDS 0.0.1, MEDS-Transforms 0.7.4
+    meds_version: 0.4.1
+    links:
+    - {title: Dataset page, url: datasets/MIMIC-III/}
+    - {title: MEDS-DEV entry, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/main/src/MEDS_DEV/datasets/MIMIC-III-CareVue'}
+    - {title: ETL, url: 'https://github.com/rvandewater/MIMIC_III_MEDS'}
+    notes:
+    - Only the CareVue subset is registered in MEDS-DEV; full MIMIC-III overlaps MIMIC-IV (MIMIC-III-L001).
+  structure:
+    subject: a patient (subject_id)
+    stays_per_subject: About 1.1 hospital stays per subject; every stay contains an ICU stay (MIMIC-III-M001).
+    absolute_timeline:
+      value: shifted
+      note: Per-patient shift into 2100-2200; time of day and intervals within a patient are kept, calendar year is not (MIMIC-III-T001).
+    follow_up: >-
+      No data more than a year around an admission (MIMIC-III-M011); subjects who came back from 2008 on were removed
+      with all their stays, so a later stay exists only inside the CareVue era (MIMIC-III-L002).
+    deaths:
+      in_hospital: deathtime of the admission; the discharge code also names it (HOSPITAL_DISCHARGE//DEAD/EXPIRED).
+      out_of_hospital: Social Security death file, up to about 4 years after the last stay (MIMIC-III-L006); one MEDS_DEATH per subject (MIMIC-III-L007).
+    splits: Subject-level train/tuning/held_out in the build; about a third of subjects are neonates and are in every split (MIMIC-III-T007).
+  timing:
+    items:
+    - {domain: diagnosis, namespaces: ['DIAGNOSIS//ICD//9CM'], stamped: at_discharge, kind: billing, note: 'ICD-9-CM billed per stay, stamped at dischtime.',
+       findings: [MIMIC-III-L003]}
+    - {domain: procedure, namespaces: ['PROCEDURE//ICD//9CM', 'CPT', 'DRG'], stamped: at_discharge, kind: billing, findings: [MIMIC-III-L004]}
+    - {domain: lab, namespaces: ['LAB//RESULT'], stamped: own_time, kind: collection, note: 'Specimen collection time; there is no result time, so a lab is visible hours early.',
+       findings: [MIMIC-III-L009]}
+    - {domain: drug, namespaces: ['MEDICATION//START', 'MEDICATION//END'], stamped: date_only_midnight, kind: orders, note: 'Prescriptions only; no administration record.',
+       findings: [MIMIC-III-L010]}
+    - {domain: vital, namespaces: ['ICU_CHART', 'INFUSION'], stamped: own_time, note: 'CareVue charttime (hourly blocks); infusions have one charttime.',
+       findings: [MIMIC-III-T005, MIMIC-III-M005]}
+    - {domain: death, namespaces: [MEDS_DEATH], stamped: mixed, note: 'Earliest deathtime, else dod at midnight.',
+       findings: [MIMIC-III-L007]}
+    - {domain: discharge, namespaces: ['HOSPITAL_DISCHARGE'], stamped: own_time, note: 'dischtime; shares its time with death and billing codes of a fatal stay.',
+       findings: [MIMIC-III-T010]}
+  spellings:
+    conventions:
+    - ICD codes are undotted and $-anchored; a non-ICD segment is followed by (?://|$) so a unit segment still matches.
+    - Codes are spelled as in MIMIC-IV-MEDS where the two datasets record the same thing (MIMIC-III-E007).
+    items:
+    - vocabulary: ICD9CM
+      domains: [Condition, Observation, Measurement]
+      namespaces: ['DIAGNOSIS//ICD//9CM']
+      template: ^DIAGNOSIS//ICD//9CM//{code}$
+      example: DIAGNOSIS//ICD//9CM//42731
+      dotted: false
+      code_form: {strip_dots: true}
+      route: maps_to_source
+      expressible: 'yes'
+      note: No ICD-10-CM namespace; a list without ICD-9-CM codes has no CareVue predicate.
+    - vocabulary: ICD9Proc
+      domains: [Procedure]
+      namespaces: ['PROCEDURE//ICD//9CM']
+      template: ^PROCEDURE//ICD//9CM//{code}$
+      code_form: {strip_dots: true}
+      route: direct_or_maps_to
+      expressible: 'yes'
+    - vocabulary: CPT4
+      domains: [Procedure, Observation]
+      namespaces: [CPT]
+      template: ^CPT//{code}$
+      route: direct
+      expressible: 'yes'
+      note: ICU and respiratory-therapy professional fees only (MIMIC-III-M016).
+    - vocabulary: MSDRG
+      domains: [Condition]
+      namespaces: ['DRG//MS']
+      template: ^DRG//MS//{code}(?://|$)
+      route: direct
+      expressible: 'yes'
+      note: DRG//HCFA is the older CMS-DRG numbering; do not map MS-DRG numbers onto it (MIMIC-III-C003).
+    - vocabulary: NDC_PRESCRIPTION
+      domains: [Drug]
+      history_namespaces: ['MEDICATION//START']
+      template: ^MEDICATION//START//{drug}//{route}//{dose_unit}$
+      route: parent_codes
+      parent_vocabulary: NDC
+      then: NDC -> RxNorm through Athena; one code can have several NDC parents
+      fallback: {route: name_match, field: drug name segment}
+      role: history_only
+      value: {numeric: numeric_value, unit: in_code_last_segment, meaning: prescribed dose}
+      expressible: with_table
+      coverage: 1,110 of 1,170 released prescription codes carry an NDC parent.
+      note: Orders, not administrations; a drug label would mean prescribed, not given.
+    - vocabulary: MIMIC3_LAB
+      domains: [Measurement]
+      namespaces: ['LAB//RESULT']
+      template: ^LAB//RESULT//{itemid}//{unit}$
+      example: LAB//RESULT//50912//mg/dL
+      route: parent_codes
+      parent_vocabulary: LOINC
+      mapping_table: MIMIC-III D_LABITEMS.loinc_code (ships with the dataset)
+      value: {numeric: numeric_value, unit: in_code_last_segment, unknown_unit: UNK, sentinels: []}
+      expressible: with_table
+      coverage: 475 of 525 released lab codes carry a LOINC parent.
+      note: Same hospital lab item ids as MIMIC-IV (ALT 50861, INR 51237); MIMIC-IV's second INR item 51675 is not released.
+    - vocabulary: MIMIC3_INFUSION
+      domains: [Drug]
+      namespaces: ['INFUSION//RATE', 'INFUSION//AMOUNT']
+      template: ^INFUSION//(?:RATE|AMOUNT)//{itemid}//{unit}$
+      route: name_match
+      expressible: name_match
+      note: CareVue input item ids (30xxx) with no RxNorm parent; one charttime per row (MIMIC-III-M005).
+    - vocabulary: MIMIC3_ICU_CHART
+      domains: [Measurement, Observation]
+      namespaces: [ICU_CHART]
+      route: name_match
+      value: {numeric: numeric_value, unit: in_code_last_segment}
+      expressible: name_match
+      note: CareVue item ids (below 220000) differ from MIMIC-IV's MetaVision ids (MIMIC-III-M004).
+  predicates:
+    items:
+    - name: hospital_admission
+      definition: {code: {regex: '^HOSPITAL_ADMISSION//.*'}}
+      origin: meds-dev
+      use_when: Start of a hospital stay (every stay contains an ICU stay).
+    - name: hospital_discharge
+      definition: {code: {regex: '^HOSPITAL_DISCHARGE//.*'}}
+      origin: meds-dev
+      use_when: Trigger of after-discharge tasks; it includes HOSPITAL_DISCHARGE//DEAD/EXPIRED, so exclude in-hospital deaths with died_by_discharge.
+      evidence: MIMIC-III-L005
+    - name: death
+      definition: {code: {regex: MEDS_DEATH.*}}
+      origin: meds-dev
+      use_when: Death as a label or exclusion. One event per subject; in-hospital deaths can sit after the discharge.
+      evidence: MIMIC-III-L007, MIMIC-III-T010
+    - name: died_by_discharge
+      definition: {expr: 'or(death, hospital_discharge_dead)'}
+      supporting:
+        hospital_discharge_dead: {code: HOSPITAL_DISCHARGE//DEAD/EXPIRED}
+      origin: family-override
+      use_when: Input-window exclusion '(None, 0)' of an after-discharge task; keeps MEDS-DEV's shared death unchanged.
+      evidence: 'MIMIC-III-T010; aggregates.dead_discharge_death_after; https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/429'
+    - name: index_discharge
+      definition: {expr: 'or(hospital_discharge, hospital_discharge)'}
+      origin: family-override
+      use_when: No repair needed; CareVue stays do not nest.
+    - name: history
+      definition: '<x>_history: or(<x>, <x>)'
+      origin: family-override
+      use_when: Default for 'no earlier record'. Prescriptions may widen a drug history, never a label.
+  framings:
+    after_discharge:
+      verdict: with_note
+      reason: Selected on the future; a positive needs a later CareVue-era stay, most negatives are unobserved (MIMIC-III-L002).
+    within_stay:
+      verdict: not
+      reason: Diagnoses and procedures sit at the discharge, so a diagnosis cannot be dated inside the stay.
+    lab_outcome:
+      verdict: defensible
+      reason: Labs carry their own (collection) time; set no placeholder bound, the released statistics show none.
+    drug_outcome:
+      verdict: not
+      reason: Prescriptions only, date-only; there is no administration to label.
+    procedure_outcome:
+      verdict: with_note
+      reason: ICD-9 procedures and CPT exist but are billed at discharge, like diagnoses.
+  pitfalls:
+    items:
+    - {id: MIMIC-III-L002, effect: Patients who returned after 2008 were removed; after-discharge positives are rare and negatives mostly unobserved.}
+    - {id: MIMIC-III-L003, effect: Diagnosis labels and history move to the discharge of the stay that carries them.}
+    - {id: MIMIC-III-L005, effect: The discharge code reveals in-hospital death; never use it as an input feature for mortality.}
+    - {id: MIMIC-III-T010, effect: Some in-hospital deaths sit after the discharge; exclude them with died_by_discharge.}
+    - {id: MIMIC-III-L009, effect: Lab windows that end at a time see results hours before they were available.}
+    - {id: MIMIC-III-L010, effect: Prescription starts at midnight can precede the order by up to a day.}
+    - {id: MIMIC-III-T007, effect: About a third of subjects are neonates; adult thresholds and phenotypes apply to them unless excluded.}
+    - {id: MIMIC-III-M001, effect: Only ICU-containing stays exist; hospital-level tasks select atypical admissions.}
+    - {id: MIMIC-III-S009, effect: Readmission labels count only ICU-containing returns before 2008.}
+    - {id: MIMIC-III-M010, effect: The unit is part of the code; a predicate on one unit misses rows with another or none.}
+    - {id: MIMIC-III-E003, effect: The 0.0.1 build and the 0.0.2 pin have identical events; no re-check needed between them.}
+  aggregates:
+    label: aggregate check of a full MIMIC-III 1.4 CareVue build with MIMIC-III-MEDS 0.0.1 (counts below 10 withheld)
+    items:
+    - {id: discharge_rows, figure: Hospital discharges (distinct subject and time), value: 26835}
+    - {id: eligible_rows, figure: Discharges without MEDS_DEATH at or before them, value: '23,637 (88.1%)'}
+    - {id: later_discharge_365d, figure: 'Eligible rows with a later discharge in (t+1d, t+365d]', value: 10.2%, note: MIMIC-IV 3.1 with MIMIC-IV-MEDS 0.5.0 has 44.1%.}
+    - {id: death_365d, figure: Eligible rows with MEDS_DEATH within 365 days, value: 16.9%}
+    - {id: unobserved_negative, figure: 'Eligible rows with no later stay, no death and a record ending before t+365d', value: 62.4%, note: MIMIC-IV 30.7%.}
+    - {id: last_discharge, figure: Eligible rows that are the subject's last discharge, value: 86.7%}
+    - {id: dead_discharge_death_after, figure: DEAD/EXPIRED discharges with MEDS_DEATH after the discharge, value: 24, note: 'Of 3,192; fewer than 10 have no MEDS_DEATH.'}
+    - {id: dx_at_discharge, figure: DIAGNOSIS//ICD events at the stay's discharge, value: 97.1%}
+  open:
+    items:
+    - question: Adopt died_by_discharge into the shared MIMIC-III-CareVue predicates (it would change in-hospital mortality labels)?
+      ref: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/429
+    - question: A pinned 0.0.2 build was not made; the changelog says none is needed.

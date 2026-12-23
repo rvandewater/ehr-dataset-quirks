@@ -5,7 +5,10 @@ Run with ``uv run scripts/validate.py``. Exits non-zero and lists every problem 
 - every finding, evidence record, dataset profile, task-support file and the tag vocabulary against its JSON Schema;
 - IDs are unique and carry the right dataset prefix; every tag, capability, task, ETL release, dataset version,
   finding and evidence ID that is referred to exists (every edge of the graph points to an existing node);
-- every finding has at least one evidence record; evidence of type ``code`` on GitHub is a commit permalink.
+- every finding has at least one evidence record; evidence of type ``code`` on GitHub is a commit permalink;
+- every authoring guide (``data/authoring/<dataset>.yaml``) against ``authoring.schema.json``, plus the checks in
+  ``authoring.check``: section size budget, non-overlapping version ranges, finding IDs, no count below 10, no
+  private path.
 
 ``--check-links`` additionally requests every evidence URL (slow, needs network; off by default).
 """
@@ -20,6 +23,7 @@ from collections import Counter
 
 from jsonschema import Draft202012Validator, FormatChecker
 
+import authoring
 from common import DATA, SCHEMA, load_json, load_yaml
 from model import Model
 
@@ -122,6 +126,17 @@ def main() -> int:
             if ln.get(end) not in m.finding_by_id:
                 errors.append(f"data/links.yaml: unknown finding {ln.get(end)}")
 
+    guide_v = validator("authoring.schema.json")
+    guides = authoring.load_guides()
+    for stem, doc in guides.items():
+        errors += schema_errors(guide_v, doc, f"data/authoring/{stem}.yaml")
+    resolved = {f["id"] for f in m.resolved}
+    every_finding = {f["id"] for f in m.all_findings} | resolved
+    entries = set(m.entries)
+    g_err, g_warn = authoring.check(guides, set(ids), every_finding, resolved, entries)
+    errors += g_err
+    warnings += g_warn
+
     if args.check_links:
         urls = sorted({r["url"] for r in m.evidence.values()})
         print(f"checking {len(urls)} URLs ...")
@@ -140,7 +155,7 @@ def main() -> int:
     for e in errors:
         print(f"ERROR: {e}")
     print(f"{len(ids)} datasets, {len(m.all_findings)} findings, {len(m.evidence)} evidence records, {len(m.nodes)} nodes, "
-          f"{len(m.edges)} edges: {len(errors)} errors, {len(warnings)} warnings")
+          f"{len(m.edges)} edges, {len(authoring.guide_records(guides))} authoring guides: {len(errors)} errors, {len(warnings)} warnings")
     return 1 if errors else 0
 
 

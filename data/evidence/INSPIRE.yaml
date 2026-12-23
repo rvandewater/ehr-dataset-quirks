@@ -76,7 +76,8 @@ evidence:
   type: pr
   url: https://github.com/rvandewater/INSPIRE_MEDS/pull/37
   title: >-
-    INSPIRE_MEDS PR #37 (open): Place an operation's codes at its OR entry, not at 00:00 of its date
+    INSPIRE_MEDS PR #37 (merged 2026-12-17, released in 1.4.0): Place an operation's codes at its OR entry, not
+    at 00:00 of its date
   source: rvandewater/INSPIRE_MEDS
   source_date: '2026-12-03'
   accessed: '2026-12-09'
@@ -408,3 +409,58 @@ evidence:
     Merged. Diagnoses have only a date and no admission id; one dated inside an admission (admission date to discharge
     date) moves to that admission's discharge, any other stays at 23:59:59 of its date. 'A diagnosis entered at
     or after discharge can carry a date inside the stay'; 9.2% of diagnosis rows are dated inside an admission.
+- id: EV-1722
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/INSPIRE/README.md#L43-L62
+  title: MEDS-DEV main (a12e9f3) INSPIRE README, Caveats
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-18'
+  accessed: '2026-12-20'
+  summary: >-
+    'INSPIRE 1.4.2 links ICU stays to operations by patient only'; 2,667 of 15,977 ICU stays (16.7%) begin neither
+    during nor within 24 h after an operation of the same admission; the 22 INSPIRE tasks that use icu_admission
+    or icu_discharge include ICU stays that do not follow surgery; INSPIRE v1.5 links each stay (INSPIRE_MEDS #32,
+    #45). Diagnoses dated inside an admission share the HOSPITAL_DISCHARGE timestamp; registry deaths are about
+    11 days late.
+- id: EV-1723
+  type: pr
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/673
+  title: 'MEDS-DEV#673: Datasets: pin INSPIRE to INSPIRE-MEDS 1.4.0; add its caveats'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-18'
+  accessed: '2026-12-20'
+  summary: >-
+    Merged into main on 2026-12-18. Pins INSPIRE-MEDS==1.4.0 and adds the 1.3.0 and 1.4.0 timing changes and the
+    ICU-linkage, diagnosis-date and registry-death caveats to the INSPIRE README.
+- id: EV-1724
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/INSPIRE/requirements.txt#L1
+  title: MEDS-DEV main (a12e9f3) INSPIRE requirements.txt
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-18'
+  accessed: '2026-12-20'
+  summary: INSPIRE-MEDS==1.4.0.
+- id: EV-1725
+  type: code
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/032dd21139ddaacef0c69b5b238b770917850684/src/MEDS_DEV/datasets/INSPIRE/requirements.txt#L1
+  title: MEDS-DEV dev (032dd21) INSPIRE requirements.txt
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-20'
+  accessed: '2026-12-20'
+  summary: INSPIRE-MEDS==1.2.0 on the dev branch.
+- id: EV-1726
+  type: release-notes
+  url: https://github.com/rvandewater/INSPIRE_MEDS/releases/tag/1.4.0
+  title: INSPIRE_MEDS 1.4.0 release notes
+  source: rvandewater/INSPIRE_MEDS
+  source_date: '2026-12-17'
+  accessed: '2026-12-20'
+  summary: >-
+    Breaking changes: the five pre-operative codes at OR_IN (654,690 of 654,800 rows move, median 11.4 h) and ICD//10PCS
+    at OR_OUT; every diagnosis at 23:59:59 of its date; a diagnosis dated inside an admission at that admission's
+    HOSPITAL_DISCHARGE (219,136 rows of 92,564 patients, median 4 days later; rows 2,382,670 to 2,361,438; rows
+    after MEDS_DEATH 2,212 to 4,095); VITALDB_CASE_ID at OR_IN and only where a case id exists; OPERATION_ID falls
+    back to OR_IN; MEDS_DEATH text_value in-hospital (942) or registry (12,381). Pull requests #37, #39, #40, #41.

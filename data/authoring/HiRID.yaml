@@ -1,0 +1,181 @@
+# Authoring guide: HiRID with HIRID-MEDS. Schema: schema/authoring.schema.json.
+# Facts checked on a full HiRID 1.1.1 build with HIRID-MEDS 0.3.0, the version MEDS-DEV pins. Figures are aggregate
+# checks with counts below 10 withheld.
+dataset: HiRID
+guides:
+- package: HIRID-MEDS
+  label: 0.3.0
+  versions: ==0.3.0
+  meds_dev_entry: HIRID
+  status: full
+  verified_on: HiRID 1.1.1, HIRID-MEDS 0.3.0 (full build)
+  date_checked: '2026-12-20'
+  version_notes:
+  - version: 0.3.0
+    relation: checked
+    note: Every figure and spelling below was checked on this build; MEDS-DEV pins the same version. Releases up to 0.2.0 spell the stay codes HOSPITAL_* (HiRID-E004).
+  identity:
+    package: HIRID-MEDS
+    etl_repo: rvandewater/HIRID_MEDS
+    meds_dev_entry: HIRID
+    meds_dev_pin: HIRID-MEDS==0.3.0 (MEDS-DEV main a12e9f34)
+    dataset_version: HiRID 1.1.1 (Bern University Hospital ICU, 2008-2016)
+    facts_build: HiRID 1.1.1, HIRID-MEDS 0.3.0, MEDS-Transforms 0.7.3
+    meds_version: 0.4.1
+    links:
+    - {title: Dataset page, url: datasets/HiRID/}
+    - {title: MEDS-DEV entry, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/main/src/MEDS_DEV/datasets/HIRID'}
+    - {title: ETL, url: 'https://github.com/rvandewater/HIRID_MEDS'}
+    notes:
+    - ICU data only, no demo build; extracts from HIRID-MEDS 0.0.1-0.0.4 have wrong events and must be rebuilt (HiRID-E005).
+  structure:
+    subject: 'one ICU admission: HiRID''s patientid is an admission id, so one person''s stays are unlinked subjects (HiRID-T003)'
+    stays_per_subject: Exactly one; 33,905 subjects and 33,905 ICU admissions.
+    absolute_timeline:
+      value: shifted
+      note: Dates shifted per subject into 2100-2200; time of day, weekday and season kept (HiRID-T001).
+    follow_up: Nothing before the admission (except observations up to an hour earlier) and nothing after the stay; median stay about one day (HiRID-T010, HiRID-T008).
+    deaths:
+      in_hospital: 'ICU death only, from discharge_status: MEDS_DEATH at the ICU_DISCHARGE timestamp (the last observation). 239 stays without a status count as survivors (HiRID-E001, HiRID-L003).'
+      out_of_hospital: Not recorded; a patient who dies on the ward counts as alive (HiRID-L002).
+    splits: 'Subject (= stay) level: 27,124 / 3,390 / 3,391; one person''s stays can fall in different splits (HiRID-L001).'
+    notes:
+    - No hospital stay; hospital_admission and hospital_discharge are the ICU events (HiRID-S002).
+  timing:
+    items:
+    - {domain: admission, namespaces: [ICU_ADMISSION], stamped: own_time, note: admissiontime., findings: [HiRID-T005]}
+    - {domain: discharge, namespaces: [ICU_DISCHARGE], stamped: at_case_end, note: 'Constructed: the stay''s last observation; one stay without observations has none.',
+       findings: [HiRID-E001, HiRID-T005]}
+    - {domain: death, namespaces: [MEDS_DEATH], stamped: at_case_end, note: All deaths sit at the ICU_DISCHARGE timestamp., findings: [HiRID-E001, HiRID-L002]}
+    - {domain: lab, namespaces: [OBSERVATION], stamped: own_time, kind: collection, note: 'datetime (sample time); entry time dropped.', findings: [HiRID-T007]}
+    - {domain: vital, namespaces: [OBSERVATION], stamped: own_time, note: 'Monitoring about every 2 minutes; cumulative fluid counters reset at noon and can start before admission.',
+       findings: [HiRID-T006, HiRID-T008, HiRID-C008]}
+    - {domain: drug, namespaces: [MEDICATION], stamped: own_time, kind: administrations, note: 'givenat with the dose given in that record; invalidated and not-administered records kept.',
+       findings: [HiRID-M009, HiRID-C011]}
+    - {domain: static, namespaces: ['SEX'], stamped: unknown, note: 'Only static event; MEDS_BIRTH is admission minus the binned age.', findings: [HiRID-E009, HiRID-E003]}
+  spellings:
+    conventions:
+    - Codes are OBSERVATION//<variable name>//<unit> and MEDICATION//<product>//<dose unit>; match whole // segments followed by (?://|$) and spell names exactly as in the variable reference.
+    - Ids sharing a name and unit are merged into one code; one analyte can still have several codes (two haemoglobin codes spell the unit g/l and g/L) (HiRID-C004, HiRID-S007).
+    - Labs are SI (creatinine umol/l, glucose mmol/l, haemoglobin g/l); convert US thresholds. Enzymes are U/l (ALT median 41), so enzyme thresholds need no conversion (HiRID-C007).
+    - Results below a reporting limit have no numeric value and a text such as '<1.0' (23% of INR events, a few ALT events '<4'); a code-only predicate counts them as measured, a value bound drops them (HiRID-M014).
+    - //UNK means no unit (pH, INR, APACHE group), not an unknown unit (HiRID-C010).
+    - No range filter in the build; add a reviewed upper bound where released means sit far above medians, and never use OBSERVATION//Fluid balance//cummulative (input and output mixed) (HiRID-Q003, HiRID-C005).
+    items:
+    - vocabulary: DIAGNOSIS
+      domains: [Condition]
+      route: none
+      expressible: 'no'
+      note: No diagnoses (HiRID-M001).
+    - vocabulary: PROCEDURE
+      domains: [Procedure]
+      route: none
+      expressible: 'no'
+      note: No procedures (HiRID-M002).
+    - vocabulary: HIRID_OBSERVATION
+      domains: [Measurement]
+      namespaces: [OBSERVATION]
+      template: ^OBSERVATION//{variable_name}//{unit}$
+      example: OBSERVATION//Creatinine [Moles/volume] in Blood//umol/l
+      route: parent_codes
+      parent_vocabulary: LOINC
+      value:
+        numeric: numeric_value
+        unit: in_code_last_segment
+        sentinels:
+        - cumulative fluid variables (Fluid balance, saline infusion) have released means around 1e26 against medians of 1e3; PEEP and hourly urine also have huge maxima
+        - 'INR text_value ''<1.0'' (reporting floor, numeric_value null) on 23% of INR events and ''!folgt'' (result pending) on a few; numeric INR starts at 1.00'
+      expressible: with_table
+      coverage: 67 observation codes carry a LOINC parent (about 19% of events).
+      note: Categorical/ordinal variables stay numeric codes (HiRID-M011). Lab names follow LOINC long names, e.g. ALT is LOINC 1742-6 in U/l, INR LOINC 34714-6 with unit UNK.
+    - vocabulary: HIRID_DRUG
+      domains: [Drug]
+      namespaces: [MEDICATION]
+      template: ^MEDICATION//{variable_name}//{dose_unit}$
+      route: name_match
+      value: {numeric: numeric_value, unit: in_code_last_segment, sentinels: []}
+      expressible: name_match
+      note: Swiss product names with strength and form; no ATC or RxNorm parent. Review every name hit (HiRID-C012).
+  predicates:
+    items:
+    - name: hospital_discharge
+      definition: {code: ICU_DISCHARGE}
+      origin: meds-dev
+      use_when: The ICU discharge (last observation). No later stay or record follows it, so after-discharge windows are empty.
+      evidence: HiRID-E001, HiRID-T003, aggregates.events_after_discharge
+    - name: death
+      definition: {code: {regex: MEDS_DEATH.*}}
+      origin: meds-dev
+      use_when: Task default; ICU death only, tied to ICU_DISCHARGE.
+      evidence: HiRID-E001, HiRID-L002
+    - name: died_by_discharge
+      definition: {expr: 'or(death, death)'}
+      origin: family-override
+      use_when: Default; every death shares the discharge timestamp, so an inclusive input window removes all of them.
+      evidence: aggregates.deaths_at_discharge
+    - name: index_discharge
+      definition: {expr: 'or(hospital_discharge, hospital_discharge)'}
+      origin: family-override
+      use_when: No repair needed or possible; one discharge per subject.
+    - name: history
+      definition: '<x>_history: or(<x>, <x>)'
+      origin: family-override
+      use_when: Default; history is the current stay only, since earlier stays of a person are other subjects.
+      evidence: HiRID-T003
+    - name: hospital_admission
+      definition: {code: ICU_ADMISSION}
+      origin: meds-dev
+      use_when: Same as icu_admission; hospital-level tasks are ICU tasks here.
+      evidence: HiRID-S002
+  framings:
+    after_discharge:
+      verdict: not
+      reason: One stay per subject and nothing recorded after it; the label window holds fewer than 10 events of any code, so no task can be positive.
+    within_stay:
+      verdict: not
+      reason: No diagnosis codes. Lab and drug labels inside the stay are possible (see lab_outcome and drug_outcome).
+    lab_outcome:
+      verdict: with_note
+      reason: 'Only inside the ICU stay, so the rows are stays longer than the observation window. Labs carry their sample time; SI units except enzymes (U/l), no range filter, merged ids; below-limit results are text only (INR ''<1.0'').'
+    drug_outcome:
+      verdict: with_note
+      reason: Only inside the ICU stay. Administrations by product name (name_match), invalidated records kept.
+    procedure_outcome:
+      verdict: not
+      reason: No procedures.
+  pitfalls:
+    items:
+    - {id: HiRID-T003, effect: 'A subject is one stay; no readmission, prior history or post-discharge task can be defined.'}
+    - {id: HiRID-E001, effect: Discharge and death are end-of-record markers at the last observation; death and discharge always tie.}
+    - {id: HiRID-L002, effect: Mortality is ICU mortality; ward and post-discharge deaths are survivors.}
+    - {id: HiRID-L003, effect: Stays with unknown discharge status count as survivors.}
+    - {id: HiRID-S002, effect: '''Hospital'' tasks are ICU tasks; do not compare with hospital-level datasets.'}
+    - {id: HiRID-S003, effect: Fixed-horizon mortality beyond the stay is unobserved; a discharge alive is always negative.}
+    - {id: HiRID-T010, effect: 'Median stay about a day; 24-48 hour windows keep a small, selected cohort.'}
+    - {id: HiRID-L001, effect: One person's stays can sit in different splits.}
+    - {id: HiRID-M001, effect: No diagnoses; every diagnosis task is impossible.}
+    - {id: HiRID-C004, effect: Merged ids hide sources and drop coinciding readings.}
+    - {id: HiRID-C005, effect: The cumulative fluid code mixes input and output; unusable for fluid or urine labels.}
+    - {id: HiRID-Q003, effect: Implausible magnitudes are kept; unbounded value predicates can match them.}
+    - {id: HiRID-T007, effect: Labs sit at sample time; short windows see results early.}
+    - {id: HiRID-M014, effect: 'A quarter of INR results are text ''<1.0'' without a value; value-bounded predicates and numeric features drop the normal results.'}
+  aggregates:
+    label: aggregate check of a full HiRID 1.1.1 build with HIRID-MEDS 0.3.0 (counts below 10 withheld)
+    items:
+    - {id: subjects_one_admission, figure: Subjects with exactly one ICU_ADMISSION, value: '33,905 (100%)'}
+    - {id: discharges_no_later_admission, figure: ICU discharges with no later admission of the subject, value: '33,904 (100%)'}
+    - {id: events_after_discharge, figure: Timed non-death events after the subject's discharge, value: 11, note: 'Of 774,971,096; fewer than 10 lie more than 1 day after it.'}
+    - {id: deaths_at_discharge, figure: MEDS_DEATH events at the subject's ICU_DISCHARGE timestamp, value: '2,062 (100%)'}
+    - {id: eligible_rows, figure: Discharge rows left after the death exclusion, value: '31,842 of 33,904'}
+    - {id: inr_text_only, figure: INR events without a numeric value, value: '18,949 of 83,541 (23%)', note: "18,915 '<1.0', 24 '!folgt'; 3,891 subjects have only text INR results."}
+    - {id: alt_scale, figure: ALT events (U/l) and median value, value: '41,048; median 41', note: Integer values on a U/l scale; 43 have no numeric value.}
+  open:
+    items:
+    - question: If HiRID ever releases a person-level id linking admissions, rerun the timeline check.
+    - question: How to treat stays with a null discharge_status (counted as survivors)?
+      ref: https://github.com/rvandewater/HIRID_MEDS/issues/4
+    - question: Ids sharing a name and unit are merged into one code (open ETL issue).
+      ref: https://github.com/rvandewater/HIRID_MEDS/issues/8
+    - question: Observation status flags (invalidated, not measured, above or below a limit) are dropped (open ETL issue).
+      ref: https://github.com/rvandewater/HIRID_MEDS/issues/5
+    - question: Reviewed upper bounds for the cumulative fluid and other heavy-tailed codes are not set.

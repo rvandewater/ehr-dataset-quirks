@@ -1,0 +1,217 @@
+# Authoring guide: PICdb (Paediatric Intensive Care database) with PICdb-MEDS. Schema: schema/authoring.schema.json.
+# Facts checked on a full PIC 1.1.0 build with PICdb-MEDS 0.3.0; MEDS-DEV pins 0.2.0, which differs only in two code
+# descriptions (PICdb-S006). Figures are aggregate checks with counts below 10 withheld.
+dataset: PICdb
+guides:
+- package: PICdb-MEDS
+  label: 0.2.0-0.3.0
+  versions: '>=0.2.0,<0.4.0'
+  meds_dev_entry: PICdb
+  status: full
+  verified_on: PIC 1.1.0, PICdb-MEDS 0.3.0 (full build)
+  date_checked: '2026-12-20'
+  version_notes:
+  - version: 0.3.0
+    relation: checked
+    note: Every figure and spelling below was checked on this build.
+  - version: 0.2.0
+    relation: pin
+    note: >-
+      MEDS-DEV pins 0.2.0. The 0.2.0 to 0.3.0 changelog only adds descriptions for MEDS_BIRTH and MEDS_DEATH in
+      codes.parquet; events and all other codes are unchanged (PICdb-S006, PICdb-E001). Not rebuilt.
+  identity:
+    package: PICdb-MEDS
+    etl_repo: rvandewater/PICdb_MEDS
+    meds_dev_entry: PICdb
+    meds_dev_pin: PICdb-MEDS==0.2.0 (MEDS-DEV main a12e9f34)
+    dataset_version: PIC 1.1.0 (paediatric ICUs of one Chinese children's hospital, 2010-2018)
+    facts_build: PIC 1.1.0, PICdb-MEDS 0.3.0, MEDS-Transforms 0.7.3
+    meds_version: 0.4.1
+    links:
+    - {title: Dataset page, url: datasets/PICdb/}
+    - {title: MEDS-DEV entry, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/main/src/MEDS_DEV/datasets/PICdb'}
+    - {title: ETL, url: 'https://github.com/rvandewater/PICdb_MEDS'}
+    notes:
+    - 'Diagnosis codes were renamed to DIAGNOSIS//ICD//10CN in 0.2.0; older builds spell them differently (PICdb-E001).'
+  structure:
+    subject: a patient
+    stays_per_subject: >-
+      13,449 admissions for 12,881 subjects; 3.6% have two or more. Every admission contains an ICU stay (PICdb-L007).
+    absolute_timeline:
+      value: shifted
+      note: Shifted 50 to 100 years per patient; intervals, time of day, weekday and season kept (PICdb-T001).
+    follow_up: In hospital only; 95.6% of discharge rows are the subject's last and 0.9% have any data beyond 365 days.
+    deaths:
+      in_hospital: >-
+        MEDS_DEATH at the earliest DEATHTIME, else DOD; it ties with the discharge (PICdb-L004). All 971 deaths are at or
+        before their stay's discharge.
+      out_of_hospital: None recorded (PICdb-L003).
+    splits: 'Subject-level train/tuning/held_out in the build: 9,545 / 1,187 / 1,197 subjects.'
+    notes:
+    - 'Children: 53.9% of discharges are under one year old, 84.3% under six (PICdb-T002); adult phenotypes and adult lab thresholds mostly do not apply.'
+  timing:
+    items:
+    - {domain: diagnosis, namespaces: ['DIAGNOSIS//ICD//10CN'], stamped: at_discharge, kind: billing, note: 'Final diagnoses, untimed in the source, at DISCHTIME.',
+       findings: [PICdb-L001]}
+    - {domain: diagnosis, namespaces: ['ADMISSION_DIAGNOSIS//ICD//10CN'], stamped: at_admission, note: 'One preliminary admitting diagnosis at ADMITTIME.',
+       findings: [PICdb-L002]}
+    - {domain: lab, namespaces: [LAB], stamped: own_time, kind: collection, note: 'Specimen collection time; results came 4 to 12 h later.',
+       findings: [PICdb-L008]}
+    - {domain: drug, namespaces: ['MEDICATION//START', 'MEDICATION//END'], stamped: own_time, kind: orders, note: 'Prescription validity periods, not administrations.',
+       findings: [PICdb-T009]}
+    - {domain: vital, namespaces: [CHART, SURGERY_VITAL], stamped: own_time, note: 'Nurse-charted at CHARTTIME (not STORETIME); dense monitoring only during surgery.',
+       findings: [PICdb-T006, PICdb-T007]}
+    - {domain: admission, namespaces: [HOSPITAL_ADMISSION, ICU_ADMISSION], stamped: own_time, note: 'Many ICU admissions are stamped before their hospital admission.',
+       findings: [PICdb-L006, PICdb-T004]}
+    - {domain: death, namespaces: [MEDS_DEATH], stamped: own_time, note: 'Ties with the last ICU discharge and the hospital discharge.', findings: [PICdb-L004]}
+  spellings:
+    conventions:
+    - 'Diagnoses are the Chinese clinical extension of ICD-10 (WHO code plus local digits). Write an ICD-10-CM list as whole WHO nodes without $, ^(?:DIAGNOSIS//ICD//10CN|ADMISSION_DIAGNOSIS//ICD//10CN)//(?:C99(?:$|[.])|C99\.9), and only when every CM code lies in a node whose CM codes are all in the list (69 of 234 generated lists qualify).'
+    - ICD-O-3 morphology codes (e.g. M98000/3) share the namespace and are never matched by a category pattern.
+    - 'Lab units are the last code segment (SI); 58 lab codes, mostly the blood-gas panel 52xx, have placeholder-like means, so a value predicate on them needs an inclusive upper bound. ALT and INR codes show none.'
+    items:
+    - vocabulary: ICD10CN
+      domains: [Condition, Observation, Measurement]
+      namespaces: ['DIAGNOSIS//ICD//10CN']
+      history_namespaces: ['ADMISSION_DIAGNOSIS//ICD//10CN']
+      template: ^DIAGNOSIS//ICD//10CN//{who}
+      example: DIAGNOSIS//ICD//10CN//Q21.000
+      code_form: {dotted: true, case: upper, local_extension: true}
+      route: parent_codes
+      parent_vocabulary: ICD10
+      value: {numeric: none}
+      expressible: with_table
+      coverage: 97.6% of diagnosis events carry a WHO ICD-10 parent, and each such code starts with it; 145 discharge and 108 admission codes released.
+      note: 'MEDS-DEV''s PICdb diagnosis predicates match both namespaces. Regexes for undotted or US-extension ICD-10-CM do not match (PICdb-C001).'
+    - vocabulary: PICDB_LAB
+      domains: [Measurement]
+      namespaces: [LAB]
+      template: ^LAB//{itemid}//{unit}$
+      example: LAB//5026//U/L
+      route: parent_codes
+      parent_vocabulary: LOINC
+      value:
+        numeric: numeric_value
+        unit: in_code_last_segment
+        sentinels: ['large placeholder in a small share of rows: 58 lab codes (2.0 M results), mostly the blood-gas panel 52xx, have released means of 1e5-1e7 against physiological medians and p_upper']
+      expressible: with_table
+      coverage: 94 of 760 released lab codes carry a LOINC parent (44.5% of lab events).
+      note: Collection time. Missing units become UNK (PICdb-M005). Paediatric reference ranges apply.
+    - vocabulary: PICDB_CHART
+      domains: [Measurement]
+      namespaces: [CHART]
+      template: ^CHART//{itemid}//{unit}$
+      route: none
+      value: {numeric: numeric_value, unit: in_code_last_segment, sentinels: []}
+      expressible: 'no'
+      note: 18 local vital items without LOINC; no ICU MAP (PICdb-M003).
+    - vocabulary: PICDB_DRUG
+      domains: [Drug]
+      namespaces: ['MEDICATION//START', 'MEDICATION//END']
+      template: ^MEDICATION//START//{drug_name_en}//{dose_unit}$
+      example: MEDICATION//START//Heparin Sodium Injection//u
+      route: name_match
+      value: {numeric: numeric_value, unit: in_code_last_segment, sentinels: []}
+      expressible: name_match
+      note: English product names; prescriptions (orders), prescribed dose.
+    - vocabulary: PICDB_PROCEDURE
+      domains: [Procedure]
+      namespaces: ['SURGERY//START', EXAM, 'ANESTHESIA//START']
+      template: ^SURGERY//START//{surgery_name}$
+      route: none
+      expressible: 'no'
+      note: No procedure codes (PICdb-M004); surgery names are free English text.
+    - vocabulary: PICDB_OBSERVATION
+      domains: [Observation]
+      namespaces: [SYMPTOM]
+      template: ^SYMPTOM//{symptom_name}//[+-]$
+      route: none
+      expressible: 'no'
+      note: NLP-extracted from notes, timed at note recording (PICdb-L009).
+  predicates:
+    items:
+    - name: hospital_discharge
+      definition: {code: {regex: '^HOSPITAL_DISCHARGE//.*'}}
+      origin: meds-dev
+      use_when: Trigger of after-discharge tasks (the code carries the discharging department). No repair needed.
+    - name: death
+      definition: {code: {regex: MEDS_DEATH.*}}
+      origin: meds-dev
+      use_when: Task default; in-hospital deaths only.
+      evidence: PICdb-L003, PICdb-L004
+    - name: died_by_discharge
+      definition: {expr: 'or(death, death)'}
+      origin: family-override
+      use_when: Default; every recorded death is at or before its discharge, so no discharge-code repair is needed.
+      evidence: aggregates.deaths_at_or_before_discharge
+    - name: index_discharge
+      definition: {expr: 'or(hospital_discharge, hospital_discharge)'}
+      origin: family-override
+      use_when: Default; 99.8% of later admissions start after the previous discharge.
+    - name: history
+      definition: '<x>_history: or(<x>, <x>)'
+      origin: family-override
+      use_when: 'Default. ADMISSION_DIAGNOSIS counts as history (and, as written in MEDS-DEV, as a label at a readmission); prescriptions are orders and should widen history only.'
+    - name: hospital_admission
+      definition: {code: {regex: '^HOSPITAL_ADMISSION//.*'}}
+      origin: meds-dev
+      use_when: Within-stay trigger; ward time before the ICU is recorded.
+    - name: icu_admission
+      definition: {code: {regex: '^ICU_ADMISSION//.*'}}
+      origin: meds-dev
+      use_when: Pools CICU, general, NICU, PICU and SICU; often stamped before the hospital admission.
+      evidence: PICdb-S007, PICdb-L006
+  framings:
+    after_discharge:
+      verdict: not
+      reason: Nothing is listed; few readmissions and no out-of-hospital follow-up leave no task with 10 positives in tuning and held_out, and adult phenotypes rarely apply to children.
+    within_stay:
+      verdict: not
+      reason: Final diagnoses sit at the discharge and the admitting diagnosis at the admission; neither dates a diagnosis inside the stay.
+    lab_outcome:
+      verdict: with_note
+      reason: Labs carry their collection time and SI units, but need paediatric thresholds and an upper bound on placeholder-affected codes.
+    drug_outcome:
+      verdict: not
+      reason: Prescriptions (orders) only; no administration record.
+    procedure_outcome:
+      verdict: not
+      reason: No procedure codes; surgery is free-text names only.
+  pitfalls:
+    items:
+    - {id: PICdb-T002, effect: 'All children, half under one year; adult phenotypes and thresholds give few and doubtful positives.'}
+    - {id: PICdb-L003, effect: No death after discharge is recorded; post-discharge negatives include unobserved deaths.}
+    - {id: PICdb-S005, effect: 'Only 3.6% of patients come back, all as ICU admissions; readmission and after-discharge positives are rare.'}
+    - {id: PICdb-L001, effect: Final diagnoses move to the discharge; they cannot be in-stay inputs or dated in-stay outcomes.}
+    - {id: PICdb-L002, effect: The admitting diagnosis matches diagnosis predicates at admission; keep it out of labels for the same stay.}
+    - {id: PICdb-C001, effect: Chinese ICD-10 extension; ICD-10-CM lists carry over only as whole WHO categories or subcategories.}
+    - {id: PICdb-L006, effect: ICU admissions stamped before the hospital admission break hospital-to-ICU windows.}
+    - {id: PICdb-L007, effect: Only admissions with an ICU stay exist; hospital-level cohorts are ICU cohorts.}
+    - {id: PICdb-L004, effect: MEDS_DEATH ties with the discharge; window inclusivity decides whether a death is seen.}
+    - {id: PICdb-L008, effect: Lab windows that end at a time see results hours before they were available.}
+    - {id: PICdb-M005, effect: The unit is part of the code; a predicate on one unit misses rows with UNK or another unit.}
+    - {id: PICdb-T009, effect: 'Prescriptions are order periods; a drug label means prescribed, not given.'}
+    - {id: PICdb-M001, effect: Table coverage varies widely by admission; absence of a record is not absence of the event.}
+    - {id: PICdb-S006, effect: The 0.3.0 build and the 0.2.0 pin have the same events; no re-check needed between them.}
+  aggregates:
+    label: aggregate check of a full PIC 1.1.0 build with PICdb-MEDS 0.3.0 (counts below 10 withheld)
+    items:
+    - {id: discharge_rows, figure: Hospital discharges alive at the discharge, value: 12478, note: 1.05 per subject.}
+    - {id: later_admission_365d, figure: 'Rows with a later admission in (t+1d, t+365d]', value: 3.9%}
+    - {id: last_discharge, figure: Rows that are the subject's last discharge, value: 95.6%}
+    - {id: data_beyond_365d, figure: Rows with any event after t+365d, value: 0.9%}
+    - {id: death_365d, figure: 'Rows with a death in (t+1d, t+365d]', value: 0.2%}
+    - {id: deaths_at_or_before_discharge, figure: Deaths at or before their stay's discharge, value: '971 of 971', note: 'Fewer than 10 rows have a death in (t, t+1d].'}
+    - {id: under_one_year, figure: Discharges under one year of age, value: 53.9%, note: Under six years 84.3%.}
+    - {id: dx_at_discharge, figure: Final diagnosis events at the discharge, value: '20,268 (100%)'}
+    - {id: icu_after_24h, figure: ICU stays starting more than 24 h after the hospital admission, value: '6,954 of 10,879'}
+    - {id: best_train_positives, figure: 'Train positives of ALT > 40 U/L after discharge (best hand-reviewed task)', value: 76, note: Tuning and held_out withheld.}
+  open:
+    items:
+    - question: Should a paediatric dataset carry adult phenotypes and adult lab thresholds at all?
+    - question: Should ADMISSION_DIAGNOSIS count as history only? MEDS-DEV's PICdb predicates also label with it.
+    - question: ICU admissions stamped before the hospital admission.
+      ref: https://github.com/rvandewater/PICdb_MEDS/issues/24
+    - question: Map the extended ICD-10 codes to standard ICD-10 where equivalent.
+      ref: https://github.com/rvandewater/PICdb_MEDS/issues/1
+    - question: The pinned 0.2.0 was not built; its changelog changes only two descriptions.

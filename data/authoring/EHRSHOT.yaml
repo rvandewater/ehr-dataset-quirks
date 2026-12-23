@@ -1,0 +1,388 @@
+# Authoring guides: EHRSHOT. Schema: schema/authoring.schema.json.
+# EHRShot-OMOP (OMOP_MEDS): facts checked on a full build of the EHRSHOT OMOP tables with OMOP_MEDS 0.8.0. MEDS-DEV pins
+# 0.7.0, whose billing_leak_guard keeps visit-less billing copies at their earlier dates (OMOP_MEDS #122, fixed in 0.8.0
+# by #129), so the pin has its own partial guide that shares what holds (structure, spellings, predicates).
+# EHRShot (official MEDS release, not an OMOP_MEDS build): identity stub.
+# Figures are aggregate checks with counts below 10 withheld.
+dataset: EHRSHOT
+guides:
+- package: OMOP_MEDS
+  label: '0.8'
+  versions: '>=0.8.0,<0.9.0'
+  meds_dev_entry: EHRShot-OMOP
+  status: full
+  verified_on: EHRSHOT OMOP tables (CDM release 2024-08-27), OMOP_MEDS 0.8.0 (full build)
+  date_checked: '2026-12-20'
+  version_notes:
+  - version: 0.8.0
+    relation: checked
+    note: >-
+      Every figure and spelling below was checked on this build (prefer_source=false, midnight_is_unknown_time=auto,
+      billing_leak_guard on, the options MEDS-DEV uses). Later 0.8.x releases were not checked.
+  identity:
+    package: OMOP_MEDS
+    etl_repo: rvandewater/OMOP_MEDS
+    meds_dev_entry: EHRShot-OMOP
+    meds_dev_pin: OMOP_MEDS[redivis]==0.7.0 (MEDS-DEV main a12e9f34); see the 0.7.0 guide
+    dataset_version: EHRSHOT OMOP CDM 5.3.1 tables, CDM release 2024-08-27 (MEDS-DEV builds Redivis v3.2)
+    facts_build: EHRSHOT OMOP tables, OMOP_MEDS 0.8.0, MEDS-Extract 0.9.2, MEDS-Transforms 0.7.3
+    meds_version: 0.4.1
+    links:
+    - {title: Dataset page, url: datasets/EHRSHOT/}
+    - {title: MEDS-DEV entry, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/main/src/MEDS_DEV/datasets/EHRShot-OMOP'}
+    - {title: ETL, url: 'https://github.com/rvandewater/OMOP_MEDS'}
+    - {title: OMOP_MEDS v0.8.0 release, url: 'https://github.com/rvandewater/OMOP_MEDS/releases/tag/v0.8.0'}
+    - {title: 'MEDS-DEV #690 (discharge predicate)', url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/690'}
+    notes:
+    - Built without MEDS-DEV's dataset_name/dataset_version overrides; its metadata reads OMOP 2024-08-27:0.8.0, the same as the INSPECT-OMOP build.
+    - EHRShot (the official MEDS release) holds different data and codes for the same patients (EHRSHOT-I001).
+  structure: &ehr_structure
+    verified_on: EHRSHOT OMOP tables (CDM release 2024-08-27), OMOP_MEDS 0.8.0 (full build)
+    subject: a patient (OMOP person); 6,731 persons from EHRSHOT's task-selected cohort (EHRSHOT-L001)
+    stays_per_subject: >-
+      Longitudinal outpatient, ED and inpatient record. 80% of Visit//IP visits are same-day appointments (EHRSHOT-T004);
+      with the discharge-summary trigger a subject has a median of one discharge (p90 five).
+    absolute_timeline:
+      value: shifted
+      note: >-
+        One offset per patient, so intervals are kept and calendar time across patients is not. This build's years run
+        from 2008 (EHRSHOT-T009), while the paper describes a shift into 2100-2200 (EHRSHOT-L002).
+    follow_up: >-
+      Long and mostly observed: look-back median 6.5 years; 83.5% of discharge rows have records more than 365 d later.
+      For decedents the observation period ends 60 days after death (EHRSHOT-Q004): end follow-up at MEDS_DEATH.
+    deaths:
+      in_hospital: Not separable. MEDS_DEATH is date-only at 23:59:59, after a discharge on the same day (EHRSHOT-M006).
+      out_of_hospital: >-
+        Epic death records only, one MEDS_DEATH per decedent; records after it are almost all administrative (EHRSHOT-Q004).
+    splits: >-
+      Random 80/10/10 subject splits (5,385/673/673), not EHRSHOT's official splits (EHRSHOT-S003, EHRSHOT-L006). The
+      small splits need a phenotype in about 1.5% of 673 subjects to reach 10 positives.
+    notes:
+    - Standard concepts only (prefer_source=false); no ICD-10-CM, ICD-9-CM, DRG or STANFORD_VISIT codes.
+    - ICU stays are visit_detail segments (concept 32037) for 9.5% of subjects, median 44 h (EHRSHOT-C007).
+  timing:
+    items:
+    - &ehr_t_dx {domain: diagnosis, namespaces: ['SNOMED//*//start'], stamped: mixed, kind: billing,
+       note: 'billing_leak_guard puts 78.8% of inpatient-visit diagnoses at the visit end; 66% of onsets are date-only (23:59:59), outpatient ones after their visit.',
+       findings: [EHRSHOT-L003, EHRSHOT-T001]}
+    - &ehr_t_px {domain: procedure, namespaces: [CPT4, ICD10PCS, ICD9Proc], stamped: mixed, kind: billing,
+       note: Point events; billing procedures are date-only and move to their visit's end.}
+    - &ehr_t_lab {domain: lab, namespaces: [LOINC], stamped: own_time,
+       note: 'Timed measurement_datetime; unit in the unit column.', findings: [EHRSHOT-L007]}
+    - &ehr_t_drug {domain: drug, namespaces: ['RxNorm//*//start'], stamped: mixed, kind: orders_and_administrations,
+       note: 'Administrations timed, orders date-only (23:59:59); patient-reported medications share the code.'}
+    - &ehr_t_note {domain: note, namespaces: ['LOINC//<note class>'], stamped: mixed,
+       note: 'Coded by note class; a discharge summary (LOINC//18842-5) sits at max(note time, visit end).', findings: [EHRSHOT-T009]}
+    - &ehr_t_dis {domain: discharge, namespaces: ['Visit//IP//end', 'Visit//ERIP//end'], stamped: mixed,
+       note: '70.4% of Visit//IP ends are date-only (23:59:59); ends inside a longer visit are common.', findings: [EHRSHOT-T004, EHRSHOT-T008]}
+    - &ehr_t_adm {domain: admission, namespaces: ['Visit//*//start'], stamped: mixed, note: 'Date-only visit starts stay at 00:00.'}
+    - &ehr_t_death {domain: death, namespaces: [MEDS_DEATH], stamped: date_only_end_of_day, findings: [EHRSHOT-M006, EHRSHOT-Q004]}
+    - &ehr_t_icu {domain: other, namespaces: ['VISIT_DETAIL//Visit//OMOP4822460'], stamped: own_time,
+       note: ICU segments have real times; none at midnight., findings: [EHRSHOT-C007]}
+  spellings: &ehr_spellings
+    verified_on: EHRSHOT OMOP tables (CDM release 2024-08-27), OMOP_MEDS 0.8.0 (full build); MEDS-DEV's predicates use the same spellings on 0.7.0
+    conventions:
+    - Codes are <vocabulary_id>//<concept_code> of the standard concept. Anchor with ^ and end with (?://start)?$, so //end events never match.
+    - Interval tables (condition, drug, device, visit) carry //start and //end; measurement, observation and procedure events have no suffix.
+    - CONDITION_ERA// and DRUG_ERA// prefixes keep era events out of an anchored condition or drug predicate.
+    - Visits are Visit//<type>//start|end (IP, ERIP, ER, OP, ...); notes are coded by note class (LOINC); ICU is VISIT_DETAIL//Visit//OMOP4822460//start|end.
+    - No placeholder lab values (released ALT and INR statistics are physiological), so value predicates need no upper bound.
+    - ACES cannot test the unit column; pick LOINC codes on one scale and avoid LOINC 6690-2 for white cells (EHRSHOT-C001).
+    items:
+    - vocabulary: SNOMED
+      domains: [Condition, Observation, Measurement, Procedure]
+      namespaces: [SNOMED]
+      template: ^SNOMED//{code}(?://start)?$
+      example: SNOMED//59621000//start
+      suffixes: &ehr_se
+        start: ['', //start]
+        end: [//end]
+      route: direct
+      expressible: 'yes'
+      coverage: 2,901 condition, 100 observation, 36 measurement and 120 procedure codes released (seen in at least 20 subjects).
+      note: The only diagnosis vocabulary; concept-set members are matched directly.
+    - vocabulary: CPT4
+      domains: [Procedure, Measurement, Observation]
+      namespaces: [CPT4]
+      template: ^CPT4//{code}(?://start)?$
+      example: CPT4//99238
+      suffixes: *ehr_se
+      route: direct
+      value: {numeric: numeric_value, meaning: procedure quantity}
+      expressible: 'yes'
+      coverage: 1,061 released code rows.
+    - vocabulary: HCPCS
+      domains: [Procedure]
+      namespaces: [HCPCS]
+      template: ^HCPCS//{code}(?://start)?$
+      suffixes: *ehr_se
+      route: direct
+      expressible: 'yes'
+      coverage: No HCPCS code is released.
+    - vocabulary: ICD10PCS
+      domains: [Procedure]
+      namespaces: [ICD10PCS]
+      template: ^ICD10PCS//{code}(?://start)?$
+      suffixes: *ehr_se
+      route: direct
+      expressible: 'yes'
+      coverage: 153 released codes.
+    - vocabulary: ICD9Proc
+      domains: [Procedure]
+      namespaces: [ICD9Proc]
+      template: ^ICD9Proc//{code}(?://start)?$
+      code_form: {dotted_as_athena: true}
+      suffixes: *ehr_se
+      route: direct
+      expressible: 'yes'
+      coverage: 87 released code rows.
+    - vocabulary: RxNorm
+      domains: [Drug]
+      namespaces: [RxNorm]
+      template: ^RxNorm//{code}(?://start)?$
+      example: RxNorm//1665212//start
+      suffixes: *ehr_se
+      route: direct
+      value: {numeric: none, other_columns: [route, refills, days_supply]}
+      expressible: 'yes'
+      coverage: 5,300 released code rows.
+      note: Orders, administrations and patient-reported medications share one code (take-home naloxone is an exposure).
+    - vocabulary: RxNorm Extension
+      domains: [Drug]
+      namespaces: [RxNorm Extension]
+      template: ^RxNorm Extension//{code}(?://start)?$
+      suffixes: *ehr_se
+      route: direct
+      expressible: 'yes'
+      coverage: Fewer than 10 released codes.
+    - vocabulary: LOINC
+      domains: [Measurement, Observation]
+      namespaces: [LOINC]
+      template: ^LOINC//{code}(?://start)?$
+      example: LOINC//1742-6
+      suffixes: *ehr_se
+      route: direct
+      value:
+        numeric: numeric_value
+        unit: unit_column
+        value_as_concept: text_value
+        range: [range_low, range_high]
+        sentinels: []
+      expressible: 'yes'
+      coverage: 876 released code rows (labs, observations and note classes).
+      note: 'Sodium 39791-9, glucose 14749-6 and bicarbonate 1959-6 are absent (EHRSHOT-C008). unit_spelling: UCUM concept_code ([U]/L, [iU]/L, {ratio}) or empty'
+    - vocabulary: OMOP Extension
+      domains: [Observation]
+      namespaces: [OMOP Extension]
+      template: ^OMOP Extension//{code}(?://start)?$
+      suffixes: *ehr_se
+      route: direct
+      expressible: 'yes'
+      coverage: Fewer than 10 released codes.
+    - vocabulary: DRUG_ERA
+      domains: [DrugEra]
+      namespaces: ['DRUG_ERA//RxNorm']
+      template: ^DRUG_ERA//RxNorm//{ingredient_code}//start$
+      route: direct
+      expressible: 'yes'
+      note: Ingredient-level eras of the CDM build; fold eras into exposures rather than labelling on them.
+  predicates: &ehr_predicates
+    verified_on: EHRSHOT OMOP tables (CDM release 2024-08-27), OMOP_MEDS 0.8.0 (full build)
+    items:
+    - name: hospital_discharge
+      definition: {code: {any: ['Visit//IP//end', 'Visit//ERIP//end']}}
+      origin: meds-dev
+      use_when: >-
+        Not as an after-discharge trigger: most rows are same-day appointments or lie inside a longer stay, whose
+        diagnoses then fall after the 'discharge'. MEDS-DEV lists no task that uses it here.
+      evidence: EHRSHOT-T004, EHRSHOT-T008
+    - name: index_discharge
+      definition: {expr: 'and(inpatient_visit_end, discharge_summary_note)'}
+      supporting:
+        inpatient_visit_end: {code: {regex: '^Visit//(?:IP|ERIP)//end$'}}
+        discharge_summary_note: {code: LOINC//18842-5}
+      origin: family-override
+      use_when: >-
+        Trigger of after-discharge tasks: an IP/ERIP visit end with a discharge summary at the same timestamp
+        (billing_leak_guard puts a summary written by then at the visit end). Keeps 79% of multi-day stays, fewer in early years.
+      evidence: 'EHRSHOT-T008, EHRSHOT-T009; https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/690; https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/686'
+    - name: death
+      definition: {code: {regex: MEDS_DEATH.*}}
+      origin: meds-dev
+      use_when: >-
+        Exclusion '(None, 0)' and mortality labels. Date-only at 23:59:59; end follow-up here, not at the
+        observation-period end (death + 60 days).
+      evidence: EHRSHOT-M006, EHRSHOT-Q004
+    - name: died_by_discharge
+      definition: {expr: 'or(death, death)'}
+      origin: family-override
+      use_when: >-
+        Default. No in-hospital death marker exists: a discharged-to event at the visit end occurs for fewer than 10
+        rows, and a death later on the discharge day sorts after it.
+      evidence: EHRSHOT-M006
+    - name: history
+      definition: '<x>_history: or(<x>, <x>)'
+      origin: family-override
+      use_when: Default for 'no earlier record'. RxNorm has no orders-only namespace to add; the long look-back makes 'new' close to 'first ever at Stanford'.
+    - name: hospital_admission
+      definition: {code: {any: ['Visit//IP//start', 'Visit//ERIP//start']}}
+      origin: meds-dev
+      use_when: Not a stay start (same-day appointments); ACES cannot link a start to its end.
+      evidence: EHRSHOT-T004
+    - name: icu_admission
+      definition: {code: VISIT_DETAIL//Visit//OMOP4822460//start}
+      origin: meds-dev
+      use_when: ICU tasks; icu_discharge is the same code with //end.
+      evidence: EHRSHOT-C007
+  framings:
+    after_discharge:
+      verdict: with_note
+      reason: >-
+        Only with index_discharge (MEDS-DEV's trigger leaks the index stay). The label is the first record anywhere at
+        Stanford, mostly outpatient; early years are under-represented.
+    within_stay:
+      verdict: pending
+      reason: Not piloted here; 78.8% of inpatient-visit diagnoses sit at the visit end, so few can be dated inside a stay.
+    lab_outcome:
+      verdict: with_note
+      reason: Timed results without placeholders; the unit is a column ACES cannot filter, so choose single-scale LOINC codes.
+    drug_outcome:
+      verdict: with_note
+      reason: A label counts any exposure record (order, administration or patient-reported), not a confirmed administration.
+    procedure_outcome:
+      verdict: with_note
+      reason: CPT4, ICD10PCS and ICD9Proc exist but are billed, date-only and moved to the visit end.
+  pitfalls:
+    items:
+    - {id: EHRSHOT-T008, effect: 'MEDS-DEV''s discharge rows nest inside longer stays; the stay''s diagnoses become false new positives.'}
+    - {id: EHRSHOT-T004, effect: Visit//IP is mostly same-day appointments; admission and discharge counts inflate.}
+    - {id: EHRSHOT-T009, effect: 'The discharge-summary trigger drops a fifth of stays, mostly early years; report the year mix.'}
+    - {id: EHRSHOT-Q004, effect: Orders Only diagnoses after death can trigger or label; end follow-up at MEDS_DEATH.}
+    - {id: EHRSHOT-M006, effect: In-hospital death cannot be ordered against a same-day discharge.}
+    - {id: EHRSHOT-L001, effect: The cohort was sampled on EHRSHOT's labels; prevalences are not population rates.}
+    - {id: EHRSHOT-L003, effect: Without billing_leak_guard diagnoses sit at admission; keep the guard on.}
+    - {id: EHRSHOT-T001, effect: 23:59:59 is a placeholder; sub-day windows see date-only events out of order.}
+    - {id: EHRSHOT-S003, effect: Random splits; results are not comparable with EHRSHOT's official test set.}
+    - {id: EHRSHOT-L006, effect: Stanford-pretrained models may have seen tuning and held-out patients.}
+    - {id: EHRSHOT-S004, effect: Few positives per split for rare phenotypes; many tasks fail the per-split rule.}
+    - {id: EHRSHOT-C001, effect: LOINC 6690-2 holds erythrocyte-scale values; a white-cell threshold on it is wrong.}
+    - {id: EHRSHOT-C003, effect: Results without a unit cannot be filtered out by ACES.}
+    - {id: EHRSHOT-M005, effect: 'visit_id is unreliable; attribute events to stays by time, not by visit.'}
+  aggregates:
+    label: aggregate check of a full EHRSHOT OMOP build (CDM release 2024-08-27) with OMOP_MEDS 0.8.0 (counts below 10 withheld)
+    items:
+    - {id: meds_dev_discharge_rows, figure: 'Visit//IP|ERIP//end rows (distinct subject and time)', value: 33096, note: '4,498 subjects; 64.5% are same-day visits.'}
+    - {id: meds_dev_nested, figure: Those rows strictly inside a longer IP/ERIP visit of the same subject, value: 60.5%, note: For 51.0% that visit ends more than 1 d later.}
+    - {id: meds_dev_open_visit_dx, figure: 'Rows with a diagnosis of a visit already open at t in the (1 d, 365 d] window', value: 53.3%}
+    - {id: index_discharge_rows, figure: Rows of the discharge-summary trigger, value: 9381, note: '3,939 subjects; 99.7% end a multi-day visit.'}
+    - {id: index_discharge_nested, figure: Those rows inside a visit that ends more than 1 d later, value: '<10'}
+    - {id: index_discharge_open_visit_dx, figure: Rows with a diagnosis of a visit open at t in the window, value: 2.8%, note: Ideal list of multi-day non-nested stays (not expressible in ACES) has 3.0%.}
+    - {id: stays_kept, figure: Multi-day non-nested IP/ERIP stays kept by the trigger, value: '78.8% of 10,903', note: '42% in 2008, 61-73% in 2009-2013, 93-95% from 2017.'}
+    - {id: death_at_or_before_t, figure: Trigger rows with MEDS_DEATH at or before t, value: 12}
+    - {id: death_365d, figure: 'Trigger rows with MEDS_DEATH in (t, t+365 d]', value: 11.4%}
+    - {id: decedents_records_after_death, figure: Decedents with records more than 30 days after MEDS_DEATH, value: '660 of 680', note: Almost all administrative (EHRSHOT-Q004).}
+  open:
+    items:
+    - question: Adopt the discharge-summary trigger as MEDS-DEV's shared EHRShot-OMOP hospital_discharge (it would make the hospital-stay tasks definable)?
+      ref: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/690
+    - question: Keep the trigger (79% of stays) or a wider or() with ERIP ends and discharge-day billing (87% of stays, 0.6% of rows still nested)?
+    - question: Drop events dated after MEDS_DEATH before extraction, so Orders Only diagnoses after death cannot label?
+      ref: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/687
+    - question: Bump the MEDS-DEV pin to OMOP_MEDS 0.8.0, which drops visit-less billing copies?
+      ref: https://github.com/rvandewater/OMOP_MEDS/pull/129
+    - question: Later 0.8.x releases were not checked.
+
+- package: OMOP_MEDS
+  label: 0.7.0
+  versions: ==0.7.0
+  meds_dev_entry: EHRShot-OMOP
+  status: partial
+  verified_on: not built; the 0.8.0 build's facts carried over where the 0.7.0..0.8.0 changelog changes nothing, plus a worst-case bound
+  date_checked: '2026-12-20'
+  version_notes:
+  - version: 0.7.0
+    relation: pin
+    note: >-
+      MEDS-DEV pins 0.7.0. Its billing_leak_guard moves a visit-linked billing row to the visit end but leaves a
+      visit-less copy of it (same person, time and code) at the original, earlier time; 0.8.0 drops those copies
+      (OMOP_MEDS #129, issue #122). 0.8.0 also respells VISIT_SPECIALTY codes with specialty concept 0; nothing else
+      changes default output. Spellings, structure and predicates carry over; counts were bounded, not rebuilt.
+  identity:
+    package: OMOP_MEDS
+    etl_repo: rvandewater/OMOP_MEDS
+    meds_dev_entry: EHRShot-OMOP
+    meds_dev_pin: OMOP_MEDS[redivis]==0.7.0 (MEDS-DEV main a12e9f34)
+    dataset_version: EHRSHOT OMOP CDM 5.3.1 tables, Redivis v3.2
+    facts_build: none at 0.7.0; carried from the OMOP_MEDS 0.8.0 build (MEDS-Extract 0.9.2, MEDS-Transforms 0.7.3)
+    meds_version: 0.4.1
+    links:
+    - {title: Dataset page, url: datasets/EHRSHOT/}
+    - {title: MEDS-DEV entry, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/main/src/MEDS_DEV/datasets/EHRShot-OMOP'}
+    - {title: ETL, url: 'https://github.com/rvandewater/OMOP_MEDS'}
+    - {title: 'OMOP_MEDS #122 (visit-less billing copies)', url: 'https://github.com/rvandewater/OMOP_MEDS/issues/122'}
+    notes:
+    - MEDS-DEV builds with dataset_name=EHRSHOT, dataset_version=v3.2 and midnight_is_unknown_time=auto; prefer_source stays false.
+    - The discharge-summary rule of billing_leak_guard (note type 44814637) exists at v0.7.0, so index_discharge should behave the same; not re-run.
+  structure: *ehr_structure
+  timing:
+    verified_on: OMOP_MEDS 0.8.0 build plus the 0.7.0..0.8.0 changelog
+    items:
+    - {domain: diagnosis, namespaces: ['SNOMED//*//start'], stamped: mixed, kind: billing,
+       note: 'As on 0.8.x, plus visit-less billing copies kept at their original date, before the visit end: a stay''s code can be visible inside the stay.',
+       findings: [EHRSHOT-L004, EHRSHOT-L003]}
+    - {domain: procedure, namespaces: [CPT4, ICD10PCS, ICD9Proc], stamped: mixed, kind: billing,
+       note: Billing copies without a visit stay at their original date as for diagnoses., findings: [EHRSHOT-L004]}
+    - *ehr_t_lab
+    - *ehr_t_drug
+    - *ehr_t_note
+    - *ehr_t_dis
+    - *ehr_t_adm
+    - *ehr_t_death
+    - *ehr_t_icu
+  spellings: *ehr_spellings
+  predicates: *ehr_predicates
+  pitfalls:
+    items:
+    - {id: EHRSHOT-L004, effect: Visit-less billing copies leak a stay's codes before its end; history windows and blackouts see them early.}
+    - {id: EHRSHOT-T008, effect: 'MEDS-DEV''s discharge rows nest inside longer stays; use index_discharge.'}
+    - {id: EHRSHOT-T009, effect: 'The discharge-summary trigger drops a fifth of stays, mostly early years.'}
+    - {id: EHRSHOT-Q004, effect: Orders Only diagnoses after death can trigger or label; end follow-up at MEDS_DEATH.}
+    - {id: EHRSHOT-M006, effect: In-hospital death cannot be ordered against a same-day discharge.}
+    - {id: EHRSHOT-L001, effect: The cohort was sampled on EHRSHOT's labels; prevalences are not population rates.}
+    - {id: EHRSHOT-S003, effect: Random splits; results are not comparable with EHRSHOT's official test set.}
+    - {id: EHRSHOT-S002, effect: 'MEDS-DEV lists 24 tasks here and no hospital-stay task; most disease outcomes fall below 10 positives in a split.'}
+  aggregates:
+    label: aggregate check of a full EHRSHOT OMOP build (CDM release 2024-08-27) with OMOP_MEDS 0.8.0, bounding 0.7.0 (counts below 10 withheld)
+    items:
+    - {id: copies_in_source, figure: Visit-less billing rows in EHRSHOT v3.2 that copy a visit-linked row, value: '53,763 of 150,562', note: 'Public figure from OMOP_MEDS issue #122.'}
+    - {id: worst_case_hold, figure: 'After-discharge tasks meeting the per-split rule on 0.8.0 that keep it in the worst case on 0.7.0', value: '100 of 101', note: 'Worst case: every movable outcome event had a copy anywhere in its visit; real copies are far fewer.'}
+    - {id: worst_case_change, figure: Largest per-split change in the worst case, value: '10 positive and 11 negative rows'}
+  open:
+    items:
+    - question: No 0.7.0 build was made (the Redivis tables were not available); re-run the trigger and listings on a pinned build or bump the pin.
+      ref: https://github.com/rvandewater/OMOP_MEDS/pull/129
+    - question: 'Borderline on 0.7.0: 598 MRSA infection could fall below the rule; 500 gastritis could rise above it.'
+    - question: Framings are not restated for 0.7.0; the 0.8 verdicts are expected to hold, with the copy leak added.
+
+- package: ehrshot-benchmark
+  label: '1.0'
+  versions: ==1.0
+  meds_dev_entry: EHRShot
+  status: stub
+  verified_on: not checked on a build
+  date_checked: '2026-12-20'
+  identity:
+    package: ehrshot-benchmark
+    etl_repo: som-shahlab/ehrshot-benchmark
+    meds_dev_entry: EHRShot
+    meds_dev_pin: null
+    dataset_version: EHRSHOT official MEDS release (EHRSHOT_MEDS.zip on Redivis)
+    facts_build: none
+    meds_version: 0.3.3
+    links:
+    - {title: Dataset page, url: datasets/EHRSHOT/}
+    - {title: MEDS-DEV entry, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/main/src/MEDS_DEV/datasets/EHRShot'}
+    - {title: ETL, url: 'https://github.com/som-shahlab/ehrshot-benchmark'}
+    notes:
+    - No PyPI package. The release is 'EHRSHOT => MEDS ETL' 1.0 (MEDS 0.3.3), converted by the EHRSHOT authors from the FEMR release; the package name here is the ETL's repository.
+    - MEDS-DEV does not build it (no requirements.txt); users download EHRSHOT_MEDS.zip. It has no visit ends, so discharge-based tasks are not definable (EHRSHOT-T003, EHRSHOT-S001).

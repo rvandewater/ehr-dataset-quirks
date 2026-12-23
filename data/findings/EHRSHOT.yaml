@@ -706,24 +706,33 @@ findings:
   verification: verified
   date_checked: '2026-12-09'
 - id: EHRSHOT-S002
-  title: MEDS-DEV EHRShot-OMOP lists 52 tasks; hospital-stay tasks are definable but left out
+  title: >-
+    MEDS-DEV EHRShot-OMOP lists 24 tasks after the per-split rule; most disease-progression and all hospital-stay
+    tasks are left out
   statement: >-
-    EHRShot-OMOP (OMOP_MEDS 0.7.0 on the v3.2 OMOP tables) lists the same 15 lab and 26 disease-progression tasks
-    plus 11 ICU tasks. Hospital-stay tasks are not listed because most Visit//IP rows are same-day. Six listed disease-progression
-    tasks have fewer than 11 positives and one has none. Against EHRSHOT's own labels the ACES tasks agree for 91.0-99.6%
-    of lab labels.
+    EHRShot-OMOP (OMOP_MEDS 0.7.0 on the v3.2 OMOP tables) listed 52 tasks at ec07466 under an overall cut-off of
+    11 positives and 11 negatives. MEDS-DEV #675 (merged 2026-12-18) applied the per-split rule of #419 (at least
+    10 positives and 10 negatives in each of train, tuning and held_out, ACES 0.8.2) and unlisted 28 of them: 24
+    disease-progression tasks and the 1-, 2-, 3- and 7-day fixed-horizon ICU mortality tasks. On main (a12e9f3)
+    and dev (032dd21) it lists 24: the 15 EHRSHOT lab tasks, two disease-progression tasks (hypertension to atrial
+    fibrillation and to CKD stage 3) and seven ICU tasks. Hospital-stay tasks are not listed because most Visit//IP
+    rows are same-day. The small cohort selected for EHRSHOT's own tasks (EHRSHOT-S004) leaves most disease outcomes
+    below 10 positives in a split. Against EHRSHOT's own labels the ACES lab tasks agree for 91.0-99.6% of labels.
+    Open MEDS-DEV #686 would list 129 after-discharge PhenotypeLibrary tasks, using an inpatient-visit end with
+    a discharge summary as the discharge.
   scope: meds-dev
   dataset_version: v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
   etl_version: OMOP_MEDS 0.7.0
   observed_in: [OMOP_MEDS@v0.7.0]
   tags: ['meds-dev:task-support', 'missing:partial-cohort']
   severity: medium
-  affects_tasks: [disease_progression/gerd_to_barrett_esophagus_1825d]
-  supported_by: [EV-0844, EV-0870]
+  affects_tasks: [disease_progression, mortality/fixed_horizon]
+  supported_by: [EV-0844, EV-0870, EV-1727, EV-1728, EV-1729]
   related:
   - {id: EHRSHOT-T004, relation: related_to}
+  - {id: EHRSHOT-S004, relation: related_to}
   verification: verified
-  date_checked: '2026-12-09'
+  date_checked: '2026-12-20'
 - id: EHRSHOT-S003
   title: EHRShot-OMOP uses random 80/10/10 splits; the official benchmark is about one third each
   statement: >-

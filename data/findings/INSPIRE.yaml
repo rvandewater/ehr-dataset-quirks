@@ -440,20 +440,23 @@ findings:
     An end-to-end audit of MEDS-DEV tasks reported that for an hourly in-ICU task on INSPIRE (AUROC 0.933) HOSPITAL_DISCHARGE
     was by far the most important feature inside ICU stays. A hospital discharge should not precede the end of an
     ICU stay of the same admission; it does because many recorded ICU stays belong to another, later admission.
-    ICU-anchored tasks inherit the mislinking.
+    ICU-anchored tasks inherit the mislinking. ETL 1.4.0, which MEDS-DEV main now pins, does not change ICU events;
+    the MEDS-DEV INSPIRE README on main states the caveat for the 22 tasks that use icu_admission or icu_discharge,
+    which stay listed. The fix depends on INSPIRE v1.5 linking each ICU stay to its operation and admission.
   scope: meds-dev
   dataset_version: 1.4.2
-  etl_version: 1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0
-  observed_in: [INSPIRE_MEDS@1.2.0, INSPIRE_MEDS@1.3.0]
+  etl_version: >-
+    1.2.0 pinned by MEDS-DEV when read (ec07466) and still on dev (032dd21); main pins 1.4.0 since
+  observed_in: [INSPIRE_MEDS@1.2.0, INSPIRE_MEDS@1.3.0, INSPIRE_MEDS@1.4.0]
   tables: [operations]
   tags: ['leakage:label-in-codes', 'quality:events-outside-stay']
   severity: high
   affects_tasks: [mortality/decompensation, mortality/in_icu, length_of_stay/icu, readmission/icu]
-  supported_by: [EV-1003]
+  supported_by: [EV-1003, EV-1722]
   related:
   - {id: INSPIRE-Q001, relation: related_to}
   verification: verified
-  date_checked: '2026-12-09'
+  date_checked: '2026-12-20'
 - id: INSPIRE-L004
   title: Phenotyping from discharge-time diagnoses leaked on INSPIRE as on other datasets
   statement: >-
@@ -461,7 +464,8 @@ findings:
     removed heart failure scored 0.975. Diagnoses dated within the stay are in the input of any discharge-time prediction.
   scope: meds-dev
   dataset_version: 1.4.2
-  etl_version: 1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0
+  etl_version: >-
+    1.2.0 pinned by MEDS-DEV when read (ec07466) and still on dev (032dd21); main pins 1.4.0 since
   observed_in: [INSPIRE_MEDS@1.2.0, INSPIRE_MEDS@1.3.0]
   tables: [diagnosis]
   tags: ['leakage:label-in-codes', 'leakage:late-timestamped-codes']
@@ -470,7 +474,7 @@ findings:
   related:
   - {id: INSPIRE-T003, relation: related_to}
   verification: verified
-  date_checked: '2026-12-09'
+  date_checked: '2026-12-20'
 - id: INSPIRE-C001
   title: >-
     Diagnoses are Korean KCD codes cut to three characters, although documented and labelled as ICD-10-CM
@@ -664,24 +668,32 @@ findings:
   verification: verified
   date_checked: '2026-12-09'
 - id: INSPIRE-E001
-  title: 'MEDS-DEV pins ETL 1.2.0 while 1.3.0 is the latest: birth and death timing differ'
+  title: >-
+    MEDS-DEV main pins ETL 1.4.0 and its dev branch 1.2.0: birth, death, operation and diagnosis timing differ between
+    them
   statement: >-
-    Compared with the pinned 1.2.0, release 1.3.0 moves every MEDS_BIRTH about half a year later (median 183.6 days;
-    1.2.0 subtracted age + 0.5 years from the first admission) and makes MEDS_DEATH prefer the in-hospital time
-    instead of the earlier of the two death columns, which moves fewer than 20 of 13,323 deaths later within the
-    day. Codes are unchanged. Ages computed on a 1.2.0 build are about 0.5 years larger; leaderboard audits have
-    already run on 1.3.0 builds.
+    Since MEDS-DEV #673 (merged 2026-12-18) main pins INSPIRE-MEDS 1.4.0, the latest release; the dev branch, which
+    new task pull requests target, still pins 1.2.0 (checked at main a12e9f3 and dev 032dd21). The task and predicate
+    files are the same on both. Against 1.2.0, release 1.3.0 moves every MEDS_BIRTH about half a year later (median
+    183.6 days; 1.2.0 subtracted age + 0.5 years from the first admission) and makes MEDS_DEATH prefer the in-hospital
+    time instead of the earlier of the two death columns, which moves fewer than 20 of 13,323 deaths later within
+    the day. Release 1.4.0 also re-times operation attributes, the procedure code, diagnoses and VITALDB_CASE_ID
+    (INSPIRE-E003). No code is renamed, so the same predicates match on both builds, but labels and inputs differ:
+    ages on a 1.2.0 build are about 0.5 years larger, and a 1.2.0 build still has the leaks INSPIRE-T004 and INSPIRE-L002.
   scope: meds-dev
   dataset_version: 1.4.2
-  etl_version: 1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0
-  observed_in: [INSPIRE_MEDS@1.2.0, INSPIRE_MEDS@1.3.0]
+  etl_version: 1.4.0 pinned on MEDS-DEV main (a12e9f3,
+  observed_in: [INSPIRE_MEDS@1.2.0, INSPIRE_MEDS@1.3.0, INSPIRE_MEDS@1.4.0]
   introduced_by: [INSPIRE_MEDS@1.3.0]
   tags: ['etl:version-drift']
   severity: low
   affects_tasks: [mortality]
-  supported_by: [EV-1008, EV-1009, EV-0031]
+  mitigation: >-
+    Build INSPIRE with the version pinned by the MEDS-DEV branch the task is evaluated on, and report it with the
+    results.
+  supported_by: [EV-1008, EV-1009, EV-0031, EV-1723, EV-1724, EV-1725]
   verification: verified
-  date_checked: '2026-12-09'
+  date_checked: '2026-12-20'
 - id: INSPIRE-E002
   title: >-
     In ETL releases up to 1.2.0, a death registered on the day it happened is stamped at 00:00, before the actual
@@ -708,25 +720,35 @@ findings:
   resolved_note: 'Fixed in INSPIRE_MEDS 1.3.0: MEDS_DEATH prefers the in-hospital time.'
 - id: INSPIRE-E003
   title: >-
-    Pending change: operation attributes move to OR_IN / OR_OUT and diagnoses to 23:59:59 of their date
+    ETL 1.4.0 moves operation attributes to OR_IN / OR_OUT and diagnoses to their admission's discharge or 23:59:59
   statement: >-
-    Open pull request #37 (unreleased) moves ASA, emergency flag, department, anesthesia type and OPERATION_DATE
-    to the operation's OR_IN, the ICD-10-PCS code to OR_OUT, and diagnoses from 00:00 to 23:59:59 of their date.
-    Event counts change (19,783,903 to 19,953,684) and predictions at OR_IN see the pre-operative codes only with
-    an inclusive window end. Task definitions written for 1.3.0 timing will behave differently after it is released.
+    INSPIRE_MEDS 1.4.0 (released 2026-12-17; MEDS-DEV main pins it since #673) moves ASA, emergency flag, department,
+    anesthesia type and OPERATION_DATE from 00:00 of the operation date to the operation's OR_IN and the ICD-10-PCS
+    code to OR_OUT (#37). A diagnosis dated inside an admission (admission date to discharge date) now sits at that
+    admission's HOSPITAL_DISCHARGE, as the INSPIRE team recommends; any other diagnosis sits at 23:59:59 of its
+    date instead of 00:00 (#37, then #41, which replaced 23:59:59 for in-admission dates). 219,136 diagnosis rows
+    (9.2%) move to a discharge, a median of 4 days later, and the same code dated on several days of one stay merges,
+    so diagnosis rows fall from 2,382,670 to 2,361,438; diagnosis rows after MEDS_DEATH rise from 2,212 to 4,095,
+    because about half of the admissions with an in-hospital death record the discharge after the death. VITALDB_CASE_ID
+    moves from a static row to OR_IN and exists only for operations with a case id (#39, #40), and MEDS_DEATH names
+    its source in text_value. Events go from 19,783,903 (1.3.0) to 19,786,899. Predictions at OR_IN see the pre-operative
+    codes, and predictions at a discharge see the stay's diagnoses, only with an inclusive window end. Task definitions
+    written for 1.3.0 timing behave differently on 1.4.0; the MEDS-DEV dev branch still pins 1.2.0 (INSPIRE-E001).
   scope: etl
   dataset_version: 1.4.2
-  etl_version: 1.3.0 (config read at commit eee739f, identical to the 1.3.0 tag)
-  observed_in: [INSPIRE_MEDS@1.3.0]
+  etl_version: 1.4.0 (released 2026-12-17)
+  observed_in: [INSPIRE_MEDS@1.4.0]
+  introduced_by: [INSPIRE_MEDS@1.4.0]
   tables: [operations, diagnosis]
   tags: ['etl:version-drift', 'time:ties-ordering']
   severity: medium
-  supported_by: [EV-0985]
+  supported_by: [EV-0985, EV-1714, EV-1726]
   related:
   - {id: INSPIRE-T004, relation: related_to}
   - {id: INSPIRE-T003, relation: related_to}
+  - {id: INSPIRE-E001, relation: related_to}
   verification: verified
-  date_checked: '2026-12-09'
+  date_checked: '2026-12-20'
 - id: INSPIRE-E004
   title: >-
     ICU events carry no admission, operation or stay id; one stay repeated on several operations becomes one event
@@ -780,17 +802,20 @@ findings:
   verification: verified
   date_checked: '2026-12-09'
 - id: INSPIRE-S001
-  title: MEDS-DEV lists INSPIRE on 83 of 252 tasks, none of them perioperative
+  title: MEDS-DEV lists INSPIRE on 83 of 245 tasks, none of them perioperative
   statement: >-
-    At commit ec07466 INSPIRE is listed on 83 tasks: in-hospital, in-ICU, fixed-horizon and post-discharge mortality,
-    length of stay, ICU transfer, hospital and ICU readmission, five 'until discharge after 24 h' lab tasks and
-    about 50 diagnosis/progression tasks. Its predicates file defines no surgery, surgery_start or surgery_end predicate,
-    so the perioperative tasks (after_first_surgery, postoperative_complication, intraoperative hypotension) do
-    not list INSPIRE although the ETL emits OR_IN, OR_OUT and OPERATION//START.
+    On MEDS-DEV main (a12e9f3) and dev (032dd21) INSPIRE is listed on 83 of 245 task files, the same 83 as at ec07466
+    (then 83 of 252; the seven task files deleted since did not list INSPIRE): in-hospital, in-ICU, fixed-horizon
+    and post-discharge mortality, length of stay, ICU transfer, hospital and ICU readmission, five 'until discharge
+    after 24 h' lab tasks and 51 diagnosis/progression tasks. Its predicates file, unchanged since ec07466, defines
+    no surgery, surgery_start or surgery_end predicate, so the perioperative tasks (after_first_surgery, postoperative_complication,
+    intraoperative hypotension) do not list INSPIRE although the ETL emits OR_IN, OR_OUT and OPERATION//START. Open
+    MEDS-DEV #686 would list INSPIRE on 72 more after-discharge PhenotypeLibrary tasks.
   scope: meds-dev
   dataset_version: 1.4.2
-  etl_version: 1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0
-  observed_in: [INSPIRE_MEDS@1.2.0, INSPIRE_MEDS@1.3.0]
+  etl_version: >-
+    1.2.0 pinned by MEDS-DEV when read (ec07466) and still on dev (032dd21); main pins 1.4.0 since
+  observed_in: [INSPIRE_MEDS@1.2.0, INSPIRE_MEDS@1.3.0, INSPIRE_MEDS@1.4.0]
   tags: ['meds-dev:task-support', 'meds-dev:predicates']
   severity: medium
   mitigation: >-
@@ -798,7 +823,7 @@ findings:
     when porting perioperative tasks.
   supported_by: [EV-0608, EV-1004, EV-1011]
   verification: verified
-  date_checked: '2026-12-09'
+  date_checked: '2026-12-20'
 - id: INSPIRE-S002
   title: >-
     49 task pairs were unlisted for INSPIRE for fewer than 10 positives or negatives in a split
@@ -809,14 +834,15 @@ findings:
     the paper).
   scope: meds-dev
   dataset_version: 1.4.2
-  etl_version: 1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0
-  observed_in: [INSPIRE_MEDS@1.2.0, INSPIRE_MEDS@1.3.0]
+  etl_version: >-
+    1.2.0 pinned by MEDS-DEV when read (ec07466) and still on dev (032dd21); main pins 1.4.0 since
+  observed_in: [INSPIRE_MEDS@1.2.0, INSPIRE_MEDS@1.3.0, INSPIRE_MEDS@1.4.0]
   tags: ['meds-dev:task-support']
   severity: medium
   affects_tasks: [mortality/next_24h, mortality/fixed_horizon, readmission/hospital, new_diagnosis, disease_progression]
   supported_by: [EV-0387, EV-0608, EV-0983, EV-1012]
   verification: verified
-  date_checked: '2026-12-09'
+  date_checked: '2026-12-20'
 - id: INSPIRE-S003
   title: >-
     ICU and readmission tasks are listed although ICU stays are surgical-only and mislinked and admissions are surgical-only
@@ -827,8 +853,9 @@ findings:
     comparable with general ICU or hospital datasets.
   scope: meds-dev
   dataset_version: 1.4.2
-  etl_version: 1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0
-  observed_in: [INSPIRE_MEDS@1.2.0, INSPIRE_MEDS@1.3.0]
+  etl_version: >-
+    1.2.0 pinned by MEDS-DEV when read (ec07466) and still on dev (032dd21); main pins 1.4.0 since
+  observed_in: [INSPIRE_MEDS@1.2.0, INSPIRE_MEDS@1.3.0, INSPIRE_MEDS@1.4.0]
   tags: ['meds-dev:task-support', 'structure:stay-definition']
   severity: high
   affects_tasks: [mortality/in_icu, length_of_stay/icu, readmission, icu_transfer, mortality/decompensation]
@@ -838,7 +865,7 @@ findings:
   - {id: INSPIRE-M002, relation: related_to}
   - {id: INSPIRE-M003, relation: related_to}
   verification: inferred
-  date_checked: '2026-12-09'
+  date_checked: '2026-12-20'
 - id: INSPIRE-S004
   title: >-
     Lab thresholds are applied to percentile-quantised values with units assumed equivalent to MIMIC-IV's
@@ -850,8 +877,9 @@ findings:
     INSPIRE; there is no potassium, glucose or SpO2 predicate.
   scope: meds-dev
   dataset_version: 1.4.2
-  etl_version: 1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0
-  observed_in: [INSPIRE_MEDS@1.2.0, INSPIRE_MEDS@1.3.0]
+  etl_version: >-
+    1.2.0 pinned by MEDS-DEV when read (ec07466) and still on dev (032dd21); main pins 1.4.0 since
+  observed_in: [INSPIRE_MEDS@1.2.0, INSPIRE_MEDS@1.3.0, INSPIRE_MEDS@1.4.0]
   tags: ['meds-dev:predicates', 'missing:censored-values']
   severity: medium
   affects_tasks: *id001
@@ -859,7 +887,7 @@ findings:
   related:
   - {id: INSPIRE-M004, relation: related_to}
   verification: verified
-  date_checked: '2026-12-09'
+  date_checked: '2026-12-20'
 - id: INSPIRE-S005
   title: >-
     Diagnosis tasks read KCD categories as ICD-10-CM; after discharge, diagnoses come mostly from outpatient visits
@@ -874,11 +902,15 @@ findings:
     of the positives where the count is released, and fewer than 10 for most tasks; lab positives come from one
     in five to one in four. A label therefore means 'first recorded at this hospital, mostly at an outpatient visit',
     and negatives are largely observed. Follow-up after the first event is 196 days at the median in the build;
-    absent codes count as negatives. Diagnoses of the index stay often reach the label window (INSPIRE-L005).
+    absent codes count as negatives. Diagnoses of the index stay often reach the label window (INSPIRE-L005). These
+    figures are for 1.3.0 timing. On 1.4.0, which MEDS-DEV main pins, a diagnosis dated inside the index admission
+    sits at its discharge, so it is history at the trigger; replaying that re-timing changed no listing result and
+    no split's positive count by 10 or more.
   scope: meds-dev
   dataset_version: 1.4.2
-  etl_version: 1.2.0 pinned by MEDS-DEV (commit ec07466); latest is 1.3.0
-  observed_in: [INSPIRE_MEDS@1.2.0, INSPIRE_MEDS@1.3.0]
+  etl_version: >-
+    1.2.0 pinned by MEDS-DEV when read (ec07466) and still on dev (032dd21); main pins 1.4.0 since
+  observed_in: [INSPIRE_MEDS@1.2.0, INSPIRE_MEDS@1.3.0, INSPIRE_MEDS@1.4.0]
   tags: ['meds-dev:predicates', 'missing:death-followup', 'missing:informative']
   severity: high
   affects_tasks: [new_diagnosis, disease_progression]
