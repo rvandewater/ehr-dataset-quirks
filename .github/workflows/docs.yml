@@ -26,8 +26,10 @@ jobs:
       - run: pip install zensical jsonschema pyyaml
       - name: Validate the data (schemas, references, graph integrity)
         run: python scripts/validate.py
-      - name: Check that the generated pages match the data
+      - name: Check that references.bib and the zensical.toml nav match the data
         run: python scripts/generate.py --check
+      - name: Generate the pages and exports under docs/ (not committed)
+        run: python scripts/generate.py
       - run: zensical build --clean
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
