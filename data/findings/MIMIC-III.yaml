@@ -131,7 +131,14 @@ findings:
     have been removed'; the maintainer calls the result 'a slightly acausal dataset'. Death, readmission and long-follow-up
     rates are not comparable with full MIMIC-III or other datasets, and a retained patient is by construction one
     who never came back to this hospital (ED or ICU) after 2008. In the ETL's committed statistics of a CareVue
-    build, 8,934 of 23,692 subjects have a death event.
+    build, 8,934 of 23,692 subjects have a death event. An aggregate check of a full CareVue build with MIMIC-III-MEDS
+    0.0.1 (whose event configuration equals the 0.0.2 pin; counts below 10 suppressed) against a full MIMIC-IV 3.1
+    build with MIMIC-IV-MEDS 0.5.0 puts numbers on the selection. Of 23,637 CareVue hospital discharges without
+    a death at or before them, 10.2% are followed by another discharge 1 to 365 days later (MIMIC-IV: 44.1%), 86.7%
+    are the patient's last discharge (39.8%), 16.9% have a death within a year (12.2%) and 18.6% have any record
+    more than a year later (48.0%). 62.4% have no later stay, no death within the year and a record that ends before
+    the year is over, so a one-year after-discharge label is unobserved for them (MIMIC-IV: 30.7%). The shares are
+    the same in the train, tuning and held-out splits.
   scope: dataset
   dataset_version: CareVue subset 1.4
   tags: ['leakage:cohort-selection', 'missing:partial-cohort', 'leakage:death-source']
@@ -145,7 +152,7 @@ findings:
   - {id: MIMIC-III-L001, relation: related_to}
   - {id: MIMIC-III-S006, relation: related_to}
   verification: verified
-  date_checked: '2026-12-08'
+  date_checked: '2026-12-20'
 - id: MIMIC-III-L003
   title: >-
     ICD-9 diagnoses have no timestamp and are coded for billing after the stay; the ETL stamps them at hospital
@@ -600,20 +607,25 @@ findings:
     discharge and ICU out times are entered administratively. For an in-hospital death the MEDS data therefore have
     MEDS_DEATH, HOSPITAL_DISCHARGE//<location>, the TRANSFERS discharge row and every DIAGNOSIS, PROCEDURE//ICD,
     DRG and CPT event at the same or nearly the same time, in no defined order. Where deathtime is slightly later
-    than dischtime, a window ending at the first of discharge or death ends without the death.
+    than dischtime, a window ending at the first of discharge or death ends without the death. An aggregate check
+    of a full CareVue build with MIMIC-III-MEDS 0.0.1 (counts below 10 suppressed) found 3,192 HOSPITAL_DISCHARGE//DEAD/EXPIRED
+    events: 3,168 have MEDS_DEATH at or before the discharge, 24 have it later (16 of them 1-24 hours later) and
+    fewer than 10 have none. A task triggered at discharge that excludes 'death at or before the trigger' keeps
+    these in-hospital deaths as rows, labelled negative afterwards; adding the DEAD/EXPIRED disposition to the death
+    predicate removes them. The same check on MIMIC-IV gives 766 such discharges (MIMIC-IV-L007).
   scope: dataset
   dataset_version: '1.4'
   tables: [admissions, icustays]
-  tags: ['time:ties-ordering', 'leakage:end-of-stay-timestamp', 'quality:known-errors']
+  tags: ['time:ties-ordering', 'leakage:end-of-stay-timestamp', 'quality:known-errors', 'leakage:death-source']
   severity: medium
-  affects_tasks: [mortality/in_hospital, mortality/in_icu, readmission]
+  affects_tasks: [mortality/in_hospital, mortality/in_icu, readmission, new_diagnosis/after_discharge]
   supported_by: [EV-0619, EV-0126, EV-0100, EV-0678]
   related:
   - {id: MIMIC-III-L003, relation: related_to}
   - {id: MIMIC-III-L005, relation: related_to}
   - {id: MIMIC-III-L007, relation: related_to}
   verification: inferred
-  date_checked: '2026-12-08'
+  date_checked: '2026-12-20'
 - id: MIMIC-III-T011
   title: >-
     Demographics are recorded per admission and can change between admissions; the ETL emits them as events at admission

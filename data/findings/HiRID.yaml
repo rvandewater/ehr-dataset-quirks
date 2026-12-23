@@ -140,7 +140,10 @@ findings:
     HiRID generates a new 'Patient ID' for every ICU (re-)admission and states that multiple admissions of one patient
     cannot be identified. The MEDS subject_id is this patientid, so a MEDS subject is an ICU stay, not a person:
     there is no prior history, no readmission label and no count of earlier stays. Readmission, post-discharge and
-    longitudinal tasks cannot be defined.
+    longitudinal tasks cannot be defined. An aggregate check of a full HIRID-MEDS 0.3.0 build (counts below 10 suppressed)
+    found exactly one ICU_ADMISSION for each of the 33,905 subjects, and fewer than 10 subjects with any event more
+    than a day after their ICU_DISCHARGE (which the ETL places at the last observation, HiRID-E001), so any after-discharge
+    label window is empty.
   scope: dataset
   dataset_version: 1.1.1
   etl_version: 0.3.0 (commit 061b892)
@@ -153,7 +156,7 @@ findings:
   related:
   - {id: HiRID-L001, relation: related_to}
   verification: verified
-  date_checked: '2026-12-08'
+  date_checked: '2026-12-20'
 - id: HiRID-L001
   title: >-
     Train, tuning and held-out splits are by ICU stay, so one person's stays can fall in different splits

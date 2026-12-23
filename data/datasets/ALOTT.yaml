@@ -145,6 +145,17 @@ citations:
       license = {MIT}
     }
 issue_log:
+- date: '2026-12-20'
+  repo: rvandewater/ALOTT_MEDS
+  number: 25
+  kind: issue
+  state: open
+  url: https://github.com/rvandewater/ALOTT_MEDS/issues/25
+  title: Emit MEDS_DEATH for stays discharged with the 'discharge deceased patient' order
+  takeaway: >-
+    Filed from this knowledge base: the Epic order marks 681 in-hospital deaths but is stamped 23:59:59 after the
+    discharge; proposes MEDS_DEATH or HOSPITAL_DISCHARGE//DIED at the discharge time; open at the time of writing.
+  findings: [ALOTT-L001, ALOTT-S003]
 - date: '2026-12-08'
   repo: Medical-Event-Data-Standard/MEDS-DEV
   number: 481

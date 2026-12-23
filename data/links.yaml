@@ -239,3 +239,47 @@ links:
   to: PICdb-L003
   relation: same_as
   note: Deaths are known only up to the end of the stay; there is no follow-up after discharge.
+- from: MOVER-Q008
+  to: NWICU-Q004
+  relation: same_as
+  note: Epic's 9999999 placeholder for non-numeric lab results is kept as a numeric_value, so high-value lab predicates without an upper bound count it as abnormal.
+- from: MOVER-Q008
+  to: ALOTT-M004
+  relation: related_to
+  note: ALOTT-MEDS sets the same Epic placeholder to null.
+- from: EHRSHOT-Q004
+  to: INSPECT-Q004
+  relation: same_as
+  note: >-
+    STARR-OMOP decedents have records long after the recorded death date, almost all administrative (60-day
+    observation-period tail, History and Orders Only encounters).
+- from: EHRSHOT-Q004
+  to: MOVER-Q009
+  relation: related_to
+  note: Records after MEDS_DEATH; MEDS_DEATH is not the end of the record.
+- from: MIMIC-IV-L007
+  to: MIMIC-III-T010
+  relation: related_to
+  note: >-
+    In-hospital deaths whose MEDS_DEATH falls after the death-disposition discharge stay in discharge-triggered cohorts
+    as rows; counting the disposition as a death removes them.
+- from: MIMIC-IV-L007
+  to: SICdb-T007
+  relation: related_to
+  note: >-
+    In-hospital deaths whose MEDS_DEATH falls after the death-type discharge (day-resolution on SICdb) stay in discharge-triggered
+    cohorts as rows.
+- from: MIMIC-IV-L007
+  to: ALOTT-L001
+  relation: related_to
+  note: >-
+    The only in-hospital death marker on ALOTT is dated after the discharge, so discharge-triggered cohorts keep the
+    deaths as rows.
+- from: INSPIRE-L005
+  to: EHRSHOT-T008
+  relation: related_to
+  note: Diagnoses of the index stay are dated after its discharge and are counted as new in after-discharge windows.
+- from: MC-MED-T004
+  to: SICdb-T007
+  relation: related_to
+  note: The hospital discharge time is reconstructed from a whole-day length of stay and is accurate only to about a day.
