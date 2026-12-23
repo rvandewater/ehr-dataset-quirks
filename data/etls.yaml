@@ -366,6 +366,13 @@ etls:
   - version: 0.0.1
     date: '2026-10-26'
     url: https://github.com/rvandewater/CDSL_MEDS/releases/tag/0.0.1
+- id: BRATECA_MEDS
+  repo: rvandewater/BRATECA_MEDS
+  url: https://github.com/rvandewater/BRATECA_MEDS
+  default_branch: main
+  datasets:
+  - BRATECA
+  releases: []
 - id: ALOTT_MEDS
   repo: rvandewater/ALOTT_MEDS
   url: https://github.com/rvandewater/ALOTT_MEDS
