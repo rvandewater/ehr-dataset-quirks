@@ -2192,7 +2192,7 @@ evidence:
   summary: >-
     No pre-aggregation to fixed intervals: rows are individual charted or resulted values (though charting itself
     is roughly hourly).
-- id: EV-1761
+- id: EV-1780
   type: code
   url: >-
     https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS/blob/e86c2ba05a0f3901a8d37131d09ab7ab0bc1d52f/src/MIMIC_IV_MEDS/event_configs.yaml#L634-L651
@@ -2206,7 +2206,7 @@ evidence:
     no itemid filter. The spec has blocks for admissions, diagnoses_icd, drgcodes, emar, hcpcsevents, labevents,
     omr, patients, pharmacy, procedures_icd, transfers, icustays, chartevents, procedureevents, inputevents and
     outputevents, and none for hosp/poe or poe_detail.
-- id: EV-1762
+- id: EV-1781
   type: code
   url: >-
     https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iv/concepts/treatment/code_status.sql#L1-L65
@@ -2219,7 +2219,7 @@ evidence:
     Comfort measures only, Full code, DNR (do not resuscitate); read from mimiciv_icu.chartevents itemid 223758.
     'Provider order entry contains hospital wide orders for code status changes' (poe/poe_detail, order_type 'General
     Care', order_subtype 'Code status').
-- id: EV-1763
+- id: EV-1782
   type: code
   url: >-
     https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iv/mapping/meas_chartevents_main.csv?plain=1#L118

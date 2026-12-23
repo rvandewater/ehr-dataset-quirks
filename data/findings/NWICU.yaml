@@ -981,7 +981,7 @@ findings:
     and check the d_items descriptions in metadata/codes.parquet for further order items (code status, diet, consults)
     that the open concept map does not list. Report results with and without them; keep them only where the care
     team's intent is the point of the task.
-  supported_by: [EV-0959, EV-0970, EV-1769, EV-1770, EV-1771, EV-1772]
+  supported_by: [EV-0959, EV-0970, EV-1788, EV-1789, EV-1790, EV-1791]
   related:
   - {id: NWICU-C001, relation: related_to}
   - {id: MIMIC-IV-L018, relation: related_to}

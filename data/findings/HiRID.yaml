@@ -1015,7 +1015,7 @@ findings:
   mitigation: >-
     Read the HiRID MCHC code as an ordinary (adult) MCHC; when harmonising by name, map it by hand rather than to
     a cord-blood LOINC term.
-  supported_by: [EV-0533, EV-0573, EV-0527, EV-1765, EV-0575, EV-1766, EV-1767, EV-1768]
+  supported_by: [EV-0533, EV-0573, EV-0527, EV-1784, EV-0575, EV-1785, EV-1786, EV-1787]
   related:
   - {id: HiRID-C001, relation: related_to}
   verification: verified
