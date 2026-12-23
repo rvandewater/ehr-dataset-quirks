@@ -6,6 +6,7 @@ __pycache__/
 
 # Built by scripts/generate.py from data/ (CI regenerates them); only the hand-written docs are committed.
 /docs/*
+!/docs/etl-guide.md
 !/docs/sources/
 /docs/sources/*
 !/docs/sources/method.md
