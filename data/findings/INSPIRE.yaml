@@ -257,7 +257,7 @@ findings:
   tables: [operations]
   tags: ['missing:linkage', 'quality:known-errors']
   severity: low
-  supported_by: [EV-0994, EV-0995, EV-0984, EV-1776]
+  supported_by: [EV-0994, EV-0995, EV-0984, EV-1795]
   verification: verified
   date_checked: '2026-12-17'
 - id: INSPIRE-T001
@@ -315,7 +315,7 @@ findings:
   affects_tasks: [new_diagnosis, disease_progression, mortality/in_hospital, length_of_stay]
   mitigation: >-
     Exclude diagnosis codes dated within the index admission from inputs, or predict only after discharge.
-  supported_by: [EV-0982, EV-0998, EV-0999, EV-0167, EV-1778]
+  supported_by: [EV-0982, EV-0998, EV-0999, EV-0167, EV-1797]
   related:
   - {id: INSPIRE-E003, relation: related_to}
   verification: verified
@@ -370,7 +370,7 @@ findings:
     From INSPIRE_MEDS 1.4.0 (pull request #40), MEDS_DEATH carries its source in text_value: in-hospital (exact
     time, 942 deaths) or registry (an upper bound, 12,381 deaths), so a task can keep exact times only or widen
     its window for registry deaths.
-  supported_by: [EV-0982, EV-0993, EV-1000, EV-1777]
+  supported_by: [EV-0982, EV-0993, EV-1000, EV-1796]
   verification: unverified
   date_checked: '2026-12-17'
 - id: INSPIRE-T006
@@ -452,7 +452,7 @@ findings:
     pull request #39, which times them at the operation's OR_IN. OPERATION_ID is timed (at the operation start)
     and needs no handling. Even timed, VITALDB_CASE_ID is an identifier; its presence marks the operations with
     a VitalDB recording, which differ in case mix, so keep it out of model inputs.
-  supported_by: [EV-1002, EV-0991, EV-0992, EV-1773, EV-1774, EV-1775]
+  supported_by: [EV-1002, EV-0991, EV-0992, EV-1792, EV-1793, EV-1794]
   related:
   - {id: INSPIRE-E003, relation: related_to}
   verification: verified
@@ -705,7 +705,7 @@ findings:
   tables: [operations]
   tags: ['missing:linkage', 'quality:known-errors']
   severity: low
-  supported_by: [EV-1777]
+  supported_by: [EV-1796]
   related:
   - {id: INSPIRE-M010, relation: related_to}
   - {id: INSPIRE-I003, relation: related_to}
@@ -730,7 +730,7 @@ findings:
   tags: ['etl:version-drift']
   severity: low
   affects_tasks: [mortality]
-  supported_by: [EV-1008, EV-1009, EV-0031, EV-1779]
+  supported_by: [EV-1008, EV-1009, EV-0031, EV-1798]
   verification: verified
   date_checked: '2026-12-17'
 - id: INSPIRE-E002
@@ -777,7 +777,7 @@ findings:
   tables: [operations, diagnosis]
   tags: ['etl:version-drift', 'time:ties-ordering']
   severity: medium
-  supported_by: [EV-0985, EV-1774, EV-1777, EV-1778, EV-1779]
+  supported_by: [EV-0985, EV-1793, EV-1796, EV-1797, EV-1798]
   related:
   - {id: INSPIRE-T004, relation: related_to}
   - {id: INSPIRE-T003, relation: related_to}
