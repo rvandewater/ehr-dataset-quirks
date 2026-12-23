@@ -1,0 +1,332 @@
+# Evidence records (sources that were opened). Schema: schema/evidence.schema.json. IDs are stable and global.
+dataset: BRATECA
+evidence:
+- id: EV-1732
+  type: release-notes
+  url: https://physionet.org/content/brateca/1.1/
+  title: PhysioNet BRATECA 1.1, release notes
+  source: physionet.org
+  source_date: '2022-07-14'
+  accessed: '2026-12-19'
+  summary: >-
+    Release notes of version 1.1 state that the access requirements were updated and that access now requires approval
+    by the data contributors; no data change is listed. Access policy of 1.1 requires credentialing, the DUA and
+    review of each study by the contributor; licence PhysioNet Contributor Review Health Data License 1.5.0.
+- id: EV-1733
+  type: landing-page
+  url: https://physionet.org/content/brateca/1.0/
+  title: PhysioNet BRATECA 1.0
+  source: physionet.org
+  source_date: '2022-05-13'
+  accessed: '2026-12-19'
+  summary: >-
+    Version 1.0, published May 13, 2022, DOI 10.13026/cmab-j041; marked as not the latest version. Access policy
+    of 1.0 is credentialed access under the PhysioNet Credentialed Health Data License 1.5.0. The release includes
+    an incomplete version of the clinical notes (B1_ClinicalNote_demo.csv); the full set of notes will be released
+    in future.
+- id: EV-1734
+  type: paper
+  url: https://aclanthology.org/2022.lrec-1.602.pdf
+  title: Consoli et al. 2022 (LREC), section 4.2 Deidentification
+  source: aclanthology.org
+  source_date: '2022-06-20'
+  accessed: '2026-12-19'
+  summary: >-
+    Dates outside notes were shifted randomly 5 to 10 years forward, the same amount for every date of one admission;
+    multiple admissions of a patient may not be in chronological order and keep no temporal relation. BRATECA contains
+    73,040 admission records of 52,973 unique adults. Only admissions with prescriptions were extracted; only admissions
+    that began and ended during a nine-month period sometime in 2020-2021 (not specified) were extracted. Five datasets
+    (Admission, Exam, Prescription, Prescription Item, Clinical Note) with the columns of Table 2; no diagnosis,
+    procedure or vital-sign table. Each admission is paired with clinical notes (2,849,572 total). The mortality
+    rate of patients is 6.5%; mortality prediction can use discharge information as mortality annotation. Median
+    patient age 54 (Q1 38, Q3 68); adults only; dates of one admission shifted by the same amount. Prescription
+    Item columns include Drug Name but no drug identifier. Dosage is the dosage of each administration; Normalized
+    Dosage is the dose converted to a single numerical unit; Weight and Height have no unit. Prescription Item has
+    Time (time each dose is to be administered) and Suspension Date; Prescription has the prescription date; no
+    administration table. Ward names were replaced with generated labels to prevent hospital identification; Public,
+    IC, Obstetrics, COVID-19, Surgical, Emergency and Ambulatory flags say whether a prescription is for such a
+    ward. Names in the free-text notes were removed with a Bi-LSTM-CRF model (F 0.94, recall 0.95); dates in notes
+    removed with regular expressions. Five tables; ward categories are flags on prescriptions; no stay, diagnosis,
+    procedure or vital-sign tables. Dates shifted 5 to 10 years per admission; admissions of a patient keep no temporal
+    relation. 73,040 admissions of 52,973 adults; admissions that began and ended in a nine-month window; mortality
+    rate 6.5% of patients. Times are shifted calendar timestamps (5 to 10 years forward), not offsets from admission.
+- id: EV-1735
+  type: docs
+  url: >-
+    https://github.com/rvandewater/BRATECA_MEDS/blob/5ed67c383952094885eb40bbae1dcde475c131cd/README.md#L82-L115
+  title: BRATECA_MEDS README, Subjects are patients
+  source: rvandewater/BRATECA_MEDS
+  source_date: '2026-12-20'
+  accessed: '2026-12-20'
+  summary: >-
+    A subject is a patient, 10 * Patient_ID + network (1: H1 to H7, 2: H8, 3: H9, 4: H10). A Patient_ID shared by
+    two of H1 to H7 gives the same birth date for 98-100% of the ids each pair shares; one that H9 or H10 shares
+    with another hospital never does; H8 shares none. 52,995 patients (paper 52,973; 52,785 distinct Patient_ID).
+    Every row of an admission is at a hospital of its network (39,590 prescriptions at another hospital). The date
+    anonymizer shifts by one offset per Patient_ID; every patient's admissions fall within 271 days of each other;
+    of 19,090 consecutive stays, 14,064 start within 30 days of the previous discharge and 877 overlap it. MEDS-Extract
+    splits the subjects, so a patient's admissions share a split.
+- id: EV-1736
+  type: code
+  url: >-
+    https://github.com/rvandewater/BRATECA_MEDS/blob/5ed67c383952094885eb40bbae1dcde475c131cd/src/BRATECA_MEDS/pre_MEDS.py#L1-L26
+  title: BRATECA_MEDS brateca_pre_meds pre-stage
+  source: rvandewater/BRATECA_MEDS
+  source_date: '2026-12-19'
+  accessed: '2026-12-19'
+  summary: >-
+    The pre-stage repairs the malformed tables and checks that every hospital is in its NETWORK table and that each
+    admission is recorded under one patient; MEDS-Extract splits the subjects (patients).
+- id: EV-1737
+  type: code
+  url: >-
+    https://github.com/noharm-ai/brateca/blob/c088600f9c1b4d7e561cd22922b2ecc0d90e54a1/B1%20Extration%20Scripts%20-%20Redacted.sql#L1-L18
+  title: BRATECA extraction SQL (redacted)
+  source: noharm-ai/brateca
+  source_date: '2022-05-13'
+  accessed: '2026-12-19'
+  summary: >-
+    The admission and prescription extracts filter on a prescription-date window (dtprescricao) and an admission-date
+    window (dtinternacao), both redacted, on segment 1 (idsegmento = 1), and keep only prescriptions whose agregada
+    and concilia are null. There is no condition on the discharge date.
+- id: EV-1738
+  type: docs
+  url: >-
+    https://github.com/rvandewater/BRATECA_MEDS/blob/5ed67c383952094885eb40bbae1dcde475c131cd/README.md#L229-L231
+  title: BRATECA_MEDS README, Deaths
+  source: rvandewater/BRATECA_MEDS
+  source_date: '2026-12-19'
+  accessed: '2026-12-19'
+  summary: >-
+    MEDS_DEATH is a discharge motive beginning with óbito (14 spellings, 2,208 admissions of 2,207 patients); fetal
+    or newborn deaths on a mother's discharge are excluded; deaths after discharge are not recorded.
+- id: EV-1739
+  type: docs
+  url: >-
+    https://github.com/rvandewater/BRATECA_MEDS/blob/5ed67c383952094885eb40bbae1dcde475c131cd/README.md#L225-L228
+  title: BRATECA_MEDS README, Date-only discharges
+  source: rvandewater/BRATECA_MEDS
+  source_date: '2026-12-19'
+  accessed: '2026-12-19'
+  summary: >-
+    H10 (14,120 admissions) writes every discharge as a date at 00:00:00; at midnight 1,776 stays would end before
+    they begin; placed at 23:59:59; events after discharge are kept.
+- id: EV-1740
+  type: docs
+  url: >-
+    https://github.com/rvandewater/BRATECA_MEDS/blob/5ed67c383952094885eb40bbae1dcde475c131cd/README.md#L221-L224
+  title: BRATECA_MEDS README, Date shifting
+  source: rvandewater/BRATECA_MEDS
+  source_date: '2026-12-20'
+  accessed: '2026-12-20'
+  summary: >-
+    One offset per patient, birth included, so ages are exact: median age at admission 52; 2.5% of admissions are
+    of patients under 18; one birth date after its admission; one patient admitted again after an in-hospital death.
+- id: EV-1741
+  type: docs
+  url: >-
+    https://github.com/rvandewater/BRATECA_MEDS/blob/5ed67c383952094885eb40bbae1dcde475c131cd/README.md#L213-L220
+  title: BRATECA_MEDS README, Malformed CSV records
+  source: rvandewater/BRATECA_MEDS
+  source_date: '2026-12-19'
+  accessed: '2026-12-19'
+  summary: >-
+    Counts of records split by unquoted commas and line breaks in Discharge_Motive and Time; polars stops at the
+    first; the pre-stage repairs them.
+- id: EV-1742
+  type: code
+  url: >-
+    https://github.com/rvandewater/BRATECA_MEDS/blob/5ed67c383952094885eb40bbae1dcde475c131cd/src/BRATECA_MEDS/repair_csv.py#L1-L30
+  title: BRATECA_MEDS repair_csv.py
+  source: rvandewater/BRATECA_MEDS
+  source_date: '2026-12-19'
+  accessed: '2026-12-19'
+  summary: >-
+    Joins records split at the repaired column back together and stops on any other malformed record.
+- id: EV-1743
+  type: code
+  url: >-
+    https://github.com/noharm-ai/brateca/blob/c088600f9c1b4d7e561cd22922b2ecc0d90e54a1/B1%20Extration%20Scripts%20-%20Redacted.sql#L52-L56
+  title: BRATECA extraction SQL, prescription items
+  source: noharm-ai/brateca
+  source_date: '2022-05-13'
+  accessed: '2026-12-19'
+  summary: >-
+    The item extract selects pm.fkmedicamento and md.nome among its columns. pm.dose and pm.doseconv are selected
+    without a unit column.
+- id: EV-1744
+  type: docs
+  url: >-
+    https://github.com/rvandewater/BRATECA_MEDS/blob/5ed67c383952094885eb40bbae1dcde475c131cd/README.md#L232-L234
+  title: BRATECA_MEDS README, Items without a name
+  source: rvandewater/BRATECA_MEDS
+  source_date: '2026-12-19'
+  accessed: '2026-12-19'
+  summary: 47.5% of items have no Drug_Name and are left out; H10's items have no Allergy flag.
+- id: EV-1745
+  type: code
+  url: >-
+    https://github.com/noharm-ai/brateca/blob/c088600f9c1b4d7e561cd22922b2ecc0d90e54a1/B1%20Extration%20Scripts%20-%20Redacted.sql#L20-L21
+  title: BRATECA extraction SQL, exams
+  source: noharm-ai/brateca
+  source_date: '2022-05-13'
+  accessed: '2026-12-19'
+  summary: >-
+    The exam extract selects the exam segment's name (se.nome), the result and the unit as recorded.
+- id: EV-1746
+  type: docs
+  url: >-
+    https://github.com/rvandewater/BRATECA_MEDS/blob/5ed67c383952094885eb40bbae1dcde475c131cd/README.md#L235-L238
+  title: BRATECA_MEDS README, Padded names
+  source: rvandewater/BRATECA_MEDS
+  source_date: '2026-12-19'
+  accessed: '2026-12-19'
+  summary: Exam names, item names and intervention motives with surrounding whitespace are stripped.
+- id: EV-1747
+  type: code
+  url: >-
+    https://github.com/rvandewater/BRATECA_MEDS/blob/5ed67c383952094885eb40bbae1dcde475c131cd/src/BRATECA_MEDS/sumeds_rules.yaml
+  title: BRATECA_MEDS suMEDS rules
+  source: rvandewater/BRATECA_MEDS
+  source_date: '2026-12-19'
+  accessed: '2026-12-19'
+  summary: The rules are empty because the release records no code of a standard vocabulary.
+- id: EV-1748
+  type: code
+  url: >-
+    https://github.com/rvandewater/BRATECA_MEDS/blob/5ed67c383952094885eb40bbae1dcde475c131cd/src/BRATECA_MEDS/event_configs.yaml#L303-L306
+  title: BRATECA_MEDS event_configs.yaml, prescription items
+  source: rvandewater/BRATECA_MEDS
+  source_date: '2026-12-19'
+  accessed: '2026-12-19'
+  summary: >-
+    Items are timed at the prescription's Prescription_Date; the release has no administration record.
+- id: EV-1749
+  type: docs
+  url: >-
+    https://github.com/rvandewater/BRATECA_MEDS/blob/5ed67c383952094885eb40bbae1dcde475c131cd/README.md#L13-L23
+  title: BRATECA_MEDS README, dataset description
+  source: rvandewater/BRATECA_MEDS
+  source_date: '2026-12-19'
+  accessed: '2026-12-19'
+  summary: 72,085 admissions of 52,995 patients in v1.0.
+- id: EV-1750
+  type: code
+  url: >-
+    https://github.com/rvandewater/BRATECA_MEDS/blob/5ed67c383952094885eb40bbae1dcde475c131cd/src/BRATECA_MEDS/event_configs.yaml#L21-L29
+  title: BRATECA_MEDS event_configs.yaml, header
+  source: rvandewater/BRATECA_MEDS
+  source_date: '2026-12-19'
+  accessed: '2026-12-19'
+  summary: >-
+    A subject is one patient, Patient_ID within its hospital network; the anonymizer shifts dates per Patient_ID;
+    H8, H9 and H10 number their patients independently; the subject is 10 * Patient_ID + network and the admission
+    is on every event as admission_id.
+- id: EV-1751
+  type: docs
+  url: >-
+    https://github.com/rvandewater/BRATECA_MEDS/blob/5ed67c383952094885eb40bbae1dcde475c131cd/README.md#L249-L274
+  title: BRATECA_MEDS README, Free text (opt-in)
+  source: rvandewater/BRATECA_MEDS
+  source_date: '2026-12-19'
+  accessed: '2026-12-19'
+  summary: >-
+    BRATECA_with_text adds item notes, schedules, intervention notes and clinical notes; names may remain.
+- id: EV-1752
+  type: code
+  url: >-
+    https://github.com/rvandewater/BRATECA_MEDS/blob/5ed67c383952094885eb40bbae1dcde475c131cd/src/BRATECA_MEDS/event_configs.yaml#L100-L181
+  title: BRATECA_MEDS event_configs.yaml, B1_Admission
+  source: rvandewater/BRATECA_MEDS
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    HOSPITAL_ADMISSION, HOSPITAL_DISCHARGE//{motive} (midnight discharges at 23:59:59), MEDS_DEATH for motives beginning
+    with óbito, MEDS_BIRTH, static SEX and SKIN_COLOR, WEIGHT and HEIGHT at admission.
+- id: EV-1753
+  type: code
+  url: >-
+    https://github.com/rvandewater/BRATECA_MEDS/blob/5ed67c383952094885eb40bbae1dcde475c131cd/src/BRATECA_MEDS/event_configs.yaml#L182-L211
+  title: BRATECA_MEDS event_configs.yaml, B1_Exam
+  source: rvandewater/BRATECA_MEDS
+  source_date: null
+  accessed: '2026-12-08'
+  summary: >-
+    Lab codes are LAB//{exam name}//{unit or UNK} with the numeric value. In the MEDS build each lab code has one
+    unit, because the unit is the code's last part (LAB//<exam>//<unit>); MEDS-Extract fails if a code has two.
+- id: EV-1754
+  type: code
+  url: >-
+    https://github.com/noharm-ai/brateca/blob/c088600f9c1b4d7e561cd22922b2ecc0d90e54a1/B1%20Date%20Anonymizer.ipynb?plain=1#L37-L49
+  title: BRATECA date anonymizer notebook
+  source: noharm-ai/brateca
+  source_date: '2022-12-14'
+  accessed: '2026-12-20'
+  summary: >-
+    Draws one offset of randint(260, 521) * 7 days per value of the second column (Patient_ID) of B1_Admission and
+    adds it to every date of every table whose row has that value.
+- id: EV-1755
+  type: code
+  url: >-
+    https://github.com/rvandewater/BRATECA_MEDS/blob/5ed67c383952094885eb40bbae1dcde475c131cd/src/BRATECA_MEDS/pre_MEDS.py#L54-L58
+  title: BRATECA_MEDS pre_MEDS.py, NETWORK
+  source: rvandewater/BRATECA_MEDS
+  source_date: '2026-12-20'
+  accessed: '2026-12-20'
+  summary: >-
+    Hospital label to network: H1 to H7 network 1, H8 2, H9 3, H10 4; a Patient_ID shared by two of H1 to H7 is
+    one person, one that H8, H9 or H10 shares with another hospital is a different person.
+- id: EV-1756
+  type: code
+  url: >-
+    https://github.com/noharm-ai/brateca/blob/c088600f9c1b4d7e561cd22922b2ecc0d90e54a1/B1%20Extration%20Scripts%20-%20Redacted.sql#L20-L35
+  title: BRATECA extraction SQL, exams
+  source: noharm-ai/brateca
+  source_date: '2022-12-14'
+  accessed: '2026-12-20'
+  summary: >-
+    The exam extract inner-joins hospID.segmentoexame on lower(e.tpexame) = lower(se.tpexame) and selects se.nome
+    as the exam name.
+- id: EV-1757
+  type: docs
+  url: >-
+    https://github.com/rvandewater/BRATECA_MEDS/blob/5ed67c383952094885eb40bbae1dcde475c131cd/README.md#L160-L165
+  title: BRATECA_MEDS README, Units
+  source: rvandewater/BRATECA_MEDS
+  source_date: '2026-12-20'
+  accessed: '2026-12-20'
+  summary: 13 of the 66 exams are recorded in more than one unit.
+- id: EV-1758
+  type: code
+  url: >-
+    https://github.com/noharm-ai/brateca/blob/c088600f9c1b4d7e561cd22922b2ecc0d90e54a1/B1%20Extration%20Scripts%20-%20Redacted.sql#L52-L71
+  title: BRATECA extraction SQL, prescription items with interventions
+  source: noharm-ai/brateca
+  source_date: '2022-12-14'
+  accessed: '2026-12-20'
+  summary: >-
+    The item extract ends with left join hospID.intervencao it on pm.fkpresmed = it.fkpresmed, selecting the intervention's
+    columns with the item's.
+- id: EV-1759
+  type: docs
+  url: >-
+    https://github.com/rvandewater/BRATECA_MEDS/blob/5ed67c383952094885eb40bbae1dcde475c131cd/README.md#L239-L242
+  title: BRATECA_MEDS README, Duplicates
+  source: rvandewater/BRATECA_MEDS
+  source_date: '2026-12-20'
+  accessed: '2026-12-20'
+  summary: >-
+    An item with several interventions is on several rows (42,516 items on 101,010 rows); its item event is written
+    once.
+- id: EV-1760
+  type: docs
+  url: >-
+    https://github.com/rvandewater/BRATECA_MEDS/blob/5ed67c383952094885eb40bbae1dcde475c131cd/DESIGN.md#L15-L44
+  title: BRATECA_MEDS DESIGN.md, Subjects
+  source: rvandewater/BRATECA_MEDS
+  source_date: '2026-12-20'
+  accessed: '2026-12-20'
+  summary: >-
+    A subject is a patient, 10 * Patient_ID + network; the first, unpublished version made each admission a subject,
+    following the paper's per-admission date shift, and was replaced because the anonymizer code and the data contradict
+    the paper.

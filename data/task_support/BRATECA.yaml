@@ -1,0 +1,244 @@
+# Task support: status of each capability an ACES task may need. Schema: schema/task_support.schema.json.
+dataset: BRATECA
+etl_release: HEAD (commit 5ed67c3)
+capabilities:
+- capability: hospital_admission
+  status: supported
+  code_pattern: HOSPITAL_ADMISSION
+  caveats: One per admission, with a time of day; carries admission_id and hospital_id.
+  findings: [BRATECA-E001]
+  verification: verified
+  supported_by: [EV-1752]
+- capability: hospital_discharge
+  status: supported-with-caveat
+  code_pattern: ^HOSPITAL_DISCHARGE//.*
+  caveats: >-
+    HOSPITAL_DISCHARGE//{Discharge_Motive}, free-text motives. Hospital H10 records dates only; the ETL places them
+    at 23:59:59. Lab results after discharge are kept.
+  findings: [BRATECA-T002]
+  verification: verified
+  supported_by: [EV-1752]
+- capability: icu_admission
+  status: not-possible
+  caveats: >-
+    No ICU stay times. WARD//INTENSIVE_CARE marks prescriptions written in an intensive care ward, not an admission
+    to it.
+  findings: [BRATECA-M001, BRATECA-I003]
+  verification: verified
+  supported_by: [EV-1734]
+- capability: icu_discharge
+  status: not-possible
+  findings: [BRATECA-M001]
+  verification: verified
+  supported_by: [EV-1734]
+- capability: ed_visit
+  status: not-possible
+  caveats: >-
+    No emergency-department visit records; WARD//EMERGENCY marks prescriptions written in an emergency ward.
+  findings: [BRATECA-M001, BRATECA-I003]
+  verification: verified
+  supported_by: [EV-1734]
+- capability: death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH
+  caveats: >-
+    In-hospital deaths only, at the discharge time, from discharge motives beginning with óbito.
+  findings: [BRATECA-L003]
+  verification: verified
+  supported_by: [EV-1752]
+- capability: birth
+  status: supported-with-caveat
+  code_pattern: MEDS_BIRTH
+  caveats: >-
+    The released birth date, shifted with the patient's other dates, so ages are exact; 2.5% of admissions are of
+    patients under 18, and 26 patients have two birth dates.
+  findings: [BRATECA-T003]
+  verification: verified
+  supported_by: [EV-1752]
+- capability: surgery
+  status: not-possible
+  caveats: >-
+    No surgery or anaesthesia records; WARD//SURGICAL marks prescriptions written in a surgical ward.
+  findings: [BRATECA-M001]
+  verification: verified
+  supported_by: [EV-1734]
+- capability: in_hospital_death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH
+  caveats: >-
+    Identifiable from the discharge motive; the cohort only has stays that ended within the extraction window.
+  findings: [BRATECA-L003, BRATECA-L002]
+  verification: verified
+  supported_by: [EV-1752]
+- capability: post_discharge_death
+  status: not-possible
+  findings: [BRATECA-L003]
+  verification: verified
+  supported_by: [EV-1734]
+- capability: readmission_linkage
+  status: supported-with-caveat
+  caveats: >-
+    A patient's admissions are one subject and share one date shift, so their order and intervals are real; only
+    readmissions within the nine-month extraction window are present, and 877 of 19,090 consecutive stays overlap.
+    Patient_ID identifies a patient only within its hospital network.
+  findings: [BRATECA-T001, BRATECA-T005, BRATECA-L002]
+  verification: verified
+  supported_by: [EV-1735]
+- capability: longitudinal_history
+  status: supported-with-caveat
+  caveats: >-
+    History within the nine-month extraction window only: earlier admissions of the patient in the window are on
+    the same timeline.
+  findings: [BRATECA-T001, BRATECA-L002]
+  verification: verified
+  supported_by: [EV-1735]
+- capability: diagnosis_codes
+  status: not-possible
+  findings: [BRATECA-M001]
+  verification: verified
+  supported_by: [EV-1734]
+- capability: diagnosis_codes_timestamped
+  status: not-possible
+  findings: [BRATECA-M001]
+  verification: verified
+  supported_by: [EV-1734]
+- capability: procedure_codes
+  status: not-possible
+  findings: [BRATECA-M001]
+  verification: verified
+  supported_by: [EV-1734]
+- capability: discharge_disposition
+  status: supported-with-caveat
+  code_pattern: ^HOSPITAL_DISCHARGE//.*
+  caveats: >-
+    The discharge motive as free text in each hospital's spelling (improved, transfer, death, evasion, ...).
+  findings: [BRATECA-L003, BRATECA-C001]
+  verification: verified
+  supported_by: [EV-1752]
+- capability: drg
+  status: not-possible
+  findings: [BRATECA-M001]
+  verification: verified
+  supported_by: [EV-1734]
+- capability: subject_is_person
+  status: supported-with-caveat
+  caveats: >-
+    A subject is a patient: Patient_ID within its hospital network (10 * Patient_ID + network). Patient_ID alone
+    is not a person.
+  findings: [BRATECA-E001, BRATECA-T005]
+  verification: verified
+  supported_by: [EV-1750, EV-1735]
+- capability: absolute_time
+  status: supported-with-caveat
+  caveats: >-
+    Calendar timestamps shifted 5 to 10 years forward per patient (years in the late 2020s and early 2030s).
+  findings: [BRATECA-T001]
+  verification: verified
+  supported_by: [EV-1734]
+- capability: time_of_day_resolution
+  status: supported-with-caveat
+  caveats: Timestamps with milliseconds, except hospital H10's discharges (dates).
+  findings: [BRATECA-T002]
+  verification: verified
+  supported_by: [EV-1752]
+- capability: end_of_record
+  status: supported-with-caveat
+  code_pattern: ^HOSPITAL_DISCHARGE//.*
+  caveats: >-
+    The discharge ends the stay, but lab results after it are kept, and nothing is known after it.
+  findings: [BRATECA-T002, BRATECA-L003]
+  verification: verified
+  supported_by: [EV-1752]
+- capability: creatinine
+  status: unknown
+  code_pattern: ^LAB//.*
+  caveats: >-
+    Labs are LAB//{exam name}//{unit}, Portuguese names without LOINC; the exam names are not in a public source.
+  findings: [BRATECA-C001]
+  verification: inferred
+  supported_by: [EV-1753]
+- capability: potassium
+  status: unknown
+  code_pattern: ^LAB//.*
+  caveats: >-
+    Labs are LAB//{exam name}//{unit}, Portuguese names without LOINC; the exam names are not in a public source.
+  findings: [BRATECA-C001]
+  verification: inferred
+  supported_by: [EV-1753]
+- capability: sodium
+  status: unknown
+  code_pattern: ^LAB//.*
+  caveats: >-
+    Labs are LAB//{exam name}//{unit}, Portuguese names without LOINC; the exam names are not in a public source.
+  findings: [BRATECA-C001]
+  verification: inferred
+  supported_by: [EV-1753]
+- capability: glucose
+  status: unknown
+  code_pattern: ^LAB//.*
+  caveats: >-
+    Labs are LAB//{exam name}//{unit}, Portuguese names without LOINC; the exam names are not in a public source.
+  findings: [BRATECA-C001]
+  verification: inferred
+  supported_by: [EV-1753]
+- capability: hemoglobin
+  status: unknown
+  code_pattern: ^LAB//.*
+  caveats: >-
+    Labs are LAB//{exam name}//{unit}, Portuguese names without LOINC; the exam names are not in a public source.
+  findings: [BRATECA-C001]
+  verification: inferred
+  supported_by: [EV-1753]
+- capability: platelets
+  status: unknown
+  code_pattern: ^LAB//.*
+  caveats: >-
+    Labs are LAB//{exam name}//{unit}, Portuguese names without LOINC; the exam names are not in a public source.
+  findings: [BRATECA-C001]
+  verification: inferred
+  supported_by: [EV-1753]
+- capability: wbc
+  status: unknown
+  code_pattern: ^LAB//.*
+  caveats: >-
+    Labs are LAB//{exam name}//{unit}, Portuguese names without LOINC; the exam names are not in a public source.
+  findings: [BRATECA-C001]
+  verification: inferred
+  supported_by: [EV-1753]
+- capability: bicarbonate
+  status: unknown
+  code_pattern: ^LAB//.*
+  caveats: >-
+    Labs are LAB//{exam name}//{unit}, Portuguese names without LOINC; the exam names are not in a public source.
+  findings: [BRATECA-C001]
+  verification: inferred
+  supported_by: [EV-1753]
+- capability: map
+  status: not-possible
+  caveats: No vital signs.
+  findings: [BRATECA-M001]
+  verification: verified
+  supported_by: [EV-1734]
+- capability: spo2
+  status: not-possible
+  caveats: No vital signs.
+  findings: [BRATECA-M001]
+  verification: verified
+  supported_by: [EV-1734]
+- capability: label_leak_families
+  status: supported-with-caveat
+  code_pattern: ^(MEDS_DEATH|HOSPITAL_DISCHARGE//.*)$
+  caveats: >-
+    The death label is a discharge motive: HOSPITAL_DISCHARGE//<óbito …> and MEDS_DEATH share the discharge time,
+    so exclude both families (and anything at or after the discharge) from inputs of mortality tasks.
+  findings: [BRATECA-L003]
+  verification: inferred
+  supported_by: [EV-1752]
+- capability: cohort_size_caveats
+  status: supported-with-caveat
+  caveats: >-
+    About 72,000 admissions of about 53,000 adults; only stays that ended within the nine-month window; in-hospital
+    mortality is low and depends on the motive mapping.
+  findings: [BRATECA-L002, BRATECA-Q002, BRATECA-L003]
+  verification: verified
+  supported_by: [EV-1734]

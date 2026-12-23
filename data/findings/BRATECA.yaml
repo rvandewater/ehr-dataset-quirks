@@ -1,0 +1,450 @@
+# Findings of one dataset. Schema: schema/finding.schema.json. Evidence records: data/evidence/. See AGENTS.md.
+dataset: BRATECA
+findings:
+- id: BRATECA-I001
+  title: Two PhysioNet releases; v1.1 changed only the access requirements
+  statement: >-
+    BRATECA 1.0 was published on 2022-05-13 (DOI 10.13026/cmab-j041) and 1.1 on 2022-07-14 (DOI 10.13026/ay8n-qf21,
+    latest-version DOI 10.13026/v8a6-mr20). The only release note of 1.1 is that the access requirements were updated
+    ('Access to the dataset now requires approval by the data contributors'); its data description, methods and
+    ethics text are the same as 1.0's. The public pages list no file changes, but the file lists are login-gated,
+    so file identity between the two versions is not confirmed by a public source.
+  scope: dataset
+  dataset_version: '1.1'
+  tags: ['identity:version-change']
+  severity: info
+  supported_by: [EV-1732, EV-1733]
+  related:
+  - {id: BRATECA-I002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-19'
+- id: BRATECA-I002
+  title: >-
+    Access: credentialed DUA in v1.0; since v1.1 contributor review, each study approved by the data contributors
+  statement: >-
+    BRATECA 1.0 is 'Credentialed Access' (PhysioNet Credentialed Health Data License and Use Agreement 1.5.0, CITI
+    Data or Specimens Only Research). Version 1.1 is 'Contributor Review': 'users must have individual studies reviewed
+    by the contributor' (PhysioNet Contributor Review Health Data License and Use Agreement 1.5.0, same training).
+    New users can request only the latest version, so a benchmark built on BRATECA depends on an approved study.
+  scope: dataset
+  dataset_version: '1.1'
+  tags: ['identity:access']
+  severity: medium
+  supported_by: [EV-1732, EV-1733]
+  verification: verified
+  date_checked: '2026-12-19'
+- id: BRATECA-T001
+  title: >-
+    The paper says dates are shifted per admission; the release shifts them per patient, so a patient's admissions
+    share a timeline
+  statement: >-
+    The paper (section 4.2) says the dates of each admission were shifted 5 to 10 years forward by one offset and
+    that multiple admissions of a patient 'may not be in chronological order and do not maintain any sort of temporal
+    relation'. NoHarm's date anonymizer draws one offset (260 to 521 whole weeks) per Patient_ID instead and applies
+    it to every date, birth included. The release agrees with the notebook: per the BRATECA_MEDS README, every patient's
+    admissions fall within 271 days of each other, the extraction window, and of 19,090 consecutive stays of a patient
+    14,064 start within 30 days of the previous discharge. A patient's admissions keep their order and spacing,
+    so readmission and history tasks are possible within the window; following the paper discards them. Patient_ID
+    identifies a patient only within a hospital network (BRATECA-T005).
+  scope: dataset
+  dataset_version: '1.0'
+  tables: [B1_Admission, B1_Exam, B1_Prescription, B1_PrescriptionItem, B1_ClinicalNote]
+  tags: ['time:date-shifted', 'quality:documentation-drift']
+  severity: medium
+  affects_tasks: [readmission]
+  mitigation: >-
+    Build patient timelines from Patient_ID within its network, as BRATECA_MEDS does; do not rely on the paper's
+    description.
+  supported_by: [EV-1735, EV-1754]
+  contradicted_by: [EV-1734]
+  related:
+  - {id: BRATECA-T005, relation: related_to}
+  - {id: BRATECA-E001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-20'
+- id: BRATECA-L001
+  title: >-
+    About 1.4 admissions per patient: splitting admissions at random puts one patient in train and test
+  statement: >-
+    BRATECA has 73,040 admissions of 52,973 patients (paper). A random split of admissions puts admissions of one
+    patient into different splits, and so does a split keyed on Patient_ID alone across hospital networks, which
+    merges different people (BRATECA-T005). BRATECA_MEDS makes the patient, Patient_ID within its network, the subject,
+    so MEDS-Extract's split of subjects keeps a patient's admissions in one split. A conversion that makes admissions
+    subjects must group its split by patient.
+  scope: dataset
+  dataset_version: '1.0'
+  etl_version: HEAD (commit 5ed67c3)
+  observed_in: [BRATECA_MEDS@HEAD]
+  tables: [B1_Admission]
+  tags: ['leakage:split', 'structure:stay-definition']
+  severity: high
+  mitigation: >-
+    Keep the ETL's subject_splits.parquet; to re-split, split subjects (patients), not admissions.
+  supported_by: [EV-1734, EV-1735, EV-1736]
+  related:
+  - {id: BRATECA-T001, relation: related_to}
+  - {id: BRATECA-T005, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-20'
+- id: BRATECA-L002
+  title: >-
+    Cohort selected on the end of the stay: only admissions that began and ended in a nine-month window, with a
+    prescription
+  statement: >-
+    Per the paper, only admissions 'which both began and ended during a delimited time period of nine months' (2020-2021,
+    exact window withheld) were extracted, and only admissions with prescriptions, because NoHarm's database is
+    centred on prescriptions and its prescription tables were used to keep adults from the desired wards. The published
+    (redacted) extraction SQL filters on the admission date and the prescription dates, both windows redacted, and
+    on segment 1; it has no condition on the discharge date. If the paper is right, long stays and stays that crossed
+    the window's edges are missing, which biases length-of-stay and outcome rates downwards; either way patients
+    without a prescription are absent.
+  scope: dataset
+  dataset_version: '1.0'
+  tables: [B1_Admission]
+  tags: ['leakage:cohort-selection', 'missing:partial-cohort']
+  severity: high
+  affects_tasks: [length_of_stay/hospital, mortality/in_hospital]
+  mitigation: >-
+    Report results as conditional on a completed stay within the window; do not compare length-of-stay or mortality
+    rates with unselected cohorts.
+  supported_by: [EV-1734, EV-1737]
+  verification: verified
+  date_checked: '2026-12-20'
+- id: BRATECA-M001
+  title: 'Five tables only: no diagnoses, procedures, vital signs, ICU stays or transfers'
+  statement: >-
+    BRATECA has five tables: Admission (demographics, admission and discharge), Exam (laboratory results), Prescription
+    (headers with ward categories and NoHarm scores), Prescription Item (prescribed items, pharmacist interventions)
+    and Clinical Note. There are no diagnosis or procedure codes, no vital signs or flowsheets, no ICU or ward stay
+    times (ward categories are flags on prescriptions), no microbiology and no administration records. Phenotypes,
+    comorbidities and ICU or vital-sign tasks cannot be defined.
+  scope: dataset
+  dataset_version: '1.0'
+  tags: ['missing:table', 'missing:modality', 'missing:concept-absent']
+  severity: medium
+  affects_tasks: [new_diagnosis, disease_progression, icu_transfer, length_of_stay/icu, mortality/in_icu, abnormal_lab/vital]
+  supported_by: [EV-1734]
+  verification: verified
+  date_checked: '2026-12-19'
+- id: BRATECA-M002
+  title: >-
+    Clinical notes: the paper counts 2.8 million, the release ships only an incomplete demo file
+  statement: >-
+    The paper reports 2,849,572 clinical notes, but the release notes (version 0.9, repeated unchanged on 1.0 and
+    1.1) say the dataset 'includes an incomplete version of the clinical notes (B1_ClinicalNote_demo.csv)' and that
+    the full set 'will be released in future'; no later note says it was. Studies that cite BRATECA for its notes
+    may have used another release.
+  scope: dataset
+  dataset_version: '1.1'
+  tables: [B1_ClinicalNote]
+  tags: ['missing:modality', 'quality:documentation-drift']
+  severity: medium
+  supported_by: [EV-1733, EV-1734]
+  related:
+  - {id: BRATECA-E002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-19'
+- id: BRATECA-L003
+  title: 'Death is a discharge motive only: in-hospital deaths, many spellings, no follow-up'
+  statement: >-
+    Death is recorded only as the Discharge_Motive of the admission ('Mortality prediction can use discharge information
+    as mortality annotation'); there is no death date of its own and no registry link, so deaths after discharge
+    are unknown. The motives are free text from each hospital: BRATECA_MEDS writes MEDS_DEATH for a motive that
+    begins with 'óbito' (14 spellings, 2,208 admissions of 2,207 patients in 1.0) and excludes motives of a mother's
+    discharge that mention a fetal or newborn death. The paper's mortality rate of 6.5% (of patients) is not reproduced
+    by these counts.
+  scope: dataset
+  dataset_version: '1.0'
+  etl_version: HEAD (commit 5ed67c3)
+  observed_in: [BRATECA_MEDS@HEAD]
+  tables: [B1_Admission]
+  tags: ['leakage:death-source', 'missing:death-followup', 'coding:free-text']
+  severity: medium
+  affects_tasks: [mortality]
+  supported_by: [EV-1734, EV-1738]
+  verification: verified
+  date_checked: '2026-12-20'
+- id: BRATECA-T002
+  title: 'One hospital records discharges as dates at 00:00: stays end before they begin'
+  statement: >-
+    Hospital H10 writes every discharge as a date at 00:00:00, and no other hospital has a discharge at midnight
+    (BRATECA_MEDS README). Taken at face value, 1,776 of H10's stays end before their admission. The ETL places
+    a discharge at exactly midnight at 23:59:59 of its date; events after discharge (2.8% of lab results, mostly
+    within a week) are kept.
+  scope: dataset
+  dataset_version: '1.0'
+  etl_version: HEAD (commit 5ed67c3)
+  observed_in: [BRATECA_MEDS@HEAD]
+  tables: [B1_Admission]
+  tags: ['time:date-only', 'time:placeholder-timestamps', 'quality:events-outside-stay']
+  severity: medium
+  affects_tasks: [length_of_stay/hospital, mortality/in_hospital]
+  mitigation: >-
+    Use BRATECA_MEDS (end-of-day discharge), or treat H10 discharges as dates; do not end windows at an H10 discharge
+    time.
+  supported_by: [EV-1739]
+  verification: verified
+  date_checked: '2026-12-20'
+- id: BRATECA-T003
+  title: >-
+    Ages are exact, and 2.5% of admissions are of patients under 18 in a cohort described as adult
+  statement: >-
+    Birth_Date is shifted with the patient's other dates (BRATECA-T001), so ages at admission are as recorded: the
+    median is 52 (the paper reports 54 for patients). Per the BRATECA_MEDS README, 2.5% of the admissions of 1.0
+    are of patients younger than 18, although the paper describes the cohort as adults, and one birth date falls
+    after its admission.
+  scope: dataset
+  dataset_version: '1.0'
+  tables: [B1_Admission]
+  tags: ['quality:documentation-drift']
+  severity: low
+  mitigation: Filter on age at admission when an adult cohort is needed.
+  supported_by: [EV-1740, EV-1734]
+  verification: verified
+  date_checked: '2026-12-20'
+- id: BRATECA-Q001
+  title: >-
+    Unquoted commas and line breaks split CSV records: the files cannot be read as released by polars
+  statement: >-
+    The release quotes a field only when it holds a double quote, so commas and line breaks inside two columns split
+    their records: 4 records of B1_Admission (Discharge_Motive) and 12 of B1_PrescriptionItem (Time; 8 of them split
+    by line breaks, leaving 52 blank lines). Polars' CSV reader, used by MEDS-Extract, stops at the first; a lenient
+    reader that truncates or pads rows shifts fields silently. BRATECA_MEDS repairs the records in a pre-stage and
+    stops on a split it cannot explain.
+  scope: dataset
+  dataset_version: '1.0'
+  etl_version: HEAD (commit 5ed67c3)
+  observed_in: [BRATECA_MEDS@HEAD]
+  tables: [B1_Admission, B1_PrescriptionItem]
+  tags: ['quality:known-errors']
+  severity: medium
+  supported_by: [EV-1741, EV-1742]
+  verification: verified
+  date_checked: '2026-12-20'
+- id: BRATECA-M003
+  title: Half of the prescription items have no name, and the release has no drug identifier
+  statement: >-
+    The extraction query selects NoHarm's drug id (fkmedicamento) with the drug name, but the released Prescription
+    Item table has only Drug_Name; 47.5% of the items of 1.0 have none (BRATECA_MEDS README), so they cannot be
+    identified and BRATECA_MEDS leaves them out. Hospital H10's items also have no Allergy flag. Drug-exposure features
+    and counts are incomplete in a way that varies by hospital.
+  scope: dataset
+  dataset_version: '1.0'
+  etl_version: HEAD (commit 5ed67c3)
+  observed_in: [BRATECA_MEDS@HEAD]
+  tables: [B1_PrescriptionItem]
+  tags: ['missing:concept-absent', 'missing:etl-dropped', 'coding:local-ids']
+  severity: medium
+  supported_by: [EV-1743, EV-1734, EV-1744]
+  verification: verified
+  date_checked: '2026-12-20'
+- id: BRATECA-C001
+  title: >-
+    No standard vocabulary: exams, drugs, routes and discharge motives are Portuguese names as each hospital spells
+    them
+  statement: >-
+    The release has no ICD, ATC, LOINC or other standard code: exams are names from NoHarm's exam segments, items
+    are drug names (with strengths), routes and discharge motives are free text, all in Portuguese and spelled differently
+    across the 10 hospitals (BRATECA_MEDS strips padded names: 5,419 exam names and 144,946 item names in 1.0).
+    Codes therefore do not match other datasets, and the ETL's suMEDS rules are empty. Cross-dataset tasks need
+    a mapping that does not exist publicly.
+  scope: dataset
+  dataset_version: '1.0'
+  tables: [B1_Exam, B1_PrescriptionItem, B1_Admission]
+  tags: ['coding:free-text', 'coding:standard-vocab', 'coding:local-ids']
+  severity: medium
+  affects_tasks: [abnormal_lab]
+  supported_by: [EV-1745, EV-1746, EV-1747]
+  verification: verified
+  date_checked: '2026-12-19'
+- id: BRATECA-C002
+  title: Doses have no unit, and weight and height have no documented unit
+  statement: >-
+    Dosage ('Dosage of each administration') and Normalized_Dosage ('Dose converted to a single numerical unit')
+    carry no unit, and the extraction query selects no unit for them (pm.dose, pm.doseconv). Weight and Height have
+    no unit in the dictionary; BRATECA_MEDS reads them as kg and cm from their ranges. Doses can be compared only
+    within one item, and only if Normalized_Dosage's unit is the same for all its rows, which no source states.
+  scope: dataset
+  dataset_version: '1.0'
+  tables: [B1_PrescriptionItem, B1_Admission]
+  tags: ['missing:units']
+  severity: low
+  supported_by: [EV-1734, EV-1743]
+  verification: verified
+  date_checked: '2026-12-19'
+- id: BRATECA-T004
+  title: >-
+    Prescriptions, not administrations: items carry the prescription's time and a typed schedule
+  statement: >-
+    BRATECA has no administration record. A prescription item has no time of its own: its Time column is 'Time each
+    dose is to be administered', typed as text, and BRATECA_MEDS times the item at its prescription's Prescription_Date.
+    Pharmacist interventions have their own date. A drug event means 'prescribed then', not 'given then'.
+  scope: dataset
+  dataset_version: '1.0'
+  tables: [B1_Prescription, B1_PrescriptionItem]
+  tags: ['time:resolution', 'missing:concept-absent']
+  severity: medium
+  supported_by: [EV-1734, EV-1748]
+  verification: verified
+  date_checked: '2026-12-19'
+- id: BRATECA-I003
+  title: Hospitals and wards are pseudonymous labels; ward categories are flags on prescriptions
+  statement: >-
+    Hospital_ID values are labels, and ward names were replaced by generated categories (publicly funded, intensive
+    care, obstetrics, COVID-19, surgical, emergency, ambulatory), made with a healthcare professional, to prevent
+    hospital identification. They are flags on each prescription header, and a prescription can be in several or
+    none; there is no ward stay or transfer. Site effects can be modelled by Hospital_ID but not linked to a real
+    site.
+  scope: dataset
+  dataset_version: '1.0'
+  tables: [B1_Prescription]
+  tags: ['leakage:deid-artefact', 'structure:stay-definition']
+  severity: low
+  supported_by: [EV-1734]
+  verification: verified
+  date_checked: '2026-12-19'
+- id: BRATECA-Q002
+  title: >-
+    The release has fewer admissions than the paper reports, and Patient_ID does not count patients
+  statement: >-
+    The paper reports 73,040 admissions of 52,973 patients; the 1.0 files hold 72,085 admissions (BRATECA_MEDS README).
+    Their 52,785 distinct Patient_ID values are not the patients, because Patient_ID is unique only within a hospital
+    network (BRATECA-T005); counted within their network they are 52,995. Cohort sizes quoted from the paper do
+    not match what a build produces.
+  scope: dataset
+  dataset_version: '1.0'
+  tables: [B1_Admission]
+  tags: ['quality:documentation-drift']
+  severity: low
+  supported_by: [EV-1734, EV-1749, EV-1735]
+  verification: verified
+  date_checked: '2026-12-20'
+- id: BRATECA-E001
+  title: >-
+    BRATECA_MEDS: a subject is a patient (10 * Patient_ID + network), with admission_id on every event
+  statement: >-
+    BRATECA_MEDS sets subject_id = 10 * Patient_ID + network (1: H1 to H7, 2: H8, 3: H9, 4: H10; BRATECA-T005) and
+    writes admission_id on every event but MEDS_BIRTH, SEX and SKIN_COLOR, hospital_id on HOSPITAL_ADMISSION and
+    PRESCRIPTION, and prescription_id on prescription events. Its pre-stage checks that every hospital is in its
+    network table and that each admission is recorded under one patient; MEDS-Extract splits the subjects. Demographics
+    are static (a patient with two recorded values gets both), weight and height sit at admission, and MEDS_BIRTH
+    is the released birth date. An unpublished first version made each admission a subject (DESIGN.md).
+  scope: etl
+  dataset_version: '1.0'
+  etl_version: HEAD (commit 5ed67c3)
+  observed_in: [BRATECA_MEDS@HEAD]
+  tags: ['etl:design-choice', 'structure:stay-definition']
+  severity: info
+  supported_by: [EV-1750, EV-1735, EV-1736, EV-1760]
+  related:
+  - {id: BRATECA-T001, relation: related_to}
+  - {id: BRATECA-T005, relation: related_to}
+  - {id: BRATECA-L001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-20'
+- id: BRATECA-E002
+  title: Free text is left out by default; the opt-in spec BRATECA_with_text converts it
+  statement: >-
+    The default spec extracts no free text: the items' Note, Time and (Intervention)_Note, and the clinical notes.
+    The opt-in spec BRATECA_with_text adds them as text_value (<KIND>_NOTE, <KIND>_SCHEDULE, PHARMACIST_INTERVENTION_NOTE,
+    CLINICAL_NOTE//<position>). BRATECA documents name removal only for the clinical notes (a Bi-LSTM-CRF model
+    with recall 0.95), so names may remain in any of these texts.
+  scope: etl
+  dataset_version: '1.0'
+  etl_version: HEAD (commit 5ed67c3)
+  observed_in: [BRATECA_MEDS@HEAD]
+  tags: ['etl:design-choice', 'missing:etl-dropped', 'leakage:deid-artefact']
+  severity: low
+  supported_by: [EV-1751, EV-1734]
+  related:
+  - {id: BRATECA-M002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-20'
+- id: BRATECA-S001
+  title: Not in MEDS-DEV
+  statement: >-
+    MEDS-DEV (commit ec07466) has no BRATECA dataset entry, so no task lists it and no predicates exist; any task
+    port starts from the ETL's codes (data/task_support/BRATECA.yaml).
+  scope: meds-dev
+  dataset_version: '1.0'
+  etl_version: HEAD (commit 5ed67c3)
+  observed_in: [BRATECA_MEDS@HEAD]
+  tags: ['meds-dev:task-support']
+  severity: info
+  supported_by: [EV-0911]
+  verification: verified
+  date_checked: '2026-12-20'
+- id: BRATECA-T005
+  title: >-
+    Patient_ID is unique only within a hospital network: an id that H8, H9 or H10 shares with another hospital is
+    a different person
+  statement: >-
+    Per the BRATECA_MEDS README, a Patient_ID recorded by two of hospitals H1 to H7 gives the same birth date for
+    98-100% of the ids each pair shares, while one that H9 or H10 shares with any other hospital never does; H8
+    shares none. Patient_ID is therefore a number per hospital network, and a timeline, count or split keyed on
+    Patient_ID alone merges different people. Keyed by network, 1.0 has 52,995 patients (the paper reports 52,973;
+    there are 52,785 distinct Patient_ID values). Every row of an admission is at a hospital of its network, including
+    the 39,590 prescriptions written at another hospital than the admission's. The release does not document this.
+  scope: dataset
+  dataset_version: '1.0'
+  tables: [B1_Admission, B1_Exam, B1_Prescription, B1_PrescriptionItem, B1_ClinicalNote]
+  tags: ['structure:stay-definition', 'missing:linkage', 'coding:local-ids']
+  severity: high
+  affects_tasks: [readmission]
+  mitigation: >-
+    Key patients by hospital network and Patient_ID; BRATECA_MEDS uses 10 * Patient_ID + network (1: H1 to H7, 2:
+    H8, 3: H9, 4: H10).
+  supported_by: [EV-1735, EV-1755]
+  related:
+  - {id: BRATECA-T001, relation: related_to}
+  - {id: BRATECA-L001, relation: related_to}
+  - {id: BRATECA-Q002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-20'
+- id: BRATECA-M004
+  title: Laboratory results are only the exam types configured in NoHarm's exam segment (66 names)
+  statement: >-
+    The exam extract joins each result to NoHarm's segment exam list (segmentoexame, on the exam type), so only
+    exam types configured for its prescription review are released: 66 exam names in 1.0 (BRATECA_MEDS README).
+    A lab that is absent from a stay may have been done but not tracked, and lab features and abnormal-lab tasks
+    are limited to these exams.
+  scope: dataset
+  dataset_version: '1.0'
+  tables: [B1_Exam]
+  tags: ['missing:concept-absent']
+  severity: medium
+  affects_tasks: [abnormal_lab]
+  supported_by: [EV-1745, EV-1756, EV-1757]
+  verification: inferred
+  date_checked: '2026-12-20'
+- id: BRATECA-M005
+  title: Aggregated and reconciliation prescriptions are left out by the extraction query
+  statement: >-
+    Every extract keeps only prescriptions of segment 1 whose agregada and concilia are null. The release does not
+    document these columns; read as Portuguese, they mark aggregated prescriptions and medication reconciliation
+    (conciliação), so medications recorded at reconciliation, such as home medications, are probably absent. A drug
+    missing from a patient's items may still have been taken.
+  scope: dataset
+  dataset_version: '1.0'
+  tables: [B1_Prescription, B1_PrescriptionItem]
+  tags: ['missing:concept-absent', 'missing:partial-cohort']
+  severity: low
+  supported_by: [EV-1737]
+  verification: inferred
+  date_checked: '2026-12-20'
+- id: BRATECA-Q003
+  title: A prescription item with several pharmacist interventions is on several rows
+  statement: >-
+    The item extract left-joins the interventions to the items, so an item is on one row per intervention: per the
+    BRATECA_MEDS README, 42,516 items of 1.0 are on 101,010 rows. Counting rows overcounts prescribed items. BRATECA_MEDS
+    writes each item's event once (identical events are merged) and each intervention as its own event.
+  scope: dataset
+  dataset_version: '1.0'
+  etl_version: HEAD (commit 5ed67c3)
+  observed_in: [BRATECA_MEDS@HEAD]
+  tables: [B1_PrescriptionItem]
+  tags: ['quality:known-errors']
+  severity: low
+  supported_by: [EV-1758, EV-1759]
+  verification: verified
+  date_checked: '2026-12-20'

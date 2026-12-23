@@ -1,0 +1,192 @@
+# Dataset profile. Schema: schema/dataset.schema.json. See AGENTS.md.
+id: BRATECA
+name: >-
+  BRATECA (Brazilian Tertiary Care Dataset): a Clinical Information Dataset for the Portuguese Language, version
+  1.1
+summary: >-
+  BRATECA holds the admissions of adults with a prescription at 10 hospitals in two Brazilian states during nine
+  months of 2020-2021, collected and deidentified by the Institute for AI in Healthcare (NoHarm.ai): admissions
+  with demographics and discharge motive, laboratory results, prescription headers with ward categories and NoHarm
+  scores, prescription items with pharmacist interventions, and clinical notes (a demo only in the release). Dates
+  are shifted 5 to 10 years per patient (the paper says per admission), and Patient_ID is unique only within a
+  hospital network; the MEDS ETL makes each patient, keyed by network, a subject. There are no diagnoses, procedures, vital signs or ICU stays; codes are
+  Portuguese names without a standard vocabulary; death is a discharge motive only. Version 1.1 changed only the
+  access, to contributor review.
+identity:
+  host: PhysioNet
+  landing_page: https://physionet.org/content/brateca/1.1/
+  access: >-
+    PhysioNet contributor review (since 1.1): credentialed account, CITI Data or Specimens Only Research training,
+    PhysioNet Contributor Review Health Data Use Agreement 1.5.0, and review of each study by the data contributors.
+    Version 1.0 was credentialed access (PhysioNet Credentialed Health Data Use Agreement 1.5.0).
+  licence: >-
+    PhysioNet Contributor Review Health Data License 1.5.0 (1.0 PhysioNet Credentialed Health Data License 1.5.0)
+  latest_version: '1.1'
+  latest_version_date: '2022-07-14'
+  version_verified_from: https://physionet.org/content/brateca/1.1/
+  doi: 10.13026/ay8n-qf21
+  doi_latest: 10.13026/v8a6-mr20
+  population: >-
+    Adults (18 or older, per the paper; 2.5% of the admissions of 1.0 are of patients under 18) with at least one
+    prescription, from selected wards, whose admission began and ended within a nine-month window of 2020-2021.
+  sites: >-
+    10 hospitals in two Brazilian states (labels H1 to H10; ward names replaced by generated categories).
+  years: >-
+    A nine-month window of 2020-2021 (not specified); dates shifted 5 to 10 years forward per patient.
+  sizes: >-
+    73,040 admissions of 52,973 patients, 2,374,807 laboratory results, 519,318 prescriptions and 2,849,572 clinical
+    notes (paper). The 1.0 files hold 72,085 admissions of 52,995 patients (Patient_ID within its hospital network)
+    per the ETL README, and only a demo of the notes.
+  sizes_source: https://aclanthology.org/2022.lrec-1.602.pdf
+version_history:
+- version: '1.1'
+  date: '2022-07-14'
+  changes: >-
+    Access requirements updated: access now requires approval by the data contributors (contributor review). No
+    data change is listed.
+  source: https://physionet.org/content/brateca/1.1/
+- version: '1.0'
+  date: '2022-05-13'
+  changes: >-
+    First published version: Admission, Exam, Prescription and Prescription Item tables and an incomplete demo of
+    the clinical notes (B1_ClinicalNote_demo.csv; release note of version 0.9).
+  source: https://physionet.org/content/brateca/1.0/
+structure_time: >-
+  Five CSV tables keyed by Hospital_ID, Patient_ID and Admission_ID (numeric ids, consistent across tables; Patient_ID
+  is unique only within a hospital network):
+  B1_Admission (one row per admission: birth date, admission and discharge timestamps, skin colour, sex, weight,
+  height, discharge motive), B1_Exam (exam name, timestamp, numeric value, unit), B1_Prescription (Prescription_ID,
+  prescription, expiration and pharmacy-assessment timestamps, seven ward-category flags, NoHarm score and counts),
+  B1_PrescriptionItem (drug name, dose, normalised dose, daily frequency, route, typed schedule, source kind, suspension
+  date, solution fields, allergy, pharmacist intervention with date, status, motive and note) and B1_ClinicalNote
+  (note date, text, notetaker position; demo only). Times are timestamps with milliseconds, shifted 5 to 10 years
+  per patient; one hospital writes discharges as dates. No ward stay, ICU or administration times.
+coding_systems: >-
+  None standard. Exams are NoHarm exam-segment names with units as recorded; items are drug, solution, procedure
+  and diet names (Portuguese, with strengths) without a drug id; routes, discharge motives and notetaker positions
+  are free text; sex and skin colour (IBGE-style raça/cor) are short labels. No ICD, ATC or LOINC.
+etl:
+  repo: https://github.com/rvandewater/BRATECA_MEDS
+  version_read: HEAD (no release yet; the first public commit)
+  commit_read: 5ed67c383952094885eb40bbae1dcde475c131cd
+  release_date: null
+  builds_on: >-
+    MEDS-Extract >= 0.9.2 (config-only MESSY spec, meds-extract-run spec=BRATECA) with a brateca_pre_meds pre-stage
+    (CSV repair, id checks) and suMEDS post-stages (empty rules)
+  also_read: The opt-in spec BRATECA_with_text at the same commit (free text and clinical notes).
+  tables_mapped: [B1_Admission, B1_Exam, B1_Prescription, B1_PrescriptionItem, B1_ClinicalNote_demo (opt-in spec
+      only)]
+  tables_not_mapped: []
+  notes: >-
+    subject_id = 10 * Patient_ID + network (1: H1 to H7, 2: H8, 3: H9, 4: H10); admission_id on every event but the
+    static ones. B1_Admission: MEDS_BIRTH, static SEX//{sex} and SKIN_COLOR//{colour}, HOSPITAL_ADMISSION
+    (hospital_id), WEIGHT (kg) and HEIGHT (cm) at admission, HOSPITAL_DISCHARGE//{motive}, MEDS_DEATH
+    for motives beginning with óbito; a discharge at exactly 00:00 is placed at 23:59:59. B1_Exam: LAB//{exam}//{unit
+    or UNK}. B1_Prescription: PRESCRIPTION (value NoHarm score), WARD//{category}, PHARMACY_ASSESSMENT. B1_PrescriptionItem:
+    {MEDICATION|SOLUTION|PROCEDURE|DIET}//{name} at the prescription time (value Normalized_Dosage; dose, daily_frequency,
+    route), {KIND}_SUSPENSION//{name}, ALLERGY//{KIND}//{name}, PHARMACIST_INTERVENTION//{motive} (text: status
+    letter). Items without a name are left out. Free text only in BRATECA_with_text.
+  other_routes: []
+meds_dev: null
+citations:
+- key: PhysioNet-brateca-1.1
+  role: dataset
+  required: true
+  text: >-
+    Dias, H., & Ulbrich, A. H. D. P. dos S. (2022). BRATECA (Brazilian Tertiary Care Dataset): a Clinical Information
+    Dataset for the Portuguese Language (version 1.1). PhysioNet. https://doi.org/10.13026/ay8n-qf21
+  source: https://physionet.org/content/brateca/1.1/
+  bibtex: |
+    @article{PhysioNet-brateca-1.1,
+      author = {Dias, Henrique and Ulbrich, Ana Helena Dias Pereira dos Santos},
+      title = {{BRATECA (Brazilian Tertiary Care Dataset): a Clinical Information Dataset for the Portuguese Language}},
+      journal = {{PhysioNet}},
+      year = {2022},
+      month = jul,
+      note = {Version 1.1},
+      doi = {10.13026/ay8n-qf21},
+      url = {https://doi.org/10.13026/ay8n-qf21}
+    }
+- key: consoli2022brateca
+  role: paper
+  required: true
+  text: >-
+    Consoli, B., dos Santos, H. D. P., Ulbrich, A. H. D. P. S., Vieira, R., & Bordini, R. H. (2022). BRATECA (Brazilian
+    Tertiary Care Dataset): a Clinical Information Dataset for the Portuguese Language. Proceedings of the Language
+    Resources and Evaluation Conference (LREC 2022), 5609-5616. https://aclanthology.org/2022.lrec-1.602
+  source: >-
+    https://github.com/noharm-ai/brateca/blob/c088600f9c1b4d7e561cd22922b2ecc0d90e54a1/consoli2022brateca.bib
+  bibtex: |
+    @inproceedings{consoli2022brateca,
+      author = {Consoli, Bernardo and dos Santos, Henrique D. P. and Ulbrich, Ana Helena D. P. S. and Vieira, Renata and Bordini, Rafael H.},
+      title = {{BRATECA (Brazilian Tertiary Care Dataset): a Clinical Information Dataset for the Portuguese Language}},
+      booktitle = {Proceedings of the Language Resources and Evaluation Conference},
+      year = {2022},
+      address = {Marseille, France},
+      publisher = {European Language Resources Association},
+      pages = {5609--5616},
+      url = {https://aclanthology.org/2022.lrec-1.602}
+    }
+- key: pollard2026physionet
+  role: platform
+  required: true
+  text: >-
+    Pollard, T., Moody, B. E., Lehman, L., Gow, B., Fernandes, C., Xie, C., Johnson, A., Mark, R. G., & Heldt, T.
+    (2026). PhysioNet as a global platform for biomedical research. Nature Health. https://doi.org/10.1038/s44360-026-00096-z
+  source: https://physionet.org/content/brateca/1.1/
+  bibtex: |
+    @article{pollard2026physionet,
+      author = {Pollard, Tom and Moody, Benjamin E. and Lehman, Li-wei and Gow, Brian and Fernandes, Chrystinne and Xie, Chen and Johnson, Alistair and Mark, Roger G. and Heldt, Thomas},
+      title = {{PhysioNet as a global platform for biomedical research}},
+      journal = {{Nature Health}},
+      year = {2026},
+      doi = {10.1038/s44360-026-00096-z}
+    }
+issue_log: []
+not_affected:
+- tag: time:relative-time
+  statement: Times are shifted calendar timestamps (5 to 10 years forward), not offsets from admission.
+  supported_by: [EV-1734]
+- tag: missing:mixed-units
+  statement: >-
+    In the MEDS build each lab code has one unit, because the unit is the code's last part (LAB//<exam>//<unit>);
+    MEDS-Extract fails if a code has two.
+  supported_by: [EV-1753]
+gaps:
+- what: >-
+    Whether the files of 1.1 are byte-identical to 1.0's: the file lists are login-gated, and only 1.0 was read
+    by the ETL.
+  tried: [PhysioNet 1.0 and 1.1 pages]
+- what: >-
+    Whether the full clinical notes were ever released (the 0.9 release note promises them; no later note mentions
+    them).
+  tried: [PhysioNet 1.0 and 1.1 release notes, noharm-ai/brateca README]
+- what: >-
+    The exact nine-month window, whether the discharge had to fall in it (the published SQL filters on admission and
+    prescription dates only), the ward-selection rule (segment 1), what agregada and concilia mark, and why the 1.0
+    files hold fewer admissions than the paper reports.
+  tried: [paper sections 3 and 4.1, redacted extraction SQL]
+- what: >-
+    The meaning of the pharmacist intervention status letters (a, n, j, x, s, 0), of Prescription_Score's scale,
+    and the unit of Normalized_Dosage; NoHarm's application code is not public.
+  tried: [paper Table 2, noharm-ai/database schema, GitHub search of noharm-ai]
+- what: >-
+    Exam and drug names are not in a public source, so task-support code patterns for specific labs cannot be given.
+  tried: [paper, PhysioNet pages, ETL configuration]
+sources_read:
+- {url: 'https://physionet.org/content/brateca/1.1/', type: landing-page, note: 'PhysioNet BRATECA 1.1 (release
+    notes, access policy, licence)'}
+- {url: 'https://physionet.org/content/brateca/1.0/', type: landing-page, note: 'PhysioNet BRATECA 1.0 (release
+    notes, data description, methods)'}
+- {url: 'https://aclanthology.org/2022.lrec-1.602.pdf', type: paper, note: 'Consoli et al. 2022, LREC (full text;
+    Table 2 is the column dictionary)'}
+- url: https://github.com/noharm-ai/brateca/tree/c088600f9c1b4d7e561cd22922b2ecc0d90e54a1
+  type: code
+  note: >-
+    NoHarm's BRATECA repository (README, redacted extraction SQL, date anonymizer notebook, citation)
+- {url: 'https://github.com/rvandewater/BRATECA_MEDS/tree/5ed67c383952094885eb40bbae1dcde475c131cd', type: code,
+  note: 'BRATECA_MEDS at the commit read (spec, pre-stage, README, DESIGN.md, opt-in spec)'}
+- url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/tree/ec074667122d11295a34cf8743fd713b45f00a81/src/MEDS_DEV/datasets
+  type: code
+  note: MEDS-DEV dataset entries (BRATECA absent)
