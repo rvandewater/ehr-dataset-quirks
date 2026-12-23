@@ -29,7 +29,7 @@ landing pages, papers, issues). No patient data was read to produce it, and none
 | `data/checklist.yaml`, `data/links.yaml`, `data/gaps.yaml`, `data/shared_citations.yaml` | Porting checklist, cross-dataset links, site-wide gaps, shared citations. |
 | `schema/` | JSON Schemas for findings, evidence, profiles, task support, tags and authoring guides. |
 | `scripts/` | `normalize.py`, `validate.py`, `generate.py`, `extract_meds_dev.py` (and `model.py`, `common.py`). |
-| `docs/` | The site sources. Everything is generated except `docs/sources/method.md`, `docs/graph/visual.md`, `docs/javascripts/` and `docs/stylesheets/`. |
+| `docs/` | The site sources. Everything is generated (and git-ignored) except `docs/sources/method.md`, `docs/graph/visual.md`, `docs/javascripts/` and `docs/stylesheets/`. |
 | `zensical.toml` | Site configuration. The `nav` block between the `GENERATED NAV` markers is generated. |
 | `AGENTS.md` | Schema, graph vocabulary, and how to add or verify a finding. |
 
@@ -47,11 +47,14 @@ uv run zensical build --clean    # static site in site/
 ```
 
 `generate.py` refuses to write if the graph is inconsistent (an edge to a missing node, a finding without
-evidence). `uv run scripts/generate.py --check` exits non-zero if the generated files are out of date.
+evidence). `uv run scripts/generate.py --check` exits non-zero if the committed outputs (`references.bib`, the
+`zensical.toml` nav) are out of date.
 `uv run scripts/validate.py --check-links` also requests every evidence URL (slow).
 
-Generated files are kept in the repository so that the site can be read on GitHub and built with nothing but
-Zensical. Do not edit them: edit `data/` and regenerate.
+The pages and exports under `docs/` are build products: they are git-ignored and CI regenerates them before every
+build, so a change to one dataset's data files touches only those files in a pull request. Run
+`uv run scripts/generate.py` before previewing the site or reading `docs/api/` locally. `references.bib` and the
+`zensical.toml` nav are still committed. Do not edit generated files: edit `data/` and regenerate.
 
 ### Refreshing the MEDS-DEV snapshot
 
@@ -67,8 +70,8 @@ only and runs no MEDS-DEV code.
 
 The built site is static: any web server or static host can serve the `site/` directory.
 
-**GitHub Pages.** `.github/workflows/docs.yml` validates the data, checks that the generated pages are current,
-builds the site and deploys it. To use it: push the repository to GitHub, then in *Settings > Pages* set
+**GitHub Pages.** `.github/workflows/docs.yml` validates the data, checks that `references.bib` and the nav are
+current, generates the pages, builds the site and deploys it. To use it: push the repository to GitHub, then in *Settings > Pages* set
 *Source* to *GitHub Actions*. The site appears at `https://<user>.github.io/<repository>/`.
 
 **Site URL.** `site_url` in `zensical.toml` is `https://www.rpvandewater.com/ehr-dataset-quirks/` (GitHub Pages with a custom domain; `rvandewater.github.io/ehr-dataset-quirks/` redirects there).
