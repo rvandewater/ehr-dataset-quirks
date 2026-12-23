@@ -161,6 +161,7 @@ nav = [
     { "Dataset × task matrix" = "tasks/matrix.md" },
     { "ETLs and releases" = "etls.md" },
   ] },
+  { "Building an ETL" = "etl-guide.md" },
   { "Sources and method" = [
     { "Method" = "sources/method.md" },
     { "Evidence" = [

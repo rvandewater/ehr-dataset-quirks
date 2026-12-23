@@ -4,7 +4,7 @@ Run with ``uv run scripts/generate.py``. Everything this script writes is derive
 never the generated files. It refuses to write anything if the graph is inconsistent (an edge that points to a
 missing node, a finding without evidence): run ``scripts/validate.py`` for the full list of problems.
 
-Generated (all under ``docs/``; the only hand-written files there are ``sources/method.md``,
+Generated (all under ``docs/``; the only hand-written files there are ``etl-guide.md``, ``sources/method.md``,
 ``graph/visual.md``, ``javascripts/`` and ``stylesheets/``):
 
 - pages: ``index.md``, ``datasets/``, ``findings/``, ``problems/``, ``evidence/``, ``tasks/``, ``capabilities/``,
@@ -1111,6 +1111,7 @@ class Site(Model):
         p.append("- **[Problems](problems/index.md)**\n\n    What could be wrong: the problem hierarchy, each problem with the datasets affected, and the [dataset × problem matrix](problems/matrix.md).\n")
         p.append("- **[Datasets](datasets/index.md)**\n\n    One page per dataset, same template: identity, time, ETL, defining tasks, findings, issue log, citations.\n")
         p.append("- **[Defining tasks](porting-checklist.md)**\n\n    A checklist for porting an ACES task, [capabilities per dataset](capabilities/index.md), and a page per [MEDS-DEV task](tasks/index.md).\n")
+        p.append("- **[Building an ETL](etl-guide.md)**\n\n    A guide to defining a MEDS ETL for a new dataset, with the quirks to rule out at each step.\n")
         p.append("- **[High-severity findings](problems/high-severity.md)**\n\n    The findings that can silently invalidate a task or a comparison.\n")
         p.append("- **[Sources and method](sources/method.md)**\n\n    [Evidence records](evidence/index.md), how findings are verified, and [what could not be checked](sources/coverage.md).\n")
         p.append("- **[For AI agents](agents.md)**\n\n    `llms.txt`, JSON for every record, and the [knowledge graph](graph/index.md) as JSON-LD and N-Triples.\n")
@@ -1587,6 +1588,7 @@ class Site(Model):
             p.append(f"- [{cid}](capabilities/{cid}/): {c['description']}")
         p.append("\n## Other pages\n")
         for path, desc in [("problems/matrix/", "dataset × problem matrix"), ("problems/high-severity/", "all high-severity findings"),
+                           ("etl-guide/", "guide to building a MEDS ETL for a new dataset"),
                            ("porting-checklist/", "checklist for porting an ACES task"), ("tasks/", "MEDS-DEV tasks; one page per task at tasks/<name>/"),
                            ("tasks/matrix/", "dataset × task portability matrix"), ("capabilities/", "dataset × capability matrix"),
                            ("findings/", "all findings; one page per finding at findings/<ID>/"), ("evidence/", "evidence records per dataset"),
@@ -1642,6 +1644,7 @@ class Site(Model):
                                 {"Capabilities": ["capabilities/index.md"] + [{c["title"]: f"capabilities/{cid}.md"} for cid, c in self.curated_caps.items()]
                                  + [{"Other MEDS-DEV predicates": "capabilities/predicates.md"}]},
                                 {"MEDS-DEV tasks": "tasks/index.md"}, {"Dataset × task matrix": "tasks/matrix.md"}, {"ETLs and releases": "etls.md"}]},
+            {"Building an ETL": "etl-guide.md"},
             {"Sources and method": [{"Method": "sources/method.md"}, {"Evidence": ["evidence/index.md"] + [{(self.ds_by_id[fl]["title"] if fl in self.ds_by_id else fl): f"evidence/{fl}.md"}
                                                                                      for fl in dict.fromkeys(self.evidence_file.values())]},
                                     {"Coverage and gaps": "sources/coverage.md"}, {"Resolved ETL issues": "sources/resolved.md"}, {"Issue log": "sources/issue-log.md"}, {"Sources read": "sources/sources.md"}]},
