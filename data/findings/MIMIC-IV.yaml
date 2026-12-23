@@ -1604,7 +1604,7 @@ findings:
     with and without it, and decide explicitly whether patients with a DNR or comfort-measures status at prediction
     time belong in the cohort. Keep the code only where the care team's intent is the point of the task (for example
     predicting a transition to comfort care).
-  supported_by: [EV-1732, EV-1733, EV-1734]
+  supported_by: [EV-1761, EV-1762, EV-1763]
   related:
   - {id: MIMIC-III-L014, relation: related_to}
   - {id: eICU-L010, relation: related_to}

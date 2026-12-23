@@ -1575,7 +1575,7 @@ evidence:
   source_date: '2026-12-08'
   accessed: '2026-12-08'
   summary: Predicate definition and thresholds.
-- id: EV-1735
+- id: EV-1764
   type: code
   url: >-
     https://github.com/MIT-LCP/mimic-code/blob/e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2/mimic-iii/concepts/code_status.sql#L1-L32

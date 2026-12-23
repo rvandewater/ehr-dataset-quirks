@@ -1553,7 +1553,7 @@ findings:
     For mortality-type tasks drop the codes from the inputs (exclude regex `^ICU_CHART//(128|223758)//`) or report
     results with and without them, and decide explicitly whether patients with a DNR or comfort-measures status
     at prediction time belong in the cohort. Keep them only where the care team's intent is the point of the task.
-  supported_by: [EV-0672, EV-1735]
+  supported_by: [EV-0672, EV-1764]
   related:
   - {id: MIMIC-IV-L018, relation: related_to}
   - {id: eICU-L010, relation: related_to}
