@@ -953,6 +953,41 @@ findings:
   supported_by: [EV-0949, EV-0955, EV-0947]
   verification: verified
   date_checked: '2026-12-09'
+- id: NWICU-L005
+  title: >-
+    procedureevents holds care orders such as DNR, NPO, diet and palliative-care or hospice consults, emitted as
+    ordinary PROCEDURE codes
+  statement: >-
+    NWICU's procedureevents items are not only procedures. The NWICU concept map proposed in mimic-code PR #1930
+    (open) labels procedureevents items 772190 'DO NOT RESUSCITATE (DNR)', 777999 'NPO', 763150 'DIET', 724018 'DIET
+    INSTRUCTIONS TO NURSING', 775677 'CONSULT TO DIETARY', 795187 'CONSULT TO HOSPICE' and four palliative-care
+    consults (731347, 767361, 783684, 763663). NWICU_MEDS emits every procedureevents row as PROCEDURE//START//{itemid}
+    at starttime and PROCEDURE//END//{itemid} at endtime, with the d_items label as the code description, so these
+    orders sit in the timeline at the time they were placed. A DNR order or a hospice or palliative-care consult
+    records the care team's prognosis and plan and nearly fixes the mortality label; NPO and diet orders record
+    plans for intubation, procedures or feeding. Because the codes carry only the item id, a filter on code text
+    such as 'DNR' matches nothing; the item ids or the descriptions in metadata/codes.parquet must be used.
+  scope: etl
+  dataset_version: 0.1.0
+  etl_version: >-
+    1.2.0 (procedureevents block read at main 2adba20; identical at commit 00f55f9 and the 1.2.0 tag)
+  observed_in: [NWICU_MEDS@1.2.0]
+  tables: [procedureevents, d_items]
+  tags: ['leakage:label-in-codes']
+  severity: medium
+  affects_tasks: [mortality, readmission/hospital_or_death/30d]
+  mitigation: >-
+    For mortality-type tasks drop these orders from the inputs, for example with the exclude regex `^PROCEDURE//(START|END)//(772190|777999|763150|724018|775677|795187|731347|767361|783684|763663)$`,
+    and check the d_items descriptions in metadata/codes.parquet for further order items (code status, diet, consults)
+    that the open concept map does not list. Report results with and without them; keep them only where the care
+    team's intent is the point of the task.
+  supported_by: [EV-0959, EV-0970, EV-1788, EV-1789, EV-1790, EV-1791]
+  related:
+  - {id: NWICU-C001, relation: related_to}
+  - {id: MIMIC-IV-L018, relation: related_to}
+  - {id: eICU-L010, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-14'
 - id: NWICU-Q004
   title: >-
     Lab valuenum keeps Epic's 9999999 placeholder; MEDS-DEV's high creatinine and WBC predicates count it as abnormal

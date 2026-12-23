@@ -358,6 +358,13 @@ gaps:
   tried: [WeavEHR mappings, MEDS-DEV predicates.yaml]
 - what: ricu, YAIB-cohorts and BlendedICU clones contain no NWICU configuration.
   tried: [grep of local clones]
+- what: >-
+    An internal (non-public) audit of models trained on an NWICU MEDS build reported lab values that look rescaled
+    (on a different scale from the units they carry). This cannot be checked from public sources: the PhysioNet
+    page mentions no rescaling (it says lab fields were filtered and 'transformed both in structure and content' to
+    fit MIMIC, and that implausible values may exist), and the NWICU_MEDS README and pull-request titles mention no
+    such issue, so no finding was written. It may be one form of the implausible values of NWICU-Q002.
+  tried: [PhysioNet page, NWICU_MEDS README, NWICU_MEDS pull-request list]
 sources_read:
 - {url: 'https://physionet.org/content/nwicu-northwestern-icu/0.1.0/', type: landing-page, note: 'Northwestern ICU
     (NWICU) database v0.1.0, PhysioNet project page'}

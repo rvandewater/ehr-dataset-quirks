@@ -1529,3 +1529,34 @@ findings:
   - {id: MIMIC-III-T008, relation: related_to}
   verification: inferred
   date_checked: '2026-12-08'
+- id: MIMIC-III-L014
+  title: >-
+    Code status (CareVue item 128, MetaVision item 223758) is charted in chartevents and emitted as an ordinary
+    ICU_CHART code
+  statement: >-
+    MIMIC-III charts code status in chartevents under itemid 128 (CareVue) and 223758 (MetaVision). mimic-code's
+    code_status concept reads both and recognises values such as 'Full Code', 'Comfort Measures', 'CPR Not Indicate',
+    'Do Not Intubate', 'Do Not Resuscita', 'DNR (do not resuscitate)' and 'DNR / DNI'. MIMIC_III_MEDS emits every
+    chartevents row not marked as an error as ICU_CHART//{itemid}//{unit} at charttime with the charted value as
+    text_value, so each documented status is an ICU_CHART//128//... or ICU_CHART//223758//... event in the timeline.
+    A change to DNR or comfort measures records the care team's prognosis and plan and nearly fixes the mortality
+    label. In the CareVue subset only item 128 can occur, since CareVue item ids are below 220000.
+  scope: etl
+  dataset_version: '1.4'
+  etl_version: 0.0.2 (commit ceae407)
+  observed_in: [MIMIC_III_MEDS@0.0.2]
+  tables: [chartevents]
+  tags: ['leakage:label-in-codes']
+  severity: medium
+  affects_tasks: [mortality, readmission/hospital_or_death/30d]
+  mitigation: >-
+    For mortality-type tasks drop the codes from the inputs (exclude regex `^ICU_CHART//(128|223758)//`) or report
+    results with and without them, and decide explicitly whether patients with a DNR or comfort-measures status
+    at prediction time belong in the cohort. Keep them only where the care team's intent is the point of the task.
+  supported_by: [EV-0672, EV-1783]
+  related:
+  - {id: MIMIC-IV-L018, relation: related_to}
+  - {id: eICU-L010, relation: related_to}
+  - {id: AUMCdb-L010, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-14'

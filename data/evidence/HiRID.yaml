@@ -700,7 +700,9 @@ evidence:
   source_date: '2026-11-21'
   accessed: '2026-12-08'
   summary: >-
-    Crosswalk rules map OBSERVATION//<name>// codes to LOINC via the hirid/observation_loinc table.
+    Crosswalk rules map OBSERVATION//<name>// codes to LOINC via the hirid/observation_loinc table: two rules look
+    up the variable name or the variable id ('82 variable ids whose public HiRID variable name is exactly a LOINC
+    long common name'); no other vocabulary rule.
 - id: EV-0576
   type: docs
   url: >-
@@ -1083,3 +1085,48 @@ evidence:
     'The invasive signal is recorded as often as every two minutes, so abnormally_low_map flags a single reading
     below 65 mmHg.' map_1 'OBSERVATION//Invasive mean arterial pressure//mmHg', map_2 'OBSERVATION//Non-invasive
     mean arterial pressure//mmHg'; thresholds value_max 65; comment on the two-minute signal.
+- id: EV-1784
+  type: code
+  url: >-
+    https://github.com/ratschlab/HIRID-ICU-Benchmark/blob/bee770094bf8389920bc09823895b87e09a563dd/preprocessing/resources/varref.tsv?plain=1#L699
+  title: HIRID-ICU-Benchmark preprocessing/resources/varref.tsv, MCHC row
+  source: ratschlab/HIRID-ICU-Benchmark
+  source_date: null
+  accessed: '2026-12-14'
+  summary: >-
+    Variable 24000170, category 'hematology general', variable name 'MCHC', description 'MCHC [Mass/volume] in Cord
+    blood'.
+- id: EV-1785
+  type: code
+  url: >-
+    https://github.com/rvandewater/SumMEDS/blob/ec22af136b92d7ac1c4bc10d26f6aa9f95764452/src/sumeds/ontology.py#L41-L51
+  title: suMEDS 0.6.11 src/sumeds/ontology.py, default ontology release
+  source: rvandewater/SumMEDS
+  source_date: null
+  accessed: '2026-12-14'
+  summary: >-
+    DATA_REPOSITORY = 'rvandewater/sumeds-ontologies', DEFAULT_REF = 'v0.2.0', with the sha256 of its index pinned
+    so that a moved tag fails.
+- id: EV-1786
+  type: code
+  url: >-
+    https://github.com/rvandewater/sumeds-ontologies/blob/69eb655a4d06f66bb1f276509cffa079483d0a86/ontologies/crosswalks/hirid/observation_loinc.csv
+  title: sumeds-ontologies v0.2.0 crosswalks/hirid/observation_loinc.csv
+  source: rvandewater/sumeds-ontologies
+  source_date: '2026-10-31'
+  accessed: '2026-12-14'
+  summary: >-
+    82 rows (variableid, variable_name, loinc_code, match, source), exact name matches resolved in LOINC 2.80; no
+    row for variable 24000170 (MCHC) and no MCHC or cord-blood term.
+- id: EV-1787
+  type: docs
+  url: >-
+    https://github.com/rvandewater/sumeds-ontologies/blob/69eb655a4d06f66bb1f276509cffa079483d0a86/ontologies/LOINC/2.83/47.csv.gz
+  title: sumeds-ontologies v0.2.0 LOINC 2.83 pack, shard 47
+  source: rvandewater/sumeds-ontologies
+  source_date: '2026-10-31'
+  accessed: '2026-12-14'
+  summary: >-
+    LOINC 47279-5: component Hemoglobin, property EntMCnc, system RBC^BldCo, long common name 'MCHC [Entitic Mass/volume]
+    in Red Blood Cells from Cord blood'. No LOINC term in the pack has the long common name 'MCHC [Mass/volume]
+    in Cord blood'.

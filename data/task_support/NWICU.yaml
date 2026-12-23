@@ -288,8 +288,10 @@ capabilities:
     Exclude from inputs or place the prediction time before them: (1) ^DIAGNOSIS//ICD// (all billed codes of a stay
     sit at its dischtime); (2) ^HOSPITAL_DISCHARGE// (disposition reveals death and hospice); (3) MEDS_DEATH itself
     and the tie at dischtime; (4) ^HOSPITAL_ADMISSION// suffix for ICU-transfer tasks (department of admission);
-    (5) lab results in the hours before a prediction time, which are timed at collection, not availability.
-  findings: [NWICU-L001, NWICU-L002, NWICU-L003, NWICU-T005, NWICU-T007]
+    (5) lab results in the hours before a prediction time, which are timed at collection, not availability; (6)
+    for mortality-type tasks, care orders in procedureevents (DNR, NPO, diet, palliative-care and hospice consults)
+    emitted as PROCEDURE//START//<itemid> and PROCEDURE//END//<itemid> (item ids in NWICU-L005).
+  findings: [NWICU-L001, NWICU-L002, NWICU-L003, NWICU-L005, NWICU-T005, NWICU-T007]
   verification: verified
   supported_by: [EV-0958, EV-0955, EV-0167, EV-0956]
 - capability: cohort_size_caveats

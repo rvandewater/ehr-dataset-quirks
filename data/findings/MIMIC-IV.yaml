@@ -1576,3 +1576,39 @@ findings:
   - {id: MIMIC-IV-T005, relation: related_to}
   verification: verified
   date_checked: '2026-12-08'
+- id: MIMIC-IV-L018
+  title: >-
+    Code status (full code, DNR/DNI, comfort measures only) is charted in chartevents and emitted as an ordinary
+    ICU_CHART code
+  statement: >-
+    MIMIC-IV charts code status in icu/chartevents under itemid 223758. mimic-code's code_status concept lists its
+    values as 'Full code', 'DNR (do not resuscitate)', 'DNI (do not intubate)', 'DNR / DNI' and 'Comfort measures
+    only', and mimic-code's chartevents map labels the item 'Code Status' (SNOMED 304251008, Resuscitation status).
+    MIMIC_IV_MEDS emits every chartevents row as ICU_CHART//{itemid}//{unit} at charttime with the charted value
+    as text_value, so each documented status appears in the timeline as an ICU_CHART//223758//... event whose text
+    value is the status. A change to DNR or comfort measures records the care team's prognosis and plan and nearly
+    fixes the mortality label; any input window that reaches it contains that information. A featuriser that uses
+    only code presence still sees that a status was charted (and how often); one that uses text values sees the
+    status. The hospital-wide code-status orders in hosp/poe and poe_detail (order_subtype 'Code status') are not
+    read by the ETL, which has no hosp/poe block, so they do not reach the MEDS output.
+  scope: etl
+  dataset_version: '3.1'
+  etl_version: 0.5.1 (tag 1e2580f; read at main e86c2ba, whose event_configs.yaml is identical)
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tables: [chartevents]
+  tags: ['leakage:label-in-codes']
+  severity: medium
+  affects_tasks: [mortality, readmission/hospital_or_death/30d]
+  mitigation: >-
+    For mortality-type tasks drop the code from the inputs (exclude regex `^ICU_CHART//223758//`) or report results
+    with and without it, and decide explicitly whether patients with a DNR or comfort-measures status at prediction
+    time belong in the cohort. Keep the code only where the care team's intent is the point of the task (for example
+    predicting a transition to comfort care).
+  supported_by: [EV-1780, EV-1781, EV-1782]
+  related:
+  - {id: MIMIC-III-L014, relation: related_to}
+  - {id: eICU-L010, relation: related_to}
+  - {id: AUMCdb-L010, relation: related_to}
+  - {id: NWICU-L005, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-14'
