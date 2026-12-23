@@ -253,13 +253,21 @@ findings:
   date_checked: '2026-12-08'
 - id: AUMCdb-T006
   title: >-
-    Laboratory results from before the first ICU admission are included with negative offsets, up to years earlier
+    Laboratory results from before an ICU admission are included: up to years before the first, up to a month before
+    later ones
   statement: >-
     The only pre-ICU data are laboratory results that were stored in the ICU system, with negative measuredat, 'up
     to years before the admission'. The ETL keeps them, so they appear before the first ICU_ADMISSION event (in
     pseudo-years 2002 and 2009: 7,718 and 11,478 subjects have events there in the committed statistics). Their
     presence depends on whether the patient was already known to the hospital laboratory, which is informative,
-    and input windows that start at 'null' include them while windows starting at admission do not.
+    and input windows that start at 'null' include them while windows starting at admission do not. Pre-admission
+    labs also precede each later admission. An aggregate check of a full AUMCdb-MEDS 0.4.0 build (counts below 10
+    suppressed) found 24% of the 79,449 ALT results and 17% of the 193,690 INR results outside any ICU stay. Of
+    the ALT results outside a stay, 7,637 lie within a day before a later admission, 8,590 one to seven days before,
+    2,863 seven to 30 days before, 56 more than 30 days before and 83 after the patient's last discharge; INR is
+    similar. AUMCdb therefore carries lab samples from about a month before each admission and almost no ward labs
+    after a discharge, so in a task triggered at ICU discharge a lab 'label' in the following year can be a sample
+    drawn up to a month before the readmission.
   scope: dataset
   dataset_version: 1.0.2
   tables: [numericitems, listitems, freetextitems]
@@ -269,7 +277,7 @@ findings:
   related:
   - {id: AUMCdb-M007, relation: related_to}
   verification: verified
-  date_checked: '2026-12-08'
+  date_checked: '2026-12-20'
 - id: AUMCdb-T007
   title: >-
     Rows with measuredat = -1899 are dropped by the ETL as a sentinel that would leak future information
@@ -407,7 +415,10 @@ findings:
     death inside a window ending at the first of discharge or death (the MEDS-DEV in-ICU and in-hospital mortality
     tasks) labels a patient who died in the ICU as a survivor whenever MEDS_DEATH falls after ICU_DISCHARGE. ricu
     and YAIB work around this (death within 72 h of discharge; destination 'Overleden' and death within 24 h). How
-    many deaths are affected is not published; MEDS-DEV documents the same failure for MIMIC-IV and INSPECT.
+    many deaths are affected is not published; MEDS-DEV documents the same failure for MIMIC-IV and INSPECT. An
+    aggregate check of a full AUMCdb-MEDS 0.4.0 build (counts below 10 suppressed) found 2,288 ICU_DISCHARGE//Overleden
+    events; 2,220 have MEDS_DEATH at or before the discharge and 67 have it later, so a task triggered at ICU discharge
+    that excludes 'death at or before the trigger' keeps those 67 ICU deaths as rows.
   scope: dataset
   dataset_version: 1.0.2
   tables: [admissions]
@@ -423,7 +434,7 @@ findings:
   - {id: AUMCdb-L004, relation: related_to}
   - {id: AUMCdb-L003, relation: related_to}
   verification: inferred
-  date_checked: '2026-12-08'
+  date_checked: '2026-12-20'
 - id: AUMCdb-L002
   title: >-
     The ICU discharge code spells out death (ICU_DISCHARGE//Overleden), so discharge-time tasks can read the outcome
@@ -485,7 +496,9 @@ findings:
     A user counted 269 admissions rows with a negative dateofdeath; the maintainer called it a data error, mostly
     from short admissions combined with date-only registries, plus some entry errors. Another user found lab measurements
     after dateofdeath. In MEDS the death event can therefore precede the ICU admission or lie inside the data, and
-    cohort rules such as 'no death before the trigger' silently drop or mislabel these patients.
+    cohort rules such as 'no death before the trigger' silently drop or mislabel these patients. An aggregate check
+    of a full AUMCdb-MEDS 0.4.0 build (counts below 10 suppressed) found 298 subjects (1.5%) with MEDS_DEATH before
+    at least one of their admissions, 268 of them before the first.
   scope: dataset
   dataset_version: 1.0.2
   tables: [admissions]
@@ -496,7 +509,7 @@ findings:
   related:
   - {id: AUMCdb-L001, relation: related_to}
   verification: verified
-  date_checked: '2026-12-08'
+  date_checked: '2026-12-20'
 - id: AUMCdb-L005
   title: >-
     There is no hospital stay: MEDS-DEV's hospital_admission and hospital_discharge predicates are the ICU admission

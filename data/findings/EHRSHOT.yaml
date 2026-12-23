@@ -777,3 +777,118 @@ findings:
   - {id: EHRSHOT-M001, relation: related_to}
   verification: verified
   date_checked: '2026-12-09'
+- id: EHRSHOT-Q004
+  title: >-
+    Nearly every decedent has records long after MEDS_DEATH, almost all administrative (60-day observation-period
+    tail, History and Orders Only encounters)
+  statement: >-
+    An aggregate check of an OMOP_MEDS 0.8.0 build (counts below 10 suppressed) found records more than 30 days
+    after MEDS_DEATH for 660 of the 680 decedents. Of the decedents, more than 30 days after death: the observation-period
+    end (98%), drug-exposure end dates (69%), a visit start (63%), LOINC-coded records (50%) and drug-exposure starts
+    (3%). The visits are administrative encounters coded Medicare Specialty//A0 (73% 'History', 20% 'Hx Scan') and
+    NUCC//251B00000X (85% 'Orders Only', 15% 'Reconciled Outside Data'), the same types as in INSPECT-OMOP; Visit//
+    codes alone show only 2%. The LOINC records are note-type codes and observations, not lab results: fewer than
+    10 decedents have a LOINC lab result after death, and 2.8% have any lab result after death. Clinical records
+    after death are rare: fewer than 10 decedents have a clinical visit, a CTPA or an ICU stay starting after death.
+    The observation-period end lies exactly 60 days after death for nearly everyone. That is STARR-OMOP's documented
+    rule (death + 60 days, a CDM convention to allow events after death such as final notes). Deaths come from Epic
+    only: the STARR-OMOP technical specification (November 2025) builds the death table from Epic Clarity, the SSA
+    death file is part of the identified dataset only and its column is empty in this release, and every death row
+    has type 32817 (EHR). The STARR 'Death data' page, which describes California death-file and SSA matching, is
+    about STARR's identified data and does not apply to this de-identified release. STARR shifts each patient's
+    dates by one random offset of ±30 days, never zero, the death date included, and EHRSHOT's further shift into
+    2100-2200 is also one offset per patient (EHRSHOT-L002). Date shifting therefore keeps the timeline and cannot
+    put records after a death; death dates are as reliable as Epic's. The risk for tasks is diagnoses in Orders
+    Only encounters after death, which 10-13% of decedents have in the two STARR-OMOP releases: they can trigger
+    or label diagnosis-based tasks. The ICU mortality tasks are barely affected.
+  scope: dataset
+  dataset_version: v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+  etl_version: OMOP_MEDS 0.8.0
+  observed_in: [OMOP_MEDS@v0.8.0]
+  tables: [death, observation_period, visit_occurrence, condition_occurrence, drug_exposure, observation, note]
+  tags: ['quality:events-outside-stay', 'structure:stay-definition', 'leakage:death-source']
+  severity: medium
+  affects_tasks: [disease_progression, new_diagnosis]
+  mitigation: >-
+    Do not read records after MEDS_DEATH as survival or as care, and end follow-up at MEDS_DEATH, not at the observation-period
+    end (death + 60 days). For diagnosis-based tasks, drop events dated after MEDS_DEATH before extraction, or exclude
+    triggers and outcomes that fall after a death. Do not widen the uncertainty of death dates beyond their date-only
+    resolution.
+  supported_by: [EV-1699, EV-1700, EV-1701, EV-1702, EV-1719, EV-1720]
+  related:
+  - {id: EHRSHOT-M006, relation: related_to}
+  - {id: EHRSHOT-T007, relation: related_to}
+  - {id: EHRSHOT-L002, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-20'
+- id: EHRSHOT-T008
+  title: >-
+    60% of inpatient-visit ends lie inside a longer inpatient visit, whose diagnoses then fall 'after discharge'
+  statement: >-
+    An aggregate check of an OMOP_MEDS 0.8.0 build (counts below 10 suppressed) found 80% of Visit//IP visits on
+    a single day and 33,096 discharge rows (a subject and a Visit//IP or Visit//ERIP end time). 60.5% of the rows
+    lie strictly inside a longer IP or ERIP visit of the same subject. For 51% that enclosing visit ends 1 to 365
+    days later, a median of 5 days. Only about a third (32.9%) are multi-day visits not nested in another. With
+    billing_leak_guard, the diagnoses billed for the enclosing stay sit at its end. A task triggered at the inner
+    visit's end therefore finds the same hospitalisation's diagnoses in its 'after discharge' window and counts
+    them as new. MEDS-DEV lists no task that uses hospital_discharge on EHRShot-OMOP for this reason. Its README
+    attributes the 1.1-1.7 times more new-diagnosis positives under OMOP_MEDS 0.7.0 to this placement. On the same
+    build, a diagnosis of a visit already open at the trigger falls in the (1 d, 365 d] window for 53.3% of the
+    rows. ACES can express a cleaner trigger (MEDS-DEV#690): the end of an IP or ERIP visit with a discharge summary
+    (LOINC//18842-5) at the same timestamp, which works because billing_leak_guard moves a discharge summary to
+    its visit's end. It keeps 9,381 rows, fewer than 10 of them inside a visit that ends more than a day later,
+    and an open visit's diagnosis reaches the window for 2.8% of them, as for an ideal list of stays (3.0%). It
+    keeps 79% of the multi-day, non-nested stays, unevenly across years (EHRSHOT-T009).
+  scope: dataset
+  dataset_version: v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+  etl_version: OMOP_MEDS 0.8.0
+  observed_in: [OMOP_MEDS@v0.8.0]
+  tables: [visit_occurrence, condition_occurrence]
+  tags: ['structure:stay-definition', 'leakage:late-timestamped-codes']
+  severity: medium
+  affects_tasks: [new_diagnosis/after_discharge]
+  mitigation: >-
+    Do not trigger on Visit//IP|ERIP//end alone. Keep only discharges not nested in a longer inpatient visit, or
+    require the window to start after the end of any enclosing visit. With prefer_source, use Stanford's source
+    visit types to keep hospital encounters. Without it, use hospital_discharge: and(Visit//(IP|ERIP)//end, LOINC//18842-5)
+    (MEDS-DEV#690) and accept the loss of stays whose summary was signed after the visit end.
+  supported_by: [EV-1703, EV-1704, EV-1717, EV-1718]
+  related:
+  - {id: EHRSHOT-T004, relation: related_to}
+  - {id: EHRSHOT-M005, relation: related_to}
+  - {id: EHRSHOT-L003, relation: related_to}
+  - {id: EHRSHOT-S002, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-20'
+- id: EHRSHOT-T009
+  title: >-
+    A fifth of inpatient stays have their discharge summary signed after the stay ends, most often in the early
+    years
+  statement: >-
+    An aggregate check of an OMOP_MEDS 0.8.0 build (counts below 10 suppressed) took as reference the 10,903 IP
+    or ERIP visits that span more than one calendar day and lie inside no other inpatient visit. 8,588 (79%) have
+    a discharge summary note (LOINC//18842-5) exactly at the visit end, where billing_leak_guard puts a summary
+    written by then. Of the other 2,315, 82.5% have a summary on the same visit dated after the visit end (signed
+    later) and 17.5% have none. The share with a summary at the end rises with the (shifted) calendar year: 42%
+    in 2008, 61-73% in 2009-2013, 77-83% in 2014-2016 and 93-95% from 2017. Kept and missed stays have the same
+    length (median 4.1 vs 3.9 days) and the same ERIP share (40%). Note timing therefore reflects documentation
+    practice that changed over the record. A cohort that needs the discharge summary at the stay's end (the trigger
+    of MEDS-DEV#690, EHRSHOT-T008) under-represents early years, and a model that uses note events sees a summary
+    later in early stays.
+  scope: dataset
+  dataset_version: v3.2 (Redivis); MEDS release EHRSHOT_MEDS.zip, ETL 1.0
+  etl_version: OMOP_MEDS 0.8.0
+  observed_in: [OMOP_MEDS@v0.8.0]
+  tables: [note, visit_occurrence]
+  tags: ['quality:source-system-change', 'time:charttime-vs-storetime', 'structure:stay-definition']
+  severity: low
+  affects_tasks: [new_diagnosis/after_discharge]
+  mitigation: >-
+    When the discharge-summary trigger is used, report the cohort's calendar-year mix and do not compare early-year
+    and late-year prevalence; do not read a missing summary at the visit end as a short or non-inpatient visit.
+  supported_by: [EV-1717, EV-1718]
+  related:
+  - {id: EHRSHOT-T008, relation: related_to}
+  - {id: EHRSHOT-T004, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-20'

@@ -315,3 +315,129 @@ evidence:
   accessed: '2026-12-08'
   summary: >-
     Observation periods are emitted as events. Visit events and warnings. Visits overlap. Concept 0. Care site.
+- id: EV-1699
+  type: docs
+  url: https://starr.stanford.edu/data-types/death-data
+  title: 'STARR: Death data'
+  source: starr.stanford.edu
+  source_date: null
+  accessed: '2026-12-19'
+  summary: >-
+    Epic holds a 'known decedent' and a 'possibly decedent' death record. SHC adds an externally reported date of
+    death from the California public death file when the matching score is high enough, unless a date exists. STARR
+    also includes the SSA Limited Access Death Master File. 'Any patient matching algorithm is expected to make
+    mistakes'; 'We recommend that this data be used with extreme caution.'
+    The page describes STARR's identified data sources; it does not say which of them reach the de-identified OMOP
+    releases. The technical specification (EV-1719) builds the de-identified death table from Epic only, so the
+    California file and SSA matching described here do not apply to EHRSHOT or INSPECT.
+- id: EV-1700
+  type: docs
+  url: >-
+    https://susom.github.io/starr-oncology-data-lake-arpah/omop_data_dict/omop_data_dict_5.3/death.html
+  title: STARR-OMOP data dictionary (CDM 5.3), death table
+  source: susom.github.io
+  source_date: null
+  accessed: '2026-12-19'
+  summary: >-
+    death_date is 'the date the person was deceased as reported in the EHR'; its PHI scrubbing operation is 'Jitter'.
+    If the day or month is not known or not allowed, December and the last day of the month are used. death_type_concept_id
+    gives the provenance (EHR, claim, registry such as the Social Security Death Master File).
+- id: EV-1701
+  type: code
+  url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/d29bc179bd31fb1f318eb9fb3edcb2a4b0c63b68/src/OMOP_MEDS/pre_meds_utils.py#L824-L831
+  title: OMOP_MEDS 0.8.0 src/OMOP_MEDS/pre_meds_utils.py (get_patient_link, date of death)
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-19'
+  accessed: '2026-12-19'
+  summary: >-
+    MEDS_DEATH is death.death_datetime, else death.death_date at the end of the day; no other source of the death
+    time.
+- id: EV-1702
+  type: docs
+  url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/d29bc179bd31fb1f318eb9fb3edcb2a4b0c63b68/docs/convert/postcheck.md#L43
+  title: OMOP_MEDS 0.8.0 docs, post-check
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-19'
+  accessed: '2026-12-19'
+  summary: >-
+    The 'life' check warns on events before birth or more than 30 days after death ('claims and billing can trail
+    it').
+- id: EV-1703
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L133-L146
+  title: MEDS-DEV datasets/EHRShot-OMOP/README.md (tasks that use hospital stays)
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-19'
+  accessed: '2026-12-19'
+  summary: >-
+    Tasks that use hospital_admission or hospital_discharge are definable but none lists the dataset: about 80%
+    of Visit//IP visits start and end on the same day and are inpatient-class appointments, not stays.
+- id: EV-1704
+  type: docs
+  url: >-
+    https://github.com/Medical-Event-Data-Standard/MEDS-DEV/blob/a12e9f342f0081a75a9db252ca89887b8b3f5a7c/src/MEDS_DEV/datasets/EHRShot-OMOP/README.md#L233-L237
+  title: MEDS-DEV datasets/EHRShot-OMOP/README.md (changes with OMOP_MEDS 0.7.0)
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-19'
+  accessed: '2026-12-19'
+  summary: >-
+    With the billing guard the new-diagnosis-after-discharge tasks have 1.1 to 1.7 times as many positives: 'a diagnosis
+    billed for a stay now sits at the stay's end, likely after the discharges of the same-day inpatient appointments
+    inside the stay'.
+- id: EV-1717
+  type: issue
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/690
+  title: >-
+    MEDS-DEV#690: EHRShot-OMOP: a hospital_discharge predicate that avoids nested and same-day inpatient visits
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-20'
+  accessed: '2026-12-20'
+  summary: >-
+    Proposes and(Visit//(IP|ERIP)//end, LOINC//18842-5); on an OMOP_MEDS 0.8.0 build it gives 9,381 rows instead
+    of 33,096, fewer than 10 rows still inside a visit ending more than a day later (51.0% before), an open visit's
+    diagnosis in a later window for 2.8% (53.3% before; ideal stay list 3.0%), and keeps 79% of real stays (93-95%
+    from 2017, 42-73% before 2014). Open. The discharge-summary trigger keeps 79% of real stays: 93-95% from 2017,
+    42-73% before 2014, 'when summaries were often signed later'.
+- id: EV-1718
+  type: code
+  url: >-
+    https://github.com/rvandewater/OMOP_MEDS/blob/d29bc179bd31fb1f318eb9fb3edcb2a4b0c63b68/src/OMOP_MEDS/configs/pre_MEDS/common.yaml#L12-L24
+  title: OMOP_MEDS 0.8.0 configs/pre_MEDS/common.yaml (known_at_visit_end, billing_leak_guard)
+  source: rvandewater/OMOP_MEDS
+  source_date: '2026-12-19'
+  accessed: '2026-12-20'
+  summary: >-
+    Rows known only at their visit's end are moved by billing_leak_guard (on by default) to max(event time, visit
+    end) when their visit has an end; the type concepts include 32824 'EHR discharge summary', and the list (line
+    232) includes 44814637 'Note Type: Discharge summary'. Discharge summaries are among the rows moved to max(event
+    time, visit end), so a summary dated after the visit end stays where it is.
+- id: EV-1719
+  type: docs
+  url: https://docs.google.com/document/d/1wC_ikzVahKUQuGSod4OfFKVPfedAnqO-tDHjo4O2ygY
+  title: 'STARR-OMOP Documentation: Technical Specifications (November 2025)'
+  source: docs.google.com
+  source_date: '2025-11-05'
+  accessed: '2026-12-20'
+  summary: >-
+    Death: 'A record is created in the death table for each record in the EPIC Clarity patient table where the
+    death date is populated.' De-identification: a jitter 'unique per patient' is 'applied to every event for the
+    given patient', which 'preserves timeline'; for the confidential (fka de-id) dataset 'time jitter of plus or
+    minus 30 days, never zero', with 'the same jitter for the date of birth, date of death and the hospital events'.
+    December 2023 release (1.50): observation_period end is the earliest of date of death + 60 days ('a CDM convention
+    to allow events after death (autopsy, final notes, etc)'), last clinical event + 60 days and the data pull date.
+    March 2024 release (1.63): SSA Limited Access Death Master File data is part of the identified OMOP dataset
+    (_death_data_external column). The document calls itself accessible with a Stanford SUNetID; the link opened
+    without one.
+- id: EV-1720
+  type: docs
+  url: https://starr.stanford.edu/methods
+  title: 'STARR: Methods (de-identification)'
+  source: starr.stanford.edu
+  source_date: null
+  accessed: '2026-12-20'
+  summary: >-
+    'The event dates including DoB are consistently jittered by plus or minus 30 days, never zero', to preserve
+    a patient's event timeline; the range was reduced from 90 to 30 days in 2020.

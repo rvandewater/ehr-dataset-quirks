@@ -180,6 +180,17 @@ citations:
       license = {MIT}
     }
 issue_log:
+- date: '2026-12-20'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 689
+  kind: issue
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/689
+  title: 'MC-MED: past-medical-history and home-medication lists reveal whether a patient returns'
+  takeaway: >-
+    Filed from this knowledge base with aggregates of MC-MED-MEDS 0.4.0 (35.2% vs below 0.1%); suggests dropping
+    PMH and HOME_MEDICATION from inputs or noting the leak; open at the time of writing.
+  findings: [MC-MED-L005]
 - date: '2026-12-08'
   repo: Medical-Event-Data-Standard/MEDS-DEV
   number: 484

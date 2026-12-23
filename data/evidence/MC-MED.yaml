@@ -1204,3 +1204,16 @@ evidence:
   accessed: '2026-12-08'
   summary: >-
     Labs and radiology are placed at result time, not order time, so results are not visible before they were reported.
+- id: EV-1715
+  type: issue
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/689
+  title: >-
+    MEDS-DEV#689: MC-MED past-medical-history and home-medication lists reveal whether a patient returns
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-20'
+  accessed: '2026-12-20'
+  summary: >-
+    Filed from aggregates of MC-MED-MEDS 0.4.0: among discharge rows whose patient returns to the ED within a year,
+    35.2% have a home-medication start dated during the index stay, against below 0.1% for patients who never return.
+    Readmission, new-diagnosis-after-discharge and post-discharge tasks let a model learn 'will come back'; suggests
+    dropping PMH/HOME_MEDICATION from inputs or noting the leak. Open.

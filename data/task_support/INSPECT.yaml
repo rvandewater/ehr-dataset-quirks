@@ -41,7 +41,7 @@ capabilities:
   status: supported-with-caveat
   code_pattern: MEDS_DEATH
   caveats: Date-only; 3,148 death rows; possibly in-hospital deaths only.
-  findings: [INSPECT-T001]
+  findings: [INSPECT-T001, INSPECT-Q004]
   verification: verified
   supported_by: [EV-0886, EV-0877]
 - capability: birth
@@ -138,7 +138,7 @@ capabilities:
   caveats: >-
     No event on Stanford's release (meds_etl skips observation_period); observation-period events in INSPECT-OMOP.
     MEDS-DEV treats censored cases as negatives.
-  findings: [INSPECT-L004]
+  findings: [INSPECT-L004, INSPECT-Q004]
   verification: verified
   supported_by: [EV-0880, EV-0875]
 - capability: creatinine
