@@ -1,0 +1,387 @@
+# Findings of one dataset. Schema: schema/finding.schema.json. Evidence records: data/evidence/. See AGENTS.md.
+dataset: HCB-WDD
+findings:
+- id: HCB-WDD-I001
+  title: Credentialed PhysioNet access; there is no open demo subset
+  statement: >-
+    The files need a credentialed PhysioNet account, the CITI 'Data or Specimens Only Research' training and a signed
+    Credentialed Health Data Use Agreement 1.5.0. The page lists no demo release, and the ETL is tested on synthetic
+    rows only.
+  scope: dataset
+  dataset_version: '1.0'
+  tags: ['identity:access']
+  severity: low
+  supported_by: [EV-1751, EV-1752]
+  verification: verified
+  date_checked: '2026-12-23'
+- id: HCB-WDD-L001
+  title: Diagnoses have no time in the source; the ETL stamps all of them at hospital discharge
+  statement: >-
+    diagnostics.csv links ICD-10-CM codes to an episode without a time. The ETL places every DIAGNOSIS//ICD10CM//<code>
+    at the HOSPITAL_DISCHARGE time, also those flagged present on admission. They are therefore not visible during
+    the stay, and share a timestamp with the discharge and with in-hospital deaths. The page warns that secondary
+    diagnoses may include complications that arose after the deterioration, and advises to prefer codes present
+    on admission. The flag is kept in the extension column poa.
+  scope: etl
+  dataset_version: '1.0'
+  etl_version: 0.1.0 (commit 6188fd3)
+  observed_in: [HCB_WDD_MEDS@0.1.0]
+  tables: [diagnostics]
+  tags: ['leakage:late-timestamped-codes', 'leakage:end-of-stay-timestamp', 'time:ties-ordering']
+  severity: medium
+  affects_tasks: [readmission/hospital_or_death/30d, mortality/post_discharge/32d]
+  mitigation: >-
+    For a prediction made at discharge, decide explicitly whether events at the discharge timestamp belong to the
+    input.
+  supported_by: [EV-1753, EV-1751]
+  verification: verified
+  date_checked: '2026-12-23'
+- id: HCB-WDD-L002
+  title: Labs may be time-stamped before their result was known
+  statement: >-
+    The page describes labs.extract_date as the time a result was 'recorded or extracted', without saying which,
+    and the ETL uses it as the event time. The ETL authors read it as probably the time the sample was taken, because
+    the dataset authors' published code has a separate result time that is not in the release; the dataset authors
+    have not confirmed this for v1.0. If so, a model that uses labs at their timestamp sees results before a clinician
+    could.
+  scope: dataset
+  dataset_version: '1.0'
+  tables: [labs]
+  tags: ['time:charttime-vs-storetime']
+  severity: medium
+  affects_tasks: [abnormal_lab, mortality/in_hospital]
+  mitigation: >-
+    Leave a gap between the input window and the prediction time, or shift labs by an assumed turnaround time.
+  supported_by: [EV-1751, EV-1754, EV-1755]
+  verification: inferred
+  date_checked: '2026-12-23'
+- id: HCB-WDD-L003
+  title: The ICU length of stay is an outcome-dependent value and sits at hospital discharge
+  statement: >-
+    ward_stays.csv repeats outcome fields (to_icu, icu_los, hosp_mortality_bin, hosp_los, discharge_to_dead_interval)
+    on the row of each ward stay. The ETL emits ICU_LENGTH_OF_STAY at hospital discharge and ICU_ADMISSION at the
+    end of the ward stay, and leaves the other outcome fields out. Pipelines that read the raw table, or join it
+    at the start of a stay, get the label.
+  scope: dataset
+  dataset_version: '1.0'
+  tables: [ward_stays]
+  tags: ['leakage:outcome-in-static']
+  severity: medium
+  mitigation: Use the outcome columns of the raw table for labels only.
+  supported_by: [EV-1751, EV-1756, EV-1757]
+  verification: verified
+  date_checked: '2026-12-23'
+- id: HCB-WDD-T001
+  title: Death is known by date only; the ETL constructs its time of day
+  statement: >-
+    hosp_mortality_date is a date. The ETL places an in-hospital death on the discharge date at the discharge time,
+    so MEDS_DEATH and HOSPITAL_DISCHARGE tie, and every other death at 23:59:59 of its date. Horizons in hours before
+    death are accurate to about a day.
+  scope: etl
+  dataset_version: '1.0'
+  etl_version: 0.1.0 (commit 6188fd3)
+  observed_in: [HCB_WDD_MEDS@0.1.0]
+  tables: [ward_stays]
+  tags: ['time:date-only', 'time:placeholder-timestamps', 'time:ties-ordering', 'leakage:death-source']
+  severity: high
+  affects_tasks: [mortality/in_hospital, mortality/next_24h/first_24h]
+  mitigation: >-
+    Treat MEDS_DEATH at or before HOSPITAL_DISCHARGE as an in-hospital death, and avoid horizons shorter than a
+    day.
+  supported_by: [EV-1758, EV-1759, EV-1751]
+  related:
+  - {id: HCB-WDD-T002, relation: related_to}
+  - {id: HCB-WDD-M001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-23'
+- id: HCB-WDD-T002
+  title: Some deaths are dated before the recorded discharge, so events follow MEDS_DEATH
+  statement: >-
+    The ETL authors report 45 patients with events after MEDS_DEATH, because the source dates their death before
+    the recorded hospital discharge. The events are kept as recorded.
+  scope: etl
+  dataset_version: '1.0'
+  etl_version: 0.1.0 (commit 6188fd3)
+  observed_in: [HCB_WDD_MEDS@0.1.0]
+  tables: [ward_stays]
+  tags: ['quality:events-outside-stay', 'time:ties-ordering']
+  severity: medium
+  affects_tasks: [mortality/in_hospital]
+  mitigation: End the input window at MEDS_DEATH.
+  supported_by: [EV-1759]
+  related:
+  - {id: HCB-WDD-T001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-23'
+- id: HCB-WDD-T003
+  title: The in-hospital death flag also marks deaths dated after discharge
+  statement: >-
+    The page defines hosp_mortality_bin as 1 if the patient died in hospital. The ETL authors report that it marks
+    760 patients, a few more than have a death dated at or before discharge, and attribute the difference to the
+    dataset authors' published code, which counts deaths up to one day after discharge. That code may differ from
+    the one behind v1.0. The ETL uses the flag only to place the death and does not emit it.
+  scope: dataset
+  dataset_version: '1.0'
+  tables: [ward_stays]
+  tags: ['leakage:death-source', 'quality:documentation-drift']
+  severity: low
+  affects_tasks: [mortality/in_hospital]
+  supported_by: [EV-1751, EV-1759]
+  related:
+  - {id: HCB-WDD-T001, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-23'
+- id: HCB-WDD-T004
+  title: Dates are shifted per patient; calendar time is not usable
+  statement: >-
+    All timestamps have a random offset per patient. Intervals within a patient are kept, while calendar dates cannot
+    be compared between patients. The ETL authors add, from the dataset authors' published code and unconfirmed
+    for v1.0, that offsets are whole weeks, which would keep the weekday and time of day.
+  scope: dataset
+  dataset_version: '1.0'
+  tags: ['time:date-shifted']
+  severity: low
+  mitigation: Do not use calendar features or a temporal split across patients.
+  supported_by: [EV-1751, EV-1754]
+  verification: verified
+  date_checked: '2026-12-23'
+- id: HCB-WDD-T005
+  title: Age is a band and there is no MEDS_BIRTH
+  statement: >-
+    age_at_admission is a generalised range, 90+ or suppressed. The ETL emits it as AGE_AT_ADMISSION//<band> without
+    a numeric value and creates no MEDS_BIRTH. The ETL authors report that some bands are wide (such as 18-79) and
+    that bands overlap. All patients are adults, so an adult filter is not needed, but a task that requires a birth
+    event selects nobody.
+  scope: dataset
+  dataset_version: '1.0'
+  tables: [ward_stays]
+  tags: ['time:age-capped', 'missing:concept-absent']
+  severity: medium
+  mitigation: Drop the adult criterion for this dataset instead of deriving a birth date from the band.
+  supported_by: [EV-1751, EV-1760, EV-1761]
+  verification: verified
+  date_checked: '2026-12-23'
+- id: HCB-WDD-M001
+  title: Deaths after discharge are included, but the follow-up is not described
+  statement: >-
+    The table gives deaths after discharge with the days between discharge and death. Neither the source of these
+    dates nor the end of the follow-up is stated on the page. A patient without MEDS_DEATH is therefore not known
+    to be alive, and negative labels for mortality after discharge are uncertain.
+  scope: dataset
+  dataset_version: '1.0'
+  tables: [ward_stays]
+  tags: ['missing:death-followup']
+  severity: high
+  affects_tasks: [mortality/post_discharge/32d, readmission/hospital_or_death/30d, mortality/fixed_horizon]
+  mitigation: Report long-horizon mortality only with this caveat, or restrict to in-hospital death.
+  supported_by: [EV-1751, EV-1759]
+  related:
+  - {id: HCB-WDD-T001, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-23'
+- id: HCB-WDD-M002
+  title: Only general-ward stays are released; ICU segments are missing
+  statement: >-
+    ICU stays and ICU segments of a hospital stay were excluded (1,683 stays). An ICU transfer shows only as the
+    way a ward stay ended, so there is no ICU discharge event, and no measurements during the ICU stay. ICU tasks
+    cannot be defined, and a gap in measurements can mean an ICU stay.
+  scope: dataset
+  dataset_version: '1.0'
+  tables: [ward_stays]
+  tags: ['missing:modality', 'missing:partial-cohort', 'structure:stay-definition']
+  severity: high
+  affects_tasks: [mortality/in_icu, length_of_stay/icu, mortality/decompensation/icu_hourly_24h]
+  mitigation: Use ICU_ADMISSION as an outcome only.
+  supported_by: [EV-1751, EV-1762]
+  related:
+  - {id: HCB-WDD-M003, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-23'
+- id: HCB-WDD-M003
+  title: 'ICU transfers are rare: 107 ward stays'
+  statement: >-
+    The page reports 866 stays with the composite outcome (3.91% of 22,146): 107 ICU transfers (0.48%) and 768 in-hospital
+    deaths (3.47%), with 9 stays in both. The composite is mostly in-hospital death. After a split into train, tuning
+    and held-out sets, few ICU transfers remain for evaluation. The page describes these transfers as unplanned
+    but does not say how planned ones were told apart.
+  scope: dataset
+  dataset_version: '1.0'
+  tables: [ward_stays]
+  tags: ['missing:partial-cohort']
+  severity: medium
+  mitigation: Report ICU transfer and death separately, with confidence intervals.
+  supported_by: [EV-1751, EV-1761]
+  related:
+  - {id: HCB-WDD-M002, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-23'
+- id: HCB-WDD-M004
+  title: No medications, procedures, fluids or treatment limitations
+  statement: >-
+    The release has five data tables (demographics, ward stays, vitals, labs, diagnoses) and four dictionaries.
+    It has no medication, procedure, fluid balance, treatment-limitation or medical-emergency-team data. Expected
+    deaths under a do-not-resuscitate order cannot be told apart from unexpected ones.
+  scope: dataset
+  dataset_version: '1.0'
+  tags: ['missing:table', 'missing:modality']
+  severity: medium
+  affects_tasks: [mortality/in_hospital]
+  supported_by: [EV-1751]
+  verification: inferred
+  date_checked: '2026-12-23'
+- id: HCB-WDD-M005
+  title: Suppressed values are not missing at random
+  statement: >-
+    k-anonymity (k=10) blanked or generalised diagnoses, age, sex and nationality of patients with rare combinations.
+    An episode has at most two ICD positions: 17,244 episodes have one, 4,592 have two, and 220 had no valid code
+    in the source. The ETL maps suppressed values to UNK. Diagnosis phenotypes are incomplete and biased towards
+    common conditions, and comorbidity indices cannot be computed.
+  scope: dataset
+  dataset_version: '1.0'
+  tables: [diagnostics, demographic, ward_stays]
+  tags: ['leakage:deid-artefact', 'missing:informative', 'missing:partial-cohort']
+  severity: high
+  affects_tasks: [disease_progression]
+  mitigation: Do not read the absence of a diagnosis code as absence of the disease.
+  supported_by: [EV-1751, EV-1761]
+  verification: verified
+  date_checked: '2026-12-23'
+- id: HCB-WDD-M006
+  title: Vitals and labs may stop at the end of 2022 for stays that continued
+  statement: >-
+    The ETL authors report, from the dataset authors' published extraction code, that results were kept from 2022
+    only. A stay that continued into 2023 could then lack its last vitals and labs, and the date shift hides which
+    stays these are. The page says only that admissions are from 2022. Not confirmed for v1.0.
+  scope: dataset
+  dataset_version: '1.0'
+  tables: [vitals, labs]
+  tags: ['missing:partial-cohort']
+  severity: low
+  supported_by: [EV-1754, EV-1751]
+  verification: unverified
+  date_checked: '2026-12-23'
+- id: HCB-WDD-C001
+  title: Vitals have no documented units and use local Spanish item names
+  statement: >-
+    vitals.csv identifies items by rc_sap_ref (for example FC heart rate, FR respiratory rate, P_ART_S systolic
+    pressure, PULSIOX oxygen saturation). The release has a dictionary for categorical values only, not for items
+    or units. The ETL adds English names and units: those of FC, FR, TEMP, P_ART_S and PULSIOX follow the dataset
+    authors' code repository, and the others, such as FIO2, O2_Q, GLIC_CAPIL, P_ART_D and P_ART_M, are inferred
+    from the item and its values.
+  scope: dataset
+  dataset_version: '1.0'
+  tables: [vitals]
+  tags: ['missing:units', 'coding:local-ids']
+  severity: medium
+  mitigation: Check the distribution of an item before setting a threshold on an inferred unit.
+  supported_by: [EV-1751, EV-1763]
+  verification: verified
+  date_checked: '2026-12-23'
+- id: HCB-WDD-C002
+  title: Lab items are local codes; the unit and LOINC code are in the code metadata
+  statement: >-
+    Labs are LAB//<item> with the hospital's item number. The unit and a LOINC//<code> parent from laboratory_dic.csv
+    are in codes.parquet, not in the code. The ETL authors report a LOINC parent for about 95% of lab events, and
+    36 unit spellings kept as recorded. The dictionary has one unit per item, so a code does not mix units.
+  scope: etl
+  dataset_version: '1.0'
+  etl_version: 0.1.0 (commit 6188fd3)
+  observed_in: [HCB_WDD_MEDS@0.1.0]
+  tables: [labs]
+  tags: ['coding:local-ids', 'coding:standard-vocab']
+  severity: low
+  mitigation: Select labs by their LOINC parent and check the unit of each item.
+  supported_by: [EV-1764, EV-1765, EV-1751]
+  verification: verified
+  date_checked: '2026-12-23'
+- id: HCB-WDD-C003
+  title: Diagnosis codes mix ICD-10-CM codes, categories and ranges
+  statement: >-
+    For de-identification, icd10_code can be a full code, a category or a generalised range such as I30-I5A. The
+    dictionary's level column says which. The ETL keeps the value in DIAGNOSIS//ICD10CM//<value> and the level in
+    the code metadata; ranges are not ICD-10-CM codes and get no ontology parents. A regular expression on a code
+    prefix misses the ranges.
+  scope: dataset
+  dataset_version: '1.0'
+  tables: [diagnostics]
+  tags: ['coding:value-conventions', 'leakage:deid-artefact']
+  severity: medium
+  affects_tasks: [disease_progression]
+  supported_by: [EV-1751, EV-1766, EV-1767]
+  related:
+  - {id: HCB-WDD-M005, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-23'
+- id: HCB-WDD-C004
+  title: One vital code can combine measurement methods
+  statement: >-
+    According to the ETL authors, who read it in the dataset authors' published code, P_ART_S combines invasive
+    and cuff pressures, TEMP several body sites, and FC heart rates from ECG, cuff and pulse. The release does not
+    say which method a row has. Not confirmed for v1.0.
+  scope: dataset
+  dataset_version: '1.0'
+  tables: [vitals]
+  tags: ['coding:value-conventions']
+  severity: low
+  supported_by: [EV-1761]
+  verification: unverified
+  date_checked: '2026-12-23'
+- id: HCB-WDD-Q001
+  title: Exact duplicate rows in vitals and labs; the ETL keeps one of each
+  statement: >-
+    The ETL authors report about 609 thousand exact duplicate rows in vitals and 1,300 in labs, which MEDS-Extract's
+    merge removes. Counts of measurements from the raw tables are therefore higher than from the MEDS build. The
+    page gives raw volumes (about 9.54 million vitals and 5.40 million labs).
+  scope: dataset
+  dataset_version: '1.0'
+  tables: [vitals, labs]
+  tags: ['quality:known-errors']
+  severity: low
+  supported_by: [EV-1761, EV-1751]
+  verification: verified
+  date_checked: '2026-12-23'
+- id: HCB-WDD-Q002
+  title: NEWS_2 is computed from other vitals in the same table
+  statement: >-
+    The vitals include NEWS_2, an early-warning score derived from respiratory rate, oxygen saturation, oxygen therapy,
+    blood pressure, heart rate, consciousness and temperature. A model that has it as input contains the usual baseline,
+    so a comparison against NEWS2 is not independent.
+  scope: dataset
+  dataset_version: '1.0'
+  tables: [vitals]
+  tags: ['coding:value-conventions']
+  severity: low
+  mitigation: Remove VITAL//NEWS_2 from the inputs when NEWS2 is the baseline.
+  supported_by: [EV-1761, EV-1768, EV-1751]
+  verification: inferred
+  date_checked: '2026-12-23'
+- id: HCB-WDD-Q003
+  title: Censored lab results are text without a number
+  statement: >-
+    Results such as '<5' are stored as text. The ETL keeps them in text_value and leaves numeric_value empty, so
+    numeric thresholds and averages ignore them, mostly at the low or high end of an item.
+  scope: etl
+  dataset_version: '1.0'
+  etl_version: 0.1.0 (commit 6188fd3)
+  observed_in: [HCB_WDD_MEDS@0.1.0]
+  tables: [labs]
+  tags: ['missing:censored-values']
+  severity: low
+  affects_tasks: [abnormal_lab]
+  supported_by: [EV-1769, EV-1761]
+  verification: verified
+  date_checked: '2026-12-23'
+- id: HCB-WDD-Q004
+  title: Implausible values were set to missing before release
+  statement: >-
+    The dataset authors recoded measurements outside predefined clinical or analytical bounds as missing. The page
+    does not give the bounds. Extreme but real values may be absent, which matters most for tasks on severe abnormalities.
+  scope: dataset
+  dataset_version: '1.0'
+  tables: [vitals, labs]
+  tags: ['missing:informative']
+  severity: low
+  affects_tasks: [abnormal_lab]
+  supported_by: [EV-1751]
+  verification: inferred
+  date_checked: '2026-12-23'
