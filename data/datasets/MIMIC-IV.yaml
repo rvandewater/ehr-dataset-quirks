@@ -775,9 +775,11 @@ gaps:
   tried: >-
     ETL README and config, MIMIC docs, mimic-code issues; no public aggregate found. Non-public data were not inspected.
 - what: >-
-    Maintainer confirmation of the reported absence of inputevents/ingredientevents/procedureevents for 2020-2022
-    ICU stays (mimic-code #2187).
-  tried: Issue read on 2026-12-08; no maintainer reply. Finding marked unverified.
+    Why inputevents, ingredientevents and procedureevents stop for ICU stays from about 2021 on (mimic-code #2187):
+    a change of the source system or a limit of the extraction.
+  tried: >-
+    Issue read on 2026-12-08 and 2026-12-24; no maintainer reply. v3.1 changelog and PhysioNet page read on 2026-12-24;
+    the gap is not mentioned. The pattern itself is confirmed (MIMIC-IV-M010).
 - what: >-
     Root cause of MEDS_DEATH falling after HOSPITAL_DISCHARGE//DIED (MEDS-DEV #429): the issue says end-of-day stamping,
     the ETL config shows min(deathtime) or dod at midnight.

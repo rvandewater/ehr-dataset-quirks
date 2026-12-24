@@ -50,7 +50,8 @@ evidence:
     per subject_id; intervals within a patient are preserved. subject_id identifies an individual; hadm_id a hospitalization;
     stay_id an ICU stay. Dates shifted with one offset in days per subject_id. Date shifting and dod censoring rules.
     Timestamps are absolute (shifted) datetimes, not offsets from admission; no reconstruction from relative times
-    is needed. Single site with local times; no time-zone handling is documented or needed across sites.
+    is needed. Single site with local times; no time-zone handling is documented or needed across sites. v3.0 added
+    stays from 2020 to 2022; the release notes and usage notes do not mention missing inputevents or procedureevents.
 - id: EV-0002
   type: issue
   url: https://github.com/MIT-LCP/mimic-code/issues/1838
@@ -2192,3 +2193,24 @@ evidence:
   summary: >-
     No pre-aggregation to fixed intervals: rows are individual charted or resulted values (though charting itself
     is roughly hourly).
+- id: EV-1721
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/1839
+  title: >-
+    MIT-LCP/mimic-code #1839: significantly fewer matches for fluid administration in the 2020 - 2022 anchor group
+    of v3.1
+  source: MIT-LCP/mimic-code
+  source_date: '2024-12-28'
+  accessed: '2026-12-24'
+  summary: >-
+    Earlier user report that inputevents holds far fewer fluid administrations for the 2020 - 2022 anchor group.
+    Open.
+- id: EV-1722
+  type: code
+  url: >-
+    https://github.com/MIT-LCP/mimic-code/blob/865aee88736ef49e17feb90f15ca947a0e6e7e48/mimic-iv/buildmimic/postgres/validate.sql#L1-L35
+  title: mimic-code validate.sql, expected row counts of MIMIC-IV v3.1
+  source: MIT-LCP/mimic-code
+  source_date: null
+  accessed: '2026-12-24'
+  summary: Published row counts per table of v3.1, among them inputevents and icustays.

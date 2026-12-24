@@ -861,27 +861,45 @@ findings:
   date_checked: '2026-12-08'
 - id: MIMIC-IV-M010
   title: >-
-    Reported: most 2020-2022 ICU stays have no inputevents, ingredientevents or procedureevents rows
+    ICU stays from about 2021 on have no inputevents, ingredientevents or procedureevents rows: infusions, ventilation
+    and bedside procedures look absent
   statement: >-
-    An open, unanswered report on v3.1 finds that the share of ICU stays with no rows in all three of inputevents,
-    ingredientevents and procedureevents rises from 0.29% for stays inferred to be in 2019 or earlier to 58% in
-    the 2020-2022 anchor group and 100% for stays that must be in 2022, while chartevents, outputevents and emar
-    continue. If confirmed, infusion-based concepts (vasopressors, fluids, ventilation from procedureevents, SOFA)
-    are structurally missing for recent stays, and their absence would be read as 'no treatment'. The maintainers
-    have not confirmed the cause.
+    About a tenth of the ICU stays in v3.1 (9,811 of 94,458) have no row in any of inputevents, ingredientevents
+    and procedureevents, while chartevents, outputevents and emar continue. The report that found this places the
+    stays in time with anchor_year_group and the year offset of the stay: the share is 0.29% for stays in 2019 or
+    earlier, 75% for stays in 2021 or 2022 and 100% for stays that must be in 2022, it is about the same in all
+    large care units, and once a patient has such a stay the later ones lack the rows too. This looks like a source
+    that stopped being recorded or extracted during 2021 (our conclusion), not like patients who were not treated.
+    An aggregate check of a full v3.1 build with MIMIC_IV_MEDS 0.5.0 (counts below 10 withheld) reproduced these
+    counts for inputevents and procedureevents. It also found that the number of infusion starts equals the published
+    row count of inputevents, so the rows are missing in the release and not lost in the conversion, and that recent
+    stays with and without the rows have similar charting, ventilator settings, eMAR administrations, length of
+    stay and hospital mortality. Neither the release notes nor the PhysioNet page mention the gap, and the maintainers
+    have not confirmed the cause. Labels, triggers and exclusions read from INFUSION// or PROCEDURE//START and END
+    events (vasopressors, sedatives, fluids, transfusions, invasive ventilation, dialysis, extubation, ICU cultures)
+    are therefore falsely negative in these stays, SOFA components are too low, and a model can learn the recording
+    period instead of the patient. Care units with mostly recent stays, such as Neuro Intermediate, have a high
+    share only for that reason.
   scope: dataset
   dataset_version: '3.1'
   tables: [inputevents, ingredientevents, procedureevents]
   tags: ['missing:table', 'quality:source-system-change', 'missing:informative']
-  severity: medium
+  severity: high
   mitigation: >-
-    Check per-stay presence of infusion events before interpreting their absence, especially for stays after 2019.
-  supported_by: [EV-0090]
+    Do not read a missing infusion or procedure event as a negative. Require at least one INFUSION//START or PROCEDURE//START
+    event of any kind between ICU admission and the prediction time (never after it), or leave out the stays without
+    one; in an admission-level task this also restricts the cohort to patients who were already in the ICU. Where
+    the prediction time lies before the ICU stay the condition cannot be used without looking ahead: leave MIMIC-IV
+    out, or read the treatment from sources that continue (ventilator settings in ICU_CHART//, drugs in MEDICATION//
+    from eMAR). The MEDS output has no anchor_year_group (MIMIC-IV-M013), so the period itself can only be selected
+    with the raw patients table.
+  supported_by: [EV-0090, EV-1721, EV-1722, EV-0001]
   related:
   - {id: MIMIC-IV-M009, relation: related_to}
   - {id: MIMIC-IV-M011, relation: related_to}
-  verification: unverified
-  date_checked: '2026-12-08'
+  - {id: MIMIC-IV-M013, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-24'
 - id: MIMIC-IV-M011
   title: >-
     ICU procedure documentation is optional, so absence of a procedure event is not evidence that it was not done
