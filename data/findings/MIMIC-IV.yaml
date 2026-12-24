@@ -870,17 +870,16 @@ findings:
     earlier, 75% for stays in 2021 or 2022 and 100% for stays that must be in 2022, it is about the same in all
     large care units, and once a patient has such a stay the later ones lack the rows too. This looks like a source
     that stopped being recorded or extracted during 2021 (our conclusion), not like patients who were not treated.
-    An aggregate check of the original v3.1 files icustays, inputevents and procedureevents, with checksums verified,
-    finds the same gap, so it is in the source and not made by an ETL; a full build with MIMIC_IV_MEDS 0.5.0 shows
-    the same stays (counts below 10 withheld in both). In that build, recent stays with and without the rows have
-    similar charting, urine and other output rows, ventilator settings, eMAR administrations, length of stay and
-    hospital mortality. The report says that datetimeevents continues as well; ingredientevents and datetimeevents
-    were not checked here. Neither the release notes nor the PhysioNet page mention the gap, and the maintainers
-    have not confirmed the cause. Labels, triggers and exclusions read from INFUSION// or PROCEDURE//START and END
-    events (vasopressors, sedatives, fluids, transfusions, invasive ventilation, dialysis, extubation, ICU cultures)
-    are therefore falsely negative in these stays, SOFA components are too low, and a model can learn the recording
-    period instead of the patient. Care units with mostly recent stays, such as Neuro Intermediate, have a high
-    share only for that reason.
+    An aggregate check of the original v3.1 files, with checksums verified, finds the same gap in inputevents, ingredientevents
+    and procedureevents, while outputevents and datetimeevents continue, so it is in the source and not made by
+    an ETL; a full build with MIMIC_IV_MEDS 0.5.0 shows the same stays (counts below 10 withheld in both). In that
+    build, recent stays with and without the rows have similar charting, urine and other output rows, ventilator
+    settings, eMAR administrations, length of stay and hospital mortality. Neither the release notes nor the PhysioNet
+    page mention the gap, and the maintainers have not confirmed the cause. Labels, triggers and exclusions read
+    from INFUSION// or PROCEDURE//START and END events (vasopressors, sedatives, fluids, transfusions, invasive
+    ventilation, dialysis, extubation, ICU cultures) are therefore falsely negative in these stays, SOFA components
+    are too low, and a model can learn the recording period instead of the patient. Care units with mostly recent
+    stays, such as Neuro Intermediate, have a high share only for that reason.
   scope: dataset
   dataset_version: '3.1'
   tables: [inputevents, ingredientevents, procedureevents]
