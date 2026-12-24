@@ -441,6 +441,19 @@ etls:
   - version: 0.3.0
     date: '2026-10-26'
     url: https://github.com/rvandewater/Zigong_MEDS/releases/tag/0.3.0
+- id: HCB_WDD_MEDS
+  repo: rvandewater/HCB_WDD_MEDS
+  url: https://github.com/rvandewater/HCB_WDD_MEDS
+  default_branch: main
+  datasets:
+  - HCB-WDD
+  releases:
+  - version: 0.2.0
+    date: '2026-12-24'
+    url: https://github.com/rvandewater/HCB_WDD_MEDS/releases/tag/0.2.0
+  - version: 0.1.0
+    date: '2026-12-23'
+    url: https://github.com/rvandewater/HCB_WDD_MEDS/releases/tag/0.1.0
 - id: K_MIMIC_MEDS
   repo: rvandewater/K_MIMIC_MEDS
   url: https://github.com/rvandewater/K_MIMIC_MEDS

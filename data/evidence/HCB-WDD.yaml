@@ -1,0 +1,293 @@
+# Evidence records (sources that were opened). Schema: schema/evidence.schema.json. IDs are stable and global.
+dataset: HCB-WDD
+evidence:
+- id: EV-1751
+  type: landing-page
+  url: https://physionet.org/content/barcelona-ward-deterioration/1.0/
+  title: 'PhysioNet: Hospital Clinic Barcelona Ward Deterioration Dataset v1.0'
+  source: physionet.org
+  source_date: '2026-12-10'
+  accessed: '2026-12-23'
+  summary: >-
+    Access policy: only credentialed users who sign the DUA; required training CITI Data or Specimens Only Research;
+    one version, 1.0. diagnostics.csv has no time column; users should prioritize POA codes because secondary diagnoses
+    may include later complications. extract_date: timestamp when the laboratory result was recorded or extracted.
+    ward_stays.csv: one row per stay with shifted admission and discharge times, ICU transfer and mortality outcomes,
+    and length of stay. hosp_mortality_date: date of death. hosp_mortality_bin: 1 if the patient died in hospital,
+    0 otherwise. All timestamps were shifted by a random per-patient offset, applied consistently for each patient.
+    age_at_admission: age range, 90+ or * when suppressed; the cohort is adults of 18 years or older. discharge_to_dead_interval:
+    days between hospital discharge and death. No source or follow-up period for deaths is described. ICU stays
+    and ICU segments within hospitalizations were excluded; 1,683 ICU stays removed; to_icu is 1 if the ward stay
+    ended with transfer to the ICU. Primary outcome label: 866 of 22,146 stays; 107 ICU transfers, 768 in-hospital
+    deaths, 9 with both. Files and structure: demographic, ward_stays, vitals, labs, diagnostics and four dictionaries.
+    Up to two diagnoses per episode were selected and generalised by prefix masking; suppressed codes are blank;
+    k-anonymity with k=10 over age, sex, nationality and diagnoses. Covers admissions during the calendar year 2022.
+    vitals.csv columns have no unit; vitals_values_dic.csv describes encoded categorical values only. laboratory_dic.csv
+    maps items to units, LOINC code and LOINC name. icd10_dic.csv level: code, category, block, chapter or range;
+    codes were generalised by prefix masking. Data volume: approximately 9.54 million vital sign observations and
+    5.40 million laboratory results. Suggests benchmarking NEWS2 against machine-learning models. Concept-specific
+    plausibility filters; measurements outside predefined bounds were recoded as missing; no resampling or imputation.
+    107 ICU transfers. Files and structure. Ward stays are linked by pseudonymized patient identifiers, allowing
+    identification of readmissions; admissions during 2022. Admissions during the calendar year 2022; general wards
+    only. patient_ref: unique patient identifier; 17,457 patients. Per-patient temporal offset. Timestamps for stays,
+    vitals and labs; date for death. Laboratory panel named in the abstract: leukocytes, hemoglobin, creatinine,
+    potassium, C-reactive protein. Summary statistics and primary outcome label.
+- id: EV-1752
+  type: docs
+  url: >-
+    https://github.com/rvandewater/HCB_WDD_MEDS/blob/6188fd3a4a9f1169ee9f11fe11d479112badfd69/README.md#L171-L188
+  title: HCB_WDD_MEDS README
+  source: rvandewater/HCB_WDD_MEDS
+  source_date: '2026-12-23'
+  accessed: '2026-12-23'
+  summary: 'Testing: the release cannot be used in CI, so tests write a synthetic input.'
+- id: EV-1753
+  type: code
+  url: >-
+    https://github.com/rvandewater/HCB_WDD_MEDS/blob/6188fd3a4a9f1169ee9f11fe11d479112badfd69/src/HCB_WDD_MEDS/event_configs.yaml#L173-L198
+  title: HCB_WDD_MEDS event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/HCB_WDD_MEDS
+  source_date: '2026-12-23'
+  accessed: '2026-12-23'
+  summary: >-
+    diagnostics block: time is hosp_disch_date joined from ward_stays; diagnosis_class and poa kept as extension
+    columns.
+- id: EV-1754
+  type: docs
+  url: >-
+    https://github.com/rvandewater/HCB_WDD_MEDS/blob/6188fd3a4a9f1169ee9f11fe11d479112badfd69/README.md#L144-L154
+  title: HCB_WDD_MEDS README
+  source: rvandewater/HCB_WDD_MEDS
+  source_date: '2026-12-23'
+  accessed: '2026-12-23'
+  summary: >-
+    Time notes: lab times are probably sample times; shifts are whole weeks; measurements may stop at the end of
+    2022; diagnoses sit at discharge. Marked as taken from the authors' 2025 code and unconfirmed for the release,
+    except the diagnosis note.
+- id: EV-1755
+  type: code
+  url: >-
+    https://github.com/rvandewater/HCB_WDD_MEDS/blob/6188fd3a4a9f1169ee9f11fe11d479112badfd69/src/HCB_WDD_MEDS/event_configs.yaml#L206-L215
+  title: HCB_WDD_MEDS event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/HCB_WDD_MEDS
+  source_date: '2026-12-23'
+  accessed: '2026-12-23'
+  summary: lab event time is extract_date; comment says it is probably the sample time.
+- id: EV-1756
+  type: code
+  url: >-
+    https://github.com/rvandewater/HCB_WDD_MEDS/blob/6188fd3a4a9f1169ee9f11fe11d479112badfd69/src/HCB_WDD_MEDS/event_configs.yaml#L95-L97
+  title: HCB_WDD_MEDS event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/HCB_WDD_MEDS
+  source_date: '2026-12-23'
+  accessed: '2026-12-23'
+  summary: Fields not extracted because they give away the outcome.
+- id: EV-1757
+  type: code
+  url: >-
+    https://github.com/rvandewater/HCB_WDD_MEDS/blob/6188fd3a4a9f1169ee9f11fe11d479112badfd69/src/HCB_WDD_MEDS/event_configs.yaml#L139-L162
+  title: HCB_WDD_MEDS event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/HCB_WDD_MEDS
+  source_date: '2026-12-23'
+  accessed: '2026-12-23'
+  summary: ICU_ADMISSION at end_date; ICU_LENGTH_OF_STAY at hosp_disch_date.
+- id: EV-1758
+  type: code
+  url: >-
+    https://github.com/rvandewater/HCB_WDD_MEDS/blob/6188fd3a4a9f1169ee9f11fe11d479112badfd69/src/HCB_WDD_MEDS/event_configs.yaml#L79-L93
+  title: HCB_WDD_MEDS event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/HCB_WDD_MEDS
+  source_date: '2026-12-23'
+  accessed: '2026-12-23'
+  summary: >-
+    MEDS_DEATH: hosp_disch_date when the in-hospital flag is 1 and the death date equals the discharge date, else
+    23:59:59 of hosp_mortality_date.
+- id: EV-1759
+  type: docs
+  url: >-
+    https://github.com/rvandewater/HCB_WDD_MEDS/blob/6188fd3a4a9f1169ee9f11fe11d479112badfd69/README.md#L132-L142
+  title: HCB_WDD_MEDS README
+  source: rvandewater/HCB_WDD_MEDS
+  source_date: '2026-12-23'
+  accessed: '2026-12-23'
+  summary: >-
+    Deaths notes: only the date is known; 45 patients have events after MEDS_DEATH; most of 2,521 deaths are after
+    discharge; source and end of follow-up not stated; the in-hospital flag marks 760 patients.
+- id: EV-1760
+  type: code
+  url: >-
+    https://github.com/rvandewater/HCB_WDD_MEDS/blob/6188fd3a4a9f1169ee9f11fe11d479112badfd69/src/HCB_WDD_MEDS/event_configs.yaml#L110-L118
+  title: HCB_WDD_MEDS event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/HCB_WDD_MEDS
+  source_date: '2026-12-23'
+  accessed: '2026-12-23'
+  summary: AGE_AT_ADMISSION//<band> at hospital admission. AGE_AT_ADMISSION//<band>.
+- id: EV-1761
+  type: docs
+  url: >-
+    https://github.com/rvandewater/HCB_WDD_MEDS/blob/6188fd3a4a9f1169ee9f11fe11d479112badfd69/README.md#L156-L169
+  title: HCB_WDD_MEDS README
+  source: rvandewater/HCB_WDD_MEDS
+  source_date: '2026-12-23'
+  accessed: '2026-12-23'
+  summary: >-
+    Cohort and content notes: age bands, no ICU stays, 107 ICU transfers of 96 patients, UNK for suppressed values,
+    censored labs, NEWS_2, mixed methods, duplicate rows, ICU stay unit.
+- id: EV-1762
+  type: code
+  url: >-
+    https://github.com/rvandewater/HCB_WDD_MEDS/blob/6188fd3a4a9f1169ee9f11fe11d479112badfd69/src/HCB_WDD_MEDS/event_configs.yaml#L139-L148
+  title: HCB_WDD_MEDS event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/HCB_WDD_MEDS
+  source_date: '2026-12-23'
+  accessed: '2026-12-23'
+  summary: >-
+    ICU_ADMISSION at the end of the ward stay; the ICU stay itself is not released. ICU_ADMISSION at end_date when
+    to_icu is 1. No ICU discharge event.
+- id: EV-1763
+  type: code
+  url: >-
+    https://github.com/rvandewater/HCB_WDD_MEDS/blob/6188fd3a4a9f1169ee9f11fe11d479112badfd69/src/HCB_WDD_MEDS/event_configs.yaml#L237-L264
+  title: HCB_WDD_MEDS event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/HCB_WDD_MEDS
+  source_date: '2026-12-23'
+  accessed: '2026-12-23'
+  summary: Units and English names written in the spec; comment says which units are inferred.
+- id: EV-1764
+  type: code
+  url: >-
+    https://github.com/rvandewater/HCB_WDD_MEDS/blob/6188fd3a4a9f1169ee9f11fe11d479112badfd69/src/HCB_WDD_MEDS/event_configs.yaml#L206-L225
+  title: HCB_WDD_MEDS event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/HCB_WDD_MEDS
+  source_date: '2026-12-23'
+  accessed: '2026-12-23'
+  summary: LAB//{lab_sap_ref}; unit and LOINC parent from laboratory_dic.
+- id: EV-1765
+  type: docs
+  url: >-
+    https://github.com/rvandewater/HCB_WDD_MEDS/blob/6188fd3a4a9f1169ee9f11fe11d479112badfd69/README.md#L73-L85
+  title: HCB_WDD_MEDS README
+  source: rvandewater/HCB_WDD_MEDS
+  source_date: '2026-12-23'
+  accessed: '2026-12-23'
+  summary: >-
+    Code metadata: about 95% of lab events have a LOINC parent; 36 lab spellings kept as recorded.
+- id: EV-1766
+  type: code
+  url: >-
+    https://github.com/rvandewater/HCB_WDD_MEDS/blob/6188fd3a4a9f1169ee9f11fe11d479112badfd69/src/HCB_WDD_MEDS/event_configs.yaml#L180-L193
+  title: HCB_WDD_MEDS event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/HCB_WDD_MEDS
+  source_date: '2026-12-23'
+  accessed: '2026-12-23'
+  summary: Codes, categories and ranges are kept; level is stored as icd10_level.
+- id: EV-1767
+  type: docs
+  url: >-
+    https://github.com/rvandewater/HCB_WDD_MEDS/blob/6188fd3a4a9f1169ee9f11fe11d479112badfd69/README.md#L121-L123
+  title: HCB_WDD_MEDS README
+  source: rvandewater/HCB_WDD_MEDS
+  source_date: '2026-12-23'
+  accessed: '2026-12-23'
+  summary: Ranges get no parents.
+- id: EV-1768
+  type: code
+  url: >-
+    https://github.com/rvandewater/HCB_WDD_MEDS/blob/6188fd3a4a9f1169ee9f11fe11d479112badfd69/src/HCB_WDD_MEDS/event_configs.yaml#L262-L262
+  title: HCB_WDD_MEDS event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/HCB_WDD_MEDS
+  source_date: '2026-12-23'
+  accessed: '2026-12-23'
+  summary: NEWS_2 is named NEWS2 early warning score.
+- id: EV-1769
+  type: code
+  url: >-
+    https://github.com/rvandewater/HCB_WDD_MEDS/blob/6188fd3a4a9f1169ee9f11fe11d479112badfd69/src/HCB_WDD_MEDS/event_configs.yaml#L25-L26
+  title: HCB_WDD_MEDS event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/HCB_WDD_MEDS
+  source_date: '2026-12-23'
+  accessed: '2026-12-23'
+  summary: Censored results are text; they stay in text_value and get no number.
+- id: EV-1770
+  type: code
+  url: >-
+    https://github.com/rvandewater/HCB_WDD_MEDS/blob/6188fd3a4a9f1169ee9f11fe11d479112badfd69/src/HCB_WDD_MEDS/event_configs.yaml#L103-L109
+  title: HCB_WDD_MEDS event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/HCB_WDD_MEDS
+  source_date: '2026-12-23'
+  accessed: '2026-12-08'
+  summary: HOSPITAL_ADMISSION at hosp_adm_date.
+- id: EV-1771
+  type: code
+  url: >-
+    https://github.com/rvandewater/HCB_WDD_MEDS/blob/6188fd3a4a9f1169ee9f11fe11d479112badfd69/src/HCB_WDD_MEDS/event_configs.yaml#L163-L171
+  title: HCB_WDD_MEDS event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/HCB_WDD_MEDS
+  source_date: '2026-12-23'
+  accessed: '2026-12-08'
+  summary: HOSPITAL_DISCHARGE at hosp_disch_date.
+- id: EV-1772
+  type: code
+  url: >-
+    https://github.com/rvandewater/HCB_WDD_MEDS/blob/6188fd3a4a9f1169ee9f11fe11d479112badfd69/src/HCB_WDD_MEDS/event_configs.yaml#L180-L198
+  title: HCB_WDD_MEDS event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/HCB_WDD_MEDS
+  source_date: '2026-12-23'
+  accessed: '2026-12-08'
+  summary: DIAGNOSIS//ICD10CM//<code or UNK>.
+- id: EV-1773
+  type: code
+  url: >-
+    https://github.com/rvandewater/HCB_WDD_MEDS/blob/6188fd3a4a9f1169ee9f11fe11d479112badfd69/src/HCB_WDD_MEDS/event_configs.yaml#L180-L188
+  title: HCB_WDD_MEDS event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/HCB_WDD_MEDS
+  source_date: '2026-12-23'
+  accessed: '2026-12-08'
+  summary: Time is hosp_disch_date.
+- id: EV-1774
+  type: code
+  url: >-
+    https://github.com/rvandewater/HCB_WDD_MEDS/blob/6188fd3a4a9f1169ee9f11fe11d479112badfd69/src/HCB_WDD_MEDS/event_configs.yaml#L45-L46
+  title: HCB_WDD_MEDS event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/HCB_WDD_MEDS
+  source_date: '2026-12-23'
+  accessed: '2026-12-08'
+  summary: 'subject_id: patient_ref.'
+- id: EV-1775
+  type: code
+  url: >-
+    https://github.com/rvandewater/HCB_WDD_MEDS/blob/6188fd3a4a9f1169ee9f11fe11d479112badfd69/src/HCB_WDD_MEDS/event_configs.yaml#L237-L274
+  title: HCB_WDD_MEDS event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/HCB_WDD_MEDS
+  source_date: '2026-12-23'
+  accessed: '2026-12-08'
+  summary: VITAL//{rc_sap_ref} with English names and units.
+- id: EV-1776
+  type: code
+  url: >-
+    https://github.com/rvandewater/HCB_WDD_MEDS/blob/6188fd3a4a9f1169ee9f11fe11d479112badfd69/src/HCB_WDD_MEDS/event_configs.yaml#L98-L198
+  title: HCB_WDD_MEDS event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/HCB_WDD_MEDS
+  source_date: '2026-12-23'
+  accessed: '2026-12-08'
+  summary: Stay, ICU and diagnosis events and their times.
+- id: EV-1777
+  type: docs
+  url: >-
+    https://github.com/rvandewater/HCB_WDD_MEDS/blob/926f4a9729efd0e71658adbfe0606b9700009435/README.md#L133-L147
+  title: HCB_WDD_MEDS README
+  source: rvandewater/HCB_WDD_MEDS
+  source_date: '2026-12-24'
+  accessed: '2026-12-24'
+  summary: >-
+    Births notes (0.2.0): MEDS_BIRTH is the first hospital admission minus the middle of the age band, 90.5 years for
+    90+; 1,959 of 17,457 patients have none; it comes decades before the first admission.
+- id: EV-1778
+  type: code
+  url: >-
+    https://github.com/rvandewater/HCB_WDD_MEDS/blob/926f4a9729efd0e71658adbfe0606b9700009435/src/HCB_WDD_MEDS/event_configs.yaml#L52-L106
+  title: HCB_WDD_MEDS event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/HCB_WDD_MEDS
+  source_date: '2026-12-24'
+  accessed: '2026-12-24'
+  summary: The age assigned to each band, and MEDS_BIRTH as the first admission minus that age.

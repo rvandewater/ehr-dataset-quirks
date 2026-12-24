@@ -126,6 +126,15 @@ datasets:
   etl_latest_release: 0.4.0
   meds_dev_entries:
   - CDSL
+- id: HCB-WDD
+  title: HCB-WDD
+  name: Hospital Clinic Barcelona Ward Deterioration Dataset
+  group: hospital
+  host: PhysioNet
+  latest_version: '1.0'
+  etl_repo: rvandewater/HCB_WDD_MEDS
+  etl_latest_release: 0.1.0
+  meds_dev_entries: []
 - id: ALOTT
   title: ALOTT
   name: ALOTT (Ohio State telemetry + EMR)

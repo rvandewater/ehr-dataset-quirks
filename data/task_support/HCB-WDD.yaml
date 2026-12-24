@@ -1,0 +1,251 @@
+# Task support: status of each capability an ACES task may need. Schema: schema/task_support.schema.json.
+dataset: HCB-WDD
+etl_release: 0.2.0
+capabilities:
+- capability: hospital_admission
+  status: supported
+  code_pattern: HOSPITAL_ADMISSION
+  caveats: One per episode that has a general-ward stay, with time of day.
+  verification: verified
+  supported_by: [EV-1770]
+- capability: hospital_discharge
+  status: supported-with-caveat
+  code_pattern: HOSPITAL_DISCHARGE
+  caveats: >-
+    Alive or dead; the code does not say which. Diagnoses, ICU_LENGTH_OF_STAY and most in-hospital deaths share
+    its timestamp.
+  findings: [HCB-WDD-L001, HCB-WDD-L003, HCB-WDD-T001]
+  verification: verified
+  supported_by: [EV-1771]
+- capability: icu_admission
+  status: supported-with-caveat
+  code_pattern: ICU_ADMISSION
+  caveats: >-
+    Transfer to the ICU at the end of a ward stay: usable as an outcome (107 stays), not as the start of an ICU
+    record. Direct ICU admissions are not in the release.
+  findings: [HCB-WDD-M002, HCB-WDD-M003]
+  verification: verified
+  supported_by: [EV-1762, EV-1751]
+- capability: icu_discharge
+  status: not-possible
+  caveats: ICU segments are not released.
+  findings: [HCB-WDD-M002]
+  verification: verified
+  supported_by: [EV-1762]
+- capability: ed_visit
+  status: not-possible
+  caveats: No emergency-department table.
+  findings: [HCB-WDD-M004]
+  verification: inferred
+  supported_by: [EV-1751]
+- capability: death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH
+  caveats: >-
+    Date only, with a constructed time of day. Includes deaths after discharge from an undescribed source.
+  findings: [HCB-WDD-T001, HCB-WDD-T002, HCB-WDD-M001]
+  verification: verified
+  supported_by: [EV-1758]
+- capability: birth
+  status: supported-with-caveat
+  code_pattern: MEDS_BIRTH
+  caveats: >-
+    From ETL 0.2.0. Estimated from a 10-year age band or 90+; missing for the 1,959 patients with a wider or suppressed
+    band. All patients are adults.
+  findings: [HCB-WDD-T005]
+  verification: verified
+  supported_by: [EV-1777, EV-1778]
+- capability: surgery
+  status: not-possible
+  caveats: No procedure or surgery table.
+  findings: [HCB-WDD-M004]
+  verification: inferred
+  supported_by: [EV-1751]
+- capability: in_hospital_death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH
+  caveats: MEDS_DEATH at or before HOSPITAL_DISCHARGE. The source flag marks a few more patients.
+  findings: [HCB-WDD-T001, HCB-WDD-T002, HCB-WDD-T003]
+  verification: verified
+  supported_by: [EV-1759]
+- capability: post_discharge_death
+  status: supported-with-caveat
+  code_pattern: MEDS_DEATH
+  caveats: >-
+    Deaths after discharge are present, but the source and the end of follow-up are not stated, so survival is not
+    confirmed.
+  findings: [HCB-WDD-M001]
+  verification: verified
+  supported_by: [EV-1759]
+- capability: readmission_linkage
+  status: supported-with-caveat
+  code_pattern: HOSPITAL_ADMISSION
+  caveats: >-
+    Patients are linked across episodes, but only for admissions in 2022 with a general-ward stay. Later and earlier
+    admissions, and stays outside general wards, are missing, so a negative label near the end of 2022 is uncertain
+    and the date shift hides which patients that concerns.
+  findings: [HCB-WDD-T004]
+  verification: inferred
+  supported_by: [EV-1751]
+- capability: longitudinal_history
+  status: supported-with-caveat
+  caveats: At most one year of ward admissions; no outpatient data.
+  findings: [HCB-WDD-M002]
+  verification: inferred
+  supported_by: [EV-1751]
+- capability: diagnosis_codes
+  status: supported-with-caveat
+  code_pattern: ^DIAGNOSIS//ICD10CM//.*
+  caveats: >-
+    At most two per episode; codes, categories and ranges mixed; suppressed ones are DIAGNOSIS//ICD10CM//UNK.
+  findings: [HCB-WDD-M005, HCB-WDD-C003, HCB-WDD-L001]
+  verification: verified
+  supported_by: [EV-1772]
+- capability: diagnosis_codes_timestamped
+  status: not-possible
+  caveats: >-
+    The source has no diagnosis time; all are at hospital discharge. The poa column says whether a code was present
+    on admission.
+  findings: [HCB-WDD-L001]
+  verification: verified
+  supported_by: [EV-1773]
+- capability: procedure_codes
+  status: not-possible
+  caveats: No procedure table.
+  findings: [HCB-WDD-M004]
+  verification: inferred
+  supported_by: [EV-1751]
+- capability: discharge_disposition
+  status: not-possible
+  caveats: No disposition. Death in hospital can be derived from MEDS_DEATH.
+  findings: [HCB-WDD-T001]
+  verification: inferred
+  supported_by: [EV-1751]
+- capability: drg
+  status: not-possible
+  caveats: No billing table.
+  findings: [HCB-WDD-M004]
+  verification: inferred
+  supported_by: [EV-1751]
+- capability: subject_is_person
+  status: supported
+  caveats: subject_id is patient_ref, one per patient across episodes.
+  verification: verified
+  supported_by: [EV-1774, EV-1751]
+- capability: absolute_time
+  status: supported-with-caveat
+  caveats: >-
+    Dates are shifted by a random offset per patient; intervals are real and calendar dates are not.
+  findings: [HCB-WDD-T004]
+  verification: verified
+  supported_by: [EV-1751]
+- capability: time_of_day_resolution
+  status: supported-with-caveat
+  caveats: Admissions, discharges, ward stays, vitals and labs have a time of day. Death does not.
+  findings: [HCB-WDD-T001, HCB-WDD-L002]
+  verification: verified
+  supported_by: [EV-1751, EV-1758]
+- capability: end_of_record
+  status: supported-with-caveat
+  code_pattern: HOSPITAL_DISCHARGE
+  caveats: >-
+    The last HOSPITAL_DISCHARGE ends the observed record, apart from deaths after discharge with unknown follow-up.
+    Vitals and labs may stop earlier for stays that ran into 2023.
+  findings: [HCB-WDD-M001, HCB-WDD-M006]
+  verification: inferred
+  supported_by: [EV-1754, EV-1759]
+- capability: creatinine
+  status: supported-with-caveat
+  code_pattern: ^LAB//.* (with the matching LOINC// parent)
+  caveats: >-
+    The page names creatinine among the labs. Item codes are local and not listed publicly: select them by their
+    LOINC parent in codes.parquet and check the unit there.
+  findings: [HCB-WDD-C002, HCB-WDD-L002, HCB-WDD-Q003]
+  verification: verified
+  supported_by: [EV-1751, EV-1764]
+- capability: potassium
+  status: supported-with-caveat
+  code_pattern: ^LAB//.* (with the matching LOINC// parent)
+  caveats: >-
+    The page names potassium among the labs. Item codes are local and not listed publicly: select them by their
+    LOINC parent in codes.parquet and check the unit there.
+  findings: [HCB-WDD-C002, HCB-WDD-L002, HCB-WDD-Q003]
+  verification: verified
+  supported_by: [EV-1751, EV-1764]
+- capability: hemoglobin
+  status: supported-with-caveat
+  code_pattern: ^LAB//.* (with the matching LOINC// parent)
+  caveats: >-
+    The page names hemoglobin among the labs. Item codes are local and not listed publicly: select them by their
+    LOINC parent in codes.parquet and check the unit there.
+  findings: [HCB-WDD-C002, HCB-WDD-L002, HCB-WDD-Q003]
+  verification: verified
+  supported_by: [EV-1751, EV-1764]
+- capability: wbc
+  status: supported-with-caveat
+  code_pattern: ^LAB//.* (with the matching LOINC// parent)
+  caveats: >-
+    The page names leukocytes among the labs. Item codes are local and not listed publicly: select them by their
+    LOINC parent in codes.parquet and check the unit there.
+  findings: [HCB-WDD-C002, HCB-WDD-L002, HCB-WDD-Q003]
+  verification: verified
+  supported_by: [EV-1751, EV-1764]
+- capability: sodium
+  status: unknown
+  caveats: Not named in a public source. Look for its LOINC parent in codes.parquet.
+  findings: [HCB-WDD-C002, HCB-WDD-L002]
+  verification: unverified
+  supported_by: [EV-1764]
+- capability: glucose
+  status: unknown
+  caveats: >-
+    Not named in a public source. Look for its LOINC parent in codes.parquet. Capillary glucose is VITAL//GLIC_CAPIL,
+    with an inferred unit.
+  findings: [HCB-WDD-C002, HCB-WDD-L002]
+  verification: unverified
+  supported_by: [EV-1764]
+- capability: platelets
+  status: unknown
+  caveats: Not named in a public source. Look for its LOINC parent in codes.parquet.
+  findings: [HCB-WDD-C002, HCB-WDD-L002]
+  verification: unverified
+  supported_by: [EV-1764]
+- capability: bicarbonate
+  status: unknown
+  caveats: Not named in a public source. Look for its LOINC parent in codes.parquet.
+  findings: [HCB-WDD-C002, HCB-WDD-L002]
+  verification: unverified
+  supported_by: [EV-1764]
+- capability: map
+  status: supported-with-caveat
+  code_pattern: VITAL//P_ART_M
+  caveats: >-
+    Recorded as its own item; the mmHg unit is inferred. How often it is measured is not reported publicly. Systolic
+    and diastolic pressure are separate items.
+  findings: [HCB-WDD-C001, HCB-WDD-C004]
+  verification: verified
+  supported_by: [EV-1775]
+- capability: spo2
+  status: supported-with-caveat
+  code_pattern: VITAL//PULSIOX
+  caveats: Pulse oximetry in %. Oxygen therapy is in separate items (O2_DIS, O2_Q, FIO2).
+  findings: [HCB-WDD-C001]
+  verification: verified
+  supported_by: [EV-1775]
+- capability: label_leak_families
+  status: supported-with-caveat
+  code_pattern: ^(ICU_ADMISSION|ICU_LENGTH_OF_STAY|WARD_DISCHARGE//.*|DIAGNOSIS//.*|MEDS_DEATH)$
+  caveats: >-
+    ICU_ADMISSION and WARD_DISCHARGE// mark the end of a ward stay; ICU_LENGTH_OF_STAY, DIAGNOSIS// and most in-hospital
+    MEDS_DEATH sit at the discharge timestamp. NEWS_2 contains the usual baseline.
+  findings: [HCB-WDD-L001, HCB-WDD-L003, HCB-WDD-T001, HCB-WDD-Q002]
+  verification: verified
+  supported_by: [EV-1776]
+- capability: cohort_size_caveats
+  status: supported-with-caveat
+  caveats: >-
+    22,146 ward stays, 22,056 episodes, 17,457 patients; 107 ICU transfers and 768 in-hospital deaths. One hospital,
+    one year.
+  findings: [HCB-WDD-M003]
+  verification: verified
+  supported_by: [EV-1751]

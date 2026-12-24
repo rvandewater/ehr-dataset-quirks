@@ -14,6 +14,10 @@ links:
   relation: same_as
   note: Billing or discharge-coded diagnoses have no time of their own and are stamped at the end of the stay (or visit).
 - from: MIMIC-IV-L001
+  to: HCB-WDD-L001
+  relation: same_as
+  note: Billing or discharge-coded diagnoses have no time of their own and are stamped at the end of the stay (or visit).
+- from: MIMIC-IV-L001
   to: CDSL-L005
   relation: same_as
   note: Billing or discharge-coded diagnoses have no time of their own and are stamped at the end of the stay (or visit).
