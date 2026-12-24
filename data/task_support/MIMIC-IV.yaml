@@ -183,8 +183,9 @@ capabilities:
     the real procedure date (chartdate) is kept only for HCPCS as an extension column and is dropped for procedures_icd.
     HCPCS events are keyed on the short description, which for CPT codes is only the section name. In the MEDS-DEV
     pin 0.4.0 HCPCS events are at midnight of chartdate instead. ICU bedside procedures (PROCEDURE//START|END//<itemid>)
-    have real times but documentation is optional, so absence is not a negative.
-  findings: [MIMIC-IV-L001, MIMIC-IV-L002, MIMIC-IV-L003, MIMIC-IV-C005, MIMIC-IV-M011]
+    have real times but documentation is optional, so absence is not a negative. ICU stays from about 2021 on have
+    none of these rows and no INFUSION// rows at all.
+  findings: [MIMIC-IV-L001, MIMIC-IV-L002, MIMIC-IV-L003, MIMIC-IV-C005, MIMIC-IV-M010, MIMIC-IV-M011]
   verification: verified
   supported_by: [EV-0181, EV-0188, EV-0182, EV-0030]
 - capability: discharge_disposition
