@@ -893,7 +893,7 @@ findings:
     out, or read the treatment from sources that continue (ventilator settings in ICU_CHART//, drugs in MEDICATION//
     from eMAR). The MEDS output has no anchor_year_group (MIMIC-IV-M013), so the period itself can only be selected
     with the raw patients table.
-  supported_by: [EV-0090, EV-1721, EV-1722, EV-0001]
+  supported_by: [EV-0090, EV-1799, EV-1800, EV-0001]
   related:
   - {id: MIMIC-IV-M009, relation: related_to}
   - {id: MIMIC-IV-M011, relation: related_to}

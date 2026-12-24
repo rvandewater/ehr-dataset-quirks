@@ -2193,7 +2193,7 @@ evidence:
   summary: >-
     No pre-aggregation to fixed intervals: rows are individual charted or resulted values (though charting itself
     is roughly hourly).
-- id: EV-1721
+- id: EV-1799
   type: issue
   url: https://github.com/MIT-LCP/mimic-code/issues/1839
   title: >-
@@ -2205,7 +2205,7 @@ evidence:
   summary: >-
     Earlier user report that inputevents holds far fewer fluid administrations for the 2020 - 2022 anchor group.
     Open.
-- id: EV-1722
+- id: EV-1800
   type: code
   url: >-
     https://github.com/MIT-LCP/mimic-code/blob/865aee88736ef49e17feb90f15ca947a0e6e7e48/mimic-iv/buildmimic/postgres/validate.sql#L1-L35
