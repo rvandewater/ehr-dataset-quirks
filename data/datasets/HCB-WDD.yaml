@@ -36,9 +36,9 @@ coding_systems: 'Diagnoses: ICD-10-CM codes, categories or generalised ranges, a
   units; categorical values have an English dictionary. Wards: local unit codes with Catalan and English names.'
 etl:
   repo: https://github.com/rvandewater/HCB_WDD_MEDS
-  version_read: 0.1.0
-  commit_read: 6188fd3a4a9f1169ee9f11fe11d479112badfd69
-  release_date: '2026-12-23'
+  version_read: 0.2.0
+  commit_read: 926f4a9729efd0e71658adbfe0606b9700009435
+  release_date: '2026-12-24'
   builds_on: MEDS-Extract >=0.9.2,<0.10 (MESSY config only); suMEDS >=0.6.10,<0.7 for unit normalisation and code-metadata
     enrichment
   tables_mapped:
@@ -112,3 +112,9 @@ sources_read:
 - url: https://github.com/rvandewater/HCB_WDD_MEDS/blob/6188fd3a4a9f1169ee9f11fe11d479112badfd69/README.md
   type: docs
   note: ETL README with data notes, 0.1.0
+- url: https://github.com/rvandewater/HCB_WDD_MEDS/blob/926f4a9729efd0e71658adbfe0606b9700009435/src/HCB_WDD_MEDS/event_configs.yaml
+  type: code
+  note: ETL specification, 0.2.0
+- url: https://github.com/rvandewater/HCB_WDD_MEDS/blob/926f4a9729efd0e71658adbfe0606b9700009435/README.md
+  type: docs
+  note: ETL README with data notes, 0.2.0

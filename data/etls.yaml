@@ -448,6 +448,9 @@ etls:
   datasets:
   - HCB-WDD
   releases:
+  - version: 0.2.0
+    date: '2026-12-24'
+    url: https://github.com/rvandewater/HCB_WDD_MEDS/releases/tag/0.2.0
   - version: 0.1.0
     date: '2026-12-23'
     url: https://github.com/rvandewater/HCB_WDD_MEDS/releases/tag/0.1.0

@@ -1,6 +1,6 @@
 # Task support: status of each capability an ACES task may need. Schema: schema/task_support.schema.json.
 dataset: HCB-WDD
-etl_release: 0.1.0
+etl_release: 0.2.0
 capabilities:
 - capability: hospital_admission
   status: supported
@@ -47,11 +47,14 @@ capabilities:
   verification: verified
   supported_by: [EV-1758]
 - capability: birth
-  status: not-possible
-  caveats: No MEDS_BIRTH; AGE_AT_ADMISSION//<band> has no numeric value. All patients are adults.
+  status: supported-with-caveat
+  code_pattern: MEDS_BIRTH
+  caveats: >-
+    From ETL 0.2.0. Estimated from a 10-year age band or 90+; missing for the 1,959 patients with a wider or suppressed
+    band. All patients are adults.
   findings: [HCB-WDD-T005]
   verification: verified
-  supported_by: [EV-1760]
+  supported_by: [EV-1777, EV-1778]
 - capability: surgery
   status: not-possible
   caveats: No procedure or surgery table.

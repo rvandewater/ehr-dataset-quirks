@@ -25,7 +25,7 @@ findings:
   scope: etl
   dataset_version: '1.0'
   etl_version: 0.1.0 (commit 6188fd3)
-  observed_in: [HCB_WDD_MEDS@0.1.0]
+  observed_in: [HCB_WDD_MEDS@0.1.0, HCB_WDD_MEDS@0.2.0]
   tables: [diagnostics]
   tags: ['leakage:late-timestamped-codes', 'leakage:end-of-stay-timestamp', 'time:ties-ordering']
   severity: medium
@@ -80,7 +80,7 @@ findings:
   scope: etl
   dataset_version: '1.0'
   etl_version: 0.1.0 (commit 6188fd3)
-  observed_in: [HCB_WDD_MEDS@0.1.0]
+  observed_in: [HCB_WDD_MEDS@0.1.0, HCB_WDD_MEDS@0.2.0]
   tables: [ward_stays]
   tags: ['time:date-only', 'time:placeholder-timestamps', 'time:ties-ordering', 'leakage:death-source']
   severity: high
@@ -102,7 +102,7 @@ findings:
   scope: etl
   dataset_version: '1.0'
   etl_version: 0.1.0 (commit 6188fd3)
-  observed_in: [HCB_WDD_MEDS@0.1.0]
+  observed_in: [HCB_WDD_MEDS@0.1.0, HCB_WDD_MEDS@0.2.0]
   tables: [ward_stays]
   tags: ['quality:events-outside-stay', 'time:ties-ordering']
   severity: medium
@@ -146,21 +146,25 @@ findings:
   verification: verified
   date_checked: '2026-12-23'
 - id: HCB-WDD-T005
-  title: Age is a band and there is no MEDS_BIRTH
+  title: Age is a band; MEDS_BIRTH is estimated from it and missing for 11% of patients
   statement: >-
-    age_at_admission is a generalised range, 90+ or suppressed. The ETL emits it as AGE_AT_ADMISSION//<band> without
-    a numeric value and creates no MEDS_BIRTH. The ETL authors report that some bands are wide (such as 18-79) and
-    that bands overlap. All patients are adults, so an adult filter is not needed, but a task that requires a birth
-    event selects nobody.
+    age_at_admission is a generalised range, 90+ or suppressed; there is no birth date. ETL 0.2.0 sets MEDS_BIRTH to
+    the first hospital admission minus the middle of a 10-year band (65 years for 60-69), or minus 90.5 years for
+    90+, so it can be off by about 5 years, and by more for 90+. Of the 17,457 patients, 1,959 with a wider (such as
+    18-79) or suppressed band have no MEDS_BIRTH. ETL 0.1.0 wrote none at all. Every band is kept as
+    AGE_AT_ADMISSION//<band>, without a numeric value; bands can overlap. MEDS_BIRTH comes decades before the first
+    admission. All patients are adults.
   scope: dataset
   dataset_version: '1.0'
   tables: [ward_stays]
-  tags: ['time:age-capped', 'missing:concept-absent']
+  tags: ['time:age-capped']
   severity: medium
-  mitigation: Drop the adult criterion for this dataset instead of deriving a birth date from the band.
-  supported_by: [EV-1751, EV-1760, EV-1761]
+  mitigation: >-
+    Treat age as a category. Check the patients without a birth separately, as they are not a random group, and use
+    HOSPITAL_ADMISSION, not the first event, as the start of a record.
+  supported_by: [EV-1751, EV-1760, EV-1761, EV-1777, EV-1778]
   verification: verified
-  date_checked: '2026-12-23'
+  date_checked: '2026-12-24'
 - id: HCB-WDD-M001
   title: Deaths after discharge are included, but the follow-up is not described
   statement: >-
@@ -286,7 +290,7 @@ findings:
   scope: etl
   dataset_version: '1.0'
   etl_version: 0.1.0 (commit 6188fd3)
-  observed_in: [HCB_WDD_MEDS@0.1.0]
+  observed_in: [HCB_WDD_MEDS@0.1.0, HCB_WDD_MEDS@0.2.0]
   tables: [labs]
   tags: ['coding:local-ids', 'coding:standard-vocab']
   severity: low
@@ -363,7 +367,7 @@ findings:
   scope: etl
   dataset_version: '1.0'
   etl_version: 0.1.0 (commit 6188fd3)
-  observed_in: [HCB_WDD_MEDS@0.1.0]
+  observed_in: [HCB_WDD_MEDS@0.1.0, HCB_WDD_MEDS@0.2.0]
   tables: [labs]
   tags: ['missing:censored-values']
   severity: low

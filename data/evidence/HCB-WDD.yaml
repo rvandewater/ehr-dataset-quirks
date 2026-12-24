@@ -271,3 +271,23 @@ evidence:
   source_date: '2026-12-23'
   accessed: '2026-12-08'
   summary: Stay, ICU and diagnosis events and their times.
+- id: EV-1777
+  type: docs
+  url: >-
+    https://github.com/rvandewater/HCB_WDD_MEDS/blob/926f4a9729efd0e71658adbfe0606b9700009435/README.md#L133-L147
+  title: HCB_WDD_MEDS README
+  source: rvandewater/HCB_WDD_MEDS
+  source_date: '2026-12-24'
+  accessed: '2026-12-24'
+  summary: >-
+    Births notes (0.2.0): MEDS_BIRTH is the first hospital admission minus the middle of the age band, 90.5 years for
+    90+; 1,959 of 17,457 patients have none; it comes decades before the first admission.
+- id: EV-1778
+  type: code
+  url: >-
+    https://github.com/rvandewater/HCB_WDD_MEDS/blob/926f4a9729efd0e71658adbfe0606b9700009435/src/HCB_WDD_MEDS/event_configs.yaml#L52-L106
+  title: HCB_WDD_MEDS event_configs.yaml (MESSY spec, the whole ETL)
+  source: rvandewater/HCB_WDD_MEDS
+  source_date: '2026-12-24'
+  accessed: '2026-12-24'
+  summary: The age assigned to each band, and MEDS_BIRTH as the first admission minus that age.
