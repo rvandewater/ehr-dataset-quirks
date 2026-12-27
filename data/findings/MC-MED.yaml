@@ -458,9 +458,10 @@ findings:
     visit, for fewer than 20 admissions without one, and for none of the 599 in-hospital deaths; a PMH entry dated
     the day after admission is about twice as frequent when a later visit exists. The per-patient pmh.csv and meds.csv
     lists appear to reflect the record as of a later encounter, so the mere presence of such an entry tells a model
-    that the patient came back, and therefore survived. No fix exists in any ETL release. An aggregate check of
-    a full MC-MED-MEDS 0.4.0 build (whose events equal those of the 0.3.0 pin; counts below 10 suppressed) over
-    47,123 hospital discharges of living patients found a HOME_MEDICATION//START dated in the index visit (arrival
+    that the patient came back, and therefore survived. Releases up to 0.4.0 place the entries at their recorded
+    dates; 0.5.0 (2026-12-23) moves both lists after the patient's last encounter (see MC-MED-E005). An aggregate
+    check of a full MC-MED-MEDS 0.4.0 build (whose events equal those of the 0.3.0 pin; counts below 10 suppressed)
+    over 47,123 hospital discharges of living patients found a HOME_MEDICATION//START dated in the index visit (arrival
     day to the reconstructed discharge) for 35.2% of discharges followed by an ED return within a year, 1.4% of
     discharges without such a return, and 0.05% (14 of 25,705) of discharges of patients who never come back. A
     PMH entry dated after the arrival day but by the discharge is present for 41.2%, 13.0% and 11.6% of these groups.
@@ -469,22 +470,25 @@ findings:
     later-recorded entries. Filed as MEDS-DEV#689.
   scope: dataset
   dataset_version: 1.0.1
+  mitigated_by: [MC_MED_MEDS@0.5.0]
   tables: [pmh, meds]
   tags: ['leakage:future-info-static', 'leakage:label-in-codes', 'missing:informative']
   severity: high
   affects_tasks: [mortality/in_hospital, readmission/hospital, readmission/hospital_or_death, length_of_stay/hospital,
     new_diagnosis/after_discharge]
   mitigation: >-
-    For predictions made during a stay, drop PMH// and HOME_MEDICATION// events dated on or after the day before
+    Use MC-MED-MEDS 0.5.0 or later, which places both lists after the patient's last encounter. On earlier builds:
+    for predictions made during a stay, drop PMH// and HOME_MEDICATION// events dated on or after the day before
     the visit's arrival, or restrict history to entries dated well before the visit. For after-discharge tasks no
     ACES predicate can do this (the inputs are all events up to the discharge); drop these codes from model inputs,
     or do not list MC-MED for tasks whose label needs a later visit.
-  supported_by: [EV-1069, EV-1049, EV-1715]
+  supported_by: [EV-1069, EV-1049, EV-1715, EV-1824]
   related:
   - {id: MC-MED-T006, relation: related_to}
   - {id: MC-MED-L009, relation: related_to}
+  - {id: MC-MED-E005, relation: related_to}
   verification: verified
-  date_checked: '2026-12-20'
+  date_checked: '2026-12-27'
 - id: MC-MED-L006
   title: >-
     visits.csv has next-visit outcome and visit-count columns on each row; the ETL does not extract them
@@ -1009,6 +1013,40 @@ findings:
   supported_by: [EV-1049, EV-1121]
   verification: verified
   date_checked: '2026-12-09'
+- id: MC-MED-E005
+  title: >-
+    From ETL 0.5.0 the PMH and home-medication lists sit after the patient's last encounter: the leak is closed,
+    and history criteria on them match nothing
+  statement: >-
+    MC-MED-MEDS 0.5.0 (2026-12-23) places every PMH//... and HOME_MEDICATION//... event at 00:00 of the day after
+    the patient's latest other event and keeps the recorded date in text_value, because both are one list per patient
+    taken at the last visit (see MC-MED-L005). In a full build, 94.8% of these events were at or before the patient's
+    last encounter event with 0.3.0, and none are with 0.5.0. The dev branch of MEDS-DEV pins 0.5.0 since #711 (merged
+    2026-12-26). The price is that no prediction time sees the lists: a history criterion built on these codes matches
+    nothing before a prediction made at or before the patient's last event. In MEDS-DEV the '<disease>_history'
+    predicates (see MC-MED-L009) are thereby reduced to earlier ED diagnoses. Six new-diagnosis tasks keep MC-MED
+    with about 1.2 to 2.6 times as many training positives, because patients whose history lists the disease are
+    no longer excluded, so 'new diagnosis' partly means 'first coded in the ED'. Two tasks that needed a long record
+    were unlisted, and 15 of the 23 tasks have identical labels. Results on the six tasks from builds before 0.5.0
+    are not comparable.
+  scope: etl
+  dataset_version: 1.0.1
+  etl_version: 0.5.0 (tag commit d4e03a7)
+  observed_in: [MC_MED_MEDS@0.5.0]
+  tables: [pmh, meds]
+  tags: ['etl:design-choice', 'etl:version-drift', 'meds-dev:predicates']
+  severity: medium
+  affects_tasks: [new_diagnosis/after_discharge, new_diagnosis/after_discharge_30d_blackout, new_diagnosis/sliding_monthly]
+  mitigation: >-
+    State the ETL version with every MC-MED result. For a history exclusion, accept that only earlier ED diagnoses
+    are visible, or read the recorded date from text_value for analysis that is not prediction.
+  supported_by: [EV-1824, EV-1825]
+  related:
+  - {id: MC-MED-L005, relation: related_to}
+  - {id: MC-MED-L009, relation: related_to}
+  - {id: MC-MED-T006, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-27'
 - id: MC-MED-S001
   title: MEDS-DEV README says no task supports MC-MED, but 23 task files list it at commit ec07466
   statement: >-

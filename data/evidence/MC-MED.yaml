@@ -1217,3 +1217,31 @@ evidence:
     35.2% have a home-medication start dated during the index stay, against below 0.1% for patients who never return.
     Readmission, new-diagnosis-after-discharge and post-discharge tasks let a model learn 'will come back'; suggests
     dropping PMH/HOME_MEDICATION from inputs or noting the leak. Open.
+- id: EV-1824
+  type: release-notes
+  url: https://github.com/rvandewater/MC_MED_MEDS/releases/tag/0.5.0
+  title: MC-MED-MEDS 0.5.0 release notes
+  source: rvandewater/MC_MED_MEDS
+  source_date: '2026-12-23'
+  accessed: '2026-12-27'
+  summary: >-
+    Breaking: 'Every PMH//... and HOME_MEDICATION//... event is at the patient's list time: 00:00 of the day after
+    their latest other event', because pmh.csv and meds.csv 'hold one list per patient, taken at the patient's last
+    visit'; the recorded date is kept as text_value. 'Impact: a history criterion built on PMH//... or HOME_MEDICATION//...
+    now matches nothing before a prediction made at or before the patient's last event.' AGE is replaced by one
+    estimated MEDS_BIRTH per patient.
+- id: EV-1825
+  type: pr
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/711
+  title: >-
+    MEDS-DEV PR #711 (merged 2026-12-26): MC-MED: pin MC-MED-MEDS 0.5.0 (fixes the PMH/home-medication leak, #689)
+    and unlist two tasks
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-23'
+  accessed: '2026-12-27'
+  summary: >-
+    Moves the MC-MED pin on dev to 0.5.0. 'In a full build, 94.8% of these events were at or before the patient's
+    last encounter event with 0.3.0; with 0.5.0 none are.' Of the 23 tasks that list MC-MED, 15 have identical labels,
+    2 are unlisted (fewer than 10 positives or negatives in a split) and 6 new-diagnosis tasks stay listed with
+    a weaker history exclusion: training positives about 1.2x (stroke_365d) to 2.6x (atrial_fibrillation_1825d).
+    'Results on these tasks from an earlier build are not comparable with 0.5.0 results.'
