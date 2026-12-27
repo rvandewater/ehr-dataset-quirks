@@ -1575,3 +1575,28 @@ evidence:
   source_date: '2026-12-08'
   accessed: '2026-12-08'
   summary: Predicate definition and thresholds.
+- id: EV-1826
+  type: issue
+  url: https://github.com/rvandewater/YAIB-cohorts/issues/29
+  title: >-
+    rvandewater/YAIB-cohorts issue #29 (open): AKI label: urine output is summed over the window but compared with
+    thresholds per hour
+  source: rvandewater/YAIB-cohorts
+  source_date: '2026-12-26'
+  accessed: '2026-12-27'
+  summary: >-
+    The KDIGO urine criterion sums hourly rates over 6, 12 and 24 hours and compares the sum with per-hour thresholds,
+    so the label depends on how often urine is charted. 'Stays without a weight record are not divided by any weight.
+    The paper says 75 kg is assumed.' Effect table on MEDS conversions of the full datasets (adult ICU stays of
+    at least 6 hours): 'In the MIMIC-III row, 28.5% of the stays have no weight record'.
+- id: EV-1827
+  type: code
+  url: >-
+    https://github.com/rvandewater/MIMIC_III_MEDS/blob/019abb9b6d5a24600bb3d595f0bbf968730ed221/src/MIMIC_III_MEDS/messy_carevue.yaml#L465-L491
+  title: MIMIC_III_MEDS 0.0.3 messy_carevue.yaml, CHARTEVENTS block
+  source: rvandewater/MIMIC_III_MEDS
+  source_date: '2026-12-24'
+  accessed: '2026-12-27'
+  summary: >-
+    Chart rows become ICU_CHART//{itemid}//{valueuom or UNK} at charttime with numeric_value: $valuenum; weight
+    exists only as such chart items, not as a field of the ICU stay.

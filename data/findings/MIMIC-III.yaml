@@ -977,6 +977,29 @@ findings:
   - {id: MIMIC-III-L004, relation: related_to}
   verification: verified
   date_checked: '2026-12-08'
+- id: MIMIC-III-M017
+  title: About a sixth of the adult CareVue ICU stays have no charted weight during the stay
+  statement: >-
+    Body weight is a chart item (admission weight 762, daily weight 763, present and previous weight items), not
+    a field of the ICU stay. An aggregate check of a full CareVue build (MIMIC_III_MEDS 0.0.3) found no numeric
+    weight value between ICU admission and discharge for 17.0% of the 20,031 ICU stays of adults that last at least
+    six hours (17.6% of all 20,225 adult stays); for 8.4% the patient has no charted weight at any time. With its
+    own item choice and only the first seven days of a stay, YAIB-cohorts#29 reports 28.5% of such stays without
+    a weight record. Weight-normalised quantities (urine output in mL/kg/h for KDIGO staging, drug doses per kg)
+    are therefore undefined for a sizeable share of the stays, and the fallback that the code applies (no division,
+    or an assumed 75 kg) changes the label.
+  scope: dataset
+  dataset_version: CareVue subset 1.4
+  etl_version: 0.0.3 (commit 019abb9)
+  observed_in: [MIMIC_III_MEDS@0.0.3]
+  tables: [CHARTEVENTS]
+  tags: ['missing:informative']
+  severity: low
+  mitigation: >-
+    State the weight items used and the fallback for stays without one; report how many labels depend on the fallback.
+  supported_by: [EV-1826, EV-1827]
+  verification: verified
+  date_checked: '2026-12-27'
 - id: MIMIC-III-C001
   title: >-
     All diagnoses and procedures are ICD-9-CM without decimal points; some billed codes are missing from the dictionaries
