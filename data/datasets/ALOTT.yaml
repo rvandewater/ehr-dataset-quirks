@@ -270,6 +270,17 @@ issue_log:
   title: Modernize to a config-only MEDS-Extract 0.7 ETL for ALOTT
   takeaway: Start of the current config-only ETL.
   findings: []
+- date: '2026-12-25'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 724
+  kind: pr
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/724
+  title: 'Tasks: unlist datasets whose data cannot show the outcome (47 pairs)'
+  takeaway: >-
+    ALOTT is removed from three tasks with windows of three and six years (data of September 2018 to November 2020)
+    and from readmission/hospital_or_death/30d, since it records no death after discharge.
+  findings: [ALOTT-S003, ALOTT-L001]
 not_affected:
 - tag: coding:icd-version-mix
   statement: Diagnoses are ICD-10-CM only (data from 2018-2020); there is no ICD-9.
