@@ -87,6 +87,9 @@ etls:
   datasets:
   - MIMIC-III
   releases:
+  - version: 0.0.3
+    date: '2026-12-24'
+    url: https://github.com/rvandewater/MIMIC_III_MEDS/releases/tag/0.0.3
   - version: 0.0.2
     date: '2026-12-06'
     url: https://github.com/rvandewater/MIMIC_III_MEDS/releases/tag/0.0.2
@@ -323,6 +326,12 @@ etls:
   datasets:
   - MC-MED
   releases:
+  - version: 0.5.1
+    date: '2026-12-24'
+    url: https://github.com/rvandewater/MC_MED_MEDS/releases/tag/0.5.1
+  - version: 0.5.0
+    date: '2026-12-23'
+    url: https://github.com/rvandewater/MC_MED_MEDS/releases/tag/0.5.0
   - version: 0.4.0
     date: '2026-11-27'
     url: https://github.com/rvandewater/MC_MED_MEDS/releases/tag/0.4.0
