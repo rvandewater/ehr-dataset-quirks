@@ -2245,3 +2245,14 @@ evidence:
   source_date: '2026-12-02'
   accessed: '2026-12-08'
   summary: Model preprocessing failure on eICU first_24h_gap tasks.
+- id: EV-1816
+  type: code
+  url: >-
+    https://github.com/eth-mds/ricu/blob/c0efac720dbe72caaf63b361b6978a24383835bf/inst/extdata/config/concept-dict.json#L1151-L1179
+  title: ricu inst/extdata/config/concept-dict.json, concept cai
+  source: eth-mds/ricu
+  source_date: null
+  accessed: '2026-12-27'
+  summary: >-
+    Concept 'cai' (calcium ionized): unit mmol/L, min 0.5, max 2. The eicu and eicu_demo sources are lab rows with
+    labname 'ionized calcium', with no unit conversion, so values on the mg/dL scale lie outside the declared range.
