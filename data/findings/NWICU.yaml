@@ -993,3 +993,24 @@ findings:
   - {id: NWICU-S007, relation: related_to}
   verification: verified
   date_checked: '2026-12-27'
+- id: NWICU-T008
+  title: >-
+    ICU admissions stamped before the hospital admission hide patients who are already in the ICU
+  statement: >-
+    Tasks that start at the hospital admission look for an ICU admission after it. In a full 1.2.0 build, 9.9% of
+    the patients counted as 'not transferred' in icu_transfer/in_hospital/first_24h have their ICU admission stamped
+    in the three days before the hospital admission and are still in the ICU at the prediction time (aggregate check,
+    reported in MEDS-DEV#724). MIMIC-IV has 0.1%, and ALOTT, CDSL and INSPIRE none. A model can recognise these
+    patients by their ICU charting.
+  scope: dataset
+  dataset_version: 0.1.0
+  etl_version: 1.2.0 pinned
+  observed_in: [NWICU_MEDS@1.2.0]
+  tables: [admissions, icustays]
+  tags: ['time:ties-ordering', 'structure:stay-definition', 'leakage:cohort-selection']
+  severity: medium
+  affects_tasks: [icu_transfer]
+  mitigation: Exclude admissions with an ICU admission in the days before the hospital admission.
+  supported_by: [EV-1815]
+  verification: verified
+  date_checked: '2026-12-27'

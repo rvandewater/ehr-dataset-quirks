@@ -1376,3 +1376,26 @@ findings:
   - {id: HiRID-C006, relation: related_to}
   verification: inferred
   date_checked: '2026-12-08'
+- id: HiRID-C019
+  title: 'Respiratory rate holds a second quantity: a third of the values are above 60 per minute'
+  statement: >-
+    Several variable ids share the name 'Respiratory rate' and the unit /min, and the ETL writes them into one code,
+    OBSERVATION//Respiratory rate///min. They do not measure the same thing. In a full 0.3.0 build (aggregate check,
+    reported in HIRID_MEDS#8) 31.6% of the 81.2 M values are above 60, the 90th percentile is 534 and the 99th 4,663;
+    30.7% of the patients have such a value. There is no gap between the two quantities, so an upper limit of 60
+    leaves the lower part of the second one in. Which id it is cannot be seen in the MEDS output.
+  scope: etl
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [observation_tables, hirid_variable_reference]
+  tags: ['coding:local-ids', 'coding:value-conventions', 'quality:known-errors']
+  severity: high
+  mitigation: >-
+    Do not use this code as a respiratory rate; take the rate from the raw files by variable id. If that is not
+    possible, drop values above 60 and report results without respiratory rate as well.
+  supported_by: [EV-1828]
+  related:
+  - {id: HiRID-C004, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-27'

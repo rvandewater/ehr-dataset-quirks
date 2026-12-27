@@ -1301,3 +1301,27 @@ findings:
   - {id: MEDS-DEV-M002, relation: related_to}
   verification: verified
   date_checked: '2026-12-09'
+- id: MEDS-DEV-L008
+  title: >-
+    The two hourly ICU tasks keep the hours after the recorded death, with the death in the input
+  statement: >-
+    mortality/decompensation/icu_hourly_24h and length_of_stay/icu/discharge_in_2h_to_24h_hourly predict every hour
+    until the ICU discharge. The recorded death often lies before it. In the hours between, MEDS_DEATH is already
+    in the input, and the label is 'no death in the next 24 hours' or, mostly, 'discharge'. Per 100 positive hours
+    of the death task there are 107 such hours in INSPIRE, 92 in CDSL, 83 in AUMCdb, 28 in MIMIC-III CareVue, 21
+    in MIMIC-IV, 16 in NWICU and 11 in eICU; only HiRID and Zigong have none (aggregate checks on full builds, reported
+    in MEDS-DEV#741). Results on these tasks from before the change are not comparable with later ones.
+  scope: meds-dev
+  dataset_version: MEDS 0.4.1
+  etl_version: ACES 0.8.2 (commit 0634ed5)
+  tables: [tasks]
+  tags: ['leakage:death-source', 'structure:stay-definition']
+  severity: high
+  affects_tasks: [mortality/decompensation/icu_hourly_24h, length_of_stay/icu/discharge_in_2h_to_24h_hourly]
+  mitigation: Allow no death in the input window, as proposed in MEDS-DEV#741 (open).
+  supported_by: [EV-1829]
+  related:
+  - {id: INSPIRE-T008, relation: related_to}
+  - {id: AUMCdb-L001, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-27'

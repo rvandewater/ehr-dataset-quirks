@@ -2254,4 +2254,5 @@ evidence:
     35 days.' readmission/hospital_or_death/30d for ALOTT, BRATECA, MC-MED and PICdb, which record only deaths in
     hospital. Table of deaths more than 24 hours after the last discharge in full MEDS builds (total / within 30
     days / later): MC-MED 810 / 0 / 0, PICdb 971 / 0 / 0, NWICU 5,213 / 598 / 974, MIMIC-IV 38,301 / 7,813 / 16,463,
-    and seven other datasets.
+    and seven other datasets. Section 4 gives, per dataset, the share of hospital stays with an ICU admission and
+    the share of negatives already in the ICU.

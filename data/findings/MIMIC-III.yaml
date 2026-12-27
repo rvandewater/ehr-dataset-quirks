@@ -1552,3 +1552,24 @@ findings:
   - {id: MIMIC-III-T008, relation: related_to}
   verification: inferred
   date_checked: '2026-12-08'
+- id: MIMIC-III-S010
+  title: >-
+    ICU transfer cannot be predicted in CareVue, because nearly every hospital stay has an ICU stay
+  statement: >-
+    In a full build of the CareVue subset, 99.2% of the hospital stays have an ICU admission. The cohort of icu_transfer/in_hospital/first_24h
+    is 96.7% positive, and 130 of its 156 negatives are in the ICU already at the prediction time, because their
+    ICU admission is stamped before the hospital admission. A gradient boosting model reached an AUROC of 0.999
+    from that alone. The count rule of MEDS-DEV (10 positives and 10 negatives per split) does not catch this. MEDS-DEV#724
+    removes the dataset from both icu_transfer tasks, as PICdb and eICU were before.
+  scope: meds-dev
+  dataset_version: '1.4'
+  etl_version: 0.0.3 (commit 019abb9)
+  observed_in: [MIMIC_III_MEDS@0.0.3]
+  tables: [admissions, icustays]
+  tags: ['meds-dev:task-support', 'missing:partial-cohort', 'leakage:cohort-selection']
+  severity: high
+  affects_tasks: [icu_transfer]
+  mitigation: Do not use the icu_transfer tasks on CareVue.
+  supported_by: [EV-1815]
+  verification: verified
+  date_checked: '2026-12-27'

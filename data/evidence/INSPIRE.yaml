@@ -420,3 +420,13 @@ evidence:
     labs: code LAB//{item_name or UNK}//{Unit from parameters.csv, stripped, or UNK}, description from parameters.csv
     joined on item_name = Label. medications: code MEDICATION//{atc_code or UNK}//{route}, drug name in text_value.
     Both take the source strings as recorded, without cleaning.
+- id: EV-1829
+  type: pr
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/741
+  title: 'MEDS-DEV#741: hourly ICU tasks stop at the recorded death and need a discharge of the stay'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-27'
+  accessed: '2026-12-27'
+  summary: >-
+    Counts the hourly rows after the recorded death and of ICU stays without a discharge, per dataset, and changes
+    both tasks.

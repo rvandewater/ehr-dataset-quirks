@@ -953,3 +953,27 @@ findings:
   - {id: INSPIRE-C003, relation: related_to}
   verification: inferred
   date_checked: '2026-12-20'
+- id: INSPIRE-T008
+  title: >-
+    174 ICU stays have no discharge of their own, so a rolling task runs on to the end of the record
+  statement: >-
+    In a full INSPIRE-MEDS 1.4.0 build, 174 of 15,977 ICU admissions are followed by no ICU discharge before the
+    next ICU admission or the end of the record (aggregate check, reported in MEDS-DEV#741). A task that predicts
+    every hour from the ICU admission until the ICU discharge keeps going for these stays, for months or years.
+    They made up 71% of the rows of mortality/decompensation/icu_hourly_24h and 75% of length_of_stay/icu/discharge_in_2h_to_24h_hourly,
+    and 27% of the positive rows of the first were deaths long after the stay.
+  scope: dataset
+  dataset_version: 1.4.2
+  etl_version: 1.4.0
+  observed_in: [INSPIRE_MEDS@1.4.0]
+  tables: [operations]
+  tags: ['structure:stay-definition', 'missing:informative']
+  severity: high
+  affects_tasks: [mortality/decompensation/icu_hourly_24h, length_of_stay/icu/discharge_in_2h_to_24h_hourly]
+  mitigation: >-
+    Require an ICU discharge after the prediction, with no other ICU admission before it, as proposed in MEDS-DEV#741.
+  supported_by: [EV-1829]
+  related:
+  - {id: MEDS-DEV-L008, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-27'

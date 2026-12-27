@@ -418,7 +418,9 @@ findings:
     many deaths are affected is not published; MEDS-DEV documents the same failure for MIMIC-IV and INSPECT. An
     aggregate check of a full AUMCdb-MEDS 0.4.0 build (counts below 10 suppressed) found 2,288 ICU_DISCHARGE//Overleden
     events; 2,220 have MEDS_DEATH at or before the discharge and 67 have it later, so a task triggered at ICU discharge
-    that excludes 'death at or before the trigger' keeps those 67 ICU deaths as rows.
+    that excludes 'death at or before the trigger' keeps those 67 ICU deaths as rows. For patients who died in the
+    ICU the recorded death lies a median of 16.8 hours before the ICU discharge (MIMIC-IV: 2.5 hours; reported in
+    MEDS-DEV#741), so a task that asks for death within the next 24 hours is off by most of its window.
   scope: dataset
   dataset_version: 1.0.2
   tables: [admissions]
@@ -428,13 +430,13 @@ findings:
   mitigation: >-
     Define ICU death as ICU_DISCHARGE//Overleden (optionally with death within 24-72 h), not as MEDS_DEATH before
     discharge.
-  supported_by: [EV-0452, EV-0453, EV-0454, EV-0455, EV-0456, EV-0457, EV-0458, EV-0459, EV-0040]
+  supported_by: [EV-0452, EV-0453, EV-0454, EV-0455, EV-0456, EV-0457, EV-0458, EV-0459, EV-0040, EV-1829]
   related:
   - {id: AUMCdb-L002, relation: related_to}
   - {id: AUMCdb-L004, relation: related_to}
   - {id: AUMCdb-L003, relation: related_to}
   verification: inferred
-  date_checked: '2026-12-20'
+  date_checked: '2026-12-27'
 - id: AUMCdb-L002
   title: >-
     The ICU discharge code spells out death (ICU_DISCHARGE//Overleden), so discharge-time tasks can read the outcome

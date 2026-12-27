@@ -1094,3 +1094,13 @@ evidence:
   summary: >-
     Observation rows are joined to hirid_variable_reference on the variable id; the code is OBSERVATION//{Variable
     Name}//{Unit}, with numeric_value: $value passed through unchanged.
+- id: EV-1828
+  type: issue
+  url: https://github.com/rvandewater/HIRID_MEDS/issues/8#issuecomment-8133505096
+  title: HIRID_MEDS#8, comment with the distribution of the respiratory rate code
+  source: rvandewater/HIRID_MEDS
+  source_date: '2026-12-27'
+  accessed: '2026-12-27'
+  summary: >-
+    Percentiles of the merged respiratory rate code in a full 0.3.0 build; the ids that share the name are different
+    measurements.
