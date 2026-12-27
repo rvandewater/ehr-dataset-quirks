@@ -741,6 +741,17 @@ issue_log:
     HCPCS events are coded by short_description, so distinct CPT codes collapse into their section name
   takeaway: Filed from this knowledge base with a concrete fix; open at the time of writing.
   findings: [MIMIC-IV-C005]
+- date: '2026-12-25'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 724
+  kind: pr
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/724
+  title: 'Tasks: unlist datasets whose data cannot show the outcome (47 pairs)'
+  takeaway: >-
+    827 deaths fall 331 to 365 days after the last discharge and 62 in the next 35 days; MIMIC-IV is removed from
+    ten death tasks with windows of two to five years.
+  findings: [MIMIC-IV-L008]
 not_affected:
 - tag: time:relative-time
   statement: >-
