@@ -921,20 +921,23 @@ findings:
   date_checked: '2026-12-09'
 - id: MOVER-Q008
   title: >-
-    Lab results keep Epic's 9999999 placeholder as a number; MEDS-DEV's high-value lab predicates count it as abnormal
+    Lab results keep Epic's 9999999 placeholder as a number (14% of numeric lab results); MEDS-DEV's high-value
+    predicates counted it until #725
   statement: >-
-    The ETL parses patient_labs' Observation Value as the numeric_value and excludes no placeholder. The released
-    aggregates match Epic's placeholder 9999999 for non-numeric results (which ALOTT-MEDS removes) kept as a number.
-    Released code summaries of a full 0.1.0 build (codes in at least 20 subjects) show it on the lab codes MEDS-DEV
-    uses: means of 1e3 to 7e4 against physiological medians (serum creatinine median 0.8 mg/dL, mean 3.0e4) and
-    standard deviations of 1e5 to 9e5. A mixture with 9,999,999 reproduces both, which puts an estimated 0.02-0.75%
-    of the results at the placeholder (about 0.75% of serum potassium, 0.54% of platelets, 0.3% of creatinine and
-    WBC). Predicates with only a lower bound (abnormally_high_creatinine, abnormally_high_wbc, lab_hyperkalemia_*)
-    count these rows as abnormally high. The 'any result' predicates with value_min 0 (sodium, potassium, glucose,
-    hemoglobin, platelets) count them as results. These are the triggers of the next_result tasks, so each placeholder
-    becomes a sample: positive for hyperkalemia, negative for the low-value tasks. Predicates for low values have
-    an upper bound and are not affected. The predicates file leaves out codes whose values are all placeholders,
-    but these codes mix real results and placeholders.
+    The ETL parses patient_labs' Observation Value as the numeric_value and excludes no placeholder, so Epic's placeholder
+    9999999 for results that are not a plain number (which ALOTT-MEDS removes) is kept as a number. Measured on
+    a full 0.1.0 build (aggregate check, reported in MOVER_MEDS#13): 1,481,019 of 10.39 million numeric lab results
+    (14.25%) equal 9999999, in 1,268 of the 1,695 lab codes with a numeric value; 645 codes hold nothing else, and
+    no other value at or above 9,999,990 occurs. On the codes MEDS-DEV uses the share is small but decisive: 0.75%
+    of serum potassium, 0.3% of creatinine and of WBC, with means of 1e3 to 7e4 against physiological medians. Predicates
+    with only a lower bound (abnormally_high_creatinine, abnormally_high_wbc, lab_hyperkalemia_*) counted these
+    rows as abnormally high: MEDS-DEV#725 found that about 85% of the positive labels of hyperkalemia/next_result_severe
+    were placeholders, 47% of next_result_moderate_or_worse, 26% of next_result_mild_or_worse and 5% of elevated_creatinine/until_discharge_after_24h.
+    #725 (merged into the dev branch on 2026-12-26) gives five MOVER predicates an upper limit; results from before
+    are not comparable. Still open: the 'any result' predicates with value_min 0 (sodium, potassium, glucose, hemoglobin,
+    platelets) count a placeholder as a result, so in the next_result tasks it still triggers a sample and now gives
+    a negative label although its true value is unknown. The predicates file leaves out codes whose values are all
+    placeholders, but these codes mix real results and placeholders.
   scope: etl
   dataset_version: EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
   etl_version: 0.1.0
@@ -946,14 +949,15 @@ findings:
     abnormal_lab/blood_chemistry/hyponatremia, abnormal_lab/blood_chemistry/hypoglycemia, abnormal_lab/cbc/anemia,
     abnormal_lab/cbc/thrombocytopenia]
   mitigation: >-
-    Give every lab predicate an upper bound far above physiology and below the placeholder (for example value_max
-    100000, inclusive), or set 9999999 to null in the ETL and keep the text, as ALOTT-MEDS does.
-  supported_by: [EV-1691, EV-1695, EV-1696, EV-1694]
+    On MEDS-DEV builds from before #725, give every high-value lab predicate an upper bound far above physiology
+    and below the placeholder (for example value_max 100000, inclusive). Bound the 'any result' predicates too,
+    or set 9999999 to null in the ETL and keep the text, as ALOTT-MEDS does (MOVER_MEDS#13).
+  supported_by: [EV-1691, EV-1695, EV-1696, EV-1694, EV-1821, EV-1822]
   related:
   - {id: MOVER-S006, relation: related_to}
   - {id: MOVER-Q005, relation: related_to}
-  verification: inferred
-  date_checked: '2026-12-19'
+  verification: verified
+  date_checked: '2026-12-27'
 - id: MOVER-Q009
   title: 70% of decedents have labs or medication orders after MEDS_DEATH, up to a month later
   statement: >-
@@ -982,3 +986,29 @@ findings:
   - {id: MOVER-M002, relation: related_to}
   verification: inferred
   date_checked: '2026-12-19'
+- id: MOVER-Q010
+  title: >-
+    Indwelling urinary catheters are recorded twice, under the line groups 'Drain' and 'Urinary Drainage'
+  statement: >-
+    patient_lda gives each line, drain or airway a Line_Group_Name and a device name, and the ETL emits LDA//START//{group}//{device}.
+    An aggregate check of a full MOVER_MEDS 0.1.0 build found the device INDWELLING URINARY CATHETER under two groups:
+    25,326 placements in the group Drain (18,269 patients) and 25,483 in the group Urinary Drainage (18,388 patients).
+    91.9% of the Urinary Drainage placements have a Drain placement of the same patient at the same time, and 16,990
+    patients appear in both groups, so the two are largely the same catheters entered twice. Counting LDA placements,
+    catheter days or 'any drain' without removing the duplicate doubles the urinary catheters, and a predicate on
+    one group alone misses the 1,279 or 1,398 patients who appear only in the other.
+  scope: dataset
+  dataset_version: EPIC_EMR-2024-01-20 (no official version number; EPIC EMR archive dated 2024-01-20)
+  etl_version: 0.1.0
+  observed_in: [MOVER_MEDS@0.1.0]
+  tables: [patient_lda]
+  tags: ['quality:known-errors', 'coding:value-conventions']
+  severity: low
+  mitigation: >-
+    Match the device name under both groups (^LDA//START//(Drain|Urinary Drainage)//INDWELLING URINARY CATHETER)
+    and count one catheter per patient and placement time.
+  supported_by: [EV-1820, EV-1038]
+  related:
+  - {id: MOVER-T006, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-27'

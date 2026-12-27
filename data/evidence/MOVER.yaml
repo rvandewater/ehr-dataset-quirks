@@ -447,3 +447,42 @@ evidence:
   source_date: '2026-12-06'
   accessed: '2026-12-19'
   summary: MEDS_DEATH if DISCH_DISP is Expired or Coroner, at the hospital discharge time.
+- id: EV-1820
+  type: code
+  url: >-
+    https://github.com/HowieRosier/MOVER_MEDS/blob/9df0c5305a693684e4392c01498932aade85136e/src/MOVER_MEDS/event_configs.yaml#L528-L575
+  title: MOVER_MEDS event_configs.yaml, patient_lda block
+  source: HowieRosier/MOVER_MEDS
+  source_date: '2026-12-06'
+  accessed: '2026-12-27'
+  summary: >-
+    Placement and removal of lines, drains and airways: code LDA//START//{Line_Group_Name}//{flo_meas_name} at placement_instant
+    and LDA//END//... at removal_instant; group and device are the stripped source strings.
+- id: EV-1821
+  type: issue
+  url: https://github.com/HowieRosier/MOVER_MEDS/issues/13
+  title: >-
+    HowieRosier/MOVER_MEDS issue #13 (open): Lab results that are not a plain number get the value 9999999 (14%
+    of numeric lab results)
+  source: HowieRosier/MOVER_MEDS
+  source_date: '2026-12-25'
+  accessed: '2026-12-27'
+  summary: >-
+    Measured on a full 0.1.0 build: 9999999 is the value of 14% of the numeric lab results, in 1,268 of 1,695 lab
+    codes; 0.75% of serum potassium (LOINC 2823-3), 0.3% of creatinine (2160-0), 0.33% of white cells. Proposes
+    to set the placeholder to null and keep the text.
+- id: EV-1822
+  type: pr
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/725
+  title: >-
+    MEDS-DEV PR #725 (merged 2026-12-26): Datasets: don't count the 9999999 lab placeholder as a high value (MOVER,
+    NWICU)
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-25'
+  accessed: '2026-12-27'
+  summary: >-
+    Adds an upper limit to 5 MOVER and 7 NWICU predicates for high lab values. Positive labels that were placeholders,
+    on the full data: MOVER hyperkalemia/next_result_severe 85%, next_result_moderate_or_worse 47%, next_result_mild_or_worse
+    26%, elevated_creatinine/until_discharge_after_24h 5%, three other MOVER pairs 2% or less; NWICU leukocytosis/until_discharge_after_24h
+    1%. No listing changes. 'Still open: in the hyperkalemia tasks a placeholder result still counts as "a next
+    result" and now gives a negative label, although its true value is unknown.'
