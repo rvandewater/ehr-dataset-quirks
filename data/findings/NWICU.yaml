@@ -170,28 +170,33 @@ findings:
   date_checked: '2026-12-09'
 - id: NWICU-M007
   title: >-
-    Deaths outside a Northwestern hospital admission are not collected; dod comes from the hospital record only
+    The landing page says deaths outside a hospital admission are not collected, yet 30% of the recorded deaths
+    lie after the last discharge
   statement: >-
     The landing page states that 'at present there is no provision available to collect information on deaths occurring
     outside an NM hospital admission'. The draft documentation adds that patients.dod is the date of death 'as recorded
     in the NMHC medical record system' (no state-registry linkage as in MIMIC-IV) and is censored one year after
-    the latest discharge. Post-discharge mortality is therefore strongly under-ascertained: absence of a death is
-    not evidence of survival, and fixed-horizon or post-discharge mortality labels are not comparable with MIMIC-IV's.
+    the latest discharge. Deaths after discharge are nevertheless present: MEDS-DEV#724 counted 5,213 deaths in
+    a full build, of which 598 fall within 30 days after the patient's last discharge and 974 later (each more than
+    24 hours after that discharge), together 30%. dod is thus not limited to deaths in hospital, but how completely
+    deaths outside it are captured is unknown. Post-discharge mortality is under-ascertained to an unknown degree:
+    absence of a death is not evidence of survival, and fixed-horizon or post-discharge mortality labels are not
+    comparable with MIMIC-IV's.
   scope: dataset
   dataset_version: 0.1.0
   tables: [patients, admissions]
-  tags: ['leakage:death-source', 'missing:death-followup']
+  tags: ['leakage:death-source', 'missing:death-followup', 'quality:documentation-drift']
   severity: high
   affects_tasks: [mortality/post_discharge, mortality/fixed_horizon, readmission/hospital_or_death, new_diagnosis/after_discharge_30d_blackout/all_cause_mortality_365d,
     disease_progression]
   mitigation: >-
     Restrict mortality outcomes to in-hospital death, or report post-discharge mortality on NWICU as a lower bound.
-  supported_by: [EV-0942, EV-0952]
+  supported_by: [EV-0942, EV-0952, EV-1815]
   related:
   - {id: NWICU-S004, relation: related_to}
   - {id: NWICU-T006, relation: related_to}
   verification: verified
-  date_checked: '2026-12-09'
+  date_checked: '2026-12-27'
 - id: NWICU-M008
   title: >-
     108 subjects have an in-hospital death recorded only as discharge_location EXPIRED; hospital_expire_flag is
@@ -955,17 +960,21 @@ findings:
   date_checked: '2026-12-09'
 - id: NWICU-Q004
   title: >-
-    Lab valuenum keeps Epic's 9999999 placeholder; MEDS-DEV's high creatinine and WBC predicates count it as abnormal
+    Lab valuenum keeps Epic's 9999999 placeholder (0.8% of numeric lab results); MEDS-DEV's high creatinine and
+    WBC predicates counted it until #725
   statement: >-
-    The ETL takes labevents.valuenum as the numeric_value and excludes no placeholder. The released aggregates match
-    Epic's placeholder 9999999 for non-numeric results (which ALOTT-MEDS removes) kept as a number. Released code
-    summaries of a full 1.2.0 build (codes in at least 20 subjects) show the signature on the lab codes MEDS-DEV
-    uses. Creatinine (item 100002, mg/dL) has a median of 1.0 and a mean of 3.1e4; the WBC codes (item 100016) have
-    medians of 8-9 and means of 9e3 to 5e4; the standard deviations are 3e5 to 7e5. A mixture with 9,999,999 reproduces
-    both mean and SD. That puts an estimated 0.3% of creatinine and 0.1-0.5% of WBC results at the placeholder.
-    abnormally_high_creatinine_1 and abnormally_high_wbc_1 to _5 have only a lower bound, so these rows count as
-    abnormally high. The sodium, bicarbonate, hemoglobin and platelet codes carry the placeholder too, but their
-    predicates have an upper bound and are not affected.
+    The ETL takes labevents.valuenum as the numeric_value and excludes no placeholder, so Epic's placeholder 9999999
+    for results that are not a plain number (which ALOTT-MEDS removes) is kept as a number. Measured on a full 1.2.0
+    build (aggregate check, reported in NWICU_MEDS#25): 217,412 of 26.2 million numeric lab results (0.83%) equal
+    9999999, in 375 of the 486 lab codes with a numeric value; 92 codes hold nothing else, and no other value at
+    or above 9,999,990 occurs. Creatinine (item 100002), glucose and the WBC codes (item 100016) carry it in 0.1
+    to 0.5% of their results (creatinine: median 1.0 mg/dL, mean 3.1e4 in the released code summaries). The text
+    beside a placeholder is other text (37%), a result in words (33%), a value above or below a reporting limit
+    (26%) or a test not done or failed (3%). abnormally_high_creatinine_1 and abnormally_high_wbc_1 to _5 had only
+    a lower bound, so these rows counted as abnormally high: MEDS-DEV#725 found that about 1% of the positive labels
+    of leukocytosis/until_discharge_after_24h were placeholders. #725 (merged into the dev branch on 2026-12-26)
+    gives seven NWICU predicates an upper limit; the sodium, bicarbonate, hemoglobin and platelet predicates already
+    had one. A result reported as above or below a limit is still lost as a number.
   scope: etl
   dataset_version: 0.1.0
   etl_version: 1.2.0 pinned
@@ -975,11 +984,12 @@ findings:
   severity: medium
   affects_tasks: [abnormal_lab/cbc/leukocytosis]
   mitigation: >-
-    Give the high-value lab predicates an upper bound far above physiology and below the placeholder (for example
-    value_max 100000, inclusive), or set 9999999 to null in the ETL and keep the text, as ALOTT-MEDS does.
-  supported_by: [EV-1691, EV-1692, EV-1693, EV-1694]
+    On MEDS-DEV builds from before #725, give the high-value lab predicates an upper bound far above physiology
+    and below the placeholder (for example value_max 100000, inclusive), or set 9999999 to null in the ETL and keep
+    the text, as ALOTT-MEDS does (NWICU_MEDS#25).
+  supported_by: [EV-1691, EV-1692, EV-1693, EV-1694, EV-1823, EV-1822]
   related:
   - {id: NWICU-Q002, relation: related_to}
   - {id: NWICU-S007, relation: related_to}
-  verification: inferred
-  date_checked: '2026-12-19'
+  verification: verified
+  date_checked: '2026-12-27'
