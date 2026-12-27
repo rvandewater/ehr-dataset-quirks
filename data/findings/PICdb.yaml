@@ -580,6 +580,34 @@ findings:
   supported_by: [EV-1355]
   verification: verified
   date_checked: '2026-12-09'
+- id: PICdb-C006
+  title: >-
+    Two lab items are labelled 'Calcium, Total'; item 5215 is ionised calcium (Chinese label Ca2+, median 1.19 mmol/L)
+  statement: >-
+    D_LABITEMS gives the English label 'Calcium, Total' to the items 5034 and 5215, and the ETL uses the English
+    label as the code description. The Chinese label of 5215 is the one for ionised calcium (Ca2+). An aggregate
+    check of a full PICdb_MEDS 0.3.0 build confirms it: LAB//5215//mmol/L has 196,555 results of 11,942 patients
+    with a median of 1.19 mmol/L (5th to 95th percentile 0.95 to 1.39; 97.8% between 0.8 and 1.6), while LAB//5034//mmol/L
+    has 34,233 results with a median of 2.29 mmol/L (96.5% between 1.8 and 3.2). Item 5215 is about six times as
+    frequent, so a total-calcium predicate chosen by label or by frequency takes ionised values, and a threshold
+    for low total calcium (about 2.1 mmol/L) then marks nearly every result as abnormal. Neither item has a LOINC
+    parent in the code metadata.
+  scope: dataset
+  dataset_version: 1.1.0
+  etl_version: 0.3.0 (commit 969c85f)
+  observed_in: [PICdb_MEDS@0.3.0]
+  tables: [D_LABITEMS, LABEVENTS]
+  tags: ['quality:known-errors', 'coding:local-ids']
+  severity: medium
+  affects_tasks: [abnormal_lab]
+  mitigation: >-
+    Use LAB//5034//mmol/L for total calcium and LAB//5215//mmol/L for ionised calcium; check the value distribution
+    of an item before trusting its English label.
+  supported_by: [EV-1818, EV-1353, EV-1309]
+  related:
+  - {id: PICdb-C002, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-27'
 - id: PICdb-Q001
   title: >-
     Published counts disagree: 13,449 vs 13,499 admissions, and documentation row counts are for v1.0

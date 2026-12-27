@@ -757,3 +757,14 @@ evidence:
   summary: >-
     The MEDS build emits neither HOSPITAL_EXPIRE_FLAG nor EXPIRE_FLAG nor a discharge disposition; death appears
     only as MEDS_DEATH.
+- id: EV-1818
+  type: code
+  url: >-
+    https://github.com/rvandewater/PICdb_MEDS/blob/969c85fec49eb1da31853ef5ca3dfaa4050b6814/src/PICdb_MEDS/event_configs.yaml#L240-L262
+  title: PICdb_MEDS event_configs.yaml, LABEVENTS block
+  source: rvandewater/PICdb_MEDS
+  source_date: '2026-11-27'
+  accessed: '2026-12-27'
+  summary: >-
+    Code LAB//{ITEMID}//{VALUEUOM or UNK} with numeric_value: $VALUENUM. The code description is D_LABITEMS.LABEL
+    (the English label); LABEL_CN, FLUID and CATEGORY are kept as extra metadata columns.
