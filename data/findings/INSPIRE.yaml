@@ -578,6 +578,35 @@ findings:
   supported_by: [EV-0990, EV-0982, EV-0980]
   verification: verified
   date_checked: '2026-12-09'
+- id: INSPIRE-C007
+  title: >-
+    The lactate lab item is named 'lacate', one ATC code ends in a tab character and one medication identifier is
+    not an ATC code
+  statement: >-
+    The ETL builds codes from the source strings as recorded: LAB//{item_name}//{unit} and MEDICATION//{atc_code}//{route}.
+    An aggregate check of a full INSPIRE_MEDS 1.4.0 build (counts below 10 suppressed) found that the only lactate
+    code is LAB//lacate//mmol/L (213,639 results of 38,706 patients, description 'Lactate'); there is no LAB//lactate
+    code, so a predicate with the correct spelling matches nothing. MEDICATION//B05XA06<tab>//iv, with a tab character
+    after the ATC code, holds 29,195 events of 7,456 patients, while the clean MEDICATION//B05XA06//iv holds fewer
+    than 20 events, so an exact match or a pattern anchored on 'B05XA06//' misses nearly all of this drug. MEDICATION//D05869//ex
+    (5,143 events of 5,036 patients) carries an identifier that is not an ATC code. The project page spells the
+    lab type 'lactate' and says that the ATC codes were mapped by hand from the drug name.
+  scope: dataset
+  dataset_version: 1.4.2
+  etl_version: 1.4.0 (commit 50d4566)
+  observed_in: [INSPIRE_MEDS@1.4.0]
+  tables: [labs, parameters, medications]
+  tags: ['quality:known-errors', 'coding:local-ids', 'coding:standard-vocab']
+  severity: low
+  mitigation: >-
+    Write the lactate predicate as LAB//lacate//mmol/L, and match medication codes by a pattern that allows trailing
+    whitespace after the ATC code (for example ^MEDICATION//B05XA06\s*//).
+  supported_by: [EV-1819, EV-0980]
+  related:
+  - {id: INSPIRE-C004, relation: related_to}
+  - {id: INSPIRE-C006, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-27'
 - id: INSPIRE-Q001
   title: >-
     ICU stays are linked to operations by patient only: 16.7% of ICU stays follow no operation of the same admission
