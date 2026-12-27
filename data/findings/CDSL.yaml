@@ -650,6 +650,35 @@ findings:
   supported_by: [EV-1157, EV-1211, EV-1163]
   verification: inferred
   date_checked: '2026-12-09'
+- id: CDSL-C007
+  title: >-
+    The mechanical ventilation flag is Yes for 52% of the patients while 9% have an ICU stay: it cannot mean invasive
+    ventilation only
+  statement: >-
+    patient_01.mechvent is described only as 'whether the patient was on mechanical ventilation during their stay',
+    and the ETL emits MECHANICAL_VENTILATION when it is 'Yes'. An aggregate check of a full CDSL_MEDS 0.4.0 build
+    found the event for 2,334 of 4,479 patients (52.1%), while 398 (8.9%) have an ICU admission and 550 (12.3%)
+    died; only 14.3% of the flagged patients were ever in the ICU. ICD-10-PCS codes for respiratory ventilation
+    (5A19...) are present for 4.9% of the patients and codes for assistance with ventilation (5A09...) for 3.7%.
+    The flag therefore seems to cover non-invasive support or oxygen therapy on the ward as well; the documentation
+    does not say. As an outcome or a severity marker for invasive mechanical ventilation it is about ten times too
+    frequent against the procedure codes.
+  scope: dataset
+  dataset_version: 1.0.0
+  etl_version: 0.4.0 (commit 0993df8)
+  observed_in: [CDSL_MEDS@0.4.0]
+  tables: [patient_01]
+  tags: ['coding:value-conventions', 'quality:documentation-drift']
+  severity: medium
+  mitigation: >-
+    Do not use MECHANICAL_VENTILATION as an invasive-ventilation label. Report it as 'any ventilatory support, as
+    flagged', or define ventilation from the ICD-10-PCS codes (also untimed).
+  supported_by: [EV-1157, EV-1199]
+  related:
+  - {id: CDSL-M005, relation: related_to}
+  - {id: CDSL-L004, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-27'
 - id: CDSL-E001
   title: >-
     MEDS-DEV pins CDSL-MEDS 0.2.0; the latest release is 0.4.0 and the two differ in leak-relevant ways
