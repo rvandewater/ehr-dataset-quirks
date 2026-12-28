@@ -488,3 +488,16 @@ evidence:
   summary: >-
     Another Epic Clarity ETL sets the placeholder to null: numeric_value '$ORD_NUM_VALUE::?float64 if $ORD_NUM_VALUE::?float64
     != 9999999'.
+- id: EV-1823
+  type: issue
+  url: https://github.com/rvandewater/NWICU_MEDS/issues/25
+  title: >-
+    rvandewater/NWICU_MEDS issue #25 (open): Lab results that are not a plain number get the value 9999999
+  source: rvandewater/NWICU_MEDS
+  source_date: '2026-12-25'
+  accessed: '2026-12-27'
+  summary: >-
+    Measured on a full 1.2.0 build: 9999999 is the value of about 0.8% of the numeric lab results, in 375 of 486
+    lab codes (0.1 to 0.5% for creatinine, glucose and white cells); every value from 9,999,990 up is exactly 9999999.
+    The text beside it is other text (37%), a result in words (33%), a value above or below a limit (26%) or a test
+    not done or failed (3%).

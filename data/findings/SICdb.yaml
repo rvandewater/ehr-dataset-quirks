@@ -1086,6 +1086,32 @@ findings:
   supported_by: [EV-0785, EV-0790]
   verification: verified
   date_checked: '2026-12-08'
+- id: SICdb-C011
+  title: >-
+    The item named 'NRS - Numeric Rating Scale' holds whole numbers from -3 to 4, not a pain score from 0 to 10
+  statement: >-
+    The release notes of 1.0.7 say 'Added Numeric Rating Scale (NRS-11)', the eleven-point scale from 0 to 10; d_references
+    names DataID 3122 'NRS - Numeric Rating Scale', and the ETL emits it as VITAL//3122 with the hourly value unchanged.
+    An aggregate check of a full SICdb_MEDS 0.4.0 build (counts below 10 suppressed) found 463,733 values of 21,353
+    patients, all whole numbers with eight distinct values: 4 (58.5%), 3 (21.2%), 2 (9.9%), 1 (1.5%), 0 (0.2%),
+    -1 (0.1%), -2 (0.7%) and -3 (7.8%); no value is above 4. The RASS item next to it (3123) has the expected -5
+    to +4 with 56.5% at 0, so the values are not shifted by the ETL. How item 3122 is coded is not documented. It
+    is not a pain intensity from 0 to 10: a threshold such as 'NRS of 4 or more' would mark more than half of all
+    hourly values.
+  scope: dataset
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [data_float_h, d_references]
+  tags: ['coding:value-conventions', 'quality:documentation-drift']
+  severity: low
+  mitigation: Do not use VITAL//3122 as a pain outcome or feature until the source defines its coding.
+  supported_by: [EV-0758, EV-0815, EV-0806]
+  related:
+  - {id: SICdb-C009, relation: related_to}
+  - {id: SICdb-M006, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-27'
 - id: SICdb-Q001
   title: >-
     Death fields contradict each other in a few dozen cases (dead at discharge without OffsetOfDeath, and the reverse)
@@ -1189,6 +1215,42 @@ findings:
   supported_by: [EV-0757, EV-0764, EV-0826, EV-0759]
   verification: verified
   date_checked: '2026-12-08'
+- id: SICdb-Q006
+  title: >-
+    Recording differs by admission year: heparin switch in 2018, central-laboratory glucose and potassium sparse
+    in 2016-17, admission fields 'Unknown' early on
+  statement: >-
+    What is recorded differs between the admission years 2013 to 2021. An aggregate check of a full SICdb_MEDS 0.4.0
+    build (counts below 10 suppressed) by ADMISSION_YEAR (27,350 cases) found: (1) Prophylactic enoxaparin was given
+    in 64 to 76% of the cases of 2013 to 2017 and in 23 to 29% of those of 2018 to 2021, while dalteparin goes from
+    fewer than 10 cases a year to 45 to 51%; one of the two is given in 64 to 76% of the cases of every year. (2)
+    Among patients with a single case, central-laboratory glucose (LaboratoryID 348) is present for 79 to 80% in
+    2013-14, 49% in 2015, 11 to 12% in 2016-17, 41% in 2018 and 72 to 75% from 2019; central-laboratory potassium
+    (463) for 79 to 80%, 59%, 41 to 43%, 68% and 92% in the same periods; the blood-gas analyser items for both
+    (656, 685) stay at 94 to 99%. Central-laboratory lactate (465) is present for at most 2% until 2017 and for
+    8 to 14% from 2018. (3) The surgical admission type is 'Unknown' for 100% of the cases of 2013, 78% of 2014,
+    61% of 2015, 36% of 2016, 30% of 2017 and 16 to 22% from 2018; the admission urgency is 'Unknown' for 100%,
+    74%, 55%, 26%, 22% and 8 to 15%. (4) 2013 has 1,985 cases against 2,809 to 3,579 in each later year. A drug,
+    a lab item or a known admission type thus appears or vanishes for reasons unrelated to the patient. Drug-exposure
+    cohorts, lab-availability features and elective-versus-urgent strata need the year, which exists only as the
+    ADMISSION_YEAR code.
+  scope: dataset
+  dataset_version: 1.0.8
+  etl_version: 0.4.0 (commit 2621a12)
+  observed_in: [SICdb_MEDS@0.4.0]
+  tables: [cases, medication, laboratory]
+  tags: ['quality:source-system-change', 'missing:informative']
+  severity: medium
+  affects_tasks: [abnormal_lab]
+  mitigation: >-
+    Define drug exposure by class (enoxaparin or dalteparin), take glucose and potassium from the blood-gas items
+    or from both sources, treat 'Unknown' admission fields as missing, and report results by admission year.
+  supported_by: [EV-0773, EV-0790, EV-0787, EV-0810, EV-0774]
+  related:
+  - {id: SICdb-T003, relation: related_to}
+  - {id: SICdb-T001, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-27'
 - id: SICdb-E001
   title: >-
     SICdb-MEDS 0.4.0 is a single MESSY config: it maps six tables, skips unitlog and rawdata, and keeps ids in codes

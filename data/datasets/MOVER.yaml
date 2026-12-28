@@ -275,6 +275,28 @@ issue_log:
     Filed from this knowledge base with the released aggregates per code and a proposed value_max (or an ETL-side
     null, as ALOTT-MEDS does); open at the time of writing.
   findings: [MOVER-Q008]
+- date: '2026-12-25'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 725
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/725
+  title: 'Datasets: don''t count the 9999999 lab placeholder as a high value (MOVER, NWICU)'
+  takeaway: >-
+    About 85% of the positive labels of severe hyperkalemia on MOVER were the placeholder (47% moderate, 26% mild);
+    five MOVER predicates get an upper limit. A placeholder still counts as 'a next result'.
+  findings: [MOVER-Q008]
+- date: '2026-12-25'
+  repo: HowieRosier/MOVER_MEDS
+  number: 13
+  kind: issue
+  state: open
+  url: https://github.com/HowieRosier/MOVER_MEDS/issues/13
+  title: Lab results that are not a plain number get the value 9999999 (14% of numeric lab results)
+  takeaway: >-
+    Filed with measured shares (14% of numeric lab results, 1,268 of 1,695 lab codes) and the proposal to set the
+    placeholder to null and keep the text; open at the time of writing.
+  findings: [MOVER-Q008]
 not_affected:
 - tag: leakage:outcome-in-static
   statement: >-

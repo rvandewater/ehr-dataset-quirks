@@ -1011,6 +1011,35 @@ findings:
   - {id: HiRID-C001, relation: related_to}
   verification: verified
   date_checked: '2026-12-08'
+- id: HiRID-C018
+  title: >-
+    The variable 'Neutrophils/100 leukocytes in Blood' (unit %) holds values on the scale of an absolute count
+  statement: >-
+    The variable reference lists 24000550 'Neutrophils/100 leukocytes in Blood' with the unit %, next to 24000556
+    'Segmented neutrophils/100 leukocytes in Blood' and 24000557 'Band form neutrophils/100 leukocytes in Blood'
+    (both %). An aggregate check of a full HIRID_MEDS 0.3.0 build found for the first a median of 9.2 (5th to 95th
+    percentile 3.0 to 22.3; 27,627 results of 10,776 patients), with 99.6% of the values below 40, while segmented
+    neutrophils have a median of 63% (5th to 95th percentile 19 to 85.5). A neutrophil share of 9% of the white
+    cells would be rare in intensive care; the distribution fits an absolute neutrophil count in G/l, but the public
+    reference does not say so. A percentage threshold (for example neutrophils above 80%) never fires on this variable,
+    and a feature 'neutrophils %' pooled across datasets mixes two quantities.
+  scope: dataset
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [hirid_variable_reference, observation_tables]
+  tags: ['quality:known-errors', 'coding:value-conventions']
+  severity: low
+  affects_tasks: [abnormal_lab]
+  mitigation: >-
+    Use the segmented and band-form variables for neutrophil percentages, and do not read variable 24000550 as a
+    percentage.
+  supported_by: [EV-0533, EV-1817]
+  related:
+  - {id: HiRID-C017, relation: related_to}
+  - {id: HiRID-S007, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-27'
 - id: HiRID-Q002
   title: The raw tables contain exact duplicate rows (3.1M observations); the ETL removes them
   statement: >-
@@ -1347,3 +1376,26 @@ findings:
   - {id: HiRID-C006, relation: related_to}
   verification: inferred
   date_checked: '2026-12-08'
+- id: HiRID-C019
+  title: 'Respiratory rate holds a second quantity: a third of the values are above 60 per minute'
+  statement: >-
+    Several variable ids share the name 'Respiratory rate' and the unit /min, and the ETL writes them into one code,
+    OBSERVATION//Respiratory rate///min. They do not measure the same thing. In a full 0.3.0 build (aggregate check,
+    reported in HIRID_MEDS#8) 31.6% of the 81.2 M values are above 60, the 90th percentile is 534 and the 99th 4,663;
+    30.7% of the patients have such a value. There is no gap between the two quantities, so an upper limit of 60
+    leaves the lower part of the second one in. Which id it is cannot be seen in the MEDS output.
+  scope: etl
+  dataset_version: 1.1.1
+  etl_version: 0.3.0 (commit 061b892)
+  observed_in: [HIRID_MEDS@0.3.0]
+  tables: [observation_tables, hirid_variable_reference]
+  tags: ['coding:local-ids', 'coding:value-conventions', 'quality:known-errors']
+  severity: high
+  mitigation: >-
+    Do not use this code as a respiratory rate; take the rate from the raw files by variable id. If that is not
+    possible, drop values above 60 and report results without respiratory rate as well.
+  supported_by: [EV-1828]
+  related:
+  - {id: HiRID-C004, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-27'

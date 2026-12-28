@@ -246,6 +246,100 @@ findings:
   - {id: MIMIC-IV-L002, relation: related_to}
   verification: inferred
   date_checked: '2026-12-08'
+- id: MIMIC-IV-T006
+  title: >-
+    Observation encounters are 28% of the admissions rows: mostly under a day long and almost never with a discharge
+    destination
+  statement: >-
+    admissions holds emergency-unit, direct and ambulatory observation encounters next to inpatient stays. The documentation
+    lists the nine admission_type values without explaining them, and a user question about their meaning was closed
+    without an answer. An aggregate check of a full MIMIC_IV_MEDS 0.5.0 build (counts below 10 suppressed) found
+    546,028 admissions, of which 151,202 (27.7%) have the type EU OBSERVATION (119,456), DIRECT OBSERVATION (24,551)
+    or AMBULATORY OBSERVATION (7,195). Their median length is 17, 25 and 22 hours (70%, 46% and 61% end within 24
+    hours), against 82 to 116 hours for the other six types. discharge_location is empty (HOSPITAL_DISCHARGE//UNK)
+    for 99.0%, 97.0% and 98.7% of them and for at most 0.3% of any other type, and the destination DIED hardly occurs
+    (fewer than 10 encounters in EU and in DIRECT OBSERVATION, none in AMBULATORY OBSERVATION). OBSERVATION ADMIT,
+    despite its name, behaves like an inpatient stay (median 110 hours, 0.2% without a destination, 2.2% died).
+    A task that takes every HOSPITAL_ADMISSION as a hospital stay therefore draws a quarter of its cohort from short
+    observation encounters: they fill the short-stay and survivor classes, cannot be labelled by discharge destination,
+    and count as admissions and as readmissions.
+  scope: dataset
+  dataset_version: '3.1'
+  etl_version: 0.5.0 (full build checked; the event configuration is the one read at commit e86c2ba)
+  observed_in: [MIMIC_IV_MEDS@0.5.0]
+  tables: [admissions]
+  tags: ['structure:stay-definition', 'missing:informative']
+  severity: medium
+  affects_tasks: [length_of_stay/hospital, readmission/hospital, mortality/in_hospital]
+  mitigation: >-
+    Filter on the admission type in the code (HOSPITAL_ADMISSION//<type>//...) and state whether the three observation
+    types are in the cohort; do not read a missing discharge destination as 'home'.
+  supported_by: [EV-0164, EV-1811, EV-0189, EV-0169, EV-0036]
+  related:
+  - {id: MIMIC-IV-M002, relation: related_to}
+  - {id: MIMIC-IV-S004, relation: related_to}
+  - {id: MIMIC-IV-T007, relation: related_to}
+  - {id: MIMIC-IV-Q005, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-27'
+- id: MIMIC-IV-T007
+  title: >-
+    For emergency-department observation encounters the transfers 'admit' row is stamped at the end of the encounter
+  statement: >-
+    transfers.eventtype 'admit' is documented as 'an admission to the hospital', and the ETL emits every row as
+    TRANSFER_TO//{eventtype}//{careunit} at its intime. An aggregate check of a full MIMIC_IV_MEDS 0.5.0 build (counts
+    below 10 suppressed) found 91,661 events TRANSFER_TO//admit//Emergency Department Observation, 86% of them in
+    EU OBSERVATION admissions. 75.7% carry exactly the discharge time of their admission and 76.9% exactly an ED
+    exit time (edouttime) of the patient; only 22.2% lie within five minutes of the admission time, and the median
+    is 8.9 hours after it (quartiles 1.7 and 16.5 hours). In the public demo, 21 of the 24 such events are stamped
+    at both the ED exit and the discharge. For these encounters the 'admit' transfer marks the end of the stay,
+    not its start. Used as an admission trigger it gives a prediction time at which the stay is already over, and
+    used as an outcome ('admitted to a unit') it fires at discharge.
+  scope: dataset
+  dataset_version: '3.1'
+  etl_version: 0.5.0 (full build checked; the event configuration is the one read at commit e86c2ba)
+  observed_in: [MIMIC_IV_MEDS@0.5.0]
+  tables: [transfers, admissions]
+  tags: ['structure:stay-definition', 'leakage:end-of-stay-timestamp']
+  severity: low
+  mitigation: >-
+    Take the start of a hospital encounter from HOSPITAL_ADMISSION (admittime) or ED_REGISTRATION, not from an 'admit'
+    transfer; exclude the care unit 'Emergency Department Observation' from ward-admission outcomes.
+  supported_by: [EV-1812, EV-1813, EV-0177, EV-0176]
+  related:
+  - {id: MIMIC-IV-T006, relation: related_to}
+  - {id: MIMIC-IV-M015, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-27'
+- id: MIMIC-IV-T008
+  title: >-
+    3.5% of eMAR administrations have no hadm_id, and 1.5% are dated before the admission time of the stay they
+    are linked to
+  statement: >-
+    An aggregate check of a full MIMIC_IV_MEDS 0.5.0 build (counts below 10 suppressed) over 28.4 million eMAR events
+    with event_txt 'Administered' found 984,476 (3.46%) without an hadm_id, 422,187 (1.49%) dated before the admittime
+    of their hadm_id and 15,183 (0.05%) after its dischtime. 88% of the early ones (372,174) lie within 48 hours
+    after an ED registration of the patient: they were given in the emergency department before the admission was
+    registered. They occur with every admission type, most often OBSERVATION ADMIT and EW EMER. Selecting a stay's
+    medications by hadm_id therefore includes doses given before the admission event, which a window that starts
+    at HOSPITAL_ADMISSION leaves out, and selecting by time leaves the linked early doses out while taking in unlinked
+    rows. The two selections give different inputs and different 'first dose' times. The same holds for labs (MIMIC-IV-M012).
+  scope: dataset
+  dataset_version: '3.1'
+  etl_version: 0.5.0 (full build checked; the event configuration is the one read at commit e86c2ba)
+  observed_in: [MIMIC_IV_MEDS@0.5.0]
+  tables: [emar, admissions]
+  tags: ['missing:linkage', 'quality:events-outside-stay']
+  severity: low
+  mitigation: >-
+    For 'treatment since arrival' start the window at ED_REGISTRATION when there is one; say whether a stay's medications
+    are selected by hadm_id or by time.
+  supported_by: [EV-0084, EV-0116, EV-0176]
+  related:
+  - {id: MIMIC-IV-M012, relation: related_to}
+  - {id: MIMIC-IV-M009, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-27'
 - id: MIMIC-IV-L001
   title: >-
     Diagnosis, procedure, DRG and HCPCS codes are billing records made after the stay and carry no assignment time
@@ -437,7 +531,9 @@ findings:
     v3.0: hospital or ED discharge) are removed during de-identification, so follow-up is exactly one year after
     the last discharge. A dod can be more than a year after an earlier admission, but mortality horizons beyond
     one year are structurally incomplete: patients who die later appear alive. MEDS-DEV lists MIMIC-IV for death-outcome
-    tasks with 730, 1095 and 1825 day horizons.
+    tasks with 730, 1095 and 1825 day horizons. MEDS-DEV#724 (open) shows the cut-off in a full build: 827 deaths
+    fall 331 to 365 days after the patient's last hospital or ED discharge and only 62 in the following 35 days.
+    It removes MIMIC-IV from ten death tasks with windows of two to five years.
   scope: dataset
   dataset_version: '3.1'
   tables: [patients]
@@ -448,12 +544,12 @@ findings:
   mitigation: >-
     Restrict death outcomes to horizons of at most one year after the patient's last discharge, or treat later periods
     as censored.
-  supported_by: [EV-0001, EV-0045, EV-0046]
+  supported_by: [EV-0001, EV-0045, EV-0046, EV-1815]
   related:
   - {id: MIMIC-IV-L009, relation: related_to}
   - {id: MIMIC-IV-L010, relation: related_to}
   verification: verified
-  date_checked: '2026-12-08'
+  date_checked: '2026-12-27'
 - id: MIMIC-IV-L009
   title: >-
     A missing date of death does not prove survival: linkage is probabilistic and limited to one state registry
@@ -1258,6 +1354,75 @@ findings:
   - {id: MIMIC-IV-M008, relation: related_to}
   verification: inferred
   date_checked: '2026-12-08'
+- id: MIMIC-IV-Q005
+  title: >-
+    Admission classes change with the ICD-10 switch: OBSERVATION ADMIT is 1% of the ICD-9 stays and 32% of the ICD-10
+    stays
+  statement: >-
+    admission_type is not stable over the data period. An aggregate check of a full MIMIC_IV_MEDS 0.5.0 build (counts
+    below 10 suppressed) split the admissions by the ICD edition of their diagnoses (291,120 with ICD-9 only, 254,367
+    with ICD-10 only; the switch was in October 2015, see MIMIC-IV-L013). OBSERVATION ADMIT is 0.9% of the ICD-9
+    stays and 32.2% of the ICD-10 stays; EW EMER. falls from 44.8% to 18.5% and DIRECT EMER. from 5.6% to 2.2%;
+    DIRECT OBSERVATION rises from 2.7% to 6.5% and AMBULATORY OBSERVATION falls from 2.2% to 0.4%. ELECTIVE (2.6%
+    and 2.2%), URGENT (10.4% and 9.7%), SURGICAL SAME DAY ADMISSION (7.8% and 7.9%) and EU OBSERVATION (23.1% and
+    20.5%) change little. OBSERVATION ADMIT stays are as long as emergency stays (median 110 hours against 91 for
+    EW EMER.) and 2.2% end in death, which suggests that the class took over much of what was recorded as an emergency
+    admission before; the documentation does not describe the change. A cohort or feature defined by admission type
+    (for example 'emergency admissions' as EW EMER. and DIRECT EMER.) selects a different population before and
+    after the switch, and the type code is a proxy for the calendar period, which the date shift hides.
+  scope: dataset
+  dataset_version: '3.1'
+  etl_version: 0.5.0 (full build checked; the event configuration is the one read at commit e86c2ba)
+  observed_in: [MIMIC_IV_MEDS@0.5.0]
+  tables: [admissions, diagnoses_icd]
+  tags: ['quality:source-system-change', 'leakage:deid-artefact']
+  severity: medium
+  affects_tasks: [mortality/in_hospital, length_of_stay/hospital, readmission/hospital]
+  mitigation: >-
+    Group OBSERVATION ADMIT with the emergency types when a cohort needs unplanned inpatient admissions, and check
+    the class mix per ICD edition before using admission type as a feature or a filter.
+  supported_by: [EV-0164, EV-0169, EV-0058]
+  related:
+  - {id: MIMIC-IV-L013, relation: related_to}
+  - {id: MIMIC-IV-T006, relation: related_to}
+  - {id: MIMIC-IV-Q006, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-27'
+- id: MIMIC-IV-Q006
+  title: >-
+    Several routine lab items exist almost only after the ICD-10 switch: RDW-SD, absolute differential counts, immature
+    granulocytes, index L
+  statement: >-
+    An aggregate check of a full MIMIC_IV_MEDS 0.5.0 build (counts below 10 suppressed) compared the share of admissions
+    with at least one result of an item between stays coded in ICD-9 and stays coded in ICD-10 (before and after
+    October 2015). RDW-SD (item 52172): 2.9% against 80.0%. Absolute lymphocyte, basophil, eosinophil, monocyte
+    and neutrophil counts (51133, 52069, 52073, 52074, 52075): 1.2% against 38.0% each. Immature granulocytes (52135):
+    1.0% against 33.8%. The serum index 'L' (51678): 0.0% against 72.1%. Items of the same panels that existed throughout
+    are stable: RDW in % (51277) 74.7% and 80.0%, white cells (51301) 74.8% and 80.1%, haemoglobin (51222) 74.8%
+    and 80.4%, neutrophils in % (51256) 29.9% and 38.0%. A new analyser output thus looks like 'never measured'
+    in every earlier stay. The presence of these codes encodes the calendar period, their absence says nothing about
+    the patient, and a predicate on one of them (for example neutropenia from the absolute count 52075) silently
+    restricts the cohort to the later years. d_labitems gives no first or last date of use for an item.
+  scope: dataset
+  dataset_version: '3.1'
+  etl_version: 0.5.0 (full build checked; the event configuration is the one read at commit e86c2ba)
+  observed_in: [MIMIC_IV_MEDS@0.5.0]
+  tables: [labevents, d_labitems]
+  tags: ['quality:source-system-change', 'missing:informative', 'leakage:deid-artefact']
+  severity: medium
+  affects_tasks: [abnormal_lab]
+  mitigation: >-
+    Before using a lab item as a feature, an inclusion criterion or a label, tabulate its availability by ICD edition
+    (or anchor_year_group); derive absolute counts from the percentage and the white cell count where a full-period
+    definition is needed.
+  supported_by: [EV-0101, EV-1814, EV-0105, EV-0058]
+  related:
+  - {id: MIMIC-IV-L013, relation: related_to}
+  - {id: MIMIC-IV-M009, relation: related_to}
+  - {id: MIMIC-IV-Q005, relation: related_to}
+  - {id: MIMIC-IV-C003, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-27'
 - id: MIMIC-IV-M016
   title: >-
     Charted ICU values are nurse-validated entries, typically hourly, not the monitor's raw signal
@@ -1576,3 +1741,26 @@ findings:
   - {id: MIMIC-IV-T005, relation: related_to}
   verification: verified
   date_checked: '2026-12-08'
+- id: MIMIC-IV-T009
+  title: >-
+    Admission weight and height are often charted before their own ICU stay begins, which gives an ICU return away
+  statement: >-
+    In the open demo (2.2), 106 of the 271 values of admission weight and height (items 226512, 226707, 226730)
+    have a charttime a minute or more before the ICU stay they belong to: a median of 1.4 hours before it, and 11
+    of them more than 24 hours. The raw chartevents table has the same times. For 97% of them, storetime lies after
+    the stay had begun, so they were entered later with an earlier time. In a full 0.5.1 build, 32% of the ICU returns
+    in readmission/icu/same_hospital_stay have an event of the next ICU stay in the input, against 0% of the other
+    rows (reported in MEDS-DEV#742).
+  scope: dataset
+  dataset_version: '3.1'
+  etl_version: 0.5.1
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tables: [chartevents, icustays]
+  tags: ['time:charttime-vs-storetime', 'leakage:label-in-codes', 'quality:events-outside-stay']
+  severity: high
+  affects_tasks: [readmission/icu/same_hospital_stay, icu_transfer/in_hospital/first_24h]
+  mitigation: >-
+    For chart events before their own ICU stay, use the start of the stay or storetime as the time.
+  supported_by: [EV-1830]
+  verification: verified
+  date_checked: '2026-12-27'

@@ -13,7 +13,7 @@ capabilities:
     it. Same-day omr values and date-only pharmacy times sit at 00:00 of the day, before the admission. Organ-donor
     accounts are admissions after death. The cohort is patients ever seen in the ED or an ICU, not a general inpatient
     population. Codes are the same in the MEDS-DEV pin (0.4.0) and in 0.5.1.
-  findings: [MIMIC-IV-M002, MIMIC-IV-L011, MIMIC-IV-L012, MIMIC-IV-Q002, MIMIC-IV-T005]
+  findings: [MIMIC-IV-M002, MIMIC-IV-L011, MIMIC-IV-L012, MIMIC-IV-Q002, MIMIC-IV-T005, MIMIC-IV-T006, MIMIC-IV-Q005]
   verification: verified
   supported_by: [EV-0169, EV-0170, EV-0164]
 - capability: hospital_discharge
@@ -27,7 +27,7 @@ capabilities:
     explicitly (MEDS_DEATH may lie after the discharge) and end the input window before the trigger or drop the
     co-timed code families. Codes are the same in the MEDS-DEV pin (0.4.0) and in 0.5.1. In 0.4.0 HCPCS events are
     not at discharge but at midnight of the service date.
-  findings: [MIMIC-IV-L006, MIMIC-IV-L002, MIMIC-IV-L007, MIMIC-IV-T005, MIMIC-IV-Q002, MIMIC-IV-L003]
+  findings: [MIMIC-IV-L006, MIMIC-IV-L002, MIMIC-IV-L007, MIMIC-IV-T005, MIMIC-IV-Q002, MIMIC-IV-L003, MIMIC-IV-T006]
   verification: verified
   supported_by: [EV-0036, EV-0171, EV-0024]
 - capability: icu_admission

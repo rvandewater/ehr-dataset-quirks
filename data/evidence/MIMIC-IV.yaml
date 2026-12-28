@@ -2192,3 +2192,67 @@ evidence:
   summary: >-
     No pre-aggregation to fixed intervals: rows are individual charted or resulted values (though charting itself
     is roughly hourly).
+- id: EV-1811
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/1192
+  title: >-
+    MIT-LCP/mimic-code issue #1192: What are the meanings of different "admission type" values in MIMIC IV?
+  source: MIT-LCP/mimic-code
+  source_date: '2021-11-17'
+  accessed: '2026-12-27'
+  summary: >-
+    A user lists the nine admission_type values and asks what they mean and how to tell an urgent from a planned
+    admission. Closed on 2021-12-17 without any comment.
+- id: EV-1812
+  type: docs
+  url: >-
+    https://github.com/MIT-LCP/mimic-website/blob/81822278432bc33e101116427e05fa4f69265a01/docs/iv/modules/hosp/transfers.md#L44-L54
+  title: 'MIMIC-IV documentation: transfers table (MIT-LCP/mimic-website)'
+  source: MIT-LCP/mimic-website
+  source_date: null
+  accessed: '2026-12-27'
+  summary: >-
+    eventtype: ''ed' for an emergency department stay, 'admit' for an admission to the hospital, 'transfer' for
+    an intra-hospital transfer and 'discharge' for a discharge from the hospital'. intime is 'the date and time
+    the patient was transferred into the current care unit'. Nothing about observation encounters.
+- id: EV-1813
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/924
+  title: 'MIT-LCP/mimic-code issue #924: careunit type in transfers table'
+  source: MIT-LCP/mimic-code
+  source_date: '2021-04-07'
+  accessed: '2026-12-27'
+  summary: >-
+    Open. A user lists the care units of transfers, among them 'Emergency Department Observation', and asks what
+    they mean. Maintainer (2021-05-20): the names come from 'a hospital maintained lookup which maps a physical
+    ward location to an intended service. We don't do any cleaning on this service name'.
+- id: EV-1814
+  type: issue
+  url: https://github.com/MIT-LCP/mimic-code/issues/956
+  title: >-
+    MIT-LCP/mimic-code issue #956: Blood Differential Table - labitems codes appear to be wrong
+  source: MIT-LCP/mimic-code
+  source_date: '2021-02-27'
+  accessed: '2026-12-27'
+  summary: >-
+    Closed. The maintainer lists the d_labitems rows of the absolute counts (52069 basophils, 52073 eosinophils,
+    51133 lymphocytes, 52074 monocytes, 52075 neutrophils, all Blood / Hematology with a LOINC code) and says the
+    concept query had been written against an internal version of MIMIC, which is why its itemids were wrong.
+- id: EV-1815
+  type: pr
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/724
+  title: >-
+    MEDS-DEV PR #724 (open): Tasks: unlist datasets whose data cannot show the outcome (47 pairs)
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-25'
+  accessed: '2026-12-27'
+  summary: >-
+    Removes 47 task-dataset pairs. NWICU (28 tasks, data of 2020 and 2021), ALOTT (3) and MC-MED (2) for windows
+    of three to six years: 'in NWICU and ALOTT, fewer than 10 patients have any event more than three years after
+    their first discharge. In MC-MED, none do.' MIMIC-IV for 10 death tasks over two to five years: 'In the full
+    build, 827 deaths fall 331 to 365 days after the last hospital or ED discharge, and only 62 fall in the next
+    35 days.' readmission/hospital_or_death/30d for ALOTT, BRATECA, MC-MED and PICdb, which record only deaths in
+    hospital. Table of deaths more than 24 hours after the last discharge in full MEDS builds (total / within 30
+    days / later): MC-MED 810 / 0 / 0, PICdb 971 / 0 / 0, NWICU 5,213 / 598 / 974, MIMIC-IV 38,301 / 7,813 / 16,463,
+    and seven other datasets. Section 4 gives, per dataset, the share of hospital stays with an ICU admission and
+    the share of negatives already in the ICU.

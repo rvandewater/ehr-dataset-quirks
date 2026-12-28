@@ -259,6 +259,17 @@ issue_log:
   title: Version 1.1.0 Updates - PostgreSQL build scripts and data issues
   takeaway: Build scripts not updated for v1.1.0; composite specimen ids break foreign keys.
   findings: [PICdb-Q001, PICdb-M007]
+- date: '2026-12-25'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 724
+  kind: pr
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/724
+  title: 'Tasks: unlist datasets whose data cannot show the outcome (47 pairs)'
+  takeaway: >-
+    PICdb is removed from readmission/hospital_or_death/30d: of 971 deaths in a full build, none lies more than
+    24 hours after the patient's last discharge.
+  findings: [PICdb-L003]
 not_affected:
 - tag: time:age-capped
   statement: >-

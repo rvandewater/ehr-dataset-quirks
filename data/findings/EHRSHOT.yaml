@@ -162,6 +162,32 @@ findings:
   supported_by: [EV-0849, EV-0850]
   verification: verified
   date_checked: '2026-12-09'
+- id: EHRSHOT-L008
+  title: >-
+    Observation periods show who has a recorded death: 96% of these people have one, 46% of the others
+  statement: >-
+    The OMOP conventions ask for an observation period for every person, but in this release only some have one,
+    and having one goes with a recorded death (96% against 46%, reported in OMOP_MEDS#156 from the source tables).
+    For about nine in ten of them the period starts on the day of the first event or before. OMOP_MEDS turns each
+    period into the events Type Concept//...//start and //end, so a model that reads all codes sees from the first
+    day who belongs to the group with recorded deaths. No model was compared here, because the death tasks have
+    too few cases; at INSPECT, which has the same fault, the AUROC for death fell clearly without the codes. Labels
+    are not affected.
+  scope: dataset
+  dataset_version: v3.2 (Redivis EHRSHOT OMOP)
+  etl_version: OMOP_MEDS 0.8.0
+  observed_in: [OMOP_MEDS@v0.8.0]
+  tables: [observation_period, death]
+  tags: ['leakage:future-info-static', 'leakage:cohort-selection']
+  severity: high
+  affects_tasks: [mortality/fixed_horizon]
+  mitigation: >-
+    Drop codes that match ^Type Concept// from the model input. Use the periods for censoring only.
+  supported_by: [EV-1835, EV-1836]
+  related:
+  - {id: OMOP-L009, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-28'
 - id: EHRSHOT-T001
   title: >-
     Events without a time of day are at 23:59:00 in the official MEDS release and at 23:59:59 in OMOP_MEDS builds

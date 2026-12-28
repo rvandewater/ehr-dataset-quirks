@@ -349,6 +349,29 @@ issue_log:
   title: ECG information missing
   takeaway: ECG is single-lead (II), confirmed by the maintainers.
   findings: [MC-MED-M001]
+- date: '2026-12-23'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 711
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/711
+  title: >-
+    MC-MED: pin MC-MED-MEDS 0.5.0 (fixes the PMH/home-medication leak, #689) and unlist two tasks
+  takeaway: >-
+    dev pins 0.5.0: the lists no longer reveal who returns; 15 of 23 tasks keep their labels, 2 are unlisted, and
+    6 new-diagnosis tasks have a weaker history exclusion (training positives about 1.2x to 2.6x).
+  findings: [MC-MED-L005, MC-MED-E005, MC-MED-L009]
+- date: '2026-12-25'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 724
+  kind: pr
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/724
+  title: 'Tasks: unlist datasets whose data cannot show the outcome (47 pairs)'
+  takeaway: >-
+    MC-MED is removed from two tasks with windows of three and five years (data of September 2020 to September 2022)
+    and from readmission/hospital_or_death/30d: none of its 810 deaths lies after a discharge.
+  findings: [MC-MED-L004, MC-MED-S003]
 not_affected:
 - tag: time:relative-time
   statement: Times are absolute (shifted) ISO-8601 datetimes, not offsets from admission.

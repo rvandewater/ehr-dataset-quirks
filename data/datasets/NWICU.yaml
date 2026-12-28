@@ -297,8 +297,7 @@ issue_log:
   state: open
   url: https://github.com/rvandewater/NWICU_MEDS/issues/24
   title: >-
-    MEDS_DEATH timing: an in-hospital death can fall after its EXPIRED discharge, and dod-only deaths sit at
-    midnight
+    MEDS_DEATH timing: an in-hospital death can fall after its EXPIRED discharge, and dod-only deaths sit at midnight
   takeaway: Filed from this knowledge base with a concrete fix; open at the time of writing.
   findings: [NWICU-T006, NWICU-T007, NWICU-E002]
 - date: '2026-12-19'
@@ -313,6 +312,39 @@ issue_log:
   takeaway: >-
     Filed from this knowledge base with the released aggregates per code and a proposed value_max (or an ETL-side
     null, as ALOTT-MEDS does); open at the time of writing.
+  findings: [NWICU-Q004]
+- date: '2026-12-25'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 724
+  kind: pr
+  state: open
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/724
+  title: 'Tasks: unlist datasets whose data cannot show the outcome (47 pairs)'
+  takeaway: >-
+    NWICU is removed from 28 tasks with windows of three to six years (data of 2020 and 2021). The death table shows
+    598 deaths within 30 days after the last discharge and 974 later, of 5,213.
+  findings: [NWICU-S004, NWICU-M007]
+- date: '2026-12-25'
+  repo: Medical-Event-Data-Standard/MEDS-DEV
+  number: 725
+  kind: pr
+  state: merged
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/pull/725
+  title: 'Datasets: don''t count the 9999999 lab placeholder as a high value (MOVER, NWICU)'
+  takeaway: >-
+    Seven NWICU predicates get an upper limit; about 1% of the positive labels of leukocytosis/until_discharge_after_24h
+    were the placeholder.
+  findings: [NWICU-Q004]
+- date: '2026-12-25'
+  repo: rvandewater/NWICU_MEDS
+  number: 25
+  kind: issue
+  state: open
+  url: https://github.com/rvandewater/NWICU_MEDS/issues/25
+  title: Lab results that are not a plain number get the value 9999999
+  takeaway: >-
+    Filed with measured shares (about 0.8% of numeric lab results, 375 of 486 lab codes) and the kinds of text beside
+    the placeholder; open at the time of writing.
   findings: [NWICU-Q004]
 not_affected:
 - tag: leakage:outcome-in-static

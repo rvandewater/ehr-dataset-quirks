@@ -169,6 +169,30 @@ findings:
   supported_by: [EV-0922, EV-0880]
   verification: verified
   date_checked: '2026-12-09'
+- id: OMOP-L009
+  title: >-
+    The end of an era tells that nothing came back for 30 days, and era starts get past the billing guard
+  statement: >-
+    An era is closed only when the same drug or condition does not come again within the persistence window of 30
+    days. An era end at discharge therefore gives away part of the answer to a readmission task, and its absence
+    the rest. Era starts have no visit and no type concept, so billing diagnoses that OMOP_MEDS moves to the end
+    of the visit still show as CONDITION_ERA starts on the first day. OMOP_MEDS converts the three era tables by
+    default. Labels are affected only where a predicate counts era codes; model inputs are in every task.
+  scope: etl
+  dataset_version: OMOP CDM v5.3/v5.4
+  etl_version: OMOP_MEDS 0.8.0
+  observed_in: [OMOP_MEDS@v0.8.0]
+  tables: [condition_era, drug_era, dose_era]
+  tags: ['leakage:future-info-static', 'etl:known-bug']
+  severity: high
+  mitigation: >-
+    Drop codes that match ^(DRUG|CONDITION|DOSE)_ERA// from the model input. tables_to_ignore does not leave the
+    eras out of a new build with 0.8.0. A draft pull request (OMOP_MEDS#155) turns the three tables off by default.
+  supported_by: [EV-1831, EV-1832, EV-1834]
+  related:
+  - {id: OMOP-L006, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-28'
 - id: OMOP-T001
   title: >-
     Time rules of 0.7.0: unknown times go to 23:59:59 for point events and ends, 00:00 for visit and period starts

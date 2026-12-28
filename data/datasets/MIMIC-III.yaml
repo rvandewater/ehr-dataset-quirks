@@ -810,6 +810,17 @@ issue_log:
   title: 'INPUTEVENTS_MV: ''Rewritten'' rows (never delivered) are emitted as infusions'
   takeaway: Filed from this knowledge base with a concrete fix; open at the time of writing.
   findings: [MIMIC-III-M006]
+- date: '2026-12-26'
+  repo: rvandewater/YAIB-cohorts
+  number: 29
+  kind: issue
+  state: open
+  url: https://github.com/rvandewater/YAIB-cohorts/issues/29
+  title: 'AKI label: urine output is summed over the window but compared with thresholds per hour'
+  takeaway: >-
+    A cohort-code problem, not a data problem; on the CareVue years it reports 28.5% of adult ICU stays without
+    a weight record, where the code does not divide by any weight.
+  findings: [MIMIC-III-M017]
 not_affected:
 - tag: time:relative-time
   statement: Timestamps are absolute (shifted) datetimes, not offsets from admission.

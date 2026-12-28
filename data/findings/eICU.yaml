@@ -1126,6 +1126,39 @@ findings:
   - {id: eICU-C007, relation: related_to}
   verification: inferred
   date_checked: '2026-12-08'
+- id: eICU-M024
+  title: >-
+    Ionised calcium is one code labelled mg/dL but holds two scales: a fifth of the values are in mmol/L, depending
+    on the hospital
+  statement: >-
+    Every lab row with labName 'ionized calcium' has the system unit mg/dL, so the ETL emits the single code LAB//RESULT//ionized
+    calcium//mg/dL, and its README states that eICU records each lab name with one unit. An aggregate check of a
+    full eICU_MEDS 0.5.0 build (148,228 numeric results of 36,384 patients; counts below 10 suppressed) found two
+    separate value ranges: 19.4% of the values are below 2.0 (the mmol/L range, around 1.1) and 78.0% lie between
+    3.5 and 6.5 (the mg/dL range, around 4.5), with 2.2% in between. The split follows the hospital: of 97 hospitals
+    with at least 50 results, 27 report at least 90% of their values below 2.0 and almost all of the others at most
+    10%; hardly any hospital mixes the two. The public demo shows the same (23.2% and 73.6% of 1,053 results). ricu
+    declares the concept in mmol/L with a valid range of 0.5 to 2 and no conversion for eICU, so the values of the
+    mg/dL hospitals fall outside it. A threshold in either unit mislabels a fifth or four fifths of the results,
+    and the error is confounded with the hospital.
+  scope: dataset
+  dataset_version: '2.0'
+  etl_version: >-
+    0.5.0 (tag commit 1aebe3d; read at main afebcb6, which differs only in CI and summary-stat baselines)
+  observed_in: [eICU_MEDS@0.5.0]
+  tables: [lab]
+  tags: ['missing:mixed-units', 'quality:known-errors']
+  severity: medium
+  affects_tasks: [abnormal_lab]
+  mitigation: >-
+    Convert per hospital, or per value: values below about 2.5 are mmol/L and can be multiplied by 4.008 to give
+    mg/dL. Check the result distribution per hospital before pooling.
+  supported_by: [EV-0315, EV-0316, EV-1816]
+  related:
+  - {id: eICU-M014, relation: related_to}
+  - {id: eICU-M015, relation: related_to}
+  verification: inferred
+  date_checked: '2026-12-27'
 - id: eICU-C001
   title: 'eICU ships no code dictionary: MEDS codes are raw names and picklist paths'
   statement: >-

@@ -1207,3 +1207,16 @@ evidence:
   accessed: '2026-12-08'
   summary: >-
     2024: ACES failed with a cryptic error because AUMCdb did not define a predicate the task needed.
+- id: EV-1830
+  type: issue
+  url: https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/742
+  title: 'MEDS-DEV#742: events of the next stay stand before the prediction'
+  source: Medical-Event-Data-Standard/MEDS-DEV
+  source_date: '2026-12-27'
+  accessed: '2026-12-27'
+  summary: >-
+    Share of predictions whose input holds an event of a stay that begins later, per dataset, with and without the
+    outcome, and where these events come from.
+- {id: EV-1833, type: pr, url: 'https://github.com/prockenschaub/AUMCdb_MEDS/pull/34', title: 'AUMCdb_MEDS#34: drop
+    results of a later admission that are dated before it', source: prockenschaub/AUMCdb_MEDS, source_date: '2026-12-28',
+  accessed: '2026-12-28', summary: 'The rule, its reason and the number of events it removes. Draft, not merged.'}
