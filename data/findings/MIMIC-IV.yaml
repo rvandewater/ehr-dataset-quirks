@@ -1741,3 +1741,26 @@ findings:
   - {id: MIMIC-IV-T005, relation: related_to}
   verification: verified
   date_checked: '2026-12-08'
+- id: MIMIC-IV-T009
+  title: >-
+    Admission weight and height are often charted before their own ICU stay begins, which gives an ICU return away
+  statement: >-
+    In the open demo (2.2), 106 of the 271 values of admission weight and height (items 226512, 226707, 226730)
+    have a charttime a minute or more before the ICU stay they belong to: a median of 1.4 hours before it, and 11
+    of them more than 24 hours. The raw chartevents table has the same times. For 97% of them, storetime lies after
+    the stay had begun, so they were entered later with an earlier time. In a full 0.5.1 build, 32% of the ICU returns
+    in readmission/icu/same_hospital_stay have an event of the next ICU stay in the input, against 0% of the other
+    rows (reported in MEDS-DEV#742).
+  scope: dataset
+  dataset_version: '3.1'
+  etl_version: 0.5.1
+  observed_in: [MIMIC_IV_MEDS@0.5.1]
+  tables: [chartevents, icustays]
+  tags: ['time:charttime-vs-storetime', 'leakage:label-in-codes', 'quality:events-outside-stay']
+  severity: high
+  affects_tasks: [readmission/icu/same_hospital_stay, icu_transfer/in_hospital/first_24h]
+  mitigation: >-
+    For chart events before their own ICU stay, use the start of the stay or storetime as the time.
+  supported_by: [EV-1830]
+  verification: verified
+  date_checked: '2026-12-27'

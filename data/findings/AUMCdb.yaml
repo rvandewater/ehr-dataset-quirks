@@ -1542,3 +1542,29 @@ findings:
   - {id: AUMCdb-T001, relation: related_to}
   verification: verified
   date_checked: '2026-12-08'
+- id: AUMCdb-L013
+  title: >-
+    A returning patient's laboratory results are in the data twice, which gives a readmission away
+  statement: >-
+    The release holds laboratory results from up to a month before each admission. If the patient was in the ICU
+    at that time, the same results also stand under the earlier admission. An aggregate check of a full 0.4.0 build
+    (reported in MEDS-DEV#742) found that 96% of these early events have such a copy with the same time, code and
+    value. The ETL keeps both, because their admission numbers differ. In readmission/hospital/30d, 84% of the rows
+    with a readmission hold events of the next stay before the discharge, and none of the rows without one. A model
+    that counts results can read this.
+  scope: dataset
+  dataset_version: 1.0.2
+  etl_version: 0.4.0
+  observed_in: [AUMCdb_MEDS@0.4.0]
+  tables: [numericitems, freetextitems]
+  tags: ['leakage:label-in-codes', 'time:relative-time', 'structure:stay-definition']
+  severity: high
+  affects_tasks: [readmission/hospital/30d]
+  mitigation: >-
+    Remove duplicates by subject, time, code and value, and ignore the admission number. This removes 0.1% of the
+    events.
+  supported_by: [EV-1830]
+  related:
+  - {id: AUMCdb-T006, relation: related_to}
+  verification: verified
+  date_checked: '2026-12-27'
