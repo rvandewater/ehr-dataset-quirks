@@ -1217,3 +1217,6 @@ evidence:
   summary: >-
     Share of predictions whose input holds an event of a stay that begins later, per dataset, with and without the
     outcome, and where these events come from.
+- {id: EV-1833, type: pr, url: 'https://github.com/prockenschaub/AUMCdb_MEDS/pull/34', title: 'AUMCdb_MEDS#34: drop
+    results of a later admission that are dated before it', source: prockenschaub/AUMCdb_MEDS, source_date: '2026-12-28',
+  accessed: '2026-12-28', summary: 'The rule, its reason and the number of events it removes. Draft, not merged.'}

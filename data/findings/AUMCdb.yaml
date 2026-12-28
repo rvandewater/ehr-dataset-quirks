@@ -1561,10 +1561,12 @@ findings:
   severity: high
   affects_tasks: [readmission/hospital/30d]
   mitigation: >-
-    Remove duplicates by subject, time, code and value, and ignore the admission number. This removes 0.1% of the
-    events.
-  supported_by: [EV-1830]
+    For a second or later admission, drop the results dated before that admission. This removes 0.09% of the events.
+    Dropping only the copies is not enough: about 52,000 early results have none, and 927 of the 1,581 affected
+    stays would still give the readmission away (MEDS-DEV#742). A draft pull request (AUMCdb_MEDS#34) does this
+    in the ETL.
+  supported_by: [EV-1830, EV-1833]
   related:
   - {id: AUMCdb-T006, relation: related_to}
   verification: verified
-  date_checked: '2026-12-27'
+  date_checked: '2026-12-28'
