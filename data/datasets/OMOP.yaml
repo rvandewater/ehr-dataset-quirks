@@ -235,6 +235,15 @@ issue_log:
     at the CTPA
   takeaway: Filed from this knowledge base with a concrete fix; open at the time of writing.
   findings: [OMOP-L001]
+- date: '2026-12-28'
+  repo: rvandewater/OMOP_MEDS
+  number: 154
+  kind: issue
+  state: open
+  url: https://github.com/rvandewater/OMOP_MEDS/issues/154
+  title: 'Era events leak the next 30 days and get past the billing guard: make the era tables opt-in'
+  takeaway: Leave the era tables out of a build, or drop their codes from the model input.
+  findings: [OMOP-L009]
 not_affected: []
 gaps:
 - {what: OHDSI CDM convention pages, tried: 'Quoted through OMOP_MEDS issue #54 and docs; ohdsi.github.io not opened

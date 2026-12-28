@@ -170,3 +170,15 @@ evidence:
 - {id: EV-0941, type: issue, url: 'https://github.com/Medical-Event-Data-Standard/MEDS-DEV/issues/132', title: 'MEDS-DEV
     #132: Separate OMOP dataset into Columbia and Stanford datasets', source: Medical-Event-Data-Standard/MEDS-DEV,
   source_date: '2025-02-21', accessed: '2026-12-09', summary: Discussion and removal.}
+- {id: EV-1831, type: issue, url: 'https://github.com/rvandewater/OMOP_MEDS/issues/154', title: 'OMOP_MEDS #154:
+    Era events leak the next 30 days and get past the billing guard: make the era tables opt-in', source: rvandewater/OMOP_MEDS,
+  source_date: '2026-12-28', accessed: '2026-12-28', summary: 'Mechanism, workaround and proposal; a readmission
+    model fitted with and without the era tables.'}
+- id: EV-1832
+  type: docs
+  url: https://ohdsi.github.io/CommonDataModel/cdm54.html#condition_era
+  title: 'OMOP CDM v5.4: CONDITION_ERA'
+  source: OHDSI Common Data Model
+  source_date: null
+  accessed: '2026-12-28'
+  summary: Condition eras are built with a persistence window of 30 days.
